@@ -20,15 +20,30 @@ export function SiteHeader() {
           <input id="header-search-input" name="q" placeholder="Search the marketplace" />
           <button type="submit" aria-label="Search">→</button>
         </form>
-        <nav className={"main-nav " + (menuOpen ? "nav-open" : "")} aria-label="Marketplace navigation">
-          <Link href="/categories" onClick={closeMenu}>Categories</Link>
-          <Link href="/#products" onClick={closeMenu}>Products</Link>
-          <Link href="/shops" onClick={closeMenu}>Shops</Link>
+        <nav
+          id="marketplace-navigation"
+          className={"main-nav " + (menuOpen ? "nav-open" : "")}
+          aria-label="Marketplace navigation"
+        >
+          <Link href="/categories" onClick={closeMenu}>All Categories</Link>
+          <Link href="/shops" onClick={closeMenu}>All Shops</Link>
           <Link href="/#brands" onClick={closeMenu}>Brands</Link>
+          <Link className="nav-catalogue-mobile" href="/products" onClick={closeMenu}>Browse catalogue</Link>
+          <Link className="nav-sell-mobile" href="/#seller-interest" onClick={closeMenu}>Sell on Manticore</Link>
         </nav>
         <div className="header-actions">
           <Link className="header-sell" href="/#seller-interest" onClick={closeMenu}>Sell on Manticore</Link>
-          <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-controls="marketplace-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <span />
+            <span />
+          </button>
         </div>
       </div>
     </header>
