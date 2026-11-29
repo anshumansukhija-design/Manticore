@@ -479,3 +479,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Page 2: /brands/[slug] → dedicated catalogue for that brand. Brand products are filtered by brand, optionally category, with search, sort and pagination; product cards open their product details. The general /products catalogue is unchanged and still available.
 - Brand card links preserve the selected category in the URL. Invalid brand slugs return not-found; brand product results cannot include other brand slugs.
 - Latest code commit: bbea5b02740245d96b522486eced73a6b6f15bfc. Static self-review completed; CI, actual Codespace browser/responsive and owner visual checks are pending.
+
+
+### Brand URL refinement
+- Brand card URLs now use the brand slug as the path identity and preserve only the selected category query; removed the redundant duplicate brand query parameter.
+- Latest application code commit: a5e3de33a64f7b261e532525c2b64681b67e4fde. New CI run pending.
