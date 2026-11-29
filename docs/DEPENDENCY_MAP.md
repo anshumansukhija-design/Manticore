@@ -111,12 +111,12 @@ These dependencies refine planning only; exact implementation paths remain manif
 
 ## Repository-wide acceptance traceability — 2026-11-29
 
-`docs/REQUIREMENTS_TRACEABILITY.md` is the acceptance evidence index for Sections 41–46. It does not replace this dependency map or the exact-path manifest. Admin routes/actions depend on domain services and server RBAC; seller workflows depend on identity/ownership; customer checkout depends on deterministic catalogue, stock reservations and immutable snapshots; AI search depends on deterministic search; wallet/ads/international activation remain behind accounting/legal/provider gates. Do not implement menu shells or route placeholders ahead of their dependencies.
+`docs/REQUIREMENTS_TRACEABILITY.md` is the acceptance evidence index for canonical Sections 1–66. It does not replace this dependency map or the exact-path manifest. Admin routes/actions depend on domain services and server RBAC; seller workflows depend on identity/ownership; customer checkout depends on deterministic catalogue, stock reservations and immutable snapshots; AI search depends on deterministic search; wallet/ads/international activation remain behind accounting/legal/provider gates. Do not implement menu shells or route placeholders ahead of their dependencies.
 
 
 
 ## Current focused sequence correction
-First complete and verify the focused category/navigation/footer/CI branch. Then database/server foundation → auth/session/RBAC/ownership → taxonomy/product/variant/offer/media → seller/shop/verification → listing/inventory ledger → deterministic search → AI validated intent → customer account/cart → checkout/order/payment/webhook. Admin workflows are implemented alongside their domain services. Wallet, ads, integrations, B2B and market activation remain behind accounting/legal/provider gates.
+Current main already includes the focused category/navigation/footer/CI work. Begin with the approved local database/server foundation (DB-1, DB-2), then auth/session/RBAC/ownership → taxonomy/product/variant/offer/media → seller/shop/verification → listing/inventory ledger → deterministic search → AI validated intent → customer account/cart → checkout/order/payment/webhook. Browser/visual review remains pending but does not block backend foundation. Admin workflows are implemented alongside their domain services. Wallet, ads, integrations, B2B and market activation remain behind accounting/legal/provider gates.
 
 
 ## Section 47 dependency and phase sequencing
