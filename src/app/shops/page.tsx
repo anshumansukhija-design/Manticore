@@ -40,21 +40,21 @@ export default async function ShopsPage({
       <div className="section-heading">
         <div>
           <span className="section-kicker">SHOP DIRECTORY</span>
-          <h1>Explore all demo shops</h1>
+          <h2>Explore all demo shops</h2>
           <p className="section-description">Search every synthetic shop in the current test catalogue. These are fictional storefronts, not verified businesses.</p>
         </div>
         <span className="demo-status">{demoShops.length} FICTIONAL SHOPS</span>
       </div>
 
-      <form className="directory-search" action="/shops" role="search">
-        <label htmlFor="shop-directory-query">Search shop or seller</label>
+      <form className="mb-6 rounded-lg border border-[#e8e6df] bg-white p-4" action="/shops" role="search">
+        <label className="mb-2 block text-sm font-semibold text-[#20251f]" htmlFor="shop-directory-query">Search shop or seller</label>
         <div>
           <input id="shop-directory-query" name="q" defaultValue={query} placeholder="Try Test Shop 12 or Synthetic Seller 03" />
           <button type="submit">Search shops</button>
         </div>
       </form>
 
-      <p className="directory-results" aria-live="polite">
+      <p className="mb-5 text-xs text-[#72766e]" aria-live="polite">
         {filteredShops.length} shops found{query ? " for “" + query + "”" : ""} · Page {currentPage} of {pageCount}
       </p>
 
@@ -84,9 +84,9 @@ export default async function ShopsPage({
       )}
 
       {pageCount > 1 && (
-        <nav className="directory-pagination" aria-label="Shop directory pages">
+        <nav className="mt-8 flex items-center justify-between gap-4 text-sm" aria-label="Shop directory pages">
           {currentPage > 1 && <Link href={pageHref(query, currentPage - 1)}>← Previous</Link>}
-          <span>Page {currentPage} / {pageCount}</span>
+          <span className="text-[#72766e]">Page {currentPage} / {pageCount}</span>
           {currentPage < pageCount && <Link href={pageHref(query, currentPage + 1)}>Next →</Link>}
         </nav>
       )}
