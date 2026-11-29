@@ -128,3 +128,8 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2, 10–17.
 ## Section 45 security review additions
 
 Before implementing Section 45 capabilities, include threat/risk review for product merge/recall traceability; price and quote tampering; fraud/risk case access; B2B organization/negotiated-price isolation; support-agent privilege boundaries; malicious bulk files and export/formula injection; environment/feature-flag and release controls; API credential scopes/rotation and webhook replay; backup/restore access and encryption; analytics/event PII leakage; seller offboarding/access revocation; and operational runbook/incident permissions. All high-risk actions require least privilege, validation, audit and safe recovery. Requirements only; no controls are claimed implemented.
+
+
+
+## Section 46 security acceptance additions
+Verify: menu visibility is not authorization; every server action checks role, scope and ownership; admin step-up/MFA and immutable reasoned audit for sensitive actions; protected KYC/media storage and upload quarantine; PII masking and controlled exports; seller and customer tenant isolation; seller cannot mark payments paid or alter balances; server-calculated pricing and verified provider payment; signed/idempotent webhooks; risk-case evidence access; ad labeling and organic ranking separation; OAuth least privilege/consent-aware tracking/credential rotation; no arbitrary CSS/JS configuration; typed secret-safe config; safe bulk file validation/formula-injection protection; localized privacy/retention and account deletion; private cache isolation; wallet double-entry/dual approval and legal gates. These are future acceptance controls, not claims of current coverage.
