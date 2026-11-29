@@ -17,16 +17,16 @@ function firstValue(params: SearchParams, key: string): string {
 
 const sortOptions = ["featured", "price-low", "price-high", "name", "newest"] as const;
 
-function pageHref(
+function brandPageHref(
   brandSlug: string,
-  query: string,
   category: string | undefined,
+  query: string,
   sort: (typeof sortOptions)[number],
-  page: number,
+  page = 1,
 ): string {
   const params = new URLSearchParams();
-  if (query) params.set("q", query);
   if (category) params.set("category", category);
+  if (query) params.set("q", query);
   if (sort !== "featured") params.set("sort", sort);
   if (page > 1) params.set("page", String(page));
   const suffix = params.toString();
@@ -48,8 +48,8 @@ export default async function BrandProductsPage({
   if (!brand) notFound();
 
   const brandListings = publishedDemoListings.filter((listing) => listing.brandSlug === brand.slug);
-  const brandCategories = demoCategories.filter((category) =>
-    brandListings.some((listing) => listing.categorySlug === category.slug),
+  const brandCategories = demoCategories.filter((item) =>
+    brandListings.some((listing) => listing.categorySlug === item.slug),
   );
   const rawCategory = firstValue(queryParams, "category");
   const category = brandCategories.find((item) => item.slug === rawCategory);
@@ -74,81 +74,116 @@ export default async function BrandProductsPage({
   const lastResult = Math.min(page * pageSize, results.length);
 
   return (
-    <main className="section container brand-product-page">
-      <nav aria-label="Breadcrumb" className="section-description brand-product-breadcrumb">
-        <Link href="/">Home</Link><span aria-hidden="true">/</span>
-        <Link href={category ? "/brands?category=" + encodeURIComponent(category.slug) : "/brands"}>Brands</Link>
-        <span aria-hidden="true">/</span><span>{brand.name}</span>
-      </nav>
+    <main className="category-browser-page brand-product-catalogue-page">
+      <div className="category-browser-shell">
+        <aside className="category-browser-sidebar" aria-label={"Browse " + brand.name + " product categories"}>
+          <div className="category-browser-sidebar-heading">
+            <span className="section-kicker">BRAND CATALOGUE</span>
+            <h2>{brand.name}</h2>
+          </div>
+          <nav className="category-browser-list" aria-label="Brand product categories">
+            <Link
+              className={"category-browser-nav-item" + (!category ? " is-active" : "")}
+              href={brandPageHref(brand.slug, undefined, "", "featured")}
+              aria-current={!category ? "page" : undefined}
+            >
+              <span className="category-browser-nav-mark mark-tone-0" aria-hidden="true">▦</span>
+              <span className="category-browser-nav-name">All products</span>
+            </Link>
+            {brandCategories.map((item, index) => {
+              const active = item.slug === category?.slug;
+              return (
+                <Link
+                  className={"category-browser-nav-item" + (active ? " is-active" : "")}
+                  href={brandPageHref(brand.slug, item.slug, "", "featured")}
+                  key={item.slug}
+                  aria-current={active ? "page" : undefined}
+                >
+                  <span className={"category-browser-nav-mark mark-tone-" + ((index + 1) % 6)} aria-hidden="true">
+                    {item.name.slice(0, 1).toUpperCase()}
+                  </span>
+                  <span className="category-browser-nav-name">{item.name}</span>
+                </Link>
+              );
+            })}
+          </nav>
+          <p className="category-browser-sidebar-note">{brandCategories.length} categories · demo listings</p>
+        </aside>
 
-      <header className="section-heading brand-product-heading">
-        <div>
-          <span className="section-kicker">BRAND PRODUCT CATALOGUE</span>
-          <h1 className="mt-2 font-serif text-4xl font-normal tracking-tight sm:text-5xl">{brand.name}</h1>
-          <p className="section-description max-w-3xl">
-            Browse published demo products from this brand. Choose a product category, search within the brand, or sort the results.
-          </p>
-        </div>
-        <Link href={category ? "/brands?category=" + encodeURIComponent(category.slug) : "/brands"} className="brand-back-link">
-          <span aria-hidden="true">←</span> Back to brands
-        </Link>
-      </header>
+        <section className="category-browser-content" aria-labelledby="brand-products-title">
+          <nav className="category-browser-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span>
+            <Link href="/brands">Brands</Link>
+            {category && <><span aria-hidden="true">/</span><Link href={"/brands?category=" + encodeURIComponent(category.slug)}>{category.name}</Link></>}
+            <span aria-hidden="true">/</span><span aria-current="page">{brand.name}</span>
+          </nav>
 
-      <aside className="brand-product-demo-note" role="note">
-        <strong>Demo catalogue only.</strong> Brand and product records, prices and stock are synthetic test data, not live offers.
-      </aside>
+          <header className="category-browser-heading">
+            <div>
+              <span className="section-kicker">BRAND PRODUCT CATALOGUE</span>
+              <h1 id="brand-products-title">{brand.name}</h1>
+              <p>{category ? "Browse " + category.name + " products from this brand." : "Browse products from this brand. Use the category list to narrow your results."}</p>
+            </div>
+            <span className="category-browser-demo-tag">SYNTHETIC DEMO</span>
+          </header>
 
-      <form action={"/brands/" + encodeURIComponent(brand.slug)} method="get" className="brand-products-toolbar">
-        <label className="brand-products-search">
-          <span className="sr-only">Search products from {brand.name}</span>
-          <input type="search" name="q" defaultValue={query} placeholder={"Search " + brand.name + " products"} />
-          <button type="submit" aria-label="Search brand products" title="Search brand products">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.6" />
-              <path d="m16 16 4.2 4.2" />
-            </svg>
-          </button>
-        </label>
-        <label className="brand-products-field">
-          <span className="sr-only">Product category</span>
-          <select name="category" defaultValue={category?.slug ?? ""}>
-            <option value="">All brand categories</option>
-            {brandCategories.map((item) => <option value={item.slug} key={item.slug}>{item.name}</option>)}
-          </select>
-        </label>
-        <label className="brand-products-field">
-          <span className="sr-only">Sort brand products</span>
-          <select name="sort" defaultValue={sort}>
-            <option value="featured">Default demo order</option>
-            <option value="price-low">Price: low to high</option>
-            <option value="price-high">Price: high to low</option>
-            <option value="name">Name: A to Z</option>
-            <option value="newest">Newest demo records</option>
-          </select>
-        </label>
-      </form>
+          <div className="category-browser-grid-heading brand-product-results-heading">
+            <div>
+              <h2>{category?.name ?? "All brand products"}</h2>
+              <p>Showing {firstResult.toLocaleString("en-IN")}–{lastResult.toLocaleString("en-IN")} of {results.length.toLocaleString("en-IN")} matching demo products</p>
+            </div>
+          </div>
 
-      <div className="brand-products-result-count" aria-live="polite">
-        Showing {firstResult.toLocaleString("en-IN")}–{lastResult.toLocaleString("en-IN")} of {results.length.toLocaleString("en-IN")} matching demo products
+          <form action={"/brands/" + encodeURIComponent(brand.slug)} method="get" className="brand-catalogue-toolbar">
+            <label className="brand-catalogue-search">
+              <span className="sr-only">Search products from {brand.name}</span>
+              <input type="search" name="q" defaultValue={query} placeholder={"Search " + brand.name + " products"} />
+              <button type="submit" aria-label="Search products" title="Search products">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" /><path d="m16 16 4.2 4.2" /></svg>
+              </button>
+            </label>
+            <label className="brand-catalogue-select">
+              <span className="sr-only">Product category</span>
+              <select name="category" defaultValue={category?.slug ?? ""}>
+                <option value="">All brand categories</option>
+                {brandCategories.map((item) => <option value={item.slug} key={item.slug}>{item.name}</option>)}
+              </select>
+            </label>
+            <label className="brand-catalogue-select">
+              <span className="sr-only">Sort products</span>
+              <select name="sort" defaultValue={sort}>
+                <option value="featured">Default demo order</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="name">Name: A to Z</option>
+                <option value="newest">Newest demo records</option>
+              </select>
+            </label>
+          </form>
+
+          {pageResults.length ? (
+            <div className="product-grid brand-products-grid">
+              {pageResults.map((product) => <ProductCard product={product} key={product.id} />)}
+            </div>
+          ) : (
+            <p className="category-browser-footer-note" role="status">
+              No products match this brand and filter. Try another search or choose all brand categories.
+            </p>
+          )}
+
+          {pageCount > 1 && (
+            <nav className="brand-products-pagination" aria-label="Brand product pages">
+              {page > 1 && <Link href={brandPageHref(brand.slug, category?.slug, query, sort, page - 1)}>Previous</Link>}
+              <span>Page {page} of {pageCount}</span>
+              {page < pageCount && <Link href={brandPageHref(brand.slug, category?.slug, query, sort, page + 1)}>Next</Link>}
+            </nav>
+          )}
+
+          <div className="category-browser-footer-note">
+            <strong>Demo catalogue.</strong> Brand, product, price and stock records are synthetic test data, not live offers.
+          </div>
+        </section>
       </div>
-
-      {pageResults.length ? (
-        <div className="product-grid brand-products-grid">
-          {pageResults.map((product) => <ProductCard product={product} key={product.id} />)}
-        </div>
-      ) : (
-        <p className="brand-directory-empty" role="status">
-          No products match the selected search and category for this brand. Try another term or choose all brand categories.
-        </p>
-      )}
-
-      {pageCount > 1 && (
-        <nav className="brand-products-pagination" aria-label="Brand product pages">
-          {page > 1 && <Link href={pageHref(brand.slug, query, category?.slug, sort, page - 1)}>Previous</Link>}
-          <span>Page {page} of {pageCount}</span>
-          {page < pageCount && <Link href={pageHref(brand.slug, query, category?.slug, sort, page + 1)}>Next</Link>}
-        </nav>
-      )}
     </main>
   );
 }
