@@ -359,3 +359,19 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [ ] Event taxonomy has owner/version/schema/purpose/consent/dedup/retention/lineage; analytics reconcile to authoritative sources and respect consent withdrawal.
 - [ ] Pilot evidence package links approved market/entity decisions, Section 47.9 scope, disabled paths, provider/legal/accounting approvals, critical journeys, all applicable 17 gates, security/privacy/accessibility/performance, restore/migration recovery, runbooks, monitoring, finance close and named go/no-go/stop/exit owners.
 - [ ] All items above remain unchecked until tests and evidence are recorded; requirements or a successful CI run do not satisfy feature acceptance.
+
+
+
+## Section 71 dynamic storefront acceptance — pending implementation evidence
+
+- [ ] All 30 owner features are traceable to STOREFRONT-01…06 and STOREFRONT-ADMIN-01; feature status is not promoted by requirements or documentation.
+- [ ] Storefront Experience Manager uses server-side Admin RBAC, persistent versioned config, draft/preview/validate/publish/schedule/rollback, audit and cache invalidation.
+- [ ] Each homepage placement can be configured independently; Categories and Browse by brands have separate settings and preserve their established buyer journeys.
+- [ ] Feature flags are server-enforced and scoped; invalid, stale, empty or unavailable sources fail safely; disabling a feature does not break in-flight orders/payments/refunds/support.
+- [ ] Geo/PIN, currency, delivery, stock and weather features use approved market/provider data and consent/location policy; manual/default fallback works.
+- [ ] Search, personalization, recommendations, recently viewed, buy-again and abandoned-cart behavior are tested for listing eligibility, account isolation, consent, retention and non-personalized fallback.
+- [ ] Best-seller/trending/new-arrival/back-in-stock/low-stock/price-drop feeds use authoritative, deduplicated data and defined windows; no fake sales, popularity, scarcity, stock or discount claims.
+- [ ] Flash deals, popups, bundles and tiered discounts use server-authoritative price/stock/eligibility, honest expiry, accessible controls and abuse safeguards.
+- [ ] Purchase ticker and verified reviews use genuine provenance and privacy-safe aggregation; UGC has rights, consent, moderation and removal; editorial feed contains approved published content.
+- [ ] Scheduling/time zones, audience/market boundaries, accessibility, privacy/security, event deduplication, audit and fallback behavior are tested for every activated feature.
+- [ ] Section 71 requirements remain target-only until exact manifest paths, implementation, tests and reproducible evidence are recorded.
