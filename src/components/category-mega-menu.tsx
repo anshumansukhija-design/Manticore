@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { demoCategories } from "@/lib/sample-products";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { CategoryNavigationNode } from "@/lib/server/services/category-page-data";
@@ -9,6 +8,7 @@ import type { CategoryNavigationNode } from "@/lib/server/services/category-page
 type CategoryMegaMenuProps = {
   tree: CategoryNavigationNode[];
   source: "local-database" | "synthetic";
+  productTypes: { categorySlug: string; items: string[] }[];
   onClose: (restoreFocus?: boolean) => void;
 };
 
@@ -16,14 +16,14 @@ function categoryHref(slug: string): string {
   return "/categories?category=" + encodeURIComponent(slug);
 }
 
-export function CategoryMegaMenu({ tree, source, onClose }: CategoryMegaMenuProps) {
+export function CategoryMegaMenu({ tree, source, productTypes, onClose }: CategoryMegaMenuProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const rootRailRef = useRef<HTMLDivElement>(null);
   const [selectedRootSlug, setSelectedRootSlug] = useState(tree[0]?.slug ?? "");
   const [selectedPath, setSelectedPath] = useState<CategoryNavigationNode[]>(tree[0] ? [tree[0]] : []);
   const selectedNode = selectedPath[selectedPath.length - 1];
   const childNodes = selectedNode?.children ?? [];
-  const demoProductTypes = demoCategories.find((category) => category.slug === selectedNode?.slug)?.items ?? [];
+  const demoProductTypes = productTypes.find((category) => category.categorySlug === selectedNode?.slug)?.items ?? [];
   const showDemoProductTypes = childNodes.length === 0 && demoProductTypes.length > 0;
   const familyHref = selectedRootSlug ? categoryHref(selectedRootSlug) : "/categories";
   const selectedHref = selectedNode?.slug ? categoryHref(selectedNode.slug) : "/categories";
