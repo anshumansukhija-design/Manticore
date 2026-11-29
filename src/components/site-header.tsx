@@ -15,11 +15,7 @@ const suggestionTypeLabels: Record<SearchSuggestion["type"], string> = {
   brand: "Brand",
 };
 
-export function SiteHeader({
-  categoryRoots,
-}: {
-  categoryRoots: Array<{ name: string; slug: string }>;
-}) {
+export function SiteHeader() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -261,26 +257,6 @@ export function SiteHeader({
           </button>
         </div>
       </div>
-
-      <nav className="category-family-row" aria-label="Browse category families">
-        <div className="container category-family-scroll">
-          {getNavigationItems("header-category-row").map((item) => (
-            <Link className="category-family-all" href={item.destination} key={item.id}>
-              {item.label}
-            </Link>
-          ))}
-          {categoryRoots.map((category) => (
-            <Link
-              className="category-family-chip"
-              href={"/categories?category=" + encodeURIComponent(category.slug)}
-              key={category.slug}
-            >
-              {category.name}
-            </Link>
-          ))}
-        </div>
-      </nav>
-
 
     </header>
       <nav className="mobile-bottom-nav" aria-label="Quick navigation">
