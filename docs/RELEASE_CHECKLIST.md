@@ -46,3 +46,11 @@ Before pilot/production:
 - [ ] No Section 46 capability is represented as live merely because it is specified or linked in documentation.
 - [ ] Applicable mandatory QA/security gates have actual recorded evidence; unresolved gates block pilot/market activation.
 - [ ] Legal, tax, payment-provider, shipping, privacy and market approvals are recorded for the exact launch market.
+
+
+
+## Current focused branch gate
+- [ ] Focused branch CI runs npm ci, lint, typecheck and production build successfully.
+- [ ] Category route/header links and footer destination audit are browser-tested at mobile/tablet/desktop.
+- [ ] No dead links or placeholder routes are introduced.
+- [ ] Update manifest/master state/batch log with observed results before merge; older CI runs are not evidence for this branch.
