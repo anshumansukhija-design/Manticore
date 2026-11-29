@@ -132,3 +132,12 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 - GitHub Actions run `46250986602`: install, lint, typecheck and build all succeeded. Build output includes `/products` and `/products/[slug]`.
 - Dataset self-checks are included in the module and the successful CI build completed without throwing.
 - Browser-level checks in the owner's Codespace remain pending; CI does not prove every user interaction works in a real browser.
+
+## UX-2 — Complete synthetic shop directory (owner-authorized 2026-11-29)
+| Exact path | Purpose | Status |
+|---|---|---|
+| src/app/shops/page.tsx | Search all 45 synthetic shops by shop/seller, paginate 15 per page, show listing counts, empty state and filtered catalogue links | complete; CI pending |
+| src/components/site-header.tsx | Route Shops navigation to /shops | complete; CI pending |
+| src/app/page.tsx | Add a visible Browse all shops link from homepage shop discovery | complete; CI pending |
+
+Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data.
