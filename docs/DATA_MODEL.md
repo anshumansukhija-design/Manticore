@@ -149,3 +149,11 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the domain acceptance index when turn
 - Customer document grants, saved address/preferences, RMA/replacement/dispute, channel/purpose notification consent and quiet-hour settings.
 - Conditional delivery actor/zone/assignment/POD/event-source/ETA freshness models.
 All financial values use approved decimal-safe minor-unit/currency representation; all sensitive evidence and private documents require ownership/access controls.
+
+
+## Section 47.11 data-model candidates (design only)
+- Market/lane screening decision: subject/transaction scope, source/provider and version, screened-at time, outcome, reviewer, appeal/recheck evidence; store only necessary data and protect risk signals.
+- Product safety evidence: certificate type/issuer/market/validity, warnings, lot/batch/serial and recall case/affected orders/acknowledgements.
+- Consumer disclosure/policy version: seller identity/platform role, seller/shipper/tax responsibility, sponsored-placement disclosure, total-price components, rights/complaint channel and effective market/date.
+- Chargeback case: provider reason code/deadline, evidence references, submission receipt/outcome, linked order/payment/refund/ledger and approved seller reserve decision.
+- Seller liability/insurance and statutory report/filing: market, registration/coverage, validity, report period, version, submission/correction evidence and retention policy.
