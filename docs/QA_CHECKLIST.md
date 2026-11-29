@@ -172,11 +172,11 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 
 
 ## Full repository audit — current focused branch
-- [ ] CI: npm ci, lint, typecheck and production build for focused branch.
+- [x] CI: npm ci, lint, typecheck and production build passed for focused branch in run 46261312912 (commit 06334386d2e0f0a6c367d170fe7c43cb4b8c4196).
 - [ ] /categories renders all 30 fixture categories; invalid category slug safely falls back.
 - [ ] Category rail updates URL/active state; product-type links apply category + query to /products.
 - [ ] Header Categories resolves to /categories; mobile menu opens/closes and closes on navigation.
 - [ ] Footer has no clickable destination for absent seller/help/contact/shipping/privacy/terms routes; limitations are plain text.
 - [ ] Browser test category selection, zero-result query, keyboard focus, mobile/tablet/desktop and no horizontal overflow.
 - [ ] CI uses committed lockfile with npm ci; no lockfile drift.
-- [ ] Do not mark passed until actual CI/browser evidence is recorded; main remains unchanged until merge.
+- [ ] Browser acceptance remains pending; CI does not prove category navigation/visual behavior. Main remains unchanged until merge.
