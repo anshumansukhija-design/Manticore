@@ -86,7 +86,7 @@ export default async function BrandsPage({
             <div>
               <span className="section-kicker">EXPLORE BRANDS</span>
               <h1 id="brand-category-title">{category?.name ?? "Browse brands"}</h1>
-              <p>Find brands connected to products in this category, then open a brand's own product catalogue.</p>
+              <p>Find brands connected to products in this category, then open a brand&apos;s own product catalogue.</p>
             </div>
             <span className="category-browser-demo-tag">SYNTHETIC DEMO</span>
           </header>
