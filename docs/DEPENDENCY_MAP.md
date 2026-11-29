@@ -35,7 +35,7 @@ This map defines logical build order. `docs/PROJECT_MANIFEST.md` remains the exa
 ## Required batch planning
 Before each batch list exact paths, acceptance criteria, dependencies/imports, new dependencies, affected routes, tests and owner decision (if any). If a dependency or decision is missing, update the manifest and stop. Batch size remains 1–3 code files.## Additional dependency groups from owner supplement
 
-The full target module/route dependency map is in `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 4–16. Keep these dependency chains explicit:
+The full target module/route dependency map is in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 4–16. Keep these dependency chains explicit:
 - taxonomy schema/attribute definitions → category admin/service → category navigation/listing forms → category search filters → homepage category sections;
 - seller/shop/brand/business identity + approval/visibility → complete directory/search → shop storefront → featured-shop homepage selection;
 - homepage/menu/theme configuration schemas + permissions + preview/publish/versioning → admin experience manager → public rendering;
