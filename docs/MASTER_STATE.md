@@ -81,3 +81,7 @@ Section 47.11 adds export/sanctions screening, product safety certification and 
 
 
 Section 47.11 additionally requires export/sanctions and restricted-goods screening, product safety certificates and lot/recall traceability, marketplace consumer disclosures, chargeback representment and seller liability/statutory reporting. All are legal/market/provider gated requirements; not implemented in the demo.
+
+
+## Section 48 — newly registered owner requirements (2026-11-29)
+Section 48 of `WEBSITE_REQUIREMENTS_AND_PROCESS.md` adds cross-border exporter/remittance records and order-level seller/MoR responsibility; lane/category shipping eligibility; new-seller payout reserves and dispute holds; seller vacation mode; safe bulk imports and stale-price/stock concurrency; guest-cart merge/session security; promotion/partial-refund allocation; consented wishlist alerts; package-level split shipment; address/damage/RTO and seller-vs-platform shipping; scoped/masked support access; anti-abuse/AI quotas; and migration rollback/forward-recovery plans. These are requirements, not implemented capabilities. No application paths or live services were changed. Phase 1 must constrain unsupported workflows and pass the approved acceptance gates before launch.
