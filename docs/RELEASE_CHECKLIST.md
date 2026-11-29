@@ -27,3 +27,15 @@ A completed checklist is evidence-based. A successful local build is not a produ
 
 ## International expansion
 Do not treat an India pilot as international readiness. Review each target country for currencies, tax/VAT, shipping/returns, seller verification, payment support, privacy, consumer law, localization and support coverage.
+## Additional launch readiness gates
+
+Before pilot/production:
+- [ ] Execute applicable 16 mandatory marketplace QA gates (owner requirements supplement Section 17).
+- [ ] Verify complete category and public shop discovery; category reference layout has responsive/accessibility review.
+- [ ] Homepage/menu/theme content has valid destinations, preview/publish/rollback and role permissions.
+- [ ] Payment provider sandbox, signed webhook, reconciliation, refund and payout workflows tested before any live activation.
+- [ ] Advertising labels, billing, budgets, attribution and organic ranking separation tested before ads launch.
+- [ ] Google/Meta/other integrations have official authorization, least-privilege scopes, consent/privacy review, secret rotation and health monitoring.
+- [ ] Each market passes country-specific tax/VAT/GST, payment, currency, shipping/returns, seller KYC, restricted products, privacy/consumer-law and support checks.
+- [ ] Backup/restore, monitoring, alerting, accessibility, performance and incident response are exercised.
+- [ ] Pilot sellers and limited rollout approved; do not claim international availability until markets are operationally activated.
