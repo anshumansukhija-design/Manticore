@@ -566,3 +566,26 @@ SHOP-DISCOVERY-4 verification: final code head `70cb2bac3dbb1b84b42cf9fba9472936
 
 
 NAV-2 category-chip self-review correction: root category chips initially linked directly to catalogue results, which would bypass child navigation for families with descendants. Changed them to the category browser URL with the selected category query parameter so families drill into their children and leaf categories show product types/listings. Commit e4785c174c13019f0d82f80a4043237947be8b7e. CI and browser acceptance remain pending.
+
+
+## SHOP-DISCOVERY-5 — public synthetic shop profiles (2026-11-30)
+
+### Scope
+- Added `src/lib/server/services/shop-profile-data.ts`: server-only mock service; Zod-validated shop slug; deterministic fixture lookup; published-only listings; category focus and brand associations derived from the shop's listings.
+- Added `src/app/shops/[slug]/page.tsx`: dedicated profile route with breadcrumb, seller/shop identity, demo location/address, description, category and brand filters, published listing catalogue and URL pagination.
+- Updated `src/app/shops/page.tsx`: compact shop directory cards now link to their profile and preserve address/seller/location/focus/count details.
+- Added `src/lib/server/services/shop-profile-data.test.ts` and included it in the existing `test:models` script in `package.json`.
+- Updated `src/app/page.tsx`: homepage shop cards now link to profiles and outdated “profile not implemented” copy was corrected.
+- Updated `src/app/products/[slug]/page.tsx`: shop name links to profile; product detail shows the fictional shop location and address.
+
+### Self-review findings and fixes
+- Found an over-escaped slug regex after the first test run. CI run 46299099725 failed at the expected known-shop lookup. Replaced the regex with the unambiguous `[0-9]{2}` digit class in commit 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450.
+- The profile uses only existing fixture fields. No phone, hours, policies, offers, verification, ratings, or contact/follow/cart actions were invented. Draft/suspended listings are filtered out. Invalid/unknown slug uses the proper not-found route.
+- All shop addresses remain visibly fictional; the page warns they are not real business or delivery addresses. Directory cards stay compact and do not repeat the long generic description.
+
+### Verification
+- CI run 46298982026 passed for the initial profile route commit only.
+- CI run 46299099725 failed due to the slug validation defect above; this is recorded rather than hidden.
+- Latest final code CI run 46299206198 was in progress when this entry was written. Lint/test/typecheck/build are not yet claimed as passing for the final code.
+- Owner Codespace visual checks at 320, 375, 414, 768, 1024, 1280, 1440 and 1920px, keyboard flow and screen-reader checks remain pending.
+- Code commits include service 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450, profile route 3bdea2714820baf2795a2c322a976a504e4911f5, directory link d3c346cbcd3046b6ad0902fabf9c5ea42b162325, homepage link 8678b4bbf328a5eb5faae8b421bff2faaa89e6d4 and product detail 4520db4a96611401d21014bc65845e086964af44. Test and package commits are 6f749975088750ac4499189fdfc2392d9e6c5e86, c83be9fd1aa721f03af3c66fdabda650753951d3 and 1faef55cd1589860b34ccec01732b8e1085833a6.
