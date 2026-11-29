@@ -382,3 +382,7 @@ GitHub Actions run 46299760133 passed on category pagination commit 6bad62ecc95d
 - Header search now fetches suggestions with a short debounce, shows loading skeleton/empty/error states, and supports arrow-key selection, Enter navigation and Escape dismissal. Search submit remains a safe fallback to the existing catalogue route.
 - Suggestion result details do not display full fictional shop addresses; the shop profile is the destination for full demo address information.
 - Service test run 46300196668 passed. Early header commits had lint/JSX failures and were corrected; current code head 50e6bbbd7e11587f2ff24093bad306aa71d9586d is under CI run 46300450685. Do not claim the header batch verified until it passes.
+
+
+### SEARCH-UX-1 final CI result (2026-11-30)
+GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad306aa71d9586d. Confirmed successful steps: install, lint, model tests (including the new search-suggestion tests), MongoDB integration, typecheck and build. Search suggestions are CI-verified; owner-side visual/responsive and keyboard/screen-reader checks remain pending.
