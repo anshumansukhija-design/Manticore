@@ -86,7 +86,7 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-DRAW-009", surface: "mobile-drawer", order: 9, label: "Orders", type: "internal", destination: "/account/orders", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-DRAW-010", surface: "mobile-drawer", order: 10, label: "Cart", type: "internal", destination: "/cart", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-DRAW-011", surface: "mobile-drawer", order: 11, label: "Help", type: "internal", destination: "/help", visibility: anyUser, enabled: true, implemented: false },
-  { id: "EXP-DRAW-012", surface: "mobile-drawer", order: 12, label: "Market / delivery location", type: "action", destination: "openMarketSelector", visibility: { ...anyUser, conditions: ["market.enabled"] }, enabled: true, implemented: false },
+  { id: "EXP-DRAW-012", surface: "mobile-drawer", order: 12, label: "Market / delivery location", type: "action", destination: "openMarketSelector", visibility: anyUser, enabled: true, implemented: false },
 
   { id: "EXP-FTR-001", surface: "footer-discovery", order: 1, label: "Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-FTR-002", surface: "footer-discovery", order: 2, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
