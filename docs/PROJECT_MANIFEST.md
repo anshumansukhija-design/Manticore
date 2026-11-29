@@ -31,6 +31,7 @@ Existing-path inventory was checked against the recursive `main` tree on 2026-11
 | docs/PROJECT_SPEC.md | product requirements | updated to reference operating blueprint |
 | docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md | product, navigation, homepage, taxonomy, shops, admin, integrations, international operations | complete; owner-directed |
 | docs/PROJECT_MANIFEST.md | exact path and batch authority | active |
+| docs/BUILD_START_CHECKLIST.md | verified local setup and next batch guide | current build-start guide |
 | docs/MASTER_STATE.md | verified state and next action | reconciled |
 | docs/ARCHITECTURE.md | technical boundaries | updated |
 | docs/ARCHITECTURE_DECISIONS.md | accepted/proposed decisions | updated with homepage/admin/market decisions |
@@ -254,7 +255,7 @@ This is the latest reconciliation record and supersedes earlier statements in th
 - The category-browser route and responsive styles are present on `main` following focused merge commit `464b365e87e4869ab3fb7aac8b87fa3064b19ec5`; CI run `46261452354` passed install, lint, typecheck and build. Browser/visual acceptance remains pending.
 - Canonical owner requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66. Current-domain closure audit Section 66 is requirements/governance only; it does not approve application paths.
 - Traceability ledger now covers Sections 50–66 and records those capabilities as specified/not implemented unless later code/test evidence exists. Final traceability sync commit: `e0df5dba72c27e949edb92d331df2822925b4bc9`.
-- No new application-code paths, database migrations, dependencies, providers, credentials, live-money actions or market activation are approved by the latest requirements/traceability updates.
+- The requirements/traceability updates did not authorize live-money or market activation. The current owner instruction separately authorizes the exact DB-1/DB-2 foundation paths listed above; no other application paths are implicitly approved.
 - Before the next code batch, reconcile the exact next 1–3 manifest-approved paths, dependencies, acceptance tests, rollback and current branch/CI; update statuses only from observed repository/test evidence.
 
 
@@ -271,14 +272,14 @@ This section supersedes earlier manifest statements that said no next batch was 
 ### DEV-ENV-1 — local development bootstrap (owner-authorized)
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `.nvmrc` | Pin the supported development Node.js major to Node 24 LTS | Codespaces and CI use the same major; Node 24 is an LTS release | approved |
-| `.env.example` | Document local-only MongoDB connection and container variables without secrets | Copyable; no production credentials; `.env` remains ignored | approved |
-| `compose.yaml` | Reproducible local MongoDB 8.0 service | localhost-only port binding, healthcheck, persistent named volume, clearly development-only credentials | approved |
+| `.nvmrc` | Pin the supported development Node.js major to Node 24 LTS | Codespaces and CI use the same major; Node 24 is an LTS release | complete |
+| `.env.example` | Document local-only MongoDB connection and container variables without secrets | Copyable; no production credentials; `.env` remains ignored | complete |
+| `compose.yaml` | Reproducible local MongoDB 8.0 service | localhost-only port binding, healthcheck, persistent named volume, clearly development-only credentials | complete; Compose config verified in CI |
 
 ### CI-ENV-1 — verify the new local environment and runtime
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `.github/workflows/ci.yml` | Use `.nvmrc` and validate Compose configuration before existing install/lint/typecheck/build checks | CI passes on Node 24; `docker compose --env-file .env.example config -q` succeeds | approved |
+| `.github/workflows/ci.yml` | Use `.nvmrc` and validate Compose configuration before existing install/lint/typecheck/build checks | CI run 46275994101 passed on Node 24 and Compose config | verified |
 
 ### DB-1 — first server foundation batch (approved after DEV-ENV-1/CI-ENV-1)
 | Exact path | Purpose | Dependencies | Acceptance | Status |
