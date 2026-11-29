@@ -134,3 +134,18 @@ Before implementation, model or explicitly map: typed/versioned configuration; h
 ## Requirements traceability update — 2026-11-29
 
 Use `docs/REQUIREMENTS_TRACEABILITY.md` as the domain acceptance index when turning conceptual entities into schema/API work. Section 46 remains conceptual and does not authorize migrations. Preserve separate canonical product, variant, seller offer, seller, shop, brand, business profile, order/fulfillment/payment/return/settlement/payout records; use immutable financial snapshots and ledger-derived balances. Add exact schema paths and migration tests to the ledger only after manifest approval.
+
+
+## Section 47 data-model candidates (design only; no migration approval)
+- Market shipping lane/import policy: named Incoterm + version, DDP vs recipient-paid import charges, importer of record, quote mode/source/expiry, customs broker and supported document types.
+- Product/listing customs attributes: HS code with country/version/review state, origin country/evidence, customs description, restricted-market classification; immutable order-line customs snapshots.
+- Cross-border return policy/RMA: return destination/hub, payer, customs workflow, returnless eligibility threshold/policy version, inspection/restock/disposal and carrier event links.
+- Payment method/provider capability + market mandates; country address schema/version and tax-ID type/validation state.
+- Finance period/close, settlement batch, reconciliation match/exception, approval and linked adjustment/reversal.
+- IP claim/brand authorization/evidence/appeal/counter-notice/repeat-infringer decision; recall scope by product/variant/lot and affected-order notification acknowledgements.
+- Support elevation grant: ticket, actor, target, scope, reason, step-up, expiry/revocation and immutable viewed/acted record events.
+- Risk policy/version and abuse counter windows; WAF/rate/bot configuration with bounds and audit.
+- Seller warehouse/location, location stock ledger/reservation/allocation/transfer, carrier label/AWB, pickup manifest, delivery attempt/RTO/damage claim; seller staff role and scoped permission grants.
+- Customer document grants, saved address/preferences, RMA/replacement/dispute, channel/purpose notification consent and quiet-hour settings.
+- Conditional delivery actor/zone/assignment/POD/event-source/ETA freshness models.
+All financial values use approved decimal-safe minor-unit/currency representation; all sensitive evidence and private documents require ownership/access controls.
