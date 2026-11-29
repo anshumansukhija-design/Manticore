@@ -33,4 +33,15 @@ This map defines logical build order. `docs/PROJECT_MANIFEST.md` remains the exa
 - Product, seller offer, shop, brand and business profile remain distinct concepts unless a documented model decision proves otherwise.
 
 ## Required batch planning
-Before each batch list exact paths, acceptance criteria, dependencies/imports, new dependencies, affected routes, tests and owner decision (if any). If a dependency or decision is missing, update the manifest and stop. Batch size remains 1–3 code files.
+Before each batch list exact paths, acceptance criteria, dependencies/imports, new dependencies, affected routes, tests and owner decision (if any). If a dependency or decision is missing, update the manifest and stop. Batch size remains 1–3 code files.## Additional dependency groups from owner supplement
+
+The full target module/route dependency map is in `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 4–16. Keep these dependency chains explicit:
+- taxonomy schema/attribute definitions → category admin/service → category navigation/listing forms → category search filters → homepage category sections;
+- seller/shop/brand/business identity + approval/visibility → complete directory/search → shop storefront → featured-shop homepage selection;
+- homepage/menu/theme configuration schemas + permissions + preview/publish/versioning → admin experience manager → public rendering;
+- integration registry/secrets/consent/audit foundations → provider-specific Google/Meta/payment/shipping/etc adapters;
+- campaign/ad eligibility + placement + budget/billing/attribution → sponsored rendering and reports;
+- market configuration + legal/tax/payment/shipping/seller readiness → market activation gate;
+- auth/RBAC/ownership + audit + validation → all seller/admin/finance/support mutations.
+
+Do not implement downstream UI before its data/service/permission contract exists. The supplied PDF and Markdown differ in stage numbering; use capability dependencies and current manifest statuses.
