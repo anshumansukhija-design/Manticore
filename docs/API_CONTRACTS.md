@@ -142,3 +142,7 @@ Future contracts must define actor, authorization and idempotency for export/rem
 
 ## Section 48 review refinement API contract requirements
 Future quote/checkout/order/payment/refund APIs must return a versioned delivery-term and landed-cost quote snapshot with payer responsibility, currency/FX provenance, expiry and estimate status; reject or require acknowledgement for stale/changed quotes. Payment/order APIs must expose safe pending/confirmed/failed states, accept idempotency keys, deduplicate authenticated provider events and support reconciliation without client-side state mutation. No endpoints are implemented by this requirement.
+
+
+## Sections 65–66 API contract requirements (not endpoint authorization)
+Future contracts must define actor, scope, authorization, idempotency, status/error and audit for complaint intake/copy/status/escalation; notice/report/appeal/recall; market disclosure/profile validation; consent preference and withdrawal; price-history and ranking/sponsored evidence; seller-quality dispute; and messaging/report/block if enabled. Public responses must not expose internal case notes, risk rules, another party's data or sensitive screening results. No route/endpoint path is approved by this note.
