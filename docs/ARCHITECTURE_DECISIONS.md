@@ -39,3 +39,23 @@ This log records decisions and open choices. Update it when a decision changes; 
 - Status: accepted
 - Decision: generate at most 1–3 files per batch, only exact manifest-approved paths; user runs terminal commands and reports actual results.
 - Never mark tests or files verified without evidence.
+
+## ADR-008 — Homepage-led discovery
+- Status: accepted (owner-confirmed 2026-11-29)
+- Decision: the homepage is the primary discovery experience. Do not create redundant top-level Discover or Products pages merely to duplicate homepage product/category grids.
+- Required: complete catalogue and all eligible active shops remain accessible through search and directories; category/shop/product destinations exist when needed for a distinct customer task.
+- Rationale: navigation should represent customer tasks, not page count.
+
+## ADR-009 — Admin as marketplace control center
+- Status: accepted (product direction; implementation staged)
+- Decision: build admin as modular, permission-based operational control over homepage/content, theme, navigation, taxonomy, catalogue, shops/sellers, customers, orders, finance, shipping, promotions, ads, search, integrations, markets, analytics, support, trust/safety and platform health.
+- Constraint: configuration is validated, audited, versioned/rollback-capable where appropriate; high-impact actions require elevated access and explicit confirmation.
+
+## ADR-010 — Separate marketplace identities and offers
+- Status: accepted as modeling requirement; exact schema pending DATA_MODEL review
+- Decision: distinguish seller, shop, business profile, brand, product and seller-specific listing/offer. Do not assume one seller has one shop or a product has only one offer.
+
+## ADR-011 — International markets are operationally gated
+- Status: accepted (product direction)
+- Decision: support localization and market-specific currency, tax, payments, shipping, seller eligibility, product restrictions and policies in the architecture. Activate a market only after its readiness checklist is completed.
+- Constraint: a locale/currency selector alone is not proof of international readiness.
