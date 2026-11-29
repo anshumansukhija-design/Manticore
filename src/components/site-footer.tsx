@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getNavigationItems } from "@/lib/navigation/registry";
 
 export function SiteFooter() {
   return (
@@ -11,9 +12,9 @@ export function SiteFooter() {
         </div>
         <div className="footer-column">
           <h3>Discover</h3>
-          <Link href="/products">Demo catalogue</Link>
-          <Link href="/shops">Demo shops</Link>
-          <Link href="/categories">Categories</Link>
+          {getNavigationItems("footer-discovery").map((item) => (
+            <Link href={item.destination} key={item.id}>{item.label}</Link>
+          ))}
         </div>
         <div className="footer-column">
           <h3>Seller portal</h3>
