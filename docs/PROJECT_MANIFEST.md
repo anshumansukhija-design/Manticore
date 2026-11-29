@@ -788,7 +788,12 @@ The catalogue page currently places the text search field in the same visual gri
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/products/page.tsx` | Separate the catalogue text-search form from the filter form; retain current applied filters when searching and retain query when applying filters; place optional filters in a clearly labeled filter section | Search submits to existing catalogue; filters remain independently applicable; no lost query/filter state; category selector clearly labeled as a filter; no duplicate field names; existing pagination/results/no-results behavior preserved | approved |
-| `src/app/globals.css` | Style distinct catalogue search and filter sections; ensure mobile quick navigation is explicitly fixed to viewport bottom | Search row visually separate; filters grouped under clear heading/optional disclosure; no horizontal overflow; bottom quick-nav remains fixed at bottom on mobile with safe-area padding and sufficient page clearance; existing design/focus/reduced-motion preserved | approved |
+| `src/app/products/page.tsx` | Separate the catalogue text-search form from the filter form; retain current applied filters when searching and retain query when applying filters; place optional filters in a clearly labeled filter section | Search submits to existing catalogue; filters remain independently applicable; no lost query/filter state; category selector clearly labeled as a filter; no duplicate field names; existing pagination/results/no-results behavior preserved | in-progress; CI pending |
+| `src/app/globals.css` | Style distinct catalogue search and filter sections; ensure mobile quick navigation is explicitly fixed to viewport bottom | Search row visually separate; filters grouped under clear heading/optional disclosure; no horizontal overflow; bottom quick-nav remains fixed at bottom on mobile with safe-area padding and sufficient page clearance; existing design/focus/reduced-motion preserved | in-progress; CI pending |
 
 Batch limit: two application files. No new route, search provider, product data source or dependency.
+
+
+### CATALOGUE-UX-1 implementation note
+The catalogue search input is now a separate search form. Its hidden fields preserve currently applied filters. The optional filter panel is a separate disclosure/form and preserves the current query. Category browsing cards remain discovery navigation; the catalogue category selector is explicitly labeled "Category filter" and explains that it narrows catalogue results.
+The mobile quick-nav was moved out of the sticky header because the header's backdrop-filter can establish a containing block for fixed descendants. The nav now sits as a sibling and has explicit viewport-bottom positioning and page clearance. CI is pending; do not mark these paths verified until full workflow passes.
