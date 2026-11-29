@@ -19,16 +19,16 @@ This log records decisions and open choices. Update it when a decision changes; 
 - Decision: continue the installed Next.js App Router + TypeScript + Tailwind CSS v4 stack.
 - Reason: already installed and user verified lint, typecheck and production build.
 
-## ADR-004 — MongoDB Atlas with Mongoose
-- Status: proposed; owner approval required before implementation
-- Decision proposal: MongoDB Atlas as managed database and Mongoose as the single data access/model approach.
-- Reason: matches the supplied roadmap and provides managed hosting for initial marketplace data.
-- Before implementation: confirm database account/region, cost tier, connection security, backup policy and environment secret setup. Never place connection strings in Git.
+## ADR-004 — MongoDB with Mongoose for the initial persistence layer
+- Status: accepted as the initial project technology default under the owner's 2026-11-29 instruction to clear prerequisites and lead implementation.
+- Decision: use MongoDB and Mongoose consistently for the first implementation, following the supplied roadmap and existing project specification. Local development uses the repository's MongoDB 8.0 Compose service. Production managed hosting (Atlas or another supported host), account, region, cost tier, backup/restore policy and production connection secret remain owner decisions before deployment.
+- Reason: follows the owner-supplied roadmap and avoids blocking the first server foundation on a provider account. Model relationships, indexes, atomic operations and immutable financial event records explicitly; do not treat document storage as permission to weaken ledger/order invariants.
+- Revisit only if a documented requirement or measured constraint shows this data-access choice cannot satisfy the system; do not mix ORM/ODM approaches casually.
 
-## ADR-005 — Validation with Zod
-- Status: proposed; approve with database/server foundation
-- Decision proposal: Zod for runtime validation of API inputs, AI parser output and environment configuration.
-- Reason: typed validation at trust boundaries.
+## ADR-005 — Zod at runtime trust boundaries
+- Status: accepted for the first server foundation.
+- Decision: use Zod for runtime validation of environment configuration, route/API inputs and AI parser output.
+- Reason: typed validation at trust boundaries; validation must run server-side before domain services.
 
 ## ADR-006 — Authentication and external providers
 - Status: undecided
@@ -70,7 +70,7 @@ This log records decisions and open choices. Update it when a decision changes; 
 
 ## ADR-012 — Requirements ledger is not implementation authority (2026-11-29)
 
-- Decision: `docs/REQUIREMENTS_TRACEABILITY.md` is the cross-domain acceptance/evidence index for Sections 41–46.
+- Decision: `docs/REQUIREMENTS_TRACEABILITY.md` is the cross-domain acceptance/evidence index for Sections 1–66.
 - It does not supersede `PROJECT_MANIFEST.md` exact-path authority, dependency order, architecture decisions, or owner approval gates.
 - Status labels distinguish requirements recorded, demo-only partial behavior, implementation, and evidence-verified behavior.
 - Rationale: prevent a broad requirements inventory from being mistaken for approval to generate a large batch or a claim that production capabilities exist.
@@ -107,3 +107,10 @@ Record market/provider decisions for security testing scope/cadence and remediat
 
 ## Sections 65–66 architecture decision register — no selections made (2026-11-29)
 The requirements audit does not select providers, legal roles, market contacts, NCH API/integration method, screening vendor/source, PWA scope, messaging staffing, complaint SLA beyond applicable law, data retention periods, seller score thresholds or automated risk decisions. Record owner, market, rationale, evidence, cost, migration/rollback and approval before dependent implementation. Statutory/safety applicability cannot be waived by leaving a product preference undecided.
+
+
+## ADR-013 — Reproducible local development environment (2026-11-29)
+- Status: accepted and implemented as repository bootstrap.
+- Decision: pin the development runtime with `.nvmrc` (Node 24 LTS); provide a local MongoDB 8.0 service through `compose.yaml` and a clearly development-only `.env.example`; bind the database port to loopback and persist data in a named volume.
+- CI reads the same runtime pin and validates Compose configuration before npm install/lint/typecheck/build.
+- Security: `.env` is ignored; the example credentials are only for the local container and must never be used in production or committed as real credentials. Production secrets remain in the deployment secret manager.
