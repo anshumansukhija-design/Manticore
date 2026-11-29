@@ -174,3 +174,14 @@ First complete and verify the focused category/navigation/footer/CI branch. Then
 - Authoritative catalogue/search + versioned evaluation set + approved metrics → AI/parser and retrieval regression + index freshness/rebuild/fallback → search release.
 - Accessible shared components + critical journeys + manual audit → remediation/retest → release accessibility evidence.
 - Accountable owners + decision register/runbooks + exact manifest approval → capability activation; missing decision/owner blocks or defers.
+
+
+## Sections 65–66 dependency updates (2026-11-29)
+- Market/entity/legal role and category eligibility profile → grievance/disclosure/privacy/screening controls → market activation gate.
+- Complaint case model + public contact/SLA + assigned grievance owner + external NCH process where applicable → customer complaint journey, Admin queues and release acceptance.
+- Product/offer/seller disclosure schema + price history/ranking/sponsored policy → listing validation, search/category/product/checkout/invoice UI and immutable order display snapshot.
+- Consent-purpose/vendor registry + tag/data-flow inventory → consent UI/state enforcement and privacy audit.
+- Product/lot/order identity + safety report/appeal + seller operations → listing pause/recall and affected-customer notification.
+- Buyer-seller messaging (only if approved) → identity/tenant isolation, moderation, abuse, notifications, retention and staffed support.
+- Approved screening source + category attributes + human review queue → seller/listing/order/lane checks; unknown mandatory data blocks affected activation.
+- Requirements 1–66 + owner decisions + stable IDs + manifest exact paths + acceptance tests → safe next implementation batch; later-stage decisions remain deferred with trigger.
