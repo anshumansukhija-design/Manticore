@@ -92,3 +92,17 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [ ] Individual shop profiles and real business verification remain future work.
 
 - [x] UX-2 homepage displays all 30 synthetic category tiles; CI run `46252224262` passed install, lint, typecheck and build for commit `6539beb8e7a0457a8dd18a856c032790f46945b8`.
+## Additional mandatory marketplace acceptance gates
+
+The complete 16-gate suite from the supplied 18-page engineering playbook is recorded in `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Section 17. Add and execute the relevant gates at the appropriate stages:
+1 tenant isolation; 2 customer privacy isolation; 3 moderation/public visibility; 4 AI schema allowlist; 5 no AI catalogue hallucinations; 6 safe AI fallback/prompt-injection resilience; 7 live DB accuracy; 8 secure uploads; 9 XSS/NoSQL injection; 10 oversell/concurrency; 11 reservation release; 12 webhook idempotency; 13 immutable order snapshots; 14 secret/bundle hygiene; 15 rate limiting/input validation; 16 immutable audit logs and clean lint/typecheck/build.
+
+Additional UX acceptance:
+- All active categories and public shops are reachable beyond homepage featured selections.
+- Category left-rail selection updates the image-led subcategory grid and valid results route.
+- Desktop/mobile, keyboard/focus, screen-reader labels, alt text, empty/loading/error states and route links are checked.
+- Admin homepage/menu/theme drafts preview, validate, publish, version and rollback where applicable.
+- Sponsored content is labeled and does not secretly alter organic ranking.
+- Market cannot activate until its readiness checklist passes.
+
+A build passing is not a browser visual check or production readiness proof.
