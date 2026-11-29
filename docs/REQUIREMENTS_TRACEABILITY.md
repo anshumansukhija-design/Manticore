@@ -442,3 +442,20 @@ The isolated model tests are wired into CI through `.github/workflows/ci.yml`. D
 - Empty or unavailable local category data falls back to synthetic navigation. The page discloses when category names come from local DB; product-type tiles and product listings remain synthetic.
 - Exact paths: `src/lib/server/services/category-page-data.ts`, `src/app/categories/page.tsx`, and the existing `src/lib/server/services/category-service.test.ts`.
 - CAT-01 remains partial. No production/remote database read, public API, category admin, migration, listing seed or live taxonomy publication is implemented. CI run `46293189374` for corrected commit `7cf394e4d9cfbebcea46def5f8a5042d91587e19` passed lint, server-side tests, MongoDB category integration, type-check and production build. Owner-run local seed and browser verification remain outstanding.
+
+
+
+## DYNAMIC-STOREFRONT-REQ-1 — Section 71 feature traceability (2026-11-30)
+All rows below are requirements recorded / implementation not evidenced. Detailed behavior and acceptance criteria are in docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Section 71.
+
+| IDs | Owner feature numbers | Requirement / evidence to collect | Status |
+|---|---:|---|---|
+| STOREFRONT-01 | 1–6 | Geo announcement, predictive search, affinity navigation, live cart/wishlist, account/loyalty, store/delivery estimate; market, session, inventory and serviceability tests | requirements recorded; not implemented |
+| STOREFRONT-02 | 7–11 | Segmented/UTM-matched hero, scheduled carousel, weather/season banner, dynamic category grid; targeting, sanitization, time-zone, provider and fallback tests | requirements recorded; not implemented |
+| STOREFRONT-03 | 12–17 | Recently viewed, recommendations, browsing alternatives, buy again, complementary items, abandoned cart; privacy, order eligibility, consent, leakage and relevance tests | requirements recorded; not implemented |
+| STOREFRONT-04 | 18–23 | Best sellers, trending/wishlist, new arrivals, back in stock, low stock/selling fast, price drop/clearance; reconciled event, inventory, price and anti-fabrication tests | requirements recorded; not implemented |
+| STOREFRONT-05 | 24–26 | Flash deals, spin/offer popup, bundle/tiered discount; server price/stock validation, honest expiry, coupon abuse, accessible interaction and stacking tests | requirements recorded; not implemented |
+| STOREFRONT-06 | 27–30 | Purchase ticker, licensed/moderated UGC, verified reviews, dynamic buying guides; privacy, provenance, rights, moderation and editorial tests | requirements recorded; not implemented |
+| STOREFRONT-ADMIN-01 | All | Secure Admin Experience Manager; independently configurable sections; draft/preview/validate/publish/schedule/rollback; audit/versioning and server-enforced kill switches | requirements recorded; blocked by auth/RBAC/config foundation |
+
+Section 71 requires safe fallback and independently administered configuration for each applicable placement. Feature implementation is gated by Section 47.9, exact manifest paths, dependencies, privacy/legal/provider/accounting decisions and 1–3 code-file batches. CI alone does not satisfy feature acceptance.
