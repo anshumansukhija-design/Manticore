@@ -329,3 +329,14 @@ GitHub Actions run `46296288773` for commit `014ee1da39d8766197a1841f87b5122f6b5
 ## NAV-2 category-chip route correction (2026-11-30)
 
 Self-review found that category-family chips should drill into the category browser rather than bypass child navigation by linking directly to catalogue results. Updated the header chips to use /categories?category={slug}; leaf categories then expose product types and the explicit category-listings link. Code commit e4785c174c13019f0d82f80a4043237947be8b7e. CI and owner browser checks remain pending.
+
+
+## SHOP-DISCOVERY-5 — synthetic shop storefront profiles (2026-11-30)
+
+- Added a mock shop-profile service and route `/shops/[slug]`, using existing deterministic synthetic shop/listing fixtures only.
+- Profiles display the shop name, seller identity, fictional demo location/address, fixture description, categories and brands derived from published listings, and a paginated list of published demo listings.
+- Directory cards now open the profile. Homepage shop discovery cards and product-detail seller links also open the profile; product detail includes the fictional shop location/address.
+- Unknown shop slugs return not-found. Draft and suspended listings are excluded from public profile catalogue. No phone, hours, policies, verification, offers, ratings or contact/follow/cart actions were fabricated or exposed.
+- The shop cards remain compact; long description is not repeated in the directory cards. All addresses are explicitly demo/test and not usable delivery addresses.
+- CI observed: initial shop profile page run 46298982026 passed for that commit; later service-test run 46299099725 failed because the slug validation pattern was over-escaped. Corrected to an explicit digit class in commit 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450. Latest final code CI run 46299206198 is in progress; not yet verified.
+- Owner-side Codespace browser, responsive, keyboard and screen-reader checks remain pending.
