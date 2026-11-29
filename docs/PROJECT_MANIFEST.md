@@ -1244,3 +1244,10 @@ Purpose: provide a compact “Continue shopping” shortcut to the existing brow
 | `src/components/site-header.tsx` | Render an accessible compact “Continue shopping” link and validated history count | Initial count from existing localStorage; same-tab event and cross-tab storage event update count; link targets homepage section; no purchase/cart/account behavior |
 
 One 3-file code batch. No new route, API, database, dependency, provider, account sync, seller/admin access, live catalogue behavior, price/stock mutation or claim of personalized recommendations. Existing Recently viewed records and retention rules remain authoritative.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 — final CI verification (2026-11-30)
+- Code commit: `d16ee81ad446e17f183cb5f67f59de9827fea892`; exact approved paths only: `src/lib/recently-viewed-history.ts`, `src/components/recently-viewed-products.tsx`, and `src/components/site-header.tsx`.
+- GitHub Actions run [46317459112](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317459112) completed successfully on that exact head. The workflow passed install, lint, model tests, MongoDB integration, type-check and production build.
+- Header shortcut/count uses validated browser-local Recently viewed records, updates via same-tab event and cross-tab storage event, and targets the homepage section anchor. Storage write failure does not announce a new persisted count. No cart count, account sync or personalization claim.
+- Static self-review completed. Owner-side browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.

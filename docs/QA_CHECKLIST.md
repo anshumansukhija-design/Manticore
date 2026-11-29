@@ -423,3 +423,11 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - GitHub Actions run [46316898514](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316898514) passed on exact head `303e2c865b44f9855975f5d2eafa20d21eecf253`: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Header count uses validated browser-local wishlist snapshots; same-tab custom event and cross-tab storage event update the count. Invalid event payloads fall back to storage; homepage anchor scrolls after hydration. No fake cart count or account sync.
 - Static self-review completed. Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 QA evidence — 2026-11-30
+- [x] Exact approved code paths only: history helper, Recently viewed component and site header.
+- [x] Exact code head `d16ee81ad446e17f183cb5f67f59de9827fea892` passed GitHub Actions run [46317459112](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317459112): install, lint, model tests, MongoDB integration, type-check and production build.
+- [x] Static review: count comes from validated browser-local records; same-tab and cross-tab changes update it; anchor navigation accounts for client hydration; header remains compact; persistence failure does not fabricate a saved count.
+- [ ] Owner browser acceptance: recently-viewed link from header, history section anchor/scroll, empty and cleared history, storage unavailable/corrupt states, mobile layout, keyboard focus and screen-reader label/announcement.
+- [ ] No account sync, cart count, live/personalized recommendation or production customer-history behavior is claimed.

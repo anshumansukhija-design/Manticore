@@ -502,3 +502,10 @@ Section 71 requires safe fallback and independently administered configuration f
 - GitHub Actions run [46316898514](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316898514) passed on exact head `303e2c865b44f9855975f5d2eafa20d21eecf253`: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Header count uses validated browser-local wishlist snapshots; same-tab custom event and cross-tab storage event update the count. Invalid event payloads fall back to storage; homepage anchor scrolls after hydration. No fake cart count or account sync.
 - Static self-review completed. Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 evidence — 2026-11-30
+- This is a navigation/count enhancement to the existing demo-only browser-local recently viewed feature. It does not change the scope of STOREFRONT-03 feature #12 beyond the already recorded partial demo implementation.
+- Exact approved code paths: `src/lib/recently-viewed-history.ts`, `src/components/recently-viewed-products.tsx`, `src/components/site-header.tsx`.
+- Exact code head `d16ee81ad446e17f183cb5f67f59de9827fea892`; GitHub Actions run 46317459112 passed. Header count is based on validated local history and is not account-synced or personalized.
+- Browser/mobile/accessibility acceptance remains pending; production customer history and all other Section 71 feature requirements remain unimplemented or gated.

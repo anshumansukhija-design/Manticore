@@ -598,3 +598,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - GitHub Actions run [46316898514](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316898514) passed on exact head `303e2c865b44f9855975f5d2eafa20d21eecf253`: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Header count uses validated browser-local wishlist snapshots; same-tab custom event and cross-tab storage event update the count. Invalid event payloads fall back to storage; homepage anchor scrolls after hydration. No fake cart count or account sync.
 - Static self-review completed. Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 — current verified state (2026-11-30)
+- Implementation is on main code head `d16ee81ad446e17f183cb5f67f59de9827fea892`; GitHub Actions run [46317459112](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317459112) passed on that exact SHA.
+- Recently viewed header shortcut and count are browser-local, validated and linked to the homepage history section. Same-tab/cross-tab updates are implemented; storage write failure does not fabricate a persisted count.
+- No account history, cart behavior, live recommendations or personalized merchandising was added. Owner browser/responsive/accessibility review remains pending.
