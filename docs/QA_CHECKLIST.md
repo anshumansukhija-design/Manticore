@@ -180,3 +180,18 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Browser test category selection, zero-result query, keyboard focus, mobile/tablet/desktop and no horizontal overflow.
 - [x] CI uses committed lockfile with npm ci; run 46261452354 passed.
 - [ ] Browser acceptance remains pending; CI does not prove category navigation/visual behavior. PR #2 is merged; main includes the code..
+
+
+## Section 47 acceptance gates (not passed until evidence)
+- [ ] Market checkout declares Incoterm/version, DDP vs recipient-paid import charges, importer responsibility, included/excluded fees and estimate/guarantee status; customs documents derive from immutable line/order snapshots.
+- [ ] Cross-border RMA supports destination policy (hub/consolidator/origin/approved returnless), line/quantity scope, customs/carrier events, inspection and audited refund/restock.
+- [ ] Payment methods/mandates and age/product/COD restrictions are market/provider capability-gated; country address and tax-ID validation supports different required fields/formats.
+- [ ] Financial period lock prevents backdated mutation; correction uses linked compensating entries; settlement batches and exception queue reconcile with evidence.
+- [ ] IP/brand claim evidence, review/appeal/counter-notice, repeat-infringer decision and recall-to-affected-buyer/seller flow tested.
+- [ ] Support inspection is masked/read-only by default; temporary elevated session is ticketed, step-up protected, scoped, time-limited and fully audited.
+- [ ] WAF/rate/bot limits cover login, checkout, coupons, wallet and AI tokens/cost; safe fallback and no account/risk data leakage.
+- [ ] Seller location stock/reservation prevents oversell across locations; allocation, label/AWB, pickup manifest, carrier exceptions, failed delivery/RTO and damage claim are audited.
+- [ ] Seller role matrix proves fulfillment staff cannot access payouts/bank/tax secrets; finance viewer cannot change payout details/self-approve.
+- [ ] Customer invoice/receipt/manual access is private and order-bound; address invalidation requires correction; return/replacement evidence/status/escalation works; marketing preferences do not suppress critical security alerts.
+- [ ] If fleet enabled: verified rider lifecycle/zone assignment, trusted event ingestion, POD privacy, max attempts/reschedule/RTO and evidence-based ETA.
+- [ ] Phase 1 pilot gate is independently approved; all Phase 2 features remain disabled until relevant legal/provider/accounting/operational approval. Section 47 open decisions recorded before dependent coding.
