@@ -99,3 +99,10 @@ Section 44 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` now registers the owner
 
 Status remains **target requirements, not implemented**. Current app limitations remain: synthetic in-memory catalogue, no production database/auth/RBAC, no real seller/customer/admin workflows, no live commerce or market activation. Documentation was updated only; no application code, dependencies or tests changed.
 
+
+
+## Additional platform completeness gaps — 2026-11-29
+
+Section 45 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` adds requirements beyond the owner's Section 44 inventory: canonical product/offer governance and traceability; price integrity/history; case-based fraud/risk controls; B2B RFQ/quote/PO and organization permissions; support SLAs/escalations; safe resumable bulk import/export and migration; environment/feature-flag/release/rollback governance; API versioning and controlled webhook replay; SLO/DR/restore/load-test requirements; event/analytics lineage and reconciliation; seller quality/offboarding; and production operational ownership/pilot gates.
+
+Status: requirements only, not implemented. No application paths or dependencies were added, and no code/test/build/browser verification is claimed. Decisions requiring owner, legal, market or provider approval remain gated.
