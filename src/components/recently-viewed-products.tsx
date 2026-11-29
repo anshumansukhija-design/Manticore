@@ -22,14 +22,16 @@ function readRecentlyViewed(now: number): StoredRecentlyViewedProduct[] {
   }
 }
 
-function writeRecentlyViewed(items: StoredRecentlyViewedProduct[]): void {
+function writeRecentlyViewed(items: StoredRecentlyViewedProduct[]): boolean {
   try {
     window.localStorage.setItem(
       RECENTLY_VIEWED_STORAGE_KEY,
       JSON.stringify(items.slice(0, RECENTLY_VIEWED_MAX_ITEMS)),
     );
+    return true;
   } catch {
     // Browsing history is optional; storage restrictions should not break the page.
+    return false;
   }
 }
 
@@ -40,8 +42,9 @@ export function RecentlyViewedTracker({ product }: { product: RecentlyViewedDemo
     const now = Date.now();
     const currentProduct = { id, slug, name, shop, price, art, symbol };
     const updated = recordRecentlyViewed(currentProduct, readRecentlyViewed(now), now);
-    writeRecentlyViewed(updated);
-    window.dispatchEvent(new CustomEvent(RECENTLY_VIEWED_CHANGE_EVENT, { detail: { items: updated } }));
+    if (writeRecentlyViewed(updated)) {
+      window.dispatchEvent(new CustomEvent(RECENTLY_VIEWED_CHANGE_EVENT, { detail: { items: updated } }));
+    }
   }, [id, slug, name, shop, price, art, symbol]);
 
   return null;

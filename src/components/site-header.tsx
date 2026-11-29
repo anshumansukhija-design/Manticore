@@ -342,7 +342,7 @@ export function SiteHeader() {
               aria-label={`Continue shopping, ${recentlyViewedCount} recently viewed demo ${recentlyViewedCount === 1 ? "product" : "products"}`}
               title="Recently viewed demo products"
             >
-              <span aria-hidden="true">↺</span><span>Continue shopping</span><span>{recentlyViewedCount}</span>
+              <span aria-hidden="true">↺</span><span>{recentlyViewedCount}</span>
             </Link>
           )}
           <Link
