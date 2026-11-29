@@ -484,3 +484,8 @@ Section 71 requires safe fallback and independently administered configuration f
 - Synthetic product option selector implemented as display-only. Pure option validation/default helpers and tests; accessible client selector; product detail integration.
 - Follow-up UX fixes: adequate touch target and reset selected state across listing changes. Latest head `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`; CI run 46315088885 passed lint, type-check and production build.
 - Owner browser/responsive/keyboard/screen-reader acceptance pending. No price, stock, SKU, cart or checkout impact; production variant support remains unimplemented.
+
+## DEMO-WISHLIST-1 — limited storefront evidence (2026-11-30)
+- A browser-local saved-list UI exists on code head `01fe6be38caa18511ae846865e8a5301d0507755`; GitHub Actions run [46315910093](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315910093) passed exact-head lint, server/model tests, MongoDB integration, type-check and production build.
+- This is only a synthetic demo convenience feature: bounded validated localStorage snapshots and product-detail add/remove + homepage list/clear. It does not establish authenticated wishlist ownership, cross-device sync, consented alerts, or production personalization.
+- Do not mark STOREFRONT-01 live cart/wishlist (#4) or STOREFRONT-04 trending/wishlist merchandising (#19) implemented. Those requirements remain unimplemented/gated; owner browser/accessibility acceptance is also pending.
