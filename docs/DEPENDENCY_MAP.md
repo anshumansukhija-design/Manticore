@@ -55,3 +55,27 @@ Order/payment state machine + idempotent provider events + reservation ledger �
 
 Approved market/legal/accounting/provider model + auth/RBAC/audit → wallet ownership/currency/limits and immutable ledger contracts → provider funding intents/webhook verification + reconciliation → customer wallet history/summary → atomic wallet reservation and split-tender checkout → tender-aware refund/chargeback flows → seller earnings/holds/settlement → payout provider and reconciliation → finance/admin wallet controls and reporting. Promotional credits require separate liability and policy rules. Do not build wallet UI as a standalone balance mock before its ledger/service contract; live funding/transfers/payouts are last and market-gated.
 
+
+## Section 44 full platform dependency map
+
+Use capability prerequisites rather than implementing isolated dashboards:
+
+- Database/migrations/transaction model + auth/session + RBAC/tenant/market guards + audit → all protected modules.
+- Taxonomy/product type/attributes + canonical product/variant/SKU + media pipeline + moderation → seller listing creation and category browse.
+- Seller identity/KYC/organization/shop/staff + approval/appeals → seller portal, seller-owned catalogue and fulfilment.
+- Inventory ledger/reservations + order/fulfillment-group model + idempotent events/jobs → reliable stock, seller order processing and cancellation/returns.
+- Search index/query contract + deterministic facets/filter/sort/pagination → storefront search; validated AI interpretation is layered on the same search service.
+- Customer identity/address/consent + cart/wishlist/order ownership → account and checkout experiences.
+- Price/tax/currency/market snapshots + payment orchestration/provider webhooks + order state machine → checkout and immutable orders.
+- Commission policy versions + settlement ledger + payout provider/reconciliation → seller finance and admin finance center.
+- Shipping zones/rates/carrier adapters + tracking/delivery evidence + return policy → fulfillment, tracking and returns.
+- Promotion eligibility/stacking/budget ledger + fraud/valid-event controls → coupons and campaigns; ads additionally require placement, billing, sponsored labeling and invalid-click controls.
+- Content/media/SEO/redirect publication + admin experience/theme/menu configuration → public merchandising and navigation.
+- Integration registry/OAuth scope/secret vault/health/sync/revoke → Google/Meta/provider integration center.
+- Instrumented events + privacy/consent + metric definitions → analytics/reporting.
+- Market/legal/tax/payment/shipping/privacy/locale readiness + routing/translation/RTL → international market activation.
+- Wallet ledger/funding/refund/payout/reconciliation from Section 43; live activation follows core commerce and legal/provider approval.
+- CI/monitoring/logging/backup/restore/security/accessibility/performance gates → pilot and production release.
+
+Section 44's owner priority is the planning baseline; reconcile current code and manifest before each batch. Do not build dashboard shells disconnected from the underlying service and permission contracts.
+
