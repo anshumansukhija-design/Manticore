@@ -54,3 +54,13 @@ Before pilot/production:
 - [ ] Category route/header links and footer destination audit are browser-tested at mobile/tablet/desktop.
 - [ ] No dead links or placeholder routes are introduced.
 - [ ] Update manifest/master state/batch log with observed results before merge; older CI runs are not evidence for this branch.
+
+
+## Phase readiness and Section 47 release gates
+- [ ] Release explicitly identifies Phase 1 pilot scope, single market/rails and manual operational controls; no Phase 2 capability exposed accidentally.
+- [ ] Market/legal entity/provider approvals, tax/invoice responsibilities, address validation and privacy/data transfer review are recorded.
+- [ ] Financial period lock, ledger reconciliation, exception ownership and restore evidence tested before production financial close.
+- [ ] Customs/Incoterm/DDP or recipient-paid import-charge disclosures and cross-border returns are verified before enabling an international lane.
+- [ ] IP/recall, support access, WAF/abuse and seller/customer document controls have tested runbooks before their respective features launch.
+- [ ] Fleet/delivery operations remain disabled unless rider/carrier, POD, event authenticity, RTO and safety approvals are complete.
+- [ ] Owner Open Decisions Checklist items affecting release are resolved and linked to the decision register.
