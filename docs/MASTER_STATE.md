@@ -175,3 +175,10 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Added canonical Section 69 covering service/environment ownership, backup/restore and owner-approved RPO/RTO, incident response/runbooks, observability/SLI/SLO, staged release/kill-switch/forward recovery, pilot charter/stop/exit criteria, accessibility/performance and evidence register.
 - Added OPS-04…OPS-09 traceability and pending QA/release/roadmap checks. These are documentation requirements, not implementation evidence.
 - Current app remains synthetic; no restore rehearsal, production incident exercise, live monitoring/SLO, pilot acceptance or market launch is claimed. CI success verifies only configured build checks for its commit.
+
+
+## DOC-OPS-READINESS-1 — pilot operational readiness requirements (2026-11-29)
+- Canonical Section 69 adds service ownership/environment separation, backup/restore and owner-approved RPO/RTO, incident response/runbooks, observability and owner-approved SLI/SLO, staged release/kill switches/forward recovery, pilot charter/stop/exit criteria, accessibility/performance and evidence register.
+- Added unique OPS-04…OPS-09 traceability rows and aligned QA checklist, release checklist and roadmap. Manifest exact paths marked complete at `9e3b1f199527df7b4a075dd9a8a43a086b69f725`.
+- Self-audit found no duplicate traceability table IDs; each OPS-04…OPS-09 row occurs once. Requirements are documentation only. No production backup/restore, incident exercise, monitoring, SLO, pilot or launch evidence is claimed.
+- CI run `46278297890` for code/documentation commit `f9128e41d04578a287ebb8b6180a1f32c805795a` was in progress at last check; manifest completion commit has its own CI pending. Check latest Actions before asserting a result.
