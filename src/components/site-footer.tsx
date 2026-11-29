@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigationMenu } from "@/components/navigation-menu";
 import { getNavigationItems } from "@/lib/navigation/registry";
 
 export function SiteFooter() {
@@ -23,20 +24,17 @@ export function SiteFooter() {
           <p className="footer-demo-disclosure">Synthetic demo storefront. Purchases are disabled.</p>
         </div>
         <div className="footer-column">
-          <h3>Discover</h3>
-          {getNavigationItems("footer-discovery").map((item) => (
-            <Link href={item.destination} key={item.id}>{item.label}</Link>
-          ))}
+          <NavigationMenu surface="footer-shop" title="Shop" />
         </div>
         <div className="footer-column">
-          <h3>Seller portal</h3>
-          <p className="footer-column-note">Seller onboarding is not live in this demo.</p>
+          <NavigationMenu surface="footer-sell" title="Sell" />
         </div>
         <div className="footer-column">
-          <h3>Help & policies</h3>
-          <p className="footer-column-note">Support and policy pages are not available in this demo.</p>
+          <NavigationMenu surface="footer-support" title="Support" />
         </div>
-        <div className="footer-note"><span className="footer-spark">✳</span><p>Good things happen<br />when we shop together.</p></div>
+        <div className="footer-column">
+          <NavigationMenu surface="footer-legal" title="Legal" />
+        </div>
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Manticore. Demo environment.</span>
