@@ -1528,3 +1528,21 @@ Purpose: store product-specific typed attribute values against an explicit Categ
 - Tests cover all value types including boolean false, snapshot linkage, missing/multiple/mismatched values, duplicate keys and integer version.
 - Exact code commit `c399642ce0ea30e5e32d18e6fd4b82b919f55dee` passed GitHub Actions run [46325355429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325355429): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Model shape only: future service must validate set category, approved status, required keys, enum membership and unit semantics. No product editing, seller/admin API, dynamic forms, search facets, migration/index deployment, seed or local DB/browser acceptance was performed.
+
+
+## LISTING-ELIGIBILITY-1 — reusable cross-model eligibility validator (owner continuation 2026-11-30)
+
+Purpose: add a pure server-side validator for loaded Listing/Product/Category/SellerProfile/Shop and optional Brand/CategoryAttributeSet/ProductVariant snapshots. It will be a reusable safety boundary for future public catalogue and seller services, not an API or database query.
+
+### Exact approved code paths — one code batch (3 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/listing-eligibility.ts` | Add pure eligibility validator with stable reason codes | Verify listing/product/category/seller/shop status and IDs; shop seller ownership; optional Brand approved/category match; Product attribute-set ID/version/category/status; optional variant approved and belongs to Product; missing required related snapshots fail closed |
+| `src/lib/server/services/listing-eligibility.test.ts` | Add unit tests for eligibility and rejection reasons | eligible simple and variant listing; inactive/unapproved records; seller/shop mismatch; brand/category mismatch; attribute-set version/category/status mismatch; variant/product mismatch; missing related snapshot fail-closed |
+| `package.json` | Register validator test in `npm run test:models` | Existing scripts/dependencies unchanged except test path list; no lockfile change |
+
+### Domain and safety boundaries
+- Validator receives already-loaded snapshots and performs no DB access, auth, mutation, publication or index deployment. Callers must load records by the exact IDs and must never pass unrelated snapshots.
+- This validator is not authentication/RBAC and cannot authorize seller writes. Seller write service remains blocked until account/session provider and tenant scope are decided.
+- No route/API, public catalogue query, admin/seller UI, migration, seed, production records or storefront change is approved. No local DB/browser acceptance is claimed.
+- Acceptance requires exact-path diff review, unit/model tests, lint, MongoDB integration, type-check and production build in GitHub Actions.
