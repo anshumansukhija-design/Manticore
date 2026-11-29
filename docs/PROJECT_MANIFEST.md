@@ -851,3 +851,20 @@ Rationale: the strip was added as a quick category-family browsing shortcut, but
 Owner requirement: storefront should show the functional catalogue directly, not decorative banners or promotional sections. Banner/campaign placements may appear only when a future implemented Homepage/Experience Manager has an admin-created, explicitly published and eligible placement. Admin CMS/banner management is not implemented in this synthetic demo; therefore the default state is no banner. Do not fabricate active promotions. Existing demo listings remain visibly labelled synthetic/non-purchasable.
 
 Batch limit: two application files. No admin CMS, banner schema, route, dependency, production data source or live-commerce workflow is added in this batch.
+
+
+## HOME-UX-4 — redesign homepage as Manticore's marketplace discovery hub (owner correction 2026-11-30)
+
+This supersedes HOME-UX-3. The owner clarified that the homepage must NOT redirect to `/products`. The previous proposal confused “products-first, no decorative banners” with “remove the homepage.” Keep `/` as the primary marketplace discovery experience, as required by `PROJECT_SPEC.md` and `MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/page.tsx` | Rebuild the root page as a concise, product-led discovery hub | Root remains a real homepage; no oversized abstract hero illustration, fake promotional banner, redundant category tile grid, or nonfunctional seller invitation; product listings appear early; compact category access links to the existing recursive browser; featured sample shops/brands link to real demo directories; complete catalogue and directories remain accessible | approved |
+| `src/app/globals.css` | Replace homepage-only decorative hero/banner styling with a responsive marketplace discovery layout | Clean product-first layout; no huge empty/illustrative hero; no default campaign/banner; responsive desktop/mobile; preserve shared header, product cards, category browser, catalogue and mobile bottom navigation styles | approved |
+| `src/components/product-card.tsx` | Remove decorative/nonfunctional product-card overlays that imply unavailable actions | Card only presents product illustration/data and working product detail link; no inert favourite control or promotional “find” label; existing product name/shop/price details retained and synthetic status remains truthful | approved |
+| `docs/PROJECT_MANIFEST.md` | Record owner correction and exact implementation scope | HOME-UX-3 explicitly superseded; new scope tracked | approved |
+| `docs/BATCH_LOG.md` | Record implementation and verification evidence | No unsupported CI or browser claims | approved |
+
+Homepage content rule: keep useful marketplace discovery, not a blank redirect and not a marketing landing page. Use existing eligible catalogue/category/shop/brand sources. Current data is synthetic demo data and must remain clearly disclosed. Categories should be offered as compact navigation, not another large category-card showcase or duplicate desktop header strip. Product cards and shop/brand links must navigate to existing working pages. No campaign/banner, sponsored content, “popular/best-selling” claim, real seller identity, or live offer is shown unless its eligible source and required admin/marketing feature exist. Homepage/Experience Manager is a future feature; do not pretend it exists or add a CMS in this batch.
+
+Batch limit: three application files. No root redirect, CMS, new data source, new route, live commerce or new dependency.
