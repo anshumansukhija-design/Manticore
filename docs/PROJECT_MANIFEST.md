@@ -1554,3 +1554,22 @@ Purpose: add a pure server-side validator for loaded Listing/Product/Category/Se
 - Registered unit tests in `npm run test:models`; no dependencies or lockfile changed.
 - Exact code commit `8594ed4f3de8c886ca65b1e1d5739e2f8502d987` passed GitHub Actions run [46325827594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325827594): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Validator is pure and does not load records, authenticate, mutate, publish or authorize seller writes. Callers must supply exact referenced snapshots. No route/API, DB query, migration, seed or local DB/browser acceptance is claimed.
+
+
+## PUBLIC-LISTING-READ-1 — database-backed public listing detail query (owner continuation 2026-11-30)
+
+Purpose: add a read-only service that returns one listing detail only when its complete loaded Product/Category/SellerProfile/Shop and optional Brand/AttributeSet/Variant graph passes the approved eligibility validator. This is service-only; no public route or UI is added.
+
+### Exact approved code paths — one code batch (3 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add `getPublicListingById` read service | Validate ObjectId input; query only active Listing; load exact related IDs; pass snapshots to eligibility validator; return null for missing/ineligible graph; return a typed public DTO that excludes seller SKU/private fields |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Add MongoDB integration coverage | Valid active graph returns sanitized public details; hidden/unapproved listing/product, seller/shop mismatch, missing or mismatched Brand/AttributeSet/Variant return null; cleanup test records |
+| `package.json` | Register integration test in `npm run test:integration` | Keep existing category integration test; no dependency or lockfile change |
+
+### Domain and safety boundaries
+- Service reads persisted records and never creates, edits, approves or publishes them. Caller must not bypass the eligibility result.
+- Listing SKU, seller private data, inventory, payment, stock reservation, customer data and admin fields must not be returned.
+- Integration tests must restrict writes to loopback MongoDB and database `manticore_test`; test-created indexes/data remain confined to that test database.
+- No route/API, storefront wiring, pagination/search, seller write service, auth/RBAC, migration/index deployment, seed or public market activation is approved. No local DB/browser acceptance is claimed.
+- Acceptance requires exact-path diff review, MongoDB integration, model tests, lint, type-check and production build in GitHub Actions.
