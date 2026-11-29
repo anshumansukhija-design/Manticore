@@ -73,3 +73,9 @@ The database/server layer, authentication/RBAC, tenant isolation, production AI 
 
 ## Scope and phase status
 Manticore's canonical target requirements are documented in Sections 1–66 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and the `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. They are target requirements, not implemented features. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md`, `docs/MASTER_STATE.md` and `docs/BUILD_START_CHECKLIST.md` for the verified state.
+
+
+## International marketplace requirements
+The canonical requirements document now covers Sections 1–68, including the latest owner-provided international operating requirements, Phase 1/Phase 2 boundaries, financial close, customs/landed cost, seller/customer operations, trust/safety, security and transaction failure recovery. See [Website Requirements and Process](docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md), [Requirements Traceability](docs/REQUIREMENTS_TRACEABILITY.md), and [Release Checklist](docs/RELEASE_CHECKLIST.md).
+
+These are target requirements. The current application remains a synthetic demo storefront; this documentation update does not implement production marketplace features or approve a market/provider/live-money launch. Section 51 exists in the current requirements document; QA uses 17 gates (16 foundational plus expanded gate 17).
