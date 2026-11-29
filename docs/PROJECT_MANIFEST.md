@@ -1118,6 +1118,7 @@ This is documentation-only. Existing exact-path authority remains in force; no a
 
 
 ## RECENTLY-VIEWED-1 — browser-local demo continuation section (owner instruction 2026-11-30)
+- Implementation status at commit dfe332b3e38e1b30e6ca2018118946f2dfcae8ca: component and homepage/detail integration committed; self-review completed; latest CI still in progress. Do not mark verified until latest-head CI completes and the applicable history behavior is tested.
 - Approved exact code paths for the first dependency-ready Section 71 storefront feature: src/components/recently-viewed-products.tsx; src/app/products/[slug]/page.tsx; src/app/page.tsx.
 - Scope: record the current published synthetic demo listing when its detail page is opened; render a “Recently viewed” / “Continue shopping” section on the homepage from the same browser's local storage. Keep this clearly marked as demo history and not account-synced or live marketplace personalization.
 - Storage contract: versioned namespaced key; bounded list; newest first; deduplicate by listing slug; expire entries after a defined retention window; validate stored data and slug/art values before rendering; tolerate unavailable/blocked localStorage; provide an accessible clear-history action. Do not store account identifiers, contact data, precise location or analytics events.
