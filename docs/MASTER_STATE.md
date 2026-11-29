@@ -578,3 +578,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Display-only product option selection is implemented. Touch targets were enlarged (`31fb8c8389a5`), and the component is keyed by product slug to reset selection when the user navigates to a different listing (`d21ee93ab5e8`).
 - GitHub Actions run [46315088885](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315088885) passed on exact head: lint, type-check and production build.
 - Static review complete; owner-side browser/responsive/keyboard/screen-reader acceptance remains pending. This does not enable purchasable SKU variants or affect price/stock/cart.
+
+## DEMO-WISHLIST-1 — current verified state (2026-11-30)
+- Wishlist helper/tests and homepage/product-detail UI are on main code head `01fe6be38caa18511ae846865e8a5301d0507755`.
+- GitHub Actions run [46315910093](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315910093) passed on the exact head: install, lint, server-side/model tests, MongoDB category persistence/service integration, type-check and production build.
+- The first UI CI attempts exposed a React lint issue with synchronous state updates inside effects; it was corrected and the final exact-head run is green.
+- Wishlist is a synthetic browser-local convenience feature. Snapshots omit price/stock and do not affect cart, checkout, SKU or inventory. No account sync or live wishlist/alerts.
+- Owner-side browser/mobile/keyboard/screen-reader acceptance remains pending. The next development step must not treat CI as browser acceptance.
