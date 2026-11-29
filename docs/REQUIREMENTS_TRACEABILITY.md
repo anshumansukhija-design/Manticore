@@ -287,7 +287,7 @@ All rows begin as **Requirement recorded / Not implemented** unless implementati
 | CUS | Multiple addresses/preferences, market-aware validation, returns/replacements/disputes, consented notifications, guest cart/session safety, wishlist/back-in-stock/price alerts | §67.13–14 | Account isolation, concurrent merge, suppression, freshness and eligibility tests |
 | COM | Integer-minor-unit pricing waterfall, line funding allocations, deterministic partial refund, provider refundable limit, seller recovery, capture/settlement/payout separation, unknown-outcome reconciliation | §67.15–16 | Rounding/property tests, refund reconciliation, provider failure matrix, duplicate-event tests |
 | OPS | Seller export obligations, lane/category eligibility, RTO/inspection/restock, expand/contract migration, checkpointed backfill, forward recovery and approvals | §67.12, §67.16–18 | Effective-date tests, quarantine/restock proof, migration rehearsal and recovery evidence |
-| QA-17 | Grievance/privacy deadlines; notice/report/appeal; message isolation/attachments; consent; disclosures; price evidence; ranking/sponsored labels; dark patterns; seller-score fairness/minimum sample/appeal; market acceptance | §17, §65, §67 | Test IDs and market sign-off; never infer from lint/build |
+| Gate 17 scope index (details in the authoritative QA-17 row below) | Grievance/privacy deadlines; notice/report/appeal; message isolation/attachments; consent; disclosures; price evidence; ranking/sponsored labels; dark patterns; seller-score fairness/minimum sample/appeal; market acceptance | §17, §65, §67 | Test IDs and market sign-off; never infer from lint/build |
 | MOB | PWA/native app decision and rollout scope | §65.3, §67.1 | Owner decision; Phase 2 unless explicitly approved |
 | MSG | Buyer–seller thread tenant isolation, attachment scanning/access, reporting/moderation and retention | §65.2, §67.7, §67.18 | Cross-tenant/hostile attachment tests, report/appeal audit |
 | GRV | Grievance intake, privacy, deadline/SLA, escalation/resolution and applicable consumer-helpline convergence | §65.1, §67.2 | Deadline/escalation test, private access and signed market procedure |
@@ -365,3 +365,7 @@ All rows begin as **Requirement recorded / Not implemented** unless implementati
 | REG-05 | Shipping/category eligibility and fail-closed missing attributes | §67.12; effective-date lane tests |
 
 These IDs are reserved and must be tied to exact manifest paths, API/data contracts, acceptance tests, status and evidence in the next relevant implementation planning batch. They are not completed features.
+
+
+### QA-17 identifier uniqueness correction — 2026-11-29
+A duplicate QA-17 row existed in the earlier Section 65–66 summary and the Section 67 detailed gate register. The earlier summary is now a non-ID scope index; the detailed Section 67 QA-17 row is the sole authoritative QA-17 identifier. Gate 17 remains one of 17 mandatory gates, and each of its subtopics still requires separate evidence.
