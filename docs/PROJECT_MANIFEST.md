@@ -1251,3 +1251,33 @@ One 3-file code batch. No new route, API, database, dependency, provider, accoun
 - GitHub Actions run [46317459112](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317459112) completed successfully on that exact head. The workflow passed install, lint, model tests, MongoDB integration, type-check and production build.
 - Header shortcut/count uses validated browser-local Recently viewed records, updates via same-tab event and cross-tab storage event, and targets the homepage section anchor. Storage write failure does not announce a new persisted count. No cart count, account sync or personalization claim.
 - Static self-review completed. Owner-side browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
+
+
+## DEMO-WISHLIST-ROUTE-AND-CARDS-1 — dedicated wishlist and product-card save controls (owner continuation 2026-11-30)
+
+Purpose: close the identified usability gap in the existing synthetic browser-local wishlist. The existing product-detail save button and homepage saved-list section are not a dedicated wishlist destination and product cards currently lack a save control.
+
+### Batch A — wishlist route and product-card save affordance (approved exact paths; 3 code files maximum)
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/components/demo-wishlist.tsx` | Reuse and extend the existing validated browser-local store; provide a standalone wishlist-page presentation with useful empty state, saved listing links, remove/clear controls and disclosure | No duplicate storage schema; validate snapshots; display only synthetic snapshots; storage errors are honest and nonfatal; no price/stock claim; keyboard-accessible controls |
+| `src/components/product-card.tsx` | Add an accessible save/remove wishlist control to every shared product card, using the existing demo wishlist helper/component | Card link remains independently navigable; toggle does not trigger product navigation; saved state loads and updates; no price/stock/cart mutation |
+| `src/app/wishlist/page.tsx` | Create dedicated public `/wishlist` route using the shared wishlist UI | Route renders saved products and empty state; page title/metadata; internal links work; clear/remove supported; explicit browser-local synthetic-demo disclosure |
+
+Batch A may only touch the three paths above. No API, database, auth, account sync, dependency, cart, checkout, seller/admin access, real-product claims, or unrelated catalogue/menu styling is approved. The wishlist remains a browser-local demo convenience and is not a production customer account wishlist.
+
+### Batch B — menu and header destination (approved exact paths; separate batch)
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/components/site-header.tsx` | Point the header wishlist shortcut/count to `/wishlist` | Accessible label and validated count remain; zero-count click still opens the dedicated wishlist page |
+| `src/lib/navigation/registry.ts` | Add a visible public Wishlist destination to the customer/mobile navigation where appropriate; update the existing customer-account registry entry only if its auth-gated status remains truthful | Wishlist links to `/wishlist`; do not imply authenticated account features or enable unimplemented account routes; no dead links |
+
+Batch B is blocked until Batch A code CI passes. It is limited to the two paths above; no broader menu changes.
+
+### Verification and honest status
+- Before coding, inspect current branch, exact manifest, current component implementations and relevant tests.
+- After each code batch, inspect exact diff and path scope; test saved/unsaved state, empty list, removal, clear, corrupt/unavailable storage, product-card navigation, mobile layout and keyboard semantics; run the repository CI.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains required. CI alone does not establish browser acceptance.
+- Product variety remains a separate requirement: the current 600-item catalogue is synthetic test content, not a complete real marketplace assortment. Do not claim catalogue completeness or generate real sellers/products without an approved data source and truthful provenance.
