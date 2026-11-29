@@ -663,3 +663,14 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review: fetched the updated homepage source and confirmed the homepage category section and its local references were removed. No other application file was changed in this batch.
 - Code commit: `c2b86d4fbb85dbe7a8484633f1ba545ae9568f39`.
 - CI status for the code commit was not surfaced by the GitHub status/workflow lookup; treat CI as pending until the Actions run is checked. Owner-side browser/mobile visual review is also pending. Do not claim verified yet.
+
+
+## NAV-2G — remove redundant desktop category-family strip (owner correction, 2026-11-30)
+
+- Owner screenshot showed the category-family strip still appearing across desktop below the main header and asked why it had been added.
+- Explanation: it had been introduced as a category-family quick-browse row, but duplicated the main All Categories navigation and dedicated category browser. Owner explicitly did not want this additional PC/desktop section.
+- Removed the strip markup from `src/components/site-header.tsx`; removed the category-root fetch/pass from `src/app/layout.tsx`; removed obsolete strip CSS from `src/app/globals.css`; removed the unused `header-category-row` surface/item from `src/lib/navigation/registry.ts`.
+- Kept the main header's **All Categories** link, existing category page, mobile drawer and mobile bottom navigation. No category taxonomy or category-filter behavior was removed.
+- Self-review: fetched the current header and confirmed no `category-family-row` markup remains; fetched layout and confirmed the category-only server fetch/prop is removed; confirmed CSS and registry have no category-family row references. The main navigation registry still has the All Categories item.
+- Code commits: `5d8b8ffb629558a407d2c9d3c806b3c72207331a`, `c52acbb1c67532345f88b0817ddedfd77fc6da4a`, `b46b7efbf42ff40342a9b2d929e6dd58a198f3eb`, `606e3923e5aa6ed5cb7b9dcfe150f5b2ba1f7ab1`.
+- GitHub CI status was not surfaced for the latest code commit; do not claim CI passed. Owner-side desktop/mobile browser check remains pending.
