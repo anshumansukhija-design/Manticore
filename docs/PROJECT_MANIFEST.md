@@ -317,3 +317,18 @@ No seller/customer/admin, payment, wallet, payout, advertising, external integra
 This batch does not authorize application source, schemas, migrations, provider integrations, live payments or market activation.
 
 Self-review status: documentation edits and ID uniqueness checks are complete; latest CI status must be checked separately. No production feature status changes.
+
+
+## DOC-OPS-READINESS-1 — pilot reliability, operations and release evidence (2026-11-29)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` | Add Section 69: operational readiness, backup/restore, incident response, observability, release safety and pilot exit criteria | Owner-approved RPO/RTO/SLO/thresholds; clear test evidence and stop conditions | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Add unique OPS-04…OPS-09 rows mapping operational readiness to evidence | IDs unique; exact test/runbook/approval evidence defined | approved |
+| `docs/QA_CHECKLIST.md` | Add Section 69 supplemental operational acceptance checklist | Each item remains pending until executed and recorded | approved |
+| `docs/RELEASE_CHECKLIST.md` | Add release evidence gate for Section 69 | No launch without restore/incident/release/monitoring/pilot sign-off | approved |
+| `docs/BUILD_ROADMAP_AND_PROMPTS.md` | Place operational readiness and pilot exit evidence before launch/market activation | Roadmap reflects dependencies and phase-safe gates | approved |
+| `docs/PROJECT_MANIFEST.md` | Record exact-path authorization for this documentation batch | Only listed documentation paths changed | approved |
+| `docs/MASTER_STATE.md` | Record current requirement scope and implementation/test limits | No production readiness claimed | approved |
+| `docs/BATCH_LOG.md` | Record edits, self-audit, CI and evidence limitations | Exact commits and checks recorded | approved |
+
+This batch authorizes documentation only. It does not authorize source-code changes, market activation, live provider configuration, or production release.
