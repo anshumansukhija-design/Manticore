@@ -98,3 +98,15 @@ Section 48.17 makes the website requirements document the canonical source for S
 Section 49 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md adds operational assurance for security testing/remediation/incidents; privacy rights and processor/transfer operations; risk-based seller due diligence and applicable financial-crime escalation; product evidence expiry/revalidation and recall; measurable AI/search evaluation and index freshness; manual accessibility evidence; and accountable owners/decision records. Requirements only. The live application remains a synthetic demo; no production capability, legal approval or market activation is implied.
 
 Repository reconciliation: PR #2 and PR #3 are merged. PR #1 was closed as superseded because its category-browser functionality was already represented on main; it was not merged. This supersedes older historical entries that described PR #1 as open. Recheck current main and CI before the next implementation batch.
+
+
+## Second-pass current-domain requirements and status snapshot — 2026-11-29
+
+Canonical requirements source: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66. This supersedes older scope summaries that referenced only Sections 1–47 or 41–49; those entries are historical change notes, not the current complete requirements range.
+
+- Latest canonical requirements commit at this update: `c6dde88cacb2d02a4b3596282f4a73b7eb4d4bec` (document blob `cd97c8dca1f8986d4400d7267ffba4dddebd5715`).
+- Second-pass audit corrected stale authority/traceability ranges, clarified Phase 1 mandatory safeguards versus deferred optional features, and tied restricted-product screening, baseline account/session/privacy and incident handling to market/category activation.
+- `docs/REQUIREMENTS_TRACEABILITY.md` was extended to Sections 50–66 at commit `867a70e33852542f9a7017b2c535b9e34f36001f`. This ledger records new requirements as specified/not implemented and identifies the current Phase 1 blockers.
+- Current app remains a synthetic demo storefront; no production database/auth/RBAC, real seller/customer/admin workflows, commerce/payment/fulfillment, grievance/consent/compliance workflows or market activation is verified. Prior CI runs cover only the named UI commits; browser/visual review remains pending.
+- Pending next governance step: reconcile exact requirement IDs and actual status across PROJECT_MANIFEST, MASTER_STATE, architecture/contracts, QA/security/release checklist and the implementation batch log before selecting the next small code batch. Do not add broad application code from this requirements update.
+
