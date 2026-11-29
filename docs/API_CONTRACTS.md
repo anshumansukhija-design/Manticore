@@ -66,3 +66,15 @@ Admin APIs must not be exposed through public routes. Use explicit role/action p
 - Search response contains database-backed product/listing/shop values.
 - AI search returns validated intent and executes through the regular search service.
 - Search may return no results; do not synthesize products or availability.
+## Additional future service/API contracts
+
+See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 6, 10–15.
+
+- Category browse endpoints must return active taxonomy hierarchy and category-specific validated attributes; search results must apply public eligibility and market filters.
+- Shop directory/storefront contracts must include only approved, active, public shops and supported searchable facets; featured shops are a separate curated result, not the full directory.
+- Homepage and menu configuration must validate supported section/item types and destination IDs; publication must reject broken, unauthorized or ineligible destinations.
+- Theme/font uploads require validated file types, size, licensing acknowledgement and safe storage; never accept arbitrary executable CSS/JS as a theme setting.
+- Integration contracts must define provider, OAuth/scopes, connection state, test/health, sync/log, disconnect/revoke and secret rotation without returning secrets.
+- Advertising contracts must clearly mark sponsored placements, enforce budgets/schedules/eligibility and separate sponsored from organic ranking.
+- Payments, refunds, payouts and live-mode activation require role checks, idempotency, signed webhooks, audit logs and explicit operational/legal approval.
+- Market activation contracts must validate required market capabilities and block incomplete markets.
