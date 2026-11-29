@@ -6,7 +6,7 @@ const categorySymbols = ["⌂", "▦", "✳", "◈", "◇", "✧", "♡", "↗",
 const categoryTones = ["sand", "blue", "rose", "lavender", "mint", "peach"];
 
 export default function HomePage() {
-  const visibleCategories = demoCategories.slice(0, 12);
+  const visibleCategories = demoCategories;
   const visibleShops = demoShops.slice(0, 8);
   const visibleBrands = demoBrands.slice(0, 8);
 
@@ -57,7 +57,7 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-        <p className="catalogue-note">Showing 12 of {demoListingStats.categories} demo categories. The catalogue filter includes all categories.</p>
+        <p className="catalogue-note">All {demoListingStats.categories} demo categories are shown here. Choose any category to filter the catalogue.</p>
       </section>
 
       <section className="section featured-section" id="products">
