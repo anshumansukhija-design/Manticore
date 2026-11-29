@@ -135,3 +135,22 @@ Before related production activation, test: valid/invalid order/payment transiti
 - [ ] Promo credits cannot be silently converted/transferred/withdrawn; expiry and refund behavior matches published rules.
 - [ ] Market/legal/provider activation gates prevent live wallet operations until approved; no raw payment credentials are stored.
 
+
+## Section 44 platform acceptance coverage
+
+- [ ] Admin modules have real server-backed data/actions, role gates, empty/loading/error states, audit trail and safe publish/rollback where applicable.
+- [ ] Taxonomy/attributes, brand/catalogue moderation, duplicate review and bulk import validate referential integrity and row-level failures.
+- [ ] Seller onboarding/KYC, approval, suspension/appeal, shop/staff and listing lifecycle transitions enforce actor/preconditions.
+- [ ] Seller dashboard metrics derive from actual instrumented records/events; no fabricated counts or statuses.
+- [ ] Seller tenant isolation tests deny cross-seller listing, inventory, order, staff, shop and payout access.
+- [ ] Customer authentication/account/order/cart/wishlist/privacy workflows function; customer A cannot access customer B data.
+- [ ] Product detail distinguishes product, offer and variant; stock/price/market changes are revalidated at cart and checkout.
+- [ ] Category mega-menu and browse pages are responsive/accessibile, include complete taxonomy, valid links, synchronized selected state and licensed/alt-text imagery.
+- [ ] Search supports identifier/keyword, facets, filters, sort, pagination, empty recovery and grounded AI interpretation.
+- [ ] Payment, shipping, returns, promotions, ads, reviews, content, integrations, reports, support and notifications have permission, state and failure-path tests before activation.
+- [ ] Market activation checklist blocks incomplete legal/tax/payment/shipping/privacy/locale/security readiness.
+- [ ] Database migrations, indexes, API errors/rate limits/idempotency, jobs/outbox, webhook retry/replay, logs/alerts and backup/restore are tested.
+- [ ] CI includes install, lint, typecheck, unit/integration, build, migration validation, security scans and smoke/e2e tests appropriate to stage.
+- [ ] Accessibility target WCAG 2.2 AA, responsive breakpoints and performance budgets are measured; build pass alone is not visual/accessibility verification.
+- [ ] Section 44 features are marked implemented only with evidence; documentation coverage is not implementation coverage.
+
