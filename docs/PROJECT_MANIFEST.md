@@ -585,3 +585,15 @@ Batch limit: one application file. Browser visual, keyboard and screen-reader ac
 | `docs/MASTER_STATE.md` | Record current registry/menu scope and explicit unimplemented surfaces | No production marketplace or portal capability claimed | approved |
 | `docs/BATCH_LOG.md` | Record changed paths, self-review, CI and owner-side verification limitations | Only observed evidence reported | approved |
 | `docs/PROJECT_MANIFEST.md` | Record exact-path authority and actual status | Status updated only after code/CI evidence | complete |
+
+
+## NAV-2D — recursive category navigation in the existing browser (owner-authorized 2026-11-30)
+
+The NAV-2A registry/header/footer batch now exists on main. The complete owner navigation specification also requires recursive taxonomy navigation. Current category service already builds a bounded, cycle-checked tree with unlimited depth, but `category-page-data.ts` flattened it before the UI could preserve parent/child relationships. This follow-up exposes that existing safe tree to the category browser; it does not change the taxonomy model or enable production data.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/server/services/category-page-data.ts` | Preserve the existing category tree in page data while retaining flat compatibility data and synthetic fallback | Existing DB read guard and max-node bound remain; synthetic categories become root nodes; errors/empty DB still fall back; no unbounded traversal | approved |
+| `src/app/categories/page.tsx` | Render recursive category navigation with nested children, selected category, URL-driven state, breadcrumb path and valid filtered-catalogue links | No fixed depth; parent/child hierarchy retained; every category has a valid route; selected path and breadcrumb agree; existing demo type/listing disclosure preserved; empty/error/fallback behavior remains honest | approved |
+
+Batch limit: two application files. Existing category CSS path remains approved under NAV-2B for a separate presentation follow-up. No new route, taxonomy admin, publication workflow, schema, migration or production category source is authorized.
