@@ -361,12 +361,22 @@ export function validateDemoDataset(): string[] {
   if (filterDemoListings({ q: "synthetic test listing" }).length !== 600) errors.push("Search self-check did not return all published demo listings");
   if (filterDemoListings({ q: "no-such-demo-product-xyz" }).length !== 0) errors.push("Zero-result search self-check failed");
   const exampleListing = publishedDemoListings[0];
-  if (filterDemoListings({ q: exampleListing.sku }).length !== 1) errors.push("SKU search self-check failed");
-  if (filterDemoListings({ category: exampleListing.categorySlug }).length !== 20) errors.push("Category filter self-check failed");
-  if (filterDemoListings({ shop: exampleListing.shopSlug }).some((listing) => listing.shopSlug !== exampleListing.shopSlug)) errors.push("Shop filter self-check failed");
-  if (filterDemoListings({ brand: exampleListing.brandSlug }).some((listing) => listing.brandSlug !== exampleListing.brandSlug)) errors.push("Brand filter self-check failed");
-  if (filterDemoListings({ condition: "refurbished" }).some((listing) => listing.condition !== "refurbished")) errors.push("Condition filter self-check failed");
-  if (filterDemoListings({ minPrice: exampleListing.price, maxPrice: exampleListing.price }).some((listing) => listing.price !== exampleListing.price)) errors.push("Exact price-range filter self-check failed");
+  if (!exampleListing) {
+    errors.push("A published listing is required for filter self-checks");
+  } else {
+    if (filterDemoListings({ q: exampleListing.sku }).length !== 1) errors.push("SKU search self-check failed");
+    if (filterDemoListings({ category: exampleListing.categorySlug }).length !== 20) errors.push("Category filter self-check failed");
+    const shopResults = filterDemoListings({ shop: exampleListing.shopSlug });
+    if (!shopResults.length || shopResults.some((listing) => listing.shopSlug !== exampleListing.shopSlug)) errors.push("Shop filter self-check failed");
+    const brandResults = filterDemoListings({ brand: exampleListing.brandSlug });
+    if (!brandResults.length || brandResults.some((listing) => listing.brandSlug !== exampleListing.brandSlug)) errors.push("Brand filter self-check failed");
+    const refurbishedResults = filterDemoListings({ condition: "refurbished" });
+    const newResults = filterDemoListings({ condition: "new" });
+    if (!refurbishedResults.length || refurbishedResults.some((listing) => listing.condition !== "refurbished")) errors.push("Refurbished condition filter self-check failed");
+    if (!newResults.length || newResults.some((listing) => listing.condition !== "new")) errors.push("New condition filter self-check failed");
+    const exactPriceResults = filterDemoListings({ minPrice: exampleListing.price, maxPrice: exampleListing.price });
+    if (!exactPriceResults.length || exactPriceResults.some((listing) => listing.price !== exampleListing.price)) errors.push("Exact price-range filter self-check failed");
+  }
   if (filterDemoListings({ stock: "out-of-stock" }).some((listing) => listing.stock !== 0)) errors.push("Out-of-stock filter self-check failed");
   if (filterDemoListings({ stock: "in-stock" }).some((listing) => listing.stock <= 0)) errors.push("In-stock filter self-check failed");
   if (filterDemoListings({ stock: "low-stock" }).some((listing) => listing.stock <= 0 || listing.stock > 5)) errors.push("Low-stock filter self-check failed");
@@ -377,8 +387,13 @@ export function validateDemoDataset(): string[] {
   }
   const ascending = filterDemoListings({ sort: "price-low" });
   const descending = filterDemoListings({ sort: "price-high" });
-  if (ascending.length && ascending[0].price > ascending[ascending.length - 1].price) errors.push("Ascending price sort self-check failed");
-  if (descending.length && descending[0].price < descending[descending.length - 1].price) errors.push("Descending price sort self-check failed");
+  if (ascending.some((listing, index) => index > 0 && listing.price < ascending[index - 1].price)) errors.push("Ascending price sort self-check failed");
+  if (descending.some((listing, index) => index > 0 && listing.price > descending[index - 1].price)) errors.push("Descending price sort self-check failed");
+  const nameSorted = filterDemoListings({ sort: "name" });
+  if (nameSorted.some((listing, index) => index > 0 && listing.name.localeCompare(nameSorted[index - 1].name) < 0)) errors.push("Name sort self-check failed");
+  if (Math.ceil(publishedDemoListings.length / 24) !== 25 || publishedDemoListings.slice(24 * 24).length !== 24) {
+    errors.push("Expected 25 full catalogue pages at 24 listings per page");
+  }
   if (demoListings.filter((listing) => listing.status !== "published").some((listing) => getPublishedDemoListingBySlug(listing.slug))) {
     errors.push("Non-public listing is accessible through the public slug lookup");
   }
