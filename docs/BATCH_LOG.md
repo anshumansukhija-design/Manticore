@@ -75,3 +75,11 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Improved edge-case handling in self-checks so missing published records produce a clear validation error instead of dereferencing an absent sample.
 - Reviewed homepage featured sample selection: the first generated listing per category is intentionally out-of-stock, so featured products were changed to choose published demo records with positive synthetic stock. Added an invariant for four in-stock featured records.
 - CI on commit `5b89dcde63ab2fd0d9fc2cf4bc9428786b6442d2` passed install, lint, typecheck and build. The build output confirmed routes `/products` and `/products/[slug]`. CI on the latest code commit `39ec1b8649f9a22fe4239cc289b140efc9d97abd` was queued/in progress when this note was written; final verification remains pending.
+
+## DEMO-1 final verification — 2026-11-29
+- Final synthetic fixture refinement: homepage featured items now select four published listings with positive synthetic stock; an import-time assertion protects this.
+- Final code commit: `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.
+- GitHub Actions run `46250986602` completed successfully: dependency install, ESLint, TypeScript typecheck and Next.js production build all passed. Build output confirmed routes `/products` and `/products/[slug]`.
+- Final lint step had no ESLint warnings/errors. Upstream npm/Next/Actions deprecation and build-cache notices remain unrelated to the code change.
+- Manifest and QA checklist mark DEMO-1 CI verified. Browser-level interaction checks remain pending in owner's Codespace; no claim of full end-to-end marketplace functionality is made.
+- Next batch: homepage search/header navigation correction, then database-backed catalogue/shop/seller functionality. Existing dead routes and decorative wishlist icon are explicitly tracked in MASTER_STATE.
