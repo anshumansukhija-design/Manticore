@@ -752,3 +752,31 @@ Batch limit: two code/config files.
 
 ### SEARCH-UX-1 final CI result — 2026-11-30
 GitHub Actions run 46300450685 passed on application commit 50e6bbbd7e11587f2ff24093bad306aa71d9586d. Install, lint, server-side model tests (including search suggestion tests), MongoDB integration, typecheck and production build all succeeded. Search service and header code are CI-verified. Owner-side browser, responsive, keyboard and screen-reader checks remain pending.
+
+
+## NAV-2G — recursive category mega-menu and mobile category panel (owner-authorized continuation 2026-11-30)
+
+The current category page supports recursive browsing, but the storefront header/drawer still routes "All Categories" directly to the page. Implement the actual menu surface required by the navigation specification.
+
+### NAV-2G-A — registry and taxonomy data
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/navigation/registry.ts` | Change All Categories desktop/category-row and mobile category actions to real menu actions | Each action maps to an implemented open-menu behavior; no action placeholder | approved |
+| `src/app/layout.tsx` | Pass the existing guarded category tree and source label to the header for menu rendering | Same tree/source as category browser; only public name/slug/children serialized; local DB guard and synthetic fallback unchanged | approved |
+
+Batch limit: two application files.
+
+### NAV-2G-B — menu interaction
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/components/site-header.tsx` | Wire header, category-row, drawer and bottom-nav category triggers to the menu | All Categories opens menu; menu close restores focus; mobile drawer closes before full-screen category panel; existing search and shop nav preserved | approved |
+| `src/components/category-mega-menu.tsx` | Render root-family rail, selected path/breadcrumb, child tiles and arbitrary-depth drill-down | No fixed depth; uses taxonomy tree only; leaf links to valid category browser; "View all in family" and "Browse all categories"; keyboard arrows/Enter/Space/Esc; focus trap and restore; no fake descriptions/images/claims | approved |
+
+Batch limit: two application files.
+
+### NAV-2G-C — responsive presentation
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/globals.css` | Style compact desktop mega-menu and full-screen mobile category panel | Root/child lists scroll safely; no page overflow at 320–1920px; 44px targets; visible focus; reduced motion; existing compact header/shop cards preserved | approved |
+
+Batch limit: one application file. No new dependency, route, taxonomy schema, production database source or category depth limit is authorized.
