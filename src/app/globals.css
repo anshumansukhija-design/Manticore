@@ -685,6 +685,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .category-menu-content-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .category-menu-content-heading h3 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 400; letter-spacing: -.7px; }
 .category-menu-view-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--green); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.category-menu-product-type-note { margin: -4px 0 12px; color: #8a9085; font-size: 10px; }
 .category-menu-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -7px 0 16px; color: #9a9d94; font-size: 11px; }
 .category-menu-breadcrumb > span { display: inline-flex; align-items: center; gap: 8px; }
 .category-menu-breadcrumb button { min-height: 32px; padding: 4px 0; border: 0; background: transparent; color: #657060; font: inherit; cursor: pointer; }
