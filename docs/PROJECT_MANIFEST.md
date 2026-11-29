@@ -552,9 +552,9 @@ Batch limit: three application files. No new routes, dependencies, service domai
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/layout.tsx` | Add keyboard skip link and stable main-content focus target without creating nested `<main>` landmarks | Skip link precedes header; target is focusable; shared shell intact | in-progress |
-| `src/app/page.tsx` | Wrap homepage sections in a semantic main landmark | One homepage main landmark; section IDs/content retained | in-progress |
-| `src/app/globals.css` | Global focus visibility, skip-link presentation, ≥44px mobile quick-nav targets, and responsive header sizing | Keyboard focus visible; skip link visible on focus; touch targets ≥44px; header adjusted for tablet and 320px widths; reduced-motion retained | in-progress |
+| `src/app/layout.tsx` | Add keyboard skip link and stable main-content focus target without creating nested `<main>` landmarks | Skip link precedes header; target is focusable; shared shell intact | verified; CI run 46296288773 |
+| `src/app/page.tsx` | Wrap homepage sections in a semantic main landmark | One homepage main landmark; section IDs/content retained | verified; CI run 46296288773 |
+| `src/app/globals.css` | Global focus visibility, skip-link presentation, ≥44px mobile quick-nav targets, and responsive header sizing | Keyboard focus visible; skip link visible on focus; touch targets ≥44px; header adjusted for tablet and 320px widths; reduced-motion retained | verified; CI run 46296288773 |
 
 Batch limit: three application files. No new routes, dependencies or feature claims. Full responsive, keyboard, contrast and screen-reader audits remain outstanding.
 
@@ -566,16 +566,16 @@ Re-read the owner's frontend requirements Sections 1–4 and the complete Naviga
 ### NAV-2A — registry and storefront components
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/navigation/registry.ts` | Define typed, stable-ID navigation items and a shared implemented/enabled visibility filter for supported storefront surfaces | No dead destination; unimplemented items remain hidden; registry is consumed by header/footer; no authorization implication | approved |
-| `src/components/site-header.tsx` | Use registry for header and mobile navigation; add a compact, horizontally scrollable category-family row sourced from current demo taxonomy; keep search and accessible menu behavior | Homepage-led header; category chips data-driven from fixture; catalogue searchable; mobile menu and bottom navigation keyboard-accessible; no fake offers/account/cart/orders/market selector; preserve skip-link and focus baseline | approved |
-| `src/components/site-footer.tsx` | Render implemented footer discovery links from the shared registry and keep unsupported support/legal/seller destinations non-clickable/hidden | Footer links resolve to existing routes/sections only; no dead links; demo disclosure retained | approved |
+| `src/lib/navigation/registry.ts` | Define typed, stable-ID navigation items and a shared implemented/enabled visibility filter for supported storefront surfaces | No dead destination; unimplemented items remain hidden; registry is consumed by header/footer; no authorization implication | in-progress |
+| `src/components/site-header.tsx` | Use registry for header and mobile navigation; add a compact, horizontally scrollable category-family row sourced from current demo taxonomy; keep search and accessible menu behavior | Homepage-led header; category chips data-driven from fixture; catalogue searchable; mobile menu and bottom navigation keyboard-accessible; no fake offers/account/cart/orders/market selector; preserve skip-link and focus baseline | in-progress |
+| `src/components/site-footer.tsx` | Render implemented footer discovery links from the shared registry and keep unsupported support/legal/seller destinations non-clickable/hidden | Footer links resolve to existing routes/sections only; no dead links; demo disclosure retained | in-progress |
 
 Batch limit: three application files. No new route, dependency, seller/customer/admin workflow, account/cart/order action, live campaign, market selector, real business data or backend capability is authorized.
 
 ### NAV-2B — responsive menu presentation
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/globals.css` | Style category-family row, registry-driven header/footer links and revised mobile navigation | At 320–1920px design widths, no horizontal page overflow; category row scrolls within its own region; 44px touch targets; visible focus; reduced motion respected; existing compact shop cards unchanged | approved |
+| `src/app/globals.css` | Style category-family row, registry-driven header/footer links and revised mobile navigation | At 320–1920px design widths, no horizontal page overflow; category row scrolls within its own region; 44px touch targets; visible focus; reduced motion respected; existing compact shop cards unchanged | in-progress |
 
 Batch limit: one application file. Browser visual, keyboard and screen-reader acceptance remains owner-side and must not be claimed from CI alone.
 
@@ -594,6 +594,12 @@ The NAV-2A registry/header/footer batch now exists on main. The complete owner n
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
 | `src/lib/server/services/category-page-data.ts` | Preserve the existing category tree in page data while retaining flat compatibility data and synthetic fallback | Existing DB read guard and max-node bound remain; synthetic categories become root nodes; errors/empty DB still fall back; no unbounded traversal | approved |
-| `src/app/categories/page.tsx` | Render recursive category navigation with nested children, selected category, URL-driven state, breadcrumb path and valid filtered-catalogue links | No fixed depth; parent/child hierarchy retained; every category has a valid route; selected path and breadcrumb agree; existing demo type/listing disclosure preserved; empty/error/fallback behavior remains honest | approved |
+| `src/app/categories/page.tsx` | Render recursive category navigation with nested children, selected category, URL-driven state, breadcrumb path and valid filtered-catalogue links | No fixed depth; parent/child hierarchy retained; every category has a valid route; selected path and breadcrumb agree; existing demo type/listing disclosure preserved; empty/error/fallback behavior remains honest | in-progress |
 
 Batch limit: two application files. Existing category CSS path remains approved under NAV-2B for a separate presentation follow-up. No new route, taxonomy admin, publication workflow, schema, migration or production category source is authorized.
+
+
+### NAV-2 status reconciliation — 2026-11-30
+- Application code has been pushed to main through code head 597c74c6209d5b8b0bbe1e4b3c6a54284630511e. The shared registry, storefront header/footer, responsive styles and recursive category browser are in progress pending observed CI and owner-side browser checks.
+- Documentation closeout files MASTER_STATE and BATCH_LOG are updated. No NAV-2 path is marked verified yet.
+- A11Y-SHELL-1 CI run 46296288773 was observed successful; its three exact paths are now marked verified for CI scope only.
