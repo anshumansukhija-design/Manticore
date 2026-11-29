@@ -289,3 +289,10 @@ Self-review: verified changed code via GitHub; updated the existing dataset vali
 ## SHOP-DISCOVERY-4 verification (2026-11-29)
 
 Compact shop-card batch is CI-verified at `70cb2bac3dbb1b84b42cf9fba947293638be6b3f`. GitHub Actions run `46295400348` passed dependency install, lint, server model tests, MongoDB category integration, type-check and production build. This is CI verification only; owner-side visual checks at the required responsive widths and keyboard/screen-reader checks remain outstanding. The shop directory remains synthetic and cards still link to filtered catalogue listings; dedicated public shop profiles are not implemented.
+
+
+## A11Y-SHELL-1 — storefront accessibility baseline (2026-11-29)
+
+Approved and implemented a narrow Phase 0 shell batch: layout skip link with focusable `#main-content` wrapper; homepage now has a semantic `<main>` landmark (avoiding nested main landmarks from the shared layout); global `:focus-visible` styling; visible skip-link styling; 44px minimum for existing header search/menu and mobile quick-nav targets; tablet and narrow-screen header spacing/search adjustments for 701–900px and ≤380px widths. Existing reduced-motion CSS remains in place.
+
+Self-review confirmed the skip link is before the header, all page routes retain their existing content and the homepage has a main landmark, and the changed scope is limited to the three manifest-approved files. CI run `46296288773` for head `014ee1da39d8766197a1841f87b5122f6b529839` is queued/in progress; do not claim checks passed until completion. Owner-side keyboard, responsive at all required widths, screen-reader and contrast checks remain pending.
