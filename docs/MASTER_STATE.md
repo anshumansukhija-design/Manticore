@@ -448,3 +448,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Refined the catalogue Brand options: when a buyer searches a product term (e.g. “shoes”), brand choices are derived from published listings matching that query. If a category is also selected, the matching listings must satisfy both category and query.
 - This avoids presenting unrelated brands in the filter even when the user has not explicitly chosen a category. No brand identity is inferred from the search phrase.
 - Latest brand-filter code commit: `63cdc97c9ab0813b98caf0d83d4c38508a040e65`. CI and browser verification remain pending.
+
+
+## BRAND-DISCOVERY-2 — visual brand directory (2026-11-30)
+- Redesigned `/brands` to match the category browser's visual language: category-first heading, category chip rail, selected-category state, compact search, and responsive brand cards.
+- Category overview cards show associated demo brand counts; a category selection reveals only brands backed by published demo listings in that category. Each brand card shows a small synthetic number mark, listing count, and a direct “Browse products” action.
+- Kept the page functional and restrained: no campaign banner, no fabricated brand logos, no global mixed-brand grid, and no unfinished destinations. Brand links preserve category and brand filters.
+- CSS supports 3-column desktop, 2-column tablet, 1-column mobile, horizontal category chips on narrow screens, keyboard focus, and reduced-motion preferences.
+- Code commits: page `6b148f1c23fb`; styles `fc967b8fda48`.
+- Static self-review checked the page markup, category/listing association logic, URL preservation, responsive rules and focus styles. GitHub CI/status lookup returned no runs for the latest style commit; lint, typecheck, build and visual browser check remain pending.
