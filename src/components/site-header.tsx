@@ -132,12 +132,13 @@ export function SiteHeader({
             id="header-search-input"
             name="q"
             type="search"
+            maxLength={100}
             autoComplete="off"
             placeholder="Search the marketplace"
             value={searchQuery}
             role="combobox"
             aria-autocomplete="list"
-            aria-expanded={listboxVisible}
+            aria-expanded={suggestionsOpen}
             aria-controls={listboxVisible ? suggestionListId : undefined}
             aria-activedescendant={listboxVisible && activeSuggestion >= 0 ? suggestionListId + "-option-" + activeSuggestion : undefined}
             onFocus={() => {
@@ -184,6 +185,7 @@ export function SiteHeader({
               </div>
               {suggestionStatus === "loading" && (
                 <p className="search-suggestion-status" role="status" aria-live="polite">Finding matching suggestions…</p>
+                <div className="search-suggestion-skeleton" aria-hidden="true"><span /><span /><span /></div>
               )}
               {suggestionStatus === "empty" && (
                 <p className="search-suggestion-status" role="status" aria-live="polite">No suggestions. Press Enter to search the catalogue.</p>
