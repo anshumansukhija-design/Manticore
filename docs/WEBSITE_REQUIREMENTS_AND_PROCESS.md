@@ -2826,3 +2826,67 @@ The following features are useful candidates for Manticore but are not represent
 - Recommended pilot priority: complete the existing Section 47.9 Phase 1 scope first; then consider product comparison, Q&A, compatibility (only for selected categories), customer security center and warranty/service workflow according to launch category and operational capacity.
 - Loyalty, seller subscriptions, affiliate attribution, gift cards, public developer portal and marketing automation are post-pilot candidates. They require business-model, accounting, privacy, legal/provider and operational approval before implementation.
 - Each feature must have a product owner, requirement IDs, phase, dependency, market scope, measurable acceptance criteria, support/abuse plan and release decision. A feature must not be added to the launch checklist solely because it appears in this candidate section.
+
+
+## 65. Final offering completeness review — high-impact gaps and upcoming market obligations (2026-11-29)
+
+This section records capabilities and compliance readiness that were not sufficiently explicit in the previous offering review. It supplements existing domains and does not assert that any capability is implemented. The market-specific requirements below must be activated only after the launch-market decision and legal review; requirements with a future effective date must be tracked before that date, not added after launch.
+
+### 65.1 Marketplace grievance and consumer-protection case management
+- Provide a public, accessible complaint/grievance entry point and a case-management workflow distinct from ordinary product Q&A and general support. Capture case ID, date/time, complainant, order/product/seller references, issue category, evidence, acknowledgement, assigned owner, status, response/resolution clock, escalation, outcome and appeal/reopen where applicable.
+- Maintain a market-specific grievance officer/contact and legally required public disclosures, office/contact details, working hours, response/resolution deadlines and reporting obligations. Configure these as verified market policy, not universal hardcoded values.
+- Where required by the launch market, support external consumer-complaint/helpline integration, complaint forwarding, status reconciliation and a customer copy of the complaint as recorded. Preserve proof of forwarding and response.
+- Provide Admin queues for overdue cases, recurring seller/product issues, complaint trends and regulatory requests. Keep sensitive case data restricted and audited; do not expose internal investigation notes to sellers or other customers.
+- Acceptance: complaint received through each supported channel, acknowledgement, deadline calculation, escalation, external referral failure/retry, duplicate complaint, seller suspension, privacy access and complete audit trail.
+
+### 65.2 Buyer–seller communication and inquiry center
+- Provide secure in-platform conversation threads for permitted pre-sale product/shop inquiries and post-sale order/service communication where enabled. Threads must be linked to product, offer, quote or order context and must preserve seller/customer tenant boundaries.
+- Include message delivery/read state only when reliably supported, attachments with malware/type/size scanning and private access, report/block, moderation escalation, abuse/spam limits, notification preferences and retention rules.
+- Prevent disclosure of another seller's/customer's records. Warn against sharing passwords, payment credentials or moving payment off-platform; do not automatically expose personal contact details. Admin/support access must be reason-coded, scoped and audited.
+- Support business-hour/response-time display only from configured seller policy and actual data. Do not promise live chat or real-time availability unless staffed and operational.
+- Acceptance: unauthorized thread access, seller staff role changes, blocked/report workflow, malicious attachment, notification opt-out, order cancellation/closure and seller account suspension.
+
+### 65.3 Mobile web and installable experience decision
+- The responsive website is the required baseline. Before public pilot, make an explicit product decision whether to provide an installable Progressive Web App (PWA); do not imply native iOS/Android apps are included by responsive design alone.
+- If PWA is approved, define installability, manifest/icons, secure service worker update lifecycle, offline-safe read-only shell, network/connection states, cache exclusions for account/checkout/payment/private seller/admin data, push-notification permission and unsubscribe controls, and accessible mobile navigation.
+- Never permit offline or stale cached data to confirm stock, price, payment, order, refund, payout or administrative actions. Sensitive portals and transactional actions require online server validation.
+- Native mobile apps remain a separate future product decision with platform ownership, release/update, privacy, store-policy, deep-link and support requirements.
+- Acceptance: small screens, slow/failed network, stale cache, service-worker rollback, installation/update, notification permission denial and private-data cache inspection.
+
+### 65.4 Cookie, tracking and consent preference center
+- Provide a market-aware consent/preference center for non-essential cookies, analytics, advertising pixels, personalization and other consent-controlled processing. Essential security/transactional processing must be separated from optional marketing/tracking.
+- Record purpose, vendor, consent state, notice/policy version, timestamp, source and withdrawal/change event as required. Provide equally accessible accept/reject/customize choices where applicable, granular controls, withdrawal and re-consent when purposes/vendors materially change.
+- Consent must gate relevant client/server tags and data transmission; do not load optional trackers before valid consent where required. Integrate with Sections 11, 41.12 and 49.2 rather than create a separate privacy data inventory.
+- Acceptance: first visit, reject-all, granular selection, withdrawal, cross-device/account state where supported, region change, tag firing audit, vendor change and consent record export/deletion policy.
+
+### 65.5 Product and seller transparency, price claims and marketplace disclosure
+- On product/offer pages and checkout, present required seller identity/contact/status, product identifiers and category/market-specific safety information, price/discount basis, taxes/fees, delivery, payment, return/refund, warranty and applicable manufacturer/importer/responsible-person details before purchase.
+- Maintain a versioned disclosure schema by market/category and seller type. Admin can mark a disclosure required, validate it at listing publication and block or warn according to approved law/policy; missing information must not be filled by AI guesses.
+- Discount badges, reference/prior prices, “lowest price,” scarcity, bestseller, rankings and sponsored placement claims must be evidence-backed, timestamped and auditable. Maintain price history and ranking/ad disclosure policy for each market; prohibit deceptive interface patterns and forced/bundled unrelated charges where prohibited.
+- Preserve the exact disclosure and offer terms shown at order time in the order snapshot or linked immutable version.
+- Acceptance: missing seller/product disclosure, imported product details, stale price reference, promotion expiry, sponsored/organic distinction, market-specific required fields and changed terms at checkout.
+
+### 65.6 Public notice, product-safety and illegal-product reporting/appeals
+- Provide a clear public notice-and-action/reporting route for suspected illegal products, counterfeit/IP infringement, unsafe products, misleading listings, seller misconduct and other market-defined violations, with accessible reporting even for users who are not signed in where required.
+- Capture notice content, reporter/contact when supplied, URL/product identifiers, evidence, legal/policy basis, timestamps, reviewer, decision, action, reasons, affected listings/orders and notice/appeal state. Protect against malicious false reports and disclose only appropriate information.
+- Provide seller/user appeal or complaint workflow for moderation decisions, with independent or appropriately separated review, deadlines, outcome and reinstatement audit where required.
+- Integrate product safety alerts/recalls with affected offer, lot/serial, inventory, past purchasers, customer notice, remedy/redress and public recall notice as applicable. Do not rely solely on seller notification.
+- Acceptance: illegal-product report, anonymous/guest report, repeat abusive reporter, seller appeal, product recall after purchase, notice delivery failure and regulator request.
+
+### 65.7 Seller performance, service quality and fair remediation
+- Establish a seller-facing scorecard using defined, auditable metrics such as dispatch on time, valid tracking, cancellation, order defect/claim, response time, return/refund handling, product-data quality and customer complaints.
+- Define eligible denominator, measurement window, exclusions, minimum sample size, data freshness, market/category context and appeal/correction process. Do not present unstable small-sample metrics as definitive ranking or punitive evidence.
+- Admin may apply graduated, reason-coded interventions: education/warning, listing correction, temporary limits, review hold, suspension and offboarding, with due process, notice, appeal and audit. High-risk immediate restrictions may be applied under documented emergency policy and reviewed promptly.
+- Acceptance: metric recomputation, seller data dispute, low-volume seller, event correction, policy threshold change and remediation/appeal lifecycle.
+
+### 65.8 Market-specific India readiness register (conditional; verify current law)
+- If India is selected as a launch/target market, maintain a dated compliance register for applicable Consumer Protection (E-Commerce) Rules, consumer grievance requirements, seller disclosures, price/discount claims, sponsored search/listing disclosure, dark-pattern restrictions, consent and imported-product information. Assign legal owner, applicable effective date, implementation evidence and review cadence.
+- A Government of India Press Information Bureau release dated 10 September 2026 reports Consumer Protection (E-Commerce) Amendment Rules, 2026 with an effective date of 1 January 2027 and describes strengthened consumer complaint, search-result/sponsored-listing, price-reduction, dark-pattern, seller/product disclosure, affirmative-consent and imported-goods information provisions. Treat the release as a compliance alert; obtain and review the operative Gazette text and counsel interpretation before relying on any summarized provision or deadline.
+- Track readiness for any applicable National Consumer Helpline convergence/complaint forwarding, copy of recorded complaint, search relevance/non-manipulation, clear sponsored labels, required prior-price methodology, annual dark-pattern self-audit/certificate, seller/product information and importer/country-of-origin disclosures.
+- Do not assume India is the launch market or that this section itself establishes legal compliance. No market may be activated until authoritative current rules, amendments, notifications, jurisdiction, entity role and implementation dates are confirmed by qualified counsel.
+
+### 65.9 Final pilot offering gap checklist and decision
+- For the first public pilot, explicitly decide whether the following are launch-critical based on market and category: grievance/complaint management; notice/report/appeal; buyer–seller inquiry; seller/product transparency; seller quality monitoring; privacy/consent center; and mobile web/PWA scope.
+- The responsive web experience, accessible customer/seller/admin journeys, legal disclosures, complaint handling, safety reporting, customer communication, seller accountability and privacy choices are not optional merely because advanced loyalty, subscriptions or native apps are deferred.
+- Keep PWA, native apps, real-time chat, advanced personalization and automated seller scoring gated until staffing, privacy, support, abuse controls and measurable acceptance are approved.
+- Update the requirements traceability matrix and Section 47.9 phase boundary for any item selected for Phase 1. Section 65 is a requirements review, not implementation evidence or market/legal approval.
