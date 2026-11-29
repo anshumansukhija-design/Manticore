@@ -100,3 +100,7 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 7–9 and 13.
 - Homepage/menu/theme/campaign/ad/integration/market settings will require validated configuration records with version/draft/published state, author, timestamps and audit history where implemented.
 - Finance/order records must preserve currency and immutable order-item/commission snapshots; ads need campaign/placement/budget/measurement records once billing definitions are approved.
 - Do not create models until the corresponding manifest-approved stage and schema/API contracts are reviewed.
+
+## Section 41 data-model requirements — 2026-11-29
+
+Add entity-level uniqueness scope, FK/ownership, query-driven indexes, lifecycle/deletion and retention rules before each migration. Model separate order, payment attempt, fulfillment group, return/refund and seller settlement states; reservation records and append-only inventory/finance ledgers; provider event/idempotency records; campaign billing/valid-event records; canonical product vs variant/SKU vs seller offer; localized content by stable ID/locale/version; and media processing/approval states. Do not cascade-delete financial, dispute or audit evidence. Preserve immutable currency, price, tax and commission snapshots. These are target contracts, not implemented schemas.
