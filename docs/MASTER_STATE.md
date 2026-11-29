@@ -386,3 +386,11 @@ GitHub Actions run 46299760133 passed on category pagination commit 6bad62ecc95d
 
 ### SEARCH-UX-1 final CI result (2026-11-30)
 GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad306aa71d9586d. Confirmed successful steps: install, lint, model tests (including the new search-suggestion tests), MongoDB integration, typecheck and build. Search suggestions are CI-verified; owner-side visual/responsive and keyboard/screen-reader checks remain pending.
+
+
+## CATALOGUE-UX-1 — distinct catalogue search and filters (2026-11-30)
+
+- Text search is now a separate form/action above an optional "Filter catalogue" disclosure. Search retains currently applied filters; applying filters retains the query.
+- Category discovery tiles navigate the category browser. The catalogue's "Category filter" is a separate optional narrowing control, with helper copy clarifying its purpose.
+- Mobile quick navigation moved outside the sticky/backdrop-filter header. It is explicitly fixed to the viewport bottom and the page reserves scroll clearance.
+- Current code commits: catalogue form d3f6e13160b8; styles 16da2f56ad63; mobile nav structural fix 3ffd02c55e4a and bottom-position override 3a3500724b7e. Full CI pending; no local browser/mobile check claimed.
