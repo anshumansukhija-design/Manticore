@@ -81,12 +81,14 @@ function writeRecentlyViewed(items: StoredRecentlyViewedProduct[]): void {
 }
 
 export function RecentlyViewedTracker({ product }: { product: RecentlyViewedDemoProduct }) {
+  const { id, slug, name, shop, price, art, symbol } = product;
+
   useEffect(() => {
     const now = Date.now();
-    const current: StoredRecentlyViewedProduct = { ...product, viewedAt: now };
-    const existing = readRecentlyViewed(now).filter((item) => item.slug !== product.slug);
+    const current: StoredRecentlyViewedProduct = { id, slug, name, shop, price, art, symbol, viewedAt: now };
+    const existing = readRecentlyViewed(now).filter((item) => item.slug !== slug);
     writeRecentlyViewed([current, ...existing].slice(0, MAX_ITEMS));
-  }, [product.id, product.slug, product.name, product.shop, product.price, product.art, product.symbol]);
+  }, [id, slug, name, shop, price, art, symbol]);
 
   return null;
 }
@@ -96,8 +98,11 @@ export function RecentlyViewedProducts() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    setItems(readRecentlyViewed(Date.now()));
-    setLoaded(true);
+    const timer = window.setTimeout(() => {
+      setItems(readRecentlyViewed(Date.now()));
+      setLoaded(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!loaded || items.length === 0) return null;
