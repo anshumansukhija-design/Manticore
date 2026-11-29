@@ -604,3 +604,12 @@ GitHub Actions run 46299358107 passed on code commit 94eb12dc22a77d80d36197d9b0d
 - Self-review identified shop-profile breadcrumbs, category/brand chips and some links under 44px. Added `min-h-11` (44px) to these interactive targets, including listing links and pagination.
 - Changed only the already-authorized `src/app/shops/[slug]/page.tsx`; commit 96618bbd2e8745a2e67f3fb687f86a33e91f31ae.
 - CI run 46299607305 is pending. Previous profile CI run 46299358107 passed before this refinement; do not treat the latest page commit as verified until its run passes.
+
+
+## NAV-2F — recursive category child pagination (2026-11-30)
+
+- Self-review found that the category browser rendered every direct child tile at once. Added 24-per-page pagination to the existing recursive category browser.
+- Validates `childPage` with Zod; invalid/out-of-range values redirect to a canonical page. Category selection, breadcrumbs and back links reset to page 1. Pagination status is announced and previous/next controls meet 44px minimum height.
+- No taxonomy depth limit, schema, dependency, route or API was added. Category traversal remains iterative; only the displayed sibling list is paginated.
+- Exact code path: `src/app/categories/page.tsx`; commit 6bad62ecc95d5ab242a044cace2b2172351947c4.
+- CI pending for this code commit; no verification claim yet.
