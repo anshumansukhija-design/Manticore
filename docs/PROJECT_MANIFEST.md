@@ -611,7 +611,13 @@ The category-family row must reflect the same taxonomy source as the category br
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/layout.tsx` | Load category page data on the server and pass only root family name/slug values to the header | Existing local DB opt-in/loopback/database guard and synthetic fallback reused; no DB connection unless existing flag permits; no private fields passed to client | approved |
-| `src/components/site-header.tsx` | Render category row from the root family data supplied by the server shell; use registry destination for the logo/home link | Header row and category browser share one source; no direct fixture import in client component; logo destination/accessible name sourced from registry | approved |
+| `src/app/layout.tsx` | Load category page data on the server and pass only root family name/slug values to the header | Existing local DB opt-in/loopback/database guard and synthetic fallback reused; no DB connection unless existing flag permits; no private fields passed to client | in-progress |
+| `src/components/site-header.tsx` | Render category row from the root family data supplied by the server shell; use registry destination for the logo/home link | Header row and category browser share one source; no direct fixture import in client component; logo destination/accessible name sourced from registry | in-progress |
 
 Batch limit: two application files. No public production DB switch, new API, new schema, or market activation is authorized.
+
+
+### NAV-2E status reconciliation — 2026-11-30
+- Code commits layout d79998d87456da358316a9a7ae6332576797450c, header 51e73f4f314f80c57e4dd12a1dfde90c178b8d48 and footer 885171da98af5c339dd8b3bfd2183b502ed6dc82 are on main.
+- Latest application code head: 885171da98af5c339dd8b3bfd2183b502ed6dc82. NAV-2/NAV-2E remain in-progress pending observed CI and owner browser checks.
+- MASTER_STATE and BATCH_LOG include the NAV-2E source-alignment review and commits.
