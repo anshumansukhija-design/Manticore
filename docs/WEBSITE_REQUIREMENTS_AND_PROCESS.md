@@ -653,6 +653,8 @@ Any requirement change identifies impact on UX, routes, data/API, security, mani
 
 ## 39. Current implementation vs target scope
 
+**Snapshot rule:** implementation statements in this section are dated context only. Before making any current-state claim, verify the repository branch/commit, MASTER_STATE.md, actual files and relevant CI/test evidence. Update this snapshot when the verified state changes.
+
 This document is broad by design. The repository currently has a synthetic in-memory catalogue and demo storefront/directory work; it is not a production database-backed marketplace. Authentication, seller onboarding, shop profiles, admin operations, payments, real integrations, advertising, tax/shipping, settlements and international market activation remain unimplemented unless current MASTER_STATE evidence says otherwise.
 
 Before every task, compare target requirements with current main, actual files and CI. Target requirements must never be reported as implemented features.
@@ -804,6 +806,8 @@ Partial order cancellation, fulfillment, return and refund operate on order line
 
 
 ## 43. Marketplace wallet system — customer, seller and finance
+
+**Scope clarification:** seller earnings, seller payable, settlement statements and payout records are core marketplace finance capabilities and are not, by themselves, a customer stored-value wallet. Customer wallet funding, transferable/withdrawable stored value, gift balance and wallet-to-wallet transfers are separately gated capabilities. They remain disabled until market-specific legal, accounting, licensed-provider and owner approvals are recorded. This clarification controls any broader wording in this section or other sections.
 
 The wallet is a first-class marketplace feature with customer-facing, seller-facing and finance/admin workflows. It must be designed as a regulated-money-sensitive ledger system, not as a mutable balance field or a simple UI counter. This is a target specification; wallet implementation and live-money activation are not yet claimed.
 
@@ -1168,7 +1172,7 @@ This section refines the broad Section 44 inventory into module-level acceptance
 - Cross-cutting: all mandatory gates have evidence; CI/a11y tests run; restore drill and incident runbook exist.
 - These criteria define completion evidence. They do not assert that any area is complete today.
 
-## 46.8 Mapping note
+### 46.8 Mapping note
 Section 46 explicitly enumerates the owner's 31 Admin modules and detailed Seller, Customer, International and Cross-cutting acceptance criteria. Where Sections 44–45 already state a requirement, Section 46 makes its module-level behavior and completion evidence more precise; it does not silently replace or contradict those earlier sections.
 
 
@@ -1291,7 +1295,7 @@ These decisions are not silently resolved by this requirements section. Record c
 - **Seller risk and statutory reporting:** seller/product liability evidence, market-specific seller reporting/tax platform reporting obligations, reportable transaction data, corrections and filing evidence must be configured with legal/accounting review. Do not hardcode one country's reporting rules globally.
 
 
-## Section 48 — Operational, cross-border and transaction edge cases (owner review, 2026-11-29)
+## 48. Operational, cross-border and transaction edge cases (owner review, 2026-11-29)
 
 This section supplements Sections 41–47. It is requirements-only and does not mark any workflow implemented. Market-specific legal, tax, export-control, payment-provider and carrier rules must be approved by qualified owners before activation; do not hardcode one jurisdiction's rules globally.
 
@@ -1392,7 +1396,7 @@ This section supplements Sections 41–47. It is requirements-only and does not 
 
 
 
-## Section 49 — Operational assurance and acceptance hardening (2026-11-29)
+## 49. Operational assurance and acceptance hardening (2026-11-29)
 
 This supplements Sections 1–48 without duplicating their marketplace capabilities. These are target requirements, not implementation evidence or launch approval.
 
@@ -1417,7 +1421,7 @@ WCAG 2.2 AA remains the target. Automated scans are insufficient alone; record m
 ### 49.7 Ownership and decision register
 Assign accountable roles before market/high-risk activation for security incidents, privacy requests, seller due diligence, product compliance/recall, finance reconciliation, AI/search quality, accessibility, support escalation and release. Record market/provider choices, sources, thresholds, SLAs, deadlines, retention, review cadence and exceptions with owner, date, scope, rationale, evidence and review/expiry date. Missing owner, legal/provider decision, authoritative source or runbook means blocked/deferred and disabled—not an implementation default. This section authorizes documentation alignment only, not app code, schema, dependencies, providers, credentials, live finance or market launch.
 
-## Section 50 — Automatic sitemap generation and Admin SEO control (2026-11-29)
+## 50. Automatic sitemap generation and Admin SEO control (2026-11-29)
 
 This section defines the target sitemap and crawler-directive capability for Manticore. It is a requirements specification, not evidence that sitemap generation, SEO controls, or search-engine submission are implemented. It extends the existing Content/SEO/Media, Admin Control Center, route registry, publishing, background-work, international-market, and operational requirements.
 
@@ -1474,7 +1478,7 @@ This section defines the target sitemap and crawler-directive capability for Man
 - Verify robots.txt has the correct sitemap directive and safe environment behavior; test that robots rules are not relied on to protect private pages. Include automated XML/schema/protocol validation and representative browser/crawler checks.
 - Release evidence must include exact tested commit/build, configuration, test cases/results, generated sitemap sample or validation report, failure/recovery evidence, freshness objective and owner approval. A documentation change or green CI alone does not mean this feature is implemented or SEO-ready.
 
-## Section 51 — Recursive category hierarchy with unlimited nesting (2026-11-29)
+## 51. Recursive category hierarchy with unlimited nesting (2026-11-29)
 
 ### 51.1 Unlimited category depth
 - Manticore category taxonomy must support **unlimited levels of subcategories** from the product/business perspective. There is no fixed maximum depth such as 3, 5 or 10 levels and no hard-coded hierarchy schema.
@@ -1515,7 +1519,7 @@ This section defines the target sitemap and crawler-directive capability for Man
 - Verify category moves/slug changes correctly update descendants, listings, attributes, redirects, canonical metadata and sitemap output, with no orphaned data or redirect loops.
 - Record test evidence and the actual tested depth/scale. Test depth is evidence of implementation robustness, not a new maximum-depth requirement. Documentation alone does not mean recursive taxonomy is implemented.
 
-## Section 52 — General site settings and marketplace configuration (2026-11-29)
+## 52. General site settings and marketplace configuration (2026-11-29)
 
 This section defines the target configuration capability corresponding to the supplied marketplace theme's general-settings screen. It refines the existing Admin Control Center, Design & Theme, Countries/Languages/Currencies, Commerce Rules, Shipping, SEO and Integrations requirements. These are target requirements only; they do not indicate that settings or an admin UI currently exist.
 
@@ -1630,7 +1634,7 @@ The admin screen must be organized into navigable sections/tabs rather than one 
 - Acceptance evidence must cover role matrix, scope/precedence, validation, concurrent updates, atomic publication, propagation/cache invalidation, rollback, secret redaction, safe defaults, market isolation, historical financial immutability, accessibility and responsive UI. Documentation and a settings mockup are not evidence of implementation.
 
 
-## Section 53 — Email delivery, SMTP/provider configuration and notification templates (2026-11-29)
+## 53. Email delivery, SMTP/provider configuration and notification templates (2026-11-29)
 
 This section defines Manticore's email infrastructure and admin-managed email templates, based on the supplied theme's Mailer/SMTP and template screens. It extends the existing Integration Center, notification, account security, seller, order, refund, support, consent and operational-job requirements. It is a target specification only: SMTP, email templates, test sending and delivery monitoring are not considered implemented unless verified in the application and release evidence.
 
@@ -1708,7 +1712,7 @@ This section defines Manticore's email infrastructure and admin-managed email te
 - The FastKart sample values and its suggested port/encryption troubleshooting text are not Manticore production defaults. SMTP port/encryption must match the selected provider's current documented configuration; never disable TLS verification or use a theme's “switch to sendmail” suggestion as an unreviewed production workaround.
 - This section is requirements documentation only. It does not claim SMTP/provider integration, mail templates, test email, notification queues or deliverability operations are implemented.
 
-## Section 54 — Multi-provider SMS gateway and notification management (2026-11-29)
+## 54. Multi-provider SMS gateway and notification management (2026-11-29)
 
 This section defines Manticore's target SMS capability, extending Sections 52–53 and the account, seller, order, refund, wallet/withdrawal, consent, privacy and operational requirements. Manticore must support multiple interchangeable SMS providers, not a Twilio-only implementation. This is requirements documentation only; no provider is connected and no SMS is being sent.
 
@@ -2709,3 +2713,114 @@ Section 62 is the cross-cutting master blueprint for Sections 59–61. It establ
 - Payment launch is not complete until end-to-end financial reconciliation, operational support, provider approval, security review, market/legal review and recovery testing are signed off.
 - This section is requirements only and does not assert any payment capability is currently implemented.
 
+
+
+## 63. Requirements normalization, correction register and authoritative roadmap (owner review 2026-11-29)
+
+This section records cross-document corrections needed to keep the large requirements set coherent. It does not delete the capabilities already specified. Where earlier wording conflicts with this section, this section controls until a dated owner-approved decision supersedes it.
+
+### 63.1 Canonical requirements and implementation truth
+- This document is the canonical owner requirements source for Sections 1–64. PROJECT_MANIFEST.md controls exact paths that may be changed; PROJECT_SPEC.md, architecture/decision records, data/API contracts and dependency maps define technical contracts; MASTER_STATE.md and repository/test evidence define verified implementation status. No planning document or UI menu proves implementation.
+- Every requirement must have a stable requirement ID, owning domain, phase, dependency, decision status, acceptance evidence and implementation status. New requirements in Sections 63–64 must be added to the traceability matrix before implementation.
+- Use statuses: proposed, owner-approved, blocked-by-decision, deferred, implemented-unverified, verified, retired. “Implemented” requires code evidence; “verified” requires recorded test/acceptance evidence.
+
+### 63.2 One authoritative phase and release roadmap
+- Section 47.9 is the authoritative product phase boundary: Phase 1 pilot, Phase 2 post-pilot/gated capabilities, and enterprise/international target. Sections 16, 44, 47, 62 and any roadmap/prompt must reference that phase model rather than independently inventing or reordering phases.
+- A capability may be split into foundation, operational/manual pilot, automation and advanced expansion. State explicitly which slice is in each phase; do not imply that a complete enterprise module is required to launch the pilot.
+- Each release gate records capability, requirement IDs, dependency, market/provider/legal decision, migration/rollback, tests, operational owner and evidence. Manual operations are acceptable only when staffed, documented, access-controlled, audited and disclosed as manual.
+
+### 63.3 Proposed defaults and owner decisions
+- Any numeric value, policy, provider, country, currency, legal model, reservation TTL, commission basis, hold period, SLA, AI quality target, fraud threshold, retention period or routing rule not explicitly owner-approved is a proposal—not a production default.
+- Label values as fixed invariant, proposed default, owner decision, market/provider-specific or verified technical constraint. Record the selected value, rationale, approving owner/date, affected requirement IDs and migration/rollback in the decision register.
+- Do not hardcode proposed values into production logic. Use validated, versioned configuration only where the relevant requirements and manifest authorize it.
+
+### 63.4 Financial and wallet boundary reconciliation
+- The authoritative financial domain and append-only ledger govern payment, wallet, seller payable, refund, settlement, commission and payout records. A UI balance is a derived view, not a source of truth.
+- Core pilot finance includes payment records, seller payable calculations, refunds, reconciliation visibility and legally approved payout operations. These do not automatically authorize customer wallet top-ups, stored value, transfers, gift cards or withdrawable customer balances.
+- Customer wallet funding/transfer/withdrawability, internal credit products, escrow-like holding and platform custody of customer/seller funds require separate market-specific legal, accounting, provider and owner approval. Keep such features disabled until approved; use appropriately licensed providers where required.
+- Provider payment success, platform ledger posting, provider settlement and seller payout are distinct events and statuses. No gateway redirect or seller action can prove payment or settlement.
+
+### 63.5 AI/search target and safety clarification
+- Separate latency, timeout, availability, relevance/quality, index freshness, cost/token budget and fallback behavior. Provisional numerical targets remain evaluation benchmarks until owner-approved and recorded.
+- AI output may propose intent, attributes, category mapping or content, but cannot create authoritative facts, grant permissions, bypass filters/restrictions, set legal/tax classifications, approve sellers or finalize compatibility/safety determinations.
+- Deterministic validation, authorization, policy filters and server-side data remain authoritative. On timeout, malformed output, low confidence or budget exhaustion, use a documented deterministic fallback and preserve a usable customer journey.
+
+### 63.6 Consolidation and heading/traceability maintenance
+- Sections 9, 44.1 and 46.2 describe overlapping Admin capabilities; Sections 24, 44.2, 46.3 and 57 overlap seller capabilities; Sections 21, 44.3 and 46.4 overlap customer capabilities; Sections 13, 41, 43 and 59–62 overlap finance/payment. Keep detailed behavior in the domain's designated canonical section and use references/mappings elsewhere. Do not delete owner requirements merely to reduce repetition.
+- Keep section numbering and heading hierarchy consistent. Numbered sections use “## N. Title”; subsections use “### N.x Title”; explanatory mapping notes are not peer numbered sections. Contents/anchors and traceability links must be updated after renumbering.
+- Section 51 seller-facing category capabilities must precede its acceptance/verification subsection. Do not create fixed category-depth limits when the requirement is logically recursive.
+- Update source inventory entries with exact repository path, source revision/date, authority level and sections incorporated. Unavailable source artifacts must be identified as unresolved rather than treated as reviewed.
+
+### 63.7 Acceptance definition and evidence
+- A requirement is testable only when its actor, preconditions, permitted action, expected state/result, failure behavior, authorization boundary and measurable acceptance evidence are specified where applicable.
+- For money, inventory, order, identity, moderation and other high-integrity domains, include concurrency, retries, duplicate events, partial failure, permission denial, recovery and audit tests—not only happy-path UI tests.
+- A visual control without a functioning authorized workflow must be hidden, disabled with a clear explanation, or explicitly labeled as a non-production demo. Never expose a control that appears to perform a financial or administrative action but does not.
+- Production readiness requires domain acceptance, security/privacy review, accessibility/responsive review, operational runbooks, monitoring, backup/restore and rollback evidence. CI success alone is not product acceptance.
+
+### 63.8 Owner review and change control
+- Before implementation, resolve only decisions that materially block the current phase. Record later-phase decisions as deferred with a responsible owner and trigger date/event.
+- When a requirement changes, update its canonical section, requirement ID/traceability, phase roadmap, manifest-approved paths, contracts, tests and current-state records together. Preserve history and explain the reason for change.
+
+## 64. Useful features not yet clearly specified — candidate product expansion
+
+The following features are useful candidates for Manticore but are not represented as fully specified, approved or implemented modules unless separately evidenced. Add them as target requirements with phase and legal/provider gates; do not make all of them mandatory for the first pilot. These requirements extend existing catalog, customer, seller, support, notification and security modules rather than creating duplicate foundations.
+
+### 64.1 Product comparison
+- Customers may select a bounded number of products within compatible comparison groups and compare price, seller/offer, delivery estimate, warranty, returns and category-specific specifications in a responsive, accessible table.
+- Attribute definitions must identify unit, data type, normalization and comparability. Convert units only through validated conversion rules; mark missing/unknown values as unavailable, never as zero or equivalent.
+- Comparison must preserve variant/offer distinction, market availability and current price/stock freshness. Revalidate before cart/checkout; comparison is informational and does not reserve inventory.
+- Acceptance: keyboard/screen-reader operation, mobile layout, mixed units, missing attributes, variant mismatch, stale price/stock and unavailable-market cases.
+
+### 64.2 Product questions and answers (Q&A)
+- Product pages may support customer questions and seller/platform answers, with verified-purchase indicator only when supported by order evidence; it must not be confused with a product review.
+- Include moderation/reporting, spam and personal-data detection, seller response notifications, edit history, helpfulness signals with abuse controls, unanswered-question queue and escalation for safety/legal claims.
+- Answers must be scoped to product/variant and market when specifications differ. Seller cannot delete legitimate criticism or fabricate verified-purchase status. Admin moderation decisions require reason and audit.
+- Acceptance: cross-tenant access denial, abuse/report workflow, notification preferences, deleted/restricted product handling and seller-account suspension behavior.
+
+### 64.3 Product compatibility and fitment
+- For eligible categories, support structured compatibility such as make/model/year/trim, device/model, part number, dimensions, connector, material or validated technical requirements.
+- Compatibility data must have source/provenance, effective dates, market/category scope and review status. Sellers may submit evidence; platform-approved rules or authoritative datasets determine published fitment where safety/financial risk is material.
+- AI may assist search or suggest candidate matches but cannot be the authoritative compatibility decision. Display uncertainty and ask customers to verify critical identifiers; support correction/report-mismatch workflow.
+- Acceptance: false-match prevention, incomplete identifiers, overlapping model years, regional variants, seller edits, data-source updates and product/variant mismatch.
+
+### 64.4 Customer account security center
+- Customer account security page shows active sessions/devices, recent security events, session revoke and sign-out-all-devices; allow passkeys/WebAuthn where supported and approved.
+- Include safe account recovery, recovery-code lifecycle where applicable, verified contact changes, login/security notifications, step-up authentication for sensitive actions and protection against account enumeration.
+- Never expose password, secret recovery token or full authentication credential. Session/device labels must not overclaim precise identification; allow customer to report an unfamiliar session.
+- Acceptance: stolen/expired session, revoked session, contact-change takeover attempt, passkey fallback/recovery, rate limiting and notification failure cases.
+
+### 64.5 Warranty and after-sales service center
+- Support product warranty terms, eligibility, duration, seller/manufacturer responsibility, proof of purchase, serial/lot validation where applicable and authorized manuals/service documents.
+- Customer may register eligible product, submit a warranty/service claim, provide evidence, track status, respond to requests and escalate. Seller/manufacturer/service partner receives only authorized case and order data.
+- Admin manages service partner eligibility, claim routing, SLA, inspection/repair/replacement decision, parts/repair tracking, disputes and audit. Warranty does not override statutory consumer rights.
+- Acceptance: expired/invalid warranty, serial mismatch, transferred/resold product policy, seller closure, return/refund overlap, document access and cross-market warranty rules.
+
+### 64.6 Loyalty, rewards and referral program
+- Optional program may support points, tiers, eligible earn/redeem events, referral codes, campaign limits, expiry, customer-visible history and terms.
+- Rewards must use a dedicated auditable rewards/liability ledger and must not be confused with cash, customer wallet funds or seller earnings. Redemption eligibility, transferability, tax/accounting treatment and expiry require market-specific approval.
+- Refunds, cancellations, chargebacks, self-referral, duplicate accounts, collusion and promotional abuse must reverse or adjust rewards through linked entries and explainable policy.
+- Acceptance: reward accrual/redemption concurrency, partial refund, referral abuse, expiry, account closure, campaign pause and ledger reconciliation. Phase: post-pilot/gated.
+
+### 64.7 Seller plans and subscription billing
+- If seller subscription monetization is enabled, define plan catalogue, included limits/features, billing period, trial, renewal, upgrade/downgrade, proration, cancellation, failed payment, grace period, suspension and reactivation.
+- Separate subscription invoices/receivables from marketplace commissions, payment collection, seller proceeds and seller payout ledger. Seller must see plan price, taxes, renewal date, cancellation effect and billing history before consent.
+- Admin may create versioned plans and eligibility rules with preview, approval, audit and migration behavior for existing sellers. No retroactive price change without required notice/consent.
+- Acceptance: failed renewal, payment retry, plan change mid-cycle, cancellation, seller suspension, refund and subscription-provider webhook replay. Phase: post-pilot, only if approved business model.
+
+### 64.8 Saved searches and search alerts
+- Customers may save a search query and validated filters, rename/pause/delete it, and opt into alerts for relevant new or changed listings.
+- Persist a normalized query/filter snapshot, locale/market, consent/channel, frequency cap and last-notified cursor. Alert generation must respect current visibility, seller/listing status, market eligibility and customer notification preferences.
+- Avoid repeated alerts for the same listing/update; provide unsubscribe and clear saved-search management. Do not store sensitive search content longer than the approved retention policy.
+- Acceptance: changed filters, deleted/restricted listing, duplicate events, notification opt-out, locale/market changes and alert-volume limits. Phase: post-pilot.
+
+### 64.9 Additional future candidates (not launch blockers)
+- **Native affiliate/partner attribution:** tracked links, attribution policy, disclosure, commission calculation, fraud detection, refund reversal, payout/tax reporting and partner access controls.
+- **Gift cards:** purchase/issuance, code security, partial redemption, balance ledger, expiry/legal rules, loss/reissue, refunds, fraud controls and accounting liability; distinct from wallet stored value and gated by law/provider approval.
+- **Public developer/partner portal:** API docs, sandbox, scoped API credentials, webhook subscription/testing, delivery logs, quotas, version/deprecation policy and credential revocation.
+- **Marketing automation:** consent-based segments, campaign journeys, abandoned-cart communications, frequency caps, attribution, suppression and audit; transactional/security communications remain separate.
+- **Product data quality and duplicate resolution:** candidate duplicate detection, GTIN/MPN/brand/variant identity matching, evidence/provenance, admin merge/split workflow, seller offer remapping and reversible audit. Extend Section 45 rather than creating a second product identity system.
+
+### 64.10 Feature prioritization and release gates
+- Recommended pilot priority: complete the existing Section 47.9 Phase 1 scope first; then consider product comparison, Q&A, compatibility (only for selected categories), customer security center and warranty/service workflow according to launch category and operational capacity.
+- Loyalty, seller subscriptions, affiliate attribution, gift cards, public developer portal and marketing automation are post-pilot candidates. They require business-model, accounting, privacy, legal/provider and operational approval before implementation.
+- Each feature must have a product owner, requirement IDs, phase, dependency, market scope, measurable acceptance criteria, support/abuse plan and release decision. A feature must not be added to the launch checklist solely because it appears in this candidate section.
