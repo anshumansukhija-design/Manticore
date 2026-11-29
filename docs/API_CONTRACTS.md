@@ -117,3 +117,13 @@ Every Admin module action must map to a real typed contract with server-side per
 ## Requirements traceability update — 2026-11-29
 
 `docs/REQUIREMENTS_TRACEABILITY.md` maps the Section 46 Admin/Seller/Customer/International/API foundation requirements to acceptance evidence. API implementation must enforce server-side actor, role, ownership, schema, eligibility and idempotency checks; expose permitted lifecycle commands rather than arbitrary status/balance updates; and record correlation/audit evidence. No API endpoint is implemented merely by being listed in the ledger.
+
+
+## Section 47 API contract requirements
+- Market/customs quote APIs return lane, Incoterm/version, import-charge mode, importer responsibility, included/excluded components, currency, estimate/guarantee flag, quote expiry/provider source; never accept client-calculated landed total as authoritative.
+- Customs document endpoints are order/line-snapshot bound, role/market scoped, versioned and audited; seller-entered HS/origin fields require validation/review state.
+- Financial close/reconciliation endpoints enforce period state, role/dual approval, idempotent batch import/matching and compensating-entry correction; closed-period mutation is rejected.
+- IP notice/appeal/recall APIs validate claimant/evidence, scope, deadlines and notification/audit; allegations alone do not auto-apply final penalties.
+- Support session grant/revoke APIs require ticket, reason, target, scope, step-up, expiry and immutable access logs; no unbounded impersonation token.
+- Country address/tax-ID validation APIs are schema/version/provider aware and return field-level correction results without leaking sensitive values.
+- Carrier/fleet event APIs authenticate source, verify signature where available, normalize event codes, enforce replay/idempotency and reject client-spoofed delivery/POD.
