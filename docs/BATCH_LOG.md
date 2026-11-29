@@ -685,3 +685,5 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review: fetched the updated page and CSS; confirmed the large “Filter catalogue” summary is absent, the icon submit/filter controls exist, and the old mobile stacked-search layout is gone. Existing forms remain GET forms to `/products`.
 - Code commits: `8176f6e2aad940043e3cadad72098c02f8c3dcaf`, `aeda4cea1ed4621e78a5f382c0afae89f0ef1834`.
 - GitHub CI status was not surfaced for the latest application commit; do not claim CI passed. Owner-side desktop/mobile browser check remains pending.
+
+- Follow-up self-review positioned the expanded filter form as an anchored dropdown below the funnel icon so it does not widen the toolbar's grid column; latest CSS commit `6f17264438d368e62e42efd147e15afd8e7dd068`.
