@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Types } from "mongoose";
-import { evaluateListingEligibility, type ListingEligibilityInput } from "./listing-eligibility";
+import {
+  evaluateListingEligibility,
+  type ListingEligibilityInput,
+  type ListingEligibilityReason,
+} from "./listing-eligibility";
 
 function eligibleInput(): ListingEligibilityInput {
   const productId = new Types.ObjectId();
@@ -37,10 +41,8 @@ function eligibleInput(): ListingEligibilityInput {
   };
 }
 
-function hasReason(input: ListingEligibilityInput, reason: string): boolean {
-  return evaluateListingEligibility(input).reasons.includes(
-    reason as ListingEligibilityResult["reasons"][number],
-  );
+function hasReason(input: ListingEligibilityInput, reason: ListingEligibilityReason): boolean {
+  return evaluateListingEligibility(input).reasons.includes(reason);
 }
 
 test("allows a simple public listing with eligible product, category, seller and shop", () => {

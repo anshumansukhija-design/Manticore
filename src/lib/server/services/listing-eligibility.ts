@@ -36,8 +36,6 @@ export type ListingEligibilityReason =
   | "variant-product-mismatch"
   | "variant-unexpected";
 
-type ReferenceId = string | Types.ObjectId | { _id?: unknown; toString(): string };
-
 export interface ListingEligibilityInput {
   listing: {
     _id?: unknown;
