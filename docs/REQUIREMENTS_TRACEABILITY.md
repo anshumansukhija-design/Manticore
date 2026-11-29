@@ -539,3 +539,9 @@ Section 71 requires safe fallback and independently administered configuration f
 - `MOBILE-SEARCH-UX-02`: mobile header search is placed in a dedicated full-width row below brand/actions while retaining the existing deterministic suggestion interaction and `/products` fallback.
 - Exact code head `a6e95138de7f1bbd44c9c2a9000b899d51153549` passed run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) for Compose validation, install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Manual owner visual/mobile/keyboard/screen-reader acceptance remains pending. Do not mark production storefront wishlist/search requirements fully implemented.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 — placement-only verification (2026-11-30)
+- Product-card wishlist affordance is inset 1px from the top/right of the image. Product detail wishlist is an icon-only accessible heart aligned immediately beside the displayed price; disabled “Add to cart — Coming soon” sits beneath. Cart/checkout remains not implemented.
+- This is only UI placement for the browser-local demo wishlist, not production customer wishlist or purchase capability.
+- Exact code head `bcf25a76b779e15216a967ce40bd352966afaf01` passed run [46321925033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321925033) for lint, model/server tests, MongoDB integration, type-check and build. Owner manual visual/accessibility check remains pending.

@@ -476,3 +476,11 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Exact-head GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) passed Compose validation, install, lint, server/model tests, MongoDB integration, type-check and build.
 - [ ] Owner browser visual/responsive/mobile-touch/keyboard/screen-reader acceptance; do not mark complete until checked on actual devices/browser.
 - [ ] No claim of real wishlist/account sync, real catalogue, purchase/checkout or live offer functionality.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 — follow-up layout verification (2026-11-30)
+- [x] Product-card heart is inset only 1px from top and right edges of its image area.
+- [x] Product detail uses heart-only wishlist control directly to the right of the price; no large text CTA remains.
+- [x] Disabled “Add to cart — Coming soon” placement is directly below the price/heart row; cart remains nonfunctional and clearly gated.
+- [x] Exact-head CI run [46321925033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321925033) passed lint, model/server tests, MongoDB integration, type-check and production build.
+- [ ] Owner visual/mobile/keyboard/screen-reader review on local browser/device.

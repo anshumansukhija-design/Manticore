@@ -1359,3 +1359,9 @@ Owner requests the product-card heart closer to the upper-right corner and a com
 - `src/components/demo-wishlist.tsx`: detail wishlist control becomes icon-only while retaining accessible name, pressed state, storage sync and status feedback.
 - `src/app/products/[slug]/page.tsx`: place price and heart on one row; show a disabled, clearly marked “Add to cart — Coming soon” because cart/checkout is not implemented. No cart behavior, inventory reservation, payment or order functionality is authorized.
 CI must pass on exact code head. Owner browser/mobile/keyboard/screen-reader review remains pending.
+
+
+### PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 — exact-head verification
+- Code commit `bcf25a76b779e15216a967ce40bd352966afaf01` passed GitHub Actions run [46321925033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321925033): Compose validation, dependency install, lint, server/model tests, MongoDB integration, type-check and production build.
+- Final visual placement: product-card heart offset is 1px from top/right; product-detail heart is an icon-only 46px accessible control immediately to the right of the price; disabled “Add to cart — Coming soon” is directly beneath. No cart behavior was activated.
+- Owner visual/mobile/touch/keyboard/screen-reader review remains pending; no local browser test is claimed.

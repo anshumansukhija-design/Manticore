@@ -646,3 +646,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - The product-card control remains a separate button from the product link and retains accessible Save/Remove naming, `aria-pressed`, focus behavior, and existing browser-local synchronization. Detail CTA remains a demo wishlist only; no purchase flow was introduced.
 - Exact-head GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) succeeded: Compose validation, install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Owner browser visual/responsive/touch/keyboard/screen-reader acceptance remains pending. The assistant did not claim to update or test the owner's local browser.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 — placement refinement verified (2026-11-30)
+- Product-card heart moved from 7px inset to 1px top/right inset. Product detail has only a heart icon (accessible label and pressed state retained) aligned directly to the right of the price, not a large Save text button. The disabled “Add to cart — Coming soon” placeholder is immediately below the price/heart row.
+- Cart remains unavailable; no click action, inventory, payment or checkout was implemented. Existing demo wishlist storage/events/routes remain unchanged.
+- Exact code commit `bcf25a76b779e15216a967ce40bd352966afaf01` passed GitHub Actions run [46321925033](https://github.com/anshumansukhija-design/Manticore), including Compose validation, install, lint, server/model tests, MongoDB integration, type-check and build. Owner visual/device/accessibility review remains pending.

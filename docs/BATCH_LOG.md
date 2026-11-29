@@ -943,3 +943,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review inspected the exact compare diff and caught/corrected a first-pass placement issue so the detail toggle is actually beside the price, not left in the variants section.
 - Final code head `a6e95138de7f1bbd44c9c2a9000b899d51153549` passed GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498): Compose validation, install, lint, model/server tests, MongoDB integration, type-check and production build.
 - Browser visual/responsive/accessibility review remains owner-pending; no local site or browser acceptance is claimed.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 — refinement batch (2026-11-30)
+- Applied exact-path manifest authorization to `src/app/globals.css` only: moved product-card heart to 1px top/right inset and changed product detail price-heart row from distributed alignment to compact adjacent alignment (18px gap). Existing detail icon-only control and disabled Add to cart placeholder remain in the already-approved component/page implementation.
+- Self-review of compare confirmed exactly one CSS file changed and no wishlist persistence or cart functionality was altered.
+- Code head `bcf25a76b779e15216a967ce40bd352966afaf01` passed exact-head GitHub Actions run [46321925033](https://github.com/anshumansukhija-design/Manticore): Compose validation, install, lint, server/model tests, MongoDB integration, type-check and build.
+- The preceding run on parent commit `dba276fe45268b9ae78b66b387a2fcc5c8320aff` failed during container initialization; retry on the final code head initialized successfully and passed. Owner browser visual/accessibility review remains pending.
