@@ -324,3 +324,18 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Corrected historical stale records: PR #1 is closed as superseded, not open; `/categories` is present on main; PRs #5/#6 are closed unmerged and relevant requirements are already in the canonical main document.
 - Current owner requirements are Sections 1–66; Node 24 + local MongoDB Compose bootstrap is complete and CI run 46275994101 passed.
 - DB-1/DB-2 are now explicitly approved exact-path batches. This supersedes older batch-log entries saying no next batch was authorized or the category browser was absent.
+
+
+## International requirements documentation batch — 2026-11-29
+
+Owner supplied additional operational international-market requirements and asked that they be incorporated directly into the website requirements and maintained going forward.
+
+Documentation updates completed (requirements-only; no application code changed):
+- docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md: added Sections 67–68, international operating requirements, Phase 1/Phase 2 boundary, expanded decision register, taxonomy/QA conflict resolution and current-state rule.
+- docs/QA_CHECKLIST.md: reconciled current QA count to 17 gates and added Section 67 acceptance checks.
+- docs/REQUIREMENTS_TRACEABILITY.md: added Section 67–68 coverage families, acceptance evidence and requirement ID governance.
+- docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md, docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, docs/PROJECT_SPEC.md, docs/DATA_MODEL.md, docs/ARCHITECTURE.md, docs/SECURITY_CHECKLIST.md, docs/DEPENDENCY_MAP.md, docs/BUILD_ROADMAP_AND_PROMPTS.md, docs/ARCHITECTURE_DECISIONS.md, docs/RELEASE_CHECKLIST.md and docs/API_CONTRACTS.md: synchronized scope, model, dependency, security, API, phase and release requirements.
+- Section 51 exists in the current canonical repository and satisfies the Section 22 reference. Older supplied snapshot ending at 48.16 is not the current repository revision.
+- Current canonical suite is 17 gates (16 foundational + composite gate 17). The source PDF's older 16-gate wording remains historical provenance only.
+
+Self-review: documentation changes do not implement the listed features. No application lint/typecheck/build/browser/security/market acceptance tests were run by this documentation-only batch. Latest main commit and CI status must be rechecked before claiming verification. Phase 1 owner/legal/provider/accounting decisions remain unresolved where not explicitly signed off. No code paths or providers were activated.
