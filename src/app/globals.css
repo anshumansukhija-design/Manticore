@@ -1109,9 +1109,9 @@ a.registered-navigation-item:hover { color: var(--green); }
 
 
 /* PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 */
-.wishlist-card-toggle { top: 7px; right: 7px; }
+.wishlist-card-toggle { top: 1px; right: 1px; }
 .product-purchase-summary { margin-top: 18px; max-width: 430px; }
-.product-price-wishlist-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.product-price-wishlist-row { display: flex; align-items: center; justify-content: flex-start; gap: 18px; }
 .product-detail-price { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 650; letter-spacing: -.025em; }
 .wishlist-detail-wrap { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; margin: 0; max-width: none; }
 .wishlist-detail-action {
