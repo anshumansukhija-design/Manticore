@@ -64,7 +64,7 @@ export default async function ShopsPage({
             const shopListings = publishedDemoListings.filter((listing) => listing.shopSlug === shop.slug);
             const categoryFocus = getDemoShopCategoryFocus(shop.slug);
             return (
-              <Link className="shop-tile shop-directory-card" href={"/products?shop=" + shop.slug} key={shop.id}>
+              <Link className="shop-tile shop-directory-card" href={"/shops/" + shop.slug} key={shop.id}>
                 <span className={"shop-avatar shop-avatar-" + (index % 6)} aria-hidden="true">{shop.name.slice(-2)}</span>
                 <span className="shop-tile-copy shop-directory-card-copy">
                   <strong>{shop.name}</strong>
@@ -72,7 +72,7 @@ export default async function ShopsPage({
                   <small className="shop-directory-location">⌖ {shop.demoLocation}</small>
                   <small className="shop-directory-address">{shop.demoAddress}</small>
                   <small className="shop-directory-focus">Focus: {categoryFocus.length ? categoryFocus.slice(0, 2).join(" · ") : "Demo catalogue"}</small>
-                  <small className="shop-directory-listings">{shopListings.length} demo listings · View products</small>
+                  <small className="shop-directory-listings">{shopListings.length} published demo listings · View shop</small>
                 </span>
                 <span className="shop-tile-arrow" aria-hidden="true">↗</span>
               </Link>
@@ -95,7 +95,7 @@ export default async function ShopsPage({
         </nav>
       )}
 
-      <p className="catalogue-note">The displayed addresses and descriptions are fictional UI test values, not real addresses. Shop cards open filtered synthetic listings. Individual shop profile pages, seller verification and business profiles are not live yet.</p>
+      <p className="catalogue-note">All shop profiles, addresses, sellers, brands and listings are fictional UI test data—not real businesses or usable delivery addresses. Profile pages show only fields supplied by the synthetic mock; seller verification and real business profiles are not available.</p>
     </section>
   );
 }
