@@ -111,7 +111,7 @@ export const demoShops: DemoShop[] = Array.from({ length: 45 }, (_, index) => {
     slug: "test-shop-" + number,
     sellerId: seller.id,
     sellerName: seller.name,
-    demoAddress: "Fictional demo address: Unit " + number + ", Test Trade Lane, Demo District, Demo City, India",
+    demoAddress: "Unit " + number + ", Test Trade Lane, Demo District, Demo City, India (fictional demo address)",
     demoLocation: "Demo City, Demo State, India",
     demoDescription: "Fictional storefront fixture for testing shop discovery, address presentation and catalogue navigation. This is not a real business.",
   };
