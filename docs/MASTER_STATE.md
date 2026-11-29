@@ -514,3 +514,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added `isNavigationEligible` and `getNavigationMenu` to return the registered/grouped menu for the supplied surface and context, including unimplemented items for display. Existing `getNavigationItems` remains implemented-only, preserving active storefront link behavior.
 - Added reusable `NavigationMenu`: implemented internal links remain links; unfinished destinations/actions render disabled and labeled `Coming soon`; groups and menu order are preserved. This is presentation only. Any seller/admin caller must be mounted inside server-enforced authentication/RBAC and cannot trust client-provided context as authorization.
 - Tests cover role-scoped menus, conditional wallet, group counts and Coming-soon eligibility. CI pending; no admin/seller route, auth, permission or workflow is implemented by this batch.
+
+
+## NAV-DISPLAY-2 — customer mobile menu visibility (owner continuation 2026-11-30)
+- Approved exact application paths: `src/lib/navigation/registry.ts`, `src/components/site-header.tsx`, `src/app/globals.css`.
+- Mobile drawer now lists the customer navigation entries registered for the drawer. Existing destinations remain links; unfinished actions/routes are shown as disabled `Coming soon` rows, never as dead links. Conditional Offers and Market selector still require their conditions.
+- Mobile fixed bottom navigation now shows the planned five destinations Home, Categories, Search, Cart and Account. Cart/Account remain visibly disabled with a compact “Soon” state until their workflows exist. Desktop navigation remains compact and unchanged.
+- CI on the first menu-renderer batch found one test expectation mismatch: the admin overview is ungrouped, so menu groups plus overview produce 7 sections while there are exactly 6 named groups. Corrected test to count named groups only at `7861857f3d9770b1b1e52fbb95b8e71c59cdd398`. The earlier CI run failed only on this assertion; rerun CI pending.
+- Portal menu renderer is reusable, but seller/admin sidebars are not mounted because there is no secure auth/RBAC portal shell. Do not publish or expose seller/admin routes until server-side protection exists.
