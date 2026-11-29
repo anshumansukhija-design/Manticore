@@ -74,19 +74,19 @@ export default function HomePage() {
 
       <section className="section container discovery-section" id="shops">
         <div className="section-heading">
-          <div><span className="section-kicker">SHOP DISCOVERY</span><h2>Meet the shops</h2><p className="section-description">Browse sample storefronts and explore the products assigned to each demo shop.</p></div>
+          <div><span className="section-kicker">SHOP DISCOVERY</span><h2>Meet the shops</h2><p className="section-description">Browse fictional storefronts with demo locations and explore their assigned catalogue listings.</p></div>
           <Link className="text-link" href="/shops">Browse all 45 shops <span>→</span></Link>
         </div>
         <div className="shop-grid">
           {visibleShops.map((shop, index) => (
             <Link className="shop-tile" href={"/products?shop=" + shop.slug} key={shop.id}>
               <span className={"shop-avatar shop-avatar-" + (index % 6)} aria-hidden="true">{shop.name.slice(-2)}</span>
-              <span className="shop-tile-copy"><strong>{shop.name}</strong><small>Demo storefront · View listings</small></span>
+              <span className="shop-tile-copy"><strong>{shop.name}</strong><small>{shop.demoLocation}</small><small>{shop.demoAddress}</small><small>Fictional demo shop · View listings</small></span>
               <span className="shop-tile-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
-        <p className="catalogue-note">Shop names and listings are fictional test data. A complete searchable shop directory and individual shop profiles are planned but not yet implemented.</p>
+        <p className="catalogue-note">Shop names, addresses and descriptions are fictional test data—not real business or delivery addresses. The complete searchable demo directory is available; individual shop profiles and verified business records are not implemented.</p>
       </section>
 
       <section className="section featured-section brand-section" id="brands">
