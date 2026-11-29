@@ -234,7 +234,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   outline: 3px solid #315b45;
   outline-offset: 3px;
 }
-.header-search input:focus-visible,
+.header-search input:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 2px;
 }
