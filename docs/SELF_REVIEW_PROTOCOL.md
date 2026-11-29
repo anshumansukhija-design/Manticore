@@ -78,3 +78,7 @@ For every documentation or implementation batch that changes feature status or a
 
 ## Section 47 review extension
 For each implementation batch touching Section 47, verify phase eligibility and owner decision first; market/provider/legal/accounting gate evidence; exact manifest path approval; actor/tenant/privacy scope; immutable order/financial/customs snapshots; idempotency and verified event source; audit/evidence/appeal; failure/retry/rollback; customer/seller disclosure; accessibility/localization; and tests. Do not expose gated menu/action or claim a capability based on configuration fields alone. Review DDP/recipient-paid disclosure, period lock, support session expiry, IP false-positive appeals, WAF lockout safety, warehouse concurrency, RTO custody and notification consent as applicable.
+
+
+## Section 48 self-review prompts
+For relevant batches, check order MoR snapshots; market/lane restrictions; seller reserve/pause separation; bulk import atomicity and stale concurrency; guest cart/session leakage; coupon/partial-refund reconciliation; consent/unsubscribe; package tracking and RTO inspection; support masking/access audit; credential/OTP/coupon/scraping/AI quotas; and migration recovery rehearsal. Mark implemented only with evidence; document approved pilot exclusions.
