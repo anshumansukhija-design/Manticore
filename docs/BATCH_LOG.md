@@ -1011,3 +1011,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Confirmed finite numeric values, non-empty text/enum, false boolean handling, strict nested fields and explicit service-level cross-reference limits. No UI, API, seed, migration/index deployment or fixture change.
 - **Verification:** Code commit `c399642ce0ea30e5e32d18e6fd4b82b919f55dee`; exact-head GitHub Actions run [46325355429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325355429) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - **Limitations:** No local DB/browser acceptance or product attribute records were created. Product service, seller auth, attribute-set lookup/validation, product forms and search facets remain unimplemented.
+
+
+## LISTING-ELIGIBILITY-1 — cross-model listing eligibility validator (2026-11-30)
+- **Approval:** Exact three paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; approval CI [46325597429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325597429) passed.
+- **Changed paths:** `src/lib/server/services/listing-eligibility.ts`, `src/lib/server/services/listing-eligibility.test.ts`, `package.json`.
+- **Implementation:** Pure fail-closed evaluator returns stable reasons; validates status and cross-references for listing/product/category/seller/shop and optional brand/attribute-set/variant. Registered unit test in existing model test script.
+- **Self-review:** Removed unused type, tightened test reason typing, verified exact-path diff. Function performs no database access, auth, mutation, publication or seller permission; caller must provide exact loaded snapshots.
+- **Verification:** Code commit `8594ed4f3de8c886ca65b1e1d5739e2f8502d987`; exact-head GitHub Actions run [46325827594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325827594) passed Compose, install, lint, server/model tests, MongoDB integration, type-check and build.
+- **Limitations:** No local DB/browser acceptance or live catalogue records. Public query, seller auth/write service, API/routes, migration/index deployment and storefront integration remain unimplemented.

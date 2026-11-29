@@ -703,3 +703,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Product optionally stores CategoryAttributeSet ID/version and typed values with unique normalized keys and exactly one matching value field; boolean false is preserved. Products without attributes remain valid.
 - Future authorized service must validate against the referenced approved set and enforce category, required keys, enum values and unit rules.
 - No records, product editor, dynamic forms, search facets, service/API, migration/index deployment or local DB/browser acceptance. Current storefront remains synthetic.
+
+
+## LISTING-ELIGIBILITY-1 — verified cross-model validator (2026-11-30)
+- Exact code head `8594ed4f3de8c886ca65b1e1d5739e2f8502d987`; exact-head CI [46325827594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325827594) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Added pure, fail-closed eligibility evaluator with stable reason codes for listing/product/category/seller/shop statuses and identity, Shop-to-Seller ownership, optional Brand category/status, CategoryAttributeSet version/category/status and ProductVariant/product/status consistency.
+- Unit tests cover eligible simple/variant records, missing snapshots, inactive/unapproved records and mismatched references. No dependencies added.
+- It does not query DB, authenticate, authorize seller actions, publish records or expose a route. No local DB/browser acceptance; storefront remains synthetic.

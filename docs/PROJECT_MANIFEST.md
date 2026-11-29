@@ -1546,3 +1546,11 @@ Purpose: add a pure server-side validator for loaded Listing/Product/Category/Se
 - This validator is not authentication/RBAC and cannot authorize seller writes. Seller write service remains blocked until account/session provider and tenant scope are decided.
 - No route/API, public catalogue query, admin/seller UI, migration, seed, production records or storefront change is approved. No local DB/browser acceptance is claimed.
 - Acceptance requires exact-path diff review, unit/model tests, lint, MongoDB integration, type-check and production build in GitHub Actions.
+
+
+### LISTING-ELIGIBILITY-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths: `src/lib/server/services/listing-eligibility.ts`, `src/lib/server/services/listing-eligibility.test.ts`, and `package.json` (3-file code batch).
+- Added pure `evaluateListingEligibility` with stable reason codes. It checks active/approved listing, Product, Category, SellerProfile and Shop; listing/product/seller/shop references and Shop ownership; optional approved Brand/category compatibility; Product attribute-set ID/version/category/status; and optional approved variant/product linkage. Missing required snapshots fail closed.
+- Registered unit tests in `npm run test:models`; no dependencies or lockfile changed.
+- Exact code commit `8594ed4f3de8c886ca65b1e1d5739e2f8502d987` passed GitHub Actions run [46325827594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325827594): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Validator is pure and does not load records, authenticate, mutate, publish or authorize seller writes. Callers must supply exact referenced snapshots. No route/API, DB query, migration, seed or local DB/browser acceptance is claimed.

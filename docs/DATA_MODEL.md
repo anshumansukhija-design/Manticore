@@ -247,3 +247,13 @@ Product may store an attribute snapshot in `src/lib/server/models/catalogue.ts`:
 - Embedded typed values use `text | number | boolean | enum`, normalized unique keys and exactly one matching value field; finite numeric values and non-empty text/enum values are validated. Boolean false is treated as a valid value.
 - Any non-empty attribute list requires both set ID and version. Products with no attributes remain backward compatible.
 - Model cannot load the referenced set; future authorized product service must validate category match, approved status, required attributes, enum membership and unit semantics. No product records or migration were created.
+
+
+## LISTING-ELIGIBILITY-1 — implemented domain validation slice (2026-11-30)
+
+`src/lib/server/services/listing-eligibility.ts` exposes a pure `evaluateListingEligibility` function:
+- Requires loaded Listing, Product, Category, SellerProfile and Shop snapshots; missing required snapshots return ineligible reasons.
+- Checks active/approved lifecycle and IDs; verifies Shop.sellerId matches Listing seller and Shop identity.
+- When linked, requires approved Brand/category compatibility, approved CategoryAttributeSet matching Product ID/category/version, and approved ProductVariant belonging to the Product.
+- Returns `{ eligible, reasons }`; stable reason codes support caller logging and tests.
+- Caller must load exact related records. This is not auth/RBAC, database access, seller write service, public query, publication or route implementation.

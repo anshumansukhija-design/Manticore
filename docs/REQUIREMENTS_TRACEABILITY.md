@@ -610,3 +610,12 @@ This row does not complete Product attribute values, admin taxonomy, service-lev
 | PRODUCT-ATTRIBUTES-01 | Product optionally stores typed attribute values tied to explicit CategoryAttributeSet ID/version; unique keys and single type-matched value | `src/lib/server/models/catalogue.ts`, tests in `catalogue.test.ts`; exact-head CI 46325355429 | implemented at schema/model validation scope; cross-model eligibility not implemented |
 
 This row does not complete product editing, attribute-set lookup/approval validation, seller authorization, catalogue filters, admin taxonomy, migration/index deployment or public product publication.
+
+
+## LISTING-ELIGIBILITY-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| LISTING-ELIGIBILITY-01 | Pure fail-closed cross-model lifecycle/reference validator for Listing, Product, Category, SellerProfile, Shop and optional Brand/AttributeSet/Variant | `src/lib/server/services/listing-eligibility.ts`, unit tests; exact-head CI 46325827594 | implemented as pure validation; no DB loader, auth or public query |
+
+This row does not complete seller RBAC, listing write service, database-backed public catalogue, pagination/search, migrations/index deployment or public product publication.

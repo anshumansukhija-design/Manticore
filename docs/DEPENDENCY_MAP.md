@@ -280,3 +280,13 @@ Typed Product attribute-value snapshot is implemented and exact-head CI passed. 
 3. Add deterministic public catalogue query service only after eligibility rules and integration tests cover hidden/unapproved records, shop/seller mismatch, variant/product mismatch and brand/category constraints.
 4. Build product edit/admin forms and attribute filters only after service/API and published attribute-set version workflows exist.
 5. Plan index preflight and migrations before deploying schema indexes; no DB indexes or records were created by these model batches.
+
+
+## LISTING-ELIGIBILITY-1 dependency closure (2026-11-30)
+
+Pure cross-model listing eligibility validator is implemented and exact-head CI passed. Next safe dependency sequence:
+1. Build a read-only public catalogue query service that loads exact related snapshots and applies this validator; integration tests must prove unapproved/mismatched records are excluded.
+2. Keep public query limited to active Listings, approved Products/Sellers/Brands/AttributeSets/Variants and active Categories/Shops; ensure Shop seller ownership and optional variant/Product identity.
+3. Resolve auth/session before any seller write service or seller portal; eligibility is not permission.
+4. Add routes/UI only after query service, pagination/filter contract and database/index/migration plan are tested.
+5. No real public DB catalogue, data seed or schema index deployment is active yet.

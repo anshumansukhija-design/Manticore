@@ -554,3 +554,13 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Attribute values require CategoryAttributeSet ID and integer version; product without attributes remains valid.
 - [x] Exact-head CI [46325355429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325355429) passed Compose, install, lint, model tests, MongoDB category integration, type-check and production build.
 - [ ] No referenced-set database lookup, required-key/enum membership service, product editor, search facets, migration/index deployment, seed or local DB/browser test was performed.
+
+
+## LISTING-ELIGIBILITY-1 QA evidence — 2026-11-30
+- [x] Required loaded snapshots fail closed when missing.
+- [x] Listing/Product/Category/Seller/Shop lifecycle and reference identity are checked.
+- [x] Shop seller ownership mismatch is rejected.
+- [x] Brand approval/category compatibility, attribute-set ID/version/category/status and variant/product/status are checked when linked.
+- [x] Unit tests cover simple and variant eligible cases plus missing/inactive/mismatched records.
+- [x] Exact-head CI [46325827594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325827594) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- [ ] No DB loader, public catalogue query, auth/RBAC, seller write route, migration/index deployment, seed or local DB/browser test was performed.
