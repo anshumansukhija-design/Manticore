@@ -70,3 +70,36 @@ test("footer shop registry exposes working discovery links and only conditionall
   assert.deepEqual(withOffers.map((item) => item.label), ["All Categories", "All Shops", "Brands"]);
   assert.equal(getRegisteredNavigationItems("footer-shop").find((item) => item.id === "FTR-SHOP-004")?.implemented, false);
 });
+
+test("menu display API exposes planned items as Coming soon without making them functional", async () => {
+  const { getNavigationMenu } = await import("./registry");
+  const accountMenu = getNavigationMenu("customer-account", { auth: "authenticated" });
+  const accountItems = accountMenu.flatMap((group) => group.items);
+  assert.equal(accountItems.length, 10);
+  assert.ok(accountItems.every((item) => !item.implemented));
+  assert.ok(accountItems.some((item) => item.label === "Security & Sessions"));
+
+  const sellerMenu = getNavigationMenu("seller-portal", { auth: "authenticated", roles: ["seller"] });
+  assert.equal(sellerMenu.flatMap((group) => group.items).length, 12);
+  assert.equal(getNavigationMenu("seller-portal", { auth: "authenticated", roles: ["customer"] }).length, 0);
+
+  const adminMenu = getNavigationMenu("admin-control-center", { auth: "authenticated", roles: ["admin"] });
+  assert.equal(adminMenu.flatMap((group) => group.items).length, 31);
+  assert.equal(adminMenu.length, 6);
+  const adminWithWallet = getNavigationMenu("admin-control-center", {
+    auth: "authenticated",
+    roles: ["admin"],
+    conditions: { "wallet.enabled": true },
+  });
+  assert.equal(adminWithWallet.flatMap((group) => group.items).length, 32);
+  assert.equal(getNavigationMenu("admin-control-center", { auth: "authenticated", roles: ["seller"] }).length, 0);
+  assert.equal(getNavigationMenu("admin-control-center").length, 0);
+});
+
+test("footer utility menu can display registered entries without exposing dead links", async () => {
+  const { getNavigationMenu } = await import("./registry");
+  const legal = getNavigationMenu("footer-legal");
+  const items = legal.flatMap((group) => group.items);
+  assert.equal(items.length, 5);
+  assert.ok(items.every((item) => !item.implemented));
+});
