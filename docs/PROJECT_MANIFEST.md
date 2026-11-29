@@ -302,3 +302,16 @@ No seller/customer/admin, payment, wallet, payout, advertising, external integra
 - Requirements/QA/traceability documentation updates do not authorize implementation paths or activate Phase 2. Existing exact-path manifest rules and 1–3-file code batches remain in force.
 - Before next code batch: re-read Section 47.10 owner decision checklist; audit exact paths/dependencies/acceptance tests; update traceability with specific IDs and manifest paths. Unresolved decisions block affected capability.
 - Current code remains synthetic demo. No Section 67 feature is implemented by this documentation update.
+
+
+## DOC-INTL-TRACE-2 — international requirement ID and QA evidence correction (2026-11-29)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` | Correct overlapping new IDs and preserve unique global ID namespace | Existing ADM/INT module IDs retained; new market/payment identifiers are unique and documented | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Replace colliding IDs and expand all 17 QA gates into individual rows | No duplicate table IDs; each QA gate has a distinct acceptance criterion and evidence state | approved |
+| `docs/QA_CHECKLIST.md` | Add gate-by-gate execution/evidence tracking | All 17 gates independently marked pending until tests run | approved |
+| `docs/PROJECT_MANIFEST.md` | Record exact paths and this documentation-only batch | This batch authorizes only the listed documentation paths | approved |
+| `docs/MASTER_STATE.md` | Record correction and current implementation/test limitations | No feature or test marked implemented without evidence | approved |
+| `docs/BATCH_LOG.md` | Record change, self-audit and verification limits | Exact commit and no-app-test limitation recorded | approved |
+
+This batch does not authorize application source, schemas, migrations, provider integrations, live payments or market activation.
