@@ -39,3 +39,10 @@ Before pilot/production:
 - [ ] Each market passes country-specific tax/VAT/GST, payment, currency, shipping/returns, seller KYC, restricted products, privacy/consumer-law and support checks.
 - [ ] Backup/restore, monitoring, alerting, accessibility, performance and incident response are exercised.
 - [ ] Pilot sellers and limited rollout approved; do not claim international availability until markets are operationally activated.
+
+## Requirements traceability release gate
+
+- [ ] Review `docs/REQUIREMENTS_TRACEABILITY.md`; all launch-relevant requirements have implementation status, test evidence and accountable decision/approval.
+- [ ] No Section 46 capability is represented as live merely because it is specified or linked in documentation.
+- [ ] Applicable mandatory QA/security gates have actual recorded evidence; unresolved gates block pilot/market activation.
+- [ ] Legal, tax, payment-provider, shipping, privacy and market approvals are recorded for the exact launch market.
