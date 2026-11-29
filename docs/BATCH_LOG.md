@@ -861,3 +861,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Batch B: added a four-card “Explore more in this category” section to the existing product detail page using ProductCard and existing category URL.
 - Self-review checked published-only/category filtering, current listing exclusion, same-brand preference, deterministic ordering, result cap, empty category, no fake relevance/social proof, internal links, existing styles and unchanged product detail/purchase behavior.
 - Code commit `2709932861596edc916d30022ede85d32b57af70`; CI run 46314783888 passed install, lint, model tests, MongoDB integration, type-check and build. Browser visual/accessibility acceptance is still owner-side.
+
+## RELATED-DEMO-LISTINGS-1 implementation and CI — 2026-11-30
+- Manifest approved exact paths before implementation. Batch A: `src/lib/related-demo-listings.ts`, `src/lib/related-demo-listings.test.ts`, `package.json`. Batch B: `src/app/products/[slug]/page.tsx`.
+- Self-review: helper is pure and deterministic; only published same-category synthetic listings qualify; current item excluded; same demo brand preferred without relevance claims; results bounded; existing ProductCard and routes reused; no dependency, API, CSS or purchase action added.
+- GitHub Actions run 46314783888 passed on exact head `2709932861596edc916d30022ede85d32b57af70`: lint, server tests, MongoDB category persistence/service, type-check and production build.
+- Owner-side browser/mobile/keyboard/screen-reader review remains pending. This is demo catalogue navigation only.
