@@ -1453,3 +1453,21 @@ Purpose: represent canonical product options (for example size/color) separately
 - Model tests cover required fields, key normalization/validation, duplicate attribute keys, optional Listing.variantId, index declarations and rejection of seller price/stock on ProductVariant.
 - Exact code commit `376c99fee5af0babdf40da1205c96f57c92adece` passed GitHub Actions run [46324125819](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324125819): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - No migration/index deployment, data seed, variant-option matrix, media mapping, seller service, API, storefront selector, inventory or purchase behavior was added. Future authorized listing service must verify Listing.variantId belongs to Listing.productId and is eligible. No local DB/browser acceptance is claimed.
+
+
+## BRAND-IDENTITY-1 — canonical brand model (owner continuation 2026-11-30)
+
+Purpose: establish canonical brand identity independently from products, sellers and shops. This is model-only and does not publish brands or create storefront brand pages.
+
+### Exact approved code paths — one code batch (3 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/brand.ts` | Add strict, timestamped Brand model | Required display name and normalized unique slug; optional bounded description; draft-first lifecycle; optional Category ObjectId associations with duplicate-reference validation; unique slug and status/name index declarations |
+| `src/lib/server/models/catalogue.ts` | Add optional Product.brandId reference | Canonical Product may reference Brand without seller/shop/offer fields; existing products without a brand remain valid |
+| `src/lib/server/models/catalogue.test.ts` | Add Brand and Product-brand reference model tests | Required fields, slug normalization/validation, draft default, category reference validation, index declarations, optional Product.brandId and strict separation from seller/verification data |
+
+### Domain and safety boundaries
+- Brand is a canonical catalogue identity, not a SellerProfile, Shop, manufacturer verification, seller authorization or sponsored placement.
+- Product.brandId is optional and preserves existing products. Future authorized product service must verify Brand status and any category association before publication.
+- No brand alias/import/verification workflow, admin route, public brand directory, migration/index deployment, seed, API, seller portal or storefront page is approved. No "official", "verified" or authenticity claims may be inferred from this model.
+- Acceptance requires exact-path diff review, model tests, lint, MongoDB integration, type-check and production build in GitHub Actions. No local DB/browser acceptance is claimed.
