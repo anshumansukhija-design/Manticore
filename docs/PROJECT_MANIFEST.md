@@ -168,6 +168,11 @@ The category browser currently uses symbolic marks rather than the reference pro
 
 | Exact path | Purpose | Status |
 |---|---|---|
-| docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md | Consolidated owner requirements from roadmap Markdown, 18-page PDF, operating blueprint and category screenshot; authoritative supplement for target product/engineering requirements | created and committed; documentation source, not feature implementation |
+| docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md | Expanded 40-section owner requirements and process reference: journeys, taxonomy, product/listing model, seller operations, homepage/menu/admin workflows, finance, search, APIs/jobs, data governance, accessibility, reliability, markets, traceability and readiness | expanded and committed; target requirements only, not feature implementation |
 
 The owner supplement is required reading before planning any future Manticore implementation. Related docs updated with references: PROJECT_SPEC, ARCHITECTURE, ARCHITECTURE_DECISIONS, DATA_MODEL, API_CONTRACTS, DEPENDENCY_MAP, QA_CHECKLIST, SECURITY_CHECKLIST, RELEASE_CHECKLIST and BUILD_ROADMAP_AND_PROMPTS. This is documentation scope only; no application code paths or dependencies were added.
+
+
+## Expanded owner requirements document — 2026-11-29
+
+`docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` was expanded from the initial 20-section consolidation to 40 sections after owner review. It incorporates the supplied roadmap Markdown, 18-page PDF, international marketplace/Admin Control Center brief, category screenshot and `ROBUST_MARKETPLACE_ARCHITECTURE_V2.md`. The expanded content adds detailed customer journeys, product/variant/listing separation, seller portal operations, broader category examples, homepage completeness, navigation registry and validation, admin workflows, money/promotion integrity, search/location, API/event/job reliability, data governance, accessibility, operations, B2B/market activation, definition of done, traceability and glossary. It remains a target requirements document; no application path or feature status is promoted by this documentation change.
