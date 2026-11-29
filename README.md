@@ -47,3 +47,8 @@ DEMO-1 code CI passed install, lint, typecheck and build on 2026-11-29: [run 462
 - No OCR or text-to-speech.
 - Every visible menu/button must perform a real workflow; do not create decorative placeholders.
 - Never commit secrets or claim tests passed without evidence.
+
+
+## Product scope and implementation status
+
+The detailed requirements and current readiness evidence are tracked in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/REQUIREMENTS_TRACEABILITY.md`. Manticore currently contains a synthetic demo storefront; it is not yet a production multi-vendor marketplace. Admin, seller/customer accounts, live commerce, wallet, advertising, provider integrations and international market activation remain target scope.
