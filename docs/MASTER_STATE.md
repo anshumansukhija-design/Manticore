@@ -149,3 +149,10 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Latest requirements updates are documentation-only. Production database/auth/RBAC/tenant isolation, real marketplace operations, payment/shipping/compliance workflows, international launch and all Section 67 capabilities remain unimplemented unless later verified in source and tests.
 - Latest documentation commit before this master-state update: 1b88fc4fcb46b953e98ec72123d302face8d23bb. No new CI result is asserted for these docs-only commits. Check current Actions status before the next implementation batch.
 - Next implementation remains DB-1 only after current branch/commit, manifest, package files and lockfile are rechecked. Section 47.10/47.12 owner decisions gate dependent coding and activation.
+
+
+## International traceability correction — 2026-11-29
+- Follow-up audit detected four duplicated new planning identifiers: `ADM-01/02` and `INT-01/02` overlapped existing Admin and International readiness IDs. Canonical Section 68.7 now corrects the new IDs to `MKTADM-01/02` and `PAYINT-01/02`; existing ID assignments are unchanged.
+- Traceability now contains individual QA-01 through QA-17 rows with gate-specific acceptance evidence. QA-17's composite topics require separate evidence artifacts.
+- This is a documentation/control correction only. No app source, schema, migration, provider or live-market feature changed. Production gates remain not executed/not implemented; no new app CI or security/market acceptance is claimed.
+- Manifest batch DOC-INTL-TRACE-2 approves the exact documentation paths for this correction. Latest commit in this batch: `12e16bf6ce527b3d523c368013be34b0eecb6acd`.
