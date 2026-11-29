@@ -75,3 +75,6 @@ Section 47 added to WEBSITE_REQUIREMENTS_AND_PROCESS.md. It expands internationa
 
 ## Owner scope update — Section 47 (2026-11-29)
 Section 47 added to WEBSITE_REQUIREMENTS_AND_PROCESS.md. It expands international customs/landed cost and reverse logistics; regional payment/address/tax-ID compliance; finance period lock/reconciliation; IP/brand/recall; scoped support access/WAF/abuse; seller multi-location/carrier/tax/staff; customer documents/returns/preferences/notifications; conditional fleet dispatch/POD/RTO/tracking; Phase 1 vs gated Phase 2; and a pre-code owner decision checklist. Requirements only; no implementation or production readiness claim. Main remains a synthetic demo.
+
+
+Section 47.11 adds export/sanctions screening, product safety certification and recall traceability, marketplace consumer disclosures, chargeback representment, and seller liability/statutory reporting. These are requirements-only, market/legal gated; no production capability is implied.
