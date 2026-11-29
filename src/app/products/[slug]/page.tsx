@@ -1,0 +1,89 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
+
+export default async function DemoProductDetail({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const listing = getPublishedDemoListingBySlug(slug);
+
+  if (!listing) notFound();
+
+  const stockLabel = listing.stock === 0
+    ? "Out of stock (synthetic)"
+    : listing.stock <= 5
+      ? "Low stock (synthetic)"
+      : "In stock (synthetic)";
+
+  return (
+    <main className="section container">
+      <nav aria-label="Breadcrumb" className="section-description">
+        <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
+        <Link href="/products">Catalogue</Link> <span aria-hidden="true">/</span> {listing.name}
+      </nav>
+
+      <aside className="my-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note">
+        <strong>Synthetic test listing.</strong> This generated product, shop, brand, price, SKU, attributes and stock count exist only to test Manticore's demo catalogue. This is not a real offer and cannot be purchased.
+      </aside>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className={"product-image product-" + listing.art + " min-h-[320px] lg:min-h-[480px]"} aria-label="Synthetic product illustration">
+          <span className="product-art-symbol" aria-hidden="true">{listing.symbol}</span>
+          <span className="product-image-label">SYNTHETIC TEST ITEM</span>
+        </div>
+
+        <section className="min-w-0">
+          <p className="section-kicker">DEMO PRODUCT DETAIL</p>
+          <h1 className="mt-3 font-serif text-4xl font-normal tracking-tight sm:text-5xl">{listing.name}</h1>
+          <p className="mt-4 text-sm text-gray-600">
+            Category: <Link className="underline underline-offset-4" href={"/products?category=" + listing.categorySlug}>{listing.category}</Link>
+          </p>
+          <p className="mt-2 text-sm text-gray-600">
+            Brand: <Link className="underline underline-offset-4" href={"/products?brand=" + listing.brandSlug}>{listing.brand}</Link>
+          </p>
+          <p className="mt-2 text-sm text-gray-600">
+            Demo shop: <Link className="underline underline-offset-4" href={"/products?shop=" + listing.shopSlug}>{listing.shop}</Link>
+          </p>
+          <p className="mt-6 text-3xl font-semibold">₹{listing.price.toLocaleString("en-IN")}</p>
+          <p className="mt-3 text-sm text-gray-700">{stockLabel} · {listing.stock} demo units</p>
+          <p className="mt-2 text-sm text-gray-700">Condition: {listing.condition === "new" ? "New (demo)" : "Refurbished (demo)"}</p>
+          <p className="mt-2 text-sm text-gray-700">SKU: <span className="font-mono">{listing.sku}</span></p>
+
+          <div className="mt-6 rounded-lg border border-gray-200 p-4">
+            <h2 className="font-medium">Synthetic description</h2>
+            <p className="mt-2 text-sm leading-6 text-gray-600">{listing.description}</p>
+          </div>
+
+          <div className="mt-6">
+            <h2 className="font-medium">Demo variants</h2>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {listing.variantOptions.map((option) => (
+                <li key={option} className="rounded-md border border-gray-300 px-3 py-2 text-sm">{option}</li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-gray-500">Variants are display-only test values; selection and ordering are not implemented yet.</p>
+          </div>
+
+          <div className="mt-6">
+            <h2 className="font-medium">Generated category attributes</h2>
+            <dl className="mt-3 divide-y divide-gray-200 rounded-lg border border-gray-200">
+              {Object.entries(listing.attributes).map(([key, value]) => (
+                <div key={key} className="grid grid-cols-2 gap-4 px-3 py-3 text-sm">
+                  <dt className="text-gray-600">{key}</dt>
+                  <dd className="text-right font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <Link href={"/products?category=" + listing.categorySlug} className="mt-8 inline-flex text-sm font-medium underline underline-offset-4">
+            Browse more synthetic listings in {listing.category}
+          </Link>
+        </section>
+      </div>
+    </main>
+  );
+}
