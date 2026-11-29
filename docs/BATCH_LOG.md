@@ -653,3 +653,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Reviewed query and filter state preservation and checked that the category dropdown is not duplicated in the search form.
 - Found a type error in the earlier category-tree prop change (CI run 46300893599) and reverted that incomplete menu wiring. All Categories currently uses the implemented /categories route; the recursive mega-menu remains unfinished and is not claimed complete.
 - Catalogue and mobile-nav changes are awaiting full CI and owner-side browser check. No claim that the user's local Codespace has been tested.
+
+
+## HOME-UX-1 — remove redundant homepage category showcase (2026-11-30)
+
+- Owner pointed out that the homepage still showed the large “BROWSE BY CATEGORY / Explore every side of the marketplace” section and confirmed it is not needed.
+- Removed that entire category-tile section from `src/app/page.tsx`, including its category-only symbols/tones and unused `demoCategories` import.
+- Kept the homepage hero and product/shop/brand discovery sections. Dedicated category browsing remains available through the header/mobile navigation and `/categories`; category filters and taxonomy data are unchanged.
+- Self-review: fetched the updated homepage source and confirmed the homepage category section and its local references were removed. No other application file was changed in this batch.
+- Code commit: `c2b86d4fbb85dbe7a8484633f1ba545ae9568f39`.
+- CI status for the code commit was not surfaced by the GitHub status/workflow lookup; treat CI as pending until the Actions run is checked. Owner-side browser/mobile visual review is also pending. Do not claim verified yet.
