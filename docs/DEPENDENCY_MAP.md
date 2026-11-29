@@ -250,3 +250,13 @@ Canonical ProductVariant schema/model validation is implemented and exact-head C
 3. Design controlled migration/index preflight and duplicate-conflict handling before deploying unique indexes.
 4. Add listing service/moderation and deterministic eligible catalogue reads only after authorization and publication rules are in place.
 5. Inventory ledger/reservation, cart and checkout remain separate downstream systems; ProductVariant carries no stock or purchase state.
+
+
+## BRAND-IDENTITY-1 dependency closure (2026-11-30)
+
+Canonical Brand model and optional Product.brandId are implemented and exact-head CI passed. Continue in dependency order:
+1. Define brand aliases/duplicate review and verification evidence only after an owner-approved trust/brand-authenticity policy; do not infer "official" or "verified" from Brand status.
+2. Resolve auth/session and product ownership before product write/moderation service; service validates Product category and Brand approval/category association.
+3. Plan unique slug index preflight/migration and conflict handling before deployment.
+4. Add brand directory, brand-to-category/product discovery and public routes only after database-backed eligible catalogue reads, visibility rules and pagination are implemented.
+5. Keep seller/shop identity and sponsored placement separate from canonical Brand.

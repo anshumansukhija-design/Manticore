@@ -984,3 +984,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Confirmed backward-compatible product-level Listing, strict boundary, required-field/key/attribute validation, index declaration and cross-document validation explicitly left for the future authorized service. No route, service, API, migration/index deployment, seed or UI was added.
 - **Verification:** Code commit `376c99fee5af0babdf40da1205c96f57c92adece`; exact-head GitHub Actions run [46324125819](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324125819) passed Compose, install, lint, server/model tests, MongoDB integration, type-check and production build.
 - **Limitations:** No local DB/browser acceptance or real product variants were created. Inventory, seller portal, buyer selector and purchase flows remain unimplemented.
+
+
+## BRAND-IDENTITY-1 — canonical brand model (2026-11-30)
+- **Approval:** Exact three code paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; approval CI [46324406061](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324406061) passed.
+- **Changed paths:** `src/lib/server/models/brand.ts`, `src/lib/server/models/catalogue.ts`, `src/lib/server/models/catalogue.test.ts`.
+- **Implementation:** Strict, timestamped canonical Brand; normalized unique slug; optional category references; draft-first status; optional Product.brandId; unbranded products remain valid.
+- **Self-review:** Confirmed no seller/verification fields, no authenticity claim, strict unknown-field rejection, duplicate category-reference validation and optional product reference. No API, route, seed, migration/index deployment, admin/public brand workflow or UI was added.
+- **Verification:** Code commit `4ffa39cf7b5ed68ea42328dcf71fc393a6a458b4`; exact-head GitHub Actions run [46324566201](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324566201) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- **Limitations:** No local DB/browser acceptance or real brand records were created. Brand verification, product moderation, seller authorization, public brand discovery and production catalogue remain unimplemented.

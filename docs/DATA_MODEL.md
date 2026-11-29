@@ -220,3 +220,12 @@ ProductVariant is a canonical Product child, implemented in `src/lib/server/mode
 - Unique compound index declaration on `productId + variantKey`; query index on product/status.
 - Listing may optionally reference ProductVariant through `variantId`; simple product listings remain supported. Seller SKU, price, currency and stock are not stored on ProductVariant.
 - Future listing service must verify the referenced variant belongs to the same Product and is eligible. No variant matrix, category attribute engine, media mapping, inventory, service/API, migration, seed or buyer selector is implemented.
+
+
+## BRAND-IDENTITY-1 — implemented model slice (2026-11-30)
+
+Brand is a canonical catalogue identity, separate from seller/shop and verification, implemented in `src/lib/server/models/brand.ts` (schema only; no migration or records):
+- Required name and normalized unique slug; optional bounded description; optional Category ObjectId associations with duplicate-reference validation.
+- `draft | pendingReview | approved | suspended | archived` status (default `draft`); strict schema and timestamps.
+- Product.brandId is an optional Brand ObjectId reference. Future authorized product service must verify Brand status and category compatibility before publication.
+- No official/verified claim, alias/import, moderation service, admin/public route, API, migration/index deployment, seed or storefront page is implemented.

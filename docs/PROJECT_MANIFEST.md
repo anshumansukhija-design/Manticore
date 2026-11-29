@@ -1471,3 +1471,11 @@ Purpose: establish canonical brand identity independently from products, sellers
 - Product.brandId is optional and preserves existing products. Future authorized product service must verify Brand status and any category association before publication.
 - No brand alias/import/verification workflow, admin route, public brand directory, migration/index deployment, seed, API, seller portal or storefront page is approved. No "official", "verified" or authenticity claims may be inferred from this model.
 - Acceptance requires exact-path diff review, model tests, lint, MongoDB integration, type-check and production build in GitHub Actions. No local DB/browser acceptance is claimed.
+
+
+### BRAND-IDENTITY-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths only: `src/lib/server/models/brand.ts`, `src/lib/server/models/catalogue.ts` and `src/lib/server/models/catalogue.test.ts` (3-file code batch; no dependency or lockfile change).
+- Added strict, timestamped Brand with required name, normalized unique slug, bounded description, optional Category ObjectId associations with duplicate-reference validation and draft-first lifecycle. Product.brandId is optional, preserving unbranded Product records.
+- Model tests cover Brand required fields/slug/status/category references/index, optional Product.brandId and strict rejection of seller/verification claims.
+- Exact code commit `4ffa39cf7b5ed68ea42328dcf71fc393a6a458b4` passed GitHub Actions run [46324566201](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324566201): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- No brand verification/official status, alias/import workflow, migration/index deployment, seed, admin/public route, API, seller portal or storefront page was added. Brand status alone does not prove authenticity. Future product service must validate brand approval and category association. No local DB/browser acceptance is claimed.

@@ -682,3 +682,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added canonical ProductVariant model with Product reference, label, normalized variantKey, descriptive attributes, draft default and unique `(productId, variantKey)` index declaration. Listing.variantId is optional and preserves existing product-level offers.
 - Variant tests validate required fields, normalized key, attribute-key uniqueness, listing reference shape, index declaration and strict separation from seller price/stock.
 - Model-only: no migration/index deployment, records, variant selector, listing service, inventory, API, storefront, purchase capability or local DB/browser verification. Listing-to-variant/product consistency remains a future service invariant.
+
+
+## BRAND-IDENTITY-1 — verified model foundation (2026-11-30)
+- Exact code head `4ffa39cf7b5ed68ea42328dcf71fc393a6a458b4`; exact-head CI [46324566201](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324566201) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Added strict, timestamped canonical Brand model: name, normalized unique slug, description, optional category references and draft-first lifecycle. Product.brandId is optional; no existing Product requires a brand.
+- Tests cover required fields, slug, category reference uniqueness, index declaration, optional product reference and rejection of seller/verification fields.
+- Model-only; no records, migrations/index deployment, brand verification, seller/admin workflow, public brand page, API, or local DB/browser acceptance. The storefront still uses synthetic demo data.

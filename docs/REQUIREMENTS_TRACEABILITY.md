@@ -582,3 +582,13 @@ These rows do not complete seller onboarding, auth/session/RBAC, tenant isolatio
 | LISTING-VARIANT-01 | Optional Listing.variantId reference preserves simple products and leaves SKU/price/currency on seller Listing | same model/tests; exact-head CI 46324125819 | reference shape implemented; cross-document consistency and eligibility are future service rules |
 
 These rows do not complete variant option administration, listing service, seller authorization, inventory, public catalogue, migration/index deployment or buyer selection.
+
+
+## BRAND-IDENTITY-1 — model implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| BRAND-IDENTITY-01 | Canonical Brand with normalized unique slug, draft-first lifecycle, optional category associations and strict separation from seller/verification data | `src/lib/server/models/brand.ts`, model tests in `catalogue.test.ts`; exact-head CI 46324566201 | implemented at schema/model validation scope; no records or verification workflow |
+| PRODUCT-BRAND-01 | Product may optionally reference Brand while unbranded products remain valid | `src/lib/server/models/catalogue.ts`, `catalogue.test.ts`; exact-head CI 46324566201 | reference shape implemented; product service/eligibility not implemented |
+
+These rows do not complete brand verification, moderation, seller authorization, public brand directory, catalogue search, migration/index deployment or production assortment.

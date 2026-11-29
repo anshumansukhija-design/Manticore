@@ -523,3 +523,14 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Exact-head CI [46324125819](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324125819) passed Compose, install, lint, model tests, MongoDB category integration, type-check and production build.
 - [ ] No migration/index deployment, seed, local DB/browser test, variant selector, listing service, inventory or purchase workflow was performed.
 - [ ] Future listing service must validate ProductVariant.productId matches Listing.productId and enforce status/eligibility.
+
+
+## BRAND-IDENTITY-1 model QA evidence — 2026-11-30
+- [x] Brand requires name and valid normalized slug; defaults to draft.
+- [x] Category associations are optional and duplicate references are rejected.
+- [x] Brand unique slug index declaration is covered by model tests.
+- [x] Product.brandId is optional; products without a brand remain valid.
+- [x] Strict Brand schema rejects seller ownership and unapproved verification claims.
+- [x] Exact-head CI [46324566201](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324566201) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- [ ] No migration/index deployment, seed, local DB/browser test, brand verification, admin/public route or product write service was performed.
+- [ ] Future product service must enforce Brand status/category eligibility and any approved authenticity policy.
