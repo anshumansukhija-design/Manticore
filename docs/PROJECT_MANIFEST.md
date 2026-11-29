@@ -1052,3 +1052,8 @@ Required path: Homepage **Browse by brands** → category → **Brand catalogue*
 - Brand catalogue cards now open the dedicated brand product page, not the general catalogue. The dedicated page supports brand-only product results, optional category, search, sort and pagination; product cards lead to product details.
 - Code implementation commits: b9b641de70ed8e7b38457beb5e4b34585b3de7a9, 10c3f8b696f9ea28dcd679c22c7ccde367c89573, 731c7ffbc4fe7912105605971bb321f8d94892e5, aa69112fb725b160578edaa0c386c694bb7edfc0, 5b2794dbe19e8070b9815261048f95f4af363870, 8fafa9f68fe730d4c6fe34b2ed96da80b77a935c, bbea5b02740245d96b522486eced73a6b6f15bfc.
 - Self-review: checked route destination, brand/category filtering, product detail links, search/sort/pagination parameter preservation, responsive CSS selectors and existing model-test script inclusion. CI and browser verification pending.
+
+
+### Brand URL refinement
+- Brand card URLs now use the brand slug as the path identity and preserve only the selected category query; removed the redundant duplicate brand query parameter.
+- Latest application code commit: a5e3de33a64f7b261e532525c2b64681b67e4fde. New CI run pending.
