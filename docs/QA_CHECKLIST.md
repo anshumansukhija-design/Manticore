@@ -154,3 +154,8 @@ Before related production activation, test: valid/invalid order/payment transiti
 - [ ] Accessibility target WCAG 2.2 AA, responsive breakpoints and performance budgets are measured; build pass alone is not visual/accessibility verification.
 - [ ] Section 44 features are marked implemented only with evidence; documentation coverage is not implementation coverage.
 
+
+
+## Section 45 additional acceptance coverage
+
+Add tests as each capability is approved: product merge/split preserves seller offers, order snapshots and redirects; recall identifies affected inventory/orders; price changes are revalidated and confirmed; RFQ/quote/PO expiration and organization isolation; support SLA/escalation and agent privilege boundaries; bulk import dry-run, hostile files, row errors, retry/idempotency and export restrictions; feature-flag kill switch and release rollback; API compatibility and signed webhook replay/dead-letter behavior; backup restore and failure/degraded-mode drills; analytics reconcile to source records and respect consent; seller offboarding preserves open obligations while revoking access; and pilot entry/exit gates are evidence-based. Tests are future requirements, not existing coverage.
