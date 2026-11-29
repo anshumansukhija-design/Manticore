@@ -228,3 +228,12 @@ DB-3B final verification update (2026-11-29): CI run `46291581808` passed instal
 - CI run `46291972210` for package-script commit `2f177484499f9f57918806bed319990607bbd2b3` passed install, lint, category model/tree/service tests, type-check and production build.
 - Current public `/categories` page remains synthetic and unchanged. No API, route integration, category write/admin, migration, seed or production taxonomy is implemented.
 - Next dependency: add a real MongoDB integration test and CI database service, then connect the route only after persistence behavior is verified. CAT-01 remains partial; CAT-02 remains not implemented.
+
+
+## DB-3D — real MongoDB category service integration (2026-11-29)
+
+- Added `src/lib/server/services/category-service.integration.test.ts` and `npm run test:integration`. The test persists a root/child/leaf plus an inactive branch, then verifies the DB-3C read service against actual MongoDB.
+- GitHub Actions now starts a temporary MongoDB 8.0 service with CI-only credentials and runs the integration test against loopback `manticore_test`. The test guard rejects non-loopback hosts or any other database name; test records are removed afterward.
+- CI run `46292255872` for workflow commit `33a700c6315ae63dad115d982d14487961fccb39` passed install, lint, model tests, MongoDB integration, type-check and production build; teardown was completing when this note was prepared.
+- No production database, migration, seed, category API, admin taxonomy or public category route was added. The public `/categories` page remains synthetic. CAT-01 remains partial; CAT-02 remains not implemented.
+- Next safe step: add the minimal server route/read integration only after exact-path authorization, and preserve the synthetic fallback/notice until a category seeding or admin publication path exists. Do not switch the public page to an empty database tree.
