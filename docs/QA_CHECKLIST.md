@@ -346,3 +346,16 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [ ] Critical customer/seller/admin journeys receive keyboard, screen-reader, contrast, zoom/reflow, mobile and error-state review; WCAG 2.2 AA target exceptions are documented and approved.
 - [ ] Performance budgets are owner-approved and tested under representative data/device/network conditions; evidence includes method and percentile.
 - [ ] OPS-04…OPS-09 evidence links, release record and unresolved risk disposition are present. Green CI alone does not satisfy operational readiness.
+
+
+## Section 70 revision acceptance — pending implementation evidence
+
+- [ ] Canonical product merge/split has preview, seller/offer/variant ownership checks, alias/redirect/index plan, audit, conflict/idempotency handling, safe recovery and immutable order/invoice/financial history.
+- [ ] Bulk CSV/XLSX export neutralizes spreadsheet formula injection; untrusted XLSX cells are text, not formulas; import parser/file bounds, hostile content, row diagnostics, job idempotency, resume and permissions are tested.
+- [ ] Price rules are versioned and effective-dated by market/currency/quantity tier; prior-price/discount claims use approved source/calculation evidence; stale cart price requires customer acknowledgement.
+- [ ] B2B organization/RFQ/quote/PO/MOQ/tier pricing (if activated) is tenant-isolated and role-gated; credit/financing remains disabled until separate approval.
+- [ ] Support first-response/resolution clocks use approved business calendars/time zones, statutory grievance deadlines, pause rules, escalation, reopen/close and breach reporting.
+- [ ] Feature flags/kill switches are server-enforced and scoped; disable preserves committed order/payment/refund/support obligations; API deprecation, OAuth scope/revocation, webhook dead-letter/replay and contract tests are evidenced.
+- [ ] Event taxonomy has owner/version/schema/purpose/consent/dedup/retention/lineage; analytics reconcile to authoritative sources and respect consent withdrawal.
+- [ ] Pilot evidence package links approved market/entity decisions, Section 47.9 scope, disabled paths, provider/legal/accounting approvals, critical journeys, all applicable 17 gates, security/privacy/accessibility/performance, restore/migration recovery, runbooks, monitoring, finance close and named go/no-go/stop/exit owners.
+- [ ] All items above remain unchecked until tests and evidence are recorded; requirements or a successful CI run do not satisfy feature acceptance.
