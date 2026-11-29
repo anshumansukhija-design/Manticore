@@ -5,15 +5,16 @@ Last updated: 2026-11-29
 ## Repository and verified milestone
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Default branch: main
-- Latest inspected main commit before this documentation update: `260d35a332070073e4c41368ca77d1d745488281` (`Add npm lockfile for reproducible installs`).
-- Foundation: Next.js App Router, TypeScript, Tailwind CSS v4.
+- Latest main commit inspected before this master-state update: `d4bcab56fee58a0f7ac737c531e5e343e9675595` (domain model/API/security documentation alignment).
+- Foundation: Next.js App Router, TypeScript and Tailwind CSS v4.
 - Existing customer UI: homepage, shared header/footer, product card, sample product data and `/products` catalogue route.
-- `package-lock.json` is committed to main.
-- Latest inspected GitHub Actions CI run for commit `260d35a332070073e4c41368ca77d1d745488281`: run `46246881941`, completed successfully. CI includes install, lint, typecheck and build.
-- Earlier owner terminal output also confirmed local install, lint, typecheck, build and homepage HTTP 200. No new local/browser test was run by the assistant during this documentation update.
+- `package-lock.json` is committed.
+- Latest successful application CI inspected: run `46246881941`, commit `260d35a332070073e4c41368ca77d1d745488281`, success for install, lint, typecheck and build.
+- Documentation-only commits after that application commit triggered CI runs; latest observed run `46249969069` was queued at the time of this update. No application code changed in the current documentation batch.
+- Earlier owner terminal output confirmed local install, lint, typecheck, build and homepage HTTP 200. Assistant did not run local/browser checks during this documentation batch.
 
-## Current product direction
-The owner confirmed a deeper international marketplace product direction on 2026-11-29. The durable source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`.
+## Product direction
+The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`.
 
 - Homepage is the primary discovery experience; avoid redundant top-level Discover/Products pages.
 - Products, categories, shops, brands and supported business profiles must be clearly discoverable.
@@ -25,12 +26,20 @@ The owner confirmed a deeper international marketplace product direction on 2026
 - Every menu/action must have a real workflow; no dead controls or fabricated marketplace facts.
 
 ## Current implementation status
-- Homepage and shared UI exist but are still early demo/foundation experience.
+- Homepage and shared UI exist but remain an early demo/foundation experience.
 - `/products` exists and displays clearly labeled sample catalogue content.
-- Product cards currently link to individual product slugs, but product detail routes are not implemented.
-- Header currently contains Discover, Products and Shops links; this does not yet match the accepted homepage-led navigation direction. `/shops` is not implemented.
-- Current header also links to seller, login and cart routes that are not yet implemented.
+- Product cards link to individual product slugs, but product detail routes are not implemented.
+- Header currently contains Discover, Products and Shops; this conflicts with the accepted homepage-led navigation direction. `/shops` is not implemented.
+- Header also links to seller, login and cart routes that are not implemented.
 - Category directory, search, shop directory, seller/customer authentication, admin, database, APIs, inventory, cart/checkout, orders, payments, shipping, AI search and integrations remain unimplemented.
+
+## Documentation updates completed in this work
+- Added the comprehensive marketplace operating blueprint.
+- Aligned project specification, architecture, architecture decisions and dependency map.
+- Expanded conceptual data model, API families and security checklist.
+- Updated QA checklist, README, project status, manifest, batch log and master state.
+- Corrected stale records about the missing lockfile and missing `/products` route.
+- No application code was changed; this avoids building placeholder shop/admin/payment interfaces without real data and service contracts.
 
 ## Current engineering controls
 - `docs/PROJECT_MANIFEST.md` is exact-path authority.
@@ -39,16 +48,14 @@ The owner confirmed a deeper international marketplace product direction on 2026
 - Do not ask the owner to inspect code or diagnose implementation defects.
 - Do not claim local/browser tests unless actually observed.
 
-## Self-review findings / corrections
-- Previous documentation incorrectly stated the remote lockfile was missing and that `/products` had not been implemented. Those statements are superseded by the current repository and successful CI run.
-- CI's npm cache workaround was temporary; lockfile is now committed, so reproducible npm installs are supported by the repository.
-- The next code task should not add another generic product page or continue redundant navigation. First plan a homepage/header experience correction based on the blueprint and ensure each visible link has a real destination or is omitted until implemented.
-
-## Next owner action
-Pull the latest main branch into Codespaces and run the verification commands listed in the final assistant response. After that, approve the exact next application batch described in the current manifest.
+## Next step
+1. Pull latest `main` into Codespaces.
+2. Run `npm ci`, lint, typecheck and build; verify the homepage and `/products` route in the browser.
+3. Approve or revise proposed UX-1 in `docs/PROJECT_MANIFEST.md`: the exact code paths are `src/components/site-header.tsx` and `src/app/page.tsx`. UX-1 will remove redundant navigation and redesign homepage discovery while keeping demo content honest. Do not add dead links or fake shop/business data.
+4. Then implement the real data/search/shop foundation in dependency order.
 
 ## Working rules
-- User runs commands in Codespaces; provide copy/paste instructions.
+- User runs commands in Codespaces; provide copy/paste steps.
 - Never commit secrets.
 - Require owner action for credentials, paid services, live financial actions, legal/tax decisions, market activation and irreversible/high-risk changes.
 - Record exact commits, checks and limitations in the batch log.
