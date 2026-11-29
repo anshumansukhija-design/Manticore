@@ -151,3 +151,10 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [ ] Customer invoices/warranty documents and return evidence are private, order-authorized and protected against public URL enumeration.
 - [ ] Carrier/fleet event authenticity, replay/idempotency and POD privacy are verified; client-side delivered state cannot mutate fulfillment.
 - [ ] Data residency/processor transfer, retention and deletion are approved per market; secrets/credentials are never exposed in config UI/logs.
+
+
+## Section 47.11 security controls
+- [ ] Sanctions/export-control screening data and risk decisions are source/versioned, access-restricted and not exposed in public responses; AI is not the authoritative screening engine.
+- [ ] Product safety certificates, lot/serial and recall evidence are protected and retained; recall notification targets are derived from verified purchase records.
+- [ ] Chargeback evidence includes only necessary verified records, with deadlines, restricted access, secure provider submission and audited outcome/ledger linkage.
+- [ ] Seller liability/insurance and statutory reporting documents are protected, market-scoped and retention-controlled.
