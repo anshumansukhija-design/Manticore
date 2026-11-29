@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  getNavigationGroups,
+  getNavigationItems,
+  getRegisteredNavigationGroups,
+  getRegisteredNavigationItems,
+  isNavigationItemVisible,
+  navigationGroups,
+  storefrontNavigation,
+} from "./registry";
+
+test("all navigation item and group IDs are globally unique", () => {
+  const ids = [
+    ...storefrontNavigation.map((item) => item.id),
+    ...navigationGroups.map((group) => group.id),
+  ];
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test("admin registry contains the 31 core modules plus gated wallet administration", () => {
+  const items = getRegisteredNavigationItems("admin-control-center");
+  assert.equal(items.filter((item) => item.id !== "ADM-017").length, 31);
+  assert.equal(items.find((item) => item.id === "ADM-017")?.visibility.conditions?.[0], "wallet.enabled");
+  assert.equal(getRegisteredNavigationGroups("admin-control-center").length, 6);
+});
+
+test("planned account, seller and admin destinations stay hidden", () => {
+  assert.equal(getNavigationItems("customer-account", { auth: "authenticated" }).length, 0);
+  assert.equal(getNavigationItems("seller-portal", { auth: "authenticated", roles: ["seller"] }).length, 0);
+  assert.equal(getNavigationItems("admin-control-center", { auth: "authenticated", roles: ["admin"] }).length, 0);
+  assert.equal(getNavigationGroups("admin-control-center", { auth: "authenticated", roles: ["admin"] }).length, 0);
+});
+
+test("footer utility destinations stay hidden until their pages are implemented", () => {
+  assert.equal(getNavigationItems("footer-sell").length, 0);
+  assert.equal(getNavigationItems("footer-support").length, 0);
+  assert.equal(getNavigationItems("footer-legal").length, 0);
+});
+
+test("role and condition checks remain enforced by the visibility predicate", () => {
+  const sellerItem = getRegisteredNavigationItems("seller-portal")[0];
+  assert.ok(sellerItem);
+  const implementedSellerItem = { ...sellerItem, implemented: true };
+  assert.equal(isNavigationItemVisible(implementedSellerItem, { auth: "authenticated", roles: ["seller"] }), true);
+  assert.equal(isNavigationItemVisible(implementedSellerItem, { auth: "authenticated", roles: ["admin"] }), false);
+
+  const walletItem = getRegisteredNavigationItems("customer-account").find((item) => item.id === "ACC-007");
+  assert.ok(walletItem);
+  const implementedWalletItem = { ...walletItem, implemented: true };
+  assert.equal(isNavigationItemVisible(implementedWalletItem, { auth: "authenticated" }), false);
+  assert.equal(isNavigationItemVisible(implementedWalletItem, { auth: "authenticated", conditions: { "wallet.enabled": true } }), true);
+});
+
+test("current storefront navigation remains visible and duplicate desktop search stays hidden", () => {
+  const header = getNavigationItems("header-top");
+  assert.ok(header.some((item) => item.id === "EXP-HDR-004"));
+  assert.ok(header.some((item) => item.id === "EXP-HDR-006"));
+  assert.ok(!header.some((item) => item.id === "EXP-HDR-003"));
+  assert.ok(!header.some((item) => item.id === "EXP-HDR-007"));
+
+  const mobile = getNavigationItems("mobile-bottom");
+  assert.deepEqual(mobile.map((item) => item.label), ["Home", "Categories", "Search"]);
+});
+
+test("footer shop registry exposes working discovery links and only conditionally exposes offers", () => {
+  const links = getNavigationItems("footer-shop");
+  assert.deepEqual(links.map((item) => item.label), ["All Categories", "All Shops", "Brands"]);
+  const withOffers = getNavigationItems("footer-shop", { conditions: { "offers.active": true } });
+  assert.deepEqual(withOffers.map((item) => item.label), ["All Categories", "All Shops", "Brands", "Offers"]);
+});
