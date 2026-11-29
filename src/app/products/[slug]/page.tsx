@@ -79,7 +79,7 @@ export default async function DemoProductDetail({
             <DemoVariantSelector key={listing.slug} options={listing.variantOptions} />
           </div>
 
-          <DemoWishlistToggle product={{ slug: listing.slug, name: listing.name, shop: listing.shop, art: listing.art, symbol: listing.symbol }} />
+          <DemoWishlistToggle key={listing.slug} product={{ slug: listing.slug, name: listing.name, shop: listing.shop, art: listing.art, symbol: listing.symbol }} />
 
           <div className="mt-6">
             <h2 className="font-medium">Generated category attributes</h2>
