@@ -120,3 +120,8 @@ Status: requirements and acceptance criteria only, not implementation. No app pa
 Rechecked current `main` and the owner checklist in Section 46. The detailed requirements were already present; this reassessment adds the central `docs/REQUIREMENTS_TRACEABILITY.md` ledger and aligns implementation status. The ledger maps all 31 Admin modules, Seller, Customer, International, cross-cutting foundations and 16 mandatory QA/security gates to required evidence. Status is requirements-recorded, not production-implemented. Existing storefront remains synthetic demo-only; no live DB/auth/RBAC/tenant isolation/commerce/wallet/ads/integrations/market activation is claimed. No app code, schema, dependency or provider configuration changed in this documentation batch.
 
 Next: use the ledger with the manifest and live repository to select one dependency-ready, exact-path-approved 1–3-file batch. Do not attempt to implement the full target scope at once.
+
+
+## Live-main code audit update — 2026-11-29
+
+A fresh source fetch confirms the current app remains synthetic-only (`sample-products.ts`, homepage, catalogue/detail, shop directory); there is no DB-backed catalogue or real checkout/payment flow. `src/app/categories/page.tsx` is still absent from main, the header Categories item still points to the homepage anchor, and category styles are absent. This known UX-3 reconciliation issue remains unresolved. The requirements ledger does not fix it; next code work should first restore/reconcile the approved category-browser route in a small exact-path batch and verify it before moving into backend foundations.
