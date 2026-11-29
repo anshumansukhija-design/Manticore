@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          # npm cache requires a committed package-lock.json; this repo currently lacks one.
 
       - name: Install dependencies
         run: npm install
