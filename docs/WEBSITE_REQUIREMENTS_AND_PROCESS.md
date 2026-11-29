@@ -2282,3 +2282,145 @@ Admin payment overview should include, with definitions and filters:
 - Acceptance criteria include no duplicate charge/refund under retries, no cross-provider accidental retry after ambiguous acceptance, correct currency/amount/state, accurate reconciliation, seller/customer privacy, role authorization, immutable financial history and reliable recovery.
 - This section is a requirements addition only. It does not claim payment integrations, payment orchestration, checkout, refunds, COD/cash reconciliation, finance ledger or live payment processing are implemented.
 
+## 60. Enterprise Payment Governance, Reliability and Financial Operations
+
+Section 60 strengthens Section 59 with deeper payment governance and operational requirements. It is a target specification only; no payment service, payment rail, financial ledger or production payment workflow is asserted to be implemented.
+
+### 60.1 Payment domain model and financial invariants
+- Define separate canonical entities for checkout payment intent, payment attempt, authorization, capture, void, refund, reversal, dispute, provider settlement batch, settlement line, cash/COD collection, reconciliation item, financial ledger entry and seller payout.
+- Define immutable identifiers and relationships: Manticore payment ID, order ID, attempt ID, provider/profile ID, provider transaction/reference ID, capture/refund ID, settlement batch/line ID and ledger reference. Store provider raw references as attributes, never as authorization or tenant keys.
+- Amounts use integer minor units or a rigorously specified decimal representation; never binary floating point for money. Every monetary value has explicit ISO currency and currency exponent/precision metadata.
+- Enforce invariants: no capture above valid authorization/order amount; no refund above eligible captured amount; no negative/overdrawn seller payable unless an explicitly governed accounting event permits it; no payment state regression without a compensating event; no deletion or mutation of posted financial ledger entries.
+- Preserve original amount/currency and authoritative FX quote/rate/source/time when conversion occurs. Display currency conversion is not a change to the charged or settled currency.
+- Separate operational status from financial posting status and provider-reported status. A provider status change alone must not silently rewrite accounting history.
+- Use event-sourced or equivalently append-only, auditable transaction history with controlled projections. Corrections use reversal/adjustment entries referencing the original record.
+
+### 60.2 Payment orchestration and attempt policy
+- Use a payment orchestration service to create intents, validate order/market/method eligibility, select provider/profile, create provider request, persist attempt and return safe customer action details.
+- Persist an attempt before external side effects where feasible; use durable idempotency keys scoped to merchant profile, operation and payment/attempt. Reuse the same key for safe retries of the same operation.
+- Define a unique attempt policy: a customer retry may create a new attempt only after prior attempt is confirmed failed/expired or a controlled recovery rule establishes no payment was accepted. Preserve every attempt and link to the parent intent.
+- Support pending states with expiration and reconciliation; do not force pending to failed based only on a local timer if provider may still confirm.
+- Handle payment success arriving after timeout, cancellation, order expiration or duplicate checkout. Route to exception handling with correct order/payment linkage and safe refund/fulfillment decision.
+- Use concurrency controls and atomic state/amount checks for capture/refund/void so parallel admin requests cannot overrun authorized/refundable amounts.
+- Separate customer browser return, provider webhook, provider status API and settlement file as distinct evidence sources with documented precedence and reconciliation behavior.
+
+### 60.3 Provider capability and contract governance
+- Maintain versioned provider capability contracts: methods, markets, currencies, minimum/maximum amount, recurring/one-time support, authorization/capture, partial capture/refund, refund window, QR/redirect/tokenization, settlement currencies, webhook/status API, idempotency behavior, rate limits, maintenance and restrictions.
+- Capability status values should distinguish verified-supported, configured, test-verified, production-approved, temporarily unavailable, unsupported and unknown.
+- Provider onboarding must record technical owner, business owner, contract/merchant entity, support contacts/escalation, pricing schedule, settlement terms, service-level terms, data-processing terms, security review, operational runbook and exit/disable procedure.
+- Pin API/SDK version and document deprecation/upgrade plan. Test provider changes in sandbox and regression suite before production.
+- Maintain provider scorecard with success rate, latency percentiles, timeout/ambiguous rate, decline categories, refund performance, settlement timeliness, incident history and cost; compare only compatible market/method/currency cohorts.
+- Provider scorecard and routing optimization must not use misleading raw success rates that mix issuer declines, customer abandonment, unsupported methods or provider outages.
+
+### 60.4 Routing policy lifecycle
+- Routing rules are typed, versioned and deterministic, with explicit priority, eligibility conditions, effective dates, fallback behavior and owner.
+- Provide draft, validation, simulation, approval, scheduled publish, live version, rollback and audit. Validate overlapping/conflicting rules and show precedence.
+- Simulation uses sanitized historical or synthetic scenarios and must not issue charges. Display chosen route, rejected candidates and reason codes.
+- Traffic allocation/weighted routing is permitted only where provider contracts, risk, market eligibility and finance controls allow; define stable assignment and rollback.
+- Route by provider health only using fresh, meaningful signals. A stale health check must not send traffic to a provider marked healthy.
+- Define safe circuit-breaker states (closed/open/half-open), recovery probes and operator override. Avoid rapid route flapping.
+- Failover must account for acceptance ambiguity, customer experience, method-specific behavior and provider idempotency. No cross-provider duplicate submission when original acceptance is unknown.
+- Keep a transaction's original provider/profile for subsequent query, refund, dispute and reconciliation unless a documented provider-supported migration process applies.
+
+### 60.5 Payment operations workbench and exception queue
+- Create a unified Payment Operations queue for pending/ambiguous payments, duplicate payment reports, success-without-order, order-without-payment, refund exceptions, webhook failures, settlement mismatches, COD variances and dispute deadlines.
+- Each exception has severity, reason code, amount/currency, age, owner, SLA where configured, related IDs, evidence, next permitted action and full event timeline.
+- Support assign/reassign, notes, internal-only comments, escalation, evidence attachment, resolution code and controlled reopening. Keep customer-visible communications separate from internal notes.
+- Use reason-coded resolution outcomes and root-cause categories for reporting; prevent closing a case while required reconciliation/evidence steps remain incomplete.
+- Bulk resolution must be limited to safe, homogeneous actions with preview, count, permission, idempotency and per-record outcome. Never bulk mark transactions paid/refunded/settled without authoritative evidence.
+- Provide an incident mode for provider-wide failures with affected profile/method/market scope, customer messaging, route changes, support playbook and post-incident reconciliation.
+
+### 60.6 Provider webhook and asynchronous processing
+- Webhook endpoint validates TLS, provider signature/secret, timestamp/replay window, event identity, merchant profile, expected amount/currency and schema/version. Verify signatures against the exact raw payload as required by provider.
+- Persist accepted webhook events durably before acknowledging; process asynchronously. Maintain event inbox/deduplication, outbox for downstream effects, retry/backoff, dead-letter queue and safe replay.
+- Treat webhook delivery as at-least-once; downstream order/payment/ledger actions must be idempotent. Handle duplicates and out-of-order events with state transition rules and provider reconciliation.
+- Monitor webhook receipt lag, signature failures, processing latency, retry count, dead-letter backlog and provider callback outages.
+- Replay tooling must preview impact, preserve original event ID, use controlled replay metadata and prevent duplicate financial posting. Restrict replay to authorized operators and audit it.
+- Do not trust provider webhook data to change order price, customer identity, seller ownership or currency outside the original server-created payment intent.
+
+### 60.7 Payment reconciliation hierarchy and close process
+- Define reconciliation layers: payment attempt/order ↔ provider transaction; capture/refund ↔ provider transaction; provider settlement batch/line ↔ Manticore ledger; provider settlement ↔ bank statement; COD/cash collection ↔ remittance/deposit; seller payable ↔ seller payout.
+- Establish match keys and tolerance rules by provider/market/currency. Amount differences must not be silently accepted; tolerance exceptions require documented policy and approval.
+- Provide daily close/period close workflow with completeness checks, unresolved exception report, sign-off, locked close snapshot and controlled reopening with reason/audit.
+- Import settlement files with schema validation, checksum/duplicate-file detection, encoding/timezone/currency handling and secure storage. Validate totals/control sums before posting.
+- Support provider API and file-based reconciliation adapters, incremental updates, late-arriving records and reruns without duplicate postings.
+- Track expected settlement date, actual settlement date, settlement delay and aging. Do not call a provider payment “settled” solely because a transaction was captured.
+- Produce finance-ready reports with period, timezone, currency, filters, data cutoff, definitions and reconciliation status; preserve historical report version where required.
+
+### 60.8 Fees, commissions, reserves and seller financial statements
+- Model provider fee schedules, fixed/percentage fees, taxes on fees, currency-specific charges, refunds/chargeback fees, FX costs and effective dates based on signed provider contracts.
+- Distinguish provider fees from Manticore commission, seller-funded discounts, platform-funded promotions, tax collected, shipping, reserves, chargeback liability and seller payable.
+- Allocate multi-seller order payment, discount, tax, shipping, partial refund and chargeback according to explicit, versioned rules; preserve allocation snapshots for historical transactions.
+- Seller statement must reconcile order-level gross, deductions, commission, refunds, reserves/holds, adjustments and net payable to ledger and payout references.
+- Reserve/hold release requires configured condition, source event and audit. No manual balance overwrite.
+- Provide finance adjustment workflow with reason, supporting evidence, maker-checker approval, balanced accounting entries and linked original transaction.
+- Tax/accounting treatment is market-specific and must be confirmed by qualified finance/legal owners before production; dashboard labels must not imply tax advice or legal compliance.
+
+### 60.9 Refund governance and refund abuse controls
+- Configure refund policy by market, order type, payment method/provider, return state, time window and refundable components; customer-facing policy must match server-enforced rules.
+- Support refund request, review, approval, provider submission, asynchronous status, reconciliation, notification and exception resolution.
+- Define approval thresholds by amount/currency, risk, seller/platform liability and refund reason; use maker-checker for high-value or exceptional refunds.
+- Prevent duplicate refund requests with idempotency and locked refundable balance; handle partial refunds and concurrent admin/customer requests safely.
+- Track refund destination and provider-specific restrictions; do not promise a refund to a different instrument unless provider and policy support it.
+- Detect suspicious refund patterns and repeated failed refund attempts; use human review and proportionate controls, not automatic accusation or irreversible denial.
+
+### 60.10 Dispute, chargeback and evidence management
+- Maintain dispute lifecycle with received, evidence gathering, submitted, accepted/contested, won/lost/withdrawn and fee/liability outcomes as provider/network supports.
+- Deadline calendar uses provider/network timezone and required submission cutoffs; escalate well before deadline and record submission receipt.
+- Evidence bundles are versioned, source-linked, minimized and reviewed before submission. Include only relevant order, fulfillment, customer communication and refund evidence permitted by policy.
+- Restrict access to sensitive evidence; audit downloads and submissions; enforce retention and secure deletion when permitted.
+- Track dispute loss, win rate, reason category, fee, liability allocation and seller impact without exposing confidential risk thresholds.
+- Dispute outcomes post appropriate ledger events and do not directly overwrite historical payment status.
+
+### 60.11 COD, cash and offline tender control matrix
+- Define payment collection modes separately: courier COD, store/POS cash, pickup cash, bank transfer proof and other offline tenders. Each mode has its own workflow and evidence requirements.
+- Configure eligible market, seller, shipping method, order amount, product/category, buyer risk, confirmation requirement and fee policy.
+- Record custody chain: responsible courier/cashier, collection location/time, receipt, amount/currency, deposit/remittance batch, handoff and reconciliation.
+- Support shift open/close, cash drawer expected vs counted, over/short variance, supervisor review and immutable adjustment history where POS cash is supported.
+- COD delivery status and collection status are separate; delivery scan alone must not prove correct cash remittance.
+- Handle refusal, partial delivery, return-to-origin, partial collection and remittance discrepancy using defined policy and accounting impact.
+- Prevent double collection and reconcile cash, courier remittance and seller/platform ledger independently.
+
+### 60.12 Customer and seller payment transparency
+- Customer payment page/order history shows method, amount/currency, payment status, receipt/reference, pending explanation, refund status and safe support path.
+- Provide downloadable receipt/invoice only from authoritative records, with correct seller/platform legal entity and tax fields for the applicable market.
+- Seller order view shows authorized payment state and settlement/payout distinction, but never exposes provider credentials, card data or another seller's financial records.
+- Define notification events for payment initiated/pending/success/failure, refund requested/processing/completed/failed, COD instructions and dispute outcome, with accurate status language and localization.
+- Support payment status lookup by authenticated customer/order and secure support case; public reference lookup must be rate-limited and reveal minimal information.
+- Receipt regeneration must be traceable and must not create a second financial transaction.
+
+### 60.13 Risk, fraud and operational limits
+- Define configurable limits for amount, velocity, attempts, refund frequency, COD eligibility, provider/API rate and exposure by market/method/profile; apply server-side and version changes.
+- Use provider risk signals, 3DS or other authentication only where supported and required/appropriate; document exemptions and liability implications with provider/legal review.
+- Risk rules are versioned, explainable and evaluated with false-positive/false-negative monitoring. Provide manual review, appeals and audit.
+- Separate risk flag from confirmed fraud. Avoid using protected/sensitive attributes or unsupported proxies for payment decisions.
+- Emergency controls can stop new attempts, a method, provider/profile, refund submissions or COD acceptance independently; define effect on in-flight payments and recovery procedure.
+- Emergency stops require strong permission, reason, confirmation, notification and incident record; maintain an audited break-glass process for critical outage.
+
+### 60.14 Security, resilience and recovery
+- Define threat model for payment endpoints, checkout, provider adapter, webhook, admin actions, seller APIs, reports and support tools.
+- Require secure secrets lifecycle, key rotation, signature verification, TLS, least privilege, environment separation, dependency review and security logging.
+- Define availability/recovery objectives for payment initiation, status updates, webhook processing and reconciliation; provider outages must not corrupt order or financial state.
+- Maintain backups and recovery procedures for payment metadata, configuration, audit trail and ledger, with restore tests and reconciliation after recovery.
+- Do not replay external charge/refund requests as part of database recovery without checking provider state.
+- Test degraded provider, network partition, queue backlog, database failover, delayed callbacks, credential expiry, clock skew, duplicate/out-of-order events and partial recovery.
+- Provide incident runbooks, escalation contacts, customer communication templates, status page integration where approved and post-incident action tracking.
+
+### 60.15 Privacy, access and audit matrix
+- Define roles such as payment viewer, payment operations, refund reviewer, refund approver, provider/config administrator, reconciliation operator, finance controller, dispute specialist and auditor, with least-privilege permissions.
+- Separate configuration, execution, approval and reconciliation duties where risk requires; a provider credential administrator should not automatically have refund approval or ledger adjustment rights.
+- Restrict high-risk action by amount, market, entity and transaction state. Require step-up/dual approval for provider live activation, routing changes, large refunds, manual capture, settlement/ledger adjustments and sensitive exports.
+- Audit search/reveal, provider configuration, routing changes, transaction actions, refund decisions, evidence access, exports, reconciliation, replay and emergency controls.
+- Record actor, delegated role, reason, case/ticket, scope, timestamp, request/correlation ID, outcome and before/after configuration/change reference. Redact secrets and sensitive personal/payment data.
+- Admin visibility is governed and purpose-limited; do not enable unrestricted browsing of full customer payment details.
+
+### 60.16 Payment test strategy and production-readiness gates
+- Unit tests for state transitions, amount/currency invariants, fee/refund allocation, routing precedence and idempotency.
+- Contract tests for each provider adapter, capability mapping, signature validation, error mapping, webhook schema and API-version compatibility.
+- Integration tests for payment success/failure/pending, delayed success, customer return, capture/void, full/partial refund, duplicate/out-of-order webhook, ambiguous timeout, provider switch, failover, settlement import, reconciliation, dispute, COD and cash variance.
+- Security tests for broken object-level authorization, privilege escalation, webhook forgery/replay, secret leakage, injection, mass assignment, export abuse and cross-tenant access.
+- Load/chaos tests for provider outages, high webhook volume, queue delays, concurrent refunds/captures, retries and recovery.
+- Finance acceptance requires reconciled sample period, ledger balancing, provider settlement match, seller statement match and sign-off by designated finance owner.
+- Production launch gates: approved merchant account and contracts; method/market legal review; security/compliance assessment; verified credentials and webhook; tested refunds and reconciliation; customer/seller terms; support runbook; monitoring/alerts; rollback and incident plan; accountable business/finance owner.
+- No production method/provider is considered active until its specific gate is satisfied. Dashboard toggles alone cannot establish readiness.
+
