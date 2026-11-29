@@ -308,3 +308,13 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Synced traceability, master state, manifest, QA, security, release, dependency, architecture decisions, API contracts and conceptual data model to Sections 50–66.
 - Final canonical requirements closure commit: `688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905`. Final traceability closure commit: `e0df5dba72c27e949edb92d331df2822925b4bc9`.
 - Self-review: no unsupported market/provider/legal selection; India amendment controls remain applicability/counsel gated; no feature marked implemented without code evidence. Documentation-only; no app code, schema, dependencies, providers, credentials or live services changed.
+
+
+## Repository build-start bootstrap — 2026-11-29
+- Owner asked to clear pending repository prerequisites so implementation can begin.
+- Added `.nvmrc` (Node 24 LTS), `.env.example` (local-only Mongo settings), and `compose.yaml` (MongoDB 8.0 local service; loopback port, healthcheck, named volume).
+- Updated `.github/workflows/ci.yml` to read `.nvmrc` and validate Compose configuration before npm ci/lint/typecheck/build.
+- CI run `46275994101` passed for commit `7218732d917c9a9d4f1ff4e1dd17bfe303de0d42`.
+- Accepted initial technical defaults MongoDB + Mongoose and Zod; production host and external providers remain owner decisions.
+- Added `docs/BUILD_START_CHECKLIST.md`; approved exact DB-1/DB-2 paths in the manifest. No backend code or production marketplace feature has yet been implemented.
+- Self-review: local credentials are clearly development-only and `.env` is ignored; DB port is loopback-only; volume persists; no dependency lock was hand-edited; current main CI checked and latest head run is being monitored.
