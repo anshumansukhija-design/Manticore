@@ -5,7 +5,7 @@ Last updated: 2026-11-29
 ## Repository and verification
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Branch: main
-- Latest DEMO-1 code commit: `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.
+- Latest DEMO-1 code commit: `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.\n- UX-1 frontend commits: homepage `6756dfb5b756ecf0e152bf2bdda0b2cb46759a02`; header `b36ca51236b32afaf7e0b80ce39b348a45f09252`; responsive styles `cac4fe05486e8b6ee5117a9a656a0b7b8fae8662`. CI status for these commits must be checked before marking verified.
 - GitHub Actions run `46250986602` passed dependency install, lint, typecheck and production build for that commit. Build output confirmed `/products` and `/products/[slug]`.
 - Earlier CI lint failures were caught and fixed. Final code run passed all steps; the lint step had no ESLint warnings/errors. Upstream npm/Next/Actions deprecation and build-cache notices remain unrelated.
 - The assistant did not run the owner's Codespace or browser. Browser interaction testing remains pending.
