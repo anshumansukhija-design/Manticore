@@ -836,6 +836,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 
 
 ## DYNAMIC-STOREFRONT-REQ-1 — requirements-only update (2026-11-30)
+
+## RECENTLY-VIEWED-1 — browser-local demo history (2026-11-30)
+- Manifest-approved exact paths: src/components/recently-viewed-products.tsx, src/app/products/[slug]/page.tsx, src/app/page.tsx.
+- Added demo-only local browser history with 8-item cap, 30-day retention, deduplication, validation, safe localStorage failure handling and clear-history control; integrated on published synthetic product detail and homepage.
+- Self-review: checked GitHub diff; storage parser bounds raw payload and array processing, validates product slug/art, and uses only internal product links. No auth, cross-device sync, analytics, live prices/stock, purchase or provider added.
+- Latest code commit dfe332b3e38e1b30e6ca2018118946f2dfcae8ca. CI in progress; browser acceptance pending.
 - Owner supplied a 30-feature dynamic storefront inventory and requested requirements update.
 - Added Section 71 to docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md; cross-referenced docs/PROJECT_SPEC.md, docs/DEPENDENCY_MAP.md, docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md and docs/REQUIREMENTS_TRACEABILITY.md.
 - Recorded all 30 feature requirements, Admin configuration lifecycle, server-side feature flags, independent homepage section controls, source-of-truth/privacy safeguards, dependencies and acceptance criteria.
