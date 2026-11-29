@@ -340,3 +340,9 @@ Self-review found that category-family chips should drill into the category brow
 - The shop cards remain compact; long description is not repeated in the directory cards. All addresses are explicitly demo/test and not usable delivery addresses.
 - CI observed: initial shop profile page run 46298982026 passed for that commit; later service-test run 46299099725 failed because the slug validation pattern was over-escaped. Corrected to an explicit digit class in commit 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450. Latest final code CI run 46299206198 is in progress; not yet verified.
 - Owner-side Codespace browser, responsive, keyboard and screen-reader checks remain pending.
+
+
+### SHOP-DISCOVERY-5 verification correction (2026-11-30)
+- The service and deterministic shop-profile tests passed CI run 46299108554.
+- CI run 46299206198 failed lint because the product-detail JSX price paragraph lost its closing quote during insertion. Corrected in commit 94eb12dc22a77d80d36197d9b0d618217acc070a.
+- Corrected-head CI run 46299358107 is in progress. Browser review remains owner-side.
