@@ -634,7 +634,7 @@ The directory already exposes concise fictional address/location and seller/cate
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
 | `src/lib/server/services/shop-profile-data.ts` | Deterministic mock profile service from existing synthetic shop/listing fixtures; validate slug; return published listings, derived category focus and brands | Invalid/unknown slug returns null; draft/suspended listings excluded; no invented contact/hours/rating/verification/policy claims; server-only reusable service | verified; CI run 46299358107 |
-| `src/app/shops/[slug]/page.tsx` | Render unique profile with breadcrumb, shop/seller identity, fictional address/location, description, category focus, derived brands and paginated catalogue | Known shops only; visible Demo data disclosure; listing links use existing product route; pagination validates; empty state; no dead contact/follow/cart actions; unsupported fields omitted | in-progress |
+| `src/app/shops/[slug]/page.tsx` | Render unique profile with breadcrumb, shop/seller identity, fictional address/location, description, category focus, derived brands and paginated catalogue | Known shops only; visible Demo data disclosure; listing links use existing product route; pagination validates; empty state; no dead contact/follow/cart actions; unsupported fields omitted | verified; CI run 46299607305 |
 | `src/app/shops/page.tsx` | Link compact directory cards to the dedicated profile and update disclosure | Compact cards retain address/details; search/pagination/empty state unchanged; no repeated long description; route resolves | verified; CI run 46299358107 |
 
 Batch limit: three application files. No new dependency, schema, real business data, seller portal, contact/messaging workflow, hours, policies, verification, promotions or live commerce action is authorized. Shop profile data remains synthetic.
@@ -697,3 +697,7 @@ Batch limit: one application file. No taxonomy schema, database API, new route, 
 - Added validated URL pagination for direct child categories, showing 24 tiles per page. All category children remain reachable, and selecting a different category resets pagination.
 - Exact path: `src/app/categories/page.tsx` (already authorized above).
 - Code commit: 6bad62ecc95d5ab242a044cace2b2172351947c4. CI is pending; do not mark verified until the workflow passes.
+
+
+### SHOP-DISCOVERY-5B verification result
+The 44px profile-link touch-target refinement passed GitHub Actions run 46299607305 on commit 96618bbd2e8745a2e67f3fb687f86a33e91f31ae. Install, lint, model tests, MongoDB integration, typecheck and build succeeded. Browser/keyboard/screen-reader acceptance remains owner-side.
