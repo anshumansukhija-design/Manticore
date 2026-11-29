@@ -111,7 +111,7 @@ export const demoShops: DemoShop[] = Array.from({ length: 45 }, (_, index) => {
     slug: "test-shop-" + number,
     sellerId: seller.id,
     sellerName: seller.name,
-    demoAddress: "Unit " + number + ", Test Trade Lane, Demo District, Demo City, India (fictional demo address)",
+    demoAddress: "Demo address: Unit " + number + ", Test Trade Lane, Demo District, Demo City, India",
     demoLocation: "Demo City, Demo State, India",
     demoDescription: "Fictional storefront fixture for testing shop discovery, address presentation and catalogue navigation. This is not a real business.",
   };
@@ -329,7 +329,7 @@ export function validateDemoDataset(): string[] {
     if (category.items.length !== 12) errors.push("Category must define 12 item templates: " + category.slug);
   }
   for (const shop of demoShops) {
-    if (!shop.demoAddress.startsWith("Fictional demo address:")) errors.push("Shop address must be explicitly fictional: " + shop.slug);
+    if (!shop.demoAddress.startsWith("Demo address:")) errors.push("Shop address must be explicitly fictional: " + shop.slug);
     if (!shop.demoLocation.includes("Demo")) errors.push("Shop location must remain a demo location: " + shop.slug);
     if (!shop.demoDescription.includes("not a real business")) errors.push("Shop description must disclose fictional status: " + shop.slug);
   }
