@@ -125,10 +125,11 @@ export function DemoWishlistCardToggle({ product }: { product: DemoWishlistItem 
       aria-pressed={saved}
       aria-label={saved ? "Remove " + product.name + " from demo wishlist" : "Save " + product.name + " to demo wishlist"}
       onClick={toggle}
-      className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 transition-colors hover:border-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+      title={saved ? "Remove from wishlist" : "Save to wishlist"}
+      className="wishlist-card-toggle"
     >
       <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
-      <span>{saved ? "Saved" : "Save"}</span>
+      <span className="sr-only">{saved ? "Saved" : "Save"}</span>
       <span className="sr-only" aria-live="polite">{notice}</span>
     </button>
   );
