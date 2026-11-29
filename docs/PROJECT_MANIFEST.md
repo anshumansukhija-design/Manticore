@@ -1315,3 +1315,14 @@ Scope: visibility and placement only. Preserve the existing browser-local demo w
 - Exact approved code paths only: \`src/components/product-card.tsx\`, \`src/components/demo-wishlist.tsx\`, \`src/app/globals.css\`.
 - Final code head \`23eda921e336c58cd69d8c02a3720d8e30c3aa32\` passed GitHub Actions run [46319528239](https://github.com/anshumansukhija-design/Manticore/actions/runs/46319528239): install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Static review verified the button is a sibling of the product Link, overlay is outside the image's clipping area, and the save action appears once. Owner visual/mobile/touch/keyboard/screen-reader confirmation remains pending; no browser acceptance is claimed.
+
+
+## WISHLIST-HEART-REFINEMENT-1 — refined product-card save control (owner-authorized 2026-11-30)
+Purpose: replace the visually heavy circular heart treatment with a more polished, editorial storefront control while keeping the wishlist action easy to discover and use.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/components/demo-wishlist.tsx` | Replace text heart glyph with a clean inline vector heart icon and refined state styling hooks; preserve existing local wishlist logic | Clear outline unsaved / filled saved state; accessible label and `aria-pressed`; no circle badge; no duplicate toggle |
+| `src/app/globals.css` | Refine the card heart overlay as a compact, softly rounded translucent control with subtle shadow, crisp hover/focus/pressed states and responsive placement | No circular border; visually integrated with product art; 44px+ touch target; sufficient contrast and visible keyboard focus; no image clipping or label collision |
+
+Scope: visual design and icon only. Keep the product-card toggle in its current separate sibling position and preserve existing browser-local wishlist data, persistence, events, routes, storage/error behavior and product navigation. No dependencies, account sync, catalogue data, cart/checkout or unrelated UI changes. Review exact diff and run full CI; owner browser/mobile/accessibility acceptance remains pending.
