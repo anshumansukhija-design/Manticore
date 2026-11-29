@@ -399,11 +399,14 @@ This batch adds a pure server-side utility for constructing and validating a tre
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/category-tree.ts` | Build a category tree from stable IDs and parent IDs using iterative linking/cycle detection; sort roots/children deterministically; require an explicit node budget | No fixed depth or sibling cap; reject duplicate IDs, missing parents, self/ancestor cycles and node-budget overflow; iterative traversal avoids recursion-stack depth failure | approved |
-| `src/lib/server/services/category-tree.test.ts` | Test tree correctness, invalid graph rejection, deterministic ordering, large depth and node-budget behavior without MongoDB | All tests are isolated and run in CI; test depth is evidence, not a product maximum | approved |
-| `package.json` | Include category-tree tests in the existing `test:models` script | Existing CI test step runs both schema and tree tests | approved |
-| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 tree utility as a partial implementation with exact paths and limitations | CAT-01/CAT-02 remain incomplete; no persistence/API claim | approved |
-| `docs/MASTER_STATE.md` | Record DB-3B scope and current synthetic storefront boundary | No production category browsing claimed | approved |
-| `docs/BATCH_LOG.md` | Record exact changes, self-review and actual CI evidence | No unobserved test result claimed | approved |
+| `src/lib/server/services/category-tree.ts` | Build a category tree from stable IDs and parent IDs using iterative linking/cycle detection; sort roots/children deterministically; require an explicit node budget | No fixed depth or sibling cap; reject duplicate IDs, missing parents, self/ancestor cycles and node-budget overflow; iterative traversal avoids recursion-stack depth failure | complete |
+| `src/lib/server/services/category-tree.test.ts` | Test tree correctness, invalid graph rejection, deterministic ordering, large depth and node-budget behavior without MongoDB | All tests are isolated and run in CI; test depth is evidence, not a product maximum | complete |
+| `package.json` | Include category-tree tests in the existing `test:models` script | Existing CI test step runs both schema and tree tests | complete |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 tree utility as a partial implementation with exact paths and limitations | CAT-01/CAT-02 remain incomplete; no persistence/API claim | complete |
+| `docs/MASTER_STATE.md` | Record DB-3B scope and current synthetic storefront boundary | No production category browsing claimed | complete |
+| `docs/BATCH_LOG.md` | Record exact changes, self-review and actual CI evidence | No unobserved test result claimed | complete |
 
 No category API, DB repository, migration, admin taxonomy UI, category attribute inheritance, eligibility rules, locale/market scope or SEO/sitemap behavior is authorized by DB-3B.
+
+
+DB-3B verification evidence: CI run `46291581808` passed install, lint, category model/tree tests, type-check and production build for final code commit `cb28ec07c7ba25a8900e078145415935783dae30`. This validates the pure tree utility only; it does not establish database/API or storefront integration.
