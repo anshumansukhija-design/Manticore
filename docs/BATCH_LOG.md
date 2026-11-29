@@ -339,3 +339,12 @@ Documentation updates completed (requirements-only; no application code changed)
 - Current canonical suite is 17 gates (16 foundational + composite gate 17). The source PDF's older 16-gate wording remains historical provenance only.
 
 Self-review: documentation changes do not implement the listed features. No application lint/typecheck/build/browser/security/market acceptance tests were run by this documentation-only batch. Latest main commit and CI status must be rechecked before claiming verification. Phase 1 owner/legal/provider/accounting decisions remain unresolved where not explicitly signed off. No code paths or providers were activated.
+
+
+## Final documentation self-audit — 2026-11-29
+- Current canonical specification: Sections 1–68; Section 51 is present and the Section 22 reference resolves. Corrected Section 51 subsection order to 51.1–51.6.
+- Current QA policy: 17 gates. Section 17 contains 16 foundational checks and gate 17's composite integrity topics. Historical source PDF wording of 16 gates is retained only as provenance.
+- Section 47.12 extends the owner decision register for launch market/entity, legal/consumer, grievance, disclosures, pricing/ranking/consent, auth/database, commerce/finance/payment, shipping/customs/FX/locale/privacy/media, seller/warehouse/risk, customer returns, delivery, security, reporting and pilot ownership.
+- Added Section 67–68 requirements and synchronized traceability, QA, manifest, master state, blueprint, spec, data model, architecture, security, dependency map, roadmap, architecture decisions, release checklist, API contracts, README, PROJECT_STATUS and self-review protocol.
+- No application source code changed. No new app tests, browser checks, security scans or market acceptance tests were run. Requirements are not implemented; Phase 1/Phase 2 decisions remain gated.
+- Before next code batch, recheck latest main/commit, latest CI, exact manifest paths, package/lockfile and Section 47.10/47.12 approvals. Keep DB-1 limited to its approved paths and 1–3 files.
