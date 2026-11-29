@@ -625,3 +625,16 @@ Batch limit: two application files. No public production DB switch, new API, new
 
 ### NAV-2 category-chip route correction — 2026-11-30
 Category-family chips now route to the recursive category browser with the selected category query, not directly to catalogue results. This ensures families with children drill down first. Code commit e4785c174c13019f0d82f80a4043237947be8b7e. CI remains unverified.
+
+
+## SHOP-DISCOVERY-5 — public synthetic shop storefront profiles (owner-authorized continuation 2026-11-30)
+
+The directory already exposes concise fictional address/location and seller/category/listing details, but its cards route directly to catalogue results. Add a mock-backed profile route so each directory entry has a dedicated detail view while preserving the compact card density requested.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/server/services/shop-profile-data.ts` | Deterministic mock profile service from existing synthetic shop/listing fixtures; validate slug; return published listings, derived category focus and brands | Invalid/unknown slug returns null; draft/suspended listings excluded; no invented contact/hours/rating/verification/policy claims; server-only reusable service | approved |
+| `src/app/shops/[slug]/page.tsx` | Render unique profile with breadcrumb, shop/seller identity, fictional address/location, description, category focus, derived brands and paginated catalogue | Known shops only; visible Demo data disclosure; listing links use existing product route; pagination validates; empty state; no dead contact/follow/cart actions; unsupported fields omitted | approved |
+| `src/app/shops/page.tsx` | Link compact directory cards to the dedicated profile and update disclosure | Compact cards retain address/details; search/pagination/empty state unchanged; no repeated long description; route resolves | approved |
+
+Batch limit: three application files. No new dependency, schema, real business data, seller portal, contact/messaging workflow, hours, policies, verification, promotions or live commerce action is authorized. Shop profile data remains synthetic.
