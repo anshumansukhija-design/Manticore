@@ -688,7 +688,7 @@ The category browser already traverses arbitrary depth iteratively, but a catego
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/categories/page.tsx` | Validate a `childPage` query parameter and paginate direct child category tiles with a stable page size | All children remain reachable; no fixed taxonomy depth; category selection/breadcrumb/back links reset pagination; URL preserves selected category/page; page range and accessible previous/next controls shown only when needed; leaf product types and category results unchanged | approved |
+| `src/app/categories/page.tsx` | Validate a `childPage` query parameter and paginate direct child category tiles with a stable page size | All children remain reachable; no fixed taxonomy depth; category selection/breadcrumb/back links reset pagination; URL preserves selected category/page; page range and accessible previous/next controls shown only when needed; leaf product types and category results unchanged | in-progress |
 
 Batch limit: one application file. No taxonomy schema, database API, new route, dependency or category-depth cap is authorized.
 
@@ -701,3 +701,7 @@ Batch limit: one application file. No taxonomy schema, database API, new route, 
 
 ### SHOP-DISCOVERY-5B verification result
 The 44px profile-link touch-target refinement passed GitHub Actions run 46299607305 on commit 96618bbd2e8745a2e67f3fb687f86a33e91f31ae. Install, lint, model tests, MongoDB integration, typecheck and build succeeded. Browser/keyboard/screen-reader acceptance remains owner-side.
+
+
+### NAV-2F CI status
+The pagination implementation commit 6bad62ecc95d5ab242a044cace2b2172351947c4 is being checked in workflow run 46299760133. Lint and model/integration tests have passed; typecheck/build are still running. Do not mark the category page verified until the run completes successfully.
