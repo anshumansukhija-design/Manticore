@@ -1149,3 +1149,10 @@ Purpose: improve the synthetic product-detail browsing path with a small determi
 | `src/app/products/[slug]/page.tsx` | Render up to four related demo cards after product detail | Heading explicitly identifies category exploration; visible demo disclosure; cards use existing ProductCard and existing detail routes; no “recommended for you”, fake relevance score, purchase action or live offer |
  
 Batch A: helper + test + package script (3 files). Batch B: product-detail integration (1 application file). Reuse existing product-grid/card styles; no new stylesheet unless review proves necessary. The feature is demo-only and not Admin-configurable. It does not satisfy production recommendations or Section 71 personalization. No new provider, dependency, route, account tracking or data source.
+
+
+## RELATED-DEMO-LISTINGS-1 verification — 2026-11-30
+- Implementation head: `2709932861596edc916d30022ede85d32b57af70`.
+- GitHub Actions run [46314783888](https://github.com/anshumansukhija-design/Manticore/actions/runs/46314783888) completed successfully on this exact head. Lint, server-side tests (including related-listing tests), MongoDB category persistence/service integration, type-check and build passed.
+- Batch A (helper, tests, test registration) and Batch B (product detail integration) are CI-verified. Owner-side browser/mobile/keyboard acceptance remains pending.
+- Demo-only category navigation; not personalized recommendations, live catalogue offers or Admin-controlled placement.
