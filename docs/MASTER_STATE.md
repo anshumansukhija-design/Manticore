@@ -565,3 +565,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Returns up to four published synthetic listings in the same category, excludes the current listing, prefers same demo brand, and sorts deterministically. It uses existing ProductCard and catalogue routes.
 - Code commit: `2709932861596edc916d30022ede85d32b57af70`; GitHub Actions run 46314783888 passed lint, model tests, MongoDB integration, type-check and production build.
 - This is a synthetic category-navigation aid, not personalized/AI recommendations, live offers or Admin-managed content. Owner browser/responsive/keyboard/screen-reader review remains pending.
+
+## RELATED-DEMO-LISTINGS-1 current evidence — 2026-11-30
+- Product-detail category exploration is implemented at main commit `2709932861596edc916d30022ede85d32b57af70`.
+- GitHub Actions run 46314783888 passed lint, server-side tests, MongoDB category integration, type-check and production build on this exact head.
+- It selects only published synthetic demo listings in the same category, excludes the current item, prefers same synthetic brand deterministically, and is capped. UI discloses that these are not personalized recommendations or live offers.
+- Owner browser/responsive/accessibility acceptance remains pending. No production recommendation or Admin feature is implemented.
