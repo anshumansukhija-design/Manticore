@@ -32,7 +32,7 @@ Restored/updated:
 - Footer links limited to implemented discovery routes; future seller/help/policy capability is plain, clearly unavailable information.
 - CI install changed to reproducible npm ci with npm cache, because package-lock.json is present.
 
-Status: code committed to the focused branch; CI install/lint/typecheck/build passed in run 46261312912. Browser/visual checks pending; PR #2 is open and not yet merged.
+Status: PR #2 merged to main. Final-head CI run 46261452354 passed npm ci, lint, typecheck and production build. Browser/visual checks remain pending.
 
 ## Not implemented / launch blockers
 - Production database, migrations and repository/service layer.
@@ -55,7 +55,6 @@ Earlier successful CI runs apply only to their listed commits:
 No browser test has been performed by the assistant in the owner's Codespace. Build success is not proof of workflow, security, accessibility or visual acceptance.
 
 ## Next focused sequence
-1. Run CI for the current focused branch and review all changed files.
-2. Merge only after checks pass; owner performs browser click-through and responsive review.
-3. Continue with database/server foundation, then auth/session/RBAC/ownership, taxonomy/catalogue/media, seller identity/listings, inventory, deterministic search, AI search and customer cart/checkout in the documented dependency order.
-4. Keep wallet, ads, integrations, B2B and market activation behind legal/provider/accounting gates.
+1. Owner performs the browser click-through and responsive review of /categories and the footer in Codespaces.
+2. Continue with database/server foundation, then auth/session/RBAC/ownership, taxonomy/catalogue/media, seller identity/listings, inventory, deterministic search, AI search and customer cart/checkout in the documented dependency order.
+3. Keep wallet, ads, integrations, B2B and market activation behind legal/provider/accounting gates.
