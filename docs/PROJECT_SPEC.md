@@ -67,3 +67,18 @@ Key requirements:
 - Routine admin changes must be safe, permissioned, validated, auditable and reversible where appropriate.
 - International readiness is implemented market by market; a country/currency selector alone is not international readiness.
 - Every menu/action must have a defined, tested functional workflow.
+## Additional owner-approved product and engineering requirements (2026-11-29)
+
+See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` for the complete consolidated supplement derived from the newly supplied roadmap Markdown, 18-page technical playbook PDF, owner marketplace blueprint and category-page screenshot.
+
+Key requirements added:
+- Four connected areas: customer storefront/account, seller portal, admin console and optional later delivery operations.
+- Typed natural-language AI search only; validated filters execute against actual catalogue/shop records. No OCR, voice/TTS or AI-created catalogue facts.
+- Modular monolith, strict layer boundaries, exact manifest paths, 1–3 file code batches, evidence-based verification and required self-review.
+- Customer taxonomy/category browsing, complete public shop directory and task-based navigation.
+- Admin-managed homepage, theme/fonts, navigation, catalogue, shops/sellers, finance, ads, integrations, markets, trust/safety, analytics and support.
+- Secure, consent-aware Google/Meta and other integration center; clear sponsored labels and organic ranking separation.
+- International market activation gated by country-specific legal, tax, payments, shipping, seller verification, privacy and support readiness.
+- The screenshot's category navigation is a visual requirement: selected left rail, image-led subcategory grid, responsive and accessible behavior. It is a reference, not permission to copy third-party assets.
+
+These are target requirements; current implementation status remains in `MASTER_STATE.md` and must not be inferred from this specification.
