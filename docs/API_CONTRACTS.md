@@ -112,3 +112,8 @@ Section 45 additionally requires contracts for controlled product merge/split an
 
 ## Section 46 API acceptance refinements
 Every Admin module action must map to a real typed contract with server-side permission/ownership checks, defined states/errors and audit requirements. Specifically specify APIs for homepage/theme/menu draft-preview-validation-publish-rollback; taxonomy tree impact/slug redirects; seller KYC/appeal and protected documents; customer privacy/export; separate order/payment/fulfillment/return/settlement actions; stock adjustment/reservation/reconciliation; server-calculated checkout; verified payment/webhook/reconciliation; effective-dated commissions and payout holds; promotion/ad eligibility and billing; AI intent validation and deterministic search; integration OAuth scopes/health/revoke/rotate; support SLA cases; market activation; typed config/version/rollback; bulk jobs with dry-run/row reports; customer/seller wallet transaction history and ledger-backed actions. No client-provided state, totals, balances, role or provider redirect may be authoritative.
+
+
+## Requirements traceability update — 2026-11-29
+
+`docs/REQUIREMENTS_TRACEABILITY.md` maps the Section 46 Admin/Seller/Customer/International/API foundation requirements to acceptance evidence. API implementation must enforce server-side actor, role, ownership, schema, eligibility and idempotency checks; expose permitted lifecycle commands rather than arbitrary status/balance updates; and record correlation/audit evidence. No API endpoint is implemented merely by being listed in the ledger.
