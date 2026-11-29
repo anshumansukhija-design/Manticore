@@ -16,6 +16,10 @@ export type DemoShop = {
   slug: string;
   sellerId: string;
   sellerName: string;
+  /** Fictional address used only to exercise the shop-directory UI. */
+  demoAddress: string;
+  demoLocation: string;
+  demoDescription: string;
 };
 
 export type DemoBrand = {
@@ -107,6 +111,9 @@ export const demoShops: DemoShop[] = Array.from({ length: 45 }, (_, index) => {
     slug: "test-shop-" + number,
     sellerId: seller.id,
     sellerName: seller.name,
+    demoAddress: "Fictional demo address: Unit " + number + ", Test Trade Lane, Demo District, Demo City, India",
+    demoLocation: "Demo City, Demo State, India",
+    demoDescription: "Fictional storefront fixture for testing shop discovery, address presentation and catalogue navigation. This is not a real business.",
   };
 });
 
@@ -212,6 +219,19 @@ function createListings(): DemoListing[] {
 
 export const demoListings = createListings();
 export const publishedDemoListings = demoListings.filter((listing) => listing.status === "published");
+
+/** Return category focus derived only from this shop's published synthetic listings. */
+export function getDemoShopCategoryFocus(shopSlug: string, limit = 3): string[] {
+  const counts = new Map<string, number>();
+  for (const listing of publishedDemoListings) {
+    if (listing.shopSlug !== shopSlug) continue;
+    counts.set(listing.category, (counts.get(listing.category) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, Math.max(0, limit))
+    .map(([category]) => category);
+}
 export const draftDemoListings = demoListings.filter((listing) => listing.status === "draft");
 export const suspendedDemoListings = demoListings.filter((listing) => listing.status === "suspended");
 export const featuredProducts: SampleProduct[] = demoCategories
@@ -307,6 +327,11 @@ export function validateDemoDataset(): string[] {
 
   for (const category of demoCategories) {
     if (category.items.length !== 12) errors.push("Category must define 12 item templates: " + category.slug);
+  }
+  for (const shop of demoShops) {
+    if (!shop.demoAddress.startsWith("Fictional demo address:")) errors.push("Shop address must be explicitly fictional: " + shop.slug);
+    if (!shop.demoLocation.includes("Demo")) errors.push("Shop location must remain a demo location: " + shop.slug);
+    if (!shop.demoDescription.includes("not a real business")) errors.push("Shop description must disclose fictional status: " + shop.slug);
   }
   for (const listing of demoListings) {
     if (ids.has(listing.id)) errors.push("Duplicate listing ID: " + listing.id);
