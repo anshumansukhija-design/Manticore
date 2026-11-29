@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { demoCategories } from "@/lib/sample-products";
 import { getNavigationItems } from "@/lib/navigation/registry";
 
-export function SiteHeader() {
+export function SiteHeader({
+  categoryRoots,
+}: {
+  categoryRoots: Array<{ name: string; slug: string }>;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
@@ -14,19 +17,30 @@ export function SiteHeader() {
     closeMenu();
     searchInputRef.current?.focus();
   };
-  const desktopItems = getNavigationItems("header-top").filter(
+  const headerItems = getNavigationItems("header-top");
+  const homeItem = headerItems.find((item) => item.id === "EXP-HDR-001");
+  const desktopItems = headerItems.filter(
     (item) => item.type === "internal" && item.id !== "EXP-HDR-001",
   );
   const drawerItems = getNavigationItems("mobile-drawer");
   const bottomItems = getNavigationItems("mobile-bottom");
+  const brandContent = (
+    <>
+      <span className="brand-mark" aria-hidden="true">m</span>
+      <span className="brand-word">manticore<span>.</span></span>
+    </>
+  );
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="brand" href="/" aria-label="Manticore home" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true">m</span>
-          <span className="brand-word">manticore<span>.</span></span>
-        </Link>
+        {homeItem ? (
+          <Link className="brand" href={homeItem.destination} aria-label={homeItem.accessibleName ?? homeItem.label} onClick={closeMenu}>
+            {brandContent}
+          </Link>
+        ) : (
+          <span className="brand" aria-label="Manticore home">{brandContent}</span>
+        )}
         <form className="header-search" action="/products" role="search">
           <label className="sr-only" htmlFor="header-search-input">Search products, shops and brands</label>
           <span aria-hidden="true">⌕</span>
@@ -78,7 +92,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          {demoCategories.map((category) => (
+          {categoryRoots.map((category) => (
             <Link
               className="category-family-chip"
               href={"/products?category=" + encodeURIComponent(category.slug)}
