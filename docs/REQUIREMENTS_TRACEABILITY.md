@@ -223,3 +223,14 @@ Allocate requirement IDs for export/sanctions screening (INT-COMPLY), safety cer
 | Canonical source and supporting-document consistency | Section 48 remains the requirements source; supporting docs are aligned without changing scope | Governance requirement; not a product feature |
 | Implementation authorization and truthful status | Approved phase/market, owner, exact manifest paths, decision records and verification evidence for each implemented claim | Required before implementation; not yet demonstrated by documentation-only changes |
 | Acceptance completeness | Actor/authorization, state transition, idempotency, audit, security/privacy, failure/recovery and user feedback checks as applicable | Required per feature; evidence tracked in future implementation batches |
+
+## Section 49 operational assurance traceability
+Section 49 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md is canonical. Trace selected work to evidence:
+- §49.1 security assurance → threat model, test reports, remediation ledger, incident exercise.
+- §49.2 privacy operations → rights/processor/transfer matrix, request propagation and retention tests.
+- §49.3 seller due diligence → market/provider policy, verification/screening evidence and escalation.
+- §49.4 product compliance → certificate lifecycle, expiry/revalidation and recall trace.
+- §49.5 AI/search quality → versioned evaluation set, metric results, index freshness and recovery tests.
+- §49.6 accessibility/release → manual audit, defect/retest and commit-specific release evidence.
+- §49.7 ownership → dated accountable decisions and runbooks.
+These are target requirements; this documentation change does not mark them implemented.
