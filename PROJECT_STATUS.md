@@ -11,7 +11,7 @@ Last reviewed: 2026-11-29
 ## Current main snapshot
 - Focused UI recovery merge commit: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5 (not the current main head; subsequent documentation-only commits followed).
 - Current tracked storefront routes: /, /categories, /products, /products/[slug], and /shops.
-- PR #2 (focused repository audit and navigation correction) is merged. PR #1 remains open but its earlier category patch has been restored through PR #2.
+- PR #2 (focused repository audit and navigation correction) is merged. PR #1 is closed as superseded; its category-browser code is present on main through PR #2.
 - Header Categories now opens /categories.
 - Footer no longer links to unavailable seller/help/contact/shipping/privacy/terms pages; these are shown as unavailable demo information.
 
