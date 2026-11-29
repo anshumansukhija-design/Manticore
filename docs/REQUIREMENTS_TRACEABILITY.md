@@ -402,3 +402,11 @@ The revision's other details are mapped to existing authoritative requirements: 
 | CAT-02 | No recursive attribute or eligibility implementation in this batch | None beyond the category foundation above | Not implemented: attribute sets, inheritance, seller forms, filters, SEO and sitemap behavior. |
 
 The isolated model tests are wired into CI through `.github/workflows/ci.yml`. Do not mark CAT-01 or CAT-02 complete based on this schema slice. Public category routes still use synthetic demo data.
+
+
+## CAT-01 implementation evidence — DB-3B category tree utility (2026-11-29)
+
+- Added `buildCategoryTree` as a server-only, pure utility over a complete bounded flat category snapshot. It uses iterative linking and cycle detection, deterministic code-point ordering, an explicit caller-supplied node budget, and no fixed depth or sibling limit.
+- Exact paths: `src/lib/server/services/category-tree.ts`, `src/lib/server/services/category-tree.test.ts`, `package.json`; CI executes the tests through the existing `test:models` step in `.github/workflows/ci.yml`.
+- Tests cover multi-level trees, a 3,000-node chain, duplicate IDs, missing parents, self-parenting, ancestor cycles, node budget and sorting.
+- Status remains partial: utility only; no DB query/repository, paginated/lazy-loading API, move operation, transaction/concurrency protection, migration, public route or admin taxonomy UI. CAT-02 remains not implemented.
