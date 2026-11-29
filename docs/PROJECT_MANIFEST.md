@@ -106,7 +106,7 @@ Purpose: populate the existing demo storefront with a large, explicitly syntheti
 
 | Exact path | Purpose | Status |
 |---|---|---|
-| src/lib/sample-products.ts | Replace four samples with deterministic synthetic fixtures: 30 categories, 45 shops, 30 sellers, 24 demo brands, 600 published listings plus 60 draft and 60 suspended records; category-specific attributes, variants, SKU, price, stock, condition, and dataset integrity checks | approved; in-progress |
+| src/lib/sample-products.ts | Replace four samples with deterministic synthetic fixtures: 30 categories, 45 shops, 30 sellers, 24 demo brands, 600 published listings plus 60 draft and 60 suspended records; category-specific attributes, variants, SKU, price, stock, condition, and dataset integrity checks | approved; implemented; CI pending |
 | src/app/products/page.tsx | Implement GET-based search, category/shop/brand/stock/condition/price filters, sorting, pagination, result counts and truthful demo disclosure | approved; in-progress |
 | src/app/products/[slug]/page.tsx | Add functional detail route for each published synthetic listing; show generated attributes/variants/stock and no fake purchase action | approved; in-progress |
 | docs/PROJECT_MANIFEST.md | Record exact approved paths and acceptance criteria | in-progress |
