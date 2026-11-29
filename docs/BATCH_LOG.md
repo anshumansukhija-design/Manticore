@@ -102,3 +102,13 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - GitHub Actions run `46252128856` passed install, lint, typecheck and production build for final code commit `78333ca813e807f8151b9bdb121cfb19bba5820d`. Owner-side browser tests remain pending.
 
 - Follow-up self-review expanded the homepage category grid from a curated 12 to all 30 synthetic categories to better match the owner's explicit requirement that categories be prominently visible. Code commit `6539beb8e7a0457a8dd18a856c032790f46945b8`; GitHub Actions run `46252224262` passed install, lint, typecheck and production build.
+
+## Owner-directed product memory and navigation contract update — 2026-11-29
+- Re-read the existing Marketplace Product & Operations Blueprint, project spec, manifest, master state, roadmap and self-review protocol after the owner emphasized comprehensive international marketplace planning and durable repository memory.
+- Added Blueprint sections 24–25: menu/route registry contract, customer navigation inventory, admin menu management, all-category/all-shop completeness, homepage discovery acceptance, navigation tests, and a mandatory repository-documents-before-planning rule.
+- Corrected manifest and master state to reflect the actual merged category browser PR #1 (`d1121d64af6320b81c964d2221360bf3186728ff`) and its real limitations.
+- Explicitly recorded that category-page symbols are not the reference product imagery, the full menus are not implemented, and CI/browser verification for the merged PR was not evidenced by the latest check-run query.
+- Documentation-only update; no application code, provider connection, secret, paid service or live financial operation changed.
+- Self-review: checked current PR metadata (merged), changed-file list and category/header patches; compared documentation against actual merged scope; corrected stale claims instead of marking unfinished menus or visuals complete.
+- Verification: GitHub repository files and PR metadata were read. No local lint/typecheck/build or browser test was run for this documentation update. Check-run query for the merge commit returned zero check runs; this is not evidence of a passing CI run.
+- Next: inspect current main source and manifest, then propose an exact-path UI/menu batch before code changes.
