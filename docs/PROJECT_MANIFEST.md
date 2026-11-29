@@ -1064,3 +1064,11 @@ Required path: Homepage **Browse by brands** → category → **Brand catalogue*
 - Restored the original compact **Browse categories** section, using the existing category page data source and its previous category chips. The **Products to explore / Browse catalogue** section was retained; it was not intended to be removed.
 - The brand discovery section remains separate: category → associated brands → dedicated brand product catalogue → product detail. Do not remove or replace the category/product catalogue sections when iterating on brand discovery.
 - Correction commits: homepage category section `045afc901ccec7b4a5e46eb99a7a8e53f55e2676`; category styles `3db7adea98016dfb977fec327e95fef33fb3ae21`. CI/browser verification pending.
+
+
+## BRAND-CATALOGUE-STYLE-1 — align brand pages with category catalogue (2026-11-30)
+- Owner clarified the visual reference: use the existing `/categories` catalogue page as the layout/design reference for both `/brands` and `/brands/[slug]`, rather than the current chip-and-card presentation.
+- `/brands` now uses the same two-column catalogue shell, category sidebar, breadcrumb, catalogue heading/demo label and product-type tile grid. Tiles represent category-scoped brands and open the dedicated brand product catalogue. Category counts and brand search remain scoped to published demo listing relationships.
+- `/brands/[slug]` now uses the same catalogue shell and category navigation rail for that brand, with catalogue-style heading, search/category/sort controls and brand-filtered product cards. Existing filtering, sorting, pagination and product-detail links are preserved.
+- No changes to the homepage category section, homepage product catalogue, `/categories` page or general `/products` catalogue.
+- Code commits: `38006e74a4c3308a8a651c9b5de6d8e3d7c3a5d5`, `c7d47c212175afa787069e63f1416ddd2a8b8490`, `36a02f6fe2273ff33b2f1a0423f6eaaf30474247`. Static review completed; CI and live Codespace visual verification pending.
