@@ -756,3 +756,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 ### MOBILE-DRAWER-UX-1 — redundant catalogue link removed
 - Removed only the mobile drawer “Browse catalogue” entry. Kept the product catalogue route and search/filter functionality.
 - Code commit: `9e9fe4e0eddc482a7ee6960925ea44a56ed7a811`; CI/browser verification pending.
+
+
+## HOME-BRAND-FLOW-1 — homepage brand-category path
+- Added the actual category selector to homepage Browse by brands; category counts come from distinct brand slugs on published demo listings, not hardcoded counts.
+- Flow: `/` → `/brands?category=<slug>` → category-specific brand cards → `/products?category=<slug>&brand=<slug>` → product detail.
+- Changed `src/app/page.tsx` and `src/app/globals.css` only. No routes, APIs, dependencies, real brand claims or banners added.
+- Code commits: `c2d54294ca2651f1b36f8c6d592433cd806d5c6b`, `a26d3c9bf8198cdad973935888e225bb2b58b62f`. CI and browser verification pending.
