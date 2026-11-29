@@ -118,3 +118,20 @@ Before related production activation, test: valid/invalid order/payment transiti
 - [ ] Test denied transitions for customer, seller, support, finance and admin roles; no direct client status/balance mutation.
 - [ ] Test cancellation request vs accepted cancellation, partial/multi-seller fulfillment, return/refund by line, and payout failure/reconciliation.
 - [ ] Verify exception handling requires reason/owner and creates audit/compensating events without bypassing stock or ledger invariants.
+
+
+## Wallet acceptance and financial QA — 2026-11-29
+
+- [ ] Wallet summary separates available, pending/held/reserved, seller earnings and promotional/non-cash credits correctly.
+- [ ] Funding credits only after verified provider confirmation; failed, duplicate, replayed and out-of-order webhooks cannot double-credit.
+- [ ] Concurrent wallet checkout cannot overspend; insufficient balance and currency/market mismatch are rejected safely.
+- [ ] Split wallet + gateway payment handles each tender leg, partial failure, late confirmation, reservation release and idempotent retry.
+- [ ] Refunds are tender-aware and line-level; partial/multi-seller refunds reconcile customer, seller and platform ledgers.
+- [ ] Seller earnings move through pending/held/available/payout states only under approved eligibility; seller cannot self-credit or edit ledger.
+- [ ] Payout success, failure, duplicate callback and reversal are reconciled; destination change triggers required verification/hold.
+- [ ] Every posted journal transaction balances; immutable ledger and compensating corrections preserve audit history.
+- [ ] Finance reconciliation detects missing/duplicate/mismatched gateway, refund and payout records and records authorized resolution.
+- [ ] RBAC tests deny customer/seller/support/admin roles from unauthorized wallet operations; manual adjustment has reason, limits, approval and audit.
+- [ ] Promo credits cannot be silently converted/transferred/withdrawn; expiry and refund behavior matches published rules.
+- [ ] Market/legal/provider activation gates prevent live wallet operations until approved; no raw payment credentials are stored.
+
