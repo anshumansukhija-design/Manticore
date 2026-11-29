@@ -106,3 +106,7 @@ Additional UX acceptance:
 - Market cannot activate until its readiness checklist passes.
 
 A build passing is not a browser visual check or production readiness proof.
+
+## Section 41 acceptance coverage — 2026-11-29
+
+Before related production activation, test: valid/invalid order/payment transitions and role gates; duplicate/out-of-order/late webhooks; payment success after reservation expiry with both stock-available and unavailable outcomes; concurrent reservations/no oversell; idempotent capture/refund/payout; partial refund/commission/settlement reconciliation; ad budget, invalid traffic and out-of-stock suppression; uniqueness/index migrations and deletion/retention; AI schema injection/ambiguity/no-result/fallback and measured latency/cost; upload spoofing/oversize/decompression/orphan cleanup; locale fallback/RTL/critical translation; Stage 0 manifest reconciliation; secret leakage and CI gates; export/deletion/backup behavior; and cart price/stock/listing/market races. Record evidence; never equate build success with these tests.
