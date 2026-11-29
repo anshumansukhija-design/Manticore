@@ -791,3 +791,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - `/brands/[slug]` now uses the same catalogue shell and category navigation rail for that brand, with catalogue-style heading, search/category/sort controls and brand-filtered product cards. Existing filtering, sorting, pagination and product-detail links are preserved.
 - No changes to the homepage category section, homepage product catalogue, `/categories` page or general `/products` catalogue.
 - Code commits: `38006e74a4c3308a8a651c9b5de6d8e3d7c3a5d5`, `c7d47c212175afa787069e63f1416ddd2a8b8490`, `36a02f6fe2273ff33b2f1a0423f6eaaf30474247`. Static review completed; CI and live Codespace visual verification pending.
+
+
+### Brand catalogue lint correction
+- First `/brands` layout commit had one lint error for an unescaped apostrophe in JSX copy; corrected to the HTML entity in `src/app/brands/page.tsx` at commit `1d42bbc56d794009ddaea9884c778ca609652c07`.
+- CI for the correction is pending; the earlier failure was lint only and prevented typecheck/build from running. No claim of successful validation until the new run completes.
