@@ -190,3 +190,11 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Cross-referenced Section 45 in manifest, master state, data model, API contracts, security, QA and dependency map.
 - Self-review: additions are distinct from Section 44 and preserve existing state-machine, wallet/finance, tenant-isolation, exact-path manifest and 1–3 file code-batch constraints. Proposed operational targets and legal/provider decisions are not invented or treated as approved.
 - Documentation-only. No app code, schema, dependencies, routes, integrations or live financial/market capability changed. No application lint/typecheck/build/browser tests were run.
+
+
+
+## Detailed owner acceptance scope — Section 46 (2026-11-29)
+- Added the owner's detailed Admin shell and 31-module acceptance checklist, Seller Portal workflow/isolation requirements, Customer storefront/category mega-menu/product/cart/wallet edge cases, international market/money/tax/localization/privacy requirements, and cross-cutting data/auth/API/media/reliability/CI/accessibility/traceability criteria as Section 46.
+- Cross-referenced Section 46 in manifest, master state, data model, API contracts, security checklist, QA checklist and dependency map.
+- Self-review: preserved the owner's terminology and acceptance framing; separated requirements from current implementation; retained exact-path manifest and dependency order; did not claim existing routes, permissions, wallet, integrations, international activation or tests.
+- Documentation-only. No app code, schema, dependencies or live services changed. No application lint/typecheck/build/browser test was run.
