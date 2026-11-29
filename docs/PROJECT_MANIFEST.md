@@ -237,3 +237,7 @@ Section 47.11 additionally specifies market/lane export-control and sanctions sc
 
 ## Section 48 review refinement — 2026-11-29
 The Section 48 review adds 48.15 (cross-border delivery-term/landed-cost quote snapshot and expiry) and 48.16 (provider-aware checkout partial-failure/reconciliation). It also clarifies refund eligibility against captured/provider-permitted funds separately from provider settlement and seller payout. Requirements-only; no implementation paths or capabilities authorized.
+
+
+## Section 48.17 governance addition
+Section 48.17 is requirements/process guidance only. It does not authorize application paths, schema, dependencies, providers, credentials or live market/payment capabilities. Future code must first receive exact manifest path approval and pass the existing reviewed-batch protocol.
