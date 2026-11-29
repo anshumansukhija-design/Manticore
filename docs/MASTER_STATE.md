@@ -263,3 +263,12 @@ DB-3B final verification update (2026-11-29): CI run `46291581808` passed instal
 - Offers are not shown because no active campaign workflow exists. Account, Orders and Cart are not shown because those workflows are not implemented; no dead links were added. Market/delivery selector remains owner-decision-gated.
 - Code commits: header menu 6f21deaf2fe69a374b2a9f45973733efe183fcf7; responsive styles 1a2e9e38cc75b9c6f9daa8b4b96d7e885fa0e70; mobile quick-nav interaction 41a21076c59a5c48cb6b7247da362ab03944760c; bottom-bar styles a6084f256eef313a4ecfa2805b2270a7140744da.
 - Self-review checked keyboard focus, aria-expanded/controls, menu close behavior, mobile search focus, safe-area padding and honest omission of unimplemented destinations. CI run 46293986930 is still in progress; do not mark NAV-1 verified until it passes. Browser/visual review in the owner's Codespace remains required.
+
+
+## SHOP-DISCOVERY-2 — enriched synthetic shop details (2026-11-29)
+
+The owner asked to re-examine requirements and show shop addresses and other details. Re-read the roadmap and Marketplace Operating Blueprint §7 plus customer storefront CUS-01/CUS-04. The current main branch now adds clearly fictional demo address/location and description fields to all 45 synthetic shop fixtures; shop directory cards display seller identity, location, address, description, category focus derived from published synthetic listings and listing count. Search now matches shop/seller/address/location/description. Homepage shop cards also show demo location/address.
+
+Safety and scope: every address uses an explicit fictional demo/test label and Demo City/Demo District. It is not a real business or delivery address. No phone, hours, rating, review, verification or actual business profile is fabricated. Shop cards still open filtered synthetic catalogue listings. There is no real database shop model, seller onboarding or individual shop profile route.
+
+Self-review reviewed the changed fixture, directory and homepage source on GitHub. CI run 46294883207 is currently in progress; do not mark the batch verified until it completes. Owner-side browser/responsive check remains pending.
