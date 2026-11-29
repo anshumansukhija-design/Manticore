@@ -43,3 +43,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Updated docs/MASTER_STATE.md to assign self-review ownership and record the reported /categories 404 (commit d7c45b885371109f6d51ce21ffd21a842190708c).
 - Updated docs/PROJECT_MANIFEST.md to register the protocol (commit e1958b657c541fa1e0c0aaf6513f2662fb3fdc52).
 - Documentation changes were inspected for consistency. No application code changed. No lint/typecheck/build or browser tests were run because this was documentation-only; existing user-reported checks remain the only app verification evidence.
+
+## Marketplace operating blueprint and repository reconciliation — 2026-11-29
+- Added `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md` as durable product/operations source of truth covering homepage-led discovery, global navigation, dynamic taxonomy, complete shop/business discovery, seller operations, comprehensive admin domains, homepage builder, design/font controls, advertising, Google/Meta and other integrations, payments/finance, search/AI controls, international market readiness, RBAC, audit and staged delivery.
+- Updated `docs/PROJECT_SPEC.md`, `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE_DECISIONS.md` and `docs/DEPENDENCY_MAP.md` to align product and technical boundaries.
+- Reconciled `docs/MASTER_STATE.md`, `PROJECT_STATUS.md`, `README.md`, `docs/PROJECT_MANIFEST.md` and `docs/QA_CHECKLIST.md` with current repository evidence.
+- Current main before this update had package-lock.json committed (commit `260d35a332070073e4c41368ca77d1d745488281`) and latest inspected CI run `46246881941` succeeded. Corrected stale documents that said lockfile was absent or `/products` was not implemented.
+- Inspected current `src/app/products/page.tsx` and `src/components/site-header.tsx`: /products is a demo catalogue; header still has Discover/Products/Shops and links to unimplemented routes. These are recorded as UX findings, not silently changed in this documentation batch.
+- Proposed UX-1 exact code paths: `src/components/site-header.tsx` and `src/app/page.tsx`. They remain proposed pending owner approval. No application code changed in this batch.
+- Verification: GitHub file operations succeeded. Latest CI success is from the prior application commit; documentation-only updates did not run lint/typecheck/build locally. No browser test was run by the assistant.
