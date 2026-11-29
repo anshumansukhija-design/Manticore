@@ -113,3 +113,10 @@ Status: requirements only, not implemented. No application paths or dependencies
 Section 46 expands the Section 44/45 scope with admin-shell acceptance states and 31 detailed Admin modules; seller onboarding/listing/inventory/order/settlement workflows; customer browse/mega-menu/product/shop/account/cart/wallet edge cases; international market, money, tax, payment, localization and privacy gates; and cross-cutting data/auth/API/media/reliability/CI/a11y/traceability criteria.
 
 Status: requirements and acceptance criteria only, not implementation. No app paths, schemas, dependencies or integrations were added. Current implementation status remains governed by the live repository and prior verified state.
+
+
+## Repository-wide requirements reassessment — 2026-11-29
+
+Rechecked current `main` and the owner checklist in Section 46. The detailed requirements were already present; this reassessment adds the central `docs/REQUIREMENTS_TRACEABILITY.md` ledger and aligns implementation status. The ledger maps all 31 Admin modules, Seller, Customer, International, cross-cutting foundations and 16 mandatory QA/security gates to required evidence. Status is requirements-recorded, not production-implemented. Existing storefront remains synthetic demo-only; no live DB/auth/RBAC/tenant isolation/commerce/wallet/ads/integrations/market activation is claimed. No app code, schema, dependency or provider configuration changed in this documentation batch.
+
+Next: use the ledger with the manifest and live repository to select one dependency-ready, exact-path-approved 1–3-file batch. Do not attempt to implement the full target scope at once.
