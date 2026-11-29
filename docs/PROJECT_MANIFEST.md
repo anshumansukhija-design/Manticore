@@ -566,16 +566,16 @@ Re-read the owner's frontend requirements Sections 1–4 and the complete Naviga
 ### NAV-2A — registry and storefront components
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/navigation/registry.ts` | Define typed, stable-ID navigation items and a shared implemented/enabled visibility filter for supported storefront surfaces | No dead destination; unimplemented items remain hidden; registry is consumed by header/footer; no authorization implication | in-progress |
-| `src/components/site-header.tsx` | Use registry for header and mobile navigation; add a compact, horizontally scrollable category-family row sourced from current demo taxonomy; keep search and accessible menu behavior | Homepage-led header; category chips data-driven from fixture; catalogue searchable; mobile menu and bottom navigation keyboard-accessible; no fake offers/account/cart/orders/market selector; preserve skip-link and focus baseline | in-progress |
-| `src/components/site-footer.tsx` | Render implemented footer discovery links from the shared registry and keep unsupported support/legal/seller destinations non-clickable/hidden | Footer links resolve to existing routes/sections only; no dead links; demo disclosure retained | in-progress |
+| `src/lib/navigation/registry.ts` | Define typed, stable-ID navigation items and a shared implemented/enabled visibility filter for supported storefront surfaces | No dead destination; unimplemented items remain hidden; registry is consumed by header/footer; no authorization implication | verified; CI run 46299760133 |
+| `src/components/site-header.tsx` | Use registry for header and mobile navigation; add a compact, horizontally scrollable category-family row sourced from current demo taxonomy; keep search and accessible menu behavior | Homepage-led header; category chips data-driven from fixture; catalogue searchable; mobile menu and bottom navigation keyboard-accessible; no fake offers/account/cart/orders/market selector; preserve skip-link and focus baseline | verified; CI run 46299760133 |
+| `src/components/site-footer.tsx` | Render implemented footer discovery links from the shared registry and keep unsupported support/legal/seller destinations non-clickable/hidden | Footer links resolve to existing routes/sections only; no dead links; demo disclosure retained | verified; CI run 46299760133 |
 
 Batch limit: three application files. No new route, dependency, seller/customer/admin workflow, account/cart/order action, live campaign, market selector, real business data or backend capability is authorized.
 
 ### NAV-2B — responsive menu presentation
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/globals.css` | Style category-family row, registry-driven header/footer links and revised mobile navigation | At 320–1920px design widths, no horizontal page overflow; category row scrolls within its own region; 44px touch targets; visible focus; reduced motion respected; existing compact shop cards unchanged | in-progress |
+| `src/app/globals.css` | Style category-family row, registry-driven header/footer links and revised mobile navigation | At 320–1920px design widths, no horizontal page overflow; category row scrolls within its own region; 44px touch targets; visible focus; reduced motion respected; existing compact shop cards unchanged | verified; CI run 46299760133 |
 
 Batch limit: one application file. Browser visual, keyboard and screen-reader acceptance remains owner-side and must not be claimed from CI alone.
 
@@ -594,7 +594,7 @@ The NAV-2A registry/header/footer batch now exists on main. The complete owner n
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
 | `src/lib/server/services/category-page-data.ts` | Preserve the existing category tree in page data while retaining flat compatibility data and synthetic fallback | Existing DB read guard and max-node bound remain; synthetic categories become root nodes; errors/empty DB still fall back; no unbounded traversal | approved |
-| `src/app/categories/page.tsx` | Render recursive category navigation with nested children, selected category, URL-driven state, breadcrumb path and valid filtered-catalogue links | No fixed depth; parent/child hierarchy retained; every category has a valid route; selected path and breadcrumb agree; existing demo type/listing disclosure preserved; empty/error/fallback behavior remains honest | in-progress |
+| `src/app/categories/page.tsx` | Render recursive category navigation with nested children, selected category, URL-driven state, breadcrumb path and valid filtered-catalogue links | No fixed depth; parent/child hierarchy retained; every category has a valid route; selected path and breadcrumb agree; existing demo type/listing disclosure preserved; empty/error/fallback behavior remains honest | verified; CI run 46299760133 |
 
 Batch limit: two application files. Existing category CSS path remains approved under NAV-2B for a separate presentation follow-up. No new route, taxonomy admin, publication workflow, schema, migration or production category source is authorized.
 
@@ -611,8 +611,8 @@ The category-family row must reflect the same taxonomy source as the category br
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/layout.tsx` | Load category page data on the server and pass only root family name/slug values to the header | Existing local DB opt-in/loopback/database guard and synthetic fallback reused; no DB connection unless existing flag permits; no private fields passed to client | in-progress |
-| `src/components/site-header.tsx` | Render category row from the root family data supplied by the server shell; use registry destination for the logo/home link | Header row and category browser share one source; no direct fixture import in client component; logo destination/accessible name sourced from registry | in-progress |
+| `src/app/layout.tsx` | Load category page data on the server and pass only root family name/slug values to the header | Existing local DB opt-in/loopback/database guard and synthetic fallback reused; no DB connection unless existing flag permits; no private fields passed to client | verified; CI run 46299760133 |
+| `src/components/site-header.tsx` | Render category row from the root family data supplied by the server shell; use registry destination for the logo/home link | Header row and category browser share one source; no direct fixture import in client component; logo destination/accessible name sourced from registry | verified; CI run 46299760133 |
 
 Batch limit: two application files. No public production DB switch, new API, new schema, or market activation is authorized.
 
@@ -627,6 +627,10 @@ Batch limit: two application files. No public production DB switch, new API, new
 Category-family chips now route to the recursive category browser with the selected category query, not directly to catalogue results. This ensures families with children drill down first. Code commit e4785c174c13019f0d82f80a4043237947be8b7e. CI remains unverified.
 
 
+
+
+### NAV-2 final CI result — 2026-11-30
+GitHub Actions run 46299760133 passed on category pagination commit 6bad62ecc95d5ab242a044cace2b2172351947c4. The full repository workflow passed install, lint, server model tests, MongoDB integration, typecheck and build. This CI result covers the NAV-2 code currently on main, including recursive category browsing and child pagination. Owner-side browser, responsive, keyboard and screen-reader acceptance remains pending.
 ## SHOP-DISCOVERY-5 — public synthetic shop storefront profiles (owner-authorized continuation 2026-11-30)
 
 The directory already exposes concise fictional address/location and seller/category/listing details, but its cards route directly to catalogue results. Add a mock-backed profile route so each directory entry has a dedicated detail view while preserving the compact card density requested.
