@@ -161,3 +161,10 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 ## QA-17 traceability uniqueness correction — 2026-11-29
 - A second self-audit found QA-17 had been listed both in the Section 65–66 scope summary and in the detailed 17-gate register. The summary is now explicitly a scope index; the detailed QA-17 row is authoritative.
 - The initial collision audit now covers both the market/admin and payment/provider ID namespaces and duplicate QA gate rows. No app implementation or test status changed.
+
+
+## Final DOC-INTL-TRACE-2 self-audit — 2026-11-29
+- Corrected new Section 67 identifiers to MKTADM-01/02 and PAYINT-01/02; existing ADM and INT identifiers remain reserved to their original modules.
+- Removed the duplicate QA-17 table assignment by converting the older Section 65–66 row to a scope index. QA-01 through QA-17 now each occur exactly once as a detailed traceability table row.
+- Rechecked all traceability table IDs: no duplicate IDs remain. QA checklist contains 17 independently listed gate rows. Manifest DOC-INTL-TRACE-2 exact-path entries are marked complete.
+- Latest manifest completion commit: `38a0680e2d18239e451f92d6a9a6883a1ae54e34`. CI is not yet asserted for the latest main head; no application, browser, security or market tests were run.
