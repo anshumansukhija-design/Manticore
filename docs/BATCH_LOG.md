@@ -138,3 +138,10 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Updated `PROJECT_MANIFEST.md` and `MASTER_STATE.md` to record the expanded document and preserve the distinction between target requirements and implemented functionality.
 - Self-review: confirmed the updated file has 40 top-level sections, preserves the existing first 20 sections, removes the old short source inventory in favor of an expanded provenance section, and explicitly states that this change does not implement application features or change current category-page status.
 - GitHub content updates succeeded. No application code or dependencies changed. No lint/typecheck/build/browser tests were run for this documentation-only batch.
+
+
+### Requirements-document numbering self-audit correction — 2026-11-29
+
+- Final heading audit found that the first expansion had replaced the former Section 20 source inventory and began new material at Section 21, leaving a numbering gap despite 39 actual top-level sections.
+- Added Section 20, `Source authority, precedence and conflict resolution`, defining owner decision, verified implementation state, manifest, technical contracts and roadmap precedence. This makes the file's 40 top-level sections continuous and clarifies that target trees/provider examples do not authorize implementation.
+- Re-fetched the final file and verified 40 sequential top-level section headings (1–40), including the expanded source inventory at Section 40. This correction is documentation-only; application code/tests remain unchanged.
