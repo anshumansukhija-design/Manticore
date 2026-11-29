@@ -1,46 +1,91 @@
 # Manticore — Data Model (Conceptual Draft)
 
-This is a planning model, not implemented database schema. Field types, indexes, validation and migrations must be refined before model files are generated.
+This is a product/architecture model, not implemented database schema. Refine field types, indexes, ownership, retention, validation and migrations before model files are generated. Read the Marketplace Product & Operations Blueprint before schema work.
 
-## Core entities
-- User: identity, verified contact fields, account status, timestamps.
-- SellerProfile: user reference, business/contact details, verification status, approval status.
-- Shop: seller reference, unique slug, display name, description, location/service area, status, approved/public visibility.
-- Category: name, unique slug, parent reference for hierarchy, active status.
-- Brand: name, slug, active status; optional category association.
-- Product: canonical product information such as title, description, brand/category references, attributes, media references, moderation status.
-- Listing: seller/shop-specific offer for a product; SKU, price, currency, stock/availability, status, variant data and seller ownership. A canonical product may have multiple seller listings.
-- InventoryMovement: listing reference, quantity delta, reason, actor, related order/reservation and timestamp; append-only audit of stock changes.
-- Cart: customer reference and cart items referencing listings and selected variants; prices must be revalidated at checkout.
-- Order: customer reference, order number, status, totals/currency, address/shipping snapshots, payment state and timestamps.
-- OrderItem: order reference, listing/product references plus immutable title/SKU/variant/price/quantity snapshots at purchase.
-- Payment: order reference, provider reference, amount/currency, state, idempotency key and verified event metadata.
-- Review: customer/order/listing references, rating, text, moderation status; only eligible verified purchases may review according to policy.
-- Wishlist: customer reference and listing/product references.
-- AuditLog: actor, action, target type/id, safe metadata, timestamp; never store secrets.
+## Identity, roles and organization
+- User/Account: authentication subject, verified contact references, account status, locale/preferences, timestamps.
+- Role/Permission/RoleAssignment: staff/seller/customer capabilities and scope; enforce server-side.
+- SellerProfile: user/organization reference, business identity, verification/application status and approved public fields.
+- BusinessProfile: business identity/discovery record where business discovery is supported; separate from shop and seller account.
+- Shop: seller/business owner reference, slug, public profile, market/service area, policies, status and approval.
+- ShopMembership: optional seller/team members and scoped permissions if multi-user shops are approved.
+
+## Catalogue and taxonomy
+- Category: hierarchical parent/child taxonomy, localized names, slug, order, activation, market rules and category attribute-set reference.
+- AttributeDefinition/AttributeSet: typed values, units, allowed values, required/searchable/filterable flags, validation and category association.
+- Brand: canonical brand identity, slug, approved public metadata and category associations.
+- Product: canonical product identity/specifications, brand/category references, attributes, media and moderation state.
+- Listing/Offer: seller/shop-specific sale of a product; seller SKU, condition, price/currency, stock policy, variants, shipping/market eligibility, status and approval.
+- ProductVariant/VariantAttribute: selected options and variant-specific SKU/attributes where applicable.
+- MediaAsset: storage provider/key, metadata, alt text, owner/scope and moderation state; file bytes belong in object storage.
+
+A product may have multiple seller offers. A seller may have multiple shops only if approved business rules permit. Do not equate product, listing, seller, shop, business or brand.
+
+## Commerce and fulfillment
+- InventoryMovement: append-only stock delta, reason, actor, listing/variant, reservation/order reference and timestamp.
+- StockReservation: listing/variant, quantity, expiry, checkout/order reference and lifecycle state.
+- Cart/CartItem: customer/session reference, listing/variant, quantity; price/stock revalidated at checkout.
+- Order: customer, order number, market, state, totals/currency, address/shipping snapshots and timestamps.
+- OrderItem: immutable product/listing/variant, seller/shop, title/SKU/price/tax/discount/quantity snapshots.
+- Payment/PaymentEvent: provider reference, amount/currency, state, idempotency key, verified webhook event metadata.
+- Refund/Dispute: payment/order references, reason, amount, approval and provider state.
+- Shipment/ShipmentItem/TrackingEvent: carrier/provider reference, shipping cost, state and tracking history.
+- Return: eligible order items, reason, approval, receipt and refund/exchange state.
+- Commission/FeeRule: scope (market/category/seller/order), rate/fixed fee, effective period and version.
+- Settlement/Payout: seller, currency, included transactions, fees, amount, provider reference, state and reconciliation.
+- AddressSnapshot/Invoice: immutable order-time details and market-specific invoice/tax data as legally required.
+
+## Discovery, content and merchandising
+- SearchSynonym/BrandAlias: canonical normalization and locale/market scope.
+- HomepageLayout/HomepageSection: ordered, typed modules with safe configuration, market/locale, schedule and source rules.
+- ContentVersion/Publication: draft, preview, published version, actor, timestamp and rollback reference.
+- ThemeConfig: validated design tokens, typography/font references and responsive settings; no arbitrary script injection.
+- CMSPage/CampaignLanding/Redirect: content, SEO metadata, locale/market, publication status and version.
+- Promotion/Coupon/PricingRule: eligibility, scope, limits, effective period, budget and redemption records.
+
+## Advertising and analytics
+- AdProduct/AdPlacement: allowed placements, format, inventory and disclosure rules.
+- AdCampaign: seller/advertiser, creative, targeting constraints, budget/bid, schedule, approval and status.
+- AdEvent: defined impression/click/conversion events, campaign/placement, deduplication and privacy-safe attribution metadata.
+- AdInvoice/AdSpendLedger: chargeable spend, adjustments, billing and reconciliation.
+- AnalyticsMetricDefinition/ReportJob: metric definition, source, scope, refresh and export status.
+
+## Platform administration and integrations
+- IntegrationConnection: provider, connection status, granted scopes, safe metadata, last health/sync and credential-vault reference. Never store plaintext secrets in ordinary records or logs.
+- IntegrationJob/WebhookEndpoint/WebhookEvent: job status, retry/idempotency, signature verification and error metadata.
+- Market: country/region, locale, currency, time zone, units, tax/payment/shipping/policy configuration and activation readiness.
+- MarketCapability: enabled payment/shipping/provider methods, category restrictions and seller eligibility per market.
+- SupportTicket/Message: requester, role/scope, topic, state and access-controlled conversation.
+- NotificationTemplate/Preference/Delivery: locale, channel, transactional/marketing classification, consent and delivery status.
+- ModerationCase/Report/Appeal: target, evidence references, decision, actor and lifecycle.
+- AuditLog: actor, action, target, scope, timestamp, reason, request ID and safe before/after metadata; exclude secrets and unnecessary personal data.
+- FeatureFlag/ConfigurationVersion: controlled feature/config state, scope, rollout and rollback.
+- AdminUser/RoleAssignment: staff access, least privilege and review history.
 
 ## Relationships and ownership
-- User may have a customer account and separately an approved seller profile.
-- SellerProfile owns one or more shops only if that business rule is approved; initially one shop per seller may be simpler.
-- Shop belongs to a seller.
-- Listing belongs to a shop and seller; access checks must validate both ownership and relationship.
-- Product is canonical catalogue data; Listing contains seller-specific price and stock.
-- Order belongs to a customer; order items are snapshots.
-- Payment belongs to an order and must be reconciled idempotently.
+- A user may act as customer and have a separate approved seller profile.
+- Seller profile owns shop(s) according to approved business rules.
+- Shop belongs to seller/business; listings belong to shop and seller.
+- Product is canonical; listing/offer is seller-specific.
+- Order belongs to customer and includes immutable seller/product/price snapshots.
+- Payment/refund/payout references are reconciled with provider events idempotently.
+- Public discovery only includes eligible approved active records for the selected market.
 
-## Data integrity rules
-- Public product search returns only approved active listings with public shops.
-- Seller reads/writes are scoped to authenticated seller ID.
-- Do not trust client-provided price, stock, discount, seller ID or order total.
-- Checkout recalculates price and availability from database.
-- Inventory changes are recorded; stock reservation and release rules must be designed before checkout.
-- Store currency explicitly; do not assume all future international listings use INR.
-- Avoid collecting unnecessary personal data; define retention and deletion policies before launch.
+## Integrity and privacy rules
+- Never trust client-provided seller IDs, prices, discounts, stock, tax or totals.
+- Checkout recalculates price, market eligibility, tax, shipping and stock server-side.
+- Stock reservation/release and concurrency rules must be specified before checkout.
+- Every money amount stores explicit currency and decimal-safe representation; define conversion and rounding policy.
+- All admin/seller mutations are authorization-checked and sensitive operations audited.
+- Store only necessary personal data; define retention, export and deletion behavior.
+- Secrets use encrypted provider/secret storage and are not returned to clients.
+- Config/content publication must be versioned and recoverable.
 
-## Open decisions before implementation
-- Confirm MongoDB Atlas/Mongoose proposal.
-- Product catalogue strategy: seller-created product vs shared canonical catalogue/admin moderation.
-- Shop count per seller.
-- Variant model and inventory granularity.
-- Address, tax, shipping and currency model for India pilot.
-- Retention, account deletion and privacy requirements.
+## Decisions required before implementation
+- Database and data-access approach.
+- Canonical catalogue vs seller-created products and moderation/merge rules.
+- Seller/shop cardinality and staff memberships.
+- Variant and inventory granularity.
+- Market/tax/shipping/payment providers and legal review.
+- Ad billing and attribution definitions.
+- Data retention, account deletion and privacy requirements.
