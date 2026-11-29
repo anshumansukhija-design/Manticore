@@ -542,7 +542,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .catalogue-filter-actions { align-items: center; }
   .catalogue-filter-panel > summary { padding: 12px 14px; }
   /* Pin quick navigation to the screen edge, not into the page/header flow. */
-  .site-header > .mobile-bottom-nav {
+  .mobile-bottom-nav {
     position: fixed !important;
     top: auto !important;
     right: 0 !important;
