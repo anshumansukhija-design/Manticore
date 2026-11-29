@@ -434,3 +434,11 @@ The isolated model tests are wired into CI through `.github/workflows/ci.yml`. D
 - Safety: requires the explicit `--confirm-demo-seed` flag, `MONGODB_URI`, protocol `mongodb://`, a loopback host, and the exact `manticore` database. Remote hosts, SRV URIs and other database names are rejected before database/connection modules load.
 - Added isolated guard/data tests in `src/lib/server/scripts/seed-demo-categories.test.ts`; `npm run test:models` includes them. Added `npm run seed:demo-categories` for the command.
 - CAT-01 remains partial. This is a local synthetic fixture initializer only; it does not publish real taxonomy, add category admin, create API/routes, seed listings or change the synthetic public category page. CI verifies the fixture and target guard, not an owner-run upsert against the local development database.
+
+
+## CAT-01 implementation evidence — DB-4B local category browser (2026-11-29)
+
+- The category page now uses a server-side data helper that can read the DB-3C category tree only when `MANTICORE_CATEGORY_DB_READS=true` and the URI is a loopback `manticore` development database. Otherwise it uses the existing synthetic category fixture.
+- Empty or unavailable local category data falls back to synthetic navigation. The page discloses when category names come from local DB; product-type tiles and product listings remain synthetic.
+- Exact paths: `src/lib/server/services/category-page-data.ts`, `src/app/categories/page.tsx`, and the existing `src/lib/server/services/category-service.test.ts`.
+- CAT-01 remains partial. No production/remote database read, public API, category admin, migration, listing seed or live taxonomy publication is implemented. CI status for this batch is pending at the time of this entry.
