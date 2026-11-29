@@ -442,3 +442,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added brand-category dataset tests to `test:models`.
 - Static diff self-review: checked route destinations, query preservation, category-based association derivation, and synthetic disclosure. No real-world brand associations were invented.
 - Latest code commit: `c464e8c1ebaf2ca37714a8b61b4ef6beb30473f8`. GitHub status/workflow response was empty; tests, lint, typecheck, build and browser checks remain pending.
+
+
+### BRAND-DISCOVERY-1 search-term brand filtering
+- Refined the catalogue Brand options: when a buyer searches a product term (e.g. “shoes”), brand choices are derived from published listings matching that query. If a category is also selected, the matching listings must satisfy both category and query.
+- This avoids presenting unrelated brands in the filter even when the user has not explicitly chosen a category. No brand identity is inferred from the search phrase.
+- Latest brand-filter code commit: `63cdc97c9ab0813b98caf0d83d4c38508a040e65`. CI and browser verification remain pending.
