@@ -1,41 +1,35 @@
 # Manticore — Batch Log
 
-Record changes and verification evidence. Do not mark checks successful without actual output.
+Record changes and verification evidence. Do not mark checks successful without actual output. A GitHub commit proves a file was committed; it does not prove application tests passed.
 
-## Batch 0.1 — Initial project control documents
-- Date: 2026-11-29
-- Files: docs/PROJECT_SPEC.md, docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md
-- Change: documented product scope, manifest draft and verified milestone.
-- Verification: GitHub file writes succeeded; no application tests run by this batch.
-- Status: committed; manifest awaits owner review.
+## Documentation work — 2026-11-29
+The control documents were created through separate GitHub file commits. The earlier entries labeled 0.1–0.5 grouped some files as a single batch and did not accurately reflect the actual write sequence or the 1–3-file discipline. This corrected log supersedes that grouping.
 
-## Batch 0.2 — Architecture and dependency planning
-- Date: 2026-11-29
-- Files: docs/ARCHITECTURE.md, docs/ARCHITECTURE_DECISIONS.md, docs/DEPENDENCY_MAP.md
-- Change: documented modular monolith, trust boundaries, proposed data approach and build dependencies.
-- Verification: GitHub file writes succeeded; no application tests run by this batch.
-- Status: committed; external provider decisions remain open.
+- Initial planning files created: PROJECT_SPEC.md, PROJECT_MANIFEST.md, MASTER_STATE.md.
+- Architecture documents created: ARCHITECTURE.md, ARCHITECTURE_DECISIONS.md, DEPENDENCY_MAP.md.
+- Data/API planning files created: DATA_MODEL.md, API_CONTRACTS.md.
+- AI/security/QA documents created: AI_SEARCH_SPEC.md, SECURITY_CHECKLIST.md, QA_CHECKLIST.md.
+- Release checklist created: RELEASE_CHECKLIST.md.
+- README.md and PROJECT_STATUS.md updated.
+- Detailed owner-provided roadmap copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
+- Manifest, master state and batch log reviewed and corrected after self-audit.
 
-## Batch 0.3 — Data and API planning
-- Date: 2026-11-29
-- Files: docs/BATCH_LOG.md, docs/DATA_MODEL.md, docs/API_CONTRACTS.md
-- Change: conceptual entity model and API conventions.
-- Verification: GitHub file writes succeeded; no application tests run by this batch.
-- Status: committed; drafts.
+## Verification evidence
+- GitHub file operations succeeded and returned commits.
+- User terminal output previously confirmed npm install, lint, typecheck, production build, and homepage HTTP 200.
+- No application code was added in these documentation updates.
+- No new application tests were run by these documentation commits.
+- GitHub Actions CI success remains unverified.
 
-## Batch 0.4 — AI, security and QA requirements
-- Date: 2026-11-29
-- Files: docs/AI_SEARCH_SPEC.md, docs/SECURITY_CHECKLIST.md, docs/QA_CHECKLIST.md
-- Change: grounded AI search specification and security/QA checklists.
-- Verification: GitHub file writes succeeded; no application tests run by this batch.
-- Status: committed; requirements for future implementation.
-
-## Batch 0.5 — Release readiness and state refresh
-- Date: 2026-11-29
-- Files: docs/RELEASE_CHECKLIST.md, docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md, docs/BATCH_LOG.md
-- Change: pilot/release checklist and updated manifest/state.
-- Verification: GitHub file writes succeeded; no application tests run by this batch.
-- Status: manifest still draft pending owner approval.
+## Self-audit corrections
+- Removed broad wildcard folder families from the manifest as file-level authorization; future files must be individually enumerated.
+- Kept existing homepage/header/footer paths intact; avoid unnecessary route-group moves.
+- Recorded the issue of static sample product data and unsupported category counts.
+- Recorded the confirmed /products 404 and the need to build routes only when approved.
+- Added a proposed single-file /products page batch, pending owner approval.
 
 ## Next
-- Sync docs to Codespaces, review/approve manifest, then begin the first approved application batch.
+1. Owner reviews and approves the corrected manifest and proposed Batch 1A.
+2. Generate only src/app/products/page.tsx, using clearly labeled demo data.
+3. User runs lint, typecheck, build and checks /products; record actual results.
+4. Continue only after the batch is verified.
