@@ -57,7 +57,7 @@ export default async function DemoProductDetail({
               <Link className="mt-2 inline-flex font-medium text-[#315b45] underline underline-offset-4" href={"/shops/" + shopProfile.shop.slug}>View shop profile →</Link>
             </div>
           )}
-          <p className="mt-6 text-3xl font-semibold>₹{listing.price.toLocaleString("en-IN")}</p>
+          <p className="mt-6 text-3xl font-semibold">₹{listing.price.toLocaleString("en-IN")}</p>
           <p className="mt-3 text-sm text-gray-700">{stockLabel} · {listing.stock} demo units</p>
           <p className="mt-2 text-sm text-gray-700">Condition: {listing.condition === "new" ? "New (demo)" : "Refurbished (demo)"}</p>
           <p className="mt-2 text-sm text-gray-700">SKU: <span className="font-mono">{listing.sku}</span></p>
