@@ -30,7 +30,7 @@ Do not treat an India pilot as international readiness. Review each target count
 ## Additional launch readiness gates
 
 Before pilot/production:
-- [ ] Execute applicable 16 mandatory marketplace QA gates (owner requirements supplement Section 17).
+- [ ] Execute all 17 mandatory marketplace QA/security gates in Section 17; record separate evidence for each gate and every QA-17 subtopic.
 - [ ] Verify complete category and public shop discovery; category reference layout has responsive/accessibility review.
 - [ ] Homepage/menu/theme content has valid destinations, preview/publish/rollback and role permissions.
 - [ ] Payment provider sandbox, signed webhook, reconciliation, refund and payout workflows tested before any live activation.
@@ -139,3 +139,11 @@ Before pilot/production:
 - [ ] Pilot charter, cohort/scope, support coverage, measurable acceptance/stop criteria, review cadence and go/no-go authority signed.
 - [ ] Critical journey accessibility and performance evidence reviewed; approved exceptions and remediation owners recorded.
 - [ ] OPS-04…OPS-09 and relevant QA evidence are linked to the release. Missing evidence blocks launch; no readiness is inferred from CI or a demo.
+
+
+## Owner revision pilot evidence additions — pending approval/evidence
+- [ ] Canonical product merge/split, safe bulk spreadsheet import/export, versioned price rules and support SLA checks are included if those capabilities are in the pilot scope; otherwise the paths/actions are disabled.
+- [ ] Server-side feature flags/kill switches and API/integration lifecycle recovery are tested for every activated market/provider; disable does not strand in-flight orders, refunds, disputes or reconciliation.
+- [ ] Event taxonomy, consent, deduplication, retention and analytics reconciliation are reviewed before analytics/advertising activation.
+- [ ] B2B procurement and credit are explicitly excluded/disabled unless their separate owner/legal/accounting/provider approvals and tests exist.
+- [ ] Phase 1 pilot evidence package per §70.9 is signed by the named go/no-go owner; missing critical evidence blocks release.
