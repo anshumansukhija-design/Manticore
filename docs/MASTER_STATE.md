@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-29
 
+Current requirements snapshot: canonical Sections 1–70; current QA/security suite 17 gates. Dated entries below preserve historical snapshots and may mention earlier section ranges; they are not current scope. Section 70 is requirements-only. For current implementation, inspect the live branch/commit, actual files, MASTER_STATE snapshot and CI/test evidence under Section 39.
+
 ## Repository identity and current snapshot
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Default branch: main
@@ -16,7 +18,7 @@ Last updated: 2026-11-29
 Section 47 adds international customs/DDP and reverse logistics; regional payment rails/mandates and country address/tax-ID validation; financial close/period locks/reconciliation exceptions; IP/brand/recall; scoped support access and WAF/bot controls; seller multi-location/carrier/tax/staff operations; customer documents/returns/preferences/notifications; conditional fleet/POD/RTO/tracking; Phase 1 vs gated Phase 2; and an Open Decisions Checklist. This is requirements-only; main remains a synthetic non-purchasable demo.
 
 ## Product direction and source authority
-The durable product/operations authority is docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, alongside the detailed docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–68. The implementation/evidence index is docs/REQUIREMENTS_TRACEABILITY.md.
+The durable product/operations authority is docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, alongside the detailed docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–70. The implementation/evidence index is docs/REQUIREMENTS_TRACEABILITY.md.
 
 Manticore is intended to be a robust, international-ready multi-vendor marketplace. Homepage-led discovery; complete category/catalogue/shop/brand discovery; separate canonical products, variants, seller offers, sellers, shops and brands; secure Admin Control Center; full Seller Portal and customer account/commerce; operational finance; and market activation gates are all part of the target.
 
