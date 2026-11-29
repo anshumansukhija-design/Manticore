@@ -751,3 +751,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Category associations continue to come from published synthetic listings. Brand marks are synthetic numeric identifiers, not fabricated logos. The page avoids a large decorative hero and does not display an unrelated global brand list.
 - Added responsive 3/2/1-column card grids, horizontal category chips on mobile, keyboard focus visibility and reduced-motion support.
 - Static review completed; no CI result returned for latest style commit `fc967b8fda48`. Tests/lint/typecheck/build and owner browser check remain pending.
+
+
+### MOBILE-DRAWER-UX-1 — redundant catalogue link removed
+- Removed only the mobile drawer “Browse catalogue” entry. Kept the product catalogue route and search/filter functionality.
+- Code commit: `9e9fe4e0eddc482a7ee6960925ea44a56ed7a811`; CI/browser verification pending.
