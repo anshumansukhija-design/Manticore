@@ -15,7 +15,7 @@ Manticore is being developed as a multi-vendor marketplace where customers disco
 - Responsive marketplace homepage and shared UI
 - Clearly labelled sample product data
 - Project specification, architecture, data/API planning, AI search, security, QA and release documents under docs/
-- Draft manifest awaiting owner review before application-code batches
+- Corrected draft manifest awaiting owner review before application-code batches
 
 This is still a frontend foundation. Database, backend APIs, authentication, seller/admin workflows, AI search and payments are not implemented.
 
@@ -54,11 +54,11 @@ Sample product data in src/lib/sample-products.ts is demonstration content, not 
 - docs/AI_SEARCH_SPEC.md — AI search must query real database records
 - docs/SECURITY_CHECKLIST.md, docs/QA_CHECKLIST.md, docs/RELEASE_CHECKLIST.md — quality and launch controls
 
-The detailed user-provided roadmap is attached in the ChatGPT project conversation and planned to be copied into docs/BUILD_ROADMAP_AND_PROMPTS.md.
+The detailed user-provided roadmap has been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
 
 ## Important requirements
 
 - AI interprets typed product requests; the database supplies all listing facts.
 - AI must never invent products, shops, prices, stock, reviews or availability.
 - No OCR or text-to-speech.
-- Build in small, manifest-approved batches; preserve existing work and verify each batch.
+- Build in small, manifest-approved batches; preserve existing work and verify each batch. Sample listings and category counts must never be presented as live marketplace data.
