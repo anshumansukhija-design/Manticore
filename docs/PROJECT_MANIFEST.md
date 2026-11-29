@@ -334,3 +334,19 @@ Self-review status: documentation edits and ID uniqueness checks are complete; l
 This batch authorizes documentation only. It does not authorize source-code changes, market activation, live provider configuration, or production release.
 
 Self-review: Section 69, OPS-04…OPS-09, QA, release checklist and roadmap references were verified; no duplicate traceability IDs were found. Latest CI is still pending at this point. Documentation-only; no operational capability is implemented by this batch.
+
+
+## DOC-REVISION-2 — owner revision review, pilot detail and active gate reconciliation (2026-11-29)
+Owner explicitly requested review and integration of the latest detailed requirements revision. Approved exact documentation paths only; no application code, provider, market activation or live-money capability is authorized by this batch.
+| Exact path | Purpose | Acceptance / scope | Status |
+|---|---|---|---|
+| `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` | Integrate only verified deltas from the latest owner revision; preserve existing Sections 39, 41.7, 43, 46.8, 47.9–47.12, 48.1–48.17, 67 and 69; add explicit pilot/evidence clarifications where missing | No duplicate section or contradictory policy; requirements-only; all owner decisions remain gated | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Correct active gate count; map pilot-critical evidence and revision clarifications to existing unique IDs or approved new IDs | No duplicate IDs; requirements status is not implementation status | approved |
+| `docs/QA_CHECKLIST.md` | Reconcile 17-gate wording and add explicit Phase 1 pilot acceptance checks from the revision | Each applicable check remains pending until evidence is recorded | approved |
+| `docs/RELEASE_CHECKLIST.md` | Correct stale 16-gate release wording and require the Phase 1 pilot evidence package | No launch readiness inferred from CI or documentation | approved |
+| `docs/BUILD_ROADMAP_AND_PROMPTS.md` | Correct active references to 16 gates; retain source PDF's older count only as historical provenance | Phase boundary references Section 47.9; current controls govern | approved |
+| `docs/MASTER_STATE.md` | Record verified latest-main snapshot and this documentation-only batch | Current branch/commit/CI verified separately; no feature implementation claim | approved |
+| `docs/BATCH_LOG.md` | Record actual paths, commits, self-audit and CI limitations | Documentation-only, no app tests claimed | approved |
+| `docs/PROJECT_MANIFEST.md` | Authorize this exact documentation batch | No other paths authorized | complete |
+
+Batch limit: documentation files are updated sequentially in small commits; each update is inspected before the next dependent update. No code paths are approved.
