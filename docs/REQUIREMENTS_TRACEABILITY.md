@@ -1,0 +1,168 @@
+# Manticore — Requirements Traceability & Readiness Ledger
+
+Last reassessed: 2026-11-29  
+Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 41–46, `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`, and the live `main` repository.  
+Purpose: connect owner requirements to implementation dependencies and verifiable acceptance evidence.
+
+## Status semantics
+
+- **Requirement recorded** — present in the source specification; not a claim of implementation.
+- **Not implemented** — no production workflow exists in the current application.
+- **Partial demo only** — limited synthetic storefront behavior exists; never treat it as live marketplace functionality.
+- **Verified** — only when the named acceptance tests/checks have actually run and evidence is recorded in the batch log.
+
+## Current repository baseline (rechecked on 2026-11-29)
+
+- Current app remains a Next.js synthetic storefront: demo catalogue, product detail, homepage discovery and synthetic shop directory.
+- Demo fixture counts and routes are recorded in `docs/MASTER_STATE.md`; they are not live sellers, products, inventory, ratings or business metrics.
+- Production database, authentication/RBAC, tenant isolation, seller/admin/customer workflows, live commerce, wallet, advertising, provider integrations and international market activation are **not implemented**.
+- No production feature is marked verified by this ledger. Existing CI evidence applies only to the specific earlier code commits and checks named in the batch log.
+- Requirements in Sections 41–46 are the target acceptance contract. A documentation cross-reference is not a completed feature.
+
+## Admin Control Center — Section 46.2
+
+All 31 modules below are **Requirement recorded / Not implemented** unless a future batch adds code and evidence. Each module requires a real route and domain action, server-side permission checks, state handling, audit where sensitive, and relevant acceptance tests.
+
+| ID | Module | Source | Prerequisite / evidence |
+|---|---|---|---|
+| ADM-01 | Overview & Command Center | §46.2 #1 | Instrumented metrics and filtered report links; exception queues/health tests |
+| ADM-02 | Homepage & Website Experience | §46.2 #2 | Content source rules, preview/validation, atomic publish, version/rollback |
+| ADM-03 | Design, Theme & Branding | §46.2 #3 | Typed design tokens, font licensing/validation, contrast, version/rollback |
+| ADM-04 | Navigation & Menus | §46.2 #4 | Valid route/action registry, destination/security validation, no permission grant |
+| ADM-05 | Categories & Product Taxonomy | §46.2 #5 | Persisted hierarchy, attributes/facets, market rules, slug history, impact preview |
+| ADM-06 | Products & Catalogue | §46.2 #6 | Canonical product/variant/listing, moderation, bulk validation, duplicate review |
+| ADM-07 | Shops, Brands & Businesses | §46.2 #7 | Complete public directory and visibility rules; no fabricated trust labels |
+| ADM-08 | Sellers & Verification | §46.2 #8 | KYC cases, protected docs, ownership/staff/appeals, step-up auth |
+| ADM-09 | Customers & Customer Groups | §46.2 #9 | Masked support, consent/privacy workflows, controlled exports |
+| ADM-10 | Orders & Fulfillment | §46.2 #10 | Separate lifecycle records, seller suborders, actor/precondition/event/audit |
+| ADM-11 | Inventory & Stock | §46.2 #11 | Append-only movement ledger, reservation, reconciliation, no oversell |
+| ADM-12 | Cart, Checkout & Commerce Rules | §46.2 #12 | Server quote/validation, market/payment/shipping eligibility, expiry |
+| ADM-13 | Payments & Gateways | §46.2 #13 | Provider state, signed webhook, reconciliation, sandbox/live gate |
+| ADM-14 | Commissions, Fees & Payouts | §46.2 #14 | Effective-dated rules, immutable snapshots, ledger, holds/failure queue |
+| ADM-15 | Shipping, Delivery & Returns | §46.2 #15 | Zones/rates/coverage, tracking, exception handling, line/quantity returns |
+| ADM-16 | Promotions, Coupons & Campaigns | §46.2 #16 | Eligibility/stacking/budget/schedule/rounding/refund and funding ledgers |
+| ADM-17 | Advertising & Sponsored Listings | §46.2 #17 | Placement/budget/pacing/billing, conspicuous label, organic-rank separation |
+| ADM-18 | Search & AI Search | §46.2 #18 | Deterministic search first, validated AI intent, metrics/cost/fallback/evaluation |
+| ADM-19 | Reviews, Ratings & Moderation | §46.2 #19 | Authentic eligibility, reports/evidence/outcome/appeals, grounded aggregation |
+| ADM-20 | Content, SEO & Media | §46.2 #20 | Versioned publication, metadata/sitemap/redirects, rights/alt text |
+| ADM-21 | Google, Meta & Marketing Integrations | §46.2 #21 | Consent-aware analytics/ads, OAuth least privilege, documented attribution |
+| ADM-22 | Other Integrations & API Connections | §46.2 #22 | Connect/scopes/test/status/log/sync/revoke/rotate/health lifecycle |
+| ADM-23 | Analytics, Reports & Exports | §46.2 #23 | Defined metrics/freshness, permissioned audited exports |
+| ADM-24 | Support, Tickets & Communication | §46.2 #24 | Queues/assignment/escalation/SLA/localized templates/retry/suppression |
+| ADM-25 | Countries, Languages & Currencies | §46.2 #25 | Market profile and enforced 10-step activation gate |
+| ADM-26 | Tax, Legal & Marketplace Policies | §46.2 #26 | Jurisdiction/product/transaction facts and approved engine; no global rate |
+| ADM-27 | Trust, Safety, Risk & Fraud | §46.2 #27 | Risk/report/appeal queues, evidence and audit |
+| ADM-28 | Notifications & Templates | §46.2 #28 | Rules/localization/retry/suppression and delivery status |
+| ADM-29 | Users, Roles & Permissions | §46.2 #29 | Permission matrix, MFA/session/step-up, server authorization and audit |
+| ADM-30 | System Settings & Platform Health | §46.2 #30 | Typed/versioned scoped config registry, health/backup/incident controls |
+| ADM-31 | Audit Logs, Security & Compliance | §46.2 #31 | Append-only actor/target/time/reason/result records; no ordinary edit/delete |
+
+### Admin shell common acceptance — §46.1, §46.7
+
+**Requirement recorded / Not implemented:** searchable grouped navigation; configurable real widgets/time/market; breadcrumbs/help/saved filters/recent actions; reusable table/detail patterns; pagination/sort/filter/column preferences; permissioned bulk actions; all loading/empty/validation/denied/conflict/partial/error states. Every menu item must resolve to an implemented route/action. Menu visibility is never authorization. Bulk actions require preview, per-row validation, idempotency and partial-result reporting.
+
+## Seller portal — Section 46.3
+
+| ID | Capability | Acceptance evidence required |
+|---|---|---|
+| SEL-01 | Onboarding/KYC | Verified application, protected/validated documents, per-market case states, eligibility and appeals |
+| SEL-02 | Dashboard | Metrics from instrumented events only; approval/stock/order/return/payout queues |
+| SEL-03 | Shop/profile/staff | Public approved fields, policies/service areas, least-privilege staff, suspension visibility/purchase gate |
+| SEL-04 | Listings/bulk | Listing lifecycle, variants/SKU/attributes/media/MOQ/markets, row-level import/export outcomes |
+| SEL-05 | Inventory | Reasoned append-only adjustments, reservation concurrency, reconciliation, no negative stock |
+| SEL-06 | Orders/fulfillment | Seller-specific fulfillment groups, allowed transitions, tracking/exceptions; seller cannot mark payment paid |
+| SEL-07 | Promotions/analytics | Seller-funded rules/budgets and real event analytics |
+| SEL-08 | Settlements | Commission breakdown, ledger-derived states/statements, payout failure reconciliation; no self-approval |
+| SEL-09 | Support/security/preferences | Disputes/returns/appeals, notifications, payout/tax/security settings |
+| SEL-10 | Tenant isolation | Seller A cannot access or mutate Seller B private data; mandatory cross-tenant negative tests |
+
+All SEL items: **Requirement recorded / Not implemented**. Dependency: authentication, ownership/RBAC, seller/shop identity and domain services.
+
+## Customer/storefront — Section 46.4
+
+| ID | Capability | Acceptance evidence required |
+|---|---|---|
+| CUS-01 | Discover/browse | Complete eligible taxonomy/catalogue/shop/brand/campaign access; URL/state/heading/breadcrumb/results consistency |
+| CUS-02 | Category mega-menu | Accessible selected rail + subcategory grid; real route targets; mobile/keyboard/focus/alt text |
+| CUS-03 | Product/listing detail | Canonical product separate from seller offer; real seller/variant/price/stock/policy data; no fabricated claims |
+| CUS-04 | Shop/business profile | Public approved identity/catalogue/policies/status; directory search/pagination; suspended exclusion |
+| CUS-05 | Account/post-purchase | Own-record access only, sessions/privacy/preferences/orders/returns/reviews/notifications |
+| CUS-06 | Cart/checkout | Out-of-stock/deep-link/zero-result/price-change/stock-drop/expired-hold/market and partial-outcome handling |
+| CUS-07 | Customer wallet | Ledger-backed balance/history/split tender/refund; provider-confirmed funding and legal/provider gates |
+
+All CUS items: **Requirement recorded / Not implemented**. Current catalogue/product/shop pages are synthetic demo-only partial behavior, not completion evidence.
+
+## International readiness — Section 46.5
+
+| ID | Capability | Acceptance evidence required |
+|---|---|---|
+| INT-01 | Market profile | Country/region, locale, currency/format, timezone/units, tax/payment/shipping/returns/KYC/restrictions/policies |
+| INT-02 | Activation gate | All 10 owner-defined checks complete with named approval before activation |
+| INT-03 | Money/FX | Integer minor units or approved decimal-safe math; ISO currency; immutable snapshots; FX provenance/fees/rounding |
+| INT-04 | Tax/invoices | Approved jurisdiction/product/transaction engine and invoice mapping; no global hardcoded rate |
+| INT-05 | Payments | Market/order eligibility, provider evidence, signed webhooks, reconciliation, sandbox/live approval |
+| INT-06 | Shipping/returns | Market coverage/rates/carrier/customs/labels/tracking/return rules and exceptions |
+| INT-07 | Localization | Stable IDs, versioned translations, fallback chain, RTL/collation/plural/date/slug/completeness tests |
+| INT-08 | Privacy/legal | Purpose/market consent, data inventory, reviewed retention, verified request workflow, deletion propagation and backup-expiry policy |
+| INT-09 | Optional B2B | Only after approval: org roles, price lists/MOQ/quotes/POs; strict private price/cache isolation |
+| INT-10 | Optional local services | Separate approved booking/contact/provider/liability model |
+| INT-11 | Wallet gate | Market legal/tax/accounting/provider approval; no live funds/transfer/payout before authorization |
+
+All INT items: **Requirement recorded / Not implemented**. A currency selector is not international readiness.
+
+## Cross-cutting foundations — Section 46.6
+
+| ID | Foundation | Acceptance evidence required |
+|---|---|---|
+| FND-01 | Database/server | Connection/pooling/index/migration/deployment decision; one access pattern; repositories/services; transaction-capable reservations |
+| FND-02 | Auth/RBAC | Auth/session decision, server role/ownership checks, MFA/session/step-up for sensitive actions |
+| FND-03 | APIs/events/jobs | Versioned schema/auth/ownership/rate/error/idempotency/audit; signed replay-safe webhooks; outbox; durable retry/dead-letter/replay |
+| FND-04 | Media | Upload intent, magic-byte/type/size/dimension/pixel/ownership validation; quarantine; approved types; private access; cleanup/rights |
+| FND-05 | Reliability/observability | Env isolation, readiness/liveness, structured logs/metrics/traces/alerts, backups/restore drills, RPO/RTO and incident runbook |
+| FND-06 | CI/QA | Lockfile, lint/typecheck/tests/build/migrations/security scans/browser smoke; applicable branch protection and evidence |
+| FND-07 | Accessibility/responsive/performance | WCAG 2.2 AA audit goal, keyboard/focus/semantics, mobile/tablet/desktop, measured performance budgets |
+| FND-08 | Documentation/traceability | Synchronized control docs, requirement→route/API/data/path/test/status/evidence matrix, decision register |
+
+All FND items: **Requirement recorded / Not implemented** unless an individual existing baseline check is specifically evidenced in the batch log.
+
+## Mandatory 16 QA/security gates
+
+Each gate is **required; not yet proven for production**. Add exact test IDs and evidence when the test suite is implemented/run.
+
+1. Seller tenant isolation.
+2. Customer privacy/own-record isolation.
+3. Moderation/visibility enforcement.
+4. AI output schema enforcement.
+5. No AI hallucinated catalogue facts.
+6. Search fallback and prompt-injection resilience.
+7. Live database truth for product/price/stock/eligibility.
+8. Upload/media security.
+9. XSS and NoSQL injection protection.
+10. Oversell prevention under concurrency.
+11. Reservation timeout/release correctness.
+12. Webhook idempotency/replay protection.
+13. Immutable order/financial snapshots.
+14. Secret hygiene.
+15. Rate limits and schema validation.
+16. Immutable audit logging plus clean applicable lint/typecheck/build.
+
+## Dependency order and change-control gate
+
+Follow Section 44 priority and Section 46 acceptance, with actual manifest and repository state controlling exact implementation:
+
+1. Requirements/traceability/manifest reconciliation.
+2. Database/server and migration foundation.
+3. Auth/session/RBAC/ownership.
+4. Taxonomy, product/variant/listing and media.
+5. Seller onboarding/shop/verification.
+6. Listings and inventory ledger/reservations.
+7. Deterministic search/filter/sort/pagination.
+8. AI search as validated intent over deterministic search.
+9. Customer account/cart.
+10. Checkout/order snapshots/reservations/payments/webhooks.
+11. Admin moderation/finance/reporting/audit modules alongside domain readiness.
+12. Shipping/returns/support/notifications.
+13. Security, accessibility, performance, backup/restore, legal review and limited pilot.
+14. Wallet, ads, integrations, B2B and market activation only after core/legal/provider gates.
+
+Every future batch must name exact manifest-approved paths, dependencies, acceptance tests and evidence. At most 1–3 code files per batch. No empty routes, decorative actions, broad code generation, direct balance mutation, client-authoritative totals, or claims of test success without observed results.
