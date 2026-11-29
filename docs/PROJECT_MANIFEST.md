@@ -192,3 +192,10 @@ Section 42 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` defines baseline order,
 
 Owner explicitly requested a wallet feature for Manticore. The wallet is now included in the target product requirements and supporting domain/API/security/QA documents. Customer wallet, seller earnings/payout wallet, promotional-credit separation, ledger, wallet checkout/refunds, finance reconciliation and admin controls are planned. This is documentation scope only; no wallet code path or dependency is authorized by this entry. Exact implementation paths must be proposed and approved in a later manifest batch, after legal/provider/accounting decisions and ledger contracts.
 
+
+## Full platform capability inventory registered — 2026-11-29
+
+Owner supplied a detailed target inventory for Admin Control Center, Seller Portal, Customer Storefront, international marketplace and cross-cutting technical foundations. It is now registered in Section 44 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and cross-referenced in domain/API/security/QA/dependency controls.
+
+This is a requirements-only update. It does not authorize broad implementation or alter existing exact-path rules. Current code remains a synthetic storefront foundation. The next code batch must reconcile the live repository, current manifest and roadmap, then propose a small exact-path scope (1–3 files) with tests and self-review. All features in the inventory remain target scope unless explicitly marked implemented with evidence.
+
