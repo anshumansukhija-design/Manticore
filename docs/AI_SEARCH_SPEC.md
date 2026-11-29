@@ -62,3 +62,10 @@ This is an illustrative shape only; finalize the schema in the manifest before i
 - AI cannot fabricate a product when no matching records exist.
 - Price/stock/status changes in database are reflected in results.
 - No OCR or speech feature is introduced.
+
+
+## Admin Search Operations & Traceability
+
+Admin AI Search controls are part of Section 46.2 module 18 and `docs/REQUIREMENTS_TRACEABILITY.md` (ADM-18). When implemented, the operations view must include approved provider/model selection and status, request/rate limits, cost/quota monitoring, synonym and field mapping, deterministic relevance/ranking rules, query analytics, no-result/failure reports, fallback status, a safe test console, quality evaluation and abuse controls.
+
+Non-negotiable flow: AI returns schema-validated search intent only. The deterministic search service queries authoritative catalogue records and applies authorization, listing/market eligibility, filters, sorting and pagination. AI may not invent products/prices/stock/reviews, bypass access rules, or directly mutate privileged data. Provider choice, budgets and live credentials require explicit approval. These are target requirements; production AI search is not implemented.
