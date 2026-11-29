@@ -1225,3 +1225,10 @@ Purpose: show a trustworthy count of saved synthetic demo wishlist items in the 
 | `src/components/site-header.tsx` | Render a compact accessible wishlist count/link in header actions | Initial count from validated local storage; updates on same-tab event and cross-tab storage event; link targets the homepage wishlist anchor; blocked storage degrades to in-session event count/zero without crashing; compact responsive layout; no fake cart count |
 
 One 3-file code batch (maximum allowed). No new route, API, database, dependency, cart/checkout/account workflow, seller/admin access, or live catalogue behavior. The count is for synthetic demo snapshots only. CI on the pre-batch docs head `5e3c2d661e4cd72a1cd3753b40044857e5949a0b` passed run [46316472539](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316472539); owner-side browser/mobile/accessibility acceptance remains required.
+
+
+## DEMO-WISHLIST-HEADER-COUNT-1 — final CI verification (2026-11-30)
+- Implementation is on exact code head `303e2c865b44f9855975f5d2eafa20d21eecf253`; the six commits from `99e344c9dbf964ba15f8ac544b6a878d900a57c8` touched only the three manifest-approved paths: `src/lib/demo-wishlist.ts`, `src/components/demo-wishlist.tsx`, and `src/components/site-header.tsx`.
+- GitHub Actions run [46316898514](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316898514) passed on exact head `303e2c865b44f9855975f5d2eafa20d21eecf253`: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Header count uses validated browser-local wishlist snapshots; same-tab custom event and cross-tab storage event update the count. Invalid event payloads fall back to storage; homepage anchor scrolls after hydration. No fake cart count or account sync.
+- Static self-review completed. Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
