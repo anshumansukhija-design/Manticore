@@ -13,6 +13,10 @@ function brandHref(categorySlug: string, brandSlug: string): string {
   return "/products?" + params.toString();
 }
 
+function brandMark(brandSlug: string): string {
+  return brandSlug.match(/(\d+)$/)?.[1] ?? "B";
+}
+
 export default async function BrandsPage({
   searchParams,
 }: {
@@ -24,6 +28,19 @@ export default async function BrandsPage({
   const query = firstValue(params, "q").trim().slice(0, 80).toLowerCase();
 
   const categoryBrandCounts = new Map<string, number>();
+  const categoryListingCounts = new Map<string, number>();
+  const categoryBrands = new Map<string, Set<string>>();
+
+  for (const listing of publishedDemoListings) {
+    categoryListingCounts.set(
+      listing.categorySlug,
+      (categoryListingCounts.get(listing.categorySlug) ?? 0) + 1,
+    );
+    const brandsInCategory = categoryBrands.get(listing.categorySlug) ?? new Set<string>();
+    brandsInCategory.add(listing.brandSlug);
+    categoryBrands.set(listing.categorySlug, brandsInCategory);
+  }
+
   if (category) {
     for (const listing of publishedDemoListings) {
       if (listing.categorySlug !== category.slug) continue;
@@ -40,59 +57,56 @@ export default async function BrandsPage({
     .sort((left, right) => left.name.localeCompare(right.name));
 
   return (
-    <main className="container mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <header className="mb-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#77816f]">Brand directory</p>
-        <h1 className="mt-2 font-serif text-3xl text-[#202820] sm:text-4xl">Find brands by category</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-[#687266]">
-          Choose a product category first. Manticore will show only the brands linked to published listings in that category.
-        </p>
+    <main className="brand-directory container mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <header className="brand-directory-header">
+        <div>
+          <p className="brand-directory-kicker">MANTICORE BRANDS</p>
+          <h1>Browse brands</h1>
+          <p className="brand-directory-intro">
+            Start with the product category. Find brands connected to listings in the category you want to shop.
+          </p>
+        </div>
+        <span className="brand-directory-status">Demo catalogue</span>
       </header>
 
-      <section className="rounded-xl border border-[#e4e2d9] bg-white p-4 sm:p-5" aria-labelledby="brand-category-heading">
-        <h2 id="brand-category-heading" className="text-lg font-semibold text-[#26352b]">Select a category</h2>
-        <form action="/brands" method="get" className="mt-3 flex flex-col gap-3 sm:flex-row">
-          <label className="sr-only" htmlFor="brand-category-select">Product category</label>
-          <select
-            id="brand-category-select"
-            name="category"
-            defaultValue={category?.slug ?? ""}
-            required
-            className="min-h-11 flex-1 rounded-lg border border-[#d8ddd5] bg-white px-3 text-sm"
-          >
-            <option value="" disabled>Choose a category</option>
-            {demoCategories.map((item) => (
-              <option value={item.slug} key={item.slug}>{item.name}</option>
-            ))}
-          </select>
-          <button type="submit" className="min-h-11 rounded-lg bg-[#315b45] px-5 text-sm font-semibold text-white">
-            Show brands
-          </button>
-        </form>
-        {!category && (
-          <nav className="mt-5 flex flex-wrap gap-2" aria-label="Browse brands by category">
-            {demoCategories.map((item) => (
+      <section className="brand-category-section" aria-labelledby="brand-category-title">
+        <div className="brand-directory-section-heading">
+          <div>
+            <h2 id="brand-category-title">Browse by category</h2>
+            <p>Choose a category to see its brands</p>
+          </div>
+          {category && (
+            <Link href="/brands" className="brand-directory-reset">All categories <span aria-hidden="true">→</span></Link>
+          )}
+        </div>
+        <nav className="brand-category-chips" aria-label="Brand categories">
+          {demoCategories.map((item) => {
+            const selected = item.slug === category?.slug;
+            const brandCount = categoryBrands.get(item.slug)?.size ?? 0;
+            return (
               <Link
-                className="inline-flex min-h-10 items-center rounded-full border border-[#e1e5dd] px-3 text-sm text-[#315b45] hover:bg-[#f1f5ef]"
+                className={selected ? "brand-category-chip is-active" : "brand-category-chip"}
                 href={"/brands?category=" + encodeURIComponent(item.slug)}
+                aria-current={selected ? "page" : undefined}
                 key={item.slug}
               >
-                {item.name}
+                <span>{item.name}</span>
+                <small>{brandCount} brands</small>
               </Link>
-            ))}
-          </nav>
-        )}
+            );
+          })}
+        </nav>
       </section>
 
-      {category && (
-        <section className="mt-7" aria-labelledby="category-brand-heading">
-          <div className="flex flex-wrap items-end justify-between gap-3">
+      {category ? (
+        <section className="brand-results-section" aria-labelledby="brand-results-title">
+          <div className="brand-directory-section-heading brand-results-heading">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#77816f]">{category.name}</p>
-              <h2 id="category-brand-heading" className="mt-1 text-2xl font-semibold text-[#202820]">Brands in {category.name}</h2>
-              <p className="mt-1 text-sm text-[#687266]">{brands.length} matching demo brands</p>
+              <p className="brand-directory-eyebrow">{category.name}</p>
+              <h2 id="brand-results-title">Brands in {category.name}</h2>
+              <p>{brands.length} matching brands · {categoryListingCounts.get(category.slug) ?? 0} published demo listings</p>
             </div>
-            <form action="/brands" method="get" className="flex min-w-[min(100%,20rem)] flex-1 gap-2 sm:max-w-md">
+            <form action="/brands" method="get" className="brand-search-form">
               <input type="hidden" name="category" value={category.slug} />
               <label className="sr-only" htmlFor="brand-search">Search brands in {category.name}</label>
               <input
@@ -100,42 +114,66 @@ export default async function BrandsPage({
                 name="q"
                 type="search"
                 defaultValue={firstValue(params, "q")}
-                placeholder={"Search brands in " + category.name}
-                className="min-h-11 min-w-0 flex-1 rounded-lg border border-[#d8ddd5] bg-white px-3 text-sm"
+                placeholder="Search brands"
               />
-              <button className="min-h-11 rounded-lg border border-[#315b45] px-4 text-sm font-semibold text-[#315b45]" type="submit">Search</button>
+              <button type="submit" aria-label="Search brands" title="Search brands">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.6" />
+                  <path d="m16 16 4.2 4.2" />
+                </svg>
+              </button>
             </form>
           </div>
 
           {brands.length > 0 ? (
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="brand-directory-grid">
               {brands.map((brand) => (
                 <li key={brand.slug}>
-                  <Link
-                    href={brandHref(category.slug, brand.slug)}
-                    className="flex min-h-[5.5rem] items-center justify-between gap-4 rounded-xl border border-[#e4e2d9] bg-white px-4 py-4 transition-colors hover:border-[#b8c8b7] hover:bg-[#f8faf7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315b45]"
-                  >
-                    <span>
-                      <span className="block font-semibold text-[#202820]">{brand.name}</span>
-                      <span className="mt-1 block text-sm text-[#687266]">
-                        {categoryBrandCounts.get(brand.slug)} published demo listings
-                      </span>
+                  <Link href={brandHref(category.slug, brand.slug)} className="brand-directory-card">
+                    <span className="brand-card-mark" aria-hidden="true">{brandMark(brand.slug)}</span>
+                    <span className="brand-card-copy">
+                      <strong>{brand.name}</strong>
+                      <small>{categoryBrandCounts.get(brand.slug)} published demo listings</small>
+                      <span className="brand-card-action">Browse products <span aria-hidden="true">→</span></span>
                     </span>
-                    <span aria-hidden="true" className="text-lg text-[#315b45]">→</span>
+                    <span className="brand-card-arrow" aria-hidden="true">↗</span>
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-5 rounded-lg border border-dashed border-[#d8ddd5] p-6 text-sm text-[#687266]" role="status">
+            <p className="brand-directory-empty" role="status">
               {query
                 ? "No demo brands match that search in " + category.name + ". Try another brand name or clear the search."
                 : "No published demo listings currently have a brand assigned in this category."}
             </p>
           )}
-          <p className="mt-6 text-xs leading-5 text-[#777f74]">
-            Demo catalogue only. These brand names and category associations are synthetic fixtures, not verified real brands or live offers.
+          <p className="brand-directory-disclaimer">
+            Demo catalogue only. Brand names and category associations are synthetic fixtures, not verified real brands or live offers.
           </p>
+        </section>
+      ) : (
+        <section className="brand-category-overview" aria-labelledby="brand-category-overview-title">
+          <div className="brand-directory-section-heading">
+            <div>
+              <h2 id="brand-category-overview-title">Choose where to start</h2>
+              <p>Brand lists are kept relevant to each product category</p>
+            </div>
+          </div>
+          <ul className="brand-directory-category-grid">
+            {demoCategories.map((item) => (
+              <li key={item.slug}>
+                <Link href={"/brands?category=" + encodeURIComponent(item.slug)} className="brand-directory-category-card">
+                  <span className="brand-category-card-mark" aria-hidden="true">⌁</span>
+                  <span className="brand-category-card-copy">
+                    <strong>{item.name}</strong>
+                    <small>{categoryBrands.get(item.slug)?.size ?? 0} associated demo brands</small>
+                  </span>
+                  <span className="brand-card-arrow" aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </main>
