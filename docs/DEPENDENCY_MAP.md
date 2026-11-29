@@ -92,3 +92,18 @@ Section 44's owner priority is the planning baseline; reconcile current code and
 - Seller offboarding depends on order/return/dispute/settlement obligations, staff access revocation, retention policy and customer communication.
 
 These dependencies refine planning only; exact implementation paths remain manifest-controlled.
+
+
+
+## Section 46 detailed dependency refinements
+- Admin shell and typed configuration precede module menus/actions; routes and server authorization precede exposing each control.
+- Homepage/theme/menu publish/rollback depends on versioned content/config, validation and audit.
+- Taxonomy depends on product attributes, market rules, redirect history and catalogue impact analysis.
+- Seller KYC depends on protected media, identity/provider decision, market eligibility and case/audit workflow; seller portal depends on ownership/tenant guards.
+- Orders require separate payment/fulfillment/return/settlement state domains; checkout depends on server pricing, stock reservation and payment verification.
+- Inventory depends on transaction-safe ledger/reservations; payout/commission depends on immutable snapshots, finance ledger and reconciliation.
+- Ads/promotions depend on eligibility, funding attribution, billing and fraud/invalid-traffic controls.
+- Integrations depend on consent, OAuth scope/secret management, provider sandbox, signed webhook and durable job/outbox infrastructure.
+- Wallet and international markets depend on core commerce, money integrity, legal/accounting/provider approval, localization, tax and market activation checklist.
+- Customer/seller experience depends on instrumented events, authoritative states, accessible shared UI and privacy/tenant isolation.
+- Restore/SLO/incident readiness and traceability evidence are prerequisites for production pilot, not post-launch optional chores.
