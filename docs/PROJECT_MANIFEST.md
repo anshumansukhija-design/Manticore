@@ -204,3 +204,8 @@ This is a requirements-only update. It does not authorize broad implementation o
 ## Additional platform completeness requirements — Section 45
 
 The owner-requested Section 45 in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` supplements Section 44 with product identity/offer governance, pricing integrity, trust/risk operations, B2B procurement, support SLAs, safe bulk data jobs, feature/release governance, API lifecycle, disaster recovery/service objectives, event/analytics governance, seller offboarding and launch readiness. These are target requirements only. They do not authorize application paths, dependencies, integrations or live activation; exact-path scope and the 1–3 file implementation batch rule remain in force.
+
+
+
+## Detailed acceptance checklist — Section 46
+Section 46 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md refines Sections 44–45 into the 31 Admin module acceptance inventory, admin shell states/authorization, Seller/Customer/International acceptance details, and cross-cutting acceptance evidence. It is requirements-only and does not authorize app paths, dependencies, provider activation or live operations. Exact manifest path approval remains required.
