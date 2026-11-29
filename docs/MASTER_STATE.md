@@ -78,3 +78,6 @@ Section 47 added to WEBSITE_REQUIREMENTS_AND_PROCESS.md. It expands internationa
 
 
 Section 47.11 adds export/sanctions screening, product safety certification and recall traceability, marketplace consumer disclosures, chargeback representment, and seller liability/statutory reporting. These are requirements-only, market/legal gated; no production capability is implied.
+
+
+Section 47.11 additionally requires export/sanctions and restricted-goods screening, product safety certificates and lot/recall traceability, marketplace consumer disclosures, chargeback representment and seller liability/statutory reporting. All are legal/market/provider gated requirements; not implemented in the demo.
