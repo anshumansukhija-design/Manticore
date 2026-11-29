@@ -162,3 +162,13 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Added Section 42 with baseline allowed transitions and initiators for checkout/payment confirmation, expiry/cancellation, seller processing/fulfillment, delivery evidence, completion, exception handling, returns/refunds and payout; specified preconditions and side effects.
 - Clarified that direct status/balance edits are prohibited, partial outcomes are line/fulfillment-group scoped, and admin intervention must use audited supported actions/ledger events.
 - Documentation-only. No app code/dependencies/tests changed.
+
+
+## Wallet feature documented — 2026-11-29
+
+- Owner explicitly requested a wallet feature for the marketplace.
+- Added Section 43 to `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`: customer wallet, seller earnings/payout wallet, finance accounts, promotional-credit separation, funding, wallet/split-tender checkout, tender-aware refunds, immutable double-entry ledger, seller payout lifecycle, reconciliation, admin controls, API/security/privacy and legal/provider activation gates.
+- Cross-referenced wallet requirements in `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, `DATA_MODEL.md`, `API_CONTRACTS.md`, `SECURITY_CHECKLIST.md`, `QA_CHECKLIST.md` and `DEPENDENCY_MAP.md`.
+- Self-review: distinguished customer stored value from seller payable; prohibited direct balance edits; required integer minor units, idempotency, atomicity, append-only ledger, compensating entries, provider verification and market-specific legal/accounting review. Promotional credits are separate from cash/withdrawable funds. No invented legal thresholds, payout periods, tax rates or provider assumptions.
+- Documentation-only. No application code, schema, dependencies, wallet UI, payment integration or live-money capability changed. No lint/typecheck/build/browser tests were run.
+
