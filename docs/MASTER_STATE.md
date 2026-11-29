@@ -92,3 +92,10 @@ Owner requested a wallet feature. Section 43 of `docs/WEBSITE_REQUIREMENTS_AND_P
 
 Status: **planned/documented, not implemented**. No wallet UI, database schema, API, payment integration or live-money capability is claimed. No application code or dependencies changed in this documentation batch.
 
+
+## Full platform scope inventory added — 2026-11-29
+
+Section 44 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` now registers the owner's detailed Admin Control Center, Seller Portal, Customer account/storefront, international-market and cross-cutting foundation requirements, plus the owner's suggested implementation priority.
+
+Status remains **target requirements, not implemented**. Current app limitations remain: synthetic in-memory catalogue, no production database/auth/RBAC, no real seller/customer/admin workflows, no live commerce or market activation. Documentation was updated only; no application code, dependencies or tests changed.
+
