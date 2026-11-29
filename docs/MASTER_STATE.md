@@ -210,3 +210,9 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 
 
 DB-3A final verification update (2026-11-29): final category test commit `72cb733d104e8cccdc1f7b2301294576b3f4806a3` passed CI run `46291305569` including install, lint, `test:models` (5/5), type-check and production build. The manifest records DB-3A paths complete and CI-DB-3A verified. This is schema-level validation only; public category pages remain synthetic and no DB persistence/migration/service is implemented.
+
+
+## DB-3B — category tree utility (2026-11-29)
+- Added a server-only pure tree builder over a complete bounded snapshot; iterative graph processing avoids recursive call-stack depth limits. It rejects duplicate IDs, missing parents, self-parenting and ancestor cycles, sorts deterministically, and enforces a caller-provided node budget without imposing a fixed depth/sibling cap.
+- Tests include a 3,000-node chain plus invalid graph, budget and sorting cases. CI run for the final code commit `cb28ec07c7ba25a8900e078145415935783dae30` was in progress at this note; final build status must be checked before marking DB-3B verified.
+- Public category pages remain synthetic. This utility does not read/write MongoDB or implement category APIs, migrations, admin taxonomy, recursive attributes, seller eligibility, SEO or sitemap behavior.
