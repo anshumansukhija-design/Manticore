@@ -30,7 +30,7 @@ export function DemoVariantSelector({ options }: { options: readonly string[] })
               aria-pressed={isSelected}
               onClick={() => setSelected(option)}
               className={
-                "min-h-10 rounded-md border px-3 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
+                "min-h-11 rounded-md border px-3 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
                 (isSelected
                   ? "border-[#315b45] bg-[#eef2eb] font-medium text-[#315b45]"
                   : "border-gray-300 bg-white text-gray-700 hover:border-gray-500")
