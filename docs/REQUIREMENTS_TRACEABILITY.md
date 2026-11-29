@@ -545,3 +545,10 @@ Section 71 requires safe fallback and independently administered configuration f
 - Product-card wishlist affordance is inset 1px from the top/right of the image. Product detail wishlist is an icon-only accessible heart aligned immediately beside the displayed price; disabled “Add to cart — Coming soon” sits beneath. Cart/checkout remains not implemented.
 - This is only UI placement for the browser-local demo wishlist, not production customer wishlist or purchase capability.
 - Exact code head `bcf25a76b779e15216a967ce40bd352966afaf01` passed run [46321925033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321925033) for lint, model/server tests, MongoDB integration, type-check and build. Owner manual visual/accessibility check remains pending.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-2 — far-right heart alignment (2026-11-30)
+- Owner clarified that the product-detail wishlist heart should sit at the far-right edge of the price row, not immediately beside the amount.
+- Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
+- Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
+- Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.

@@ -1365,3 +1365,10 @@ CI must pass on exact code head. Owner browser/mobile/keyboard/screen-reader rev
 - Code commit `bcf25a76b779e15216a967ce40bd352966afaf01` passed GitHub Actions run [46321925033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321925033): Compose validation, dependency install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Final visual placement: product-card heart offset is 1px from top/right; product-detail heart is an icon-only 46px accessible control immediately to the right of the price; disabled “Add to cart — Coming soon” is directly beneath. No cart behavior was activated.
 - Owner visual/mobile/touch/keyboard/screen-reader review remains pending; no local browser test is claimed.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-2 — far-right heart alignment (2026-11-30)
+- Owner clarified that the product-detail wishlist heart should sit at the far-right edge of the price row, not immediately beside the amount.
+- Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
+- Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
+- Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.

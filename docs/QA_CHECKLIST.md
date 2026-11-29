@@ -484,3 +484,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Disabled “Add to cart — Coming soon” placement is directly below the price/heart row; cart remains nonfunctional and clearly gated.
 - [x] Exact-head CI run [46321925033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321925033) passed lint, model/server tests, MongoDB integration, type-check and production build.
 - [ ] Owner visual/mobile/keyboard/screen-reader review on local browser/device.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-2 — far-right heart alignment (2026-11-30)
+- Owner clarified that the product-detail wishlist heart should sit at the far-right edge of the price row, not immediately beside the amount.
+- Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
+- Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
+- Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.
