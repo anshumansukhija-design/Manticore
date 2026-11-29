@@ -1514,3 +1514,58 @@ This section defines the target sitemap and crawler-directive capability for Man
 - Verify deep category pages and admin tree remain performant and usable with large sibling/descendant counts using pagination/lazy loading, appropriate indexes and bounded requests.
 - Verify category moves/slug changes correctly update descendants, listings, attributes, redirects, canonical metadata and sitemap output, with no orphaned data or redirect loops.
 - Record test evidence and the actual tested depth/scale. Test depth is evidence of implementation robustness, not a new maximum-depth requirement. Documentation alone does not mean recursive taxonomy is implemented.
+
+## Section 52 — General site settings and marketplace configuration (2026-11-29)
+
+This section defines the target configuration capability corresponding to the supplied marketplace theme's general-settings screen. It refines the existing Admin Control Center, Design & Theme, Countries/Languages/Currencies, Commerce Rules, Shipping, SEO and Integrations requirements. These are target requirements only; they do not indicate that settings or an admin UI currently exist.
+
+### 52.1 Site identity, public URL and brand assets
+- Authorized administrators must be able to configure the marketplace display name/site title, short site name, tagline, approved canonical public site URL, and public-facing copyright/ownership text.
+- Site title/name/tagline must feed approved page titles, metadata, header/footer and relevant structured metadata consistently, with sensible length validation and localization support. Avoid duplicated, contradictory site identities across pages.
+- The canonical public URL must be an explicitly configured and verified production origin. Do not derive canonical URLs, redirects, sitemap links or security-sensitive absolute links from an untrusted Host header. Validate HTTPS and allowed hostnames; preview/staging origins must be separately configured and must not leak into production SEO.
+- Provide separate branding asset slots for light-background logo, dark-background logo, compact/tiny logo and favicon. Support responsive variants/retina sizes or a documented generated-variant strategy; do not assume one uploaded image fits every surface.
+- Uploads must validate actual file content/type, dimensions/aspect ratio, size, transparency and safe decoding; reject malformed or active-content files, sanitize/transform supported formats, and store through the approved media-storage service. Show preview, crop/fit guidance, replacement impact and fallback behavior. Preserve a usable default brand asset when an optional upload is absent.
+- Favicon generation/delivery must support current browser/device expectations (including appropriate sizes/formats and manifest references), not only a single 16×16 PNG. Keep browser metadata, application icons and logo variants synchronized on publish.
+- Branding changes require permission, preview, version/history, publication and rollback. Do not permit uploaded assets or settings to inject HTML, CSS, JavaScript or arbitrary remote resource URLs.
+
+### 52.2 Timezone, language, direction and regional formats
+- Configure a platform default timezone using a valid IANA timezone identifier (for example, Asia/Kolkata), while preserving each market's and user/account's applicable timezone where required. Store timestamps consistently and render local times contextually; do not treat a fixed UTC offset as a timezone.
+- Configure supported platform languages/locales and default language, with market-level and user-level selection where applicable. Translate interface strings through managed locale resources; never assume changing the language selector automatically translates seller-created product content.
+- Support left-to-right and right-to-left direction based on locale, including layout, navigation, forms, icons where direction-sensitive, keyboard flow, text alignment and responsive behavior. Direction must be derived safely from approved locale configuration, not arbitrary user input.
+- Configure locale-sensitive date/time, number, decimal, grouping, measurement and address formats. Test mixed-language content, fallback locale, missing translation and RTL accessibility.
+
+### 52.3 Currency and exchange-rate policy
+- Configure a default display/operating currency and a set of currencies enabled for each market. A single default currency setting must not be treated as complete multi-currency checkout or settlement support.
+- Define currency code, symbol/placement, decimal precision, rounding rules, market eligibility and formatting from authoritative currency metadata. Do not assume every currency uses two decimal places.
+- If conversion is offered, define the approved rate source or controlled manual-rate workflow, rate timestamp, refresh cadence, stale-rate alert, rounding and fallback behavior, and audit history. Do not use an unexplained hard-coded multiplier or silently present an outdated rate as current.
+- Clearly distinguish display conversion from the currency actually charged, seller settlement currency and accounting currency. At checkout/order creation, persist immutable currency and exchange-rate snapshots as applicable; refunds, reconciliation and seller statements must use the documented financial rules.
+- Currency changes must not rewrite historical order, payment, refund, invoice or ledger amounts.
+
+### 52.4 Minimum order and free-shipping rules
+- Admins may configure a minimum order amount and a free-shipping threshold, with explicit enable/disable behavior, market/currency scope, effective dates and audit history. A zero minimum means no minimum only when the setting is enabled and interpreted accordingly.
+- Define which amount is compared: eligible merchandise subtotal, after/before discounts, excluding/including tax, and excluding shipping/fees. Define treatment of coupons, gift cards, partial cancellations, split shipments, multi-seller carts and mixed-currency carts.
+- Free shipping is a shipping-promotion rule, not a global promise. Configure eligible market, shipping method/zone, seller participation, products/categories, customer groups, shipment/consignment scope, maximum shipping charge and exclusions. Show the customer how much remains to qualify and clearly disclose exclusions.
+- Calculate and enforce these rules server-side using authoritative cart/order data at checkout; never trust a client-calculated subtotal or let a seller override platform-wide rules. Revalidate on cart changes and before order/payment commitment.
+
+### 52.5 Store prefix and identifiers
+- If a store/order/reference prefix is supported, define its purpose (for example, human-readable order or invoice references), allowed characters/length, uniqueness scope, localization and change policy.
+- Prefixes must not be used as authorization, tenant identity or the sole source of uniqueness. Generate identifiers with collision-safe server-side logic and preserve immutable historical references.
+- Changing a prefix must affect only newly generated references according to an explicit effective-date policy; it must not rewrite existing orders, invoices, payment references, webhooks or audit records. Preview examples and check collisions before saving.
+
+### 52.6 Appearance mode and user preference
+- Admin may set the default appearance mode (light, dark or system where supported) and approved theme tokens. Respect a customer's saved preference and device preference according to the documented precedence; provide an accessible control if theme switching is enabled.
+- Theme changes must maintain contrast, focus visibility, readable states, image/logo variant selection and WCAG 2.2 AA behavior. A theme setting must not be a security boundary or allow arbitrary CSS/JS injection.
+- Preview and publish appearance changes with versioning and rollback. Apply consistently across storefront, customer account, seller portal and admin surfaces as those surfaces are implemented.
+
+### 52.7 Maps and third-party configuration
+- Map/address integrations must be configured through the approved Integrations Center, with provider selection, purpose, market scope, connection/test status, usage limits, billing/health visibility and disconnect/rotation procedures.
+- Treat credentials according to their actual exposure model: server secrets must be encrypted and never exposed to clients; browser-visible map keys must be explicitly treated as public identifiers and restricted by provider-side allowed origins/APIs, quotas and monitoring. Never place unrestricted credentials in source code, public configuration or version control.
+- Do not make a map API key mandatory for the whole marketplace if maps are not enabled or an alternative address workflow is available. Provide graceful fallback and do not block checkout solely because a nonessential map provider is unavailable.
+
+### 52.8 General settings governance and acceptance
+- Group settings into clear admin sections (General Identity, Branding, Localization, Currency, Commerce Rules, Appearance and Integrations) with descriptions, valid defaults, inline validation, permission boundaries and safe empty/error states.
+- Validate settings server-side, including cross-field and market-specific constraints. Use typed configuration schemas, versioned changes, audit actor/time/reason, preview where relevant, staged publication, rollback and cache invalidation. Secrets are handled by the integration/secret-management system rather than ordinary text fields.
+- Configuration changes that affect active carts, prices, orders, URLs, tax, shipping, seller settlements or legal disclosures must include impact analysis and effective-date rules. Never retroactively mutate committed financial or legal records.
+- Test unauthorized edits, invalid timezone/locale/currency, missing/incorrect logo variants, malformed uploads, canonical-origin mismatch, RTL layout, stale exchange rates, rounding, minimum-order boundaries, free-shipping exclusions, prefix collision, map credential restrictions, preview/publish/rollback and configuration cache propagation.
+- The provided theme's sample values (FastKart name, URL, currency, prefix, threshold, map-key placeholder and copyright text) are reference/demo values only. They must not be copied into Manticore production defaults or treated as owner-approved business, market, legal or provider decisions.
+- Documentation alone does not mean General Settings, branding uploads, currency conversion, commerce-rule controls or integrations are implemented.
