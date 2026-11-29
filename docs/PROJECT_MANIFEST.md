@@ -640,6 +640,15 @@ The directory already exposes concise fictional address/location and seller/cate
 Batch limit: three application files. No new dependency, schema, real business data, seller portal, contact/messaging workflow, hours, policies, verification, promotions or live commerce action is authorized. Shop profile data remains synthetic.
 
 
+### SHOP-DISCOVERY-5A — connect existing shop discovery entry points (owner-authorized continuation 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/page.tsx` | Link homepage shop discovery tiles to the dedicated shop profile and update the outdated profile-availability note | Existing compact homepage shop cards and fictional address disclosure preserved; link resolves to implemented profile route | approved |
+| `src/app/products/[slug]/page.tsx` | Link product detail seller/shop identity to the dedicated profile route | Known synthetic shop slug resolves; seller identity remains labeled demo; no new contact or purchase action | approved |
+
+Batch limit: two application files. No new route, profile fields, seller workflow, business claim or dependency.
+
 ### SHOP-DISCOVERY-5 test coverage follow-up (owner-authorized continuation 2026-11-30)
 
 | Exact path | Purpose | Acceptance | Status |
