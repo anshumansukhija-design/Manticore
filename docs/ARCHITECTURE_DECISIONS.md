@@ -96,3 +96,7 @@ Before launch, record approved export/sanctions/restricted-party data source and
 - Pricing/refund calculation is deterministic, versioned and line-allocation based; legal tax ordering is market-configured.
 - Support access is ticket-scoped/masked/audited; AI and bulk endpoints are quota/circuit-breaker bounded.
 - Migrations use compatibility and documented rollback or forward-recovery; no destructive change without verified backup and rehearsal.
+
+
+## Section 48 review refinement — decisions still open
+No provider, transaction sequence, Incoterm, importer-of-record role, duty calculator, FX source, quote lifetime or seller recovery policy is selected by Section 48. Before implementation, document per-market/provider choices for order/reservation/authorization/capture sequencing, compensation behavior, durable event processing and refund recovery after payout. Preserve exact delivery rule/version/named place and quote snapshot as immutable order evidence.
