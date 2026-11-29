@@ -517,6 +517,6 @@ The first shop-detail batch adds longer address, description and category-focus 
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/globals.css` | Style enriched shop directory cards and homepage shop snippets with readable type, wrapping, alignment and responsive spacing | Address/description text wraps without truncation; directory card remains a clear clickable row/card; avatar and arrow do not compress; desktop/tablet/mobile grids remain usable; no horizontal overflow; existing theme and focus styles preserved | approved |
+| `src/app/globals.css` | Style enriched shop directory cards and homepage shop snippets with readable type, wrapping, alignment and responsive spacing | Address/description text wraps without truncation; directory card remains a clear clickable row/card; avatar and arrow do not compress; desktop/tablet/mobile grids remain usable; no horizontal overflow; existing theme and focus styles preserved | in-progress |
 
 Batch limit: one application file. No data, route, backend, dependency or behavior change is included.
