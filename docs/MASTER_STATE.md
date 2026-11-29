@@ -315,3 +315,12 @@ Self-review confirmed the skip link is before the header, all page routes retain
 ## A11Y-SHELL-1 verification correction (2026-11-30)
 
 GitHub Actions run `46296288773` for commit `014ee1da39d8766197a1841f87b5122f6b529839` has now been observed as successful for install, lint, model tests, MongoDB integration, type-check and build. This verifies the prior shell baseline only, not the NAV-2 changes or owner-side browser accessibility checks.
+
+
+## NAV-2E — taxonomy source alignment and logo registry follow-up (2026-11-30)
+
+- Re-examined the category row against the requirement that it use the same taxonomy source as the category browser. The first NAV-2 header implementation used the demo fixture directly in the client component; this would mismatch the local category browser when guarded local DB reads were enabled.
+- Updated the server root layout to call the existing guarded category page-data service and pass only root category name/slug values to the client header. The header now renders category chips from these server-provided roots and obtains the logo destination/accessible name from the shared registry. Footer logo also uses the registry.
+- Existing local category read remains opt-in, restricted to loopback MongoDB and exact /manticore; the category page-data helper retains synthetic fallback. No database credentials or private shop/category fields are sent to the client.
+- Additional commits: layout d79998d87456da358316a9a7ae6332576797450c; header taxonomy/logo 51e73f4f314f80c57e4dd12a1dfde90c178b8d48; footer logo 885171da98af5c339dd8b3bfd2183b502ed6dc82.
+- Latest application code head is 885171da98af5c339dd8b3bfd2183b502ed6dc82. NAV-2 CI still has no observed run/check result in the GitHub status response. Owner-side browser verification remains pending.
