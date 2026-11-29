@@ -247,3 +247,16 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Section 48 implementation is traceable to the canonical requirements, approved phase/market, owner, exact manifest paths and recorded decisions.
 - [ ] Feature status is evidence-based; documentation-only edits or a passing PR check are not reported as implemented/production-ready.
 - [ ] Acceptance covers relevant authorization, state transitions, idempotency/replay, audit, security/privacy, accessibility, failure/recovery and user-visible status.
+
+## Section 49 acceptance coverage — operational assurance (not yet passed)
+- [ ] Threat models cover high-risk domains, assets, trust boundaries, abuse cases, controls, residual risk, owners and review triggers.
+- [ ] Risk-based security tests/penetration-test evidence; findings have severity, owner, remediation target/expiry, escalation and retest.
+- [ ] Component provenance/SBOM or equivalent, vulnerability monitoring, emergency patch and incident-response evidence where applicable.
+- [ ] Market privacy-rights matrix, processor/subprocessor register, DPA/transfer assessment, retention and deletion propagation tested, including derived/index data and lawful holds.
+- [ ] Seller due diligence records applicable entity/beneficial-owner and payout checks, approved screening source, review, expiry/reverification and escalation.
+- [ ] Required product certificates are scoped/versioned/expiry-monitored; expired or revoked mandatory evidence blocks affected offers; recall traces through orders/shipments/purchasers.
+- [ ] AI/search evaluation set and metrics are versioned; parser and retrieval tested separately; changes run regression; thresholds owner-approved.
+- [ ] Index freshness, failed update/deletion propagation, stale detection, retry/rebuild and fallback tested against authoritative data.
+- [ ] Manual accessibility audit supplements automation for keyboard, screen reader, zoom/reflow, focus and critical error/loading/payment journeys; findings retested.
+- [ ] Release evidence identifies commit/build, environment, tests, defects, approvals, exceptions and rollback/recovery; CI alone is not release acceptance.
+- [ ] Owners and market/provider decisions/runbooks exist; missing owner or decision blocks activation.
