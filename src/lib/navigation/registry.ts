@@ -44,7 +44,7 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-HDR-004", surface: "header-top", order: 2, label: "All Categories", type: "action", destination: "openCategoryMenu", accessibleName: "Open category menu", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-006", surface: "header-top", order: 3, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-013", surface: "header-top", order: 4, label: "Brands", type: "internal", destination: "/#brands", visibility: anyUser, enabled: true, implemented: true },
-  { id: "EXP-HDR-003", surface: "header-top", order: 5, label: "Search", type: "action", destination: "focusSearch", accessibleName: "Focus marketplace search", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-HDR-003", surface: "header-top", order: 5, label: "Search", type: "action", destination: "focusSearch", accessibleName: "Focus marketplace search", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-HDR-007", surface: "header-top", order: 6, label: "Sell on Manticore", type: "internal", destination: "/#seller-interest", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-HDR-005", surface: "header-top", order: 7, label: "Offers", type: "internal", destination: "/offers", visibility: { ...anyUser, conditions: ["offers.active"] }, enabled: true, implemented: false },
   { id: "EXP-HDR-008", surface: "header-top", order: 8, label: "Account", type: "action", destination: "openAccountMenu", visibility: anyUser, enabled: true, implemented: false },
@@ -55,7 +55,7 @@ export const storefrontNavigation: readonly NavItem[] = [
 
 
   { id: "EXP-MOB-001", surface: "mobile-bottom", order: 1, label: "Home", type: "internal", destination: "/", visibility: anyUser, enabled: true, implemented: true },
-  { id: "EXP-MOB-002", surface: "mobile-bottom", order: 2, label: "Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-MOB-002", surface: "mobile-bottom", order: 2, label: "Categories", type: "action", destination: "openCategoryMenu", accessibleName: "Open category menu", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-MOB-003", surface: "mobile-bottom", order: 3, label: "Search", type: "action", destination: "focusSearch", accessibleName: "Focus marketplace search", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-MOB-004", surface: "mobile-bottom", order: 4, label: "Cart", type: "internal", destination: "/cart", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-MOB-005", surface: "mobile-bottom", order: 5, label: "Account", type: "action", destination: "openAccountMenu", visibility: anyUser, enabled: true, implemented: false },
