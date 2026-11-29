@@ -100,3 +100,28 @@ Do not generate these application files until the owner approves UX-1. Avoid sho
 | docs/BATCH_LOG.md | Record documentation changes and verification evidence | complete |
 
 These are documentation-only updates. They do not authorize generation of application code for the future modules. The proposed UX-1 code batch remains pending owner approval.
+
+## DEMO-1 — Synthetic catalogue and testable product flow (owner-authorized 2026-11-29)
+Purpose: populate the existing demo storefront with a large, explicitly synthetic catalogue and make the existing catalogue route useful for testing search/filter/sort/pagination and product detail navigation. This is test content only, not real offers.
+
+| Exact path | Purpose | Status |
+|---|---|---|
+| src/lib/sample-products.ts | Replace four samples with deterministic synthetic fixtures: 30 categories, 45 shops, 30 sellers, 24 demo brands, 600 published listings plus 60 draft and 60 suspended records; category-specific attributes, variants, SKU, price, stock, condition, and dataset integrity checks | approved; in-progress |
+| src/app/products/page.tsx | Implement GET-based search, category/shop/brand/stock/condition/price filters, sorting, pagination, result counts and truthful demo disclosure | approved; in-progress |
+| src/app/products/[slug]/page.tsx | Add functional detail route for each published synthetic listing; show generated attributes/variants/stock and no fake purchase action | approved; in-progress |
+| docs/PROJECT_MANIFEST.md | Record exact approved paths and acceptance criteria | in-progress |
+| docs/QA_CHECKLIST.md | Add synthetic catalogue acceptance and validation coverage | approved |
+| docs/BATCH_LOG.md | Record review and verification evidence | approved |
+| docs/MASTER_STATE.md | Record current implementation and test limitations | approved |
+
+### DEMO-1 acceptance criteria
+- Dataset is deterministic and contains exactly 600 published synthetic listings, 60 draft and 60 suspended listings (720 total), 30 categories, 45 synthetic shops, 30 synthetic sellers and 24 synthetic brands.
+- Every listing has unique ID/slug/SKU, valid category/shop/seller/brand references, nonnegative integer price/stock, status and category-related attributes.
+- Draft and suspended listings are never returned in the public catalogue or detail route.
+- Published listings support query, category, shop, brand, stock state, condition, price range, sorting and stable pagination.
+- Search/filter controls are labeled, keyboard accessible and submit through URL query parameters.
+- Product cards link to an implemented detail route; detail pages have a clear synthetic-data warning and no purchase/cart action.
+- No fake ratings/reviews, verified badges, real-shop claims or real availability claims are displayed.
+- Run lint, typecheck and build in CI; review changed files/diffs and all edge cases. Browser interactions remain owner-side Codespace verification unless an actual browser tool is available.
+
+UX-1 homepage/header correction remains proposed and is not included in DEMO-1.
