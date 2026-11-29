@@ -12,7 +12,8 @@ The homepage is the primary discovery experience. Do not create redundant top-le
 
 Owner-approved scope and decisions are documented in:
 - docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md
-- docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md (Sections 1–46)
+- docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md (Sections 1–66)
+- docs/BUILD_START_CHECKLIST.md
 - docs/PROJECT_SPEC.md
 - docs/BUILD_ROADMAP_AND_PROMPTS.md
 - docs/REQUIREMENTS_TRACEABILITY.md
@@ -32,11 +33,19 @@ All catalogue facts are synthetic; there are no real shops, prices, ratings, rev
 ## Run in GitHub Codespaces
 
 From the repository root, run:
-- git pull origin main
-- npm ci
-- npm run dev
 
-Open port 3000 from the Codespaces Ports tab.
+```bash
+git pull origin main
+nvm install 24
+nvm use 24
+cp .env.example .env
+docker compose up -d
+docker compose ps
+npm ci
+npm run dev
+```
+
+Open port 3000 from the Codespaces Ports tab. Stop the database with `docker compose down`; do not use `docker compose down -v` unless you intend to delete the local database volume. See [Build Start Checklist](docs/BUILD_START_CHECKLIST.md) for the verified setup.
 
 ## Verify
 
@@ -63,4 +72,4 @@ The database/server layer, authentication/RBAC, tenant isolation, production AI 
 
 
 ## Scope and phase status
-Manticore's complete target requirements are documented in Sections 41–47 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. Section 47 adds international customs/landed cost and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/security abuse controls, seller multi-location/carrier/tax/staff workflows, customer documents/returns/preferences, conditional delivery operations, Phase 1 vs gated Phase 2 boundaries and an owner decision checklist. These are target requirements, not implemented features. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md` and `docs/MASTER_STATE.md` for verified implementation status.
+Manticore's canonical target requirements are documented in Sections 1–66 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and the `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. They are target requirements, not implemented features. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md`, `docs/MASTER_STATE.md` and `docs/BUILD_START_CHECKLIST.md` for the verified state. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md` and `docs/MASTER_STATE.md` for verified implementation status.
