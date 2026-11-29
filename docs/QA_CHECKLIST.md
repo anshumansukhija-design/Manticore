@@ -381,3 +381,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] GitHub Actions run 46314339422 passed on main commit `1e61ce1b49bd54d9c8611066e6599ec7ed06f676`: install, lint, server-side model tests, MongoDB category integration, type-check and production build.
 - [ ] Owner-side browser acceptance: empty/first visit, view product, return to homepage, reorder/dedup, clear history, mobile layout and keyboard/screen-reader behavior.
 - Status is demo-only browser-local history; no account sync, real recommendation, live stock/price or purchase behavior.
+
+
+## RELATED-DEMO-LISTINGS-1 CI evidence — 2026-11-30
+- [x] CI run 46314783888 passed on code commit `2709932861596edc916d30022ede85d32b57af70`: install, lint, server-side tests, MongoDB category integration, type-check and production build.
+- [x] Unit coverage: category-only results, published-only/current-item exclusion, uniqueness, deterministic ordering/same-brand preference, result bounds, draft current listing and no-candidate fallback.
+- [ ] Owner browser review: product detail section position, four-card responsive grid, category link, keyboard navigation and screen-reader announcement.
+- Scope remains synthetic category browsing; not live recommendations, personalization or Admin-controlled content.
