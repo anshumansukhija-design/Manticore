@@ -528,8 +528,8 @@ Owner reviewed the shop directory screenshot and reported the cards had become t
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/sample-products.ts` | Shorten fictional demo address text while retaining unit, test street/district, demo city and country | Addresses remain explicitly test/demo and cannot be mistaken for real addresses | in-progress |
-| `src/app/shops/page.tsx` | Condense card content to shop name, seller, location/address, category focus and listing count/action; remove repeated long description from card body | Key address and shop details remain visible; demo disclosure remains prominent on page; search still indexes description; links/search/pagination/empty state preserved | in-progress |
-| `src/app/globals.css` | Restore compact card sizing, tighter spacing and controlled line lengths; preserve responsive layout | Cards no longer grow from a long generic description; no text clipping of shop address; grid remains responsive; no horizontal overflow; avatar/arrow stable | in-progress |
+| `src/lib/sample-products.ts` | Shorten fictional demo address text while retaining unit, test street/district, demo city and country | Addresses remain explicitly test/demo and cannot be mistaken for real addresses | verified; CI run 46295400348 passed |
+| `src/app/shops/page.tsx` | Condense card content to shop name, seller, location/address, category focus and listing count/action; remove repeated long description from card body | Key address and shop details remain visible; demo disclosure remains prominent on page; search still indexes description; links/search/pagination/empty state preserved | verified; CI run 46295400348 passed |
+| `src/app/globals.css` | Restore compact card sizing, tighter spacing and controlled line lengths; preserve responsive layout | Cards no longer grow from a long generic description; no text clipping of shop address; grid remains responsive; no horizontal overflow; avatar/arrow stable | verified; CI run 46295400348 passed |
 
 Batch limit: three application files. No change to real-business data, database, routes, seller workflows or dependencies.
