@@ -523,3 +523,8 @@ Before implementing any checkout/order/payment/inventory/return/refund/settlemen
 
 ## Detailed acceptance criteria update — Section 46
 Before selecting the next implementation batch, use Section 46 of WEBSITE_REQUIREMENTS_AND_PROCESS.md as the detailed acceptance checklist for Admin shell/modules, Seller Portal, Customer storefront, international readiness and cross-cutting foundations. Reconcile it with the current manifest and live repo; do not attempt to build all 31 Admin modules or create placeholder routes in one batch. Implement only dependency-ready, exact-path-approved slices (1–3 files), each with visible behavior, server-side authorization where applicable, tests and self-review. Wallet, ads, B2B and market activation remain behind core commerce and legal/provider gates.
+
+
+## Repository-wide traceability gate — 2026-11-29
+
+Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 41–46, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and 16 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
