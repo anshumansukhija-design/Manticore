@@ -174,7 +174,7 @@ function createListings(): DemoListing[] {
       const variant = variantNames[localIndex % 2];
       const number = String(globalIndex + 1).padStart(4, "0");
       const shop = demoShops[(globalIndex * 7 + categoryIndex) % demoShops.length];
-      const brand = demoBrands[(globalIndex * 5 + categoryIndex) % demoBrands.length];
+      const brand = demoBrands[(categoryIndex * 3 + Math.floor(localIndex / 4)) % demoBrands.length];
       const seller = demoSellers.find((entry) => entry.id === shop.sellerId) ?? demoSellers[0];
       const status: ListingStatus = localIndex < 20 ? "published" : localIndex < 22 ? "draft" : "suspended";
       const stock = status === "published"
