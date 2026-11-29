@@ -80,7 +80,7 @@ Future modules may include product/catalogue, shops/sellers, inventory, search, 
 - Avoid moving the working homepage/header/footer into a route group or new folders unless a later approved migration has a clear benefit; preserve existing paths by default.
 - The homepage previously contained sample products, static category counts and sample star ratings. Batch 1A removes the counts and ratings and clearly discloses demo product/shop/price data.
 - Mandatory assistant self-review is defined in docs/SELF_REVIEW_PROTOCOL.md and is required after every task.
-- Navigation currently points to routes that have not been built. The user confirmed /products returns 404. Add each route only when its supporting feature and manifest batch are approved.
+- Navigation still points to unimplemented routes, including product detail (/products/[slug]), search, shops, categories, seller, login and cart. Batch 1A implemented the /products listing; future routes require exact-path approval.
 - The previous batch log grouped four files into one batch despite the 1–3 file rule. Corrected history is recorded in docs/BATCH_LOG.md.
 
 ## Approved first application batch — Batch 1A
@@ -91,6 +91,11 @@ Future modules may include product/catalogue, shops/sellers, inventory, search, 
 | 1A | src/app/products/page.tsx | Create /products to resolve confirmed 404; render existing sample listings with a visible demo-data notice | src/components/product-card.tsx; src/lib/sample-products.ts; existing app styles | storefront/catalogue | approved |
 
 This three-file batch does not introduce a database or claim that demo listings are real. Search, product-detail, shops, seller, login, cart and checkout routes remain unimplemented until their own exact paths and dependencies are added.
+
+## Self-review corrective change (supporting infrastructure)
+| Exact path | Purpose | Dependency | Status |
+|---|---|---|---|
+| .github/workflows/ci.yml | Remove npm setup-node cache requirement because package-lock.json is currently absent from the remote repository; allows npm install to run while the owner commits the local lockfile | existing CI workflow | complete; CI run pending |
 
 ## Required batch protocol
 - At most 1–3 files per code batch.
