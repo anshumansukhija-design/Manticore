@@ -88,6 +88,14 @@ export function DemoWishlistProducts() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (!loaded || items.length === 0 || window.location.hash !== "#demo-wishlist") return;
+    const timer = window.setTimeout(() => {
+      document.getElementById("demo-wishlist")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loaded, items.length]);
+
   if (!loaded) return null;
   if (items.length === 0) {
     return storageNotice ? <p className="container py-4 text-sm text-gray-600" role="status">{storageNotice}</p> : null;
@@ -109,7 +117,7 @@ export function DemoWishlistProducts() {
   };
 
   return (
-    <section id="demo-wishlist" className="home-products-section container" aria-labelledby="demo-wishlist-title">
+    <section id="demo-wishlist" className="home-products-section container scroll-mt-24" aria-labelledby="demo-wishlist-title">
       <div className="home-section-heading">
         <div>
           <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
