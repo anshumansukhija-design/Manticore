@@ -127,3 +127,10 @@ Every Admin module action must map to a real typed contract with server-side per
 - Support session grant/revoke APIs require ticket, reason, target, scope, step-up, expiry and immutable access logs; no unbounded impersonation token.
 - Country address/tax-ID validation APIs are schema/version/provider aware and return field-level correction results without leaking sensitive values.
 - Carrier/fleet event APIs authenticate source, verify signature where available, normalize event codes, enforce replay/idempotency and reject client-spoofed delivery/POD.
+
+
+## Section 47.11 API contract requirements
+- Screening adapter must return source/version, timestamp and reviewable outcome; public APIs must not reveal sensitive risk signals. No client or AI decision is authoritative.
+- Product safety/recall endpoints scope by market/product/variant/lot, validate evidence, create affected-order notification jobs and audit acknowledgements.
+- Marketplace disclosure endpoints return effective localized policy/disclosure versions; checkout and listing render required market disclosures server-authoritatively.
+- Chargeback endpoints enforce provider deadlines, evidence access, submission idempotency and outcome-to-ledger linkage; seller statutory report endpoints are role/market scoped and audited.
