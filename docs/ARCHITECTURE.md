@@ -78,3 +78,7 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2–5 and 16–17.
 - Create routes/modules incrementally when dependencies and manifest paths are approved.
 - Payment/inventory operations require idempotency, immutable snapshots, atomic reservation and safe release.
 - Homepage, theme, menus and integration configuration should be versioned configuration with validation, preview/publish and rollback where applicable—not arbitrary executable code.
+
+## Acceptance traceability and implementation status
+
+Use `docs/REQUIREMENTS_TRACEABILITY.md` to map owner requirements to domain boundaries, dependencies and acceptance evidence. The current app remains a synthetic demo; the ledger does not imply that target services/routes exist. New Admin/Seller/Customer/International workflows must call explicit domain services, enforce server-side auth/ownership, and use durable persistence/events where required. Keep presentation configuration separate from authorization and financial state.
