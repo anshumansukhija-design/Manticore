@@ -18,13 +18,13 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const categoryData = await getCategoryPageData();
-  const categoryRoots = categoryData.tree;
+  const categoryRoots = categoryData.tree.map(({ name, slug }) => ({ name, slug }));
 
   return (
     <html lang="en">
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
-        <SiteHeader categoryRoots={categoryRoots} categorySource={categoryData.source} />
+        <SiteHeader categoryRoots={categoryRoots} />
         <div id="main-content" tabIndex={-1}>
           {children}
         </div>
