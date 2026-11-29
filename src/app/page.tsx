@@ -5,7 +5,16 @@ import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export default async function HomePage() {
   const categoryData = await getCategoryPageData();
-  const visibleCategories = categoryData.tree.slice(0, 10);
+  const brandCategoryCounts = new Map<string, number>();
+  const brandCountsByCategory = new Map<string, Set<string>>();
+  for (const listing of publishedDemoListings) {
+    const brands = brandCountsByCategory.get(listing.categorySlug) ?? new Set<string>();
+    brands.add(listing.brandSlug);
+    brandCountsByCategory.set(listing.categorySlug, brands);
+  }
+  const visibleBrandCategories = categoryData.tree
+    .filter((category) => (brandCountsByCategory.get(category.slug)?.size ?? 0) > 0)
+    .slice(0, 10);
   const visibleProducts = demoCategories
     .map((category) => publishedDemoListings.find((listing) => listing.categorySlug === category.slug && listing.stock > 0))
     .filter((listing): listing is (typeof publishedDemoListings)[number] => Boolean(listing))
@@ -82,12 +91,21 @@ export default async function HomePage() {
         <div className="home-section-heading">
           <div>
             <span className="home-section-kicker">BRAND DISCOVERY</span>
-            <h2 id="home-brands-title">Find brands by category</h2>
+            <h2 id="home-brands-title">Browse by brands</h2>
+            <p>Choose a category, find its brands, then browse matching products.</p>
           </div>
-          <Link href="/brands">Browse brand directory <span aria-hidden="true">→</span></Link>
+          <Link href="/brands">All brand categories <span aria-hidden="true">→</span></Link>
         </div>
+        <nav className="home-brand-category-links" aria-label="Browse brands by product category">
+          {visibleBrandCategories.map((category) => (
+            <Link href={"/brands?category=" + encodeURIComponent(category.slug)} key={category.slug}>
+              <span>{category.name}</span>
+              <small>{brandCountsByCategory.get(category.slug)?.size ?? 0} brands</small>
+            </Link>
+          ))}
+        </nav>
         <p className="home-data-note">
-          Choose a category first to see brands associated with its listings. Brand/category records in this demo are synthetic.
+          Brand and category associations are synthetic demo data. Selecting a brand opens the catalogue with category and brand filters applied.
         </p>
       </section>
     </main>
