@@ -462,3 +462,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 ### MOBILE-DRAWER-UX-1 — remove redundant catalogue shortcut
 - Removed the mobile drawer's “Browse catalogue” link. The product catalogue remains reachable through search, Categories and product cards; its route and filters are unchanged.
 - Code commit: `9e9fe4e0eddc482a7ee6960925ea44a56ed7a811`. CI and live browser verification not yet confirmed.
+
+
+## HOME-BRAND-FLOW-1 — homepage Browse by brands (2026-11-30)
+- Owner clarified the required sequence: homepage Browse by brands → choose product category → see category-associated brands → choose a brand → catalogue shows matching products with category+brand filters → open product detail.
+- Added visible homepage category shortcuts under “Browse by brands”; each count is derived from distinct brands on published synthetic listings. Each category links to `/brands?category=...`; “All brand categories” links to `/brands`.
+- The existing brand directory already presents brands for the selected category; brand cards preserve both category and brand in the catalogue URL. Product results/detail routes remain existing functionality.
+- Code commits: homepage `c2d54294ca2651f1b36f8c6d592433cd806d5c6b`; styles `a26d3c9bf8198cdad973935888e225bb2b58b62f`.
+- Self-review confirmed the homepage section exists, category links route to the brand directory, brand cards carry category+brand query values, and catalogue reads those filters. CI and live browser visual verification not yet confirmed.
