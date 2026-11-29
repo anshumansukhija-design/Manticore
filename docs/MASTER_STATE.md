@@ -199,3 +199,11 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Section 70 is now reflected in `docs/PROJECT_SPEC.md`, root `README.md`, `PROJECT_STATUS.md` and `docs/BUILD_ROADMAP_AND_PROMPTS.md`; stale current-range references to Sections 1–66/1–68 in those active summaries were corrected to Sections 1–70.
 - Section 70 content is summarized as target requirements only. No application feature, DB schema, provider, market, or live transaction status changed.
 - CI for the preceding manifest closure commit `adfb6f6be462e0ff05dd83cbb8d611cd54ac3943` passed (run `46278728031`). The subsequent documentation commits require final-head CI verification; do not reuse the earlier green result as evidence for later commits.
+
+
+## DB-3A — initial category model foundation (2026-11-29)
+- Manifest authorization added before implementation for `src/lib/server/models/category.ts`, `src/lib/server/models/category.test.ts`, `package.json`, and the related traceability/state/log/CI paths.
+- Added a server-only Mongoose Category model with required name, normalized slug validation and unique slug index, optional parent reference, description, non-negative integer display order, active flag defaulting to false, timestamps, and query indexes.
+- Added five model-validation tests and a dedicated `npm run test:models` command; CI now runs it without requiring MongoDB or a local `.env` file.
+- Scope is deliberately partial: no database repository/service, migration, category API, public DB-backed route, recursive tree traversal, indirect cycle/resource safeguards, category attributes/inheritance, seller eligibility, SEO or sitemap implementation. Existing public category pages remain synthetic.
+- Self-review caught an initial TypeScript failure in the parent validator; it was corrected. The corrected model commit `4bde889fcf69da406d9410367357a35657b7125e` passed CI run `46291249664` (lint, model tests, type-check, build). The tests were then changed from deprecated synchronous validation to async validation in commit `72cb733d104e8cccdc1f7b2301294576b3f4806a3`; final-head CI run `46291305569` was pending at this note. Do not treat the earlier run as verification of that final test edit.
