@@ -47,6 +47,13 @@ export type NavContext = {
 };
 
 const anyUser = { auth: "any" as const };
+const accountAccess: NavVisibility = { auth: "authenticated" };
+const sellerAccess: NavVisibility = { auth: "authenticated", roles: ["seller"] };
+const adminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"] };
+const walletAccess: NavVisibility = { auth: "authenticated", conditions: ["wallet.enabled"] };
+const walletAdminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"], conditions: ["wallet.enabled"] };
+const offersAccess: NavVisibility = { auth: "any", conditions: ["offers.active"] };
+
 
 export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-HDR-001", surface: "header-top", order: 1, label: "Manticore home", type: "internal", destination: "/", accessibleName: "Manticore home", visibility: anyUser, enabled: true, implemented: true },
@@ -170,12 +177,6 @@ export type NavGroup = {
   implemented: boolean;
 };
 
-const accountAccess: NavVisibility = { auth: "authenticated" };
-const sellerAccess: NavVisibility = { auth: "authenticated", roles: ["seller"] };
-const adminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"] };
-const walletAccess: NavVisibility = { auth: "authenticated", conditions: ["wallet.enabled"] };
-const walletAdminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"], conditions: ["wallet.enabled"] };
-const offersAccess: NavVisibility = { auth: "any", conditions: ["offers.active"] };
 
 export const navigationGroups: readonly NavGroup[] = [
   { id: "ACC-GRP-01", surface: "customer-account", order: 1, label: "Shopping activity", visibility: accountAccess, enabled: true, implemented: false },
@@ -204,7 +205,7 @@ export function isNavigationItemVisible(item: NavItem | NavGroup, context: NavCo
   if (visibility.locales?.length && (!context.locale || !visibility.locales.includes(context.locale))) return false;
   if (visibility.conditions?.some((condition) => context.conditions?.[condition] !== true)) return false;
 
-  if (item.schedule) {
+  if ("schedule" in item && item.schedule) {
     const now = (context.now ?? new Date()).getTime();
     if (item.schedule.from && now < Date.parse(item.schedule.from)) return false;
     if (item.schedule.to && now > Date.parse(item.schedule.to)) return false;
