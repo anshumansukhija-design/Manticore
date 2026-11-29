@@ -35,7 +35,7 @@ Restored/updated:
 Status: PR #2 merged to main. Final-head CI run 46261452354 passed npm ci, lint, typecheck and production build. Browser/visual checks remain pending.
 
 ## Requirements update
-Sections 41–47 are the full owner-approved target requirements. Section 47 separates Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target; it adds customs/DDP and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/WAF, seller location/carrier/tax/staff, customer documents/returns/preferences and conditional fleet operations. All are requirements, not implemented features. See docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md §47 and synchronized control docs.
+Sections 1–66 are the canonical owner requirements. Section 47 separates Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target; it adds customs/DDP and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/WAF, seller location/carrier/tax/staff, customer documents/returns/preferences and conditional fleet operations. All are requirements, not implemented features. See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/REQUIREMENTS_TRACEABILITY.md`.
 
 ## Not implemented / launch blockers
 - Production database, migrations and repository/service layer.
@@ -58,9 +58,10 @@ Earlier successful CI runs apply only to their listed commits:
 No browser test has been performed by the assistant in the owner's Codespace. Build success is not proof of workflow, security, accessibility or visual acceptance.
 
 ## Next focused sequence
-1. Owner performs the browser click-through and responsive review of /categories and the footer in Codespaces.
-2. Continue with database/server foundation, then auth/session/RBAC/ownership, taxonomy/catalogue/media, seller identity/listings, inventory, deterministic search, AI search and customer cart/checkout in the documented dependency order.
-3. Keep wallet, ads, integrations, B2B and market activation behind legal/provider/accounting gates.
+1. Pull main and complete the local setup in `docs/BUILD_START_CHECKLIST.md` (Node 24 + local MongoDB Compose).
+2. Start the approved DB-1 server foundation batch from `docs/PROJECT_MANIFEST.md`; continue in 1–3 file batches with CI and self-review.
+3. Perform the owner-side browser/visual review of the existing demo routes when convenient; this remains a UI acceptance item but does not block database foundation.
+4. Keep wallet, ads, integrations, B2B, production provider selection and market activation behind legal/provider/accounting gates.
 
 
 ## Owner scope update — Section 47 (2026-11-29)
@@ -78,3 +79,12 @@ Section 48 adds cross-border export/remittance evidence and order-level seller/M
 
 ## Section 48 review refinement — 2026-11-29
 PR #3 documentation review added cross-border delivery-term/landed-cost quote snapshots and checkout/payment partial-failure/reconciliation requirements, and corrected refund wording to distinguish captured funds from provider settlement/seller payout. Requirements only; current Manticore remains a synthetic demo and no live checkout/payment/international capability is implemented.
+
+
+## Build-start repository reconciliation — 2026-11-29
+
+The build-start audit found no open PRs or issues. PR #1 and closed documentation PRs #5/#6 are not pending merges; their relevant code/requirements were checked against main, including unlimited category nesting in Section 51 and the sitemap/settings/email/SMS requirements in Sections 50 and 52–54. Current main contains the category route and requirements through Section 66.
+
+Repository bootstrap added `.nvmrc` (Node 24), `.env.example` (local-only values), and `compose.yaml` (local MongoDB 8.0, loopback binding, healthcheck and persistent volume). CI now reads `.nvmrc` and validates Compose configuration. Run 46275994101 passed on CI update commit `7218732d917c9a9d4f1ff4e1dd17bfe303de0d42`; later documentation-only commits were also pushed and their head CI is checked separately.
+
+MongoDB + Mongoose and Zod are accepted as initial technical defaults under ADR-004/005, following the supplied roadmap. Production database host/region/cost/backup, authentication, media/email/payment/shipping providers and market/legal activation remain owner decisions. DB-1 and DB-2 exact paths are approved in the manifest; no backend feature has yet been implemented.
