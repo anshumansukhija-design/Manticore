@@ -166,7 +166,6 @@ function createListings(): DemoListing[] {
       const itemIndex = Math.floor(localIndex / 2);
       const variant = variantNames[localIndex % 2];
       const number = String(globalIndex + 1).padStart(4, "0");
-      const categoryNumber = String(categoryIndex + 1).padStart(2, "0");
       const shop = demoShops[(globalIndex * 7 + categoryIndex) % demoShops.length];
       const brand = demoBrands[(globalIndex * 5 + categoryIndex) % demoBrands.length];
       const seller = demoSellers.find((entry) => entry.id === shop.sellerId) ?? demoSellers[0];
