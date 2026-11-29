@@ -846,3 +846,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added Section 71 to docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md; cross-referenced docs/PROJECT_SPEC.md, docs/DEPENDENCY_MAP.md, docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md and docs/REQUIREMENTS_TRACEABILITY.md.
 - Recorded all 30 feature requirements, Admin configuration lifecycle, server-side feature flags, independent homepage section controls, source-of-truth/privacy safeguards, dependencies and acceptance criteria.
 - Scope: documentation only. No code, route, dependency, provider selection or activation. Requirements are not implementation evidence; no feature status was promoted.
+
+
+## RECENTLY-VIEWED-1 final CI evidence — 2026-11-30
+- Rechecked main head `1e61ce1b49bd54d9c8611066e6599ec7ed06f676` and GitHub Actions run 46314339422.
+- Full workflow passed: Node 24/Compose validation, install, lint, model/unit tests (including recently-viewed history), MongoDB category persistence/service integration, type-check and production build.
+- Corrected the earlier “CI pending” notes for this batch. No local Codespace browser was accessed; owner visual/responsive/keyboard/screen-reader acceptance remains outstanding.
+- The current recently-viewed implementation is demo-only. Predictive search already exists over deterministic synthetic fixtures. No additional Section 71 feature is promoted to implemented.
