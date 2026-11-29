@@ -207,3 +207,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Registered the exact new documentation path in `docs/PROJECT_MANIFEST.md` before creating it. Manifest commit: `76e5a2ffb2054f0c226bc12a083809ed9b5543a6`; ledger commit: `217528b9ce75c101c21b49d9e91d6d17a7284395`.
 - Status remains requirements-only. No application code, migrations, dependencies, live provider integrations or market activation changed. This batch did not run app lint/typecheck/build because it changed documentation only; CI/browser/security acceptance for the target workflows remains unproven.
 - Self-review: preserved Sections 41–46 terminology; did not mark requirements as implemented; distinguished existing synthetic demo routes from production features; retained exact-path and 1–3-code-file batch constraints.
+
+
+## Repository-wide reassessment — documentation sync and final review — 2026-11-29
+
+- Synchronized the traceability ledger into the project spec, README, project status, roadmap, QA/release checklists, dependency map, architecture/decision records, data model, API contracts, AI Search spec, security checklist, product blueprint and self-review protocol.
+- Added AI Search operational acceptance explicitly: provider/model controls, quotas/cost, synonyms/mapping, deterministic ranking, query/no-result/failure analytics, fallback, test console, quality evaluation and abuse controls; AI remains a validated intent parser over deterministic DB-backed search.
+- Added release blocking conditions for missing requirement evidence and market/legal/provider approval; reinforced that menu visibility is not authorization and that ledger entries do not authorize schema/code/provider changes.
+- Final review: requirements are fully represented in the source checklist and centrally traceable. Implementation status remains honest: target Admin/Seller/Customer/International and production foundations are not implemented; demo catalogue/shop/homepage remains synthetic. Documentation-only changes; no app tests/build were run or claimed.
+- New traceability ledger: `docs/REQUIREMENTS_TRACEABILITY.md`. Exact path is registered in the manifest. The ledger enumerates 31 Admin modules, seller/customer/international/foundation requirements and the 16 mandatory QA/security gates, with prerequisites and evidence expectations.
