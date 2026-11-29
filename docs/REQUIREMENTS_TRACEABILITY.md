@@ -410,3 +410,11 @@ The isolated model tests are wired into CI through `.github/workflows/ci.yml`. D
 - Exact paths: `src/lib/server/services/category-tree.ts`, `src/lib/server/services/category-tree.test.ts`, `package.json`; CI executes the tests through the existing `test:models` step in `.github/workflows/ci.yml`.
 - Tests cover multi-level trees, a 3,000-node chain, duplicate IDs, missing parents, self-parenting, ancestor cycles, node budget and sorting.
 - Status remains partial: utility only; no DB query/repository, paginated/lazy-loading API, move operation, transaction/concurrency protection, migration, public route or admin taxonomy UI. CAT-02 remains not implemented.
+
+
+## CAT-01 implementation evidence — DB-3C bounded category read service (2026-11-29)
+
+- Added `getPublicCategoryTree({ maxNodes })`, a server-only read service using the existing Mongoose Category model and DB-3B graph validator. It fetches at most `maxNodes + 1` records, rejects overflow and invalid parent graphs, and returns only active categories whose complete ancestor chain is active.
+- Exact paths: `src/lib/server/services/category-service.ts`, `src/lib/server/services/category-service.test.ts`, `package.json`. The existing CI `test:models` step includes the service test.
+- Isolated tests stub the Mongoose query chain; they verify query projection/order/limit, hidden inactive branches and node-budget failure. This is not a live MongoDB persistence/integration test.
+- Status: CAT-01 remains partial. No API/route, migration, category writes/admin, category attributes/eligibility, SEO/sitemap or synthetic storefront replacement is implemented. A separate MongoDB integration/CI batch is required before public route integration. CAT-02 remains not implemented.
