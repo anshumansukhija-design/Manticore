@@ -169,3 +169,14 @@ Admin shell: all route destinations exist; permission matrix enforced server-sid
 ## Repository-wide traceability status — 2026-11-29
 
 Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance evidence. All target modules/gates are currently recorded as requirements; do not mark them passed from documentation or a successful build alone. For each implemented slice, add test IDs/results and commit/CI evidence to the ledger and batch log. The 16 mandatory gates remain unproven for production until exercised. Existing CI evidence is limited to the commits/checks explicitly listed in the batch log.
+
+
+## Full repository audit — current focused branch
+- [ ] CI: npm ci, lint, typecheck and production build for focused branch.
+- [ ] /categories renders all 30 fixture categories; invalid category slug safely falls back.
+- [ ] Category rail updates URL/active state; product-type links apply category + query to /products.
+- [ ] Header Categories resolves to /categories; mobile menu opens/closes and closes on navigation.
+- [ ] Footer has no clickable destination for absent seller/help/contact/shipping/privacy/terms routes; limitations are plain text.
+- [ ] Browser test category selection, zero-result query, keyboard focus, mobile/tablet/desktop and no horizontal overflow.
+- [ ] CI uses committed lockfile with npm ci; no lockfile drift.
+- [ ] Do not mark passed until actual CI/browser evidence is recorded; main remains unchanged until merge.
