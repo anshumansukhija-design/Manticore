@@ -1108,3 +1108,10 @@ Required path: Homepage **Browse by brands** → category → **Brand catalogue*
 - The drawer's Market / delivery location item is visible as a disabled Coming soon entry even before market configuration is enabled; no market selector action is fabricated. Offers remains conditionally hidden unless active.
 - Added tests asserting the exact five mobile bottom destinations (Home, Categories, Search, Cart, Account), with Cart and Account nonfunctional/disabled; drawer shows planned Account, Orders and Market items; Offers stays hidden when no active-offers condition is supplied.
 - CI for the corrected typed menu implementation and these acceptance tests pending.
+
+
+
+## Dynamic storefront requirements update — Section 71 (2026-11-30)
+Owner requested 30 dynamic storefront capabilities across header/navigation, promotional placements, personalized product sections, merchandising/inventory, engagement and social/content. All 30 are recorded in canonical docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Section 71 and cross-referenced in PROJECT_SPEC.md, DEPENDENCY_MAP.md and REQUIREMENTS_TRACEABILITY.md.
+
+This is documentation-only. Existing exact-path authority remains in force; no application path, provider, dependency or live feature is authorized. Admin-controlled draft/preview/validate/publish/rollback, server-side feature flags, independent Categories and Browse by brands settings, real-data integrity, privacy and safe fallbacks are mandatory. Implement only dependency-ready 1–3 code-file batches under Section 47.9. Never show fake sales, scarcity, ratings, reviews, location, stock, price or delivery claims.
