@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export const metadata: Metadata = {
   title: {
@@ -17,14 +16,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const categoryData = await getCategoryPageData();
-  const categoryRoots = categoryData.tree.map(({ name, slug }) => ({ name, slug }));
-
   return (
     <html lang="en">
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
-        <SiteHeader categoryRoots={categoryRoots} />
+        <SiteHeader />
         <div id="main-content" tabIndex={-1}>
           {children}
         </div>
