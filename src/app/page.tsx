@@ -16,12 +16,26 @@ export default async function HomePage() {
         <div className="home-intro-copy">
           <span className="home-kicker">MANTICORE MARKETPLACE</span>
           <h1>Find products.<br />Discover shops.</h1>
-          <p>Explore products and independent storefronts across one connected marketplace.</p>
+          <p>Explore products and shop pages across one connected marketplace.</p>
         </div>
         <aside className="home-demo-note" role="note" aria-label="Demo storefront notice">
           <strong>Demo storefront</strong>
           <span>Products, shops, brands and prices are synthetic test data—not live offers.</span>
         </aside>
+      </section>
+
+      <section className="home-products-section container" id="products" aria-labelledby="home-products-title">
+        <div className="home-section-heading">
+          <div>
+            <span className="home-section-kicker">PRODUCT DISCOVERY</span>
+            <h2 id="home-products-title">Products to explore</h2>
+            <p>Sample listings from the demo catalogue.</p>
+          </div>
+          <Link href="/products">Browse catalogue <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="product-grid home-product-grid">
+          {visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}
+        </div>
       </section>
 
       <section className="home-category-section container" aria-labelledby="home-category-title">
@@ -37,20 +51,6 @@ export default async function HomePage() {
           ))}
           <Link className="home-category-all" href="/categories">Browse all <span aria-hidden="true">→</span></Link>
         </nav>
-      </section>
-
-      <section className="home-products-section container" id="products" aria-labelledby="home-products-title">
-        <div className="home-section-heading">
-          <div>
-            <span className="home-section-kicker">PRODUCT DISCOVERY</span>
-            <h2 id="home-products-title">Products to explore</h2>
-            <p>Sample listings from the demo catalogue.</p>
-          </div>
-          <Link href="/products">Browse catalogue <span aria-hidden="true">→</span></Link>
-        </div>
-        <div className="product-grid home-product-grid">
-          {visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}
-        </div>
       </section>
 
       <section className="home-shops-section container" id="shops" aria-labelledby="home-shops-title">
