@@ -74,3 +74,7 @@ This log records decisions and open choices. Update it when a decision changes; 
 - It does not supersede `PROJECT_MANIFEST.md` exact-path authority, dependency order, architecture decisions, or owner approval gates.
 - Status labels distinguish requirements recorded, demo-only partial behavior, implementation, and evidence-verified behavior.
 - Rationale: prevent a broad requirements inventory from being mistaken for approval to generate a large batch or a claim that production capabilities exist.
+
+
+## Section 47 decisions to record before dependent implementation
+Add decision records for: launch market/legal marketplace role; DDP vs recipient-paid import charges and named Incoterm/version per lane; importer of record/HS-code and customs document responsibility; cross-border return destination/returnless threshold/payer; regional payment/provider capability and recurring mandate rules; country address/tax-ID schema/provider; data residency/transfer; period calendar/close approvers/reopen adjustment; IP/counter-notice/repeat infringer/recall owner; support elevation/consent/session TTL; WAF/rate/AI budgets; warehouse allocation; carrier labels/manifests/RTO/POD/ETA; seller role matrix; invoice/tax responsibility; customer exchange/dispute/notification controls; pilot scope and acceptance. Section 47.10 is the source checklist; do not decide by implementation defaults.
