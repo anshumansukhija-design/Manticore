@@ -253,7 +253,7 @@ This is the latest reconciliation record and supersedes earlier statements in th
 - Current application baseline: synthetic storefront demo only. Existing routes and fixture-backed behavior are documented in `docs/MASTER_STATE.md`; production marketplace domains remain not implemented.
 - The category-browser route and responsive styles are present on `main` following focused merge commit `464b365e87e4869ab3fb7aac8b87fa3064b19ec5`; CI run `46261452354` passed install, lint, typecheck and build. Browser/visual acceptance remains pending.
 - Canonical owner requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66. Current-domain closure audit Section 66 is requirements/governance only; it does not approve application paths.
-- Traceability ledger now covers Sections 50–66 and records those capabilities as specified/not implemented unless later code/test evidence exists.
+- Traceability ledger now covers Sections 50–66 and records those capabilities as specified/not implemented unless later code/test evidence exists. Final traceability sync commit: `e0df5dba72c27e949edb92d331df2822925b4bc9`.
 - No new application-code paths, database migrations, dependencies, providers, credentials, live-money actions or market activation are approved by the latest requirements/traceability updates.
 - Before the next code batch, reconcile the exact next 1–3 manifest-approved paths, dependencies, acceptance tests, rollback and current branch/CI; update statuses only from observed repository/test evidence.
 
