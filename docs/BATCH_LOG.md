@@ -172,3 +172,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Self-review: distinguished customer stored value from seller payable; prohibited direct balance edits; required integer minor units, idempotency, atomicity, append-only ledger, compensating entries, provider verification and market-specific legal/accounting review. Promotional credits are separate from cash/withdrawable funds. No invented legal thresholds, payout periods, tax rates or provider assumptions.
 - Documentation-only. No application code, schema, dependencies, wallet UI, payment integration or live-money capability changed. No lint/typecheck/build/browser tests were run.
 
+
+## Owner full-platform missing-capability inventory — 2026-11-29
+
+- Owner supplied detailed missing functionality for Admin Control Center, Seller Portal, Customer Storefront, international readiness and cross-cutting technical foundations, with a proposed implementation priority.
+- Added Section 44 to `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, preserving the owner's module inventory and ordering while formalizing authorization, tenant isolation, state transitions, bulk operation safety, market readiness and evidence-based feature status.
+- Cross-referenced Section 44 in `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, `DATA_MODEL.md`, `API_CONTRACTS.md`, `SECURITY_CHECKLIST.md`, `QA_CHECKLIST.md` and `DEPENDENCY_MAP.md`.
+- Self-review: distinguished target requirements from current implementation; preserved existing exact-path manifest and 1–3 file batch rule; linked dependent modules to data/service/security prerequisites; retained Sections 41–43 financial/webhook/wallet controls; made seller/customer isolation explicit; did not claim code or test coverage.
+- Documentation-only. No application code, database schema, dependencies, routes, integration or live-money capability changed. No lint/typecheck/build/browser tests were run.
+
