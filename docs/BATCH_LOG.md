@@ -589,3 +589,8 @@ NAV-2 category-chip self-review correction: root category chips initially linked
 - Latest final code CI run 46299206198 was in progress when this entry was written. Lint/test/typecheck/build are not yet claimed as passing for the final code.
 - Owner Codespace visual checks at 320, 375, 414, 768, 1024, 1280, 1440 and 1920px, keyboard flow and screen-reader checks remain pending.
 - Code commits include service 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450, profile route 3bdea2714820baf2795a2c322a976a504e4911f5, directory link d3c346cbcd3046b6ad0902fabf9c5ea42b162325, homepage link 8678b4bbf328a5eb5faae8b421bff2faaa89e6d4 and product detail 4520db4a96611401d21014bc65845e086964af44. Test and package commits are 6f749975088750ac4499189fdfc2392d9e6c5e86, c83be9fd1aa721f03af3c66fdabda650753951d3 and 1faef55cd1589860b34ccec01732b8e1085833a6.
+
+
+### Final code review correction
+- CI run 46299206198 caught an unterminated JSX attribute in the product-detail price paragraph after the shop location block was inserted. Fixed the missing quote in commit 94eb12dc22a77d80d36197d9b0d618217acc070a.
+- The service and model test suite passed CI run 46299108554 after correcting the shop slug pattern. The corrected full code-head run 46299358107 is still in progress; no final lint/typecheck/build claim is made until it completes.
