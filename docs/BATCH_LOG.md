@@ -441,3 +441,9 @@ Self-review: documentation changes do not implement the listed features. No appl
 - CI on earlier tree-test commit `c15ff9b` passed; its model/tree test step passed and workflow completed successfully. CI run `46291581808` for final code commit `cb28ec07` had lint, tests and type-check passed; production build was in progress when recorded.
 - Self-review changed locale-dependent `localeCompare` ordering to deterministic code-point comparisons and removed spread-based child stack insertion to avoid argument-size failure for large sibling sets. No recursion is used by tree construction/cycle checking/sorting.
 - Partial CAT-01 utility only; no DB persistence/API or storefront integration. CAT-02 remains not implemented. Final code CI status must be checked before closure.
+
+
+## DB-3B closure — 2026-11-29
+- Final code commit `cb28ec07c7ba25a8900e078145415935783dae30` passed CI run `46291581808`: install, lint, category model/tree tests, type-check and production build.
+- Manifest closure commit `11c78209d83255fb1fe860ad6902a5ccc8af1479` marks DB-3B exact paths complete. CAT-01 remains partial; CAT-02 is not implemented.
+- No database persistence, API, migration, category admin, public category route or synthetic catalogue replacement was added. The tree utility is only a validated in-memory graph transformation.
