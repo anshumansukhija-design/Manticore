@@ -459,3 +459,15 @@ Self-review: documentation changes do not implement the listed features. No appl
 - CI run `46291972210` for final package-script commit `2f177484499f9f57918806bed319990607bbd2b3` passed install, lint, category model/tree/service tests, type-check and production build.
 - Documentation commits: traceability `f75952e02f7f981962fb0714a0a494857e72f851`; master state `9342fdb6b37465caf1e21643be4eb9449c6b4c24`. Manifest completion status and final CI evidence to be reconciled after CI completes.
 - CAT-01 remains partial; CAT-02 not implemented. Public category route remains synthetic.
+
+
+## DB-3D — MongoDB category service integration test (2026-11-29)
+
+- Manifest authorization commit: `8456e44a8f30326ac76d71a1a903215d582c59d6`.
+- Code/config commits: integration test `2ae54bca11050315ab3f2f72c0a83ae7a72f26a7`; script `0dac3b268103fd40c352b9f16d2af3b0c5c32693`; CI MongoDB service and integration step `33a700c6315ae63dad115d982d14487961fccb39`.
+- Added an integration test restricted to loopback and the dedicated `manticore_test` database. It persists a category hierarchy, calls the DB-3C service, verifies active ancestor visibility and hidden inactive branches, and removes its fixture records.
+- CI now starts an ephemeral MongoDB 8.0 service using CI-only credentials; no repository secret or production connection is used.
+- Self-review: test DB guard is checked before connection or deletion; fixture slugs are unique and cleanup is scoped to those slugs; disconnect occurs after the test. No route/API, migration, seed, admin or public data switch was added.
+- CI run `46292255872` passed the complete workflow for commit `33a700c6315ae63dad115d982d14487961fccb39`: Compose validation, install, lint, model tests, MongoDB integration, type-check, production build and container teardown.
+- Documentation commits: traceability `6ff2ea949e9defc5dbd75a5c6130fc7dcecec0d2`; master state `6368a1f8e237f014ddd85382c3fd4218d2edcf91`. Manifest completion status to be reconciled in the closure commit.
+- CAT-01 remains partial; CAT-02 remains not implemented. Public `/categories` remains synthetic pending a safe publication/seed path.
