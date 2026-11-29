@@ -2144,3 +2144,141 @@ This section extends Section 57 with additional design and workflow capabilities
 - Ensure all sample/demo data is visibly marked and never mixed with production metrics.
 - These are requirements only; implementation and production readiness must be verified separately.
 
+## 59. Admin Payments Center — Payment Methods, Providers and Lifecycle Control
+
+This section defines the target Payments area in Admin. It must manage the complete payment lifecycle across supported payment methods and multiple payment service providers (PSPs), while keeping payment-method choice separate from provider integration. Requirements do not imply that any gateway, method, country or live merchant account is already connected or approved.
+
+### 59.1 Payment architecture and terminology
+- Use a provider-neutral payment orchestration layer with a stable internal payment/transaction model and separate adapters for each PSP or payment rail. Checkout/order business logic must not call one provider's SDK directly.
+- Distinguish: **payment method** (UPI, card, cash, etc.), **payment rail/network**, **PSP/acquirer/provider**, **merchant account/profile**, **payment transaction**, **order**, **refund**, **dispute/chargeback**, **settlement**, and **seller payout**. These are related but not interchangeable.
+- Support multiple provider integrations and multiple named merchant profiles concurrently, subject to market, currency, method, entity and provider eligibility. One provider may support several methods; one method may be available through several providers.
+- Maintain authoritative records for payment intent, attempts, captures, refunds, reversals, disputes, settlement and reconciliation. Keep provider references alongside stable Manticore IDs; never use provider IDs as tenant or authorization identity.
+- Use explicit, versioned state machines and transition rules. Record event time, received time, source, provider/profile, currency/amount, outcome and correlation/idempotency keys.
+- Payment state must not be inferred solely from a browser redirect, client callback, screenshot, seller claim or unverified webhook. Confirm status through authenticated provider events and/or provider API reconciliation.
+- Payment operations must be idempotent and resilient to retries, duplicate/out-of-order events, delayed confirmation and ambiguous network timeouts.
+
+### 59.2 Payment methods and availability management
+Admin Payments should maintain a method catalog with method ID, customer-facing name/icon, description/instructions, payment type, supported markets/currencies, eligible order types, provider/profile mapping, limits, fees where known, settlement characteristics, risk controls, display order, status and effective dates.
+
+Methods to evaluate/support where legally, commercially and technically available:
+- **UPI:** approved PSP/acquirer-supported UPI intent/deep-link, app switching, QR and/or collect flows where currently permitted; dynamic order-bound QR preferred for reconciliation. Show expiry and pending status; handle app return without assuming payment success.
+- **Cards:** credit/debit and supported domestic/international schemes through compliant providers; tokenized/hosted fields or PSP-hosted checkout only.
+- **Net banking / bank redirect**, supported bank transfer or account-to-account methods.
+- **Wallets:** market/provider-supported third-party wallets; do not create an unregulated Manticore stored-value wallet merely by adding a dashboard toggle.
+- **Cash on Delivery (COD):** order acceptance, confirmation, shipment, delivery collection and remittance tracking; configurable eligibility, order/value limits, risk/verification, partial COD only if explicitly supported and reconciled.
+- **Cash / in-person payment:** for approved pickup, POS or offline workflows only; record cashier/operator, location, receipt, collection time, amount and reconciliation evidence. Never mark online payment as paid merely because an order exists.
+- **EMI/installments, BNPL, local payment methods and international bank/payment methods** only after market/provider/legal review, transparent customer terms and supported integration.
+- Admin can enable/disable a method by market, currency, customer/order/seller eligibility and effective schedule. Validate dependencies before publishing; disabling a method affects new checkout attempts while preserving existing transactions and payment obligations.
+- Display method availability, customer instructions, fees, limits and expected timing truthfully. Do not promise instant settlement or zero fees without provider-confirmed terms.
+
+### 59.3 Admin Payments workspace and transaction search
+Create a dedicated Admin Payments Center with summary cards and searchable, filterable, paginated transaction tables. Filters should include Manticore payment/order ID, provider reference, merchant profile, provider, method, market, currency, amount range, status, date, customer/seller (permissioned), risk flag, refund/dispute state and reconciliation status.
+
+Transaction detail should present:
+- Order/payment linkage, authorized amount, captured/paid amount, currency and payment-method display.
+- Attempt history and provider/profile used; timestamps, provider response category, sanitized reason and correlation ID.
+- Authorization, capture, void, reversal, refund, dispute, settlement and reconciliation events as applicable.
+- Fees, tax/FX information and net settlement only when sourced and defined; separate provider-reported values from Manticore-calculated estimates.
+- Customer/seller references masked by default; reveal sensitive details only to authorized staff for a legitimate case.
+- Evidence/document links with access checks, retention and audit.
+- Clear next permitted action, required approval and consequences; hide or disable actions that are invalid for the current state.
+
+### 59.4 Payment provider and merchant account integrations
+- Admin Integrations/Payments should support provider directory, adapter status, multiple named profiles per provider, test/live environment separation, supported methods/markets/currencies, merchant entity, account identifiers, health, capability matrix and activation state.
+- Configure provider-specific public/non-secret fields separately from credentials. Store API secrets, signing keys, certificates and tokens in a secret manager or encrypted secret references; mask after entry, never return to browser, logs, analytics or exports.
+- Support secure credential rotation, revoke/replace, key expiry alerts, least-privilege credentials and provider account ownership. Separate sandbox/test and production profiles and prevent test credentials from processing live orders.
+- Provider setup workflow: documentation/capability review, required merchant KYC/account approval, credentials, webhook registration, test scenarios, reconciliation test, approval, staged activation and rollback.
+- Show only provider capabilities actually verified for the selected account/market. A provider may be configured but unavailable for a method/country/currency; show the exact reason.
+- Candidate PSPs/aggregators are evaluation options only; do not imply they are integrated or available: Razorpay, Cashfree, PayU, PhonePe PG, Paytm Payment Gateway, Stripe, Adyen, Checkout.com, Worldpay and other approved local providers. Maintain an extensible catalog and make selection based on Manticore's entity, market, commercial terms, coverage and compliance.
+- Do not require a specific PSP in core business logic. Provider SDKs and API versions must be pinned/reviewed, maintained and isolated behind adapters.
+
+### 59.5 Routing, priorities, failover and provider switching
+- Admin can configure eligible provider/profile routing by market, currency, payment method, order amount, customer segment where lawful, seller/order type, provider health and effective time.
+- Support primary/secondary priorities, capability-based routing, explicit provider preference where permitted, provider availability and controlled traffic allocation/rollout.
+- Provide a routing preview showing which provider/profile would handle representative transactions and why, without initiating a real charge.
+- Provider switch affects eligible new payment attempts after publish time. Existing intents/attempts must retain their original provider/profile and references for status, refund, dispute and reconciliation.
+- Automatic retry/failover is permitted only when the previous attempt is definitively rejected or known not accepted and the new route is eligible. If timeout/network failure leaves acceptance ambiguous, reconcile/hold and show pending; do not blindly submit another charge through a second provider.
+- Never retry a capture/refund/void with a new idempotency key merely to force completion. Use provider-supported idempotency and reconciliation.
+- Provider circuit breaker/disable controls require scope, reason, confirmation and audit; routing must respect market eligibility and method availability. No silent failover that changes customer terms or duplicates charges.
+
+### 59.6 Payment lifecycle actions and state management
+- Define and validate payment lifecycle states, including created/pending, requires customer action, authorized, captured/paid, failed, cancelled, expired, partially refunded, refunded, reversed and disputed where applicable. Provider-specific states map to documented canonical states without losing raw provider status.
+- Distinguish authorization from capture and capture from settlement. Support immediate capture and authorized delayed/manual capture only when the provider and order policy support it.
+- Provide permitted actions such as retry payment, cancel/expire intent, capture, void authorization, request status/reconciliation and refund; each action is state-aware, permissioned, idempotent and audited.
+- A payment failure must not automatically cancel an order if the order policy permits a retry/payment-pending window. Define order/payment relationship and timeout behavior.
+- Payment success after order cancellation/expiry must enter an exception workflow for safe refund/reconciliation; never silently discard captured funds or create a duplicate order.
+- Handle partial/multiple captures only if explicitly supported by provider and order model. Prevent over-capture and enforce amount/currency bounds server-side.
+- Maintain a clear customer-facing status and safe support instructions for pending UPI/redirect/QR payments, delayed confirmations and duplicate payment reports.
+
+### 59.7 Refunds, reversals and customer payment queries
+- Admin Refunds workspace linked to order, payment, transaction and dispute. Support full/partial refund where provider permits, reason codes, item/shipping/tax/discount allocation, refundable balance, original payment method and provider limits.
+- Validate that cumulative refunds do not exceed captured refundable amount (including concurrent requests); reserve/refund balance atomically.
+- Refund workflow: request, eligibility check, approval based on role/amount/risk, provider submission, pending/confirmed/failed status, reconciliation and customer notification. Provider acceptance is not necessarily bank/customer receipt; communicate status accurately.
+- Never promise a refund is complete until the authoritative status supports it. Preserve refund request and provider response history; failed refunds require retry/reconciliation guidance, not duplicate blind submissions.
+- Support customer service cases for payment pending, failed but debited, duplicate charge, amount mismatch, wrong order, COD collection issue, refund delay, receipt/invoice request and provider reference lookup.
+- Provide safe resolution playbooks and escalation deadlines configured by policy/provider; avoid collecting card PIN, UPI PIN, OTP, CVV, passwords or full credentials in support messages.
+- Allow authorized staff to resend receipt/payment instructions, inspect sanitized provider status and initiate permitted workflows; record case ID and communications.
+
+### 59.8 COD and offline cash operations
+- COD must have explicit states for confirmation, eligible/accepted, dispatched, delivered/collected, remittance pending, remitted/reconciled, failed delivery, refused/returned and exception.
+- Track collection responsibility, delivery partner/cashier, collection amount, remittance batch/reference, variance, fees and reconciliation status.
+- Define COD limits, risk checks, confirmation methods, cancellation/return handling, seller eligibility, market rules and buyer communication.
+- Cash/in-person collection requires controlled cashier/operator role, location/register, receipt number, shift/close report, evidence and reconciliation. Separate cash received from cash deposited/remitted.
+- Prevent seller or customer from self-marking a COD/cash transaction as verified paid without authorized evidence and required reconciliation.
+- Support cash discrepancy, missing remittance and duplicate receipt investigations with immutable adjustment entries.
+
+### 59.9 Settlement, reconciliation, fees and financial reporting
+- Provide settlement batches/reports per provider/profile, expected vs actual settlement, gross captures, refunds, reversals, provider fees, taxes/withholding where applicable, reserves, net settlement, currency, settlement date and bank reference (masked).
+- Reconcile provider transaction/settlement files or APIs against Manticore payments, orders, refunds, fees and ledger entries using stable references and amount/currency checks.
+- Dashboard shows unmatched, missing, duplicate, delayed, amount/currency mismatch and stale reconciliation items with owner, aging, evidence and resolution status.
+- Support scheduled and on-demand reconciliation, import validation, duplicate-file protection, safe reprocessing and immutable audit of corrections.
+- Maintain double-entry or otherwise formally controlled financial ledger design; payment dashboard figures must derive from authoritative transaction/ledger data and reconcile. Do not edit balances directly.
+- Separate customer payment, platform fee/revenue, seller payable, provider settlement, bank cash and seller payout. Payment provider settlement to Manticore is not the same as seller payout.
+- Fees/commission, FX, tax, reserve and chargeback allocation must be defined by contracts and finance/legal policy; display estimates separately from provider-confirmed amounts.
+- Reports/exports require permission, scope, minimization, audit, rate limits and expiring downloads.
+
+### 59.10 Disputes, chargebacks and payment risk
+- Provide dispute/chargeback case management with provider/network reference, amount/currency, reason/category, deadlines, status, evidence checklist, responsible owner, seller/order scope and outcome.
+- Collect/order evidence from authorized records, redact unnecessary personal data and submit only through supported provider workflows; track submission confirmation and deadlines.
+- Seller notifications reveal only their own relevant order and permitted evidence; avoid exposing platform-wide risk rules or other sellers' data.
+- Risk controls may include velocity/amount limits, duplicate-attempt detection, suspicious payment/order flags, COD risk and provider fraud signals where available.
+- Rules must be explainable, versioned, monitored for false positives and reviewed by authorized staff. Provide manual review/appeal where appropriate.
+- Do not treat an AI risk score as proof of fraud or as the sole basis for irreversible action. Preserve evidence and audit decisions.
+
+### 59.11 Security, compliance and privacy
+- Never store/process raw card PAN, CVV or sensitive authentication data unless a formally approved compliant architecture specifically requires it; prefer PSP-hosted/tokenized payment components and provider tokens. Never store CVV after authorization.
+- Keep payment secrets and signing keys server-side. Validate webhook signatures, timestamp/replay protection, event IDs, account/profile mapping and payload schema before processing.
+- Webhook processing uses durable queues, idempotency, retry/backoff, dead-letter handling and reconciliation. A valid webhook must not bypass state transition or amount/currency/order checks.
+- Apply least privilege, role separation, step-up authentication and dual approval for high-risk refunds, capture, provider activation, routing change, settlement adjustment and financial export according to risk.
+- Log actor, target, reason, timestamp, action, outcome, before/after change reference and correlation ID; redact secrets and sensitive payment/customer data.
+- Define retention, deletion, access requests, data residency, PCI DSS scope, local payment regulations, consumer protection, AML/KYC obligations where applicable, provider contracts and market-specific legal review before launch.
+- Do not claim PCI compliance or regulatory approval merely because a PSP is used. Document the actual scope, responsibilities, assessments and required certifications.
+
+### 59.12 Payment dashboard KPIs and alerts
+Admin payment overview should include, with definitions and filters:
+- Payment attempts/success/failure rate and conversion by method/provider/market.
+- Pending/ambiguous transactions and age buckets.
+- Captured amount, refunds, reversals and disputes, with currency separation.
+- Provider uptime/latency/error categories and integration/webhook backlog.
+- Settlement expected vs received, reconciliation exceptions and aging.
+- COD collection/remittance outstanding and cash variances.
+- Provider fees and net settlement when verified.
+- Fraud/risk review queue and chargeback ratios when valid data exists.
+- Alerts for provider outage, credential expiry, webhook failures, abnormal declines, duplicate charge signals, pending payment aging, refund backlog, settlement delay, reconciliation mismatch and dispute deadline.
+- Every card drills into the authorized transaction/case list and shows data freshness. Do not mix sandbox and production metrics.
+
+### 59.13 Seller payment and finance access
+- Seller dashboard shows only seller-scoped order payment status, permitted fee/commission breakdown, seller payable, reserve/hold, statement and payout status.
+- Distinguish customer payment received by provider/platform from seller funds available and seller payout completed.
+- Sellers may request permitted refund/cancellation actions only under order policy; admin/provider authorization remains authoritative.
+- Sellers cannot edit payment status, provider transaction IDs, captured/refunded amounts, settlement or ledger entries.
+- Seller access to customer payment details is minimized; never expose card/bank credentials or another seller's transaction data.
+
+### 59.14 Test, sandbox and rollout controls
+- Provide sandbox/test mode with test profiles, simulated or provider-issued test credentials, test payment method labels and test webhooks. Clearly segregate test records from live orders, finance, analytics and customer communications.
+- Support test cases for success, decline, cancellation, pending, timeout/ambiguous result, duplicate webhook, delayed success, partial/full refund, reversal, dispute, provider outage, failover, settlement mismatch, COD/cash variance and credential rotation.
+- Use staged enablement by market/method/provider, internal test, limited rollout, monitoring and rollback. Validate legal/provider approval and customer disclosures before live activation.
+- Admin configuration must support draft, validate, preview, approve, schedule, publish, pause/disable and rollback where safe; record configuration version and effective time.
+- Acceptance criteria include no duplicate charge/refund under retries, no cross-provider accidental retry after ambiguous acceptance, correct currency/amount/state, accurate reconciliation, seller/customer privacy, role authorization, immutable financial history and reliable recovery.
+- This section is a requirements addition only. It does not claim payment integrations, payment orchestration, checkout, refunds, COD/cash reconciliation, finance ledger or live payment processing are implemented.
+
