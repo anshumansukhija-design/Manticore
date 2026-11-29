@@ -11,9 +11,9 @@ export default async function HomePage() {
     brands.add(listing.brandSlug);
     brandCountsByCategory.set(listing.categorySlug, brands);
   }
-  const visibleBrandCategories = categoryData.tree
-    .filter((category) => (brandCountsByCategory.get(category.slug)?.size ?? 0) > 0)
-    .slice(0, 10);
+  const visibleCategories = categoryData.tree.slice(0, 10);
+  const visibleBrandCategories = demoCategories
+    .filter((category) => (brandCountsByCategory.get(category.slug)?.size ?? 0) > 0);
   const visibleProducts = demoCategories
     .map((category) => publishedDemoListings.find((listing) => listing.categorySlug === category.slug && listing.stock > 0))
     .filter((listing): listing is (typeof publishedDemoListings)[number] => Boolean(listing))
@@ -91,9 +91,9 @@ export default async function HomePage() {
           <div>
             <span className="home-section-kicker">BRAND DISCOVERY</span>
             <h2 id="home-brands-title">Browse by brands</h2>
-            <p>Choose a category, find its brands, then browse matching products.</p>
+            <p>Category → brand catalogue → products from that brand.</p>
           </div>
-          <Link href="/brands">All brand categories <span aria-hidden="true">→</span></Link>
+          <Link href="/brands">Browse all brands <span aria-hidden="true">→</span></Link>
         </div>
         <nav className="home-brand-category-links" aria-label="Browse brands by product category">
           {visibleBrandCategories.map((category) => (
@@ -104,7 +104,7 @@ export default async function HomePage() {
           ))}
         </nav>
         <p className="home-data-note">
-          Brand and category associations are synthetic demo data. Selecting a brand opens the catalogue with category and brand filters applied.
+          Choose a category to open its brand catalogue. Select a brand to open its own product catalogue. All brand and product records shown here are synthetic demo data.
         </p>
       </section>
     </main>
