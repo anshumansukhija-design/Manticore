@@ -1163,3 +1163,17 @@ Batch A: helper + test + package script (3 files). Batch B: product-detail integ
 - Application commit: `2709932861596edc916d30022ede85d32b57af70`.
 - GitHub Actions run [46314783888](https://github.com/anshumansukhija-design/Manticore/actions/runs/46314783888) passed on that exact commit: Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
 - Feature is a category-scoped demo browsing aid only. Owner-side browser/responsive/accessibility acceptance remains pending. It is not Admin-configurable or a production recommender.
+
+## DEMO-VARIANT-SELECT-1 — display-only product option selection (owner continuation 2026-11-30)
+
+Purpose: replace inert demo variant chips on synthetic product detail pages with an accessible, explicitly display-only selection control. This is not a cart, inventory variant, price modifier, order or production listing feature.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/demo-variant-selection.ts` | Pure helpers for valid option list and initial/selected value | Preserve unique valid options; safe default; invalid choice resolves to default |
+| `src/lib/demo-variant-selection.test.ts` | Unit tests for empty/duplicate options, default selection and invalid choice | Added to existing `test:models`; no dependency |
+| `package.json` | Register unit test | Preserve existing script entries; no lockfile change |
+| `src/components/demo-variant-selector.tsx` | Accessible client-side option selection UI | Buttons/radio semantics, keyboard usable, selected state announced; clear synthetic/demo wording; no purchase or stock changes |
+| `src/app/products/[slug]/page.tsx` | Replace static display-only chips with selector | Existing variant options only; explicitly state selection does not change price, stock or purchase availability |
+
+Batch A: helper + tests + package script (3 files). Batch B: selector component + product-detail integration (2 files). No API, database, dependency, cart, checkout, Admin configuration or real listing support. Do not imply these strings represent purchasable SKUs.
