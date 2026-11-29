@@ -246,3 +246,11 @@ DB-3B final verification update (2026-11-29): CI run `46291581808` passed instal
 - Usage from the project terminal after the local MongoDB service is running: `npm run seed:demo-categories -- --confirm-demo-seed`. The project's `.env` must point to the local `manticore` database. This command changes local category records sharing the demo slugs to the synthetic fixture values.
 - `npm run test:models` now includes seed fixture/guard tests. Public `/categories` remains synthetic and unchanged; no API, migration, admin interface, production seed or products/orders seed was added.
 - CI run `46292695682` for package-script commit `c10f0ee2abf75076a0df982e5317f234cea83436` passed install, lint, model/seed tests, MongoDB category integration, type-check, production build and service teardown. The owner has not yet run the seed command against the local development database.
+
+
+## DB-4B — local database category browser integration (2026-11-29)
+
+- Added a server-side category page data helper with explicit opt-in `MANTICORE_CATEGORY_DB_READS=true`; URI guard restricts reads to loopback and exact `manticore` database. The helper uses the bounded DB-3C tree service and falls back to synthetic fixture categories when disabled, empty or unavailable.
+- The category page renders database category names/order when local reads are enabled and populated. The page is force-dynamic so the development switch is evaluated per request. Product-type tiles and product listings remain synthetic; the UI identifies local DB categories and synthetic product types separately.
+- Tests cover the feature flag, URI restrictions and deterministic synthetic fallback. No production DB, API, migration, admin workflow, category publication or live product data is enabled.
+- CI for the final code commit is pending; verify before marking DB-4B complete.
