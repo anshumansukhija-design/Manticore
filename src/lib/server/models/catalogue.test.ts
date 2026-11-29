@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import mongoose, { Types } from "mongoose";
-import { Listing, Product } from "./catalogue";
+import { Listing, Product, ProductVariant } from "./catalogue";
 
 function hasValidationErrorAt(error: unknown, path: string): boolean {
   return error instanceof mongoose.Error.ValidationError && path in error.errors;
@@ -12,6 +12,18 @@ function productInput() {
     name: "Example canonical product",
     slug: "example-canonical-product",
     categoryId: new Types.ObjectId(),
+  };
+}
+
+function variantInput() {
+  return {
+    productId: new Types.ObjectId(),
+    label: "Blue / Medium",
+    variantKey: " color-blue-size-medium ",
+    attributes: [
+      { key: "Color", value: " Blue " },
+      { key: "Size", value: " Medium " },
+    ],
   };
 }
 
@@ -56,8 +68,83 @@ test("Product strict schema rejects seller-specific fields", () => {
   );
 });
 
+test("ProductVariant is canonical, normalizes key and defaults to draft", async () => {
+  const variant = new ProductVariant(variantInput());
+  await variant.validate();
+
+  assert.equal(variant.status, "draft");
+  assert.equal(variant.variantKey, "color-blue-size-medium");
+  assert.equal(variant.attributes[0].key, "color");
+  assert.equal(variant.attributes[0].value, "Blue");
+  assert.equal("priceMinor" in variant, false);
+  assert.equal("sellerSku" in variant, false);
+  assert.equal("stock" in variant, false);
+});
+
+test("ProductVariant requires product, label, key and attributes", async () => {
+  const missingProduct = new ProductVariant({
+    label: "Blue",
+    variantKey: "blue",
+    attributes: [{ key: "color", value: "blue" }],
+  });
+  await assert.rejects(missingProduct.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "productId"),
+  );
+
+  const missingLabel = new ProductVariant({
+    productId: new Types.ObjectId(),
+    variantKey: "blue",
+    attributes: [{ key: "color", value: "blue" }],
+  });
+  await assert.rejects(missingLabel.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "label"),
+  );
+
+  const missingAttributes = new ProductVariant({
+    productId: new Types.ObjectId(),
+    label: "Blue",
+    variantKey: "blue",
+    attributes: [],
+  });
+  await assert.rejects(missingAttributes.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributes"),
+  );
+});
+
+test("ProductVariant rejects malformed keys and duplicate attribute keys", async () => {
+  const malformedKey = new ProductVariant({ ...variantInput(), variantKey: "Blue Medium" });
+  await assert.rejects(malformedKey.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "variantKey"),
+  );
+
+  const duplicateAttributes = new ProductVariant({
+    ...variantInput(),
+    attributes: [
+      { key: "color", value: "blue" },
+      { key: "Color", value: "navy" },
+    ],
+  });
+  await assert.rejects(duplicateAttributes.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributes"),
+  );
+});
+
+test("ProductVariant strict schema rejects seller pricing and inventory", () => {
+  assert.throws(
+    () => new ProductVariant({ ...variantInput(), priceMinor: 999 }),
+    /priceMinor/,
+  );
+  assert.throws(
+    () => new ProductVariant({ ...variantInput(), stock: 10 }),
+    /stock/,
+  );
+});
+
 test("Listing is seller-owned offer and defaults to draft", async () => {
-  const listing = new Listing(listingInput());
+  const listing = new Listing({
+    ...listingInput(),
+    variantId: new Types.ObjectId(),
+  });
   await listing.validate();
 
   assert.equal(listing.status, "draft");
@@ -65,6 +152,7 @@ test("Listing is seller-owned offer and defaults to draft", async () => {
   assert.equal(listing.sellerSku, "SKU-001");
   assert.equal(listing.priceMinor, 129900);
   assert.equal(listing.currency, "INR");
+  assert.equal(listing.variantId instanceof Types.ObjectId, true);
   assert.equal("name" in listing, false);
 });
 
@@ -87,12 +175,16 @@ test("Listing strict schema rejects canonical product fields", () => {
   );
 });
 
-test("schema declares unique product slug and shop-scoped seller SKU", () => {
+test("schema declares unique product slug, variant key and shop-scoped seller SKU", () => {
   const productIndexes = Product.schema.indexes();
+  const variantIndexes = ProductVariant.schema.indexes();
   const listingIndexes = Listing.schema.indexes();
 
   assert.ok(productIndexes.some(([keys, options]) =>
     keys.slug === 1 && options.unique === true,
+  ));
+  assert.ok(variantIndexes.some(([keys, options]) =>
+    keys.productId === 1 && keys.variantKey === 1 && options.unique === true,
   ));
   assert.ok(listingIndexes.some(([keys, options]) =>
     keys.shopId === 1 && keys.sellerSku === 1 && options.unique === true,
