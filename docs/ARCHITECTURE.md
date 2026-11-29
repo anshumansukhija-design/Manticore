@@ -51,3 +51,18 @@ Proposed database: MongoDB Atlas with Mongoose, pending owner approval and a doc
 
 ## Deployment evolution
 Start with one application and managed database. Add background jobs, cache, search engine or separate services only when measured product requirements justify them. Pilot deployment is not an international launch; localization, currency, tax, shipping, seller verification and legal requirements need separate review.
+
+## Marketplace operating architecture additions
+Read [MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md](./MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md) for the product-level module inventory and owner requirements.
+
+### Domain boundaries
+Keep account/customer, seller, shop, business profile, brand, product, seller listing/offer, category/attribute, order/order-item snapshot, payment/refund, shipment/return, settlement/payout, campaign/ad and market configuration as distinct domain concepts. Final schema decisions belong in DATA_MODEL.md before implementation. Do not assume one seller equals one shop or one product equals one seller offer.
+
+### Experience configuration
+Homepage, navigation, CMS and theme settings should be data-driven through a validated configuration/content service. Admin edits must use drafts, preview, validation, publication/versioning and rollback. Do not allow arbitrary scripts or untrusted CSS to be injected into the storefront.
+
+### Admin configuration architecture
+Admin modules call authorized server services; configuration writes are validated, scoped and audited. Secrets remain server-side and encrypted. High-risk changes (live payments, payouts, permissions, market activation and destructive/bulk operations) require elevated permissions and explicit confirmation. Integration adapters isolate provider APIs from marketplace business logic.
+
+### International market boundary
+Market configuration is an explicit domain object containing supported locale/currency, tax and invoice settings, payment methods, shipping/returns, seller eligibility, product restrictions and policies. A market is not public/active until its readiness requirements are met.
