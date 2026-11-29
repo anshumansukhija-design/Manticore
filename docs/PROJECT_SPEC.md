@@ -86,3 +86,8 @@ These are target requirements; current implementation status remains in `MASTER_
 ## Detailed acceptance and status index
 
 Use `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 41–46 for the detailed owner requirements and `docs/REQUIREMENTS_TRACEABILITY.md` for domain IDs, dependencies and acceptance evidence. This index distinguishes target scope from current implementation. Do not describe a feature as implemented or launch-ready without repository code and recorded acceptance evidence.
+
+
+
+## Current implementation and focused work snapshot (2026-11-29)
+Main currently contains a synthetic demo homepage/catalogue/detail/shop directory. Category browser restoration, truthful footer destinations and reproducible CI are being worked on in audit-current-focus-2026-11-29; CI/browser verification is pending. Production database, auth/RBAC/tenant isolation, seller/customer/admin workflows, live commerce, AI provider integration, wallet, ads and international activation remain target scope. See root PROJECT_STATUS.md, docs/MASTER_STATE.md and docs/REQUIREMENTS_TRACEABILITY.md for evidence.

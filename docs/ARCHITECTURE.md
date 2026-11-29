@@ -82,3 +82,8 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2–5 and 16–17.
 ## Acceptance traceability and implementation status
 
 Use `docs/REQUIREMENTS_TRACEABILITY.md` to map owner requirements to domain boundaries, dependencies and acceptance evidence. The current app remains a synthetic demo; the ledger does not imply that target services/routes exist. New Admin/Seller/Customer/International workflows must call explicit domain services, enforce server-side auth/ownership, and use durable persistence/events where required. Keep presentation configuration separate from authorization and financial state.
+
+
+
+## Current implementation snapshot and navigation integrity
+The current main application is a Next.js synthetic demo using fixture data; it is not connected to the target modular-monolith domain/server layers. The focused branch restores the approved category browser, removes footer links to absent routes and makes CI lockfile-based. Keep route registry truthful: do not add placeholder seller/help/policy routes merely to satisfy presentation. Domain services, server auth/ownership and durable persistence must precede protected workflows.

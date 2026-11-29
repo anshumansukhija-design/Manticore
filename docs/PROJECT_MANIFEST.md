@@ -24,7 +24,7 @@ Status: exact-path authority. Batch 1A, DEMO-1 and UX-1 are owner-authorized and
 | .gitignore | ignored files/secrets protection | preserve |
 
 ## Stage 0 — Project control documents
-All paths below exist. The comprehensive product blueprint was added and linked into the specification and architecture.
+Existing-path inventory was checked against the recursive `main` tree on 2026-11-29. This does not mean every planned path exists; each status below is explicit. The comprehensive product blueprint is linked into the specification and architecture.
 | Exact path | Purpose | Status |
 |---|---|---|
 | docs/BUILD_ROADMAP_AND_PROMPTS.md | owner-provided roadmap copied verbatim | complete |
@@ -48,8 +48,8 @@ All paths below exist. The comprehensive product blueprint was added and linked 
 - src/app/page.tsx — homepage discovery foundation with all 30 synthetic categories and selected demo products/shops/brands; all content remains synthetic.
 - src/app/products/page.tsx and src/app/products/[slug]/page.tsx — searchable/filterable demo catalogue and published synthetic listing detail.
 - src/app/shops/page.tsx — searchable/paginated directory of all 45 synthetic shops; cards currently lead to filtered catalogue results, not dedicated storefront profiles.
-- src/app/categories/page.tsx — category browser merged through PR #1; sidebar selects from the current synthetic categories and product-type tiles link to filtered catalogue results. Reference-image visual polish and complete navigation/menu redesign remain unfinished.
-- src/components/site-header.tsx — Categories and Shops links route to their directories, but the full customer menu is not yet implemented. Audit every item for dead/duplicate destinations and real workflows.
+- src/app/categories/page.tsx — **absent from current `main`**. Its previously approved implementation is in open PR #1 (`ux-category-browse`), not merged. Restore only after the new current-main batch is reviewed and CI runs.
+- src/components/site-header.tsx — current `main` Categories links to `/#categories`; `/categories` is not yet available. The full customer menu is not implemented; all current links must be audited.
 - Database-backed catalogue, shop storefront/business profiles, seller/customer/admin workflows, production AI search and commerce are not implemented.
 
 ## Next application batch — proposed, not yet authorized
@@ -144,12 +144,12 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 
 Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for shop directory commit 78333ca813e807f8151b9bdb121cfb19bba5820d. The homepage category expansion commit 6539beb8e7a0457a8dd18a856c032790f46945b8 passed all four checks in run 46252224262.
 
-## UX-3 — Category browser and menu-system planning (PR marked merged; current-main reconciliation required)
+## UX-3 — Category browser restoration (PR #1 open; main reconciliation)
 | Exact path | Purpose | Status |
 |---|---|---|
-| src/app/categories/page.tsx | Category sidebar and product-type browse grid for current synthetic taxonomy | present in PR #1 merge commit, but absent from current main tree; restore/reconcile before claiming available |
+| src/app/categories/page.tsx | Category sidebar and product-type browse grid for current synthetic taxonomy | present in PR #1 branch, but absent from current main tree; restore/reconcile before claiming available |
 | src/components/site-header.tsx | Route Categories to category browser | current main still links to `/#categories`; PR #1 changed it, but that patch is not in current main tree |
-| src/app/globals.css | Category browser responsive styling | present in PR #1 merge commit; current main CSS does not contain the category-browser styles |
+| src/app/globals.css | Category browser responsive styling | present in PR #1 PR branch; current main CSS does not contain the category-browser styles |
 | docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md | Record menu registry, navigation admin, homepage discovery and acceptance requirements | updated; owner-directed |
 | docs/PROJECT_MANIFEST.md | Record merged category code and next menu audit | updated |
 | docs/MASTER_STATE.md | Correct current routes, limitations and next step | updated |
@@ -157,10 +157,10 @@ Shop cards link to the existing catalogue filtered by shop. Individual shop prof
 
 The category browser currently uses symbolic marks rather than the reference product imagery. Do not describe it as visually complete. Next UI work must audit and implement menus as a coherent system against Blueprint sections 3, 4, 9, 24 and 25; every visible item needs a valid destination/action and the full eligible category/shop directories must remain accessible.
 
-## Current-main reconciliation finding — 2026-11-29
-- GitHub reports PR #1 as merged with merge commit `d1121d64af6320b81c964d2221360bf3186728ff`, and that merge commit contains the category page/header/CSS changes.
+## Current-main reconciliation finding — superseded by current repository audit 2026-11-29
+- GitHub PR #1 is open, not merged with merge commit `d1121d64af6320b81c964d2221360bf3186728ff`, and that merge commit contains the category page/header/CSS changes.
 - However, the current main branch at `8c181e341666541e914bdedda119c0d1546ca08c` has a tree that does not contain `src/app/categories/page.tsx`; its `src/components/site-header.tsx` still links Categories to `/#categories`, and current `src/app/globals.css` lacks the UX-3 category-browser CSS.
-- Therefore the PR merge is not reflected in the current main tree (likely branch history/merge divergence). Do not instruct the owner that pulling current main will expose the category page. First reconcile the merge safely and verify the exact files/CI.
+- Therefore the PR merge is not reflected in the current main tree (PR remains open; no merge to reconcile). Do not instruct the owner that pulling current main will expose the category page. First reconcile the merge safely and verify the exact files/CI.
 - Keep UX-3 acceptance as desired scope, but status is not complete/available on current main until reconciliation and verification.
 
 
@@ -217,3 +217,27 @@ Section 46 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md refines Sections 44–45 
 | docs/REQUIREMENTS_TRACEABILITY.md | Trace the owner-approved Sections 41–46 requirements to domain groups, dependencies, acceptance evidence and implementation status | documentation artifact; approved for documentation only |
 
 The owner requested a repository-wide reassessment against the detailed Admin/Seller/Customer/International/Cross-cutting checklist. Section 46 already records the detailed requirements. This traceability ledger makes their implementation status and evidence explicit across the repository. It does not approve app-code paths, database migrations, dependencies, provider credentials, live payments/wallet, tax/legal decisions or market activation. Every feature remains unimplemented unless code and acceptance evidence are explicitly recorded.
+
+
+## Current focused working — full repository audit (2026-11-29)
+
+**Observed main head:** `045c4a36b92d67edf7bf434aede762377467e52d`. Recursive tree checked; current tracked app routes are `/`, `/products`, `/products/[slug]`, and `/shops`. `/categories` is not in main. PR #1 (`ux-category-browse`, head `66397a381aa563a0195a37f5c736b6a4f219d01b`) is OPEN, not merged; its status-check query returned no checks. Older manifest/master/batch entries claiming PR #1 was merged are historical errors and are corrected by the current audit record.
+
+### Approved focused batch A — restore category browse
+| Exact path | Purpose | Dependencies | Status |
+|---|---|---|---|
+| `src/app/categories/page.tsx` | Category rail + product-type links using only existing synthetic taxonomy; URL category state validated | existing `demoCategories`, `/products` query filters | approved; restore/review in current-focus branch |
+| `src/app/globals.css` | Responsive category-browser styles, selected state, mobile layout and focus-visible feedback | existing design tokens | approved; restore/review in current-focus branch |
+| `src/components/site-header.tsx` | Route Categories to the real `/categories` page | category page | approved; restore/review in current-focus branch |
+
+### Approved focused batch B — remove dead footer destinations and make CI reproducible
+| Exact path | Purpose | Dependencies | Status |
+|---|---|---|---|
+| `src/components/site-footer.tsx` | Remove links to nonexistent seller/help/contact/shipping/privacy/terms routes; retain only real demo discovery routes and truthful status text | actual current route tree | approved; implemented on current focus branch; CI verified in run 46261312912 |
+| `.github/workflows/ci.yml` | Use `npm ci` and npm cache with the committed lockfile; remove stale “lockfile missing” comment | committed `package-lock.json` | approved; implemented on current focus branch, CI pending |
+
+Do not add placeholder routes to satisfy footer links. Do not add arbitrary navigation to future seller/admin/customer workflows. Keep AI Search as validated intent over deterministic catalogue search; no OCR/TTS and no invented catalogue facts. After these batches, the next product-development focus is the approved database/server foundation, followed by auth/ownership, taxonomy/catalogue, seller, inventory and deterministic search in the dependency map. The full Admin/Seller/Customer/International requirements remain target scope, not a one-batch build.
+
+
+## Current focused branch implementation status
+The approved focused batch is now committed on audit-current-focus-2026-11-29: category page/styles/header route (3 files); truthful footer destinations/disclosures (footer + CSS); CI npm ci/cache update. The branch also contains the README, root status, master state and supporting documentation synchronization. CI install/lint/typecheck/build passed in run 46261312912. Browser/visual acceptance remains pending; do not mark the UI visually verified or merged until owner review. Main remains at its observed audit snapshot until PR merge.

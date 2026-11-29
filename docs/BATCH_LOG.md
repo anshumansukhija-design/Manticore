@@ -224,3 +224,20 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Confirmed the current storefront remains synthetic and has no DB-backed catalogue or real checkout/payment flow.
 - Reconfirmed the known UX-3 mismatch: category page absent from main; header Categories still links to the homepage anchor; category-browser styles absent. Recorded this in the traceability ledger and master state. No category code was changed in this requirements/documentation batch.
 - Next code batch should reconcile/restore the previously approved category-browser work, with exact paths and CI/browser verification, before new production foundations.
+
+
+## Full repository audit and focused recovery — 2026-11-29
+- Audited the recursive tree and tracked source/config/docs on main; observed head 045c4a36b92d67edf7bf434aede762377467e52d.
+- Corrected prior status errors: PR #1 is open (merged=false), not merged; /categories is absent from main. Earlier manifest/master/batch statements describing a merge were incorrect. PR #1 head status query returned no checks at audit time.
+- Found main footer links to unavailable routes (/seller, /help, /contact, /shipping, /privacy, /terms) and stale CI comment claiming the committed lockfile was missing.
+- Branch audit-current-focus-2026-11-29 restores the previously approved category page + responsive styles + header route (3 app files); replaces dead footer links with implemented discovery links and truthful plain-text notices (footer + CSS); changes CI to npm ci with npm cache (lockfile exists).
+- Updated README, root project status, master state, manifest, traceability ledger and QA to reflect the full owner scope and current branch truth.
+- No new dependency, credential, provider or production commerce capability. Synthetic fixtures remain demo-only. CI and browser checks pending; no tests claimed passed.
+- Self-review after CI: inspect full branch diff, verify manifest paths, category URL/filter behavior, footer destinations, keyboard/mobile behavior and lockfile consistency. Do not merge until CI passes; owner browser review remains necessary.
+
+
+## Focused branch CI result — 2026-11-29
+- GitHub Actions run 46261312912 for PR #2 head 06334386d2e0f0a6c367d170fe7c43cb4b8c4196 completed successfully.
+- Observed steps: npm ci passed; ESLint passed; TypeScript typecheck passed; Next.js production build passed.
+- This verifies compilation/static checks for the focused branch only. Browser click-through, category rail behavior, visual layout, keyboard/mobile testing remain pending; no production/security gate is implied.
+- PR #2 is mergeable and open at this log entry. Merge only after review of the exact changed paths; main still unchanged.

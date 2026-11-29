@@ -528,3 +528,10 @@ Before selecting the next implementation batch, use Section 46 of WEBSITE_REQUIR
 ## Repository-wide traceability gate — 2026-11-29
 
 Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 41–46, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and 16 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
+
+
+
+## Current focused working — repository audit and recovery (2026-11-29)
+Full current-main tree audit found: main routes /, /products, /products/[slug], /shops; category browser PR #1 is open, not merged, and /categories is absent. Main footer links to unavailable seller/help/contact/shipping/privacy/terms routes. package-lock.json is committed; CI must use npm ci rather than the stale missing-lockfile note.
+
+Branch audit-current-focus-2026-11-29 restores the approved category page/styles/header route (3 app files), removes dead footer destinations with honest demo disclosures (footer + CSS), and updates CI to npm ci. Run CI and browser checks before merge. Next: database/server foundation, then auth/session/RBAC/ownership, taxonomy/catalogue/media, seller/shop identity, listings/inventory, deterministic search, AI validated intent, customer account/cart, checkout/orders/payments. Keep batches to 1–3 code files and exact manifest approval. Wallet, ads, integrations, B2B and international activation remain behind legal/provider/accounting gates.
