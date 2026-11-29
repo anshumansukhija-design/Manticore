@@ -76,3 +76,8 @@ Documentation update only. No application code was changed and no app tests/buil
 `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` now contains 40 sections (expanded from the prior 20-section version) with detailed customer journeys, product/variant/listing distinctions, seller portal workflows, category seed taxonomy and attribute governance, homepage/menu/admin operations, finance and promotion integrity, search/location, API/events/jobs, data lifecycle, accessibility, production operations, market activation/B2B, feature readiness and requirement traceability. It incorporates the supplied roadmap Markdown, 18-page PDF, owner marketplace brief, category screenshot and the prior robust architecture document.
 
 This was a documentation-only update. No application code, dependencies, routes or integrations changed. No lint/typecheck/build/browser tests were run. Current implementation status and category-page/main-branch discrepancy remain unchanged; future implementation must read the expanded requirements before planning.
+
+
+## Operational specification gaps addressed — 2026-11-29
+
+Requirements Section 41 was added to `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, covering order/payment state machines; inventory reservation TTL and late webhook recovery; idempotency; commission/tax/refund/payout accounting; ad charging and invalid traffic; database uniqueness/index/deletion policy; AI search schema and budgets; media validation/variants/orphan cleanup; localization fallback; Stage 0 manifest bootstrap; env/secrets/CI; privacy retention/export/deletion; and storefront/cart/checkout edge cases. It distinguishes fixed safety rules from proposed defaults and market/provider decisions. Target requirements only; current implementation status is unchanged.
