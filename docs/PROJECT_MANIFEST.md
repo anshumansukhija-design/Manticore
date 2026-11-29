@@ -807,3 +807,13 @@ The mobile quick-nav was moved out of the sticky header because the header's bac
 | `docs/PROJECT_MANIFEST.md` | Authorize and track this documentation-only batch | Exact paths listed; no app code, hosting provider, credentials or public deployment configured | approved |
 
 Scope: this batch documents how the owner can run the existing Next.js demo in their own Codespace and view it through port forwarding. It does not start the Codespace, create a public production deployment, or claim browser verification. The development server must remain running for the preview URL to work.
+
+
+## HOME-UX-1 — remove redundant homepage category tile section (owner request 2026-11-30)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/page.tsx` | Remove the homepage's large “Browse by Category / Explore every side of the marketplace” tile section because category browsing already has its own dedicated page and navigation | Homepage no longer renders the category tile grid or its redundant browse-category copy; hero and remaining product/shop/brand discovery sections stay intact; category browsing remains accessible from the header, mobile bottom navigation and `/categories` | approved |
+| `docs/PROJECT_MANIFEST.md` | Authorize and track this exact homepage-only change | exact path and scope recorded; no category route or taxonomy data removed | approved |
+| `docs/BATCH_LOG.md` | Record implementation, self-review and verification limits | commit and actual CI status recorded; no unverified test claim | approved |
+
+Scope clarification: remove only the redundant category showcase from the homepage. Do not remove the dedicated category browser, category navigation links, catalogue category filters, or category data. This request authorizes a single source-file code change; no CSS cleanup or other page redesign is included.
