@@ -86,3 +86,17 @@ Do not generate these application files until the owner approves UX-1. Avoid sho
 - Owner runs only Codespace/browser/account checks; assistant reviews code and diagnoses errors.
 - Never mark a test verified without observed evidence.
 - Keep secrets out of source control.
+
+## Documentation alignment update — 2026-11-29
+| Exact path | Purpose | Status |
+|---|---|---|
+| docs/DATA_MODEL.md | Extend conceptual domain model for market, admin configuration, content, integrations, ads, finance and distinct product/listing/shop/seller identities | complete; conceptual only |
+| docs/API_CONTRACTS.md | Add future public discovery, customer/seller and admin API families | complete; no endpoints implemented |
+| docs/SECURITY_CHECKLIST.md | Add admin configuration, integrations, credentials, content publication and ad-safety controls | complete |
+| docs/QA_CHECKLIST.md | Record current CI/lockfile evidence and marketplace acceptance criteria | complete |
+| README.md | Align setup, product direction and current stage | complete |
+| PROJECT_STATUS.md | Reconcile current route and CI status | complete |
+| docs/MASTER_STATE.md | Reconcile current repository state | complete |
+| docs/BATCH_LOG.md | Record documentation changes and verification evidence | complete |
+
+These are documentation-only updates. They do not authorize generation of application code for the future modules. The proposed UX-1 code batch remains pending owner approval.
