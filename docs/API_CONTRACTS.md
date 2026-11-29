@@ -87,3 +87,11 @@ Before commerce implementation, define explicit order/payment/fulfillment/refund
 ## Transition actor matrix — 2026-11-29
 
 API handlers must expose supported lifecycle actions (request-cancel, accept/reject, fulfill, mark/reconcile delivery, request/approve/reject return, issue refund, schedule/reconcile payout) rather than allowing direct status mutation. Enforce the Section 42 actor/precondition matrix server-side, return conflict errors for invalid transitions, and record reason/evidence/idempotency/audit. Aggregate order state derives from lines/fulfillment groups; admin changes use compensating actions/ledger entries.
+
+
+## Wallet API contract requirements — 2026-11-29
+
+Future API families: customer wallet summary/history/detail; provider-backed funding intent and verified webhook; wallet debit reservation/commit/release for checkout; split-tender payment orchestration; tender-aware refund allocation/credit; seller earnings/statement; payout request/status/history; finance ledger/reconciliation/exception operations; and permissioned wallet freeze/limits/manual adjustment actions.
+
+Contracts must use integer minor units and explicit currency; require authentication, ownership/RBAC, validated market/transaction eligibility, idempotency keys and audit; return safe masked references only. Client-provided balance/payment success is never trusted. Posted entries cannot be edited/deleted; use compensating transactions. Manual adjustments require dedicated finance authorization, reason/reference and approval controls. API implementation is blocked until approved ledger/state transitions, provider contracts, legal/accounting rules and exact manifest paths exist.
+
