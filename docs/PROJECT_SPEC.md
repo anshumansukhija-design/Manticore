@@ -27,7 +27,7 @@ Build a reliable marketplace where customers discover products and shops, seller
 ## Technical principles
 - Next.js App Router, TypeScript and Tailwind CSS v4 are the current installed foundation.
 - Use a modular monolith first; do not start with microservices.
-- Proposed database: MongoDB Atlas with Mongoose, pending review and approval in architecture decisions.
+- Initial database/ODM default: MongoDB with Mongoose, accepted in ADR-004 following the supplied roadmap and the owner's instruction to clear project prerequisites. Local development uses MongoDB 8.0 Compose. Production managed host, region, cost and backup policy remain deployment-owner decisions.
 - Use Zod for validation when introduced.
 - Choose authentication, object storage, email, payment and shipping providers only after requirements and costs are reviewed.
 - Keep large media in object storage, not database documents.
@@ -85,17 +85,13 @@ These are target requirements; current implementation status remains in `MASTER_
 
 ## Detailed acceptance and status index
 
-Use `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 41–46 for the detailed owner requirements and `docs/REQUIREMENTS_TRACEABILITY.md` for domain IDs, dependencies and acceptance evidence. This index distinguishes target scope from current implementation. Do not describe a feature as implemented or launch-ready without repository code and recorded acceptance evidence.
+Use `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66 for the complete owner requirements and `docs/REQUIREMENTS_TRACEABILITY.md` for domain IDs, dependencies and acceptance evidence. This index distinguishes target scope from current implementation. Do not describe a feature as implemented or launch-ready without repository code and recorded acceptance evidence.
 
 
 
-## Current implementation and focused work snapshot (2026-11-29)
-Main currently contains a synthetic demo homepage/catalogue/detail/shop directory. Category browser restoration, truthful footer destinations and reproducible CI are being worked on in audit-current-focus-2026-11-29; CI/browser verification is pending. Production database, auth/RBAC/tenant isolation, seller/customer/admin workflows, live commerce, AI provider integration, wallet, ads and international activation remain target scope. See root PROJECT_STATUS.md, docs/MASTER_STATE.md and docs/REQUIREMENTS_TRACEABILITY.md for evidence.
+## Historical implementation snapshot (superseded by current-main status)
+Main currently contains a synthetic demo homepage/catalogue/detail/shop directory and the category browser. Current-main CI is green; owner-side browser/visual acceptance remains pending. Production database, auth/RBAC/tenant isolation, seller/customer/admin workflows, live commerce, AI provider integration, wallet, ads and international activation remain target scope. See root PROJECT_STATUS.md, docs/MASTER_STATE.md and docs/REQUIREMENTS_TRACEABILITY.md for evidence.
 
 
-## Phase scope and Section 47
-The product requirements now explicitly separate Phase 1 Core Marketplace Pilot from Phase 2/Post-launch gated features and the full enterprise/international target. Phase 1 is deliberately limited to one approved market and a safe core transaction lifecycle, while retaining extensible schemas. International customs/DDP, reverse logistics, additional rails/mandates, multi-location/carrier automation, delivery fleet, advanced IP/support/WAF and wallet/ads/B2B remain gated. Section 47.10 lists unresolved owner decisions; requirements are not implementation evidence.
-
-
-## Phase scope and Section 47
-The product requirements now explicitly separate Phase 1 Core Marketplace Pilot from Phase 2/Post-launch gated features and the full enterprise/international target. Phase 1 is deliberately limited to one approved market and a safe core transaction lifecycle, while retaining extensible schemas. International customs/DDP, reverse logistics, additional rails/mandates, multi-location/carrier automation, delivery fleet, advanced IP/support/WAF and wallet/ads/B2B remain gated. Section 47.10 lists unresolved owner decisions; requirements are not implementation evidence.
+## Phase scope and current requirements
+The product requirements separate Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target. The canonical requirements extend through Sections 1–66. Applicable legal/safety requirements remain launch foundations; provider, market, accounting and high-risk activation choices remain gated. Requirements are not implementation evidence.
