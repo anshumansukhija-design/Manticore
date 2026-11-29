@@ -985,3 +985,81 @@ Use this sequence for planning; reconcile it with the actual repository, current
 
 This ordering is a planning baseline, not a claim that the stages are complete or a substitute for exact-path manifest approval. Live-money and market activation remain gated by Sections 41–43 and applicable approvals.
 
+
+
+## 45. Additional platform completeness gaps — beyond the Section 44 inventory
+
+This addendum captures cross-module capabilities that are not fully explicit in Section 44. It supplements, rather than replaces, Sections 41–44. These are target requirements only; exact-path manifest approval, dependency order, actor permissions and production gates still apply.
+
+### 45.1 Catalogue identity, offer governance and product integrity
+- Maintain canonical product, product variant, seller offer and shop identity as distinct entities with stable identifiers and explicit ownership.
+- Provide controlled duplicate merge/split workflows with preview, audit, reference migration, canonical URL/redirect handling and rollback where safe; never silently merge seller-owned offers or order snapshots.
+- Track catalogue data provenance, confidence/quality checks, required attribute completeness, unit normalization, product compatibility and publication eligibility.
+- Support product safety/compliance evidence, restricted-item rules, recalls, lot/serial traceability where the product/market requires it, and affected-order/customer notification workflows.
+- Keep historical order line snapshots immutable when catalogue, offer, seller, product or variant details change.
+
+### 45.2 Pricing governance and price integrity
+- Define a validated pricing service for seller price, quantity/volume tiers, MOQ, market/currency eligibility, tax/shipping disclosure and promotion interaction.
+- Record price-rule versions, effective dates, actor/source and audit history; distinguish current displayed price from historical order price and any legally required price history.
+- Revalidate price and eligibility at cart, checkout and payment confirmation; present a clear change notice and require customer confirmation when material checkout totals change.
+- Prevent invalid negative/overflow amounts, unsupported currency precision, stale promotion application and unauthorized cross-seller price edits.
+
+### 45.3 Trust, risk and marketplace integrity operations
+- Provide case-based workflows for suspected fraud, account takeover, bot abuse, counterfeit/restricted products, review manipulation, payment abuse and seller misconduct.
+- Use risk signals and configurable review/hold actions with documented reason codes, least-privilege access, evidence handling, appeal and false-positive review.
+- Apply legally relevant sanctions/denied-party or product restrictions only through approved data sources and market-specific compliance policy; do not imply universal screening coverage.
+- Support seller/buyer risk history, chargeback/claim monitoring, rate/velocity limits and controlled escalation without exposing sensitive risk rules to unauthorized actors.
+
+### 45.4 B2B procurement and negotiated commerce
+- Define optional B2B buyer organization, verified business account, buyer staff/roles, purchasing approval limits and organization-level addresses/tax details.
+- Support RFQ creation, seller quote response, quote validity/expiry, revisions, acceptance, purchase orders and conversion to an order with an immutable accepted quote snapshot.
+- Support configured volume/tier pricing, MOQ, case packs, negotiated terms and market-approved invoice/credit terms; credit sales remain disabled until risk, legal and finance approval.
+- Keep B2B permissions and negotiated pricing isolated by buyer organization and seller, with audit trails and explicit visibility rules.
+
+### 45.5 Customer service and service-level operations
+- Define support case types, ownership, queues, priority, response/resolution targets, business calendars, escalation rules and reopen/close criteria.
+- Provide customer-visible case status plus private internal notes, safe attachment handling, linked order/listing/payment references and communication history.
+- Measure actual response/resolution performance and customer satisfaction only from recorded events; define exception and breach reporting.
+- Prevent support agents from changing money, identity verification or privileged account state without the separate permission and workflow required for that action.
+
+### 45.6 Bulk data and migration operations
+- Imports/exports must support schema mapping, dry-run preview, row-level validation, duplicate detection, permission/market checks, job progress, cancellation where safe and downloadable error reports.
+- Long-running jobs must be queued, resumable/retryable, idempotent and bounded by file/row/processing limits; protect against formula injection, malicious files and resource exhaustion.
+- Record who initiated each job, source, scope, result counts, rejected rows and audit reference; restrict exports containing personal or financial data and expire temporary files safely.
+- Provide controlled migration/seed procedures that distinguish synthetic demo data from real production data and prevent demo fixtures from entering live commerce.
+
+### 45.7 Configuration, release and feature governance
+- Provide environment separation for local, test, staging and production; production credentials/data must not be copied into lower environments without approved sanitization.
+- Use feature flags and market/provider kill switches for high-risk capabilities (checkout, payment methods, wallet, ads, AI provider, integrations and market activation).
+- Configuration changes require validation, version history, impact preview where practical, approval by appropriate roles, audit and safe rollback; secrets are managed separately and never returned to clients.
+- Define release gates, migration compatibility, deployment verification, rollback/roll-forward procedures and a change freeze/emergency change process.
+
+### 45.8 API and integration lifecycle governance
+- Establish API versioning, compatibility policy, deprecation notice, contract ownership and generated/documented schemas for internal and any future public APIs.
+- Manage integration credentials with scoped permissions, expiry/rotation/revocation, ownership, health checks and least-privilege OAuth scopes.
+- Track webhook delivery attempts, signatures, response codes, retry schedule, dead-letter state and controlled replay; replay must preserve idempotency and be permissioned/audited.
+- Maintain provider sandbox fixtures and contract tests; sandbox and live credentials, endpoints, data and reporting must remain separated.
+
+### 45.9 Reliability, disaster recovery and service objectives
+- Define service-level indicators/objectives for availability, latency, error rates, search freshness, checkout/payment completion and job backlog; thresholds must be chosen from actual capacity and business needs, not invented as achieved targets.
+- Set owner-approved recovery time and recovery point objectives, backup encryption/access, retention, restore verification and disaster-recovery runbooks.
+- Test failure modes for database/provider outage, queue backlog, search-index lag, object-storage failure, deployment regression and regional/network interruption; document degraded-mode behavior.
+- Provide capacity/load testing, resource limits, graceful shutdown, maintenance communication and incident roles/post-incident review.
+
+### 45.10 Data, event and analytics governance
+- Define a versioned event taxonomy with event owner, schema, source, timestamp semantics, consent/legal basis, deduplication and retention.
+- Separate operational records from analytics aggregates; document attribution windows and metric definitions so dashboard counts are reproducible.
+- Add data lineage and reconciliation for key metrics (orders, GMV, refunds, ad charges, seller earnings, payouts) against authoritative records.
+- Prevent analytics, logs and exports from leaking credentials, payment details, sensitive documents or unnecessary personal data.
+
+### 45.11 Seller lifecycle, quality and offboarding
+- Define seller service/quality measures, policy warnings, corrective-action plans, appeal windows and graduated restrictions with transparent reason codes.
+- Provide seller offboarding/closure workflow covering listing unpublishing, open orders/returns/disputes, outstanding settlements, staff access revocation, data export/retention and customer impact.
+- Preserve lawful financial/audit records while removing or anonymizing non-required personal data according to approved retention policy.
+
+### 45.12 Launch readiness and operational ownership
+- Each production capability must have a named operational owner, support/runbook, alert routing, dependency/provider contacts, cost/budget controls and rollback/disable procedure.
+- Define market pilot entry/exit criteria, seller/customer support readiness, monitoring period, incident escalation and evidence required to expand rollout.
+- A feature is not production-ready solely because its UI, API or build exists; readiness requires functional, security, operational, legal/provider and market-specific evidence.
+
+These requirements are additional planning coverage, not implementation status. Decisions involving legal obligations, money movement, provider selection, risk thresholds, service objectives or data retention require explicit owner/provider/market approval before activation.
