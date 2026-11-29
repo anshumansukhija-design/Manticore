@@ -538,3 +538,18 @@ SHOP-DISCOVERY-4 verification: final code head `70cb2bac3dbb1b84b42cf9fba9472936
 - Added a semantic main landmark around homepage sections in `src/app/page.tsx`; the shared layout no longer wraps all route children in a main landmark, avoiding nested main landmarks on existing routes.
 - Added visible focus styling, skip-link reveal-on-focus, 44px minimum targets for existing header/menu/mobile quick navigation, and header sizing adjustments for tablet and 320px layouts in `src/app/globals.css`. Existing reduced-motion rule retained.
 - Reviewed three code diffs; no new dependencies/routes or marketplace functionality added. CI run `46296288773` for final CSS head is queued/in progress. Browser, keyboard-only, screen-reader, contrast and full responsive acceptance remain unverified.
+
+
+## NAV-2 — storefront navigation registry and recursive category browser (2026-11-30)
+
+- Re-read the full frontend specification Sections 1–4 and navigation specification Sections A–R before planning.
+- Manifest authorization commits: e4dcf2867201fa76dead575fc9a9b124767cea29 (NAV-2 storefront registry/menu paths), c7b6d06a35de297274ecc54bc6a3814f1320d4dc (recursive category browser paths).
+- Added the shared storefront registry and implemented-only filter. Unimplemented Offers, Account, Orders, Cart, Help and Market selector entries are retained with implemented=false and do not render.
+- Updated header and footer to read supported navigation from the registry. Desktop shows Categories, All Shops, Brands and Sell on Manticore alongside search; mobile drawer exposes existing routes and bottom bar contains only Home, Categories and Search. Category chips are generated from the demo taxonomy fixture and scroll within the category row. No dead account/cart/order/seller/admin pages were introduced.
+- Recursive category review found parent-child relationships were discarded in page data. Updated the page-data helper to retain the already validated tree with iterative copying and kept the flat list for compatibility. Updated the category page for root-family selection, direct-child drill-down, URL selection, breadcrumb path, back-to-parent and category-filtered catalogue links. No fixed depth cap was added; existing local DB opt-in, loopback /manticore guard and 1,000-node operational budget remain.
+- CSS changes support the category row, mobile menu, three-item quick nav and category drill-down. Compact shop cards and fictional full address/location details were not changed.
+- Self-review performed by re-fetching final changed code from GitHub. Reviewed registry filter, valid existing destinations, unique stable IDs within the implemented surfaces, header/footer shared registry usage, no hardcoded category-family array, deep category path handling and visible demo disclosures.
+- Code commits in order: 61581b317d8dc64d282d98d0190b2e8aef969862, 0f065c9b96b541f46d9a4e9448f5efe57b854cf7, 4ec3b24600be7f0ec532205b2e309d33c0aad94b, 4ff49ce8a396b3c61822d7c69e9742eb9eac8ed9, 690ee7da64ce430699cf50c26384c62be5396058, 0926722da192edc771d945762258c3f1e48d679f, d3b71bff0838de849aedc0c505a15765d124ff21, 01838ee6d56fa0b0328bc171d25add38b2894534, 597c74c6209d5b8b0bbe1e4b3c6a54284630511e.
+- Latest code head at this entry: 597c74c6209d5b8b0bbe1e4b3c6a54284630511e. GitHub combined status and commit workflow lookup did not return a NAV-2 run/check result; CI remains unverified, not passed. Owner Codespaces visual/keyboard/screen-reader checks remain pending.
+- Separately checked A11Y-SHELL-1 run 46296288773; it passed all CI steps. This prior result is not NAV-2 verification.
+- No local browser, seed, production DB, payment, seller, admin or live marketplace workflow was run or claimed.
