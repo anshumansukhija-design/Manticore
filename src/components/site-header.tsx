@@ -95,7 +95,7 @@ export function SiteHeader({
           {categoryRoots.map((category) => (
             <Link
               className="category-family-chip"
-              href={"/products?category=" + encodeURIComponent(category.slug)}
+              href={"/categories?category=" + encodeURIComponent(category.slug)}
               key={category.slug}
             >
               {category.name}
