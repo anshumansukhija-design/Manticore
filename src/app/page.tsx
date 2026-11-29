@@ -13,7 +13,8 @@ export default async function HomePage() {
   }
   const visibleCategories = categoryData.tree.slice(0, 10);
   const visibleBrandCategories = demoCategories
-    .filter((category) => (brandCountsByCategory.get(category.slug)?.size ?? 0) > 0);
+    .filter((category) => (brandCountsByCategory.get(category.slug)?.size ?? 0) > 0)
+    .slice(0, 8);
   const visibleProducts = demoCategories
     .map((category) => publishedDemoListings.find((listing) => listing.categorySlug === category.slug && listing.stock > 0))
     .filter((listing): listing is (typeof publishedDemoListings)[number] => Boolean(listing))
