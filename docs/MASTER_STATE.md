@@ -5,9 +5,10 @@ Last updated: 2026-11-29
 ## Repository and current branch
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Branch: main.
-- Category browser PR #1 was merged at commit `d1121d64af6320b81c964d2221360bf3186728ff`.
-- The merged category page and header link are on main; confirm Codespaces has pulled the merge before expecting them locally.
-- The merged PR description said CI and browser visual checks were pending. A check-run query for the merge commit returned zero check runs during this update. Do not mark this category batch CI/browser verified without new evidence.
+- GitHub reports category browser PR #1 as merged at commit `d1121d64af6320b81c964d2221360bf3186728ff`.
+- Important reconciliation finding: current main is at `8c181e341666541e914bdedda119c0d1546ca08c`, but its tree does not contain `src/app/categories/page.tsx`; the current header still links Categories to `/#categories`, and the category-browser CSS is absent. The PR merge commit contains those changes, but they are not in the current main tree.
+- Do not tell the owner that pulling current main will show the category page. Reconcile the PR/main history or safely restore the approved files before proceeding.
+- The PR description said CI/browser checks were pending; the merge commit returned zero check runs in the latest query. Do not mark UX-3 verified without new evidence.
 - Earlier CI evidence remains: DEMO-1 run `46250986602`; UX-1 run `46251963051`; UX-2 run `46252128856`; all-category homepage run `46252224262`. Those runs cover their respective earlier code commits, not automatically the merged category browser.
 
 ## Durable product direction
@@ -20,8 +21,8 @@ The owner specifically requires repository documents to act as durable project m
 - `/products` supports demo catalogue search, filters, sorting and pagination; `/products/[slug]` shows published synthetic listing details.
 - Homepage shows all 30 synthetic categories plus selected demo products, shops and brands. It is not yet a dynamic production homepage builder.
 - `/shops` searches and paginates all 45 synthetic shops. Shop cards currently filter the catalogue; individual shop storefront profiles and a separate business directory are not implemented.
-- `/categories` was added in merged PR #1. It shows a sidebar of current demo categories and product-type tiles linking to filtered catalogue results. It currently uses symbolic marks, not the product imagery/layout polish in the owner's reference. Do not call the reference design visually completed.
-- Header Categories points to `/categories`; Shops points to `/shops`. The full customer menu and admin-configurable navigation system are not implemented.
+- Category browser implementation exists in PR #1's merge commit, but it is currently missing from the main branch tree. It uses symbolic marks rather than product imagery and needs further visual work; do not call it completed.
+- Current main header Categories still points to `/#categories`; Shops points to `/shops`. The full customer menu and admin-configurable navigation system are not implemented.
 
 ## Known limitations / unfinished requirements
 - Synthetic in-memory fixtures only; no production database or real marketplace records.
@@ -41,13 +42,17 @@ The owner specifically requires repository documents to act as durable project m
 
 ## Next work — documentation first, then one coherent UI batch
 1. Keep the menu/route contract in `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md` as the source of truth.
-2. Read the current manifest and inspect actual header, homepage, category page, shop directory and CSS before planning code.
-3. Prepare a small, exact-path, manifest-approved menu/navigation batch: functional destinations only, no dead/duplicated items, all categories and all shops accessible, responsive and keyboard usable, with honest demo disclosures.
-4. Improve category page imagery/layout against the supplied reference without fabricating product assets; use approved assets or clearly designed category illustrations until real catalogue media exists.
-5. Run self-review, lint, typecheck, production build and available route/browser checks; record actual results and update this state.
+2. Reconcile PR #1 with current main: inspect merge history, compare the exact approved category page/header/CSS and restore only missing intended changes without destructive operations.
+3. Confirm category route exists in current tree, header links to it, styles are present, and run CI before claiming the category page is available.
+4. Then prepare a small, exact-path, manifest-approved menu/navigation batch: functional destinations only, no dead/duplicated items, all categories and all shops accessible, responsive and keyboard usable, with honest demo disclosures.
+5. Improve category page imagery/layout against the supplied reference without fabricating product assets; use approved assets or clearly designed category illustrations until real catalogue media exists.
+6. Run self-review, lint, typecheck, production build and available route/browser checks; record actual results and update this state.
 
 ## Working rules
 - At most 1–3 code files per implementation batch; inspect and review the full diff.
 - Preserve local user changes; never use destructive reset/restore without inspecting and obtaining approval.
 - Never commit secrets or claim tests/browser checks passed without observed evidence.
 - Owner approval is required for credentials, paid services, live financial actions, legal/tax decisions, market activation and irreversible/high-risk actions.
+
+## Repository reconciliation note
+- The category PR is marked merged in GitHub, but its code is not present in the current main branch tree. This was discovered by checking the recursive current-main Git tree and fetching the current header. The source-of-truth status above is updated to reflect this mismatch.
