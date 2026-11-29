@@ -2,6 +2,7 @@ import Link from "next/link";
 import { RecentlyViewedTracker } from "@/components/recently-viewed-products";
 import { ProductCard } from "@/components/product-card";
 import { DemoVariantSelector } from "@/components/demo-variant-selector";
+import { DemoWishlistToggle } from "@/components/demo-wishlist";
 import { notFound } from "next/navigation";
 import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
 import { getRelatedDemoListings } from "@/lib/related-demo-listings";
@@ -77,6 +78,8 @@ export default async function DemoProductDetail({
             <h2 className="font-medium">Demo variants</h2>
             <DemoVariantSelector key={listing.slug} options={listing.variantOptions} />
           </div>
+
+          <DemoWishlistToggle product={{ slug: listing.slug, name: listing.name, shop: listing.shop, art: listing.art, symbol: listing.symbol }} />
 
           <div className="mt-6">
             <h2 className="font-medium">Generated category attributes</h2>
