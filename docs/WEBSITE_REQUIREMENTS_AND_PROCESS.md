@@ -1811,3 +1811,86 @@ The following ten notifications are required configurable entries. They remain u
 - Keep provider credentials and sender registrations isolated by environment and profile. Rotation or disablement of one provider must not corrupt other profiles. Provide an emergency global SMS stop and per-provider/per-market stop, with audited re-enable.
 - Acceptance tests must cover adding two distinct provider adapters, provider-specific field validation, simultaneous configured profiles, default and market routing, event routing, controlled switch, queued-message behavior, provider capability mismatch, primary rejection failover, ambiguous submission/no duplicate, cross-provider opt-out synchronization, provider outage, credential rotation, historical status/cost preservation and rollback of routing configuration.
 - The SMS system must remain operationally truthful when only one provider is currently implemented: show the provider architecture and planned adapters as planned/not available; never display a provider as selectable for production unless its adapter, credentials, market capability and launch checks are actually verified.
+
+## 55. Admin Content, Merchandising, Banners, Hero Sections, Pop-ups, Sliders and Advertising
+
+### 55.1 Content & Promotions Center
+
+- Provide a unified **Admin Content & Promotions Center** for managing visual/editorial content and promotional placements across the storefront without code changes.
+- The center must organize content by type and placement, with search/filtering, status, owner, market/locale, start/end time, last edited/published, version and performance summary.
+- Supported content types include banners, hero sections, promotional tiles, sliders/carousels, pop-ups/modals, announcement bars, landing/campaign pages, native/sponsored content, display-ad creatives and reusable content blocks.
+- Admins may create, edit, duplicate, preview, schedule, publish, pause, archive and version content according to permission. Provide draft, scheduled, published, paused, expired, archived, validation-error and unavailable states as appropriate.
+- Content must be data-driven and rendered through approved components and schema-defined settings. Do not permit arbitrary admin HTML, JavaScript, CSS, iframe, script tags or unsafe embed code. Any future rich-text editor must sanitize and allowlist supported formatting and links.
+- Provide desktop, tablet and mobile previews; locale/market preview; and authenticated preview links that expire and do not expose unpublished content publicly or to search engines.
+- Support draft/save, validation, approval where configured, publish, scheduled publication, automatic expiry, revision history, compare and rollback. Publication should be atomic so visitors do not see partially updated campaigns.
+- Keep content management separate from theme/design tokens, taxonomy, product catalogue, campaign finance and ad delivery, while allowing safe references to those entities.
+- All referenced products, categories, shops, brands, pages, campaign IDs and destinations must be validated against current status and access rules. Missing, suspended, deleted or unpublished targets must be handled with a defined fallback and surfaced to administrators.
+
+### 55.2 Banner and Hero Section Manager
+
+- Admin can create multiple banners and hero sections and assign each to an explicit placement, page, market, locale, audience and schedule.
+- Banner fields may include internal name, content title, subtitle/body, image/media asset, accessible alt text, optional CTA label and validated destination, background/foreground design token, layout, priority, campaign reference and active period.
+- Hero sections may support a single hero or a coordinated multi-slide hero, with responsive image/video rules where supported, content alignment, overlay/contrast settings, text and CTA, and fallback presentation.
+- Support separate desktop and mobile media crops/asset variants with validated dimensions, file type, size, compression and storage policy. Preserve aspect ratio and use responsive image delivery; do not stretch low-quality assets or load unnecessarily large media on mobile.
+- Require meaningful alt text for informative images; mark decorative images appropriately. Text must remain real accessible text, not baked into an image. Validate contrast, keyboard-accessible CTAs, focus behavior and mobile text overlap.
+- Allow placement such as homepage hero, category top banner, product/category campaign, shop page banner, search promotion, landing page and approved promotional strip. Placement inventory is explicit and configurable, not a hardcoded assumption that every page has a hero.
+- Admin can reorder items and set placement-specific priority. Define tie-breaking and fallback behavior; do not silently show conflicting campaigns in the same exclusive slot.
+- Support effective dates/time zone, market/country, language/locale, device class, page/category/shop targeting and approved audience rules. Audience targeting must be privacy-reviewed and based only on authorized data; no sensitive-trait targeting.
+- When a banner or hero expires, is paused, has a broken target or references unavailable content, remove it from public rendering and use the approved fallback/empty state. Record the reason in admin diagnostics.
+
+### 55.3 Slider and Carousel Manager
+
+- Admin can configure a slider/carousel as a collection of ordered, individually managed slides. Each slide may have its own image/media, title, text, CTA, destination, accessibility text, market/locale and schedule.
+- Support manual ordering and approved automatic selection rules; define whether slide order is fixed, randomized or rule-based. Do not change ordering unpredictably without the configured rule.
+- Configure autoplay only when appropriate, with duration, pause-on-hover/focus, pause when off-screen, and reduced-motion behavior. Autoplay must not prevent users from reading or interacting; provide pause/stop controls and honor prefers-reduced-motion.
+- Provide accessible previous/next controls, keyboard operation, visible focus, slide position/status announcements, touch/swipe support without blocking page scrolling, and sensible static/mobile fallback.
+- Do not assume every carousel is a hero carousel. Each carousel has an approved placement, layout, content source and maximum visible/inventory rule.
+- Validate empty, one-slide, many-slide, expired-slide, failed-image and mixed schedule cases. Hide or degrade gracefully when no eligible slide remains.
+- Track impressions and CTA clicks only under the approved analytics/consent policy; avoid counting repeated auto-rotation as unlimited meaningful engagement.
+
+### 55.4 Pop-up, Modal and Overlay Manager
+
+- Admin can create and manage promotional pop-ups, announcements, newsletter prompts, coupon messages, campaign overlays and other approved modal/overlay types using safe, predefined templates.
+- Configure trigger rules such as page/placement, delay, scroll threshold, exit-intent only where supported and appropriate, campaign/market/locale, device class and audience eligibility. Do not use deceptive, obstructive or inaccessible triggers.
+- Configure frequency caps and suppression rules by visitor/account and campaign, including once per session, once per defined period, dismissal cooldown, conversion suppression and campaign-level maximum exposure. Store only necessary preference identifiers and respect consent/privacy settings.
+- Define priority and conflict resolution so multiple pop-ups do not stack or repeatedly interrupt the same visitor. Provide a global emergency pause and per-campaign pause.
+- Pop-ups must have accessible dialog semantics, focus management, keyboard Escape behavior where appropriate, focus return, clear close/dismiss controls, readable content and responsive layout. Never trap users in an overlay or make dismissal intentionally difficult.
+- Support safe CTA destinations, expiry, preview, schedule and conversion goal. Do not show a signup, coupon or reward claim unless the underlying workflow exists and terms are accurate.
+- Test first-visit, returning visitor, logged-in/out, dismissed, converted, expired, consent-denied, mobile, keyboard and screen-reader scenarios.
+
+### 55.5 Native Ads, Sponsored Content and Display Ads
+
+- Distinguish **native advertising** (sponsored content that follows the surrounding content format) from **display advertising** (graphic/image/HTML5 creatives in defined ad slots). They share campaign governance but have different rendering, labeling and creative requirements.
+- Admin Advertising Manager must support campaign/ad records, advertiser or seller account, approved creative, destination, placement/slot, campaign objective, targeting rules, start/end, budget/spend cap, bid/pricing model where applicable, approval/moderation status, reporting and billing references when the billing subsystem exists.
+- Native placements may include sponsored product/shop cards, sponsored search/category results, sponsored editorial tiles, promoted collection/brand content and sponsored homepage sections. Native ads must be clearly and consistently labeled “Sponsored” or another approved equivalent adjacent to the creative; visual similarity must not conceal paid status.
+- Display placements may include approved responsive banner slots and creative formats on homepage, category/search, product, shop and campaign pages. Define supported sizes/aspect ratios, responsive behavior, file limits, animation restrictions, click destination validation and fallback creative.
+- Define an explicit placement registry with placement ID, location/page type, eligible creative type, dimensions/aspect rules, inventory/slot count, market availability, allowed targeting, floor/price model if applicable, viewability rules and fallback behavior. Admin can enable/disable a placement and preview it on relevant page templates.
+- Allow approved direct-sold campaigns and, only after a separate integration and policy decision, external ad-network serving. Do not assume Google AdSense, Google Ad Manager or any other network is connected or authorized by adding a settings field.
+- Any external ad-network integration requires provider-specific setup, privacy/consent review, domain/account verification, policy compliance, secret/key handling, ad quality controls and launch approval. Provider code must be isolated behind a documented adapter; ad network scripts must not be injected as arbitrary admin content.
+- Admin can moderate creatives and destinations, reject misleading/prohibited ads, manage advertiser/seller eligibility, pause campaigns, inspect complaints and prevent malicious redirects, malware, phishing, deceptive claims or policy-restricted content.
+- Paid placement must not secretly alter organic ranking. Sponsored inventory and organic relevance remain distinguishable, with ranking/bidding rules documented and auditable.
+- Impression, viewability, click and conversion definitions must be precise, deduplicated and resistant to bot/invalid traffic. Do not count mere carousel autoplay or repeated refresh as unlimited billable impressions. Respect analytics consent, privacy requirements and data minimization.
+- Budget pacing, spend limits, frequency caps, campaign status, billing and advertiser charges require an authoritative ads/finance subsystem. Never display estimated or unverified values as actual spend, invoice, conversion or payout.
+- If ad serving, seller billing, attribution or network integration is not implemented, show those functions as planned/unavailable rather than a functional toggle or fake dashboard.
+
+### 55.6 Targeting, scheduling and precedence
+
+- Common campaign/content rules should support start/end time, timezone, market/country, locale, page/placement, device class and permitted audience segments, with explicit precedence and conflict resolution.
+- Use server-authoritative time and market configuration; store effective timestamps consistently and display the configured timezone clearly to administrators.
+- Define priority, exclusivity, rotation and fallback at the placement level. A campaign cannot override a higher-priority legal notice, safety alert, mandatory navigation or critical system message.
+- Avoid targeting based on sensitive personal data or inferred sensitive traits. Personalization must be purpose-limited, transparent where required, consent-aware and governed by the platform privacy policy.
+- Content and ads must not appear in unsupported markets, restricted product categories or contexts where policy/legal rules prohibit them.
+- A schedule change or campaign pause must propagate reliably to cached pages and edge/CDN delivery; provide invalidation/reconciliation and visible publication health.
+
+### 55.7 Analytics and administration
+
+- Provide campaign/content reporting appropriate to the subsystem: eligible impressions, viewable impressions where defined, clicks, CTR, conversions only when a real conversion event is available, placement, market, locale, device class and time range.
+- Distinguish organic content performance from paid advertising and distinguish raw events from deduplicated/validated metrics. Document attribution windows and avoid claiming causal sales attribution without an approved methodology.
+- Admin list and detail views should expose status, placement, targeting, schedule, approval, version, recent errors, delivery/render health and performance; provide safe export only with appropriate permission and privacy controls.
+- Record who created, edited, approved, published, paused, scheduled or rolled back each content/campaign item, with timestamp, version and sanitized change summary. Apply role/action permissions server-side.
+- Support audit, draft preview, approval workflow, bulk operations with confirmation, safe duplicate/copy, archive and rollback. High-impact campaigns and paid ad changes may require separate approval permissions.
+- Protect against XSS, unsafe URL schemes, open redirects, unauthorized media access, malicious uploads, click fraud, impression inflation, unauthorized targeting, cross-tenant data leakage and secret exposure. Validate and sanitize all admin input and external callbacks.
+- Apply accessibility, responsive, performance, caching, localization, RTL and SEO rules. Promotional content must not create duplicate canonical pages or index private preview routes.
+- Acceptance tests must cover every content type; create/edit/preview/schedule/publish/pause/expire/rollback; role restrictions; invalid and deleted destinations; market/locale/device eligibility; conflict/fallback; mobile/keyboard/screen-reader behavior; reduced motion; popup frequency/dismissal; ad labeling; impression/click deduplication; consent; cache invalidation; and audit history.
+- These are product requirements only. They do not mean banner/hero/popup/carousel/ad management, ad serving, ad network integrations, analytics, campaign billing or any related Admin UI has been implemented or is production-ready.
+
