@@ -84,3 +84,11 @@ Requirements Section 41 was added to `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`,
 
 
 Section 42 now provides a baseline transition actor matrix for order/payment-related workflows, including customer requests vs accepted cancellation, verified payment confirmation, seller fulfillment, carrier/support delivery evidence, return/refund roles, finance payout actions and restricted admin exception handling. Partial outcomes remain line/fulfillment-group based.
+
+
+## Wallet feature added to target scope — 2026-11-29
+
+Owner requested a wallet feature. Section 43 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` now specifies customer wallet, seller earnings/payout wallet, promotional-credit separation, immutable double-entry ledger, funding and wallet checkout, tender-aware refunds, seller payouts, finance reconciliation, admin controls, idempotency, access control and market-specific legal/provider gates.
+
+Status: **planned/documented, not implemented**. No wallet UI, database schema, API, payment integration or live-money capability is claimed. No application code or dependencies changed in this documentation batch.
+
