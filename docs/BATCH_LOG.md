@@ -471,3 +471,13 @@ Self-review: documentation changes do not implement the listed features. No appl
 - CI run `46292255872` passed the complete workflow for commit `33a700c6315ae63dad115d982d14487961fccb39`: Compose validation, install, lint, model tests, MongoDB integration, type-check, production build and container teardown.
 - Documentation commits: traceability `6ff2ea949e9defc5dbd75a5c6130fc7dcecec0d2`; master state `6368a1f8e237f014ddd85382c3fd4218d2edcf91`. Manifest completion status to be reconciled in the closure commit.
 - CAT-01 remains partial; CAT-02 remains not implemented. Public `/categories` remains synthetic pending a safe publication/seed path.
+
+
+## DB-4A — guarded local synthetic category seed (2026-11-29)
+
+- Manifest authorization: `14adb5b845409b88e18df8ca854d11f3691ffe60`.
+- Code commits: seed command `edb20e9eb08b8337e8e801b3035588e2fa720b4d`; guard/fixture tests `eaa953e1521e9795c169e01e447d9be0b63244ce`; package scripts `c10f0ee2abf75076a0df982e5317f234cea83436`.
+- The command upserts the 30 existing synthetic demo categories by slug. It requires `--confirm-demo-seed` and restricts the URI to `mongodb://`, loopback and exact `/manticore` before loading DB modules. It never deletes unrelated categories.
+- Self-review: fixture slugs are checked for uniqueness/format; ordering is deterministic; tests cover missing confirmation, missing URI, remote host, wrong database, SRV and accepted loopback target. Only two new script/test files and `package.json` changed in the code batch; no route or production data path changed.
+- CI run for package-script commit is still pending at this note; final status must be checked before marking the manifest paths complete.
+- CAT-01 remains partial. This local seed does not complete taxonomy governance or replace the synthetic public page.
