@@ -92,3 +92,18 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2, 10–17.
 - [ ] AI output uses strict schema/allowlist; reject arbitrary query fields/SQL and validate all IDs/attributes.
 - [ ] Retention, export, account deletion/anonymization and consent propagation are documented by market.
 - [ ] Audit privileged policy changes and finance/ads corrections; redact sensitive payloads.
+
+
+## Wallet and financial integrity security — 2026-11-29
+
+- [ ] Wallet balances cannot be set directly by client, seller or generic admin form; derive from posted ledger or reconciled materialized balance.
+- [ ] Every money movement is append-only, balanced, immutable and linked to actor, reason, currency, idempotency key and source reference.
+- [ ] Verify funding/payout/refund provider signatures and reconcile provider status; never credit from redirect/client claims.
+- [ ] Enforce atomic sufficient-balance debit/reservation, concurrency controls, replay protection and duplicate/out-of-order event handling.
+- [ ] Enforce customer ownership, seller scope, finance/admin RBAC, step-up authentication for sensitive actions and dual approval for configured high-risk adjustments.
+- [ ] Separate cash-funded/withdrawable balances from promotional/non-cash credits; enforce eligibility, expiry, transfer and refund rules.
+- [ ] Protect payout destination details; mask, encrypt and verify changes; apply payout holds and fraud/velocity/amount limits.
+- [ ] Reconcile wallet liability, gateway collections, refunds, seller payable and payouts; alert on imbalance/unmatched events.
+- [ ] No raw card PAN/CVV or bank credentials stored; use provider tokens/hosted payment collection.
+- [ ] Legal, tax, accounting, licensing and provider approval completed for each market before enabling wallet funding, transfers or withdrawal.
+
