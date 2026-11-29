@@ -1,0 +1,510 @@
+# Beginner's Master Build Roadmap: Multi-Vendor AI Marketplace
+
+This is the working guide for building the marketplace in small, checked steps. Use it as the source of truth. Do not ask ChatGPT to generate the whole website in one answer.
+
+## 0. What we are building
+
+A multi-vendor marketplace with customer, seller, admin and (later) delivery workflows. Sellers publish products and shop listings. Customers search products and shops, filter/sort, view listings, contact shops or order. AI translates natural-language product requests into validated search filters and searches real database records. AI must never invent products, shops, prices, stock, reviews, delivery estimates or locations.
+
+**No OCR and no text-to-speech.** AI search understands typed customer requests and searches structured product/listing data. Product photos are for display; do not add image OCR or speech features unless the owner explicitly changes the requirement.
+
+## 1. Beginner rules
+
+1. Build one stage at a time in the order below.
+2. ChatGPT must first inspect the current `PROJECT_MANIFEST.md` and `MASTER_STATE.md` before generating code.
+3. Never generate a file unless its exact path is in the approved manifest. If a required file is missing, propose a manifest change first.
+4. Generate only 1–3 files per batch (or fewer for complex files). Provide complete file contents, not fragments or `...`.
+5. Do not silently replace or delete existing code. Explain the change and preserve working behavior.
+6. Every batch must include: file paths, purpose, full code, commands to run, expected result, tests, known limitations and state update.
+7. If code depends on a file not yet created, stop and list the dependency instead of inventing a stub unless the manifest explicitly allows a stub.
+8. Do not claim a command or test passed unless the user ran it and supplied the result, or a tool actually ran it.
+9. Store secrets only in local environment variables / hosting secrets. Never commit `.env` files.
+10. Keep a Git commit or backup after each successful milestone.
+
+## 2. Recommended stack
+
+- Next.js App Router + TypeScript
+- Tailwind CSS
+- MongoDB Atlas with Mongoose (use one database access approach consistently)
+- Zod for input validation
+- Auth.js or another selected authentication provider (decide and document before implementing auth)
+- Cloud object storage for product images (do not store large image files directly in MongoDB)
+- Payment provider selected after business country, registration and payment needs are confirmed
+- Vitest or Jest for unit tests; Playwright for key browser flows
+- Modular monolith first; do not split into microservices at the beginning
+
+ChatGPT must check current official documentation when choosing versions or setting up providers. Pin package versions in the project and avoid mixing incompatible versions.
+
+## 3. Root folder structure (target, created gradually)
+
+```text
+my-marketplace/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── docs/
+│   ├── PROJECT_SPEC.md
+│   ├── PROJECT_MANIFEST.md
+│   ├── MASTER_STATE.md
+│   ├── ARCHITECTURE.md
+│   ├── ARCHITECTURE_DECISIONS.md
+│   ├── DATA_MODEL.md
+│   ├── API_CONTRACTS.md
+│   ├── AI_SEARCH_SPEC.md
+│   ├── SECURITY_CHECKLIST.md
+│   ├── QA_CHECKLIST.md
+│   ├── DEPENDENCY_MAP.md
+│   ├── BATCH_LOG.md
+│   └── RELEASE_CHECKLIST.md
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── brand/
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── features/
+│   ├── lib/
+│   ├── server/
+│   ├── models/
+│   ├── schemas/
+│   ├── types/
+│   ├── config/
+│   └── jobs/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── e2e/
+│   ├── fixtures/
+│   └── helpers/
+├── .env.example
+├── .gitignore
+├── eslint.config.mjs (or the exact file created by the chosen Next.js version)
+├── next.config.ts (or the exact file created by the chosen Next.js version)
+├── package.json
+├── package-lock.json
+├── postcss.config.mjs
+├── tsconfig.json
+└── README.md
+```
+
+**Important:** Next.js setup can generate some root files automatically. Do not recreate or rename them blindly. The actual installed project and manifest determine the exact filenames.
+
+## 4. App routes (target structure)
+
+```text
+src/app/
+├── (storefront)/
+│   ├── page.tsx                         # home
+│   ├── search/page.tsx                  # product search results
+│   ├── products/[slug]/page.tsx         # product details
+│   ├── shops/[slug]/page.tsx            # shop storefront
+│   ├── categories/[slug]/page.tsx
+│   ├── cart/page.tsx
+│   └── checkout/page.tsx
+├── (account)/
+│   ├── account/page.tsx
+│   ├── account/profile/page.tsx
+│   ├── account/orders/page.tsx
+│   ├── account/orders/[orderId]/page.tsx
+│   └── account/wishlist/page.tsx
+├── (auth)/
+│   ├── login/page.tsx
+│   ├── register/page.tsx
+│   └── forgot-password/page.tsx
+├── seller/
+│   ├── page.tsx
+│   ├── products/page.tsx
+│   ├── products/new/page.tsx
+│   ├── products/[productId]/page.tsx
+│   ├── inventory/page.tsx
+│   ├── orders/page.tsx
+│   ├── shop/page.tsx
+│   └── settings/page.tsx
+├── admin/
+│   ├── page.tsx
+│   ├── sellers/page.tsx
+│   ├── products/page.tsx
+│   ├── orders/page.tsx
+│   ├── categories/page.tsx
+│   ├── reports/page.tsx
+│   └── settings/page.tsx
+├── delivery/                             # later, if marketplace operates delivery
+│   ├── page.tsx
+│   └── deliveries/page.tsx
+├── api/                                  # route handlers added by feature, not all at once
+├── layout.tsx
+├── globals.css
+├── not-found.tsx
+└── error.tsx
+```
+
+Routes are created only when their supporting feature is ready. Do not create empty pages for every future route in the first batch.
+
+## 5. Feature modules (target folders)
+
+Use this consistent pattern where it fits: `components/`, `schemas/`, `services/`, `repositories/`, `types/`, `tests/`. Avoid empty folders and avoid creating a separate file for every tiny function.
+
+```text
+src/features/
+├── home/
+├── search/
+├── products/
+├── categories/
+├── brands/
+├── shops/
+├── sellers/
+├── customers/
+├── auth/
+├── access-control/
+├── media/
+├── pricing/
+├── inventory/
+├── cart/
+├── checkout/
+├── orders/
+├── payments/
+├── shipping/
+├── returns/
+├── reviews/
+├── wishlist/
+├── promotions/
+├── notifications/
+├── support/
+├── moderation/
+├── admin/
+├── commissions/
+├── payouts/
+├── analytics/
+├── ai-search/
+└── localization/
+```
+
+## 6. Server foundation (target folders)
+
+```text
+src/server/
+├── database/
+│   ├── connection.ts
+│   └── indexes.ts
+├── auth/
+├── permissions/
+├── validation/
+├── errors/
+├── logging/
+├── rate-limit/
+├── security/
+├── transactions/
+├── storage/
+├── email/
+├── payments/
+├── search/
+└── jobs/
+```
+
+## 7. Shared frontend and utilities
+
+```text
+src/components/
+├── ui/                 # buttons, inputs, dialogs, tables, badges
+├── layout/             # header, footer, navigation
+├── forms/
+├── product/
+├── shop/
+├── search/
+└── feedback/           # loading, empty, error, success states
+
+src/lib/
+├── format/
+├── constants/
+├── utilities/
+└── client/
+
+src/schemas/            # shared Zod schemas only when genuinely shared
+src/types/              # shared TypeScript types only when genuinely shared
+src/config/             # validated public configuration
+src/models/             # database models, if this approach is chosen
+src/jobs/               # background job entry points, added later
+```
+
+## 8. Build stages and exact initial file batches
+
+The following is the order. The manifest should expand each stage into exact files and dependencies before code generation.
+
+### Stage 0 — Project control documents
+Create:
+- `docs/PROJECT_SPEC.md`
+- `docs/PROJECT_MANIFEST.md`
+- `docs/MASTER_STATE.md`
+- `docs/ARCHITECTURE.md`
+- `docs/ARCHITECTURE_DECISIONS.md`
+- `docs/DEPENDENCY_MAP.md`
+- `docs/BATCH_LOG.md`
+- `README.md`
+
+Purpose: record requirements, file paths, dependencies, decisions and current progress.
+
+### Stage 1 — App setup and visual foundation
+- Next.js generated root files
+- `src/app/layout.tsx`
+- `src/app/globals.css`
+- `src/app/(storefront)/page.tsx`
+- `src/components/layout/site-header.tsx`
+- `src/components/layout/site-footer.tsx`
+- `src/components/ui/button.tsx` (or use a selected UI library consistently)
+- `src/config/site.ts`
+
+Deliverable: responsive homepage with static demo content; no database yet.
+
+### Stage 2 — Database and server foundation
+- `.env.example`
+- `src/server/database/connection.ts`
+- `src/server/errors/app-error.ts`
+- `src/server/logging/logger.ts`
+- `src/server/validation/parse.ts`
+- `src/server/security/` foundations
+- database connection and smoke test
+
+Deliverable: app can connect safely to development database.
+
+### Stage 3 — Product catalogue and categories
+- product and category schemas/models
+- product/category repositories
+- product/category services
+- seed script with clearly marked demo records
+- product listing and product detail pages
+
+Deliverable: products stored in DB and displayed from DB.
+
+### Stage 4 — Shop and seller onboarding
+- seller/shop models and schemas
+- seller registration and shop profile
+- seller verification status
+- admin approval workflow
+- seller ownership checks
+
+Deliverable: approved seller can create a shop.
+
+### Stage 5 — Seller listing and inventory
+- seller product/listing form
+- image upload through safe storage adapter
+- listing price and availability
+- inventory quantity and stock movement history
+- seller dashboard pages
+
+Deliverable: seller can manage their own listings and stock.
+
+### Stage 6 — Search, filters and sorting
+- search query schema
+- database search repository/service
+- filter and sort allowlists
+- pagination
+- search results UI
+- shop search
+
+Deliverable: reliable non-AI search over real records.
+
+### Stage 7 — AI search
+- `docs/AI_SEARCH_SPEC.md`
+- AI provider adapter interface
+- query parser prompt/schema
+- output validation and normalization
+- search service that executes only validated filters
+- fallback to normal search
+- tests for hallucinations, malformed output and prompt injection
+
+Deliverable: AI translates customer intent into filters; database supplies results.
+
+### Stage 8 — Customer accounts and cart
+- authentication setup and policies
+- customer profile
+- wishlist
+- cart repository/service/UI
+- cart validation against current listing and stock
+
+Deliverable: customer can sign in and manage a cart.
+
+### Stage 9 — Checkout, orders and payments
+- address and shipping selection
+- order schema and immutable order-item snapshots
+- inventory reservation / release rules
+- payment provider adapter
+- signed webhook verification and idempotency
+- order status transitions
+- refund workflow
+
+Deliverable: tested order/payment flow in provider sandbox.
+
+### Stage 10 — Admin marketplace controls
+- seller/product/order moderation
+- category/brand management
+- commission configuration
+- reports and audit logs
+
+Deliverable: admin can manage marketplace safely.
+
+### Stage 11 — Shipping, returns, support and notifications
+- shipping methods and tracking
+- cancellation/return/refund rules
+- email/in-app notifications
+- support tickets and dispute records
+
+Deliverable: essential post-purchase operations.
+
+### Stage 12 — Hardening and launch
+- unit/integration/e2e tests
+- accessibility and mobile review
+- security and permission review
+- performance and database indexes
+- backups and restore test
+- monitoring, logs and alerting
+- privacy/legal/business review
+- staged deployment and pilot sellers
+
+Deliverable: limited pilot launch. International expansion requires separate currency, tax, shipping, seller verification and legal review.
+
+## 9. Copy-paste prompt: initialize project control files
+
+Use this prompt first in a new ChatGPT conversation. Attach or paste this guide and any existing project files.
+
+```text
+You are my careful technical project planner. I am a beginner and cannot independently design software architecture.
+
+We are building a robust multi-vendor marketplace with customer, seller and admin areas. AI must understand typed product requests and search real database products/shops. AI must never invent products, shops, prices, stock, ratings, reviews or availability. No OCR and no text-to-speech.
+
+Read all attached project documents before answering. Do not write application code yet.
+
+Your task:
+1. Identify the current stack and any conflicting decisions.
+2. Create/ revise PROJECT_SPEC.md, PROJECT_MANIFEST.md, MASTER_STATE.md, ARCHITECTURE.md, ARCHITECTURE_DECISIONS.md and DEPENDENCY_MAP.md.
+3. The manifest must list every planned file with exact path, purpose, stage, dependencies, owner/module, and status (planned/not started/in progress/complete/verified).
+4. Split the build into small stages and batches of at most 1–3 files.
+5. Do not claim that files exist unless they are present in the supplied project or have been created by an available file tool.
+6. Identify missing decisions; make safe defaults only when appropriate and record them.
+7. Return a beginner-friendly summary and the complete updated control documents.
+
+Do not generate code until I approve the manifest.
+```
+
+## 10. Copy-paste prompt: generate one code batch
+
+```text
+Act as a senior engineer and a patient teacher. Follow my project documents as the source of truth.
+
+Before generating code:
+1. Read PROJECT_SPEC.md, PROJECT_MANIFEST.md, MASTER_STATE.md, ARCHITECTURE.md and DEPENDENCY_MAP.md.
+2. Confirm the exact next batch and its dependencies.
+3. Check that every requested path exists in the manifest and is marked ready.
+4. If context or a required file is missing, stop and ask me to provide it. Do not guess.
+
+Generate ONLY these manifest-approved files: [PASTE EXACT PATHS]
+
+Requirements:
+- Provide the complete contents of each file, with its exact path as a heading.
+- No omitted sections, pseudocode, TODOs, ellipses or fake implementations unless explicitly approved in the manifest.
+- Use the project's installed package versions and conventions.
+- Keep TypeScript strict; validate external/user input; handle errors; enforce authorization server-side.
+- Never put secrets in source code.
+- Do not add unrelated files or dependencies.
+- Keep imports consistent with files already present.
+
+After code, provide:
+A. file-by-file purpose
+B. exact copy/paste location
+C. commands to run
+D. expected successful output
+E. tests and acceptance criteria
+F. known limitations or dependencies
+G. updated MASTER_STATE.md and BATCH_LOG.md text
+
+Do not say the code works unless it has actually been run. Wait for my test results before generating the next batch.
+```
+
+## 11. Copy-paste prompt: audit a batch before using it
+
+```text
+Audit the following generated code against my PROJECT_SPEC.md, PROJECT_MANIFEST.md, architecture and existing files.
+
+Do not rewrite everything automatically. First report:
+1. Missing files or missing required exports
+2. Wrong paths, imports, naming or dependency order
+3. TypeScript errors likely to occur
+4. Security issues (authorization, validation, secrets, injection, unsafe uploads)
+5. Data consistency problems
+6. Incomplete error/loading/empty states
+7. Tests missing for the feature
+8. Any feature that was added without approval
+
+Then provide only the necessary corrected complete files, one at a time or in a batch of max 3. Explain exactly what changed. Do not claim tests passed unless run.
+```
+
+## 12. Copy-paste prompt: debug an error
+
+```text
+We are debugging the current project. Do not guess and do not replace unrelated code.
+
+First ask for or inspect:
+- exact error message and full stack trace
+- relevant file(s)
+- package.json and installed version if dependency-related
+- command I ran
+
+Find the root cause. Explain it in beginner-friendly language. Give the smallest safe fix with exact file path and complete corrected file. Then give the command to retest and what success should look like. Update MASTER_STATE.md only after the fix is verified.
+```
+
+## 13. Copy-paste prompt: continue in a new chat
+
+```text
+Continue my marketplace project from the attached/current PROJECT_SPEC.md, PROJECT_MANIFEST.md, MASTER_STATE.md, ARCHITECTURE.md, DEPENDENCY_MAP.md and BATCH_LOG.md.
+
+Do not restart, redesign or regenerate completed files. First summarize:
+- current verified milestone
+- last completed batch
+- next manifest-approved batch
+- missing information or files
+
+Then proceed with the next batch only, using the batch-generation rules. If the control files disagree, stop and identify the conflict before coding.
+```
+
+## 14. Copy-paste prompt: update the manifest after a change
+
+```text
+Update PROJECT_MANIFEST.md, MASTER_STATE.md, DEPENDENCY_MAP.md and BATCH_LOG.md to reflect the change below.
+
+Change: [DESCRIBE WHAT CHANGED]
+Verification performed: [PASTE COMMANDS AND ACTUAL RESULTS]
+
+Do not mark a file complete or verified without evidence. Preserve prior history. List any newly required files, changed dependencies, migration needs, risks and the next approved batch. Return complete updated control files.
+```
+
+## 15. Critical marketplace acceptance tests
+
+Do not mark the relevant feature verified until these are tested:
+
+- Seller A cannot read or modify Seller B's private products, listings, orders or shop settings.
+- Customer A cannot view Customer B's private orders or profile.
+- Unapproved shops/listings do not appear in public search.
+- AI output is schema-validated and restricted to allowed filters.
+- AI cannot directly create a product, price, stock value or order.
+- Empty, malformed or unavailable AI response falls back to normal search or a helpful error.
+- Search results come from the database and reflect current listing status.
+- Concurrent checkout cannot oversell stock.
+- Failed/expired payment releases reserved inventory according to documented rules.
+- Duplicate payment webhook does not duplicate order payment or seller payout.
+- Order item price/name/variant is snapshotted at purchase time.
+- Secrets are not exposed to browser code or committed to Git.
+- Rate limits and validation apply to sensitive endpoints.
+- Critical customer/seller/admin actions are audit logged.
+
+## 16. What to do first
+
+1. Save this guide as `docs/BUILD_ROADMAP_AND_PROMPTS.md` inside your repository.
+2. Create the project with the official Next.js starter (do not manually create all framework files).
+3. Start a Git repository and make the first commit.
+4. Use the “initialize project control files” prompt.
+5. Review and approve the manifest.
+6. Use the “generate one code batch” prompt for Stage 1.
+7. Run the commands and send the actual errors/results to ChatGPT.
+8. Continue only after the current batch is verified.
+
+This guide is a target roadmap, not a guarantee that every future file or feature can be completed without testing. The manifest should be refined as real implementation decisions are made.
