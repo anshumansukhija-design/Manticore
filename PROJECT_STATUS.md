@@ -6,44 +6,56 @@ Last reviewed: 2026-11-29
 - Product: Manticore — AI-powered multi-vendor marketplace
 - Tagline: One Marketplace. Endless Possibilities.
 - Repository: https://github.com/anshumansukhija-design/Manticore
-- Branch: main
+- Default branch: main
 
-## Current repository evidence
-- Next.js App Router, TypeScript and Tailwind CSS v4 foundation.
-- Homepage, shared header/footer and product card.
-- Synthetic catalogue: 720 records (600 published, 60 draft, 60 suspended), 30 categories, 45 fictional shops, 30 fictional sellers and 24 demo brands.
-- `/products` supports URL-based search, category/shop/brand/stock/condition/price filters, sorting, pagination and empty state.
-- `/products/[slug]` displays published synthetic listing details; non-public listing slugs return not-found.
-- Four homepage demo products are selected from published records with positive synthetic stock.
-- `package-lock.json` is committed.
-- DEMO-1 code CI passed install, lint, typecheck and build: [run 46250986602](https://github.com/anshumansukhija-design/Manticore/actions/runs/46250986602), code commit `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.
-- Assistant has not performed browser testing in the user's Codespace.
+## Current main snapshot
+- Main head observed during repository audit: 045c4a36b92d67edf7bf434aede762377467e52d.
+- Current tracked storefront routes: /, /products, /products/[slug], and /shops.
+- /categories is absent from main at this snapshot. PR #1 is open, not merged; its earlier category-browser code is being reconciled in branch audit-current-focus-2026-11-29.
+- Main header Categories link still points to the homepage category anchor until the focused branch is merged.
+- Main footer still contains links to unavailable seller/help/contact/shipping/privacy/terms pages; the focused branch removes those dead destinations.
 
-## Product direction
-Read `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. Manticore is a functional, international-ready multi-vendor marketplace, not a decorative site. The homepage is the primary discovery experience. Avoid redundant top-level Discover/Products pages. Complete product and approved shop discovery must be supported by search/directories. Admin is intended to control the full marketplace through secure, auditable configuration and operations.
+## Synthetic demo functionality
+- Deterministic fixture: 720 listings (600 published, 60 draft, 60 suspended), 30 categories, 45 fictional shops, 30 synthetic sellers, 24 demo brands.
+- /products: URL-based query, category/shop/brand/stock/condition/price filters, sorting, pagination and empty state.
+- /products/[slug]: published synthetic listing detail; drafts/suspended listings are excluded.
+- /shops: searchable/paginated synthetic shop directory; shop cards lead to filtered catalogue results, not real shop profiles.
+- Homepage displays all 30 synthetic categories and selected demo products/shops/brands.
+- All demo data is labeled and cannot be purchased.
 
-## Implemented demo functionality
-- Deterministic synthetic catalogue generation and integrity checks.
-- Public catalogue search and filters: query, category, shop, brand, stock, condition, price range.
-- Sort: default, price ascending/descending, name, newest demo records.
-- Pagination: 24 results per page, URL query state and preserved filters.
-- Product detail display: generated attributes, variant display values, shop/brand/category filter links and synthetic stock labels.
-- Draft/suspended fixtures are excluded from public search and detail lookup.
-- All synthetic data is disclosed and not purchasable.
+## Current focused branch
+Branch: audit-current-focus-2026-11-29.
 
-## Not implemented / known limitations
-- Homepage search still submits to missing `/search`; next UX batch must route it to `/products`.
-- Header navigation still needs the accepted homepage-led redesign and currently links to routes not yet implemented.
-- Product-card wishlist heart is decorative, not a working wishlist.
-- Shop directory/profile routes do not exist; shop filter only filters catalogue listings.
-- Product variant selection, cart, checkout and inventory mutation are not implemented.
-- No database or real listings/sellers yet.
-- Authentication, seller/customer/admin workflows, AI search, payments, shipping, returns, settlements, integrations, advertising and international market activation remain future work.
+Restored/updated:
+- Category browser route from the owner-approved PR #1 patch, using the current synthetic taxonomy and catalogue query filters.
+- Header Categories link to /categories.
+- Footer links limited to implemented discovery routes; future seller/help/policy capability is plain, clearly unavailable information.
+- CI install changed to reproducible npm ci with npm cache, because package-lock.json is present.
 
-## Next step
-Pull latest main, run the Codespace browser smoke test, then implement the homepage/header correction as the next small manifest-approved batch.
+Status: code committed to the focused branch; CI and browser checks pending. Do not call this branch verified or merged until checks and review complete.
 
+## Not implemented / launch blockers
+- Production database, migrations and repository/service layer.
+- Authentication, sessions, server RBAC, seller/customer ownership and tenant isolation.
+- Persistent taxonomy/catalogue, canonical product/variant/seller-offer/shop models and secure media.
+- Seller onboarding/verification, seller portal and shop profiles.
+- Production deterministic search over live database records and AI intent parser/provider controls.
+- Cart, reservations, checkout, order/payment/fulfillment/return/refund/settlement/payout workflows.
+- Admin Control Center and its 31 modules.
+- Customer account, wallet, advertising, integrations, analytics, tax/shipping, privacy operations and international market activation.
+- No real ratings, reviews, verified/popular badges, stock urgency or delivery promises.
 
-## Repository-wide reassessment — 2026-11-29
+## Verification evidence
+Earlier successful CI runs apply only to their listed commits:
+- DEMO-1: run 46250986602
+- UX-1: run 46251963051
+- UX-2: run 46252128856
+- Homepage category expansion: run 46252224262
 
-The detailed owner requirements in Section 46 were rechecked against the current repository and mapped in `docs/REQUIREMENTS_TRACEABILITY.md`. Requirements are recorded; production workflows remain unimplemented unless explicitly evidenced elsewhere in this status file. Current storefront data is synthetic. No application code or live provider/market configuration changed in this reassessment.
+No browser test has been performed by the assistant in the owner's Codespace. Build success is not proof of workflow, security, accessibility or visual acceptance.
+
+## Next focused sequence
+1. Run CI for the current focused branch and review all changed files.
+2. Merge only after checks pass; owner performs browser click-through and responsive review.
+3. Continue with database/server foundation, then auth/session/RBAC/ownership, taxonomy/catalogue/media, seller identity/listings, inventory, deterministic search, AI search and customer cart/checkout in the documented dependency order.
+4. Keep wallet, ads, integrations, B2B and market activation behind legal/provider/accounting gates.
