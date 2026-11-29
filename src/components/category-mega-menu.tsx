@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { demoCategories } from "@/lib/sample-products";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { CategoryNavigationNode } from "@/lib/server/services/category-page-data";
@@ -22,6 +23,10 @@ export function CategoryMegaMenu({ tree, source, onClose }: CategoryMegaMenuProp
   const [selectedPath, setSelectedPath] = useState<CategoryNavigationNode[]>(tree[0] ? [tree[0]] : []);
   const selectedNode = selectedPath[selectedPath.length - 1];
   const childNodes = selectedNode?.children ?? [];
+  const demoProductTypes = demoCategories.find((category) => category.slug === selectedNode?.slug)?.items ?? [];
+  const showDemoProductTypes = childNodes.length === 0 && demoProductTypes.length > 0;
+  const familyHref = selectedRootSlug ? categoryHref(selectedRootSlug) : "/categories";
+  const selectedHref = selectedNode?.slug ? categoryHref(selectedNode.slug) : "/categories";
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -67,6 +72,7 @@ export function CategoryMegaMenu({ tree, source, onClose }: CategoryMegaMenuProp
     if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const buttons = Array.from(rootRailRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+    if (buttons.length === 0) return;
     const currentIndex = buttons.indexOf(document.activeElement as HTMLButtonElement);
     let nextIndex = currentIndex;
     if (event.key === "ArrowDown") nextIndex = (currentIndex + 1 + buttons.length) % buttons.length;
@@ -109,7 +115,7 @@ export function CategoryMegaMenu({ tree, source, onClose }: CategoryMegaMenuProp
                 <p className="category-menu-kicker">EXPLORE</p>
                 <h3 id="category-menu-current">{selectedNode?.name ?? "Categories"}</h3>
               </div>
-              <Link className="category-menu-view-all" href={categoryHref(selectedRootSlug)} onClick={() => onClose(false)}>
+              <Link className="category-menu-view-all" href={familyHref} onClick={() => onClose(false)}>
                 View all in family <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -137,10 +143,27 @@ export function CategoryMegaMenu({ tree, source, onClose }: CategoryMegaMenuProp
                   </Link>
                 ))}
               </div>
+            ) : showDemoProductTypes ? (
+              <>
+                <p className="category-menu-product-type-note">Synthetic product-type suggestions</p>
+                <div className="category-menu-tiles">
+                  {demoProductTypes.map((item) => (
+                    <Link
+                      className="category-menu-tile"
+                      href={"/products?category=" + encodeURIComponent(selectedNode?.slug ?? "") + "&q=" + encodeURIComponent(item)}
+                      key={item}
+                      onClick={() => onClose(false)}
+                    >
+                      <span className="category-menu-tile-name">{item}</span>
+                      <span className="category-menu-tile-action">Explore demo results <span aria-hidden="true">→</span></span>
+                    </Link>
+                  ))}
+                </div>
+              </>
             ) : (
               <div className="category-menu-empty">
-                <p>This category has no subcategories yet.</p>
-                <Link href={categoryHref(selectedNode?.slug ?? selectedRootSlug)} onClick={() => onClose(false)}>Browse this category</Link>
+                <p>This category has no subcategories or demo product types yet.</p>
+                <Link href={selectedHref} onClick={() => onClose(false)}>Browse this category</Link>
               </div>
             )}
             <div className="category-menu-footer">
