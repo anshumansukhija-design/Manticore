@@ -10,7 +10,7 @@ export function ProductCard({ product }: { product: SampleProduct }) {
           <span className="product-art-symbol" aria-hidden="true">{product.symbol}</span>
           <span className="product-image-label">Demo product</span>
         </Link>
-
+        <DemoWishlistCardToggle product={{ slug: product.slug, name: product.name, shop: product.shop, art: product.art, symbol: product.symbol }} />
       </div>
       <div className="product-info">
         <Link className="product-title" href={"/products/" + product.slug}>{product.name}</Link>
