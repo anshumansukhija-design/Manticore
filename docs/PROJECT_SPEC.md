@@ -95,3 +95,9 @@ Main currently contains a synthetic demo homepage/catalogue/detail/shop director
 
 ## Phase scope and current requirements
 The product requirements separate Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target. The canonical requirements extend through Sections 1–66. Applicable legal/safety requirements remain launch foundations; provider, market, accounting and high-risk activation choices remain gated. Requirements are not implementation evidence.
+
+
+## International operating scope and release boundary (2026-11-29)
+The canonical requirements now extend through Sections 1–68. Section 67 adds operational international, financial, consumer-protection, seller, customer and transaction-failure requirements; Section 68 resolves document reference/gate-count conflicts. Treat this specification as target product scope, not proof of implementation.
+
+Phase 1 is a single owner-approved market, legal entity, primary language and currency pilot with durable DB, authentication/RBAC, seller onboarding/listings/inventory, deterministic search, basic checkout/payment/refund/shipping/support, admin queues, audit and reconciliation visibility. Multi-market/locale/currency, customs/DDP, regional payment rails, multi-warehouse, carrier automation/fleet/POD/live ETA, advanced IP/recall, customer stored-value funding/transfers, advertising billing, B2B credit, ERP/PIM/WMS and PWA/native apps remain Phase 2/gated unless approved. Unsupported paths must be disabled server-side. Owner/legal/provider/accounting decisions in Section 47.10 block dependent coding/activation.
