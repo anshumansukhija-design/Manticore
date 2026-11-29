@@ -75,7 +75,7 @@ export default async function DemoProductDetail({
 
           <div className="mt-6">
             <h2 className="font-medium">Demo variants</h2>
-            <DemoVariantSelector options={listing.variantOptions} />
+            <DemoVariantSelector key={listing.slug} options={listing.variantOptions} />
           </div>
 
           <div className="mt-6">
