@@ -80,3 +80,13 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] GitHub Actions run `46251963051` passed install, lint, typecheck and build for final UX-1 code commit `7e7aecf3a6215aa1eaa17447162f7899d6d3a0ba`.
 - [ ] Owner-side desktop/mobile browser review of homepage layout and search/navigation behavior.
 - [ ] Complete searchable shop directory/profile and business directory are still required future work.
+
+## UX-2 shop directory acceptance
+- [x] All 45 synthetic shops are available on `/shops`.
+- [x] Search matches shop name, seller name and slug.
+- [x] Pagination displays 15 shops per page and preserves the query.
+- [x] Empty search result and clear-search route exist.
+- [x] Shop cards link to the catalogue with the shop filter.
+- [ ] CI install, lint, typecheck and build for UX-2.
+- [ ] Owner-side browser checks of search, page links and mobile layout.
+- [ ] Individual shop profiles and real business verification remain future work.
