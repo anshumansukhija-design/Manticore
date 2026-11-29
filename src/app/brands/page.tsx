@@ -10,7 +10,7 @@ function firstValue(params: SearchParams, key: string): string {
 
 function brandHref(categorySlug: string, brandSlug: string): string {
   const params = new URLSearchParams({ category: categorySlug, brand: brandSlug });
-  return "/products?" + params.toString();
+  return "/brands/" + encodeURIComponent(brandSlug) + "?" + params.toString();
 }
 
 function brandMark(brandSlug: string): string {
@@ -73,7 +73,7 @@ export default async function BrandsPage({
         <div className="brand-directory-section-heading">
           <div>
             <h2 id="brand-category-title">Browse by category</h2>
-            <p>Choose a category to see its brands</p>
+            <p>Choose a category to browse its brand catalogue</p>
           </div>
           {category && (
             <Link href="/brands" className="brand-directory-reset">All categories <span aria-hidden="true">→</span></Link>
@@ -134,7 +134,7 @@ export default async function BrandsPage({
                     <span className="brand-card-copy">
                       <strong>{brand.name}</strong>
                       <small>{categoryBrandCounts.get(brand.slug)} published demo listings</small>
-                      <span className="brand-card-action">Browse products <span aria-hidden="true">→</span></span>
+                      <span className="brand-card-action">View brand catalogue <span aria-hidden="true">→</span></span>
                     </span>
                     <span className="brand-card-arrow" aria-hidden="true">↗</span>
                   </Link>
@@ -149,7 +149,7 @@ export default async function BrandsPage({
             </p>
           )}
           <p className="brand-directory-disclaimer">
-            Demo catalogue only. Brand names and category associations are synthetic fixtures, not verified real brands or live offers.
+            Demo catalogue only. Brand names and category associations are synthetic fixtures, not verified real brands or live offers. Each brand opens a separate brand-specific product catalogue.
           </p>
         </section>
       ) : (
@@ -157,7 +157,7 @@ export default async function BrandsPage({
           <div className="brand-directory-section-heading">
             <div>
               <h2 id="brand-category-overview-title">Choose where to start</h2>
-              <p>Brand lists are kept relevant to each product category</p>
+              <p>Select a brand to open its dedicated product catalogue</p>
             </div>
           </div>
           <ul className="brand-directory-category-grid">
