@@ -1177,3 +1177,11 @@ Purpose: replace inert demo variant chips on synthetic product detail pages with
 | `src/app/products/[slug]/page.tsx` | Replace static display-only chips with selector | Existing variant options only; explicitly state selection does not change price, stock or purchase availability |
 
 Batch A: helper + tests + package script (3 files). Batch B: selector component + product-detail integration (2 files). No API, database, dependency, cart, checkout, Admin configuration or real listing support. Do not imply these strings represent purchasable SKUs.
+
+
+## DEMO-VARIANT-SELECT-1 verification update — 2026-11-30
+- Selector/helper/test implementation and follow-up UX corrections are on main. Latest head: `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`.
+- Follow-up commits: `31fb8c8389a5` improves touch target size; `d21ee93ab5e8` keys the selector by listing slug so state resets when navigating to another product.
+- GitHub Actions run [46315088885](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315088885) passed on exact latest head: lint, type-check and production build (workflow job `Install, lint, typecheck and build`). Earlier selector runs are now historical; no failing/pending CI remains for this batch.
+- Static self-review checked option validation/default resolution, accessible selected-state behavior, touch target sizing and per-listing reset. Owner browser/responsive/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
+- Selection is display-only and does not change price, inventory, SKU, cart or checkout.
