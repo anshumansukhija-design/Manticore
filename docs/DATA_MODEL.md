@@ -89,3 +89,14 @@ A product may have multiple seller offers. A seller may have multiple shops only
 - Market/tax/shipping/payment providers and legal review.
 - Ad billing and attribution definitions.
 - Data retention, account deletion and privacy requirements.
+## Additional domain-model requirements (target)
+
+See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 7–9 and 13.
+
+- Keep Seller, Shop, Brand and optional BusinessProfile as distinct entities and define their cardinality/ownership before implementation.
+- Category taxonomy needs parent/child hierarchy, stable slug, localized names, media, display order, publication/market visibility, product type, versioned attribute definitions, required/optional attributes, filter/sort configuration, seller/listing eligibility, moderation/restricted-product rules, tax/compliance reference and homepage placement.
+- Attribute definitions must support category-specific forms (e.g. apparel size/colour/material, dental device specs, fastener dimensions/thread/grade) and preserve existing listing data when taxonomy changes.
+- Public visibility derives from approval/active/market eligibility; suspended/unpublished records are excluded from public search and directories.
+- Homepage/menu/theme/campaign/ad/integration/market settings will require validated configuration records with version/draft/published state, author, timestamps and audit history where implemented.
+- Finance/order records must preserve currency and immutable order-item/commission snapshots; ads need campaign/placement/budget/measurement records once billing definitions are approved.
+- Do not create models until the corresponding manifest-approved stage and schema/API contracts are reviewed.
