@@ -60,7 +60,7 @@ The owner specifically requires repository documents to act as durable project m
 
 ## Owner-provided documents incorporated — 2026-11-29
 
-New required reading: `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md`. It consolidates the owner-provided roadmap Markdown, complete 18-page technical playbook PDF, pasted international marketplace/Admin Control Center requirements, and the category-navigation screenshot.
+New required reading: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`. It consolidates the owner-provided roadmap Markdown, complete 18-page technical playbook PDF, pasted international marketplace/Admin Control Center requirements, and the category-navigation screenshot.
 
 The following documentation was updated with relevant additions and cross-links: PROJECT_SPEC, ARCHITECTURE, ARCHITECTURE_DECISIONS, DATA_MODEL, API_CONTRACTS, DEPENDENCY_MAP, QA_CHECKLIST, SECURITY_CHECKLIST, RELEASE_CHECKLIST, BUILD_ROADMAP_AND_PROMPTS and PROJECT_MANIFEST.
 
