@@ -5,7 +5,7 @@ Last updated: 2026-11-29
 ## Repository identity and current snapshot
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Default branch: main
-- Main head after focused merge: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5
+- Focused feature merge commit: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5
 - PR #2 from audit-current-focus-2026-11-29 is merged
 - Previous category PR #1 (ux-category-browse) is open, not merged. Its category page/header/CSS were absent from the recursive main tree. Earlier records calling it merged were incorrect; the current manifest and batch log correct that error.
 - Current main routes: /, /categories, /products, /products/[slug], /shops.
@@ -34,7 +34,7 @@ AI Search is a typed intent parser over deterministic search. The database and e
 - Makes CI use npm ci and npm cache with the committed lockfile.
 - Exact paths are recorded in docs/PROJECT_MANIFEST.md; no dependencies or secrets were added.
 
-Status: PR #2 merged. Final-head CI run 46261452354 passed install, lint, typecheck and production build. Browser/visual review remains pending. Do not tell the owner that main already contains the category route.
+Status: PR #2 merged to main. Final-head CI run 46261452354 passed install, lint, typecheck and production build. Main now contains /categories. Browser/visual review remains pending.
 
 ## Production implementation gaps
 No production DB/schema/migrations, authentication/session/RBAC/tenant isolation, real catalogue/shop/seller records, seller onboarding/portal, customer account, Admin Control Center, production AI search, inventory reservation, cart/checkout/orders/payments, shipping/returns/refunds/settlements/payouts, wallet, ads, integrations, analytics, tax/legal workflows or international market activation exist. The full owner requirements are recorded but not implemented.
