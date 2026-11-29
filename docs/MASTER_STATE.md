@@ -422,3 +422,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code commits: registry `a49d751613c4`, correction `6428ab3c8b50`, wallet metadata `3193770dadf3`, offers guard `05d9e6ece451`, final cleanup `a088f6fee1e8`; test `4e6af39e77db` and `bfe18f9fada8`; package script `a445ed1bba46`.
 - GitHub CI/status lookup did not surface a run. Registry tests, lint, typecheck and build remain pending; no verification claim.
 - Next: pull latest `main`, run `npm run test:models`, `npm run lint`, `npm run typecheck`, and `npm run build`. Do not expose planned items until corresponding route/action and server authorization are implemented.
+
+
+## NAV-2G owner correction — restore direct category navigation (2026-11-30)
+- Owner clarified that the prior category browsing version was already sufficient; the full-screen modal category explorer was unnecessary and made the experience worse.
+- Removed the category mega-menu component, modal state/handlers, modal CSS and layout-only category tree/product-type props.
+- Restored header All Categories, mobile drawer All Categories and mobile bottom Categories to direct links to the existing `/categories` page. The category page remains the single category browsing experience; no duplicate overlay.
+- Search remains a search action; catalogue filters remain separate controls. Do not reintroduce the modal unless explicitly requested.
+- Application changes: `2e1c6a927c4f`, `fe4f1a0ac9f9`, `a06467272baf`, `f7ca0d523805`, deletion `d8b7704c3293`.
+- Static self-review confirms no category mega-menu import/state/render, no modal CSS, no category-tree data loaded in root layout, and category registry entries point to `/categories`.
+- CI and owner browser verification pending; no successful build claimed.
