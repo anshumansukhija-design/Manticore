@@ -403,3 +403,11 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Self-audit: Section 70 exists; all eight `REV70-*` IDs appear once in traceability; QA has all revision acceptance topics; release checklist states 17 gates; active 16-gate release/traceability wording is absent; roadmap explicitly labels source PDF's 16 as historical. Section 47.9 remains phase authority and 47.10/47.12 owner decisions remain gated.
 - Documentation-only. No application code, schema, migration, provider, market activation or live-money capability changed. No feature/security/browser/operational acceptance tests were run.
 - CI for main head `2925182b7ef3f551af846118587e70682c126ba6` was in progress at log preparation: run `46278672102`. Do not claim a green result until this run completes; later documentation commits will also need their own final-head check.
+
+
+## DOC-REVISION-2B — current-range synchronization (2026-11-29)
+- Found stale current-scope references to Sections 1–66 and 1–68 in `README.md`, `PROJECT_STATUS.md`, `docs/PROJECT_SPEC.md` and `docs/BUILD_ROADMAP_AND_PROMPTS.md` after Section 70 was added.
+- Updated active summaries to point to canonical Sections 1–70 and describe Section 70's new requirement groups. Historical snapshots remain explicitly historical; they were not rewritten as if they were current.
+- Updated exact paths: `README.md`, `PROJECT_STATUS.md`, `docs/PROJECT_SPEC.md`, `docs/BUILD_ROADMAP_AND_PROMPTS.md`, `docs/MASTER_STATE.md`, and `docs/BATCH_LOG.md`. Manifest already includes the relevant documentation authority; no application path changed.
+- Self-audit: root README and project status now state Sections 1–70; project spec and roadmap include Section 70; requirements remain target-only; Phase 1/2 authority and owner sign-off gates unchanged.
+- CI on the earlier commit `adfb6f6be462e0ff05dd83cbb8d611cd54ac3943` passed (run `46278728031`), but final-head CI must be checked for this follow-up batch.
