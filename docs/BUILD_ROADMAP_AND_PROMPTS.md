@@ -517,17 +517,17 @@ Stage numbering and some route grouping differ between the Markdown and PDF. Tre
 
 ## Operational specification gate — 2026-11-29
 
-Before implementing any checkout/order/payment/inventory/return/refund/settlement, advertising billing, AI search, media upload, localization, privacy lifecycle or production CI capability, read Sections 41–42 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` in addition to the existing roadmap and project controls. Section 41 defines the missing operational policies and proposed defaults; Section 42 defines baseline transition actors. Proposed defaults are not production approvals. Reconcile any unresolved market/provider/legal/accounting decision and update exact manifest paths/contracts/tests before coding.
+Before implementing any checkout/order/payment/inventory/return/refund/settlement, advertising billing, AI search, media upload, localization, privacy lifecycle or production CI capability, read Sections 41–66 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` in addition to the existing roadmap and project controls. Section 41 defines the missing operational policies and proposed defaults; Section 42 defines baseline transition actors. Proposed defaults are not production approvals. Reconcile any unresolved market/provider/legal/accounting decision and update exact manifest paths/contracts/tests before coding.
 
 
 
 ## Detailed acceptance criteria update — Section 46
-Before selecting the next implementation batch, use Section 46 of WEBSITE_REQUIREMENTS_AND_PROCESS.md as the detailed acceptance checklist for Admin shell/modules, Seller Portal, Customer storefront, international readiness and cross-cutting foundations. Reconcile it with the current manifest and live repo; do not attempt to build all 31 Admin modules or create placeholder routes in one batch. Implement only dependency-ready, exact-path-approved slices (1–3 files), each with visible behavior, server-side authorization where applicable, tests and self-review. Wallet, ads, B2B and market activation remain behind core commerce and legal/provider gates.
+Before selecting the next implementation batch, use Sections 1–66 of WEBSITE_REQUIREMENTS_AND_PROCESS.md as the detailed acceptance checklist for Admin shell/modules, Seller Portal, Customer storefront, international readiness and cross-cutting foundations. Reconcile it with the current manifest and live repo; do not attempt to build all 31 Admin modules or create placeholder routes in one batch. Implement only dependency-ready, exact-path-approved slices (1–3 files), each with visible behavior, server-side authorization where applicable, tests and self-review. Wallet, ads, B2B and market activation remain behind core commerce and legal/provider gates.
 
 
 ## Repository-wide traceability gate — 2026-11-29
 
-Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 41–46, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and 16 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
+Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 1–66, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and 16 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
 
 
 
@@ -555,3 +555,7 @@ Before order/checkout/fulfillment/finance implementation, incorporate Section 48
 
 ## Section 48 review refinement roadmap integration
 Before international checkout is enabled, implement and approve the delivery-term/version/named-place snapshot, itemized landed-cost quote and expiry/re-acceptance flow; do not expose unsupported DDP or treat legacy DDU as a current Incoterms rule. Before any live payment, design and test provider-aware checkout partial-failure recovery, idempotent webhooks, unknown-outcome reconciliation and refund-after-seller-payout ledger handling. These are gates, not provider selections or implementation authorization.
+
+
+## Build-start update — 2026-11-29
+The repository bootstrap is complete and CI verified. Read `docs/BUILD_START_CHECKLIST.md`; current main has Node 24 pinned, local MongoDB 8.0 Compose and `.env.example`. MongoDB/Mongoose and Zod are accepted initial technical defaults. The exact DB-1 and DB-2 paths are approved in `PROJECT_MANIFEST.md`; add dependencies and update `package-lock.json` with npm in Codespaces, never hand-edit the lockfile. The current demo remains synthetic; this update does not claim backend implementation.
