@@ -9,7 +9,7 @@ function firstValue(params: SearchParams, key: string): string {
 }
 
 function brandHref(categorySlug: string, brandSlug: string): string {
-  const params = new URLSearchParams({ category: categorySlug, brand: brandSlug });
+  const params = new URLSearchParams({ category: categorySlug });
   return "/brands/" + encodeURIComponent(brandSlug) + "?" + params.toString();
 }
 
