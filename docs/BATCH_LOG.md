@@ -198,3 +198,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Cross-referenced Section 46 in manifest, master state, data model, API contracts, security checklist, QA checklist and dependency map.
 - Self-review: preserved the owner's terminology and acceptance framing; separated requirements from current implementation; retained exact-path manifest and dependency order; did not claim existing routes, permissions, wallet, integrations, international activation or tests.
 - Documentation-only. No app code, schema, dependencies or live services changed. No application lint/typecheck/build/browser test was run.
+
+
+## Repository-wide reassessment and traceability ledger — 2026-11-29
+
+- Re-fetched the live `main` control documents and confirmed Section 46 and prior cross-references are already present; avoided duplicating the owner's checklist.
+- Added `docs/REQUIREMENTS_TRACEABILITY.md`, mapping 31 Admin modules, Seller, Customer, International, cross-cutting foundations, dependency order and the 16 mandatory QA/security gates to acceptance evidence/status.
+- Registered the exact new documentation path in `docs/PROJECT_MANIFEST.md` before creating it. Manifest commit: `76e5a2ffb2054f0c226bc12a083809ed9b5543a6`; ledger commit: `217528b9ce75c101c21b49d9e91d6d17a7284395`.
+- Status remains requirements-only. No application code, migrations, dependencies, live provider integrations or market activation changed. This batch did not run app lint/typecheck/build because it changed documentation only; CI/browser/security acceptance for the target workflows remains unproven.
+- Self-review: preserved Sections 41–46 terminology; did not mark requirements as implemented; distinguished existing synthetic demo routes from production features; retained exact-path and 1–3-code-file batch constraints.
