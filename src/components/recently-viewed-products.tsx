@@ -29,7 +29,9 @@ function isRecentlyViewedProduct(value: unknown): value is StoredRecentlyViewedP
   const item = value as Partial<StoredRecentlyViewedProduct>;
   return typeof item.id === "string" &&
     item.id.length > 0 &&
+    item.id.length <= 160 &&
     typeof item.slug === "string" &&
+    item.slug.length <= 180 &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) &&
     typeof item.name === "string" &&
     item.name.length > 0 &&
@@ -52,10 +54,11 @@ function readRecentlyViewed(now: number): StoredRecentlyViewedProduct[] {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
+    if (raw.length > 32_000) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
 
-    const valid = parsed.filter(isRecentlyViewedProduct).filter((item) => {
+    const valid = parsed.slice(0, 64).filter(isRecentlyViewedProduct).filter((item) => {
       const age = now - item.viewedAt;
       return age >= 0 && age <= RETENTION_MS;
     });
