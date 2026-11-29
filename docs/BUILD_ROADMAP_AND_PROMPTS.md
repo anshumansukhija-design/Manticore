@@ -509,7 +509,7 @@ Do not mark the relevant feature verified until these are tested:
 
 This guide is a target roadmap, not a guarantee that every future file or feature can be completed without testing. The manifest should be refined as real implementation decisions are made.## Owner supplement and source reconciliation (2026-11-29)
 
-The owner supplied a newer roadmap Markdown, a complete 18-page technical playbook PDF, the comprehensive marketplace operating blueprint, and a category-navigation reference screenshot. Their additional requirements are consolidated in `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md`; read that file alongside this roadmap before planning work.
+The owner supplied a newer roadmap Markdown, a complete 18-page technical playbook PDF, the comprehensive marketplace operating blueprint, and a category-navigation reference screenshot. Their additional requirements are consolidated in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`; read that file alongside this roadmap before planning work.
 
 The PDF adds important details not to lose: strict layer import boundaries (page 3), target route/module/server structures (pages 4–9), detailed staged file batches (pages 10–13), eight copy-paste execution prompts (pages 14–16), and 16 mandatory QA/security gates (pages 17–18). The screenshot specifies a selected vertical category rail and image-led subcategory grid; see the supplement's visual acceptance criteria.
 
