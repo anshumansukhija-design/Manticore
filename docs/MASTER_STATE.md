@@ -585,3 +585,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - The first UI CI attempts exposed a React lint issue with synchronous state updates inside effects; it was corrected and the final exact-head run is green.
 - Wishlist is a synthetic browser-local convenience feature. Snapshots omit price/stock and do not affect cart, checkout, SKU or inventory. No account sync or live wishlist/alerts.
 - Owner-side browser/mobile/keyboard/screen-reader acceptance remains pending. The next development step must not treat CI as browser acceptance.
+
+
+## NAV-DISPLAY-1–4 final CI verification — 2026-11-30
+- Current `main` at verification: `0b7d4ca41270898094310adadc9a297400cc0007`.
+- GitHub Actions run [46316237438](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316237438) completed successfully on that exact repository head. The full workflow passed dependency install, lint, server/model tests, MongoDB category integration, type-check and production build. This verifies the committed menu renderer, customer mobile drawer/bottom navigation, footer menu rendering and mobile Market/Offers menu tests included in that head.
+- This is automated CI evidence only. Owner-side browser/responsive/touch/keyboard/screen-reader review remains pending. Cart, Account, Market and unfinished menu destinations remain disabled/Coming soon; no seller/admin portal or authorization was added. Do not infer live functionality from menu visibility.

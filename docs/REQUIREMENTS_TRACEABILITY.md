@@ -489,3 +489,9 @@ Section 71 requires safe fallback and independently administered configuration f
 - A browser-local saved-list UI exists on code head `01fe6be38caa18511ae846865e8a5301d0507755`; GitHub Actions run [46315910093](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315910093) passed exact-head lint, server/model tests, MongoDB integration, type-check and production build.
 - This is only a synthetic demo convenience feature: bounded validated localStorage snapshots and product-detail add/remove + homepage list/clear. It does not establish authenticated wishlist ownership, cross-device sync, consented alerts, or production personalization.
 - Do not mark STOREFRONT-01 live cart/wishlist (#4) or STOREFRONT-04 trending/wishlist merchandising (#19) implemented. Those requirements remain unimplemented/gated; owner browser/accessibility acceptance is also pending.
+
+
+## NAV-DISPLAY-1–4 implementation evidence — 2026-11-30
+- Navigation registry/menu renderer, customer mobile drawer and five-item bottom navigation, complete footer menu columns, and mobile Market entry are implemented as status-aware presentation. Implemented destinations remain links; unfinished entries are disabled/Coming soon; Offers is conditional. Cart and Account are still nonfunctional.
+- Full GitHub Actions run [46316237438](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316237438) passed on exact main head `0b7d4ca41270898094310adadc9a297400cc0007` (install, lint, server tests, MongoDB integration, type-check, build).
+- Owner browser/accessibility acceptance remains pending. No seller/admin routes, auth, RBAC, cart, account or market workflow is implemented by these navigation batches.

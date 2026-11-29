@@ -410,3 +410,9 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Static review confirms versioned storage, bounded/validated snapshots, no price/stock/account/contact/location data, internal product links, storage exception handling, and no cart/checkout/inventory mutation.
 - [ ] Owner browser acceptance: save/remove on product detail; homepage display and clear; storage unavailable/corrupt cases; navigation between product slugs; mobile layout; keyboard focus and screen-reader announcements.
 - [ ] No account/cross-device sync, wishlist alert, live wishlist count or trending/wishlist merchandising is claimed. Synthetic demo disclosure remains required.
+
+
+## NAV-DISPLAY-1–4 CI evidence — 2026-11-30
+- [x] GitHub Actions run [46316237438](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316237438) passed on exact main head `0b7d4ca41270898094310adadc9a297400cc0007`: install, lint, model tests, MongoDB integration, type-check and production build.
+- [ ] Owner browser acceptance: desktop/footer menu, mobile drawer and fixed bottom navigation, disabled Coming soon entries, Market/Offers conditional behavior, responsive layout, touch targets, keyboard focus and screen-reader announcements.
+- Automated CI does not activate cart/account/market flows or provide seller/admin authorization.

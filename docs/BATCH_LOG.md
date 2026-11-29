@@ -881,3 +881,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Initial UI CI attempts failed React lint because effect-driven state updates were synchronous. Fixed by deferring storage-effect updates and rechecked the final diff.
 - Final code head `01fe6be38caa18511ae846865e8a5301d0507755`; GitHub Actions run [46315910093](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315910093) passed exact-head install, lint, server tests, MongoDB integration, type-check and production build.
 - Owner-side browser/mobile/keyboard/screen-reader acceptance remains pending. This is not a production account wishlist, alerts, or dynamic wishlist-based merchandising.
+
+
+## NAV-DISPLAY-1–4 final CI verification — 2026-11-30
+- Current `main` at verification: `0b7d4ca41270898094310adadc9a297400cc0007`.
+- GitHub Actions run [46316237438](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316237438) completed successfully on that exact repository head. The full workflow passed dependency install, lint, server/model tests, MongoDB category integration, type-check and production build. This verifies the committed menu renderer, customer mobile drawer/bottom navigation, footer menu rendering and mobile Market/Offers menu tests included in that head.
+- This is automated CI evidence only. Owner-side browser/responsive/touch/keyboard/screen-reader review remains pending. Cart, Account, Market and unfinished menu destinations remain disabled/Coming soon; no seller/admin portal or authorization was added. Do not infer live functionality from menu visibility.

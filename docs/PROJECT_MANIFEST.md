@@ -1207,3 +1207,9 @@ Batch A: pure helper + tests + test registration (3 files). Batch B: client comp
 - Initial UI CI failures were due to synchronous state updates inside storage effects. The implementation was corrected to defer effect-driven updates; the final exact-head run passed. Earlier failed runs are historical and must not be treated as current.
 - Static self-review: bounded/versioned localStorage snapshot; validated slug and display fields; deduplicated and capped records; no account/contact/location data, price or stock in snapshots; storage exceptions handled in-session; internal product links only; accessible toggle and clear behavior; no cart/checkout or live catalogue mutation.
 - Owner-side browser, mobile, keyboard and screen-reader acceptance remains pending. Do not mark the wishlist as fully UX-accepted. The feature is a browser-local synthetic demo only and does not implement account wishlist, cross-device sync, wishlist alerts, or trending/wishlist merchandising.
+
+
+## NAV-DISPLAY-1–4 final CI verification — 2026-11-30
+- Current `main` at verification: `0b7d4ca41270898094310adadc9a297400cc0007`.
+- GitHub Actions run [46316237438](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316237438) completed successfully on that exact repository head. The full workflow passed dependency install, lint, server/model tests, MongoDB category integration, type-check and production build. This verifies the committed menu renderer, customer mobile drawer/bottom navigation, footer menu rendering and mobile Market/Offers menu tests included in that head.
+- This is automated CI evidence only. Owner-side browser/responsive/touch/keyboard/screen-reader review remains pending. Cart, Account, Market and unfinished menu destinations remain disabled/Coming soon; no seller/admin portal or authorization was added. Do not infer live functionality from menu visibility.
