@@ -634,7 +634,7 @@ The directory already exposes concise fictional address/location and seller/cate
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
 | `src/lib/server/services/shop-profile-data.ts` | Deterministic mock profile service from existing synthetic shop/listing fixtures; validate slug; return published listings, derived category focus and brands | Invalid/unknown slug returns null; draft/suspended listings excluded; no invented contact/hours/rating/verification/policy claims; server-only reusable service | verified; CI run 46299358107 |
-| `src/app/shops/[slug]/page.tsx` | Render unique profile with breadcrumb, shop/seller identity, fictional address/location, description, category focus, derived brands and paginated catalogue | Known shops only; visible Demo data disclosure; listing links use existing product route; pagination validates; empty state; no dead contact/follow/cart actions; unsupported fields omitted | verified; CI run 46299358107 |
+| `src/app/shops/[slug]/page.tsx` | Render unique profile with breadcrumb, shop/seller identity, fictional address/location, description, category focus, derived brands and paginated catalogue | Known shops only; visible Demo data disclosure; listing links use existing product route; pagination validates; empty state; no dead contact/follow/cart actions; unsupported fields omitted | in-progress |
 | `src/app/shops/page.tsx` | Link compact directory cards to the dedicated profile and update disclosure | Compact cards retain address/details; search/pagination/empty state unchanged; no repeated long description; route resolves | verified; CI run 46299358107 |
 
 Batch limit: three application files. No new dependency, schema, real business data, seller portal, contact/messaging workflow, hours, policies, verification, promotions or live commerce action is authorized. Shop profile data remains synthetic.
@@ -674,3 +674,9 @@ Batch limit: two code/config files. No new test framework or dependency.
 
 ### SHOP-DISCOVERY-5 final CI result — 2026-11-30
 GitHub Actions run 46299358107 passed on application commit 94eb12dc22a77d80d36197d9b0d618217acc070a. Observed successful steps: dependency install, lint, server-side model tests (including the new shop profile tests), MongoDB integration, typecheck and production build. This verifies the code/CI scope only. Owner-side visual, responsive, keyboard and screen-reader acceptance remains pending.
+
+
+### SHOP-DISCOVERY-5B — profile-link touch target refinement (2026-11-30)
+- Updated the shop profile breadcrumbs, category/brand chips, product listing links and pagination links to meet the 44px minimum touch target requirement.
+- Exact path: `src/app/shops/[slug]/page.tsx` (already authorized in SHOP-DISCOVERY-5).
+- Latest profile-page code commit: 96618bbd2e8745a2e67f3fb687f86a33e91f31ae. CI run 46299607305 is pending; the profile route remains in-progress until this run passes.
