@@ -1,30 +1,36 @@
 # Manticore — Dependency Map
 
-This map describes build order. Add exact file-level dependencies before each batch; the manifest remains the exact path authority.
+This map defines logical build order. `docs/PROJECT_MANIFEST.md` remains the exact file-path and batch authority. Read `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md` before storefront, catalogue, shop/business discovery, admin, integrations, advertising or internationalization work.
 
-## Stage dependency sequence
-1. Project control docs -> specification, manifest, master state, architecture, decision log, dependency map, batch log.
-2. UI foundation/navigation -> existing Next.js foundation and approved route/component paths.
-3. Database/server foundation -> approved database/provider decision, environment example, connection/error/logging/validation utilities.
-4. Catalogue/categories -> database connection, product/category schema/model, repository, service, seed data.
-5. Shops/sellers -> account/auth design, shop/seller schema, ownership and approval rules.
-6. Seller listing/inventory -> seller/shop service, media storage adapter, inventory movement model.
-7. Conventional product/shop search -> catalogue and shop repositories, query schema, allowlisted filters, pagination and indexes.
-8. AI search -> conventional search service first; AI parser adapter, strict output schema, normalization, fallback and adversarial tests.
-9. Customer account/cart -> authentication, product/listing reads, current stock/price validation.
-10. Checkout/orders/payments -> cart validation, order snapshots, stock reservation, payment adapter, webhook signature/idempotency.
-11. Admin controls -> authorization, seller/listing/order services, audit logging.
-12. Shipping/returns/support/notifications -> orders, provider adapters and documented policies.
-13. Hardening/pilot -> unit/integration/e2e coverage, accessibility, security review, indexes, backups/restore, monitoring and deployment review.
+## Product-to-technical dependency sequence
 
-## Layer rules
-- UI may call approved server actions/route handlers, not database repositories directly.
-- Route handlers validate request data and authorize before invoking services.
-- Services enforce business rules and use repositories.
-- Repositories encapsulate database queries.
-- AI parser output must pass schema validation and filter allowlists before search execution.
-- Payment/webhook handlers verify signatures and idempotency before changing order/payment state.
-- Seller-owned reads and writes must include authenticated seller scope.
+1. **Product direction and control documents** — specification, operating blueprint, manifest, master state, architecture, decision log, dependency map and self-review protocol.
+2. **Storefront experience planning** — homepage-led discovery; responsive global navigation; homepage modules; truthful demo disclosure; no redundant Discover/Products top-level destinations. Preserve existing route/component paths unless a migration is justified.
+3. **Server foundation** — approved database/provider decision; environment validation; connection lifecycle; typed errors; structured logging; validation; testing utilities; security baseline.
+4. **Catalogue and taxonomy** — category tree and attributes; product and seller listing/offer model; indexes; repository/service/API; moderation and visibility.
+5. **Seller, shop, brand and business identity** — account/auth boundary; seller approval; shop profile; public visibility; ownership/tenant isolation; complete shop directory requirements.
+6. **Conventional product/shop search** — typed query contract, filters/facets, sorting, pagination, synonyms, indexes and full catalogue/shop directory.
+7. **AI search** — typed natural-language parser layered over conventional search; strict schema, allowlisted filters, normalization, fallback, cost/rate controls and adversarial tests.
+8. **Customer and seller access** — authentication, profile, seller portal, role/permission checks, customer address and account features.
+9. **Inventory and commerce** — stock movement/reservation, cart validation, order snapshots, checkout state machine and concurrency/idempotency.
+10. **Payments and fulfillment** — sandbox payment adapter, verified/idempotent webhooks, refunds, shipping, returns and order exception workflows.
+11. **Admin foundation and domain operations** — RBAC, audit log, admin shell, configuration patterns, then catalogue/seller/shop/order/finance workflows alongside their domains.
+12. **Homepage/CMS/theme configuration** — validated content blocks, draft/preview/publish/version/rollback, safe design tokens and media library.
+13. **Integrations and market configuration** — provider adapters, secure credentials, connection tests/logs, localization, tax/payment/shipping and market readiness gates.
+14. **Advertising and monetization** — seller campaigns, ad inventory/placements, disclosure, budgets, attribution, billing and abuse controls.
+15. **Analytics, support and trust/safety** — defined metrics, exports, tickets, moderation, fraud/risk and policy workflows.
+16. **Hardening and pilot** — unit/integration/e2e tests, accessibility, security, performance, backups/restore, observability and market readiness review.
 
-## Batch planning rule
-Before a batch, list each exact file, its imports, required existing files, any new dependencies, and tests. If a dependency is missing, update the manifest first and stop rather than inventing a stub.
+## Architecture layer rules
+- UI routes/components do not query database repositories directly.
+- Route handlers/server actions authenticate, authorize and validate before calling feature services.
+- Services enforce business rules; repositories encapsulate persistence.
+- Seller-owned data queries include authenticated seller scope server-side.
+- Admin configuration writes use validated schemas, permission checks, audit events and controlled publication.
+- Provider-specific APIs stay behind adapters.
+- AI output is never a source of catalogue facts and cannot bypass access rules.
+- Payment/webhook handlers verify signatures and idempotency before state mutation.
+- Product, seller offer, shop, brand and business profile remain distinct concepts unless a documented model decision proves otherwise.
+
+## Required batch planning
+Before each batch list exact paths, acceptance criteria, dependencies/imports, new dependencies, affected routes, tests and owner decision (if any). If a dependency or decision is missing, update the manifest and stop. Batch size remains 1–3 code files.
