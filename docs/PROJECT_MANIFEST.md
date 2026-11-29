@@ -350,3 +350,17 @@ Owner explicitly requested review and integration of the latest detailed require
 | `docs/PROJECT_MANIFEST.md` | Authorize this exact documentation batch | No other paths authorized | complete |
 
 Batch limit: documentation files are updated sequentially in small commits; each update is inspected before the next dependent update. No code paths are approved.
+
+
+## DOC-REVISION-2 closure — 2026-11-29
+| Exact path | Completion record | Status |
+|---|---|---|
+| `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` | Section 70 added; existing owner revision details mapped to Sections 39, 41.7, 43, 46.8, 47.9–47.12, 48.1–48.17, 51 and 67–69 | complete; requirements-only |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Corrected active gate heading to 17; added eight unique `REV70-*` rows | complete; no duplicate IDs in the new rows |
+| `docs/QA_CHECKLIST.md` | Added Section 70 acceptance checks; all remain pending execution | complete; tests not executed |
+| `docs/RELEASE_CHECKLIST.md` | Corrected stale 16-gate wording; added pilot evidence conditions | complete; release not approved |
+| `docs/BUILD_ROADMAP_AND_PROMPTS.md` | Updated current gate count and Sections 1–70; source PDF 16-gate count retained as historical | complete |
+| `docs/MASTER_STATE.md` | Recorded audit snapshot and honest CI status | complete; snapshot is dated context |
+| `docs/BATCH_LOG.md` | Recorded exact commit sequence and self-audit | complete |
+
+Self-review: exact approved paths were updated only. No application path, package/dependency, provider, schema, migration or live-market activation was authorized. Final-head CI must be checked after this manifest commit.
