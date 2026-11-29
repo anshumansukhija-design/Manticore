@@ -1504,3 +1504,19 @@ Purpose: model typed, category-specific product attributes as versioned configur
 - Tests cover normalization/defaults, required fields, integer version, non-empty attributes, unique keys/enum values, type/unit rules and index declaration.
 - Exact code commit `13e814b1e75e5183ddeb9a66251628a1370504ec` passed GitHub Actions run [46324953802](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324953802): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - No Product/Listing attribute values, admin editing, version publication/rollback service, migration/index deployment, seed, API, UI or public category activation was added. Approved versions must be immutable by future service policy. No local DB/browser acceptance is claimed.
+
+
+## PRODUCT-ATTRIBUTE-VALUE-1 — canonical product attribute values (owner continuation 2026-11-30)
+
+Purpose: store product-specific typed attribute values against an explicit CategoryAttributeSet ID/version snapshot. This batch is schema-only and does not create product records or activate dynamic forms/search.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/catalogue.ts` | Extend Product with optional attribute-set reference/version and strict typed attribute values | Product remains valid without attributes; values have normalized key and `text | number | boolean | enum` type with exactly one matching value field; non-empty values and unique keys; attribute values require set ID and version snapshot |
+| `src/lib/server/models/catalogue.test.ts` | Extend catalogue model tests | valid typed values for all types, required set/version snapshot, missing/multiple mismatched value fields, duplicate keys, product without attributes and strict field boundary |
+
+### Domain and safety boundaries
+- Product values must reference a specific CategoryAttributeSet ID/version. Schema validates value shape only; future authorized product service must load the set and validate category match, approved status, required attributes, type, enum membership and unit semantics.
+- No product editor, seller/admin API, dynamic form, search facet, migration/index deployment, seed, public catalogue change or product attribute backfill is approved. Existing synthetic fixtures remain unchanged.
+- Acceptance requires exact-path diff review, model tests, lint, MongoDB integration, type-check and production build in GitHub Actions. No local DB/browser acceptance is claimed.
