@@ -603,3 +603,15 @@ Batch limit: two application files. Existing category CSS path remains approved 
 - Application code has been pushed to main through code head 597c74c6209d5b8b0bbe1e4b3c6a54284630511e. The shared registry, storefront header/footer, responsive styles and recursive category browser are in progress pending observed CI and owner-side browser checks.
 - Documentation closeout files MASTER_STATE and BATCH_LOG are updated. No NAV-2 path is marked verified yet.
 - A11Y-SHELL-1 CI run 46296288773 was observed successful; its three exact paths are now marked verified for CI scope only.
+
+
+## NAV-2E — server-provided category families in the shared shell (owner-authorized 2026-11-30)
+
+The category-family row must reflect the same taxonomy source as the category browser. The current client header still imports demo category fixtures directly, which would mismatch the local DB category browser when the existing guarded local-read switch is enabled.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/layout.tsx` | Load category page data on the server and pass only root family name/slug values to the header | Existing local DB opt-in/loopback/database guard and synthetic fallback reused; no DB connection unless existing flag permits; no private fields passed to client | approved |
+| `src/components/site-header.tsx` | Render category row from the root family data supplied by the server shell; use registry destination for the logo/home link | Header row and category browser share one source; no direct fixture import in client component; logo destination/accessible name sourced from registry | approved |
+
+Batch limit: two application files. No public production DB switch, new API, new schema, or market activation is authorized.
