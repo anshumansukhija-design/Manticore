@@ -42,7 +42,7 @@ const anyUser = { auth: "any" as const };
 
 export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-HDR-001", surface: "header-top", order: 1, label: "Manticore home", type: "internal", destination: "/", accessibleName: "Manticore home", visibility: anyUser, enabled: true, implemented: true },
-  { id: "EXP-HDR-004", surface: "header-top", order: 2, label: "All Categories", type: "action", destination: "openAllCategories", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-HDR-004", surface: "header-top", order: 2, label: "All Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-006", surface: "header-top", order: 3, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-013", surface: "header-top", order: 4, label: "Brands", type: "internal", destination: "/#brands", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-003", surface: "header-top", order: 5, label: "Search", type: "action", destination: "focusSearch", accessibleName: "Focus marketplace search", visibility: anyUser, enabled: true, implemented: true },
@@ -54,16 +54,16 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-HDR-011", surface: "header-top", order: 11, label: "Help", type: "internal", destination: "/help", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-HDR-002", surface: "header-top", order: 12, label: "Market / delivery location", type: "action", destination: "openMarketSelector", visibility: { ...anyUser, conditions: ["market.enabled"] }, enabled: true, implemented: false },
 
-  { id: "EXP-CATROW-001", surface: "header-category-row", order: 1, label: "All Categories", type: "action", destination: "openAllCategories", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-CATROW-001", surface: "header-category-row", order: 1, label: "All Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
 
   { id: "EXP-MOB-001", surface: "mobile-bottom", order: 1, label: "Home", type: "internal", destination: "/", visibility: anyUser, enabled: true, implemented: true },
-  { id: "EXP-MOB-002", surface: "mobile-bottom", order: 2, label: "Categories", type: "action", destination: "openAllCategories", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-MOB-002", surface: "mobile-bottom", order: 2, label: "Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-MOB-003", surface: "mobile-bottom", order: 3, label: "Search", type: "action", destination: "focusSearch", accessibleName: "Focus marketplace search", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-MOB-004", surface: "mobile-bottom", order: 4, label: "Cart", type: "internal", destination: "/cart", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-MOB-005", surface: "mobile-bottom", order: 5, label: "Account", type: "action", destination: "openAccountMenu", visibility: anyUser, enabled: true, implemented: false },
 
   { id: "EXP-DRAW-001", surface: "mobile-drawer", order: 1, label: "Home", type: "internal", destination: "/", visibility: anyUser, enabled: true, implemented: true },
-  { id: "EXP-DRAW-002", surface: "mobile-drawer", order: 2, label: "All Categories", type: "action", destination: "openAllCategories", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-DRAW-002", surface: "mobile-drawer", order: 2, label: "All Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-003", surface: "mobile-drawer", order: 3, label: "Browse catalogue", type: "internal", destination: "/products", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-004", surface: "mobile-drawer", order: 4, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-005", surface: "mobile-drawer", order: 5, label: "Brands", type: "internal", destination: "/#brands", visibility: anyUser, enabled: true, implemented: true },
