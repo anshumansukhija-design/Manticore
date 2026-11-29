@@ -110,3 +110,51 @@ test("queries a bounded snapshot and omits inactive branches from the public tre
     Category.find = originalFind;
   }
 });
+
+
+import { demoCategories } from "../../sample-products";
+import {
+  getCategoryPageData,
+  isLocalCategoryReadAllowed,
+} from "./category-page-data";
+
+test("local category reads require an explicit flag and a loopback manticore database", () => {
+  const localUri = "mongodb://127.0.0.1:27017/manticore";
+
+  assert.equal(isLocalCategoryReadAllowed(undefined, localUri), false);
+  assert.equal(isLocalCategoryReadAllowed("false", localUri), false);
+  assert.equal(isLocalCategoryReadAllowed("true", undefined), false);
+  assert.equal(isLocalCategoryReadAllowed("true", "mongodb://db.example.com/manticore"), false);
+  assert.equal(isLocalCategoryReadAllowed("true", "mongodb://127.0.0.1/manticore_test"), false);
+  assert.equal(isLocalCategoryReadAllowed("true", "mongodb+srv://cluster.example.com/manticore"), false);
+  assert.equal(isLocalCategoryReadAllowed("true", localUri), true);
+});
+
+test("disabled database reads return the deterministic synthetic category fallback", async () => {
+  const originalFlag = process.env.MANTICORE_CATEGORY_DB_READS;
+  const originalUri = process.env.MONGODB_URI;
+  delete process.env.MANTICORE_CATEGORY_DB_READS;
+  delete process.env.MONGODB_URI;
+
+  try {
+    const result = await getCategoryPageData();
+
+    assert.equal(result.source, "synthetic");
+    assert.deepEqual(
+      result.categories,
+      demoCategories.map((category) => ({ name: category.name, slug: category.slug })),
+    );
+  } finally {
+    if (originalFlag === undefined) {
+      delete process.env.MANTICORE_CATEGORY_DB_READS;
+    } else {
+      process.env.MANTICORE_CATEGORY_DB_READS = originalFlag;
+    }
+
+    if (originalUri === undefined) {
+      delete process.env.MONGODB_URI;
+    } else {
+      process.env.MONGODB_URI = originalUri;
+    }
+  }
+});
