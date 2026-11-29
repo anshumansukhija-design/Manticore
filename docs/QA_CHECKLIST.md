@@ -178,5 +178,5 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Header Categories resolves to /categories; mobile menu opens/closes and closes on navigation.
 - [ ] Footer has no clickable destination for absent seller/help/contact/shipping/privacy/terms routes; limitations are plain text.
 - [ ] Browser test category selection, zero-result query, keyboard focus, mobile/tablet/desktop and no horizontal overflow.
-- [ ] CI uses committed lockfile with npm ci; no lockfile drift.
-- [ ] Browser acceptance remains pending; CI does not prove category navigation/visual behavior. Main remains unchanged until merge.
+- [x] CI uses committed lockfile with npm ci; run 46261452354 passed.
+- [ ] Browser acceptance remains pending; CI does not prove category navigation/visual behavior. PR #2 is merged; main includes the code..
