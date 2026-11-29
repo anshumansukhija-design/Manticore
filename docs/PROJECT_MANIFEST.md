@@ -1127,3 +1127,11 @@ This is documentation-only. Existing exact-path authority remains in force; no a
 - Only published demo listing detail pages may write history. Do not display this client snapshot as authoritative price/stock or enable purchase. The synthetic demo notice remains visible.
 - Acceptance: no server-render/hydration mismatch; first visit/empty/corrupt/expired storage safely hides section; repeated view moves item to top; list is capped; clear removes local history; links are safe internal product detail routes; mobile layout remains responsive; lint/typecheck/build and applicable tests pass.
 - This batch does not authorize real customer tracking, cross-device history, recommendations, marketing reminders, Admin publishing or production catalog persistence. Later production integration must query authoritative eligible listings and implement consent/retention/account-isolation policies.
+
+
+## RECENTLY-VIEWED-1 final verification correction — 2026-11-30
+- Current main commit: `1e61ce1b49bd54d9c8611066e6599ec7ed06f676`.
+- GitHub Actions run [46314339422](https://github.com/anshumansukhija-design/Manticore/actions/runs/46314339422) completed successfully on this exact head. Observed successful steps: Node 24 setup, Compose validation, dependency install, lint, server-side model tests (including recently-viewed history tests), MongoDB category persistence/service integration, type-check and production build.
+- The earlier dfe332b3… and 1c083b93… status notes are historical; the current feature code and test follow-up are now CI-verified. Owner-side Codespace browser, responsive, keyboard and screen-reader acceptance remains pending.
+- Current Section 71 status: recently viewed (#12) is demo-only browser-local partial; predictive search already exists as a synthetic-fixture-backed header/API feature. Neither is real customer personalization or live marketplace data.
+- No next dynamic storefront placement is dependency-ready for live activation until secure authentication/RBAC, persistent versioned storefront configuration and authoritative data sources exist. Admin editor remains blocked; do not add an unprotected Admin route.
