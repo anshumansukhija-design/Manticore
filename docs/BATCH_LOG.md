@@ -181,3 +181,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Self-review: distinguished target requirements from current implementation; preserved existing exact-path manifest and 1–3 file batch rule; linked dependent modules to data/service/security prerequisites; retained Sections 41–43 financial/webhook/wallet controls; made seller/customer isolation explicit; did not claim code or test coverage.
 - Documentation-only. No application code, database schema, dependencies, routes, integration or live-money capability changed. No lint/typecheck/build/browser tests were run.
 
+
+
+## Additional platform completeness addendum — 2026-11-29
+
+- Re-reviewed the owner's Section 44 Admin/Seller/Customer/International/Cross-cutting inventory for omissions that span multiple modules.
+- Added Section 45 to `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`: catalogue identity/provenance/recall; pricing governance; trust/risk case operations; B2B RFQ/quote/PO; support SLAs; safe bulk data and migration jobs; environment/feature/release governance; API versioning and webhook lifecycle; SLO/DR/restore/capacity; event/analytics lineage; seller quality/offboarding; and operational ownership/pilot readiness.
+- Cross-referenced Section 45 in manifest, master state, data model, API contracts, security, QA and dependency map.
+- Self-review: additions are distinct from Section 44 and preserve existing state-machine, wallet/finance, tenant-isolation, exact-path manifest and 1–3 file code-batch constraints. Proposed operational targets and legal/provider decisions are not invented or treated as approved.
+- Documentation-only. No app code, schema, dependencies, routes, integrations or live financial/market capability changed. No application lint/typecheck/build/browser tests were run.
