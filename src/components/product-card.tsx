@@ -16,7 +16,6 @@ export function ProductCard({ product }: { product: SampleProduct }) {
         <Link className="product-title" href={"/products/" + product.slug}>{product.name}</Link>
         <p className="product-shop">{product.shop}</p>
         <div className="product-price-row"><strong>₹{product.price.toLocaleString("en-IN")}</strong></div>
-        <DemoWishlistCardToggle product={{ slug: product.slug, name: product.name, shop: product.shop, art: product.art, symbol: product.symbol }} />
       </div>
     </article>
   );
