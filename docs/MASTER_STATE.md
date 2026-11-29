@@ -168,3 +168,10 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Removed the duplicate QA-17 table assignment by converting the older Section 65–66 row to a scope index. QA-01 through QA-17 now each occur exactly once as a detailed traceability table row.
 - Rechecked all traceability table IDs: no duplicate IDs remain. QA checklist contains 17 independently listed gate rows. Manifest DOC-INTL-TRACE-2 exact-path entries are marked complete.
 - Latest manifest completion commit: `38a0680e2d18239e451f92d6a9a6883a1ae54e34`. CI is not yet asserted for the latest main head; no application, browser, security or market tests were run.
+
+
+
+## DOC-OPS-READINESS-1 — pilot operational readiness requirements (2026-11-29)
+- Added canonical Section 69 covering service/environment ownership, backup/restore and owner-approved RPO/RTO, incident response/runbooks, observability/SLI/SLO, staged release/kill-switch/forward recovery, pilot charter/stop/exit criteria, accessibility/performance and evidence register.
+- Added OPS-04…OPS-09 traceability and pending QA/release/roadmap checks. These are documentation requirements, not implementation evidence.
+- Current app remains synthetic; no restore rehearsal, production incident exercise, live monitoring/SLO, pilot acceptance or market launch is claimed. CI success verifies only configured build checks for its commit.
