@@ -696,3 +696,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added versioned CategoryAttributeSet with typed text/number/boolean/enum definitions, flags, optional numeric unit, enum values, duplicate-key/value validation and draft-first lifecycle. Unique category/version index declaration.
 - Category model tests now cover the new schema; no test script/dependency change was needed because category.test.ts was already registered.
 - Schema-only: no product attribute values, admin UI, publication/rollback service, migration/index deployment, records or local DB/browser acceptance. Current storefront remains synthetic.
+
+
+## PRODUCT-ATTRIBUTE-VALUE-1 — verified model foundation (2026-11-30)
+- Exact code head `c399642ce0ea30e5e32d18e6fd4b82b919f55dee`; exact-head CI [46325355429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325355429) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Product optionally stores CategoryAttributeSet ID/version and typed values with unique normalized keys and exactly one matching value field; boolean false is preserved. Products without attributes remain valid.
+- Future authorized service must validate against the referenced approved set and enforce category, required keys, enum values and unit rules.
+- No records, product editor, dynamic forms, search facets, service/API, migration/index deployment or local DB/browser acceptance. Current storefront remains synthetic.

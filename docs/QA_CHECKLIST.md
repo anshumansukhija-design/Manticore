@@ -545,3 +545,12 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Exact-head CI [46324953802](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324953802) passed Compose, install, lint, model tests, MongoDB category integration, type-check and production build.
 - [ ] No Product attribute values, admin UI, publication/rollback service, migration/index deployment, seed or local DB/browser test was performed.
 - [ ] Future product service must validate values against the selected approved set version.
+
+
+## PRODUCT-ATTRIBUTE-VALUE-1 model QA evidence — 2026-11-30
+- [x] Product attribute values use normalized unique keys and explicit type.
+- [x] Exactly one type-matching value field is required; mismatched/multiple values are rejected.
+- [x] Boolean false is accepted; numeric values must be finite; text/enum values must be non-empty.
+- [x] Attribute values require CategoryAttributeSet ID and integer version; product without attributes remains valid.
+- [x] Exact-head CI [46325355429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325355429) passed Compose, install, lint, model tests, MongoDB category integration, type-check and production build.
+- [ ] No referenced-set database lookup, required-key/enum membership service, product editor, search facets, migration/index deployment, seed or local DB/browser test was performed.

@@ -238,3 +238,12 @@ CategoryAttributeSet is a versioned category schema model in `src/lib/server/mod
 - Embedded attributes have normalized key, label, `text | number | boolean | enum` type, required/searchable/filterable flags, optional unit for numeric attributes and allowed values only for enum type.
 - Unique attribute keys and case-insensitive enum values; draft-first lifecycle; unique `(categoryId, version)` index declaration.
 - Product/listing attribute values, service-level validation against an approved set, immutability/publication/rollback, admin forms, API and migration/index deployment are not implemented.
+
+
+## PRODUCT-ATTRIBUTE-VALUE-1 — implemented model slice (2026-11-30)
+
+Product may store an attribute snapshot in `src/lib/server/models/catalogue.ts`:
+- Optional CategoryAttributeSet ObjectId and positive integer version.
+- Embedded typed values use `text | number | boolean | enum`, normalized unique keys and exactly one matching value field; finite numeric values and non-empty text/enum values are validated. Boolean false is treated as a valid value.
+- Any non-empty attribute list requires both set ID and version. Products with no attributes remain backward compatible.
+- Model cannot load the referenced set; future authorized product service must validate category match, approved status, required attributes, enum membership and unit semantics. No product records or migration were created.

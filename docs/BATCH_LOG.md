@@ -1002,3 +1002,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Confirmed no product/listing values, UI, admin, service/API, migration/index deployment, seed or activation. Future product service must validate values against approved version; approved-version immutability is not enforced by schema alone.
 - **Verification:** Code commit `13e814b1e75e5183ddeb9a66251628a1370504ec`; exact-head GitHub Actions run [46324953802](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324953802) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - **Limitations:** No local DB/browser acceptance or actual attribute values were created. Product attribute editing, admin taxonomy and search facets remain unimplemented.
+
+
+## PRODUCT-ATTRIBUTE-VALUE-1 — typed product attribute values (2026-11-30)
+- **Approval:** Exact two code paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; approval CI [46325181983](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325181983) passed.
+- **Changed paths:** `src/lib/server/models/catalogue.ts`, `src/lib/server/models/catalogue.test.ts`.
+- **Implementation:** Product optional CategoryAttributeSet ID/version and strict typed attribute values; normalized unique keys; exactly one matching value field; values require set/version; existing products without attributes remain valid.
+- **Self-review:** Confirmed finite numeric values, non-empty text/enum, false boolean handling, strict nested fields and explicit service-level cross-reference limits. No UI, API, seed, migration/index deployment or fixture change.
+- **Verification:** Code commit `c399642ce0ea30e5e32d18e6fd4b82b919f55dee`; exact-head GitHub Actions run [46325355429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325355429) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- **Limitations:** No local DB/browser acceptance or product attribute records were created. Product service, seller auth, attribute-set lookup/validation, product forms and search facets remain unimplemented.

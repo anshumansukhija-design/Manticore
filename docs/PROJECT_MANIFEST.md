@@ -1520,3 +1520,11 @@ Purpose: store product-specific typed attribute values against an explicit Categ
 - Product values must reference a specific CategoryAttributeSet ID/version. Schema validates value shape only; future authorized product service must load the set and validate category match, approved status, required attributes, type, enum membership and unit semantics.
 - No product editor, seller/admin API, dynamic form, search facet, migration/index deployment, seed, public catalogue change or product attribute backfill is approved. Existing synthetic fixtures remain unchanged.
 - Acceptance requires exact-path diff review, model tests, lint, MongoDB integration, type-check and production build in GitHub Actions. No local DB/browser acceptance is claimed.
+
+
+### PRODUCT-ATTRIBUTE-VALUE-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths only: `src/lib/server/models/catalogue.ts` and `src/lib/server/models/catalogue.test.ts` (2-file code batch; no package/dependency change).
+- Product now optionally stores CategoryAttributeSet ID/version plus strict typed values (`text | number | boolean | enum`) with normalized unique keys and exactly one matching value field. Values require both set ID and version; a product without attributes remains valid.
+- Tests cover all value types including boolean false, snapshot linkage, missing/multiple/mismatched values, duplicate keys and integer version.
+- Exact code commit `c399642ce0ea30e5e32d18e6fd4b82b919f55dee` passed GitHub Actions run [46325355429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325355429): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Model shape only: future service must validate set category, approved status, required keys, enum membership and unit semantics. No product editing, seller/admin API, dynamic forms, search facets, migration/index deployment, seed or local DB/browser acceptance was performed.

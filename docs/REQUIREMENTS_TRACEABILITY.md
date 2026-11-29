@@ -601,3 +601,12 @@ These rows do not complete brand verification, moderation, seller authorization,
 | CATEGORY-ATTRIBUTES-01 | Versioned category-specific attribute schema with typed definitions, flags, enum/unit validation and unique category/version index | `src/lib/server/models/category-attributes.ts`, tests in `category.test.ts`; exact-head CI 46324953802 | implemented at schema/model validation scope; no publication workflow |
 
 This row does not complete Product attribute values, admin taxonomy, service-level versioning/immutability, search facets, product forms, migration/index deployment or public category activation.
+
+
+## PRODUCT-ATTRIBUTE-VALUE-1 — model implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PRODUCT-ATTRIBUTES-01 | Product optionally stores typed attribute values tied to explicit CategoryAttributeSet ID/version; unique keys and single type-matched value | `src/lib/server/models/catalogue.ts`, tests in `catalogue.test.ts`; exact-head CI 46325355429 | implemented at schema/model validation scope; cross-model eligibility not implemented |
+
+This row does not complete product editing, attribute-set lookup/approval validation, seller authorization, catalogue filters, admin taxonomy, migration/index deployment or public product publication.

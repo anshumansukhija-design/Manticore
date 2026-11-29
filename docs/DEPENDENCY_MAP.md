@@ -270,3 +270,13 @@ Versioned category attribute schema model is implemented and exact-head CI passe
 3. Add controlled attribute-set version creation, approval, immutable publication and rollback service; schema status alone is not a publication workflow.
 4. Only after product values and deterministic catalogue query exist, implement attribute filters/facets and product listing forms.
 5. Plan unique category/version index preflight and migration before deploying indexes; no current database index was created.
+
+
+## PRODUCT-ATTRIBUTE-VALUE-1 dependency closure (2026-11-30)
+
+Typed Product attribute-value snapshot is implemented and exact-head CI passed. Continue in dependency order:
+1. Add a reusable listing/product eligibility validator for cross-model consistency: Product↔Category/Brand/AttributeSet; Listing↔Product/SellerProfile/Shop; optional Listing.variantId↔ProductVariant. Enforce approved/active status and ownership/cardinality rules.
+2. Resolve auth/session before seller product/listing write service and enforce seller tenant scope server-side.
+3. Add deterministic public catalogue query service only after eligibility rules and integration tests cover hidden/unapproved records, shop/seller mismatch, variant/product mismatch and brand/category constraints.
+4. Build product edit/admin forms and attribute filters only after service/API and published attribute-set version workflows exist.
+5. Plan index preflight and migrations before deploying schema indexes; no DB indexes or records were created by these model batches.
