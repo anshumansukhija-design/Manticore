@@ -418,3 +418,11 @@ The isolated model tests are wired into CI through `.github/workflows/ci.yml`. D
 - Exact paths: `src/lib/server/services/category-service.ts`, `src/lib/server/services/category-service.test.ts`, `package.json`. The existing CI `test:models` step includes the service test.
 - Isolated tests stub the Mongoose query chain; they verify query projection/order/limit, hidden inactive branches and node-budget failure. This is not a live MongoDB persistence/integration test.
 - Status: CAT-01 remains partial. No API/route, migration, category writes/admin, category attributes/eligibility, SEO/sitemap or synthetic storefront replacement is implemented. A separate MongoDB integration/CI batch is required before public route integration. CAT-02 remains not implemented.
+
+
+## CAT-01 implementation evidence — DB-3D MongoDB integration (2026-11-29)
+
+- Added a dedicated integration test that persists a root/child/leaf hierarchy and an inactive branch, then verifies the DB-3C service returns the active hierarchy and excludes inactive nodes and their descendants.
+- Exact paths: `src/lib/server/services/category-service.integration.test.ts`, `package.json`, `.github/workflows/ci.yml`. CI uses an ephemeral MongoDB 8.0 service and a CI-only URI targeting loopback `manticore_test`; the test rejects any other host/database.
+- CI run `46292255872` for workflow commit `33a700c6315ae63dad115d982d14487961fccb39`: install, lint, model/service tests, MongoDB integration, type-check and production build all passed; container teardown was completing when recorded.
+- CAT-01 is still partial: this verifies model persistence and the read service in a test database only. No migration, seed, public API/route, admin taxonomy, production database or storefront replacement is implemented. CAT-02 remains not implemented.
