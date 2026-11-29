@@ -33,10 +33,10 @@ The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRI
 - No purchase/cart action, real ratings/reviews, verified badges or real offers are fabricated.
 
 ## Known limitations
-- Homepage search still submits to missing `/search`; next UX batch must route it to the functional catalogue.
-- Header still includes redundant Discover/Products/Shops and links to seller/login/cart routes not implemented.
+- Homepage and header search submit to the functional `/products` catalogue.
+- Header navigation is task-based; Categories now opens `/categories`, Shops opens `/shops`, and search submits to `/products`.
 - Product-card heart icon is decorative and not a working wishlist; remove or implement later.
-- Shop links currently filter catalogue; no shop directory/profile route yet.
+- Shop directory exists at `/shops`; cards filter the catalogue. Dedicated shop profile routes are not implemented.
 - Variants are display-only; no selection, cart, checkout or inventory mutation.
 - Data is generated in-memory, not database-backed.
 - Authentication, seller/customer/admin workflows, production search/AI, payments, shipping, returns, settlements, integrations, advertising and international market activation remain unimplemented.
@@ -51,7 +51,7 @@ The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRI
 
 ## Next step
 1. Pull latest main into Codespaces and run the browser smoke test.
-2. Next implementation batch: correct homepage/header navigation, route homepage search to `/products`, remove the decorative wishlist icon or clearly make it non-actionable, and avoid adding dead menu destinations.
+2. Category browser UX-3 is implemented on the feature branch; verify CI and merge. Then continue with database-backed catalogue/shop/seller domains.
 3. Then build database-backed catalogue and shop/seller domains in dependency order.
 
 ## Working rules
@@ -59,3 +59,12 @@ The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRI
 - Never commit secrets.
 - Require owner action for credentials, paid services, live financial actions, legal/tax decisions, market activation and irreversible/high-risk changes.
 - Record exact commits, checks and limitations in the batch log.
+
+
+## UX-3 — Category browser (2026-11-29)
+- Added `/categories` with a left-side vertical category rail and selected-category product-type tile grid inspired by the owner's reference screenshot.
+- The selected category is query-string driven (`?category=<slug>`) and validated against the existing 30-category synthetic fixture; invalid or absent values fall back to the first fixture category.
+- Each of the 12 existing item templates links to `/products` with both category and exact item query. The destination results are existing synthetic listing records; no new catalogue facts or real product imagery were invented.
+- Category navigation now opens `/categories`. Desktop uses a sticky scrollable rail and 3/4-column tile grid; mobile uses a horizontally scrollable category picker and 2-column tiles.
+- Demo taxonomy and synthetic listing status are disclosed. Focus-visible styles and semantic navigation/headings were added.
+- Code is on branch `ux-category-browse`; CI and browser visual verification are pending. Data analysis was unavailable in this turn, so no local screenshot rendering was performed. The owner must pull/merge the branch and visually review in Codespaces after CI.
