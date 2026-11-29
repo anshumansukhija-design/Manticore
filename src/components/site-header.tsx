@@ -97,6 +97,7 @@ export function SiteHeader({
   );
 
   return (
+    <>
     <header className="site-header">
       <div className="container header-inner">
         {homeItem ? (
@@ -280,6 +281,8 @@ export function SiteHeader({
         </div>
       </nav>
 
+
+    </header>
       <nav className="mobile-bottom-nav" aria-label="Quick navigation">
         {bottomItems.map((item) => {
           if (item.type === "action" && item.destination === "focusSearch") {
@@ -297,6 +300,6 @@ export function SiteHeader({
           );
         })}
       </nav>
-    </header>
+    </>
   );
 }
