@@ -161,3 +161,7 @@ All financial values use approved decimal-safe minor-unit/currency representatio
 
 ## Section 48 data-model implications (requirements only)
 Future models must support immutable order-level seller/MoR, invoice and tax responsibility snapshots; export/remittance evidence linked to seller/order/shipment/settlement; versioned lane/category restrictions; seller probation/reserve cases; shop pause distinct from enforcement; staged import jobs and row outcomes; cart/session merge lifecycle; line-level discount/tax/shipping/refund allocations; alert consent/suppression; shipment packages with item-quantity allocation and event history; address/RTO/inspection/claim records; support access grants/audit/export; and migration version/checksum/recovery metadata. No schema is authorized until exact paths and model decisions are approved.
+
+
+## Section 48 review refinement conceptual data requirements
+Order/quote snapshots should retain delivery rule and edition, named place, importer-of-record arrangement, charge components and payer, currency/FX source-rate-time, quote source/expiry and firm-vs-estimate flag. Payment records must distinguish authorization, capture, provider settlement, seller payout, void/reversal and refund; preserve provider references/idempotency and reconciliation exceptions. Conceptual only; no schema approved.
