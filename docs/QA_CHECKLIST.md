@@ -19,7 +19,20 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] User reported dev server ready and homepage GET / returned HTTP 200.
 - [x] GitHub Actions CI passed install, lint, typecheck and build for commit `260d35a332070073e4c41368ca77d1d745488281` (run `46246881941`).
 - [x] `package-lock.json` is committed to main; `npm ci` can use the repository lockfile.
-- [ ] Owner-side browser test of `/products` and the full navigation after pulling latest main.
+- [ ] Owner-side browser test of the latest catalogue, detail route, filters, pagination and full navigation after pulling latest main.
+
+## DEMO-1 synthetic catalogue acceptance
+- [x] Source defines 30 categories with 12 item templates each.
+- [x] Source deterministically generates 720 records: 600 published, 60 draft and 60 suspended.
+- [x] Source defines 45 synthetic shops, 30 synthetic sellers and 24 synthetic brands.
+- [x] Build-time dataset integrity checks cover counts, unique listing IDs/slugs/SKUs, reference integrity, shop/seller ownership, category attributes, stock/condition coverage and search/filter/sort self-checks.
+- [x] Public catalogue function only searches published listings.
+- [x] Public slug lookup only returns published listings; draft/suspended slugs resolve to not-found.
+- [x] Catalogue route includes query, category, shop, brand, stock, condition, price, sort and pagination controls.
+- [x] Product card destinations now have a published-listing detail route.
+- [x] Synthetic content is disclosed; no fake ratings/reviews, verified badges or purchase actions are shown.
+- [ ] GitHub Actions lint/typecheck/build for the final DEMO-1 commit completes successfully.
+- [ ] Owner-side browser verification of filter combinations, pagination, product details and hidden listing 404.
 
 ## Marketplace product acceptance
 - [ ] Homepage is the primary discovery experience; no redundant top-level Discover/Products menu.
@@ -52,7 +65,8 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 
 ## Accessibility and usability
 - [ ] Keyboard navigation and visible focus.
-- [ ] Inputs have labels and validation messages.
-- [ ] Color contrast and semantic headings reviewed.
+- [x] Catalogue form controls have visible labels and GET-based URL state.
+- [x] Product illustration on detail page has accessible image semantics.
+- [ ] Color contrast and semantic headings reviewed in browser.
 - [ ] Loading, empty, error and success states exist.
 - [ ] Mobile and desktop layouts reviewed.
