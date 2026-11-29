@@ -41,6 +41,7 @@ No application path is approved yet. Entries marked proposed are planning only; 
 | docs/AI_SEARCH_SPEC.md | grounded AI search rules | ai-search | complete |
 | docs/SECURITY_CHECKLIST.md | security review checklist | security | complete |
 | docs/QA_CHECKLIST.md | quality and acceptance tests | qa | complete |
+| docs/SELF_REVIEW_PROTOCOL.md | mandatory assistant self-review loop for every task | project-wide/quality | complete; active
 | docs/RELEASE_CHECKLIST.md | pilot and release readiness | release | complete |
 
 ## Stage 1 — Storefront/navigation (proposed next application batch)
@@ -77,7 +78,8 @@ Future modules may include product/catalogue, shops/sellers, inventory, search, 
 ## Self-review corrections
 - The owner-provided roadmap has now been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
 - Avoid moving the working homepage/header/footer into a route group or new folders unless a later approved migration has a clear benefit; preserve existing paths by default.
-- The homepage currently contains sample products and static category counts; product cards also display sample star ratings. Do not present demo content or invented counts/ratings as live marketplace data. The proposed Batch 1A removes unsupported counts/ratings and adds visible demo disclosures.
+- The homepage currently contains sample products and static category counts; product cards also display sample star ratings. Do not present demo content or invented counts/ratings as live marketplace data. These UI corrections must be listed in their own exact-path batch if not included in the current approved route batch.
+- Mandatory assistant self-review is defined in docs/SELF_REVIEW_PROTOCOL.md and is required after every task.
 - Navigation currently points to routes that have not been built. The user confirmed /products returns 404. Add each route only when its supporting feature and manifest batch are approved.
 - The previous batch log grouped four files into one batch despite the 1–3 file rule. Corrected history is recorded in docs/BATCH_LOG.md.
 
