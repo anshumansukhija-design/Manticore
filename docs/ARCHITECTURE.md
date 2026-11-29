@@ -34,8 +34,8 @@ The AI parser does not query arbitrary collections, write records, or supply pro
 - Order item data is snapshotted at purchase time.
 
 ## Database and integrations
-Proposed database: MongoDB Atlas with Mongoose, pending owner approval and a documented decision. Use one data-access approach consistently.
-- Validate inputs with Zod at external boundaries.
+Initial persistence decision: MongoDB with Mongoose, following ADR-004 and the supplied roadmap. Local development uses the repository's MongoDB 8.0 Compose service; production managed host/region/plan and backups remain deployment-owner decisions. Use one data-access approach consistently.
+- Validate inputs and environment configuration with Zod at external boundaries.
 - Store product images in object storage through a storage adapter.
 - Authentication provider, email, payment and shipping providers remain undecided until requirements, supported regions, costs and security are reviewed.
 - Use provider sandbox for payment testing; no live payment processing in early stages.
@@ -91,3 +91,9 @@ The current main application is a Next.js synthetic demo using fixture data; it 
 
 ## Section 47 architecture implications and phase boundaries
 Architecture target remains a modular monolith with explicit domain/service contracts. Section 47 requires market-aware customs/landed-cost and reverse-logistics services; provider capability adapters for regional payments/address/tax validation; immutable finance periods and reconciliation exceptions; evidence-based IP/recall workflows; scoped support access and centralized risk/WAF policy; location-aware inventory/allocation and carrier/fleet event adapters; private customer document/return/notification services. These modules must not bypass server RBAC, tenant ownership, audit, outbox/idempotency or immutable snapshots. Phase 1 uses one approved market and only core provider/operational capabilities; advanced international, fleet, wallet, ads and integrations remain gated. No domain module is approved to be implemented directly in UI/page components.
+
+
+## Current development environment (2026-11-29)
+- Node.js 24 LTS is pinned in `.nvmrc` and consumed by CI.
+- Local MongoDB 8.0 is provided by `compose.yaml`; use `.env.example` as a local-only template.
+- No database connection/model/service code has been implemented yet. DB-1 and DB-2 are the next approved server-foundation batches in `PROJECT_MANIFEST.md`.
