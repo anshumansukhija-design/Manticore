@@ -219,3 +219,12 @@ DB-3A final verification update (2026-11-29): final category test commit `72cb73
 
 
 DB-3B final verification update (2026-11-29): CI run `46291581808` passed install, lint, category model/tree tests, type-check and production build for final code commit `cb28ec07c7ba25a8900e078145415935783dae30`. The manifest marks the DB-3B exact paths complete. CAT-01 remains partial and CAT-02 remains not implemented; no database/API/storefront integration is claimed.
+
+
+## DB-3C — bounded public category read service (2026-11-29)
+
+- Added `src/lib/server/services/category-service.ts`: server-only read service queries a bounded category snapshot, validates it through the DB-3B tree utility and returns only active branches with active ancestors.
+- Added isolated query-chain tests and included them in `npm run test:models` (`src/lib/server/services/category-service.test.ts`, `package.json`). The tests mock the Mongoose query and do not establish MongoDB persistence.
+- CI run `46291972210` for package-script commit `2f177484499f9f57918806bed319990607bbd2b3`: install, lint, category model/tree/service tests and type-check passed; production build was still running when this entry was prepared. Verify final CI status before closure.
+- Current public `/categories` page remains synthetic and unchanged. No API, route integration, category write/admin, migration, seed or production taxonomy is implemented.
+- Next dependency: add a real MongoDB integration test and CI database service, then connect the route only after persistence behavior is verified. CAT-01 remains partial; CAT-02 remains not implemented.
