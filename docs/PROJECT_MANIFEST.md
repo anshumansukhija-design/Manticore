@@ -1333,3 +1333,15 @@ Scope: visual design and icon only. Keep the product-card toggle in its current 
 - Exact code paths: `src/components/demo-wishlist.tsx`, `src/app/globals.css`; exact approved scope only. Product card placement, separate navigation link, browser-local storage model, events, route and failure behavior are unchanged.
 - Code commit `9ef32a3d520b0ab13043cf4fa5d10b50b83a9dcb` passed GitHub Actions run [46320430429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46320430429) on the exact SHA: install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Static self-review: no circle border; 46px target exceeds 44px minimum; SVG is decorative and the button retains dynamic accessible name, `aria-pressed`, keyboard focus, and screen-reader status; control remains a sibling of product link and does not trigger navigation. Owner visual/mobile/touch/keyboard/screen-reader acceptance remains pending; no browser acceptance is claimed.
+
+
+## WISHLIST-AND-MOBILE-SEARCH-UX-2 — owner-authorized visual refinement (2026-11-30)
+The owner requests a less awkward wishlist heart, a lower/cleaner mobile search placement, and a prominent product-detail wishlist action. This exact-path approval authorizes only the following UI files; no data model, storage, navigation, authentication, account sync or commerce behavior changes.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/globals.css` | Refine the product-card save icon styling and mobile header/search layout | Heart has no enclosing circular control; remains a visible 44px+ keyboard/touch target with clear saved/focus states; mobile search occupies a separate full-width row below the brand/actions with safe spacing and working suggestions | approved |
+| `src/components/demo-wishlist.tsx` | Refine accessible card heart presentation and product-detail save CTA | Card toggle remains a separate button from product navigation, with dynamic accessible name, `aria-pressed`, storage synchronization and failure disclosure unchanged; detail CTA becomes prominent and easy to locate | approved |
+| `src/app/products/[slug]/page.tsx` | Move the detail wishlist action near the product title/price | Save action appears in the first product information block, before secondary metadata/description; no purchase action or false availability added | approved |
+
+Acceptance requires static review of exact diffs, lint, model/server tests, type-check and production build in GitHub Actions on the exact code head. Owner visual/mobile/touch/keyboard/screen-reader review remains pending until performed in the local browser.
