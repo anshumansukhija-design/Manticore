@@ -95,3 +95,7 @@ Main currently contains a synthetic demo homepage/catalogue/detail/shop director
 
 ## Phase scope and Section 47
 The product requirements now explicitly separate Phase 1 Core Marketplace Pilot from Phase 2/Post-launch gated features and the full enterprise/international target. Phase 1 is deliberately limited to one approved market and a safe core transaction lifecycle, while retaining extensible schemas. International customs/DDP, reverse logistics, additional rails/mandates, multi-location/carrier automation, delivery fleet, advanced IP/support/WAF and wallet/ads/B2B remain gated. Section 47.10 lists unresolved owner decisions; requirements are not implementation evidence.
+
+
+## Phase scope and Section 47
+The product requirements now explicitly separate Phase 1 Core Marketplace Pilot from Phase 2/Post-launch gated features and the full enterprise/international target. Phase 1 is deliberately limited to one approved market and a safe core transaction lifecycle, while retaining extensible schemas. International customs/DDP, reverse logistics, additional rails/mandates, multi-location/carrier automation, delivery fleet, advanced IP/support/WAF and wallet/ads/B2B remain gated. Section 47.10 lists unresolved owner decisions; requirements are not implementation evidence.
