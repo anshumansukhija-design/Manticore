@@ -817,3 +817,14 @@ Scope: this batch documents how the owner can run the existing Next.js demo in t
 | `docs/BATCH_LOG.md` | Record implementation, self-review and verification limits | commit and actual CI status recorded; no unverified test claim | approved |
 
 Scope clarification: remove only the redundant category showcase from the homepage. Do not remove the dedicated category browser, category navigation links, catalogue category filters, or category data. This request authorizes a single source-file code change; no CSS cleanup or other page redesign is included.
+
+
+## NAV-2G — remove redundant desktop category-family strip (owner request 2026-11-30)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/components/site-header.tsx` | Remove the extra desktop category-family strip shown below the main header | No horizontal family/category bar on desktop; keep the main header's All Categories link, header search, main navigation, mobile drawer and bottom navigation | approved |
+| `src/app/layout.tsx` | Stop fetching/passing category root data solely for the removed header strip | Remove unnecessary category page data read from root layout; header no longer receives categoryRoots | approved |
+| `src/app/globals.css` | Remove obsolete category-family strip styling | No unused category-family row/scroll/chip rules; preserve all other header and mobile nav styles | approved |
+| `docs/PROJECT_MANIFEST.md` | Track this targeted correction | Exact paths and scope recorded; no category page/taxonomy deletion | approved |
+
+Rationale: the strip was added as a quick category-family browsing shortcut, but it duplicated the main All Categories navigation and the dedicated category browser. Owner says it is unwanted. Remove it; do not replace it with another desktop strip. Keep categories accessible through the existing main nav and mobile navigation.
