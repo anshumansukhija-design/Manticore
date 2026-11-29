@@ -104,3 +104,11 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 7–9 and 13.
 ## Section 41 data-model requirements — 2026-11-29
 
 Add entity-level uniqueness scope, FK/ownership, query-driven indexes, lifecycle/deletion and retention rules before each migration. Model separate order, payment attempt, fulfillment group, return/refund and seller settlement states; reservation records and append-only inventory/finance ledgers; provider event/idempotency records; campaign billing/valid-event records; canonical product vs variant/SKU vs seller offer; localized content by stable ID/locale/version; and media processing/approval states. Do not cascade-delete financial, dispute or audit evidence. Preserve immutable currency, price, tax and commission snapshots. These are target contracts, not implemented schemas.
+
+
+## Wallet domain model requirements — 2026-11-29
+
+Target entities/records to design before migration (names are conceptual, not approved schema names): WalletAccount/WalletOwner; WalletLedgerTransaction; LedgerEntry (balanced debit/credit postings); WalletFundingIntent/PaymentTender; WalletReservation; WalletRefundAllocation; SellerEarning/Settlement; PayoutRequest/PayoutAttempt; PromotionalCredit/PromotionLiability; ProviderWebhookEvent; ReconciliationRun/ReconciliationException; WalletLimit/PolicyVersion; and FinanceAuditEvent.
+
+Required invariants: wallet owner and currency are explicit; amounts use integer minor units; posted entries are append-only and balanced; available balance is derived or safely materialized from journal; no direct balance mutation; each operation has idempotency/provider references; customer cash and non-cash promo value remain distinct; seller pending/held/available/paid states are separate; financial/order snapshots are immutable; correction uses linked compensating entries; records cannot be cascade-deleted. Model per-market eligibility, limits, status/freeze, timestamps, actor, reason and audit metadata. This is a target model only; legal/accounting/provider design and manifest approval precede migrations.
+
