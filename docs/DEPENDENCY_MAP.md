@@ -160,3 +160,8 @@ First complete and verify the focused category/navigation/footer/CI branch. Then
 - Scoped support depends on ticketing, least-privilege RBAC, masking, audit/export controls and break-glass workflow.
 - Abuse controls depend on identity/session, gateway/API quotas, WAF/bot controls, provider budget and deterministic search fallback.
 - Migration safety depends on versioned migrations, compatibility policy, backups, observability, staging fixtures and tested restore/forward-recovery runbooks.
+
+
+## Section 48 review refinement dependencies
+- Cross-border checkout depends on approved market/lane delivery-term rules, importer-of-record capability, duty/tax data source, FX source, quote validity policy and buyer disclosure before price/checkout can be activated.
+- Payment/order activation depends on provider-specific state machine, inventory reservation, durable idempotency/event processing, reconciliation queue and balanced ledger; seller payout recovery depends on the refund policy and finance ledger.
