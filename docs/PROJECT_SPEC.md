@@ -91,3 +91,7 @@ Use `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 41–46 for the detailed
 
 ## Current implementation and focused work snapshot (2026-11-29)
 Main currently contains a synthetic demo homepage/catalogue/detail/shop directory. Category browser restoration, truthful footer destinations and reproducible CI are being worked on in audit-current-focus-2026-11-29; CI/browser verification is pending. Production database, auth/RBAC/tenant isolation, seller/customer/admin workflows, live commerce, AI provider integration, wallet, ads and international activation remain target scope. See root PROJECT_STATUS.md, docs/MASTER_STATE.md and docs/REQUIREMENTS_TRACEABILITY.md for evidence.
+
+
+## Phase scope and Section 47
+The product requirements now explicitly separate Phase 1 Core Marketplace Pilot from Phase 2/Post-launch gated features and the full enterprise/international target. Phase 1 is deliberately limited to one approved market and a safe core transaction lifecycle, while retaining extensible schemas. International customs/DDP, reverse logistics, additional rails/mandates, multi-location/carrier automation, delivery fleet, advanced IP/support/WAF and wallet/ads/B2B remain gated. Section 47.10 lists unresolved owner decisions; requirements are not implementation evidence.
