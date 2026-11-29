@@ -49,3 +49,9 @@ Do not implement downstream UI before its data/service/permission contract exist
 ## Section 41 dependency additions — 2026-11-29
 
 Order/payment state machine + idempotent provider events + reservation ledger → safe checkout and fulfillment; inventory TTL/late-payment reconciliation → no oversell; immutable order/commission/tax snapshots + finance ledger → refunds/settlements/reconciliation; campaign eligibility + event filtering + billing ledger → ads; taxonomy/market validation + AI intent schema → grounded search; upload intent + scanning/processing + asset lifecycle → safe media; stable IDs/localized versions/fallback → market-ready content; data inventory/retention/consent → privacy export/deletion; Stage 0 source reconciliation + exact manifest approval → every implementation batch. These prerequisites must precede dependent UI or live activation.
+
+
+## Wallet feature dependency chain — 2026-11-29
+
+Approved market/legal/accounting/provider model + auth/RBAC/audit → wallet ownership/currency/limits and immutable ledger contracts → provider funding intents/webhook verification + reconciliation → customer wallet history/summary → atomic wallet reservation and split-tender checkout → tender-aware refund/chargeback flows → seller earnings/holds/settlement → payout provider and reconciliation → finance/admin wallet controls and reporting. Promotional credits require separate liability and policy rules. Do not build wallet UI as a standalone balance mock before its ledger/service contract; live funding/transfers/payouts are last and market-gated.
+
