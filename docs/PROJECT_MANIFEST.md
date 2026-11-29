@@ -942,3 +942,17 @@ Purpose: when a buyer is browsing a product category such as Footwear, show only
 | `docs/BATCH_LOG.md` | Record owner intent, self-review and verification | Clear synthetic-data limitation | approved |
 
 Rules: do not invent real brand/category relationships. Brand associations are derived from the published synthetic listing fixtures and must be disclosed as demo data. A category brand link must apply both the selected category and brand to the catalogue. Search within the brand directory must not broaden beyond the selected category. No new dependency, brand detail page, admin brand management, real brand data or live offer is authorized. Batch limit: three code files.
+
+
+## BRAND-DISCOVERY-1 verification and homepage entry (owner request 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/brand-discovery.test.ts` | Add deterministic tests for category-scoped brand fixture associations | Each demo category has exactly five associated fixture brands; all associations come from its published listings; category groups are narrower than the global brand set | approved |
+| `package.json` | Include the brand-discovery test in `test:models` | Existing test command runs the new test; no dependency added | approved |
+| `src/app/page.tsx` | Replace homepage's mixed-category generic brand tiles with one functional category-first brand directory link | Homepage brand entry routes to `/brands`; it no longer presents a mixed brand list that bypasses category selection | approved |
+| `docs/PROJECT_MANIFEST.md` | Track exact test/homepage paths | scope authorized | approved |
+| `docs/MASTER_STATE.md` | Record current implementation and test status | CI pending until observed | approved |
+| `docs/BATCH_LOG.md` | Record test, homepage entry and self-review | truthful verification | approved |
+
+Batch limit: three code files. Do not add real-world brand names or assert category-brand relationships unsupported by the synthetic listings.
