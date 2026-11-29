@@ -452,3 +452,11 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 ## WISHLIST-PAGE-1 documentation verification closure
 - Documentation/evidence commit \`2d922bd325f70807d1666063a37b155a2f9234e0\` passed GitHub Actions run [46318810743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318810743) on that exact head: install, lint, server/model tests, MongoDB integration, type-check and production build.
 - This confirms the wishlist implementation and owner-pending manual QA status were recorded in the project controls. Browser acceptance remains pending.
+
+
+## WISHLIST-CARD-VISIBILITY-1 — implementation verification (2026-11-30)
+- Corrected the low-discoverability product-card save control: a 46px circular heart button now overlays the top-right of the product image; unsaved/saved states are visually distinct, with accessible name, pressed state, title, keyboard focus ring and disabled/loading behavior.
+- Product-card image navigation remains a separate Link; exactly one wishlist toggle is rendered per shared card. Existing browser-local validation/storage/event behavior is unchanged.
+- Exact approved code paths only: \`src/components/product-card.tsx\`, \`src/components/demo-wishlist.tsx\`, \`src/app/globals.css\`.
+- Final code head \`23eda921e336c58cd69d8c02a3720d8e30c3aa32\` passed GitHub Actions run [46319528239](https://github.com/anshumansukhija-design/Manticore/actions/runs/46319528239): install, lint, server/model tests, MongoDB integration, type-check and production build.
+- Static review verified the button is a sibling of the product Link, overlay is outside the image's clipping area, and the save action appears once. Owner visual/mobile/touch/keyboard/screen-reader confirmation remains pending; no browser acceptance is claimed.

@@ -517,3 +517,11 @@ Section 71 requires safe fallback and independently administered configuration f
 - Verification: Batch A run [46318438033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318438033) passed exact code head \`66b0017717fc914f7c460455ae89e2c22fb93879\`; Batch B run [46318601618](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318601618) passed exact code head \`f7c9bf5adf443928f8da333dcc75836abc070395\`.
 - Scope limitation: this does not satisfy production account wishlist, seller/customer auth, live alerts, inventory reservation, cart/checkout or complete real product assortment.
 - Manual acceptance remains owner-pending.
+
+
+## WISHLIST-CARD-VISIBILITY-1 — implementation verification (2026-11-30)
+- Corrected the low-discoverability product-card save control: a 46px circular heart button now overlays the top-right of the product image; unsaved/saved states are visually distinct, with accessible name, pressed state, title, keyboard focus ring and disabled/loading behavior.
+- Product-card image navigation remains a separate Link; exactly one wishlist toggle is rendered per shared card. Existing browser-local validation/storage/event behavior is unchanged.
+- Exact approved code paths only: \`src/components/product-card.tsx\`, \`src/components/demo-wishlist.tsx\`, \`src/app/globals.css\`.
+- Final code head \`23eda921e336c58cd69d8c02a3720d8e30c3aa32\` passed GitHub Actions run [46319528239](https://github.com/anshumansukhija-design/Manticore/actions/runs/46319528239): install, lint, server/model tests, MongoDB integration, type-check and production build.
+- Static review verified the button is a sibling of the product Link, overlay is outside the image's clipping area, and the save action appears once. Owner visual/mobile/touch/keyboard/screen-reader confirmation remains pending; no browser acceptance is claimed.
