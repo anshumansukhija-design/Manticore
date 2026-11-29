@@ -9,7 +9,7 @@ import {
   type DemoShop,
 } from "@/lib/sample-products";
 
-const shopSlugSchema = z.string().regex(/^test-shop-\\d{2}$/, "Invalid demo shop slug");
+const shopSlugSchema = z.string().regex(/^test-shop-[0-9]{2}$/, "Invalid demo shop slug");
 
 export type DemoShopProfile = {
   shop: DemoShop;
