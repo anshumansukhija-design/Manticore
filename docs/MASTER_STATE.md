@@ -11,7 +11,7 @@ Last updated: 2026-11-29
 - User terminal output showed dev server ready and homepage GET / returned HTTP 200.
 - Batch 1A added the /products route in GitHub; owner-side route verification is pending.
 - User also reported GET /categories returned 404 because no category route exists yet.
-- GitHub Actions initially failed because the repository lockfile was absent; the workflow cache setting was corrected. CI for the corrective commit is running.
+- GitHub Actions passed install, lint, typecheck and build on commit `65b78818490cfbf56b0d3beac3a7b7ba9bf81a0e` after removing npm caching. The package-lock file is still absent from the remote repository, so dependency resolution is not yet lockfile-reproducible.
 
 ## Project control documents
 The following have been created on GitHub under docs/:
