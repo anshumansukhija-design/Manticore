@@ -123,3 +123,8 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2, 10–17.
 - [ ] Logs, analytics, exports and support tools redact secrets and minimize personal data.
 - [ ] Backups, restore, retention/deletion, incident response and security monitoring have tested operational controls.
 
+
+
+## Section 45 security review additions
+
+Before implementing Section 45 capabilities, include threat/risk review for product merge/recall traceability; price and quote tampering; fraud/risk case access; B2B organization/negotiated-price isolation; support-agent privilege boundaries; malicious bulk files and export/formula injection; environment/feature-flag and release controls; API credential scopes/rotation and webhook replay; backup/restore access and encryption; analytics/event PII leakage; seller offboarding/access revocation; and operational runbook/incident permissions. All high-risk actions require least privilege, validation, audit and safe recovery. Requirements only; no controls are claimed implemented.
