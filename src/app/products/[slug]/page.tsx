@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RecentlyViewedTracker } from "@/components/recently-viewed-products";
 import { ProductCard } from "@/components/product-card";
+import { DemoVariantSelector } from "@/components/demo-variant-selector";
 import { notFound } from "next/navigation";
 import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
 import { getRelatedDemoListings } from "@/lib/related-demo-listings";
@@ -74,12 +75,7 @@ export default async function DemoProductDetail({
 
           <div className="mt-6">
             <h2 className="font-medium">Demo variants</h2>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {listing.variantOptions.map((option) => (
-                <li key={option} className="rounded-md border border-gray-300 px-3 py-2 text-sm">{option}</li>
-              ))}
-            </ul>
-            <p className="mt-2 text-xs text-gray-500">Variants are display-only test values; selection and ordering are not implemented yet.</p>
+            <DemoVariantSelector options={listing.variantOptions} />
           </div>
 
           <div className="mt-6">
