@@ -2,60 +2,54 @@
 
 Last reviewed: 2026-11-29
 
-## Project identity
-
-- Name: Manticore
-- Description: AI-powered multi-vendor marketplace
+## Identity
+- Product: Manticore — AI-powered multi-vendor marketplace
 - Tagline: One Marketplace. Endless Possibilities.
 - Repository: https://github.com/anshumansukhija-design/Manticore
-- Default branch: main
+- Branch: main
 
-## Verified application state
+## Current repository evidence
+- Next.js App Router, TypeScript and Tailwind CSS v4 foundation.
+- Homepage, shared header/footer, product card and sample product data.
+- `/products` route exists; it displays demo catalogue content with a disclosure.
+- `package-lock.json` is committed.
+- Latest inspected GitHub Actions run: [46246881941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46246881941), success on commit `260d35a332070073e4c41368ca77d1d745488281`.
+- User previously reported local install, lint, typecheck, production build and homepage HTTP 200. Assistant did not run a new local or browser test in this documentation task.
 
-- Next.js App Router, TypeScript and Tailwind CSS v4 foundation exists.
-- Responsive homepage, shared header/footer, product card and clearly labelled sample data exist.
-- User terminal output confirmed dependency installation completed after git pull origin main.
-- User terminal output confirmed npm run lint, npm run typecheck and npm run build passed.
-- User terminal output showed development server ready and homepage GET / returned HTTP 200.
-- GET /products returned 404 because the product route has not been implemented.
-- GitHub Actions CI workflow exists; its successful run has not yet been confirmed.
+## Product direction
+Read `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. Manticore is a functional, international-ready multi-vendor marketplace, not a decorative site. The homepage is the primary discovery experience. Avoid redundant top-level Discover/Products pages. Complete product and approved shop discovery must be supported by search/directories. Admin is intended to control the full marketplace through secure, auditable configuration and operations.
 
-## Project planning documents
+## Implemented foundation vs not implemented
+Implemented foundation:
+- Homepage and shared UI.
+- Clearly labeled sample product data.
+- `/products` demo catalogue route.
+- Project specification, roadmap, architecture, data/API, AI search, security, QA, release and self-review documents.
 
-Control documents have been created under docs/, including PROJECT_SPEC.md, PROJECT_MANIFEST.md (draft, awaiting owner approval), MASTER_STATE.md, ARCHITECTURE.md, ARCHITECTURE_DECISIONS.md, DEPENDENCY_MAP.md, BATCH_LOG.md, API_CONTRACTS.md, DATA_MODEL.md, AI_SEARCH_SPEC.md, SECURITY_CHECKLIST.md, QA_CHECKLIST.md and RELEASE_CHECKLIST.md.
+Not yet implemented:
+- Database and production data APIs.
+- Product detail route.
+- Category navigation/directory and category-specific attributes.
+- Product/shop search and AI search.
+- Shop directory/storefront and seller/business onboarding.
+- Authentication, customer account and seller portal.
+- Admin Control Center and configuration framework.
+- Inventory, cart, checkout, orders, payments, shipping, returns and settlements.
+- Homepage builder, theme/font settings, integrations, advertising and international market activation.
 
-The detailed roadmap supplied by the user has been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
+## Known navigation mismatch
+The current header still displays Discover, Products and Shops, plus Sell, Account and Cart links. Some destinations are not implemented, and the accepted product direction is to remove redundant Discover/Products top-level navigation while keeping all real customer tasks accessible. This is a planned next application batch, not yet changed.
 
-## Self-review notes
-
-- The manifest was audited and corrected to remove wildcard path families that were not exact file entries.
-- Avoid unnecessary route-group or component-path migrations; preserve the working homepage and existing paths.
-- The homepage has demo products and static category counts; these must be labeled as sample/demo or removed before public use.
-- The user confirmed /products returns 404; routes should be implemented only in approved small batches.
-- The prior batch log grouped too many documentation files together and has been corrected to avoid claiming that grouped batch discipline was followed.
-
-## Not implemented
-
-- Database and backend API
-- Product/shop data search
-- AI search
-- Authentication and access control
-- Seller/customer/admin workflows
-- Inventory, cart, checkout and orders
-- Payments, shipping and returns
+## Project documents
+- `docs/PROJECT_SPEC.md`
+- `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`
+- `docs/PROJECT_MANIFEST.md`
+- `docs/MASTER_STATE.md`
+- `docs/ARCHITECTURE.md`
+- `docs/ARCHITECTURE_DECISIONS.md`
+- `docs/DEPENDENCY_MAP.md`
+- `docs/BUILD_ROADMAP_AND_PROMPTS.md`
+- `docs/SELF_REVIEW_PROTOCOL.md`
 
 ## Next step
-
-1. Pull the latest main branch into Codespaces.
-2. Review docs/PROJECT_MANIFEST.md and approve its stage order and next batch.
-3. Add the attached detailed roadmap file to docs/BUILD_ROADMAP_AND_PROMPTS.md.
-4. Begin only the approved application batch and verify it with documented commands.
-
-## Working rules
-
-- Work in small batches and preserve existing files.
-- User handles terminal commands; provide simple copy/paste steps.
-- Never create application files outside the approved manifest.
-- Never invent test results or marketplace data.
-- Never commit secrets or credentials.
-- Require user action for account verification, paid services, live transactions, legal/business decisions and irreversible actions.
+Pull latest main into Codespaces, run lint/typecheck/build, then begin the manifest-listed homepage/header correction batch. Do not add placeholder routes or fake live data just to make menus appear complete.
