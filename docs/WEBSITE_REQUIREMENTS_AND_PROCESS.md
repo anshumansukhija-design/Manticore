@@ -237,7 +237,7 @@ The supplied roadmap defines these dependency stages:
 
 **Stage-number reconciliation:** the attached PDF places auth/role guards early and includes separate product/catalog, seller/inventory and search stages; the Markdown guide has a shorter/differently numbered outline. Do not silently renumber completed work. Preserve the dependency order and map stage names to the current manifest. The next code batch is decided from actual current state, not this target sequence alone.
 
-## 17. Mandatory QA/security gates (16)
+## 17. Mandatory QA/security gates (17)
 
 1. Seller tenant isolation: Seller A cannot read/change/delete Seller B's private listings, inventory logs, orders or shop settings.
 2. Customer privacy isolation: Customer A cannot access Customer B's private profile, cart, wishlist or orders.
@@ -256,7 +256,7 @@ The supplied roadmap defines these dependency stages:
 15. Rate limiting and schema validation for auth, search/AI, uploads and checkout.
 16. Immutable audit logging for critical actions plus clean lint/typecheck/build gate.
 
-These are acceptance requirements, not claims that current code already passes them. Each is implemented/tested at the relevant stage.
+17. Security and marketplace-integrity gates must also cover: complaint/grievance deadlines and privacy; notice/report/appeal workflow; buyer-seller message/thread tenant isolation and attachment safety; consent-gated analytics/ads; seller/product disclosure validation; price-history and discount evidence; ranking/sponsored-label transparency; dark-pattern review; seller scorecard fairness/minimum sample and appeal; and market-specific regulatory acceptance. These are acceptance requirements, not claims that current code already passes them. Each is implemented/tested at the relevant stage.
 
 ## 18. Owner-provided visual reference interpretation
 
@@ -627,7 +627,7 @@ A page alone is not done. The workflow must persist correct data, enforce permis
 Maintain a project-controls traceability matrix mapping:
 Requirement ID → source → journey/module → exact manifest paths → API/data contract → acceptance test → status → evidence.
 
-Suggested ID families: EXP (experience/navigation/home), CAT (taxonomy/catalogue), SHOP (seller/shop/business), ADM (admin), INT (integrations), COM (commerce/orders/payments), FIN (finance), ADV (ads), MKT (markets), SEC (security/privacy), OPS (operations), QA (testing/release).
+Suggested ID families: EXP (experience/navigation/home), CAT (taxonomy/catalogue), SHOP (seller/shop/business), ADM (admin), INT (integrations), COM (commerce/orders/payments), FIN (finance), ADV (ads), MKT (markets), SEC (security/privacy), OPS (operations), QA (testing/release), GRV (grievance/consumer complaints), MSG (buyer-seller communication), TRU (trust/safety/reporting/appeals), DISC (seller/product transparency and price claims), CONS (consent/tracking preferences), SELLQ (seller quality/performance), MOB (mobile web/PWA), and REG (market-specific regulatory controls). Section 65 requirements must receive stable IDs in the project traceability matrix before implementation; IDs are not inferred from section numbers alone.
 
 Any requirement change identifies impact on UX, routes, data/API, security, manifest, dependencies, tests and migration. Preserve history; don't silently remove requirements.
 
@@ -1247,18 +1247,20 @@ This section extends Sections 41–46. It records requirements and phase gates; 
 - Seller application/verification with manual review; shop profile; product/variant/offer lifecycle; restricted-product checks; protected media workflow.
 - Inventory ledger and concurrency-safe reservations (single location per seller may be pilot limitation, but schema must not block future locations); deterministic search, filters, category/shop directories; AI search only after deterministic service and only validated intent.
 - Customer account, saved address, cart, server price/stock validation, order snapshots, seller fulfillment groups, one approved payment rail/provider, signed idempotent webhooks, refund/cancel states, basic shipping/tracking and support.
+- Minimum consumer-protection offering: accessible complaint/grievance intake and case tracking; a documented notice/report/appeal route for unsafe/illegal listings; seller/product/offer disclosures required for the approved market; customer-facing privacy/consent preferences; and a buyer-seller inquiry channel only if staffed and abuse-moderated. Market-specific grievance deadlines and public contacts must be configured and tested before launch.
 - Minimum Admin: real queues/reports, moderation, seller/listing review, orders/refunds, market/payment config, roles, audit, health and reconciliation exception visibility. No menu for nonworking actions.
 - Seller: onboarding, listing, stock, order pack/ship, tracking, support and settlement statement visibility; seller cannot mark payment paid or edit balances.
-- Customer: browse/detail, account, checkout, order history/tracking, invoice/receipt when legally required, return/refund request, privacy and transactional notification controls.
+- Customer: browse/detail, account, checkout, order history/tracking, invoice/receipt when legally required, return/refund request, privacy and transactional notification controls. Show seller identity and required product/offer disclosures, clear sponsored labels, accurate prior-price/discount evidence where applicable, and an accessible complaint/report path.
 - Financial controls: balanced ledger, immutable snapshots, provider reconciliation, controlled refunds/payouts, basic period close/lock before any production financial close.
-- Pilot gates: legal entity/market/provider approvals, privacy/security review, critical journey tests, all applicable QA gates, backup/restore drill, support and incident runbooks, monitoring, accessible responsive audit.
+- Pilot gates: legal entity/market/provider approvals, privacy/security review, critical journey tests, all applicable QA gates, backup/restore drill, support and incident runbooks, monitoring, accessible responsive audit; verified complaint/grievance handling and regulatory contacts; notice/report/appeal; seller/product/price disclosures; consent enforcement; and applicable market compliance checklist with evidence.
 
 **Phase 2 — Post-pilot / gated modules:**
 - Multi-country/locale/currency activation; DDP/recipient-paid customs lanes; customs broker/document integration; cross-border reverse logistics.
 - Additional regional payment rails, BNPL/recurring mandates/COD, multiple tax/payment/shipping engines, local data residency and market-specific legal changes.
 - Multi-warehouse allocation, carrier label/manifest automation, fleet/dispatch/POD/live ETA.
-- Advanced IP/brand registry integrations, recall orchestration, advanced fraud/WAF/bot policy console, scoped support elevation.
+- Advanced IP/brand registry integrations, recall orchestration, advanced fraud/WAF/bot policy console, scoped support elevation; automation beyond a safe, staffed pilot process.
 - Wallet funding/transfers/withdrawability, advertising billing, B2B credit terms, local services, complex seller financing, external ERP/PIM/WMS integrations. These remain disabled until accounting, legal, licensed-provider, risk and operational approvals are documented.
+- Installable PWA features, push notifications and offline caching are optional gated scope; if deferred, the responsive web pilot remains fully supported. Native iOS/Android apps are separate future products.
 
 **Full enterprise/international target:** Sections 41–47 plus the product operating blueprint remain the long-term target. Phase classification is a sequencing guardrail, not deletion of requirements. Phase 1 may use manual operations only when explicitly staffed, audited, documented and not represented as automation.
 
@@ -1267,6 +1269,10 @@ This section extends Sections 41–46. It records requirements and phase gates; 
 These decisions are not silently resolved by this requirements section. Record chosen option, rationale, owner, date, affected requirements, migration/rollback and approval evidence in the decision register before coding the dependent module.
 
 - [ ] Launch country/market, legal entity, marketplace role, seller-of-record vs platform-of-record responsibilities and initial seller eligibility.
+- [ ] Market compliance owner and dated legal register; applicable grievance officer/contact, complaint SLA, National Consumer Helpline participation/convergence process and evidence.
+- [ ] Seller/product disclosure fields and invoice seller-name presentation; price-history source and prior-price calculation; ranking-parameter public explanation; sponsored-listing labeling; dark-pattern annual self-audit/certificate responsibilities.
+- [ ] Consent purposes/vendors and any market-specific affirmative-consent requirements; marketplace data-use and fee-bundling policy.
+- [ ] Whether PWA is included in pilot; if not, confirm responsive web scope and explicitly defer PWA/native apps.
 - [ ] Auth/session provider, account verification, MFA/step-up policy and support access/impersonation policy.
 - [ ] Database engine/deployment, transaction capability, migration tooling, backup RPO/RTO and restore owner.
 - [ ] Default inventory reservation TTL, renewal/release conditions, oversell policy and cancellation/completion boundaries.
@@ -2729,6 +2735,7 @@ This section records cross-document corrections needed to keep the large require
 ### 63.2 One authoritative phase and release roadmap
 - Section 47.9 is the authoritative product phase boundary: Phase 1 pilot, Phase 2 post-pilot/gated capabilities, and enterprise/international target. Sections 16, 44, 47, 62 and any roadmap/prompt must reference that phase model rather than independently inventing or reordering phases.
 - A capability may be split into foundation, operational/manual pilot, automation and advanced expansion. State explicitly which slice is in each phase; do not imply that a complete enterprise module is required to launch the pilot.
+- Section 65 is integrated into the requirements set and must not remain an isolated appendix: its launch-critical market/customer-protection slices are included in Section 47.9 Phase 1 and Section 17 QA; gated capabilities (PWA/native apps, advanced seller scoring, automated chat/marketing) remain phase-controlled.
 - Each release gate records capability, requirement IDs, dependency, market/provider/legal decision, migration/rollback, tests, operational owner and evidence. Manual operations are acceptable only when staffed, documented, access-controlled, audited and disclosed as manual.
 
 ### 63.3 Proposed defaults and owner decisions
@@ -2824,7 +2831,8 @@ The following features are useful candidates for Manticore but are not represent
 
 ### 64.10 Feature prioritization and release gates
 - Recommended pilot priority: complete the existing Section 47.9 Phase 1 scope first; then consider product comparison, Q&A, compatibility (only for selected categories), customer security center and warranty/service workflow according to launch category and operational capacity.
-- Loyalty, seller subscriptions, affiliate attribution, gift cards, public developer portal and marketing automation are post-pilot candidates. They require business-model, accounting, privacy, legal/provider and operational approval before implementation.
+- Loyalty, seller subscriptions, affiliate attribution, gift cards, public developer portal and marketing automation are post-pilot candidates.
+- Core account/session protection, accessible complaint intake, required legal disclosures, safety reporting/appeals, consent enforcement and market-required consumer protection are launch foundations—not optional future enhancements. The full customer security-center experience may be phased, but baseline secure recovery, session protection and sensitive-action controls remain required. They require business-model, accounting, privacy, legal/provider and operational approval before implementation.
 - Each feature must have a product owner, requirement IDs, phase, dependency, market scope, measurable acceptance criteria, support/abuse plan and release decision. A feature must not be added to the launch checklist solely because it appears in this candidate section.
 
 
@@ -2879,14 +2887,35 @@ This section records capabilities and compliance readiness that were not suffici
 - Admin may apply graduated, reason-coded interventions: education/warning, listing correction, temporary limits, review hold, suspension and offboarding, with due process, notice, appeal and audit. High-risk immediate restrictions may be applied under documented emergency policy and reviewed promptly.
 - Acceptance: metric recomputation, seller data dispute, low-volume seller, event correction, policy threshold change and remediation/appeal lifecycle.
 
-### 65.8 Market-specific India readiness register (conditional; verify current law)
-- If India is selected as a launch/target market, maintain a dated compliance register for applicable Consumer Protection (E-Commerce) Rules, consumer grievance requirements, seller disclosures, price/discount claims, sponsored search/listing disclosure, dark-pattern restrictions, consent and imported-product information. Assign legal owner, applicable effective date, implementation evidence and review cadence.
-- A Government of India Press Information Bureau release dated 10 September 2026 reports Consumer Protection (E-Commerce) Amendment Rules, 2026 with an effective date of 1 January 2027 and describes strengthened consumer complaint, search-result/sponsored-listing, price-reduction, dark-pattern, seller/product disclosure, affirmative-consent and imported-goods information provisions. Treat the release as a compliance alert; obtain and review the operative Gazette text and counsel interpretation before relying on any summarized provision or deadline.
-- Track readiness for any applicable National Consumer Helpline convergence/complaint forwarding, copy of recorded complaint, search relevance/non-manipulation, clear sponsored labels, required prior-price methodology, annual dark-pattern self-audit/certificate, seller/product information and importer/country-of-origin disclosures.
-- Do not assume India is the launch market or that this section itself establishes legal compliance. No market may be activated until authoritative current rules, amendments, notifications, jurisdiction, entity role and implementation dates are confirmed by qualified counsel.
+### 65.8 Market-specific India readiness register — 2026 Rules effective 1 January 2027
+
+This subsection is a product/engineering compliance register, not legal advice. The Consumer Protection (E-Commerce) (Amendment) Rules, 2026 were notified as G.S.R. 789(E) in the Gazette of India on 9 September 2026 and state commencement from 1 January 2027. Official Gazette notification: https://egazette.gov.in/WriteReadData/2026/276125.pdf (G.S.R. 789(E), CG-DL-E-10092026-276125). The Gazette is the source of truth; legal counsel must confirm applicability to Manticore's entity, marketplace model, seller types and launch date.
+
+Before any India-market public launch or continued operation on/after the effective date, create a dated rule-to-control matrix with the operative rule, applicable actor, UI/API/data control, owner, test/evidence, exception and review date. At minimum, assess and implement the following provisions where applicable:
+
+1. **Marketplace identity and grievance contacts:** prominently and accessibly display the e-commerce entity's legal name, headquarters and branch geographic addresses, website details, and customer-care/grievance-officer contact details (including applicable email/telephone/mobile contacts).
+2. **Complaint service levels:** grievance officer acknowledges consumer complaints within 48 hours, provides the complainant a copy of the complaint as recorded, and redresses it within one month from receipt. Configure separate acknowledgement and resolution clocks, escalation, evidence and reporting; do not reset the statutory clock by reassignment or duplicate handling.
+3. **National Consumer Helpline:** support required participation/convergence with the Central Government's National Consumer Helpline, including approved integration/manual process, complaint forwarding, status handling and evidence. Confirm official onboarding/API/process with the authority; do not invent an endpoint.
+4. **Search/ranking integrity and explanation:** prohibit misleading manipulation of search results or indexes having regard to the user's query. Provide a clear, publicly accessible, plain-language explanation of the main ranking parameters in descending order and their relative importance. Preserve versioned ranking policy, organic/sponsored distinction, change approval and evidence; do not disclose confidential fraud controls in a way that undermines safety.
+5. **Sponsored listing disclosure:** products/services in sponsored listings must be distinctly identified with clear, prominent disclosure across search, category, shop, homepage, recommendation and mobile layouts; retain placement/campaign evidence.
+6. **Prior-price and reduction claims:** when announcing a price reduction, display the reduced price and legally defined prior price. The amended rule defines prior price as the lowest price offered during the 30 days before the reduction announcement. Maintain reliable price history by product/offer/market, currency, seller and effective timestamp; handle new listings, availability, seller changes, overlapping promotions and data gaps through counsel-approved policy. Never fabricate a reference price or savings percentage.
+7. **Invoice seller-name prominence:** invoices must clearly and prominently display the seller's name in the same font size as the e-commerce entity's name. Validate generated, downloaded and emailed invoices, including split seller orders.
+8. **Dark-pattern prevention and annual self-audit:** comply with the applicable 2023 Dark Patterns Guidelines; establish an annual platform self-audit, remediation evidence and prominently displayed certificate as required. Include checkout, consent, cancellation, returns, subscriptions, ads, ranking, urgency/scarcity, defaults and fee presentation. Automated scans alone are not proof of a completed compliant audit.
+9. **Seller disclosure and dispute contact:** provide required seller details for pre-purchase informed decision-making, including business name/registration status, geographic address, customer-care number, website and email where available, rating/aggregated feedback where applicable, and other required information. On a qualifying written post-purchase request, provide seller contact information necessary for effective dispute resolution in accordance with the rule.
+10. **Seller/product identifiers and terms:** support applicable Government-issued identification numbers, including GSTIN or MSME registration number where relevant and legally required. Display accurate return/refund/exchange, warranty/guarantee, delivery/shipment, payment, grievance mechanism, return-shipping cost and other required purchase-decision information.
+11. **Product and imported-goods information:** provide applicable country-of-origin and best-before/use-before information (with food-specific requirements governed by FSSAI law/rules); for imported goods/services, capture and disclose importer details and complete country-of-origin information as required. Use validated structured fields and evidence; do not infer origin/importer from seller location or AI output.
+12. **Marketplace data-use restrictions and bundled fees:** assess amended restrictions on using information collected by a marketplace for specified own/common-brand product sales or seller promotion/association purposes without express and affirmative consumer consent. Implement purpose-specific consent, proof, withdrawal and access controls where required. Prevent bundled fees for unrelated services, subject to the rule's loyalty/membership-program exception; require legal review of proposed fee bundles.
+
+Implementation notes:
+- Build configuration and disclosures from a versioned India market compliance profile; keep them disabled for other markets unless separately applicable.
+- Keep seller/customer consent separate from general terms acceptance; no preselected or ambiguous consent where affirmative consent is required.
+- Store evidence and policy versions without retaining unnecessary personal data; apply access controls, retention and deletion rules.
+- Add automated and manual acceptance tests for each applicable obligation, including effective-date checks and invoice/search/price/complaint UI verification.
+- Re-check Gazette amendments, corrigenda, commencement notices, official guidance and counsel interpretation before launch and on a scheduled compliance review. Do not treat this requirements entry as a legal opinion or declaration of compliance.
 
 ### 65.9 Final pilot offering gap checklist and decision
 - For the first public pilot, explicitly decide whether the following are launch-critical based on market and category: grievance/complaint management; notice/report/appeal; buyer–seller inquiry; seller/product transparency; seller quality monitoring; privacy/consent center; and mobile web/PWA scope.
 - The responsive web experience, accessible customer/seller/admin journeys, legal disclosures, complaint handling, safety reporting, customer communication, seller accountability and privacy choices are not optional merely because advanced loyalty, subscriptions or native apps are deferred.
+- For India, treat the Gazette-notified Consumer Protection (E-Commerce) (Amendment) Rules, 2026 as an effective-date release gate from 1 January 2027, subject to applicability confirmation by counsel. Track the exact requirements in Section 65.8 and test the complete user-facing and operational controls before that date.
 - Keep PWA, native apps, real-time chat, advanced personalization and automated seller scoring gated until staffing, privacy, support, abuse controls and measurable acceptance are approved.
-- Update the requirements traceability matrix and Section 47.9 phase boundary for any item selected for Phase 1. Section 65 is a requirements review, not implementation evidence or market/legal approval.
+- Update the requirements traceability matrix and Section 47.9 phase boundary for any item selected for Phase 1. Section 65 is integrated into Phase 1/QA and decision control; it is not merely a detached candidate list. Section 65 is a requirements review, not implementation evidence or market/legal approval.
