@@ -494,3 +494,18 @@ This correction updates the existing customer header navigation to follow the ho
 | `docs/BATCH_LOG.md` | Record changes, self-review and CI evidence | Actual results only | approved |
 
 Batch limit: two application files. No new route, account/cart/order workflow, live offers, market selector or backend capability is included. Those destinations remain gated until their real workflows and owner/provider decisions are ready.
+
+
+## SHOP-DISCOVERY-2 — richer public shop directory cards (owner-authorized 2026-11-29)
+
+Re-read the owner roadmap, marketplace operating blueprint (shop/business discovery §7), customer storefront requirements (CUS-01/CUS-04), current shop page and synthetic fixture. The current directory only shows shop/seller names and listing counts. This batch improves shop discovery using the existing synthetic fixture; it does not implement real business profiles or seller onboarding.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/sample-products.ts` | Add clearly synthetic public-facing demo shop description, test address/location and category-focus metadata to the existing 45 fixture shops | Each fixture is explicitly fictional; addresses are visibly test/demo addresses (not real businesses); category focus is derived from assigned published demo listings or clearly synthetic; no real phone, opening hours, verification, rating or business claim is fabricated | approved |
+| `src/app/shops/page.tsx` | Enrich searchable shop directory cards with public demo address/location, description, seller identity, category focus and published synthetic listing count | Search covers shop/seller/address/location; pagination and URL search remain correct; empty state remains; shop card links remain valid; all content clearly marked synthetic; responsive/keyboard-accessible layout; no private seller data | approved |
+| `src/app/page.tsx` | Show a concise location/detail snippet on homepage shop discovery cards and preserve Browse all shops access | Home cards use the same fixture fields; clearly disclose synthetic address/content; no unsupported action or trust signal | approved |
+| `docs/MASTER_STATE.md` | Record exact scope, synthetic-data boundary and observed CI/browser state | No real shop profiles, seller onboarding or production directory claimed | approved |
+| `docs/BATCH_LOG.md` | Record requirement review, self-review, changed paths and actual verification evidence | Only observed checks/results recorded | approved |
+
+Batch limit: three application files. No new route, database shop model, migration, API, real seller contact data, shop verification, ratings/reviews, ordering, seller onboarding or production business-directory behavior is included. Future real shop address/contact/policy fields must come from owner-verified public shop records and be filtered by visibility/approval rules.
