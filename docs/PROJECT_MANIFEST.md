@@ -621,3 +621,7 @@ Batch limit: two application files. No public production DB switch, new API, new
 - Code commits layout d79998d87456da358316a9a7ae6332576797450c, header 51e73f4f314f80c57e4dd12a1dfde90c178b8d48 and footer 885171da98af5c339dd8b3bfd2183b502ed6dc82 are on main.
 - Latest application code head: 885171da98af5c339dd8b3bfd2183b502ed6dc82. NAV-2/NAV-2E remain in-progress pending observed CI and owner browser checks.
 - MASTER_STATE and BATCH_LOG include the NAV-2E source-alignment review and commits.
+
+
+### NAV-2 category-chip route correction — 2026-11-30
+Category-family chips now route to the recursive category browser with the selected category query, not directly to catalogue results. This ensures families with children drill down first. Code commit e4785c174c13019f0d82f80a4043237947be8b7e. CI remains unverified.
