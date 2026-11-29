@@ -674,3 +674,14 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review: fetched the current header and confirmed no `category-family-row` markup remains; fetched layout and confirmed the category-only server fetch/prop is removed; confirmed CSS and registry have no category-family row references. The main navigation registry still has the All Categories item.
 - Code commits: `5d8b8ffb629558a407d2c9d3c806b3c72207331a`, `c52acbb1c67532345f88b0817ddedfd77fc6da4a`, `b46b7efbf42ff40342a9b2d929e6dd58a198f3eb`, `606e3923e5aa6ed5cb7b9dcfe150f5b2ba1f7ab1`.
 - GitHub CI status was not surfaced for the latest code commit; do not claim CI passed. Owner-side desktop/mobile browser check remains pending.
+
+
+## CATALOGUE-UX-2 — compact catalogue search and filter icons (owner screenshot correction, 2026-11-30)
+
+- Owner screenshot showed the search form taking a large card with a full-width Search button and the filters taking a second large “Filter catalogue” card. Owner clarified that a search symbol at the right of the text field and a filter symbol immediately outside the field are sufficient.
+- Updated `src/app/products/page.tsx`: removed the large “Search listings” label and text Search button; search now uses a compact input with an accessible search-icon submit button at the right. Replaced the large filter summary title/helper/plus card with an accessible funnel-icon `<details>` summary immediately beside the search field. Clicking the funnel opens the existing optional filter controls.
+- Updated `src/app/globals.css`: search/filter share one compact toolbar; no full-width stacked search button; filter disclosure uses a small icon control and opens the filter form below. Mobile uses the same compact inline toolbar. Existing mobile bottom-nav pinning rules are retained.
+- Preserved hidden query/filter values, the existing category filter label, result/pagination behavior, and all filter fields. No category data or category browsing was removed.
+- Self-review: fetched the updated page and CSS; confirmed the large “Filter catalogue” summary is absent, the icon submit/filter controls exist, and the old mobile stacked-search layout is gone. Existing forms remain GET forms to `/products`.
+- Code commits: `8176f6e2aad940043e3cadad72098c02f8c3dcaf`, `aeda4cea1ed4621e78a5f382c0afae89f0ef1834`.
+- GitHub CI status was not surfaced for the latest application commit; do not claim CI passed. Owner-side desktop/mobile browser check remains pending.
