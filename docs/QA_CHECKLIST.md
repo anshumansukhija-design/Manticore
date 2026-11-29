@@ -17,7 +17,8 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] User reported TypeScript typecheck passed.
 - [x] User reported production build passed.
 - [x] User reported dev server ready and homepage GET / returned HTTP 200.
-- [ ] Verify GitHub Actions CI run status.
+- [x] GitHub Actions CI passed install, lint, typecheck and build for Batch 1A commit `65b78818490cfbf56b0d3beac3a7b7ba9bf81a0e` (run `46246654733`).
+- [ ] Commit `package-lock.json` to the repository for reproducible dependency installs.
 
 ## Critical marketplace acceptance tests
 - [ ] Seller A cannot read or modify Seller B's private products, listings, orders or shop settings.
