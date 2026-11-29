@@ -28,10 +28,15 @@ The control documents were created through separate GitHub file commits. The ear
 - Recorded the confirmed /products 404 and the need to build routes only when approved.
 - Added a proposed single-file /products page batch, pending owner approval.
 
+## Proposed Batch 1A (not yet approved)
+- Files: src/app/page.tsx, src/components/product-card.tsx, src/app/products/page.tsx.
+- Purpose: remove unsupported demo counts/ratings, clearly disclose sample content, and implement the /products route that currently returns 404.
+- Status: proposed in the manifest; no code generated yet.
+
 ## Next
 1. Owner reviews and approves the corrected manifest and proposed Batch 1A.
-2. Generate only src/app/products/page.tsx, using clearly labeled demo data.
-3. User runs lint, typecheck, build and checks /products; record actual results.
+2. Generate only these three files, with complete contents and no new dependencies.
+3. User runs lint, typecheck, build and checks the homepage and /products; record actual results.
 4. Continue only after the batch is verified.
 
 
