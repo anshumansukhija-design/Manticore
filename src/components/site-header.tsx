@@ -33,6 +33,7 @@ export function SiteHeader({
   const suggestionListId = useId();
 
   const closeSuggestions = () => {
+    dismissedQueryRef.current = searchQuery.trim();
     setSuggestionsOpen(false);
     setActiveSuggestion(-1);
   };
@@ -148,6 +149,8 @@ export function SiteHeader({
             onChange={(event) => {
               dismissedQueryRef.current = null;
               setSearchQuery(event.target.value);
+              setSuggestions([]);
+              setSuggestionStatus(event.target.value.trim() ? "loading" : "idle");
               setActiveSuggestion(-1);
               setSuggestionsOpen(Boolean(event.target.value.trim()));
             }}
