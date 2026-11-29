@@ -26,7 +26,7 @@ This is the exact-path authority. Add exact paths and dependencies before genera
 ## Stage 0 — Project control documents
 | Exact path | Purpose | Status |
 |---|---|---|
-| docs/BUILD_ROADMAP_AND_PROMPTS.md | copy of user-provided roadmap | planned; source remains attached to conversation |
+| docs/BUILD_ROADMAP_AND_PROMPTS.md | exact copy of user-provided roadmap | complete; copied verbatim from supplied file |
 | docs/PROJECT_SPEC.md | product requirements | complete |
 | docs/PROJECT_MANIFEST.md | exact path authority and batch plan | in-progress; awaiting owner approval |
 | docs/MASTER_STATE.md | verified milestone and next action | complete |
@@ -67,14 +67,24 @@ Only start after owner approves the manifest and batch plan.
 | src/server/validation/parse.ts | Zod parsing helper | Zod dependency approval | planned |
 | tests/integration/database-smoke.test.ts | connection smoke test | DB and test framework | planned |
 
-## Later feature families — paths must be specified before coding
-- src/features/{home,search,products,categories,brands,shops,sellers,customers,auth,access-control,media,pricing,inventory,cart,checkout,orders,payments,shipping,returns,reviews,wishlist,promotions,notifications,support,moderation,admin,commissions,payouts,analytics,ai-search,localization}/
-- src/server/{auth,permissions,validation,rate-limit,security,transactions,storage,email,payments,search,jobs}/
-- src/models/, src/schemas/, src/types/, src/jobs/
-- src/app/(account)/, src/app/(auth)/, src/app/seller/, src/app/admin/, src/app/delivery/, src/app/api/
-- tests/{unit,integration,e2e,fixtures,helpers}/
+## Unplanned future modules — not approved file paths
+The previous draft listed broad folder families and brace patterns. Those are not exact file paths and therefore do not satisfy the roadmap's manifest rule. They are removed as file-level authorization.
 
-These are planned module families, not permission to create empty folders. Every generated file must be added with an exact path, purpose, dependencies, batch and status before use.
+Future modules may include product/catalogue, shops/sellers, inventory, search, AI search, accounts, cart, checkout/orders, payments, admin, support and analytics. Before any file is generated, list its individual exact path, purpose, stage, dependencies, owner/module, batch and status in this manifest. Do not create empty folders or wildcard paths.
+
+## Self-review corrections
+- The owner-provided roadmap has now been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
+- Avoid moving the working homepage/header/footer into a route group or new folders unless a later approved migration has a clear benefit; preserve existing paths by default.
+- The homepage currently contains sample products and static category counts. Do not present demo content or invented counts as live marketplace data; label sample content clearly or remove unsupported counts in an approved UI batch.
+- Navigation currently points to routes that have not been built. The user confirmed /products returns 404. Add each route only when its supporting feature and manifest batch are approved.
+- The previous batch log grouped four files into one batch despite the 1–3 file rule. Corrected history is recorded in docs/BATCH_LOG.md.
+
+## Proposed first application batch (not approved yet)
+| Batch | Exact path | Purpose | Dependencies | Owner/module | Status |
+|---|---|---|---|---|
+| 1A | src/app/products/page.tsx | Create a basic products route to resolve the confirmed /products 404; use only existing sample products and visibly label the page as demo content | src/components/product-card.tsx; src/lib/sample-products.ts; existing app styles | storefront/catalogue | proposed; owner approval required |
+
+This is a one-file batch and does not introduce a database or claim that demo listings are real. Search, shops, seller, login, cart and checkout routes remain unimplemented until their own exact paths and dependencies are added.
 
 ## Required batch protocol
 - At most 1–3 files per code batch.
