@@ -74,3 +74,10 @@ Before pilot/production:
 - [ ] IP/recall, support access, WAF/abuse and seller/customer document controls have tested runbooks before their respective features launch.
 - [ ] Fleet/delivery operations remain disabled unless rider/carrier, POD, event authenticity, RTO and safety approvals are complete.
 - [ ] Owner Open Decisions Checklist items affecting release are resolved and linked to the decision register.
+
+
+## Section 47.11 compliance release gate
+- [ ] Export/sanctions/restricted-goods screening approved for the launch market/lane and provider/source evidence retained.
+- [ ] Product safety certification, seller liability/insurance and recall/lot traceability are verified where required.
+- [ ] Marketplace disclosures (seller/platform role, seller/shipper/tax responsibility, sponsored ranking, total mandatory price, rights and complaint path) pass market legal review.
+- [ ] Chargeback representment owner, deadlines, evidence and accounting outcomes are operational; seller statutory reporting duties are assigned.
