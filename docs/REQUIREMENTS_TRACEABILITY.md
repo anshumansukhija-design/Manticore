@@ -1,7 +1,7 @@
 # Manticore — Requirements Traceability & Readiness Ledger
 
-Last reassessed: 2026-11-29  
-Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 41–46, `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`, and the live `main` repository.  
+Last reassessed: 2026-11-29 (second-pass current-domain audit)  
+Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66 (canonical owner requirements), `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`, exact-path `docs/PROJECT_MANIFEST.md`, and verified live `main` repository/test evidence.  
 Purpose: connect owner requirements to implementation dependencies and verifiable acceptance evidence.
 
 ## Status semantics
@@ -234,3 +234,34 @@ Section 49 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md is canonical. Trace selec
 - §49.6 accessibility/release → manual audit, defect/retest and commit-specific release evidence.
 - §49.7 ownership → dated accountable decisions and runbooks.
 These are target requirements; this documentation change does not mark them implemented.
+
+
+## Sections 50–66 current-domain traceability update — 2026-11-29
+
+The canonical requirements now extend through Section 66. The tables and baseline above are historical/previously recorded scope; this section supersedes earlier source-range statements and records the newly reviewed domain. All items below are **Requirement recorded / Not implemented** unless a later commit and test evidence is explicitly linked. Section number is not a stable requirement ID; allocate IDs in the project matrix before implementation.
+
+| Domain / suggested ID family | Source | Required acceptance evidence | Current status |
+|---|---|---|---|
+| SEO, sitemap, robots, redirects, metadata, canonical URLs | §§50, 55–56 | Generated sitemap reflects eligible published entities; no private/draft/suspended records; redirect/slug history and market/locale coverage | Specified; not implemented |
+| Recursive category tree, category attributes and SEO governance | §§51, 56 | Arbitrary valid depth, cycle/abuse safeguards without business depth cap; CRUD/validation/migration; category-specific filters/forms; accessibility | Specified; demo taxonomy only |
+| General settings and scoped configuration | §52 | Typed/versioned setting, scope/permission, validation, audit, secret separation, cache invalidation and rollback | Specified; not implemented |
+| Email/SMS providers and notification operations | §§53–54 | Provider lifecycle, templates/localization, consent/suppression, retry/deduplication, delivery status, cost/rate limits and test evidence | Specified; not implemented |
+| Content, merchandising and campaign management | §55 | Draft/preview/validation/publish/version/rollback; schedule/market/device scope; eligibility and no dead actions | Specified; not implemented |
+| Admin payments center and payment governance | §§59–62 | Provider state, signed/idempotent events, reconciliation, ledger, refund/payout controls, access segregation and financial-close evidence | Specified; not implemented |
+| Requirements corrections and phase governance | §63 | Canonical source 1–66, status labels, decision register, stable IDs, release evidence and no conflicting phase roadmap | Document updated; project controls still need synchronization |
+| Product comparison, Q&A, compatibility, security center, warranty, loyalty, subscriptions, alerts and candidates | §64 | Feature-specific acceptance, safety/abuse/legal gates, phase decision and no false catalogue facts | Candidate/target; not implemented |
+| Grievance, buyer-seller communication, mobile/PWA decision, consent, transparency, notice/appeal, seller quality and India compliance | §65 | Market-specific legal review; complaint clock/record, reporting/appeal, disclosures/price evidence, consent gating, seller fairness and effective-date tests | Specified; not implemented; India obligations conditional on applicability |
+| Current-domain closure audit, Phase 1 baseline, restricted-goods screening, privacy/account security and activation gate | §66 | Applicable market/category profile complete; unresolved owner decisions recorded; traceability/manifest/master state/QA synced | Requirements updated; implementation and supporting-doc synchronization pending |
+
+### Current Phase 1 launch blockers (requirements and decisions)
+1. Owner decision: launch market/entity/marketplace role and seller eligibility.
+2. Legal/operational: grievance officer/contact, applicable complaint service levels and NCH convergence process; consumer disclosures; market-specific product restrictions and reporting.
+3. Technical: database/migration/deployment, authentication/session/RBAC/tenant isolation, canonical catalogue/offer/media, inventory reservation, deterministic search, cart/checkout/order/payment reconciliation, seller/admin/customer workflows.
+4. Operations: support ownership/hours/escalation, privacy request and retention process, security incident/vulnerability handling, backup/restore, monitoring and release rollback.
+5. Acceptance: applicable 17 base QA gates plus Section 17/65/66 additional marketplace-integrity checks, accessibility and browser-level critical journeys.
+
+These are not all simultaneous blockers to every code batch. Resolve decisions that block the next dependency; later-phase choices must have a defer trigger and must not be silently treated as approved.
+
+### Superseding current application status
+Current `main` remains a synthetic demo storefront. Existing homepage/category/product/shop directory behavior uses fixture data; no production database, real seller/shop profiles, auth/RBAC, Admin/Seller/Customer operational portals, live catalogue, checkout/payment, inventory, fulfillment, grievance workflow, consumer consent center, compliance screening, support case operations or market activation is verified. CI on prior UI commits does not verify these production domains. Browser/visual review remains pending unless a later evidence entry says otherwise.
+
