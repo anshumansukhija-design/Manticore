@@ -271,7 +271,7 @@ The owner asked to re-examine requirements and show shop addresses and other det
 
 Safety and scope: every address uses an explicit fictional demo/test label and Demo City/Demo District. It is not a real business or delivery address. No phone, hours, rating, review, verification or actual business profile is fabricated. Shop cards still open filtered synthetic catalogue listings. There is no real database shop model, seller onboarding or individual shop profile route.
 
-Self-review reviewed the changed fixture, directory and homepage source on GitHub. CI run 46294883207 is currently in progress; do not mark the batch verified until it completes. Owner-side browser/responsive check remains pending.
+Self-review reviewed the changed fixture, directory and homepage source on GitHub. CI run 46294883207 passed install, lint, model tests, MongoDB integration, type-check and production build. Owner-side browser/responsive check remains pending. Owner-side browser/responsive check remains pending.
 
 
 ## SHOP-DISCOVERY-3 — responsive shop card styling (2026-11-29)
