@@ -78,3 +78,7 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 6, 10–15.
 - Advertising contracts must clearly mark sponsored placements, enforce budgets/schedules/eligibility and separate sponsored from organic ranking.
 - Payments, refunds, payouts and live-mode activation require role checks, idempotency, signed webhooks, audit logs and explicit operational/legal approval.
 - Market activation contracts must validate required market capabilities and block incomplete markets.
+
+## Section 41 contract requirements — 2026-11-29
+
+Before commerce implementation, define explicit order/payment/fulfillment/refund transition contracts and permitted actors; provider webhook signature, event deduplication, out-of-order handling and idempotency; late payment after reservation expiry; line-level partial refund and settlement; campaign charge model and eligibility; strict AI search intent schema and fallback; upload intent/media states; locale fallback; and cart/checkout revalidation on price, stock, listing or market changes. Responses must use consistent errors and never trust client status/price/stock. Production decisions remain owner/market/provider approved.
