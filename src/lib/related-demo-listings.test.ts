@@ -56,7 +56,8 @@ test("does not return related items for a non-published current listing", () => 
 });
 
 test("returns an empty list when the category has no published candidates", () => {
-  const current = { ...publishedDemoListings[0], categorySlug: "unknown-demo-category" };
-  assert.ok(current);
+  const published = publishedDemoListings[0];
+  assert.ok(published);
+  const current = { ...published, categorySlug: "unknown-demo-category" };
   assert.deepEqual(getRelatedDemoListings(current), []);
 });
