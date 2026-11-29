@@ -691,3 +691,9 @@ The category browser already traverses arbitrary depth iteratively, but a catego
 | `src/app/categories/page.tsx` | Validate a `childPage` query parameter and paginate direct child category tiles with a stable page size | All children remain reachable; no fixed taxonomy depth; category selection/breadcrumb/back links reset pagination; URL preserves selected category/page; page range and accessible previous/next controls shown only when needed; leaf product types and category results unchanged | approved |
 
 Batch limit: one application file. No taxonomy schema, database API, new route, dependency or category-depth cap is authorized.
+
+
+### NAV-2F implementation status — 2026-11-30
+- Added validated URL pagination for direct child categories, showing 24 tiles per page. All category children remain reachable, and selecting a different category resets pagination.
+- Exact path: `src/app/categories/page.tsx` (already authorized above).
+- Code commit: 6bad62ecc95d5ab242a044cace2b2172351947c4. CI is pending; do not mark verified until the workflow passes.
