@@ -518,3 +518,8 @@ Stage numbering and some route grouping differ between the Markdown and PDF. Tre
 ## Operational specification gate — 2026-11-29
 
 Before implementing any checkout/order/payment/inventory/return/refund/settlement, advertising billing, AI search, media upload, localization, privacy lifecycle or production CI capability, read Sections 41–42 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` in addition to the existing roadmap and project controls. Section 41 defines the missing operational policies and proposed defaults; Section 42 defines baseline transition actors. Proposed defaults are not production approvals. Reconcile any unresolved market/provider/legal/accounting decision and update exact manifest paths/contracts/tests before coding.
+
+
+
+## Detailed acceptance criteria update — Section 46
+Before selecting the next implementation batch, use Section 46 of WEBSITE_REQUIREMENTS_AND_PROCESS.md as the detailed acceptance checklist for Admin shell/modules, Seller Portal, Customer storefront, international readiness and cross-cutting foundations. Reconcile it with the current manifest and live repo; do not attempt to build all 31 Admin modules or create placeholder routes in one batch. Implement only dependency-ready, exact-path-approved slices (1–3 files), each with visible behavior, server-side authorization where applicable, tests and self-review. Wallet, ads, B2B and market activation remain behind core commerce and legal/provider gates.
