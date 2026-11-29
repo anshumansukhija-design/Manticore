@@ -26,7 +26,7 @@ export default async function DemoProductDetail({
       </nav>
 
       <aside className="my-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note">
-        <strong>Synthetic test listing.</strong> This generated product, shop, brand, price, SKU, attributes and stock count exist only to test Manticore's demo catalogue. This is not a real offer and cannot be purchased.
+        <strong>Synthetic test listing.</strong> This generated product, shop, brand, price, SKU, attributes and stock count exist only to test the Manticore demo catalogue. This is not a real offer and cannot be purchased.
       </aside>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
