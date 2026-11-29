@@ -478,3 +478,9 @@ Section 71 requires safe fallback and independently administered configuration f
 ## RELATED-DEMO-LISTINGS-1 — 2026-11-30
 - Product-detail “Explore more in this category”: demo navigation implemented. Exact helper, test and detail-page integration committed at `2709932861596edc916d30022ede85d32b57af70`; CI run 46314783888 passed. Scope is published synthetic listings within the same category; deterministic ordering, current-item exclusion and bounded results tested.
 - This does not satisfy personalized recommendation features, live listing recommendations, merchandising ranking or Admin configuration. Owner-side visual and accessibility acceptance is pending.
+
+
+## DEMO-VARIANT-SELECT-1 — 2026-11-30
+- Synthetic product option selector implemented as display-only. Pure option validation/default helpers and tests; accessible client selector; product detail integration.
+- Follow-up UX fixes: adequate touch target and reset selected state across listing changes. Latest head `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`; CI run 46315088885 passed lint, type-check and production build.
+- Owner browser/responsive/keyboard/screen-reader acceptance pending. No price, stock, SKU, cart or checkout impact; production variant support remains unimplemented.
