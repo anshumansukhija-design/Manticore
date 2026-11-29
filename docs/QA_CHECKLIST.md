@@ -31,7 +31,7 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] Catalogue route includes query, category, shop, brand, stock, condition, price, sort and pagination controls.
 - [x] Product card destinations now have a published-listing detail route.
 - [x] Synthetic content is disclosed; no fake ratings/reviews, verified badges or purchase actions are shown.
-- [ ] GitHub Actions lint/typecheck/build for the final DEMO-1 commit completes successfully.
+- [x] GitHub Actions install, lint, typecheck and build passed for DEMO-1 code commit `39ec1b8649f9a22fe4239cc289b140efc9d97abd` (run `46250986602`).
 - [ ] Owner-side browser verification of filter combinations, pagination, product details and hidden listing 404.
 
 ## Marketplace product acceptance
