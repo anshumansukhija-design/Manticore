@@ -27,7 +27,7 @@ The control documents were created through separate GitHub file commits. The ear
 - Kept existing homepage/header/footer paths intact; avoid unnecessary route-group moves.
 - Recorded the issue of static sample product data and unsupported category counts.
 - Recorded the confirmed /products 404 and the need to build routes only when approved.
-- Added a proposed single-file /products page batch, pending owner approval.
+- The owner subsequently authorized Batch 1A as a three-file correction and it is now implemented; see the Batch 1A entry below.
 
 ## Proposed Batch 1A (not yet approved; manifest is current authority)
 - Exact file: src/app/products/page.tsx.
