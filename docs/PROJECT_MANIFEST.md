@@ -1213,3 +1213,15 @@ Batch A: pure helper + tests + test registration (3 files). Batch B: client comp
 - Current `main` at verification: `0b7d4ca41270898094310adadc9a297400cc0007`.
 - GitHub Actions run [46316237438](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316237438) completed successfully on that exact repository head. The full workflow passed dependency install, lint, server/model tests, MongoDB category integration, type-check and production build. This verifies the committed menu renderer, customer mobile drawer/bottom navigation, footer menu rendering and mobile Market/Offers menu tests included in that head.
 - This is automated CI evidence only. Owner-side browser/responsive/touch/keyboard/screen-reader review remains pending. Cart, Account, Market and unfinished menu destinations remain disabled/Coming soon; no seller/admin portal or authorization was added. Do not infer live functionality from menu visibility.
+
+
+## DEMO-WISHLIST-HEADER-COUNT-1 — browser-local wishlist count (approved 2026-11-30)
+Purpose: show a trustworthy count of saved synthetic demo wishlist items in the storefront header, linking to the homepage wishlist section. This is a small browser-local enhancement and does not implement a real cart or account wishlist.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/demo-wishlist.ts` | Export a stable same-tab change event name for the existing wishlist store | Reuse the current versioned localStorage key and parser; no new storage schema, account data or dependency |
+| `src/components/demo-wishlist.tsx` | Dispatch wishlist change notifications after successful in-session add/remove and clear actions; give the saved-list section a stable anchor | Same-tab count updates even if localStorage write fails; cross-tab updates use native storage event; do not store price/stock or claim account sync |
+| `src/components/site-header.tsx` | Render a compact accessible wishlist count/link in header actions | Initial count from validated local storage; updates on same-tab event and cross-tab storage event; link targets the homepage wishlist anchor; blocked storage degrades to in-session event count/zero without crashing; compact responsive layout; no fake cart count |
+
+One 3-file code batch (maximum allowed). No new route, API, database, dependency, cart/checkout/account workflow, seller/admin access, or live catalogue behavior. The count is for synthetic demo snapshots only. CI on the pre-batch docs head `5e3c2d661e4cd72a1cd3753b40044857e5949a0b` passed run [46316472539](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316472539); owner-side browser/mobile/accessibility acceptance remains required.
