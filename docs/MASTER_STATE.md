@@ -457,3 +457,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - CSS supports 3-column desktop, 2-column tablet, 1-column mobile, horizontal category chips on narrow screens, keyboard focus, and reduced-motion preferences.
 - Code commits: page `6b148f1c23fb`; styles `fc967b8fda48`.
 - Static self-review checked the page markup, category/listing association logic, URL preservation, responsive rules and focus styles. GitHub CI/status lookup returned no runs for the latest style commit; lint, typecheck, build and visual browser check remain pending.
+
+
+### MOBILE-DRAWER-UX-1 — remove redundant catalogue shortcut
+- Removed the mobile drawer's “Browse catalogue” link. The product catalogue remains reachable through search, Categories and product cards; its route and filters are unchanged.
+- Code commit: `9e9fe4e0eddc482a7ee6960925ea44a56ed7a811`. CI and live browser verification not yet confirmed.
