@@ -165,3 +165,7 @@ Future models must support immutable order-level seller/MoR, invoice and tax res
 
 ## Section 48 review refinement conceptual data requirements
 Order/quote snapshots should retain delivery rule and edition, named place, importer-of-record arrangement, charge components and payer, currency/FX source-rate-time, quote source/expiry and firm-vs-estimate flag. Payment records must distinguish authorization, capture, provider settlement, seller payout, void/reversal and refund; preserve provider references/idempotency and reconciliation exceptions. Conceptual only; no schema approved.
+
+
+## Sections 65–66 conceptual data-model requirements (no schema authorization)
+Conceptually account for grievance cases and deadline events; complaint copies and external referral receipts; market compliance profiles/rule versions; seller/product/offer disclosure snapshots; price history and ranking/sponsored policy versions; consent purpose/vendor/version/withdrawal records; notice/appeal/recall and affected lot/order/customer links; seller-quality metrics with denominator/window/provenance/dispute; and message threads/attachments/moderation/retention only if messaging is approved. Protect PII and legal evidence with scoped access/retention. Exact schema/migration paths require manifest approval.
