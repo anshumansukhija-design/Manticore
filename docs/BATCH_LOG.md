@@ -702,3 +702,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - CI status lookup for the latest code commit returned no surfaced status/workflow run. Do not claim CI passed. Owner-side live preview, desktop/mobile visual, keyboard and accessibility checks remain pending.
 
 - Final self-review refinement: homepage now displays 12 in-stock published synthetic listings selected across category families (rather than only the four-item starter selection), before category shortcuts. Header/drawer seller links to the removed `#seller-interest` CTA were marked unimplemented and are hidden until seller onboarding has a real destination. Latest application code commit: `2b0def564781ed32e8873e3d6393e28387468307`; registry correction: `a191201dee5c27f6f3e9be8cce0435e86980a64f`.
+
+
+## NAV-2G — recursive category mega-menu (2026-11-30)
+- Implemented approved paths: `src/lib/navigation/registry.ts`, `src/app/layout.tsx`, `src/components/site-header.tsx`, `src/components/category-mega-menu.tsx`, `src/app/globals.css`.
+- Header/layout now pass the guarded category tree and compact product-type labels. Menu actions are wired for desktop All Categories, mobile drawer All Categories and bottom Categories; the duplicate desktop Search action is disabled.
+- Menu supports family selection, nested category drill-down without a fixed depth, breadcrumbs, back, leaf category links, view-all-family and browse-all. Synthetic flat categories show visibly labeled product-type suggestions. No fabricated imagery or category hierarchy added.
+- Self-review caught and fixed a bundle issue before finalizing: the client menu no longer imports the full sample-products fixture; only compact category-slug/item labels are passed from the server.
+- Modal focus behavior and keyboard controls were implemented and compared with WAI-ARIA APG modal dialog guidance. CSS provides compact desktop and full-screen mobile panel, scrolling, 44px controls and focus styles.
+- Latest code commit: `1888f24cafb7272d6c1e029732ea92ea7424b11c`. Latest manifest commit: `5733707474bc26c5fd6e1a66d6765231d3a4b642`.
+- GitHub CI/status lookup did not return a run. CI and owner browser/responsive/accessibility checks are pending; no verification claim.
