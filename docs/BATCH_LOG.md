@@ -721,3 +721,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review caught and corrected temporal-order access constants, an optional wallet row's metadata, and the offers visibility rule before final documentation. Final static registry check: 113 unique IDs, no duplicate IDs or malformed records.
 - Latest registry code commit `a088f6fee1e8`; latest test commit `bfe18f9fada8`; package test command commit `a445ed1bba46`. Manifest authorization/status commit `d55e8c99e8c8`.
 - CI/status lookup returned no run. Tests and full build are pending; no CI success claimed.
+
+
+## NAV-2G owner correction — remove modal category explorer (2026-11-30)
+- Owner said the previous category navigation was better and the full-screen modal was unnecessary. Reverted the interaction instead of adding more polish to an unwanted feature.
+- Removed `src/components/category-mega-menu.tsx`; stripped modal state/handlers from `src/components/site-header.tsx`; removed modal-only category tree/product-type loading from `src/app/layout.tsx`; deleted modal CSS from `src/app/globals.css`.
+- Restored the All Categories/Categories registry entries to direct `/categories` links. The existing category page remains in place.
+- Search and filters remain distinct; no large modal/overlay or extra category-card showcase is added.
+- Self-review checked changed files and registry destinations; no modal references remain in header/layout/CSS. CI and owner browser check are pending.
