@@ -553,3 +553,13 @@ SHOP-DISCOVERY-4 verification: final code head `70cb2bac3dbb1b84b42cf9fba9472936
 - Latest code head at this entry: 597c74c6209d5b8b0bbe1e4b3c6a54284630511e. GitHub combined status and commit workflow lookup did not return a NAV-2 run/check result; CI remains unverified, not passed. Owner Codespaces visual/keyboard/screen-reader checks remain pending.
 - Separately checked A11Y-SHELL-1 run 46296288773; it passed all CI steps. This prior result is not NAV-2 verification.
 - No local browser, seed, production DB, payment, seller, admin or live marketplace workflow was run or claimed.
+
+
+## NAV-2E — taxonomy source alignment and logo registry follow-up (2026-11-30)
+
+- Rechecked the header category row against the requirement that the menu and category browser use the same taxonomy source. The initial client-side fixture import would have been inconsistent when the existing local database category-read flag was enabled.
+- Added the exact-path authorization in manifest commit 40d928ca370b6a206908e3423fa3d6f37018d95b before code changes.
+- Updated the server root layout to obtain the existing guarded category page data and pass only root name/slug pairs to the header. Header category chips now use those roots, and the header/footer logo destinations and accessible names come from the navigation registry.
+- Self-review: confirmed only public root category labels/slugs are passed to the client; existing local DB read remains opt-in and guarded to loopback MongoDB /manticore; synthetic fallback remains; no private data or new endpoint is introduced.
+- Code commits: layout d79998d87456da358316a9a7ae6332576797450c; header 51e73f4f314f80c57e4dd12a1dfde90c178b8d48; footer 885171da98af5c339dd8b3bfd2183b502ed6dc82.
+- NAV-2 CI remains unverified from available workflow/status results. Owner browser and accessibility checks remain pending.
