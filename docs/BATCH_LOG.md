@@ -364,3 +364,8 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Expanded traceability QA-01 through QA-17 into separate requirement rows with gate-specific acceptance evidence. QA checklist now has an independent gate register and clearly states production tests are not executed.
 - Commits: manifest `2d670f0fb477318a6d4e8f6e9c34395db672ca25`; canonical `1edd866770bcdbc32dfa18599055faf5bde10f61`; traceability `722e4e3b55f30d053e353eaadc640ec072185d8e`; QA `12e16bf6ce527b3d523c368013be34b0eecb6acd`.
 - Self-audit: verified the exact original collisions before correction; checked the corrected names in canonical and traceability updates. Documentation-only. No application tests, browser tests, security tests or market acceptance tests ran. No new CI result is asserted. Next check latest main and CI before coding.
+
+
+## DOC-INTL-TRACE-2 follow-up audit — QA-17 duplicate row (2026-11-29)
+- Self-review detected QA-17 repeated in a legacy Section 65–66 summary and the detailed gate register. Converted the legacy occurrence to a non-ID scope index; detailed QA-17 is now the sole authoritative row.
+- Re-run the duplicate-ID scan and verify all 17 QA IDs are present exactly once in the detailed table before closing this documentation batch. CI was still in progress at the prior check; no pass is claimed until latest run concludes.
