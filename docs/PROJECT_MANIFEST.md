@@ -233,3 +233,7 @@ Section 47.11 additionally specifies market/lane export-control and sanctions sc
 ## Section 48 owner requirements and documentation sync (2026-11-29)
 - Requirements source: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` §48. No new application paths are authorized by this requirements batch; no schema, dependency, credential, provider or live market/payment capability is approved.
 - Follow-up implementation must add exact paths to this manifest before coding and remain within the small, reviewed code-batch protocol. Section 48 Phase 1 acceptance is limited to the approved pilot market and owner decisions; later cross-border/advanced capabilities remain gated.
+
+
+## Section 48 review refinement — 2026-11-29
+The Section 48 review adds 48.15 (cross-border delivery-term/landed-cost quote snapshot and expiry) and 48.16 (provider-aware checkout partial-failure/reconciliation). It also clarifies refund eligibility against captured/provider-permitted funds separately from provider settlement and seller payout. Requirements-only; no implementation paths or capabilities authorized.
