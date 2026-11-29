@@ -10,6 +10,7 @@ Last updated: 2026-11-29
 - User terminal output confirmed lint, TypeScript typecheck and production build passed.
 - User terminal output showed dev server ready and homepage GET / returned HTTP 200.
 - GET /products returned 404 because no product route exists yet.
+- User also reported GET /categories returned 404 because no category route exists yet.
 - GitHub Actions workflow exists; its run status has not been verified.
 
 ## Project control documents
@@ -47,11 +48,10 @@ The user-provided detailed build roadmap has now been copied verbatim to docs/BU
 - Orders/payments: not implemented.
 
 ## Next step
-1. User syncs the new docs from GitHub into Codespaces.
-2. User reviews docs/PROJECT_MANIFEST.md and confirms approval.
-3. Complete remaining Stage 0 housekeeping, including adding the supplied roadmap file and recording the manifest approval.
-4. Begin the first approved application batch only.
-5. User runs checks and shares actual output; update state only after evidence.
+1. The owner has synced the latest control documents into Codespaces.
+2. The owner should review and approve the manifest/batch as required by the roadmap.
+3. Follow the mandatory self-review loop in docs/SELF_REVIEW_PROTOCOL.md for every task.
+4. Begin only the exact approved application batch; then self-review, fix, verify and record results before requesting owner-side checks.
 
 ## Working rules
 - User handles terminal commands; provide clear, beginner-friendly copy/paste steps.
@@ -60,3 +60,9 @@ The user-provided detailed build roadmap has now been copied verbatim to docs/BU
 - Do not claim unrun tests/builds passed.
 - Never commit secrets.
 - Ask only for account verification, secrets, paid services, live transactions, legal/business choices or irreversible actions.
+
+
+## Mandatory continuous self-review
+- `docs/SELF_REVIEW_PROTOCOL.md` is the active procedure for every task and batch.
+- The assistant is responsible for understanding requirements, inspecting the repository, reviewing its own diff, finding/fixing defects, running available checks, and recording truthful evidence without being reminded.
+- The owner provides product intent and runs only checks that require their Codespace, browser, account or environment. The owner is not expected to review code or diagnose errors.
