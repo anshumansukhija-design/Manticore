@@ -812,7 +812,7 @@ Scope: this batch documents how the owner can run the existing Next.js demo in t
 ## HOME-UX-1 — remove redundant homepage category tile section (owner request 2026-11-30)
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/page.tsx` | Remove the homepage's large “Browse by Category / Explore every side of the marketplace” tile section because category browsing already has its own dedicated page and navigation | Homepage no longer renders the category tile grid or its redundant browse-category copy; hero and remaining product/shop/brand discovery sections stay intact; category browsing remains accessible from the header, mobile bottom navigation and `/categories` | approved |
+| `src/app/page.tsx` | Remove the homepage's large “Browse by Category / Explore every side of the marketplace” tile section because category browsing already has its own dedicated page and navigation | Homepage no longer renders the category tile grid or its redundant browse-category copy; hero and remaining product/shop/brand discovery sections stay intact; category browsing remains accessible from the header, mobile bottom navigation and `/categories` | implemented; CI pending |
 | `docs/PROJECT_MANIFEST.md` | Authorize and track this exact homepage-only change | exact path and scope recorded; no category route or taxonomy data removed | approved |
 | `docs/BATCH_LOG.md` | Record implementation, self-review and verification limits | commit and actual CI status recorded; no unverified test claim | approved |
 
