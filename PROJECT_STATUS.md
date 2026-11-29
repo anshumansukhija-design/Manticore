@@ -9,7 +9,7 @@ Last reviewed: 2026-11-29
 - Default branch: main
 
 ## Current main snapshot
-- Current main head after focused merge: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5.
+- Focused UI recovery merge commit: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5 (not the current main head; subsequent documentation-only commits followed).
 - Current tracked storefront routes: /, /categories, /products, /products/[slug], and /shops.
 - PR #2 (focused repository audit and navigation correction) is merged. PR #1 remains open but its earlier category patch has been restored through PR #2.
 - Header Categories now opens /categories.
@@ -23,8 +23,8 @@ Last reviewed: 2026-11-29
 - Homepage displays all 30 synthetic categories and selected demo products/shops/brands.
 - All demo data is labeled and cannot be purchased.
 
-## Current focused branch
-Branch: audit-current-focus-2026-11-29.
+## Focused UI recovery (merged)
+Branch: audit-current-focus-2026-11-29 (merged by PR #2).
 
 Restored/updated:
 - Category browser route from the owner-approved PR #1 patch, using the current synthetic taxonomy and catalogue query filters.
@@ -33,6 +33,9 @@ Restored/updated:
 - CI install changed to reproducible npm ci with npm cache, because package-lock.json is present.
 
 Status: PR #2 merged to main. Final-head CI run 46261452354 passed npm ci, lint, typecheck and production build. Browser/visual checks remain pending.
+
+## Requirements update
+Sections 41–47 are the full owner-approved target requirements. Section 47 separates Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target; it adds customs/DDP and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/WAF, seller location/carrier/tax/staff, customer documents/returns/preferences and conditional fleet operations. All are requirements, not implemented features. See docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md §47 and synchronized control docs.
 
 ## Not implemented / launch blockers
 - Production database, migrations and repository/service layer.
