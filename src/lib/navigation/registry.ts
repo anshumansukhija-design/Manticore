@@ -52,7 +52,6 @@ const sellerAccess: NavVisibility = { auth: "authenticated", roles: ["seller"] }
 const adminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"] };
 const walletAccess: NavVisibility = { auth: "authenticated", conditions: ["wallet.enabled"] };
 const walletAdminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"], conditions: ["wallet.enabled"] };
-const offersAccess: NavVisibility = { auth: "any", conditions: ["offers.active"] };
 
 
 export const storefrontNavigation: readonly NavItem[] = [
