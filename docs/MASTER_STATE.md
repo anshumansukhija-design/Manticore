@@ -40,7 +40,7 @@ The user-provided detailed build roadmap has now been copied verbatim to docs/BU
 
 ## Current status
 - Stage 0 control docs: substantially initialized.
-- Manifest: draft and requires owner review/approval before application-code generation.
+- Batch 1A's exact three application paths were approved by the owner and committed. Future batches require separate exact-path approval.
 - Database/API/auth: not implemented.
 - Product/shop database search: not implemented.
 - AI search: not implemented.
@@ -48,10 +48,9 @@ The user-provided detailed build roadmap has now been copied verbatim to docs/BU
 - Orders/payments: not implemented.
 
 ## Next step
-1. The owner has synced the latest control documents into Codespaces.
-2. The owner should review and approve the manifest/batch as required by the roadmap.
-3. Follow the mandatory self-review loop in docs/SELF_REVIEW_PROTOCOL.md for every task.
-4. Begin only the exact approved application batch; then self-review, fix, verify and record results before requesting owner-side checks.
+1. Pull the latest main branch into Codespaces.
+2. Run lint, typecheck and build; then test /products in the browser.
+3. Follow docs/SELF_REVIEW_PROTOCOL.md for every task and record the observed results.
 
 ## Working rules
 - User handles terminal commands; provide clear, beginner-friendly copy/paste steps.
@@ -61,6 +60,12 @@ The user-provided detailed build roadmap has now been copied verbatim to docs/BU
 - Never commit secrets.
 - Ask only for account verification, secrets, paid services, live transactions, legal/business choices or irreversible actions.
 
+
+## Batch 1A implementation and review
+- Committed: homepage demo disclosure/removal of unsupported category counts; product card removal of unverified sample ratings; /products demo catalogue route.
+- Self-review found CI's setup-node npm cache failed because package-lock.json exists in the user's local Codespace but is not committed to the GitHub repository. Removed CI's npm cache configuration as a temporary unblock so npm install can run; commit the lockfile from Codespace for reproducible installs.
+- Code was inspected via GitHub file fetch after commits. No local lint/typecheck/build or browser test was run by the assistant.
+- Product-card links still target `/products/[slug]`, which is not implemented; product detail route is a known next feature and must be added before those links are considered functional.
 
 ## Mandatory continuous self-review
 - `docs/SELF_REVIEW_PROTOCOL.md` is the active procedure for every task and batch.
