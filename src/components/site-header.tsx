@@ -346,10 +346,10 @@ export function SiteHeader() {
             </Link>
           )}
           <Link
-            href={wishlistCount > 0 ? "/#demo-wishlist" : "/"}
+            href="/wishlist"
             className="inline-flex min-h-11 min-w-9 items-center justify-center gap-1 rounded-md px-2 text-xs font-medium text-gray-700 hover:text-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
             aria-label={`Wishlist, ${wishlistCount} saved demo ${wishlistCount === 1 ? "item" : "items"}`}
-            title="Demo wishlist"
+            title="Wishlist"
           >
             <span aria-hidden="true">♡</span><span>{wishlistCount}</span>
           </Link>

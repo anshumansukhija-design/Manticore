@@ -80,6 +80,7 @@ export const storefrontNavigation: readonly NavItem[] = [
 
   { id: "EXP-DRAW-004", surface: "mobile-drawer", order: 4, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-005", surface: "mobile-drawer", order: 5, label: "Brands", type: "internal", destination: "/brands", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-DRAW-013", surface: "mobile-drawer", order: 13, label: "Wishlist", type: "internal", destination: "/wishlist", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-006", surface: "mobile-drawer", order: 6, label: "Sell on Manticore", type: "internal", destination: "/#seller-interest", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-DRAW-007", surface: "mobile-drawer", order: 7, label: "Offers", type: "internal", destination: "/offers", visibility: { ...anyUser, conditions: ["offers.active"] }, enabled: true, implemented: false },
   { id: "EXP-DRAW-008", surface: "mobile-drawer", order: 8, label: "Account", type: "action", destination: "openAccountMenu", visibility: anyUser, enabled: true, implemented: false },
@@ -92,6 +93,7 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-FTR-002", surface: "footer-discovery", order: 2, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-FTR-003", surface: "footer-discovery", order: 3, label: "Brands", type: "internal", destination: "/brands", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-FTR-004", surface: "footer-discovery", order: 4, label: "Demo catalogue", type: "internal", destination: "/products", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-FTR-006", surface: "footer-discovery", order: 6, label: "Wishlist", type: "internal", destination: "/wishlist", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-FTR-005", surface: "footer-discovery", order: 5, label: "Offers", type: "internal", destination: "/offers", visibility: { ...anyUser, conditions: ["offers.active"] }, enabled: true, implemented: false },
 
   // Planned account, seller, admin and utility menus. Entries remain hidden until their
