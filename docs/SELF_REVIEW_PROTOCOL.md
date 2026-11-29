@@ -69,3 +69,8 @@ A task is not complete merely because code was written or committed. It is compl
 
 ## Autonomy boundary
 Routine technical decisions, code review, debugging, safe fixes, documentation updates and verification planning are the assistant's responsibility. The owner retains control over product intent and must personally provide or approve secrets, account authorization, paid services, live financial actions, legal/business decisions and irreversible/high-risk changes.
+
+
+## Traceability review requirement
+
+For every documentation or implementation batch that changes feature status or acceptance scope, reconcile `docs/REQUIREMENTS_TRACEABILITY.md` with the source requirements, live repository, manifest, tests and batch log. Update status only with observed evidence. A requirement written in a document, route link, successful build or demo fixture is not proof of a production workflow.
