@@ -119,3 +119,8 @@ Before migrations, model and define ownership/cardinality, lifecycle, uniqueness
 
 Tenant/market boundaries must be explicit and enforced at query/service level. Preserve immutable historical price, tax, currency, commission, FX, consent and policy snapshots where legally/operationally required. These are conceptual requirements, not approved migrations or implemented models.
 
+
+
+## Section 45 domain-model follow-up
+
+Before implementing the additional requirements in `WEBSITE_REQUIREMENTS_AND_PROCESS.md` Section 45, reconcile the model for canonical product/product variant/seller offer identity, product provenance/compliance/recall traceability, versioned price rules and accepted quote snapshots, buyer organizations and purchasing roles, support cases/SLA events, bulk-job records, risk cases, versioned operational configuration, event schemas/lineage, seller offboarding and recovery/audit records. Preserve immutable order/financial snapshots and existing actor/tenant boundaries. This is a model-planning note, not an approved schema migration.
