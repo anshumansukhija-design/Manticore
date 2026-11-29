@@ -295,6 +295,15 @@ export function validateDemoDataset(): string[] {
   const sellerIds = new Set(demoSellers.map((seller) => seller.id));
   const brandSlugs = new Set(demoBrands.map((brand) => brand.slug));
 
+  const categoryBySlug = new Map(demoCategories.map((category) => [category.slug, category]));
+  const shopBySlug = new Map(demoShops.map((shop) => [shop.slug, shop]));
+  const categoryCounts = new Map<string, number>();
+  const observedStockStates = new Set<string>();
+  const observedConditions = new Set<string>();
+
+  for (const category of demoCategories) {
+    if (category.items.length !== 12) errors.push("Category must define 12 item templates: " + category.slug);
+  }
   for (const listing of demoListings) {
     if (ids.has(listing.id)) errors.push("Duplicate listing ID: " + listing.id);
     if (slugs.has(listing.slug)) errors.push("Duplicate listing slug: " + listing.slug);
@@ -302,16 +311,32 @@ export function validateDemoDataset(): string[] {
     ids.add(listing.id);
     slugs.add(listing.slug);
     skus.add(listing.sku);
-    if (!categorySlugs.has(listing.categorySlug)) errors.push("Unknown category for " + listing.id);
-    if (!shopSlugs.has(listing.shopSlug)) errors.push("Unknown shop for " + listing.id);
+    const category = categoryBySlug.get(listing.categorySlug);
+    const shop = shopBySlug.get(listing.shopSlug);
+    if (!category) errors.push("Unknown category for " + listing.id);
+    if (!shop) errors.push("Unknown shop for " + listing.id);
     if (!sellerIds.has(listing.sellerId)) errors.push("Unknown seller for " + listing.id);
+    if (shop && shop.sellerId !== listing.sellerId) errors.push("Seller/shop ownership mismatch for " + listing.id);
     if (!brandSlugs.has(listing.brandSlug)) errors.push("Unknown brand for " + listing.id);
     if (!Number.isInteger(listing.price) || listing.price < 0) errors.push("Invalid price for " + listing.id);
     if (!Number.isInteger(listing.stock) || listing.stock < 0) errors.push("Invalid stock for " + listing.id);
     if (listing.currency !== "INR") errors.push("Unexpected demo currency for " + listing.id);
-    if (Object.keys(listing.attributes).length === 0) errors.push("Missing attributes for " + listing.id);
+    if (!Object.keys(listing.attributes).length) errors.push("Missing attributes for " + listing.id);
+    if (category && category.attributeKeys.some((key) => !(key in listing.attributes))) {
+      errors.push("Missing category-specific attribute for " + listing.id);
+    }
+    if (listing.status === "published") {
+      categoryCounts.set(listing.categorySlug, (categoryCounts.get(listing.categorySlug) ?? 0) + 1);
+      observedStockStates.add(listing.stock === 0 ? "out-of-stock" : listing.stock <= 5 ? "low-stock" : "in-stock");
+      observedConditions.add(listing.condition);
+    }
   }
 
+  for (const category of demoCategories) {
+    if (categoryCounts.get(category.slug) !== 20) {
+      errors.push("Expected 20 published listings for category " + category.slug);
+    }
+  }
   if (demoListings.length !== 720) errors.push("Expected 720 total listings; received " + demoListings.length);
   if (publishedDemoListings.length !== 600) errors.push("Expected 600 published listings; received " + publishedDemoListings.length);
   if (draftDemoListings.length !== 60) errors.push("Expected 60 draft listings; received " + draftDemoListings.length);
@@ -320,6 +345,19 @@ export function validateDemoDataset(): string[] {
   if (demoShops.length !== 45) errors.push("Expected 45 shops; received " + demoShops.length);
   if (demoSellers.length !== 30) errors.push("Expected 30 sellers; received " + demoSellers.length);
   if (demoBrands.length !== 24) errors.push("Expected 24 brands; received " + demoBrands.length);
+  if (observedStockStates.size !== 3) errors.push("Published listings must cover in-stock, low-stock and out-of-stock states");
+  if (observedConditions.size !== 2) errors.push("Published listings must cover new and refurbished demo conditions");
+  if (filterDemoListings({ q: "synthetic test listing" }).length !== 600) errors.push("Search self-check did not return all published demo listings");
+  if (filterDemoListings({ q: "no-such-demo-product-xyz" }).length !== 0) errors.push("Zero-result search self-check failed");
+  if (filterDemoListings({ stock: "out-of-stock" }).some((listing) => listing.stock !== 0)) errors.push("Out-of-stock filter self-check failed");
+  if (filterDemoListings({ stock: "in-stock" }).some((listing) => listing.stock <= 0)) errors.push("In-stock filter self-check failed");
+  const ascending = filterDemoListings({ sort: "price-low" });
+  const descending = filterDemoListings({ sort: "price-high" });
+  if (ascending.length && ascending[0].price > ascending[ascending.length - 1].price) errors.push("Ascending price sort self-check failed");
+  if (descending.length && descending[0].price < descending[descending.length - 1].price) errors.push("Descending price sort self-check failed");
+  if (demoListings.filter((listing) => listing.status !== "published").some((listing) => getPublishedDemoListingBySlug(listing.slug))) {
+    errors.push("Non-public listing is accessible through the public slug lookup");
+  }
   return errors;
 }
 
