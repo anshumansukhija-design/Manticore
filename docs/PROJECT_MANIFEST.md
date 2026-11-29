@@ -968,3 +968,15 @@ Batch limit: three code files. Do not add real-world brand names or assert categ
 | `docs/BATCH_LOG.md` | Record rationale and self-review | category/brand interaction documented | approved |
 
 Batch limit: one code file. No new dependency or brand source.
+
+
+### BRAND-DISCOVERY-1 implementation status — 2026-11-30
+- Implemented the category-first brand directory at `/brands`. A buyer selects a category such as Footwear and sees only brand fixture records associated with published listings in that category; brand search stays within the selected category.
+- Changed synthetic listing brand assignment from a nearly global rotation (20 of 24 brands appeared in most categories) to five deterministic brand fixtures per category. Each brand card displays the number of published demo listings and links to `/products?category=…&brand=…`.
+- Header, mobile drawer and footer Brands links now route to `/brands`. Homepage no longer presents a mixed list of generic brands; its brand discovery entry points to the category-first directory.
+- Catalogue Brand filter now depends on selected Category. When Category is selected, the dropdown is restricted to brands backed by published listings in that category. Without Category, it shows all demo brands. An invalid brand/category combination is ignored rather than returning a misleading cross-category selection.
+- Added `src/lib/brand-discovery.test.ts` to `npm run test:models`. Tests assert five brand fixtures per category and that all associations originate from published listing records.
+- Code commits: fixture association `7aea23111508`; directory `9e2a0c5e60bd`; navigation `1ce14022e927`; homepage `16d02d553192`; test command `572cd63275e8`; test `33dc2a909f80`; catalogue filter `c464e8c1ebaf`.
+- Self-review of the committed diffs found category+brand links preserve both query parameters, category brand lists are derived from published records, and the demo labels remain explicit. No real brands or unsupported category relationships were invented.
+- GitHub status/workflow lookup for final code commit `c464e8c1ebaf2ca37714a8b61b4ef6beb30473f8` returned no checks/workflows. Tests, lint, typecheck, build and browser verification are therefore pending; do not claim they passed.
+- Next owner check: pull latest `main`, run `npm run test:models`, `npm run lint`, `npm run typecheck`, `npm run build`; then browse `/brands?category=footwear` and verify a selected brand opens the catalogue with both category and brand filters.
