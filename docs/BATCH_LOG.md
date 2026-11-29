@@ -99,4 +99,4 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Updated header Shops navigation to `/shops` and added a homepage Browse all shops link.
 - Search is bounded to 100 characters and rendered as escaped React text. Directory cards route to `/products?shop=<slug>`; no shop profile or real-business claims are made.
 - Exact code commits: `e7a42fc4479784e0e248c6efbdce63b4a8d69f2d` (directory), `ed29ae4876bb9e42fb2df6c0057b2a03b04155de` (header), `161a12c551c7beda74e4a210ef4485921df6d039` (homepage), `170e4ddf7ccd6fe4b9a11ab69208975786115e45` and `78333ca813e807f8151b9bdb121cfb19bba5820d` (directory search styling).
-- CI for final code commit `78333ca813e807f8151b9bdb121cfb19bba5820d` is running; record final outcome after checking. Owner-side browser tests remain pending.
+- GitHub Actions run `46252128856` passed install, lint, typecheck and production build for final code commit `78333ca813e807f8151b9bdb121cfb19bba5820d`. Owner-side browser tests remain pending.
