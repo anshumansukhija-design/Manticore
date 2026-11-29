@@ -454,11 +454,13 @@ This batch adds an explicit opt-in seed command for the existing synthetic demo 
 
 | Exact path | Purpose | Dependencies | Acceptance | Status |
 |---|---|---|---|---|
-| `src/lib/server/scripts/seed-demo-categories.ts` | Guarded idempotent seed command and seed operation builder | Existing synthetic `demoCategories`, Category model and DB connection | Require explicit `--confirm-demo-seed`; allow only `mongodb://` loopback host and database `manticore`; reject remote/SRV/wrong database; upsert only known demo slugs; label seeded descriptions synthetic | approved |
-| `src/lib/server/scripts/seed-demo-categories.test.ts` | Test seed data integrity and target guard | Node test runner | Unique valid slugs; deterministic order; confirmation/host/database guard cases | approved |
-| `package.json` | Add `seed:demo-categories` command and run seed tests in `test:models` | Existing Node/tsx test setup | Command still requires the explicit confirmation argument; tests run in CI without MongoDB | approved |
-| `docs/REQUIREMENTS_TRACEABILITY.md` | Record local demo seed as development-only evidence | CAT-01 partial status | No production taxonomy, route or CAT-01 completion claim | approved |
-| `docs/MASTER_STATE.md` | Record DB-4A scope and safe usage boundary | Exact implementation and CI evidence | Local synthetic data only; public route remains unchanged | approved |
-| `docs/BATCH_LOG.md` | Record implementation, self-review and actual CI result | Actual tests and CI | No unverified outcome claimed | approved |
+| `src/lib/server/scripts/seed-demo-categories.ts` | Guarded idempotent seed command and seed operation builder | Existing synthetic `demoCategories`, Category model and DB connection | Require explicit `--confirm-demo-seed`; allow only `mongodb://` loopback host and database `manticore`; reject remote/SRV/wrong database; upsert only known demo slugs; label seeded descriptions synthetic | complete |
+| `src/lib/server/scripts/seed-demo-categories.test.ts` | Test seed data integrity and target guard | Node test runner | Unique valid slugs; deterministic order; confirmation/host/database guard cases | complete |
+| `package.json` | Add `seed:demo-categories` command and run seed tests in `test:models` | Existing Node/tsx test setup | Command still requires the explicit confirmation argument; tests run in CI without MongoDB | complete |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record local demo seed as development-only evidence | CAT-01 partial status | No production taxonomy, route or CAT-01 completion claim | complete |
+| `docs/MASTER_STATE.md` | Record DB-4A scope and safe usage boundary | Exact implementation and CI evidence | Local synthetic data only; public route remains unchanged | complete |
+| `docs/BATCH_LOG.md` | Record implementation, self-review and actual CI result | Actual tests and CI | No unverified outcome claimed | complete |
 
 Batch limit: two new script/test files plus one package-script update (three code/config files). No public route, API, migration, admin UI, production seed, category deletion or product/listing seed is authorized. Existing local records sharing one of the demo slugs will be updated to the approved synthetic demo values when the command is explicitly run.
+
+DB-4A CI verification: run `46292695682` completed successfully for package-script commit `c10f0ee2abf75076a0df982e5317f234cea83436`; install, lint, model/seed tests, MongoDB category integration, type-check, production build and service teardown passed. Seed tests validate fixture shape and target guard. The command's actual upsert against a local development database has not been run by the owner; no local data change is claimed.
