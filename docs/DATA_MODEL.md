@@ -91,7 +91,7 @@ A product may have multiple seller offers. A seller may have multiple shops only
 - Data retention, account deletion and privacy requirements.
 ## Additional domain-model requirements (target)
 
-See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 7–9 and 13.
+See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 7–9 and 13.
 
 - Keep Seller, Shop, Brand and optional BusinessProfile as distinct entities and define their cardinality/ownership before implementation.
 - Category taxonomy needs parent/child hierarchy, stable slug, localized names, media, display order, publication/market visibility, product type, versioned attribute definitions, required/optional attributes, filter/sort configuration, seller/listing eligibility, moderation/restricted-product rules, tax/compliance reference and homepage placement.
