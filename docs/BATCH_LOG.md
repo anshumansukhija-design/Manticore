@@ -873,3 +873,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Implementation head: `3e34ee0c9bd4ad18f99a3a7ab8256c15e9e2d8d4`; UX correction commits: `31fb8c8389a5` (touch target sizing) and `d21ee93ab5e8` (reset selection per listing).
 - Latest main head: `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`. GitHub Actions run [46315088885](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315088885) passed on that exact head: lint, type-check and production build.
 - Self-review covered helper validation, tests, selector semantics, touch target and product-key reset. Owner browser/responsive/accessibility acceptance remains pending; no purchase/stock behavior added.
+
+## DEMO-WISHLIST-1 — final CI evidence (2026-11-30)
+- Manifest approved exact paths before implementation. Batch A: `src/lib/demo-wishlist.ts`, `src/lib/demo-wishlist.test.ts`, `package.json`; Batch B: `src/components/demo-wishlist.tsx`, `src/app/products/[slug]/page.tsx`, `src/app/page.tsx`.
+- Added bounded, versioned browser-local wishlist parsing/toggle/clear; unit tests for malformed/missing/oversized storage, invalid records, dedupe, caps and add/remove. Integrated accessible product detail add/remove toggle and homepage saved-list/clear section.
+- Self-review: snapshots contain no price/stock/account/contact/location; storage errors do not break in-session interaction; saved links are internal; no new route/API/dependency, account sync, live catalogue, purchase, cart or checkout behavior. Synthetic/demo disclosure retained.
+- Initial UI CI attempts failed React lint because effect-driven state updates were synchronous. Fixed by deferring storage-effect updates and rechecked the final diff.
+- Final code head `01fe6be38caa18511ae846865e8a5301d0507755`; GitHub Actions run [46315910093](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315910093) passed exact-head install, lint, server tests, MongoDB integration, type-check and production build.
+- Owner-side browser/mobile/keyboard/screen-reader acceptance remains pending. This is not a production account wishlist, alerts, or dynamic wishlist-based merchandising.
