@@ -1,7 +1,7 @@
 # Manticore — Requirements Traceability & Readiness Ledger
 
 Last reassessed: 2026-11-29 (second-pass current-domain audit)  
-Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66 (canonical owner requirements), `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`, exact-path `docs/PROJECT_MANIFEST.md`, and verified live `main` repository/test evidence.  
+Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–68 (canonical owner requirements), `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`, exact-path `docs/PROJECT_MANIFEST.md`, and verified live `main` repository/test evidence.  
 Purpose: connect owner requirements to implementation dependencies and verifiable acceptance evidence.
 
 ## Status semantics
@@ -17,7 +17,7 @@ Purpose: connect owner requirements to implementation dependencies and verifiabl
 - Demo fixture counts and routes are recorded in `docs/MASTER_STATE.md`; they are not live sellers, products, inventory, ratings or business metrics.
 - Production database, authentication/RBAC, tenant isolation, seller/admin/customer workflows, live commerce, wallet, advertising, provider integrations and international market activation are **not implemented**.
 - No production feature is marked verified by this ledger. Existing CI evidence applies only to the specific earlier code commits and checks named in the batch log.
-- Requirements in Sections 41–46 are the target acceptance contract. A documentation cross-reference is not a completed feature.
+- Requirements in Sections 41–68 are the target acceptance contract. A documentation cross-reference is not a completed feature.
 
 ## Admin Control Center — Section 46.2
 
@@ -269,3 +269,28 @@ Current `main` remains a synthetic demo storefront. Existing homepage/category/p
 
 ## Supporting documentation synchronization status — completed 2026-11-29
 The current Sections 1–66 scope has been synchronized across the canonical requirements, this traceability ledger, PROJECT_MANIFEST, MASTER_STATE, QA_CHECKLIST, SECURITY_CHECKLIST, RELEASE_CHECKLIST, DEPENDENCY_MAP, ARCHITECTURE_DECISIONS, API_CONTRACTS, DATA_MODEL and BATCH_LOG. Latest canonical requirements closure: `688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905`. This is documentation completion only; application implementation and browser/visual acceptance remain pending.
+
+
+## Section 67–68 international, financial and integrity traceability
+
+All rows begin as **Requirement recorded / Not implemented** unless implementation and acceptance evidence explicitly changes status. Map each requirement to exact manifest-approved paths and tests before coding.
+
+| ID family | Requirement coverage | Source | Acceptance evidence |
+|---|---|---|---|
+| MKT | Market activation, legal register, consumer disclosures, price history, ranking/sponsored transparency, dark-pattern review, affirmative consent and reporting | §67.2 | Per-market signed checklist, legal source/version, tests and audit |
+| REG | HS/origin/customs, exact Incoterm edition/place, importer/exporter, landed-cost quote, customs docs, cross-border returns, data residency, sanctions/export screening | §67.3, §67.8, §67.12 | Lane fixtures, quote snapshots, document access, screening evidence/appeal |
+| FIN | Period close/lock/reopen, settlement import, reconciliation exceptions, chargeback representment, protected exports, immutable ledger | §67.5, §67.15–16 | Close/reopen tests, reconciled batches, exception aging and audit |
+| TRU | IP/counterfeit intake, claimant/rights verification, brand registry, notice/appeal/counter-notice, repeat-infringer, recall/lot safety | §67.6 | Transition tests, rights scope/expiry, notifications and disposition evidence |
+| SEC | Scoped support access, masked read-only default, approved view-as, WAF/bot/rate controls, AI cost budgets/fallback, safe account-existence behavior | §67.7 | Negative permission tests, audit, abuse/rate/budget/fallback tests |
+| SELLQ | Multi-location inventory, allocation, carrier/RTO, staff role matrix, probation/reserves/appeal, vacation/pause, offboarding, bulk import/concurrency | §67.9–12 | Tenant/location isolation, reservation stress, carrier lifecycle, import idempotency/row diagnostics |
+| DISC | Seller/product disclosures, invoices/documents, seller-of-record snapshot, split shipment, per-package state, line/quantity completion/return/refund | §67.2, §67.13, §67.16 | Checkout disclosure snapshot, split-package and document privacy tests |
+| CUS | Multiple addresses/preferences, market-aware validation, returns/replacements/disputes, consented notifications, guest cart/session safety, wishlist/back-in-stock/price alerts | §67.13–14 | Account isolation, concurrent merge, suppression, freshness and eligibility tests |
+| COM | Integer-minor-unit pricing waterfall, line funding allocations, deterministic partial refund, provider refundable limit, seller recovery, capture/settlement/payout separation, unknown-outcome reconciliation | §67.15–16 | Rounding/property tests, refund reconciliation, provider failure matrix, duplicate-event tests |
+| OPS | Seller export obligations, lane/category eligibility, RTO/inspection/restock, expand/contract migration, checkpointed backfill, forward recovery and approvals | §67.12, §67.16–18 | Effective-date tests, quarantine/restock proof, migration rehearsal and recovery evidence |
+| QA-17 | Grievance/privacy deadlines; notice/report/appeal; message isolation/attachments; consent; disclosures; price evidence; ranking/sponsored labels; dark patterns; seller-score fairness/minimum sample/appeal; market acceptance | §17, §65, §67 | Test IDs and market sign-off; never infer from lint/build |
+| MOB | PWA/native app decision and rollout scope | §65.3, §67.1 | Owner decision; Phase 2 unless explicitly approved |
+| MSG | Buyer–seller thread tenant isolation, attachment scanning/access, reporting/moderation and retention | §65.2, §67.7, §67.18 | Cross-tenant/hostile attachment tests, report/appeal audit |
+| GRV | Grievance intake, privacy, deadline/SLA, escalation/resolution and applicable consumer-helpline convergence | §65.1, §67.2 | Deadline/escalation test, private access and signed market procedure |
+| CONS | Purpose/vendor/channel consent, affirmative market consent, transactional/security vs marketing, suppression and audit | §65.4, §67.2, §67.14 | Consent lifecycle and send-suppression tests |
+
+**Traceability completeness rule:** exact IDs must be expanded into individual requirement rows during batch planning; family labels above are an index, not permission to omit requirements. Each final row names exact manifest path(s), API/data contract, test ID, status, commit/CI evidence and owner decision. No row is Verified without evidence.
