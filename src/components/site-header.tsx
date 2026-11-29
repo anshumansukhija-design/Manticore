@@ -3,9 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import type { MouseEvent as ReactMouseEvent } from "react";
-import { CategoryMegaMenu } from "@/components/category-mega-menu";
-import type { CategoryNavigationNode } from "@/lib/server/services/category-page-data";
 import type { SearchSuggestion } from "@/lib/server/services/search-suggestion-data";
 import { getNavigationItems } from "@/lib/navigation/registry";
 
@@ -18,18 +15,9 @@ const suggestionTypeLabels: Record<SearchSuggestion["type"], string> = {
   brand: "Brand",
 };
 
-export function SiteHeader({
-  categoryTree,
-  categorySource,
-  categoryProductTypes,
-}: {
-  categoryTree: CategoryNavigationNode[];
-  categorySource: "local-database" | "synthetic";
-  categoryProductTypes: { categorySlug: string; items: string[] }[];
-}) {
+export function SiteHeader() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [suggestionStatus, setSuggestionStatus] = useState<SuggestionStatus>("idle");
@@ -37,7 +25,6 @@ export function SiteHeader({
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
-  const categoryTriggerRef = useRef<HTMLElement | null>(null);
   const dismissedQueryRef = useRef<string | null>(null);
   const suggestionListId = useId();
 
@@ -48,15 +35,6 @@ export function SiteHeader({
   };
 
   const closeMenu = () => setMenuOpen(false);
-  const openCategoryMenu = (event: ReactMouseEvent<HTMLElement>, surface: "desktop" | "drawer" | "bottom") => {
-    categoryTriggerRef.current = surface === "drawer" ? menuToggleRef.current : event.currentTarget;
-    setMenuOpen(false);
-    setCategoryMenuOpen(true);
-  };
-  const closeCategoryMenu = (restoreFocus = true) => {
-    setCategoryMenuOpen(false);
-    if (restoreFocus) window.requestAnimationFrame(() => categoryTriggerRef.current?.focus());
-  };
   const focusSearch = () => {
     closeMenu();
     dismissedQueryRef.current = null;
@@ -252,15 +230,6 @@ export function SiteHeader({
           }}
         >
           {desktopItems.map((item) => {
-            if (item.type === "action" && item.destination === "openCategoryMenu") {
-              return (
-                <button className="nav-desktop-item nav-category-trigger" type="button" key={item.id}
-                  aria-haspopup="dialog" aria-expanded={categoryMenuOpen}
-                  onClick={(event) => openCategoryMenu(event, "desktop")}>
-                  {item.label}
-                </button>
-              );
-            }
             if (item.type === "action" && item.destination === "focusSearch") {
               return <button className="nav-desktop-item nav-action-trigger" type="button" key={item.id} onClick={focusSearch}>{item.label}</button>;
             }
@@ -268,15 +237,6 @@ export function SiteHeader({
             return <Link className="nav-desktop-item" href={item.destination} key={item.id} onClick={closeMenu}>{item.label}</Link>;
           })}
           {drawerItems.map((item) => {
-            if (item.type === "action" && item.destination === "openCategoryMenu") {
-              return (
-                <button className="nav-drawer-item nav-category-trigger" type="button" key={item.id}
-                  aria-haspopup="dialog" aria-expanded={categoryMenuOpen}
-                  onClick={(event) => openCategoryMenu(event, "drawer")}>
-                  {item.label}
-                </button>
-              );
-            }
             if (item.type !== "internal") return null;
             return <Link className="nav-drawer-item" href={item.destination} key={item.id} onClick={closeMenu}>{item.label}</Link>;
           })}
@@ -307,14 +267,6 @@ export function SiteHeader({
               </button>
             );
           }
-          if (item.type === "action" && item.destination === "openCategoryMenu") {
-            return (
-              <button type="button" onClick={(event) => openCategoryMenu(event, "bottom")} key={item.id}
-                aria-label={item.accessibleName} aria-haspopup="dialog" aria-expanded={categoryMenuOpen}>
-                <span aria-hidden="true">▦</span><span>{item.label}</span>
-              </button>
-            );
-          }
           if (item.type !== "internal") return null;
           const symbol = item.id === "EXP-MOB-001" ? "⌂" : "▦";
           return (
@@ -324,9 +276,6 @@ export function SiteHeader({
           );
         })}
       </nav>
-      {categoryMenuOpen && (
-        <CategoryMegaMenu tree={categoryTree} source={categorySource} productTypes={categoryProductTypes} onClose={closeCategoryMenu} />
-      )}
     </>
   );
 }
