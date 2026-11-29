@@ -1,6 +1,6 @@
 # Manticore — Project Manifest
 
-Status: exact-path authority. Batch 1A, DEMO-1 and UX-1 are owner-authorized and implemented in staged commits. Future application-code batches require exact paths, dependencies and approval before implementation.
+Status: exact-path authority. This manifest is the current approval gate. Owner instruction on 2026-11-29 authorizes repository readiness work and dependency-safe implementation in small batches; each batch below lists exact paths. Live-money, legal, market activation and external-provider decisions remain gated.
 
 ## Status meanings
 - proposed: suggested exact path/batch; not yet approved for code generation.
@@ -16,7 +16,7 @@ Status: exact-path authority. Batch 1A, DEMO-1 and UX-1 are owner-authorized and
 | package.json, package-lock.json | dependencies/scripts and reproducible install | lockfile committed; latest CI install passed |
 | next.config.ts, tsconfig.json, eslint.config.mjs, postcss.config.mjs, next-env.d.ts | framework/tool configuration | existing foundation |
 | src/app/layout.tsx, src/app/page.tsx, src/app/globals.css | app shell, homepage and styles | existing; user previously verified homepage HTTP 200 |
-| src/components/site-header.tsx, site-footer.tsx, product-card.tsx | shared storefront components | existing; header navigation is planned for correction |
+| src/components/site-header.tsx, site-footer.tsx, product-card.tsx | shared storefront components | current synthetic storefront; navigation corrections merged and CI verified |
 | src/lib/sample-products.ts | deterministic synthetic test fixture | complete; must remain clearly labeled as synthetic |
 | public/manticore-mark.svg | brand mark | existing |
 | .github/workflows/ci.yml | CI workflow | latest inspected CI run passed |
@@ -48,11 +48,11 @@ Existing-path inventory was checked against the recursive `main` tree on 2026-11
 - src/app/page.tsx — homepage discovery foundation with all 30 synthetic categories and selected demo products/shops/brands; all content remains synthetic.
 - src/app/products/page.tsx and src/app/products/[slug]/page.tsx — searchable/filterable demo catalogue and published synthetic listing detail.
 - src/app/shops/page.tsx — searchable/paginated directory of all 45 synthetic shops; cards currently lead to filtered catalogue results, not dedicated storefront profiles.
-- src/app/categories/page.tsx — **absent from current `main`**. Its previously approved implementation is in open PR #1 (`ux-category-browse`), not merged. Restore only after the new current-main batch is reviewed and CI runs.
+- src/app/categories/page.tsx — present on current `main`; category browser is synthetic and browser/visual acceptance remains pending.
 - src/components/site-header.tsx — current `main` Categories links to `/#categories`; `/categories` is not yet available. The full customer menu is not implemented; all current links must be audited.
 - Database-backed catalogue, shop storefront/business profiles, seller/customer/admin workflows, production AI search and commerce are not implemented.
 
-## Next application batch — proposed, not yet authorized
+## Historical UX-1 batch — implemented and verified
 | Batch | Exact path | Purpose | Dependencies | Status |
 |---|---|---|---|---|
 | UX-1 | src/components/site-header.tsx | Task-based marketplace header; header search submits to /products; no dead account/cart destinations | product blueprint; existing catalogue route | complete; CI verified (run 46251963051) |
@@ -101,7 +101,7 @@ UX-1 was directly authorized by the owner's 2026-11-29 instruction to make the a
 | docs/MASTER_STATE.md | Reconcile current repository state | complete |
 | docs/BATCH_LOG.md | Record documentation changes and verification evidence | complete |
 
-These are documentation-only updates. They do not authorize generation of application code for the future modules. The proposed UX-1 code batch remains pending owner approval.
+These are documentation-only updates. They do not authorize generation of application code for the future modules. UX-1 is implemented and CI-verified; see the current build-start authorization section below for the next approved work.
 
 ## DEMO-1 — Synthetic catalogue and testable product flow (owner-authorized 2026-11-29)
 Purpose: populate the existing demo storefront with a large, explicitly synthetic catalogue and make the existing catalogue route useful for testing search/filter/sort/pagination and product detail navigation. This is test content only, not real offers.
@@ -144,10 +144,10 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 
 Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for shop directory commit 78333ca813e807f8151b9bdb121cfb19bba5820d. The homepage category expansion commit 6539beb8e7a0457a8dd18a856c032790f46945b8 passed all four checks in run 46252224262.
 
-## UX-3 — Category browser restoration (PR #2 merged; PR #1 remains open)
+## UX-3 — Category browser restoration (PR #2 merged; PR #1 closed as superseded)
 | Exact path | Purpose | Status |
 |---|---|---|
-| src/app/categories/page.tsx | Category sidebar and product-type browse grid for current synthetic taxonomy | present in PR #1 branch, but absent from current main tree; restore/reconcile before claiming available |
+| src/app/categories/page.tsx | Category sidebar and product-type browse grid for current synthetic taxonomy | present on main; CI verified; browser/visual acceptance pending |
 | src/components/site-header.tsx | Route Categories to category browser | main now routes Categories to `/categories` through PR #2 |
 | src/app/globals.css | Category browser responsive styling | present in PR #1 PR branch; current main CSS does not contain the category-browser styles |
 | docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md | Record menu registry, navigation admin, homepage discovery and acceptance requirements | updated; owner-directed |
@@ -211,7 +211,7 @@ Section 46 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md refines Sections 44–45 
 ## Repository-wide acceptance traceability — 2026-11-29
 | Exact path | Purpose | Status |
 |---|---|---|
-| docs/REQUIREMENTS_TRACEABILITY.md | Trace the owner-approved Sections 41–46 requirements to domain groups, dependencies, acceptance evidence and implementation status | documentation artifact; approved for documentation only |
+| docs/REQUIREMENTS_TRACEABILITY.md | Trace the canonical Sections 1–66 requirements to domain groups, dependencies, acceptance evidence and implementation status | current ledger; requirements are not implementation evidence |
 
 The owner requested a repository-wide reassessment against the detailed Admin/Seller/Customer/International/Cross-cutting checklist. Section 46 already records the detailed requirements. This traceability ledger makes their implementation status and evidence explicit across the repository. It does not approve app-code paths, database migrations, dependencies, provider credentials, live payments/wallet, tax/legal decisions or market activation. Every feature remains unimplemented unless code and acceptance evidence are explicitly recorded.
 
@@ -262,3 +262,34 @@ This is the latest reconciliation record and supersedes earlier statements in th
 ## Current-domain audit documentation sync completed — 2026-11-29
 
 Latest canonical requirements closure commit: `688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905`. Supporting documentation has been synchronized: `REQUIREMENTS_TRACEABILITY.md`, `MASTER_STATE.md`, `QA_CHECKLIST.md`, `SECURITY_CHECKLIST.md`, `RELEASE_CHECKLIST.md`, `DEPENDENCY_MAP.md`, `ARCHITECTURE_DECISIONS.md`, `API_CONTRACTS.md`, `DATA_MODEL.md` and `BATCH_LOG.md`. This is documentation-only. No new application-code paths or live services are approved. The next batch still requires fresh repository/branch/test inspection and exact path approval.
+
+
+## Current build-start authorization and exact-path batches — 2026-11-29
+
+This section supersedes earlier manifest statements that said no next batch was authorized or that the category browser was absent/open. Closed unmerged PRs are not pending merge work; inspect their requirements/code for content already incorporated on `main` before reopening or duplicating anything.
+
+### DEV-ENV-1 — local development bootstrap (owner-authorized)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `.nvmrc` | Pin the supported development Node.js major to Node 24 LTS | Codespaces and CI use the same major; Node 24 is an LTS release | approved |
+| `.env.example` | Document local-only MongoDB connection and container variables without secrets | Copyable; no production credentials; `.env` remains ignored | approved |
+| `compose.yaml` | Reproducible local MongoDB 8.0 service | localhost-only port binding, healthcheck, persistent named volume, clearly development-only credentials | approved |
+
+### CI-ENV-1 — verify the new local environment and runtime
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `.github/workflows/ci.yml` | Use `.nvmrc` and validate Compose configuration before existing install/lint/typecheck/build checks | CI passes on Node 24; `docker compose --env-file .env.example config -q` succeeds | approved |
+
+### DB-1 — first server foundation batch (approved after DEV-ENV-1/CI-ENV-1)
+| Exact path | Purpose | Dependencies | Acceptance | Status |
+|---|---|---|---|---|
+| `package.json` | Add Mongoose, Zod and test scripts/dependencies when installed | current lockfile and Node 24 | scripts resolve and no unused dependency | approved; dependency install/lock update required |
+| `package-lock.json` | Record exact dependency graph | `npm install` in Codespaces | `npm ci` succeeds with committed lock | approved; generated by npm, not hand-edited |
+| `src/lib/server/env.ts` | Server-only typed environment validation for MongoDB and app configuration | Zod, server-only boundary | missing/invalid configuration fails clearly; secrets never enter client bundle | approved |
+
+### DB-2 — database connection batch (after DB-1)
+| Exact path | Purpose | Dependencies | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/server/db.ts` | Mongoose connection lifecycle/singleton for development and server runtime | DB-1 env module, Mongoose | no duplicate hot-reload connections; safe errors; connection tested against local Compose | approved |
+
+No seller/customer/admin, payment, wallet, payout, advertising, external integration, legal compliance or live-market feature is authorized by these bootstrap batches. Those remain staged behind their domain dependencies and owner/provider/legal/accounting gates. Keep code batches to 1–3 files and update actual evidence after CI/test results.
