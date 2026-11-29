@@ -110,3 +110,11 @@ A build passing is not a browser visual check or production readiness proof.
 ## Section 41 acceptance coverage — 2026-11-29
 
 Before related production activation, test: valid/invalid order/payment transitions and role gates; duplicate/out-of-order/late webhooks; payment success after reservation expiry with both stock-available and unavailable outcomes; concurrent reservations/no oversell; idempotent capture/refund/payout; partial refund/commission/settlement reconciliation; ad budget, invalid traffic and out-of-stock suppression; uniqueness/index migrations and deletion/retention; AI schema injection/ambiguity/no-result/fallback and measured latency/cost; upload spoofing/oversize/decompression/orphan cleanup; locale fallback/RTL/critical translation; Stage 0 manifest reconciliation; secret leakage and CI gates; export/deletion/backup behavior; and cart price/stock/listing/market races. Record evidence; never equate build success with these tests.
+
+
+## Transition matrix tests — 2026-11-29
+
+- [ ] Test every allowed transition in Section 42 for its permitted actor and required preconditions.
+- [ ] Test denied transitions for customer, seller, support, finance and admin roles; no direct client status/balance mutation.
+- [ ] Test cancellation request vs accepted cancellation, partial/multi-seller fulfillment, return/refund by line, and payout failure/reconciliation.
+- [ ] Verify exception handling requires reason/owner and creates audit/compensating events without bypassing stock or ledger invariants.
