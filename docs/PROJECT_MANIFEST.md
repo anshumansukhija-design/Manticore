@@ -95,7 +95,7 @@ This three-file batch does not introduce a database or claim that demo listings 
 ## Self-review corrective change (supporting infrastructure)
 | Exact path | Purpose | Dependency | Status |
 |---|---|---|---|
-| .github/workflows/ci.yml | Remove npm setup-node cache requirement because package-lock.json is currently absent from the remote repository; allows npm install to run while the owner commits the local lockfile | existing CI workflow | complete; CI run pending |
+| .github/workflows/ci.yml | Remove npm setup-node cache requirement because package-lock.json is absent from the remote repository; allows npm install to run while the owner commits the local lockfile | existing CI workflow | complete; CI passed on commit 65b788; lockfile still needed |
 
 ## Required batch protocol
 - At most 1–3 files per code batch.
