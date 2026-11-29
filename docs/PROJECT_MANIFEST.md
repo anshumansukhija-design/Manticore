@@ -1445,3 +1445,11 @@ Purpose: represent canonical product options (for example size/color) separately
 - Seller SKU remains on Listing and is shop-scoped. ProductVariant has no seller SKU, price, currency, stock, inventory or purchase state.
 - Attributes are descriptive key/value pairs only; no category-specific schema, option matrix generator, variant explosion, media mapping or buyer selector is approved in this batch.
 - No migration, index deployment, seed, API, seller portal, public catalogue, auth/RBAC or storefront change. Draft defaults do not imply publication. Acceptance is exact-path diff review plus existing model tests, lint, MongoDB integration, type-check and production build in GitHub Actions.
+
+
+### PRODUCT-VARIANT-IDENTITY-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths: `src/lib/server/models/catalogue.ts` and `src/lib/server/models/catalogue.test.ts` (2-file code batch; no package/dependency change).
+- Added strict, timestamped ProductVariant with required Product reference, label, normalized stable variantKey, descriptive key/value attributes and draft-first status. Unique compound index declaration is `(productId, variantKey)`; Listing now has an optional ProductVariant reference while retaining its Product, SellerProfile, Shop, SKU, price and currency fields.
+- Model tests cover required fields, key normalization/validation, duplicate attribute keys, optional Listing.variantId, index declarations and rejection of seller price/stock on ProductVariant.
+- Exact code commit `376c99fee5af0babdf40da1205c96f57c92adece` passed GitHub Actions run [46324125819](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324125819): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- No migration/index deployment, data seed, variant-option matrix, media mapping, seller service, API, storefront selector, inventory or purchase behavior was added. Future authorized listing service must verify Listing.variantId belongs to Listing.productId and is eligible. No local DB/browser acceptance is claimed.

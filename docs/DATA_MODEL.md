@@ -211,3 +211,12 @@ Schema definitions are present in `src/lib/server/models/seller-shop.ts` (no mig
 - **Shop:** required SellerProfile ObjectId reference, name, normalized unique public slug, optional description and `draft | pendingReview | active | paused | suspended | closed` status (default `draft`).
 - Cardinality: one SellerProfile can have many Shops; each Shop references one SellerProfile. Listing retains sellerId and shopId separately, so future listing service must verify Shop.sellerId matches Listing.sellerId.
 - No account/user binding, private legal/KYC fields, payout data, authorization, API, migration, seed, service or public DB-backed shop page is implemented. Status alone does not grant visibility or permissions.
+
+
+## PRODUCT-VARIANT-IDENTITY-1 — implemented model slice (2026-11-30)
+
+ProductVariant is a canonical Product child, implemented in `src/lib/server/models/catalogue.ts` (schema definitions only; no migration or records):
+- Required Product ObjectId reference, label, normalized stable variantKey, key/value descriptive attributes and `draft | approved | suspended` status (default `draft`).
+- Unique compound index declaration on `productId + variantKey`; query index on product/status.
+- Listing may optionally reference ProductVariant through `variantId`; simple product listings remain supported. Seller SKU, price, currency and stock are not stored on ProductVariant.
+- Future listing service must verify the referenced variant belongs to the same Product and is eligible. No variant matrix, category attribute engine, media mapping, inventory, service/API, migration, seed or buyer selector is implemented.

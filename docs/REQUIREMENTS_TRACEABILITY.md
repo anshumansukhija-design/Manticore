@@ -572,3 +572,13 @@ These partial model rows do not complete CUS-03, seller onboarding, listing mode
 | SHOP-IDENTITY-01 | Shop references one SellerProfile, has unique public slug and draft-first lifecycle; SellerProfile may have multiple Shops | same model/tests; exact-head CI 46323703189 | implemented at schema/model scope; service/public route not implemented |
 
 These rows do not complete seller onboarding, auth/session/RBAC, tenant isolation, listing ownership consistency, KYC, seller portal, database migration/index deployment or public marketplace activation.
+
+
+## PRODUCT-VARIANT-IDENTITY-1 — model implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PRODUCT-VARIANT-01 | Canonical Product child with normalized stable key, unique product/key index declaration, draft-first lifecycle and strict separation from seller offer data | `src/lib/server/models/catalogue.ts`, model tests in `catalogue.test.ts`; exact-head CI 46324125819 | implemented at schema/model validation scope; no records or migration |
+| LISTING-VARIANT-01 | Optional Listing.variantId reference preserves simple products and leaves SKU/price/currency on seller Listing | same model/tests; exact-head CI 46324125819 | reference shape implemented; cross-document consistency and eligibility are future service rules |
+
+These rows do not complete variant option administration, listing service, seller authorization, inventory, public catalogue, migration/index deployment or buyer selection.

@@ -975,3 +975,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** No owner account/user ID or auth provider assumed; no PII/KYC/payout fields; strict schemas reject unknown fields. Confirmed future service must enforce Shop.sellerId ↔ Listing.sellerId/shopId consistency and server authorization. No route/service/API/seed/migration/index deployment.
 - **Verification:** Code commit `cdc9ba31db584f0cfdfa6480aedfe085ab298925`; exact-head GitHub Actions run [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Approval commit `ea2bcbc7444b0d851b96280da0c3b0d0037cda46` passed [46323653863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323653863).
 - **Limitations:** No local DB/browser work claimed; no seller onboarding or production shop/listing behavior.
+
+
+## PRODUCT-VARIANT-IDENTITY-1 — canonical product variant model (2026-11-30)
+- **Approval:** Exact two code paths were recorded in `docs/PROJECT_MANIFEST.md` before implementation.
+- **Changed paths:** `src/lib/server/models/catalogue.ts`, `src/lib/server/models/catalogue.test.ts`.
+- **Implementation:** Strict canonical ProductVariant model, normalized variantKey, descriptive key/value attributes, draft-first status and unique product/key index declaration; Listing.variantId is optional. ProductVariant contains no seller SKU, price, currency, inventory or purchase state.
+- **Self-review:** Confirmed backward-compatible product-level Listing, strict boundary, required-field/key/attribute validation, index declaration and cross-document validation explicitly left for the future authorized service. No route, service, API, migration/index deployment, seed or UI was added.
+- **Verification:** Code commit `376c99fee5af0babdf40da1205c96f57c92adece`; exact-head GitHub Actions run [46324125819](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324125819) passed Compose, install, lint, server/model tests, MongoDB integration, type-check and production build.
+- **Limitations:** No local DB/browser acceptance or real product variants were created. Inventory, seller portal, buyer selector and purchase flows remain unimplemented.

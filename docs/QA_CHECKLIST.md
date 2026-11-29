@@ -512,3 +512,14 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Unique seller-profile/shop slug index declarations and seller/status query index declaration covered.
 - [x] Exact code CI run [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189) passed Compose, install, lint, server/model tests, MongoDB integration, type-check and production build.
 - [ ] Authentication/account ownership, RBAC, seller/shop service, listing cross-reference consistency, migration/index deployment, seller portal and public DB-backed storefront remain unimplemented.
+
+
+## PRODUCT-VARIANT-IDENTITY-1 model QA evidence — 2026-11-30
+- [x] ProductVariant requires Product reference, label, normalized variantKey and at least one descriptive attribute.
+- [x] Duplicate attribute keys and malformed variant keys are rejected.
+- [x] Draft-first status and unique `(productId, variantKey)` index declaration are covered.
+- [x] Listing.variantId is optional; simple product listings remain valid.
+- [x] Strict schema rejects seller price and stock fields on ProductVariant.
+- [x] Exact-head CI [46324125819](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324125819) passed Compose, install, lint, model tests, MongoDB category integration, type-check and production build.
+- [ ] No migration/index deployment, seed, local DB/browser test, variant selector, listing service, inventory or purchase workflow was performed.
+- [ ] Future listing service must validate ProductVariant.productId matches Listing.productId and enforce status/eligibility.

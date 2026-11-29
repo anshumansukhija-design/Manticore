@@ -240,3 +240,13 @@ SellerProfile and Shop schema/model validation is implemented and exact-head CI 
 3. Implement listing service that verifies Shop belongs to SellerProfile and both match Listing sellerId/shopId; enforce product/category/market eligibility and moderation server-side.
 4. Plan versioned migration/index creation and duplicate/conflict preflight; schema index declarations alone do not deploy indexes.
 5. Only after these controls, add seller portal/API and deterministic public catalogue reads; inventory, cart and checkout remain downstream.
+
+
+## PRODUCT-VARIANT-IDENTITY-1 dependency closure (2026-11-30)
+
+Canonical ProductVariant schema/model validation is implemented and exact-head CI passed. Continue in dependency order:
+1. Reconcile canonical category attributes and product option definitions only after the attribute/variant domain contract is approved; do not generate combinatorial variants automatically.
+2. Resolve auth/session and seller ownership before listing write service; the service must validate Product, SellerProfile, Shop and optional ProductVariant cross-references.
+3. Design controlled migration/index preflight and duplicate-conflict handling before deploying unique indexes.
+4. Add listing service/moderation and deterministic eligible catalogue reads only after authorization and publication rules are in place.
+5. Inventory ledger/reservation, cart and checkout remain separate downstream systems; ProductVariant carries no stock or purchase state.

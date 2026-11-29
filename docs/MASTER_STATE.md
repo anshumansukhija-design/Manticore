@@ -675,3 +675,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Exact code commit `cdc9ba31db584f0cfdfa6480aedfe085ab298925` passed GitHub Actions [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189): Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Exact-path approval commit `ea2bcbc7444b0d851b96280da0c3b0d0037cda46` passed CI [46323653863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323653863).
 - Authentication/account binding remains undecided and absent. Models do not authorize seller actions or activate public shops. No service, API, migration/index deployment, seed, seller portal or local DB mutation was performed. Current storefront remains synthetic demo data.
+
+
+## PRODUCT-VARIANT-IDENTITY-1 — verified model foundation (2026-11-30)
+- Main code head `376c99fee5af0babdf40da1205c96f57c92adece`; exact-head CI [46324125819](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324125819) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Added canonical ProductVariant model with Product reference, label, normalized variantKey, descriptive attributes, draft default and unique `(productId, variantKey)` index declaration. Listing.variantId is optional and preserves existing product-level offers.
+- Variant tests validate required fields, normalized key, attribute-key uniqueness, listing reference shape, index declaration and strict separation from seller price/stock.
+- Model-only: no migration/index deployment, records, variant selector, listing service, inventory, API, storefront, purchase capability or local DB/browser verification. Listing-to-variant/product consistency remains a future service invariant.
