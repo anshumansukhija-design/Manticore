@@ -552,3 +552,13 @@ Section 71 requires safe fallback and independently administered configuration f
 - Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
 - Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
 - Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.
+
+
+## CATALOGUE-IDENTITY-1 — schema foundation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| CAT-IDENTITY-01 | Canonical Product identity is independent of seller/shop/offer price; category reference, slug, moderation state and strict schema | `src/lib/server/models/catalogue.ts`; model tests in `catalogue.test.ts`; exact-head CI run 46323305787 | implemented at model-validation scope; no records or public catalogue |
+| LISTING-IDENTITY-01 | Seller Listing references Product and owns seller/shop/SKU/price/currency/condition/status; shop-scoped SKU uniqueness and integer minor-unit money | `src/lib/server/models/catalogue.ts`; model tests in `catalogue.test.ts`; exact-head CI run 46323305787 | implemented at model-validation scope; ownership, service, stock and publication not implemented |
+
+These partial model rows do not complete CUS-03, seller onboarding, listing moderation, inventory, search, database migration/index deployment or production catalogue requirements.

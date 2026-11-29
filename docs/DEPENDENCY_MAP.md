@@ -218,3 +218,15 @@ No step implies all target features are approved or implemented. Manifest remain
 - Verified order/review linkage + privacy-safe event aggregation → purchase ticker and verified-review feed; never use fabricated social proof.
 - Editorial CMS + category/brand mapping → dynamic blog/buying-guide feed.
 - All features depend on server-side flags, safe fallbacks, audit, cache invalidation, accessibility/privacy/security review and Section 47.9 phase gates. Section 71 authorizes no app paths, dependencies or activation.
+
+
+## CATALOGUE-IDENTITY-1 dependency closure (2026-11-30)
+
+Canonical Product and seller Listing schema/model validation is now present. Continue in dependency order:
+1. SellerProfile/Shop identity, ownership/cardinality and approval model (auth provider remains undecided; no seller write access).
+2. Listing application/service with server-side ownership, category/product eligibility, validation, moderation and safe index/migration plan.
+3. Variant/SKU and category-attribute model decisions; keep inventory ledger/reservation separate from listing metadata.
+4. Deterministic public catalogue query service over approved, eligible listings; then API/route integration only after market and authorization boundaries are defined.
+5. Inventory movement/reservation, cart and checkout remain downstream; do not add stock or purchase controls to the current model slice.
+
+No new provider, auth choice, migration or market activation is approved by this dependency note.

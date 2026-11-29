@@ -491,3 +491,14 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
 - Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
 - Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.
+
+
+## CATALOGUE-IDENTITY-1 model QA evidence — 2026-11-30
+- [x] Product is canonical and contains no seller/shop/offer-price fields.
+- [x] Listing references Product and owns seller/shop/SKU/price/currency/condition/status.
+- [x] Both schemas use strict field handling and non-public draft defaults.
+- [x] Product slug and shop-scoped seller SKU unique index declarations are covered.
+- [x] Required category, malformed slug, SKU normalization, integer minor-unit price and ISO currency validation are covered by model tests.
+- [x] Exact-head CI run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787) passed install, lint, model tests, MongoDB category integration, type-check and production build.
+- [ ] No database migration/index creation or local MongoDB mutation was run; index deployment remains a future controlled step.
+- [ ] Seller/shop ownership, publication authorization, listing service, stock/inventory, variants, public DB-backed catalogue and real assortment remain not implemented.

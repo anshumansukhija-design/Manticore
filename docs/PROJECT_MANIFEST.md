@@ -1391,3 +1391,12 @@ Purpose: begin the database-backed catalogue without confusing canonical product
 - Price is stored as integer minor units plus explicit ISO currency code. No FX, tax, promotion, stock, reservation, checkout or price display calculation is implemented.
 - No variant/SKU inventory model, Brand model, seller/shop model, migration, seed, route/API, admin/seller portal or public database-backed catalogue is included.
 - Existing synthetic demo storefront remains unchanged. Batch acceptance requires exact-path diff review, model tests, lint, type-check and production build in GitHub Actions. No local DB/browser acceptance is claimed.
+
+
+### CATALOGUE-IDENTITY-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths only: `src/lib/server/models/catalogue.ts`, `src/lib/server/models/catalogue.test.ts`, and `package.json`.
+- Product and Listing Mongoose models are separate. Product stores canonical name/slug/description/category/status; Listing stores product/seller/shop references, shop-scoped seller SKU, integer minor-unit price, ISO currency, condition and offer status.
+- Both schemas use strict mode and default to draft. Unique indexes are declared for Product slug and `(shopId, sellerSku)`; no migration or index deployment was run.
+- Model tests cover defaults, required category, slug, strict entity separation, SKU normalization, price/currency validation and uniqueness index declarations.
+- Code commit `96b019af25da817f2c3e509e48f606e120ec38fb` passed exact-head GitHub Actions run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787): Compose validation, install, lint, model tests, MongoDB category integration, type-check and production build.
+- No public catalogue route, listing service, seller/shop model, stock/inventory, variant, API, migration, seed or production marketplace behavior was added. Owner browser/database acceptance is not applicable to this schema-only batch and no local DB changes are claimed.

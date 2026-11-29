@@ -191,3 +191,13 @@ Before implementation, extend and review the conceptual model for these distinct
 - MigrationExecution / BackfillCheckpoint / MigrationRecoveryEvidence.
 
 All financial entries are immutable/append-only with compensating corrections; amounts use integer minor units and currency-specific rounding. Store market, seller/merchant-of-record, tax, price, currency, Incoterm, disclosure, payment and fulfillment snapshots at the relevant transaction boundary. Keep customer wallet/stored-value separate from seller earnings/payables/payouts and gated per Sections 43 and 47.10. Do not generate schemas until exact field contracts, indexes, retention, ownership and acceptance tests are approved.
+
+
+## CATALOGUE-IDENTITY-1 — implemented model slice (2026-11-30)
+
+The first persisted-schema model slice is implemented in `src/lib/server/models/catalogue.ts` (schema definitions only; no migration or records):
+
+- **Product:** canonical `name`, unique normalized `slug`, `description`, required Category ObjectId reference and `draft | approved | suspended` status (default `draft`). No seller/shop/price fields.
+- **Listing:** Product, SellerProfile and Shop ObjectId references; shop-scoped normalized seller SKU; non-negative safe integer `priceMinor`; explicit three-letter currency; condition and `draft | pendingReview | active | suspended` status (default `draft`).
+- Both schemas are strict and timestamped. Index declarations cover Product slug uniqueness/category-status and Listing shop-SKU uniqueness/product-status/seller-status/shop-status.
+- This does not implement Brand, ProductVariant, inventory, seller/shop records, ownership authorization, moderation services, migrations or public catalogue reads. Status values alone do not grant publication.

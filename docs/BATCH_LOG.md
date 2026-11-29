@@ -957,3 +957,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
 - Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
 - Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.
+
+
+## CATALOGUE-IDENTITY-1 — canonical product and listing models (2026-11-30)
+- **Approval:** Exact code paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; 3-file code batch.
+- **Changed paths:** `src/lib/server/models/catalogue.ts`, `src/lib/server/models/catalogue.test.ts`, `package.json`.
+- **Implementation:** Separate canonical Product and seller-specific Listing schemas; strict fields; draft defaults; category/product/seller/shop references; unique slug and shop-scoped SKU indexes; integer minor-unit price with explicit ISO currency; no stock or public publication.
+- **Self-review:** Confirmed Product cannot accept seller/offer fields and Listing cannot accept canonical product name; model tests cover validation and index declarations. No migration, API, route, seller/shop ownership enforcement or synthetic fixture changes.
+- **Verification:** Commit `96b019af25da817f2c3e509e48f606e120ec38fb`; exact-head GitHub Actions run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and build.
+- **Limitations:** No local DB/browser work claimed. Database index creation, seller/shop models, listing service/moderation, inventory, variants, API and public database-backed assortment remain future stages.

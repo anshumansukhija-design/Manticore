@@ -659,3 +659,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
 - Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
 - Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.
+
+
+## CATALOGUE-IDENTITY-1 — verified model foundation (2026-11-30)
+- Main code head: `96b019af25da817f2c3e509e48f606e120ec38fb`.
+- Added separate canonical Product and seller-owned Listing Mongoose models with strict schemas, draft defaults, category/product/seller/shop ObjectId references, SKU and currency validation, integer minor-unit price and query/uniqueness indexes.
+- Added seven model tests and registered them in `npm run test:models`; no dependency or lockfile change.
+- Exact-head GitHub Actions run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787) passed Compose validation, install, lint, model tests, MongoDB category integration, type-check and production build.
+- Models do not create or publish records. Seller/shop models and ownership/RBAC, listing service/moderation, inventory, variants, API and database migration/index deployment remain unimplemented. The storefront continues to use synthetic demo data.
