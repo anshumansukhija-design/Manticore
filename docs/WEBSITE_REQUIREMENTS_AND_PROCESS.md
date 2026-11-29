@@ -1305,6 +1305,11 @@ These decisions are not silently resolved by this requirements section. Record c
 - **Seller risk and statutory reporting:** seller/product liability evidence, market-specific seller reporting/tax platform reporting obligations, reportable transaction data, corrections and filing evidence must be configured with legal/accounting review. Do not hardcode one country's reporting rules globally.
 
 
+
+### 47.12 International operating decisions to sign before dependent implementation
+
+In addition to the Section 47.10 register, record explicit owner-approved values (or mark not applicable with rationale) for: launch country/market and legal entity; marketplace role and seller/platform/merchant-of-record; grievance officer/contact and complaint deadlines; seller/product disclosure schema and invoice seller identity; price-history source/calculation and discount evidence; public ranking explanation and sponsored labels; dark-pattern review/certificate responsibility; consent purposes/vendors and data-use/fee-bundling policy; auth/session/MFA and guest checkout; database/transaction deployment, RPO/RTO and close approvers; reservation TTL, order/suborder/package model and allocation; commission base, discount funding, tax engine and invoice rules; payment rails, provider entity, authorization/capture/partial capture/refund and COD; shipping responsibility, Incoterms rule/edition/named place, importer/exporter, customs/landed cost and cross-border returns; FX source/timestamp/rounding; locale fallback/RTL; privacy retention/data residency/processors; media rights/retention; seller warehouse/staff model, probation/reserve/appeal; customer return/exchange/dispute rules; delivery fleet/POD decision; WAF/rate/bot controls; financial period close/reconciliation; seller reporting obligations; pilot acceptance criteria, monitoring, incident/support ownership and recovery. Each decision includes owner, scope, effective date, config key, migration impact, tests, monitoring, rollback/forward recovery and evidence. No default is silently treated as owner approval.
+
 ## 48. Operational, cross-border and transaction edge cases (owner review, 2026-11-29)
 
 This section supplements Sections 41–47. It is requirements-only and does not mark any workflow implemented. Market-specific legal, tax, export-control, payment-provider and carrier rules must be approved by qualified owners before activation; do not hardcode one jurisdiction's rules globally.
@@ -3081,3 +3086,8 @@ Section 39's snapshot rule remains mandatory: verify branch/commit, MASTER_STATE
 ### 68.4 Cross-document integrity
 
 Before coding, audit section links, gate counts, requirement IDs, exact manifest paths, phase boundaries and decision references across canonical requirements, traceability, manifest, master state, QA, security, architecture, data model, API contracts, dependency map, roadmap, release checklist, status and README. Correct broken links/counts/stale statements; distinguish historical provenance from current policy. Record audit and evidence in batch log.
+
+
+### 68.5 Traceability ID registry requirement
+
+For Section 67, assign stable individual IDs before implementation and expand each into a row with exact paths/tests/evidence. Minimum ID groups: EXP-01… (exporter/importer and evidence); CAT-01… (recursive taxonomy, schema and safety); SHOP-01… (seller/shop/warehouse); ADM-01… (market/admin queues); INT-01… (provider capabilities); COM-01… (payment/order state); FIN-01… (close/settlement/reconciliation); ADV-01… (ad disclosure/billing); MKT-01… (market activation/consumer disclosure); SEC-01… (support/WAF/AI budgets); OPS-01… (carrier/RTO/migration); QA-01…QA-17 (all 17 gates); GRV-01… (grievance); MSG-01… (thread/attachment safety); TRU-01… (IP/recall); DISC-01… (seller/product/order disclosure); CONS-01… (purpose/channel consent); SELLQ-01… (seller quality/probation/fair scorecards); MOB-01… (PWA/native decision); REG-01… (customs/sanctions/reporting). Avoid reusing IDs; keep source and status history.
