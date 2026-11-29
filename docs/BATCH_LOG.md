@@ -867,3 +867,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review: helper is pure and deterministic; only published same-category synthetic listings qualify; current item excluded; same demo brand preferred without relevance claims; results bounded; existing ProductCard and routes reused; no dependency, API, CSS or purchase action added.
 - GitHub Actions run 46314783888 passed on exact head `2709932861596edc916d30022ede85d32b57af70`: lint, server tests, MongoDB category persistence/service, type-check and production build.
 - Owner-side browser/mobile/keyboard/screen-reader review remains pending. This is demo catalogue navigation only.
+
+
+## DEMO-VARIANT-SELECT-1 — final CI evidence (2026-11-30)
+- Implementation head: `3e34ee0c9bd4ad18f99a3a7ab8256c15e9e2d8d4`; UX correction commits: `31fb8c8389a5` (touch target sizing) and `d21ee93ab5e8` (reset selection per listing).
+- Latest main head: `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`. GitHub Actions run [46315088885](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315088885) passed on that exact head: lint, type-check and production build.
+- Self-review covered helper validation, tests, selector semantics, touch target and product-key reset. Owner browser/responsive/accessibility acceptance remains pending; no purchase/stock behavior added.
