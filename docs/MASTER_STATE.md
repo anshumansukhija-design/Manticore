@@ -346,3 +346,9 @@ Self-review found that category-family chips should drill into the category brow
 - The service and deterministic shop-profile tests passed CI run 46299108554.
 - CI run 46299206198 failed lint because the product-detail JSX price paragraph lost its closing quote during insertion. Corrected in commit 94eb12dc22a77d80d36197d9b0d618217acc070a.
 - Corrected-head CI run 46299358107 is in progress. Browser review remains owner-side.
+
+
+### SHOP-DISCOVERY-5 final CI result (2026-11-30)
+- GitHub Actions run 46299358107 passed on code commit 94eb12dc22a77d80d36197d9b0d618217acc070a: install, lint, model tests (including shop profile tests), MongoDB integration, typecheck and build.
+- The earlier JSX parse failure was corrected before this passing run.
+- Code/CI acceptance is verified. Owner-side visual/responsive, keyboard and screen-reader review remains pending; the shop data is still synthetic and addresses are not real delivery locations.
