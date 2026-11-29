@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RecentlyViewedTracker } from "@/components/recently-viewed-products";
 import { notFound } from "next/navigation";
 import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
 import { shopProfileService } from "@/lib/server/services/shop-profile-data";
@@ -22,6 +23,7 @@ export default async function DemoProductDetail({
 
   return (
     <main className="section container">
+      <RecentlyViewedTracker product={{ id: listing.id, slug: listing.slug, name: listing.name, shop: listing.shop, price: listing.price, art: listing.art, symbol: listing.symbol }} />
       <nav aria-label="Breadcrumb" className="section-description">
         <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
         <Link href="/products">Catalogue</Link> <span aria-hidden="true">/</span> {listing.name}
