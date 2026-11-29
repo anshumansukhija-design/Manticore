@@ -798,3 +798,72 @@ Payment state is authoritative from verified provider evidence and reconciliatio
 
 Partial order cancellation, fulfillment, return and refund operate on order lines/fulfillment groups. Aggregate order state is derived from those records; do not force an entire multi-seller order into a single terminal status while other lines remain active.
 
+
+## 43. Marketplace wallet system — customer, seller and finance
+
+The wallet is a first-class marketplace feature with customer-facing, seller-facing and finance/admin workflows. It must be designed as a regulated-money-sensitive ledger system, not as a mutable balance field or a simple UI counter. This is a target specification; wallet implementation and live-money activation are not yet claimed.
+
+### 43.1 Wallet types and account separation
+
+- **Customer wallet:** displays eligible available balance; supports approved funding methods, eligible wallet checkout, refunds back to wallet when the customer chooses or policy/provider rules require it, and separately identified promotional credits/cashback.
+- **Seller wallet/earnings account:** separates pending earnings, held/reserved funds, available-for-payout funds, paid-out funds, adjustments and deductions. It is an earnings/settlement view, not an unrestricted customer top-up wallet.
+- **Platform finance accounts:** platform collection/clearing, gateway settlement, seller payable, refund payable, fee/commission revenue, promotional liability, chargeback/dispute and reconciliation accounts as required by approved accounting design.
+- Each wallet is owned by a verified account/entity and has a unique stable ID, status, permitted currency/currencies, market, limits and ledger references. No shared wallet across unrelated users.
+- Keep cash-funded/withdrawable value distinct from promotional/non-cash credits. Promotional credits must have explicit eligibility, expiry, stacking, refund and transfer rules; never silently convert them into withdrawable cash.
+- Wallets and ledger entries are currency-specific. No implicit FX or cross-currency wallet transfer; conversion requires a separately approved rate source, quote/fee disclosure and transaction snapshot.
+
+### 43.2 Customer wallet capabilities
+
+- Wallet overview: available balance, pending/processing activity, promotional balance, currency, recent transactions and downloadable/accessible transaction history.
+- Add money only through an enabled, market-approved payment provider and verified payment confirmation. Never credit on client redirect alone.
+- Use wallet balance during checkout, with clear split-payment display when wallet balance is less than order payable and a supported gateway can collect the remainder.
+- Show a final order/payment breakdown: wallet amount, external gateway amount, taxes/fees/shipping, total, remaining wallet balance and payment status.
+- Customer can select an eligible refund destination where supported; refund to wallet must be explicit and must not be forced where law/provider/policy prohibits it.
+- Transaction detail includes reference, date/time, amount, currency, type, status, source/destination masked identifiers, related order/refund and support reference. Provide filters, pagination and empty/loading/error states.
+- Optional future features: cashback, promotional credit, referral rewards, gift balance and wallet notifications. Each requires an approved funding source, liability accounting, abuse limits and terms.
+
+### 43.3 Seller earnings and payout wallet
+
+- Seller dashboard shows gross sales, cancellations/returns, platform commission/fees, tax/withholding where applicable, adjustments, pending/held, available, payout in progress, paid and payout failure/reversal.
+- Earnings are not available immediately by default. Eligibility is calculated from the approved order, delivery, return/dispute hold, seller verification and market policy; exact hold periods are owner/provider/legal decisions.
+- Seller payout methods require secure verification and masked display; changes may trigger cooling-off/step-up review and payout hold.
+- Payout workflow: eligible balance → payout request/scheduled batch → provider/bank submission → confirmed paid or failed/reversed; idempotent provider reference and reconciliation required.
+- Seller can view payout history, statements, deductions, fees, adjustment reason and downloadable period report. Seller cannot edit balances or self-approve payouts.
+- Support partial order/line settlements, multiple sellers per order, reserve/hold release, negative balance recovery and dispute/chargeback handling without corrupting historical entries.
+
+### 43.4 Ledger and transaction lifecycle
+
+- Use an append-only, auditable double-entry ledger (or equivalent accounting-approved journal) with balanced entries for every value movement. Wallet balance is derived/materialized from ledger entries and reconciled; it is never directly edited.
+- Every financial operation has unique transaction ID, idempotency key, currency, amount in integer minor units, actor/source, reason, creation/effective time, status, related order/payment/refund/payout/provider event, and reversal/correction linkage.
+- Never delete or overwrite posted ledger entries. Correct errors using compensating/reversal entries with reason, permissions and audit history.
+- Model transaction states such as initiated, pending, posted, failed, cancelled, reversed and disputed; only valid actor/precondition transitions are permitted. Keep provider payment status separate from wallet posting status.
+- Enforce atomic reservation/debit at checkout, sufficient-funds checks, concurrency control and exactly-once effects through idempotency. Duplicate requests/webhooks must not double-credit, debit, refund or pay out.
+- Reconcile gateway collections, wallet liabilities, refunds, seller payable, bank/provider payouts and ledger totals. Detect unmatched, delayed, duplicate and amount/currency-mismatched records; provide exception queue and auditable resolution.
+- Support payment reversal, refund, chargeback, payout failure, payout reversal, expiry, partial refund and order cancellation through linked compensating entries, never destructive balance changes.
+
+### 43.5 Wallet checkout, refunds and order rules
+
+- Checkout revalidates wallet balance, order total, currency, eligible items, market, seller, promotions and stock immediately before committing.
+- If wallet and gateway are combined, create a payment orchestration record that tracks each tender leg; handle partial gateway failure, wallet reservation release and late webhook without double charge or oversell.
+- Refunds are line/item and tender aware. Refund to original tender by default where required; wallet refund is only an explicit supported destination. Promotional credits are restored according to the original terms and refund policy.
+- Partial refunds, multiple sellers, shipping/tax adjustments, cancelled items and return outcomes must reconcile across customer wallet, seller payable, platform commission and provider settlement.
+- Wallet balance cannot be used for restricted products, unsupported markets or disallowed transactions. Apply fraud/risk checks and transaction/velocity/amount limits.
+
+### 43.6 Admin and finance control center
+
+- Wallet administration: search wallet/account by authorized identifiers; view masked details, balance breakdown and ledger; freeze/unfreeze with reason; review limits/status; manage eligible wallet transaction types and market availability.
+- Finance operations: ledger/reconciliation dashboard, gateway settlement matching, seller payout batches, failed payout queue, refund/chargeback/dispute queue, exception handling, financial exports and period reports.
+- Manual credit/debit/adjustment is disabled by default. If approved, require dedicated finance permission, step-up authentication, mandatory reason/reference, policy limits, dual approval above configurable threshold, idempotency and immutable audit. Admin UI must not expose a generic editable balance field.
+- Role separation: support may view limited details and initiate cases but cannot post money; seller cannot modify ledger; finance can perform approved actions; platform admin cannot bypass controls merely by being admin.
+- Configure limits, fees, eligible markets, wallet tender rules, promotional rules and payout policies through validated, versioned, audited settings. Changes require preview/approval and rollback where safe.
+
+### 43.7 API, privacy, availability and legal gates
+
+- API families: wallet summary, transaction history/detail, funding intent, verified funding webhook, checkout wallet reservation/commit/release, refund destination/credit, seller earnings/statement, payout request/status, finance reconciliation and restricted admin actions.
+- Require authentication, object ownership, RBAC, CSRF protection where applicable, rate limits, idempotency, request validation, audit and consistent errors. Never return full bank/card credentials or provider secrets.
+- Store payment method tokens/references only through approved providers; do not store raw card PAN/CVV or bank login credentials.
+- Notifications for funding success/failure, debit, refund, payout status, low balance/expiry and security events must avoid exposing sensitive data.
+- Wallet ledger and financial records follow documented legal/accounting retention; account deletion must preserve required financial evidence while anonymizing non-required personal data where lawful.
+- Before customer funds are held, transferable or withdrawable, obtain market-specific legal, tax, accounting, payment-provider and compliance approval. Use licensed payment/escrow/wallet providers where required. Manticore must not represent itself as a bank or licensed wallet operator without authorization. Live wallet funding, transfers and payouts remain disabled until approved.
+- Acceptance requires ledger, concurrency, webhook, reconciliation, refund, payout, access-control, fraud and market-compliance tests; a successful build alone is not wallet readiness.
+
