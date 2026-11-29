@@ -139,3 +139,11 @@ First complete and verify the focused category/navigation/footer/CI branch. Then
 - Delivery event ingestion depends on trusted carrier/fleet adapter, signature/source validation, replay/idempotency, event normalization and custody state machine. Browser/client status is never proof.
 - Country-specific address/tax ID validation, payment mandates and data-residency checks are market activation prerequisites, not optional polish.
 - Section 47 Open Decisions Checklist must be resolved before dependent implementation; no default values inferred by coding.
+
+
+## Section 47.11 dependency gates
+- Export/sanctions screening depends on approved authoritative source, market/product classification, seller eligibility and transaction review; AI cannot decide sanctions or legal classification.
+- Product safety certification/recall depends on product/variant/lot identity, protected evidence, listing moderation, order snapshots and notification/return workflows.
+- Consumer disclosures depend on market legal review, seller legal profile, platform role, price/fee/tax calculation, sponsored-placement labeling and localized policy versions; required disclosures must be server-selected.
+- Chargeback representment depends on verified payment, order/fulfillment/return communications, deadline calendar, protected evidence and ledger-linked outcome.
+- Seller statutory reporting/liability depends on market legal entity, tax/transaction snapshots, reportable seller data, retention and correction/audit workflow.
