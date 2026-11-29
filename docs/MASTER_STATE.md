@@ -106,3 +106,10 @@ Status remains **target requirements, not implemented**. Current app limitations
 Section 45 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` adds requirements beyond the owner's Section 44 inventory: canonical product/offer governance and traceability; price integrity/history; case-based fraud/risk controls; B2B RFQ/quote/PO and organization permissions; support SLAs/escalations; safe resumable bulk import/export and migration; environment/feature-flag/release/rollback governance; API versioning and controlled webhook replay; SLO/DR/restore/load-test requirements; event/analytics lineage and reconciliation; seller quality/offboarding; and production operational ownership/pilot gates.
 
 Status: requirements only, not implemented. No application paths or dependencies were added, and no code/test/build/browser verification is claimed. Decisions requiring owner, legal, market or provider approval remain gated.
+
+
+
+## Detailed owner checklist recorded — Section 46 (2026-11-29)
+Section 46 expands the Section 44/45 scope with admin-shell acceptance states and 31 detailed Admin modules; seller onboarding/listing/inventory/order/settlement workflows; customer browse/mega-menu/product/shop/account/cart/wallet edge cases; international market, money, tax, payment, localization and privacy gates; and cross-cutting data/auth/API/media/reliability/CI/a11y/traceability criteria.
+
+Status: requirements and acceptance criteria only, not implementation. No app paths, schemas, dependencies or integrations were added. Current implementation status remains governed by the live repository and prior verified state.
