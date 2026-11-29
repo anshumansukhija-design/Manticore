@@ -45,7 +45,7 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-HDR-006", surface: "header-top", order: 3, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-013", surface: "header-top", order: 4, label: "Brands", type: "internal", destination: "/#brands", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-003", surface: "header-top", order: 5, label: "Search", type: "action", destination: "focusSearch", accessibleName: "Focus marketplace search", visibility: anyUser, enabled: true, implemented: true },
-  { id: "EXP-HDR-007", surface: "header-top", order: 6, label: "Sell on Manticore", type: "internal", destination: "/#seller-interest", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-HDR-007", surface: "header-top", order: 6, label: "Sell on Manticore", type: "internal", destination: "/#seller-interest", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-HDR-005", surface: "header-top", order: 7, label: "Offers", type: "internal", destination: "/offers", visibility: { ...anyUser, conditions: ["offers.active"] }, enabled: true, implemented: false },
   { id: "EXP-HDR-008", surface: "header-top", order: 8, label: "Account", type: "action", destination: "openAccountMenu", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-HDR-009", surface: "header-top", order: 9, label: "Orders", type: "internal", destination: "/account/orders", visibility: { auth: "authenticated" }, enabled: true, implemented: false },
@@ -65,7 +65,7 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-DRAW-003", surface: "mobile-drawer", order: 3, label: "Browse catalogue", type: "internal", destination: "/products", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-004", surface: "mobile-drawer", order: 4, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-005", surface: "mobile-drawer", order: 5, label: "Brands", type: "internal", destination: "/#brands", visibility: anyUser, enabled: true, implemented: true },
-  { id: "EXP-DRAW-006", surface: "mobile-drawer", order: 6, label: "Sell on Manticore", type: "internal", destination: "/#seller-interest", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-DRAW-006", surface: "mobile-drawer", order: 6, label: "Sell on Manticore", type: "internal", destination: "/#seller-interest", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-DRAW-007", surface: "mobile-drawer", order: 7, label: "Offers", type: "internal", destination: "/offers", visibility: { ...anyUser, conditions: ["offers.active"] }, enabled: true, implemented: false },
 
   { id: "EXP-FTR-001", surface: "footer-discovery", order: 1, label: "Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
