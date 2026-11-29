@@ -469,3 +469,91 @@ This blueprint is comprehensive planning guidance, not a promise that all featur
 - docs/DEPENDENCY_MAP.md — dependency sequence.
 - docs/SELF_REVIEW_PROTOCOL.md — mandatory continuous self-review.
 - docs/BUILD_ROADMAP_AND_PROMPTS.md — owner-provided build roadmap.
+
+## 24. Navigation, menu registry and route completion contract (owner-confirmed)
+
+The storefront navigation is a product system, not a few hardcoded links. The menu structure must be planned against the full marketplace experience and implemented incrementally. A Categories link or category page alone does not mean the navigation system is complete.
+
+### Customer-facing menu inventory
+
+Desktop header and accessible menus should provide these capabilities in a deliberate responsive arrangement:
+- Home/logo.
+- Delivery destination / market selector, once market/address capability exists.
+- Global search with product, shop, brand and supported business scopes.
+- All Categories: complete hierarchical category menu and category/subcategory destinations.
+- Offers: only active, eligible promotion/campaign destinations.
+- All Shops: complete public shop directory, not a hand-picked subset.
+- Business directory: only when the business-profile domain exists and has eligible public records.
+- Sell on Manticore: seller information and onboarding/application workflow.
+- Account: sign-in/profile, addresses, preferences, security and applicable account actions.
+- Orders: order history and tracking for authenticated customers.
+- Cart: actual cart state and checkout entry only when implemented.
+- Help/support and policy links in utility/footer navigation.
+
+Do not add redundant top-level Discover or Products destinations by default. Product discovery belongs in the homepage, category pages, search results, shop storefronts and campaign destinations. A separate Products route may remain as a catalogue endpoint without becoming a redundant primary menu item.
+
+### Menu item data and behavior contract
+
+Each menu item, including admin-configurable items, must define:
+- Stable identifier and type: route, category, shop, campaign, approved external URL, action or submenu.
+- Localized visible label, accessible name, optional approved icon and display order.
+- Destination/handler, required role/authentication and market/locale visibility.
+- Desktop/mobile placement and submenu behavior.
+- Active/selected state and keyboard/focus behavior.
+- Eligibility and publication status; unavailable destinations must not appear as active links.
+- Optional schedule for time-bound campaigns/content.
+
+Every visible item must have a valid destination or working action. No dead routes, fake login/cart destinations, decorative buttons or empty placeholders may be represented as completed. If a capability is not implemented, omit it or provide a truthful informational/onboarding page.
+
+### Menu administration
+
+The future Navigation & Menus admin module should allow authorized staff to:
+- Manage header, category menu, mobile navigation, account menu, seller navigation and footer separately.
+- Add, edit, reorder, nest, enable/disable and schedule supported entries.
+- Choose validated destination types; resolve categories, shops and campaigns by record ID where possible.
+- Set locale/market visibility and accessible labels.
+- Preview desktop/mobile and draft changes before publication.
+- Validate destination availability, permissions and required labels before publishing.
+- Publish a version, retain history and roll back.
+- Preserve mandatory legal, privacy, safety and account-security links according to policy.
+
+Menu configuration is data-driven, but must not allow arbitrary JavaScript, unsafe HTML, unrestricted external redirects or permission bypass. Hiding an admin menu is not access control; server-side authorization remains authoritative.
+
+### Category and shop completeness rules
+
+- Category menus and directories draw from the complete active taxonomy, including nested categories; the homepage may feature a subset but must link to all categories.
+- Every approved, active, publicly visible shop must be in the complete directory and discoverable through supported search. Homepage featured shops are editorial selections only.
+- Product-type tiles lead to validated category/attribute filters and results; they must not imply a matching product exists unless the catalogue query confirms it.
+- Shops, brands, sellers and business profiles remain separate domain entities and appear only according to public visibility rules.
+- Search, category, shop and campaign routes preserve applicable filters, market context and pagination without exposing private data.
+
+### Homepage information architecture acceptance
+
+The homepage must make these discovery paths easy to find using eligible records and admin-managed sections:
+1. All Categories / category browsing.
+2. Product discovery and category-specific product rows.
+3. All Shops and featured shop selections.
+4. Brands and supported business profiles.
+5. Active offers/campaigns and clearly labeled sponsored placements when enabled.
+6. Seller invitation and customer help/trust information.
+
+Each section has a source rule, eligibility rule, empty-state behavior and destination. Homepage featured cards are not the complete catalogue; full directories/search remain available. Section order and visibility are controlled through the Homepage/Experience Manager with draft, preview, validation, publish and rollback.
+
+### Menu/navigation acceptance tests
+
+Before a navigation batch is accepted:
+- Every visible link resolves to an implemented route or valid action.
+- No menu entry is duplicated without a distinct user purpose.
+- All active categories and public shops can be reached, not just featured records.
+- Selected category/subcategory state is correct and deep-linkable.
+- Search and filters produce real catalogue results or truthful no-results states.
+- Desktop, mobile, keyboard, focus, escape/close and screen-reader semantics are reviewed.
+- Unavailable, suspended, unpublished or market-ineligible records are excluded.
+- Admin changes are permission-checked, validated, audited and versioned.
+- Route/link checks and relevant tests are recorded; a successful build is not treated as visual browser verification.
+
+## 25. Planning and implementation memory rule
+
+Before deciding or proposing the next Manticore implementation task, read the current repository versions of docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, docs/PROJECT_SPEC.md, docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md, docs/ARCHITECTURE.md, docs/ARCHITECTURE_DECISIONS.md, docs/DEPENDENCY_MAP.md, docs/BATCH_LOG.md and docs/SELF_REVIEW_PROTOCOL.md.
+
+Also inspect relevant source files, routes, tests, current Git branch and CI evidence. Update the control documents when a product decision, implementation status, dependency or verification result changes. Repository documents are the durable project memory; conversational memory is a pointer, not a substitute for reading current files.
