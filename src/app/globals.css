@@ -936,3 +936,62 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .mobile-bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .mobile-bottom-nav .mobile-nav-unavailable { min-height: 44px; }
 }
+
+
+/* NAV-DISPLAY-3: footer uses the registered Shop/Sell/Support/Legal menu surfaces. */
+.footer-main { grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); }
+.footer-column { min-width: 0; }
+.registered-navigation-menu { width: 100%; min-width: 0; }
+.registered-navigation-title {
+  margin: 3px 0 7px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+.registered-navigation-group-title {
+  margin: 8px 0 6px;
+  color: #656c61;
+  font-size: 10px;
+  font-weight: 700;
+}
+.registered-navigation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.registered-navigation-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777c71;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: none;
+}
+a.registered-navigation-item:hover { color: var(--green); }
+.registered-navigation-item.is-unavailable { color: #8c9087; cursor: not-allowed; }
+.registered-navigation-status {
+  flex: 0 0 auto;
+  color: #969a91;
+  font-size: 8px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.registered-navigation-item:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (max-width: 1020px) {
+  .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand-block { grid-column: 1 / -1; }
+}
