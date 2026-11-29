@@ -490,3 +490,13 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Self-review: feature flag is checked before DB modules are imported; the URI must be loopback and `/manticore`; service read is bounded to 1,000 nodes; empty/error returns synthetic data; unknown database category does not display another category's product types; the page retains explicit synthetic product/listing disclosure.
 - CI run `46293189374` for corrected commit `7cf394e4d9cfbebcea46def5f8a5042d91587e19` passed install, lint, model/page-data tests, MongoDB category integration, type-check, production build and teardown. Earlier CI failures were traced to a duplicate import in the existing test file; corrected and rerun successfully. Manifest DB-4B paths closed in `ac129422f281c4afbc929d1df8f1d7f8624da4ec`. Local seed/browser verification remains owner-run.
 - No public production taxonomy, API, migration, admin route, product seed or live marketplace behavior is authorized or implemented.
+
+
+## NAV-1 — customer header and mobile quick navigation (2026-11-29)
+
+- User pointed out the marketplace menus had not yet been updated. Re-read the customer navigation blueprint and the live header; the earlier DB-4B work did not update the menus.
+- Manifest authorization: NAV-1 in docs/PROJECT_MANIFEST.md; exact application paths are src/components/site-header.tsx and src/app/globals.css.
+- Updated header labels/links, removed redundant Products top-level destination, added mobile catalogue/seller menu entries and mobile quick navigation with search focus. Only currently functional demo destinations are presented.
+- Self-review: no unsupported Offers, Account, Orders or Cart links; no false market selector; keyboard focus and aria attributes; close menu on navigation; safe-area and content padding. Search action focuses the existing input. No new dependency.
+- Commits: 6f21deaf2fe69a374b2a9f45973733efe183fcf7, 1a2e9e38cc75b9c6f9daa8b4b96d7e885fa0e70, 41a21076c59a5c48cb6b7247da362ab03944760c, a6084f256eef313a4ecfa2805b2270a7140744da.
+- CI run 46293986930 for the latest code commit is pending. Browser/responsive visual verification remains owner-side; no claim of browser-tested success.
