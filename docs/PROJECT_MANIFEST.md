@@ -956,3 +956,15 @@ Rules: do not invent real brand/category relationships. Brand associations are d
 | `docs/BATCH_LOG.md` | Record test, homepage entry and self-review | truthful verification | approved |
 
 Batch limit: three code files. Do not add real-world brand names or assert category-brand relationships unsupported by the synthetic listings.
+
+
+## BRAND-DISCOVERY-1 catalogue filter dependency (owner request 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/products/page.tsx` | Make the catalogue Brand filter depend on the selected Category | With a category selected, brand options come only from published listings in that category; without a category, show all fixture brands; reject/clear a brand that does not belong to the selected category; preserve valid query filters | approved |
+| `docs/PROJECT_MANIFEST.md` | Authorize this one-file follow-up | exact path and acceptance recorded | approved |
+| `docs/MASTER_STATE.md` | Record category-dependent catalogue brand filter | status and verification truthful | approved |
+| `docs/BATCH_LOG.md` | Record rationale and self-review | category/brand interaction documented | approved |
+
+Batch limit: one code file. No new dependency or brand source.
