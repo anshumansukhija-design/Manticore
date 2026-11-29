@@ -81,3 +81,17 @@ Before pilot/production:
 - [ ] Product safety certification, seller liability/insurance and recall/lot traceability are verified where required.
 - [ ] Marketplace disclosures (seller/platform role, seller/shipper/tax responsibility, sponsored ranking, total mandatory price, rights and complaint path) pass market legal review.
 - [ ] Chargeback representment owner, deadlines, evidence and accounting outcomes are operational; seller statutory reporting duties are assigned.
+
+
+## Section 48 release gates
+- [ ] Market/legal owner approved seller/MoR responsibility, export/remittance requirements and relevant lane/category rules.
+- [ ] Pilot seller holds/pause, cart policy, price/stock conflict, promotion/refund and shipping/RTO policies are documented and tested.
+- [ ] Support masking/scoping, abuse quotas and AI circuit-breaker/fallback are verified.
+- [ ] Migration forward and rollback/forward-recovery plans are rehearsed on representative staging data; backup/restore and abort authority recorded.
+- [ ] Unsupported Section 48 paths are disabled or constrained; no UI/API presents unimplemented workflows as available.
+
+
+## Section 48 review refinement release gates
+- [ ] Market/lane delivery rule and named place are approved; landed-cost responsibility and quote expiry/re-acceptance are tested, and unsupported DDP/legacy DDU handling is blocked or legally approved.
+- [ ] Provider-aware checkout partial-failure and unknown-outcome reconciliation drills pass before live payment; payment capture is not conflated with settlement or seller payout.
+- [ ] Refund-after-payout workflow is ledger-controlled, provider-compliant and reconciled before enabling the affected payment/seller lane.

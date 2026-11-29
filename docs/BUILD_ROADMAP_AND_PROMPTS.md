@@ -547,3 +547,11 @@ Section 47 records new requirements and phase boundaries. Do not build the entir
 
 ## Section 47.11 compliance gates
 Before activating a market or product category, resolve export/sanctions/restricted-goods screening, product safety certification/lot recall, seller/platform/paid-placement/total-price consumer disclosures, chargeback representment and seller statutory reporting/liability. These are legal/provider/operational gates, not optional post-launch polish for affected market/category. Add exact implementation paths and tests only after decisions are approved.
+
+
+## Section 48 roadmap integration
+Before order/checkout/fulfillment/finance implementation, incorporate Section 48: order-level MoR/export/remittance snapshots; approved lane/category eligibility; seller probation/reserves and vacation state; staged bulk imports/concurrency; guest cart/session policy; deterministic promotion/refund allocation; consented alerts; package-level shipment/RTO; scoped support; abuse/AI cost controls; and migration recovery rehearsal. Phase 1 implements only the safe subset for the approved pilot; international and advanced operations remain gated. Reconcile manifest paths and decisions before code.
+
+
+## Section 48 review refinement roadmap integration
+Before international checkout is enabled, implement and approve the delivery-term/version/named-place snapshot, itemized landed-cost quote and expiry/re-acceptance flow; do not expose unsupported DDP or treat legacy DDU as a current Incoterms rule. Before any live payment, design and test provider-aware checkout partial-failure recovery, idempotent webhooks, unknown-outcome reconciliation and refund-after-seller-payout ledger handling. These are gates, not provider selections or implementation authorization.

@@ -81,3 +81,15 @@ Section 47.11 adds export/sanctions screening, product safety certification and 
 
 
 Section 47.11 additionally requires export/sanctions and restricted-goods screening, product safety certificates and lot/recall traceability, marketplace consumer disclosures, chargeback representment and seller liability/statutory reporting. All are legal/market/provider gated requirements; not implemented in the demo.
+
+
+## Section 48 — newly registered owner requirements (2026-11-29)
+Section 48 of `WEBSITE_REQUIREMENTS_AND_PROCESS.md` adds cross-border exporter/remittance records and order-level seller/MoR responsibility; lane/category shipping eligibility; new-seller payout reserves and dispute holds; seller vacation mode; safe bulk imports and stale-price/stock concurrency; guest-cart merge/session security; promotion/partial-refund allocation; consented wishlist alerts; package-level split shipment; address/damage/RTO and seller-vs-platform shipping; scoped/masked support access; anti-abuse/AI quotas; and migration rollback/forward-recovery plans. These are requirements, not implemented capabilities. No application paths or live services were changed. Phase 1 must constrain unsupported workflows and pass the approved acceptance gates before launch.
+
+
+## Section 48 review refinement — 2026-11-29
+Section 48 was rechecked on PR #3. Added explicit cross-border delivery-term/version/named-place and itemized landed-cost quote requirements, quote expiry/re-acceptance and DDP lane gating; added checkout/payment partial-failure, idempotency and reconciliation cases. Refund accounting now distinguishes capture, provider settlement and seller payout. These are requirements only; production commerce remains unimplemented.
+
+
+## Section 48.17 governance addition
+Section 48.17 makes the website requirements document the canonical source for Section 48 and requires supporting documents to remain aligned. A documentation update or green CI check does not mean a feature is implemented, legally approved or production-ready. Future implementation needs phase/market approval, owner, exact manifest paths, decisions and acceptance evidence.

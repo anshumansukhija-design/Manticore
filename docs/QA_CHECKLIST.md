@@ -218,3 +218,32 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Consumer disclosure displays seller legal identity, platform role, seller/shipper/tax responsibility, sponsored placement, total mandatory price and market-specific rights/complaint channels.
 - [ ] Chargeback deadlines/reason codes/evidence packets/submission/outcome are tracked; outcome reconciles through ledger, not direct balance edit.
 - [ ] Seller liability/insurance and statutory reporting requirements are market-configured, legally reviewed and evidence-retained.
+
+
+## Section 48 acceptance gates
+- [ ] Order stores immutable seller/MoR, invoice issuer, tax/collection and fulfillment responsibility snapshots; cross-border documents/remittance reconcile to order, shipment and settlement with configured deadlines/evidence.
+- [ ] Lane/category rules block unsupported products/markets/services and fail closed on missing mandatory shipping attributes.
+- [ ] New seller holds/reserves and dispute-related payout eligibility are policy-driven, amount-scoped, visible, appealable and audited; vacation pause is distinct from suspension.
+- [ ] Bulk import validates/preview/reports row errors and applies documented atomicity; stale price/stock/cart changes are rejected or re-confirmed; reservations prevent oversell.
+- [ ] Guest cart merge preserves account cart, handles conflicts, rotates/revokes sessions and prevents cross-account leakage.
+- [ ] Coupon stacking/pricing waterfall and partial refund allocation reconcile by line/funding source/tax/rounding; threshold/free-shipping policy is disclosed and tested.
+- [ ] Optional wishlist/price/back-in-stock alerts enforce consent, opt-out/suppression and listing revalidation.
+- [ ] Split packages have independent tracking and partial-delivery states; order is not falsely completed from one package event.
+- [ ] Address correction, damaged parcel, failed delivery, RTO, seller-managed/platform shipping, fee responsibility and inspection-before-restock are tested.
+- [ ] Support access is ticket/reason scoped, masked/read-only by default, export-audited and cannot expose secrets/full payment/bank credentials.
+- [ ] Credential/OTP, coupon/checkout, scraping and AI exhaustion controls are tested with legitimate-user recovery and deterministic fallback.
+- [ ] Every migration has forward and rollback/forward-recovery plan, staging rehearsal, backup/restore evidence, compatibility checks and abort criteria.
+- [ ] Acceptance covers duplicate/replay, stale/conflict, unauthorized actor, partial failure and recovery for applicable workflows.
+
+
+## Section 48 review refinement acceptance gates
+- [ ] Cross-border quote snapshots exact delivery rule/version/named place, importer-of-record and payer responsibilities, itemized included/excluded charges, currency/FX source and timestamp, quote expiry and estimate/firm status; expired/changed quote requires customer re-acceptance.
+- [ ] DDU is not presented as a current Incoterms 2020 rule; legacy contract use is reviewed and explicit. DAP/DDP payer/import-clearance differences are disclosed accurately; unsupported DDP lanes are disabled.
+- [ ] Checkout tests cover reservation/payment/order partial failures, lost capture response, unknown provider outcome, duplicate/out-of-order webhooks, cancellation/capture race, safe retry and reconciliation recovery.
+- [ ] Legitimate refund remains possible under provider rules after seller settlement; capture, provider settlement, seller payout and refund are separate states, with ledger-managed recovery and no direct balance mutation.
+
+
+## Section 48.17 governance acceptance
+- [ ] Section 48 implementation is traceable to the canonical requirements, approved phase/market, owner, exact manifest paths and recorded decisions.
+- [ ] Feature status is evidence-based; documentation-only edits or a passing PR check are not reported as implemented/production-ready.
+- [ ] Acceptance covers relevant authorization, state transitions, idempotency/replay, audit, security/privacy, accessibility, failure/recovery and user-visible status.

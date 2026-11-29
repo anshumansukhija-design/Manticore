@@ -266,3 +266,23 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 ## Section 47.11 compliance gap review — 2026-11-29
 - Added high-impact omissions identified during review: export-control/sanctions/restricted-goods screening; product safety certification and lot/batch recall traceability; marketplace consumer disclosures and total-price/paid-placement transparency; chargeback representment deadlines/evidence; seller liability/insurance and market-specific statutory reporting.
 - Updated manifest, QA, security and traceability. Requirements-only; no app, schema, provider or live feature changed. Legal source, market scope and responsible owner must be decided before implementation.
+
+
+## Section 48 owner gap review and documentation sync — 2026-11-29
+- Registered the owner's additional requirements: export/import credentials and remittance evidence; order-level seller/MoR and invoice/tax responsibility; lane/category shipping restrictions; new-seller probation/reserves/dispute holds; vacation pause; staged bulk imports and stale price/stock handling; guest-cart merge/session safety; promotion stacking/partial-refund math; consented saved-item alerts; split shipment/partial delivery; address/damage/RTO and seller-vs-platform shipping; scoped/masked support; credential/OTP/coupon/scraping/AI abuse controls; and migration rollback/forward-recovery.
+- Synced manifest, master state, dependency map, QA, traceability, security, data model, API contracts, release checklist and roadmap.
+- Self-review: requirements only; India IEC/LUT and remittance timing are conditional on applicable market/law; tax/discount order is not universal; no arbitrary reserve percentages/deadlines/provider behavior invented; exact-path and pilot gates preserved.
+- No app code, schema, dependency, provider, credentials, route or live financial/market capability changed. No app lint/typecheck/build/browser test run; CI must be checked before merge.
+
+
+## Section 48 review refinement and documentation sync — 2026-11-29
+- Rechecked Section 48 and supporting control documents on PR #3. Added 48.15 cross-border delivery-term/version/named-place, itemized landed-cost quote, FX provenance, quote expiry and buyer re-acceptance requirements; added 48.16 provider-aware checkout partial-failure, idempotency, unknown-outcome reconciliation and safe compensation requirements.
+- Corrected refund wording: provider-permitted refund against captured funds is distinct from provider settlement and seller payout; valid refunds after payout require ledger-managed recovery/offset/reserve handling, not direct balance mutation or denial solely due to settlement.
+- Synced manifest, master state, QA, security, release, traceability, roadmap, dependency map, API contracts, data model, architecture decisions, self-review and project status.
+- Verified authoritative ICC material: DDU was removed from Incoterms 2010; DAP/DDP are current Incoterms 2020 rules with different import-clearance/duty responsibilities. Source: ICC history and Incoterms 2020 pages. Legal/market review still required.
+- Documentation only; no app code, schema, provider, credentials or live market/payment capability changed. No app tests are applicable; PR CI status must be checked separately.
+
+
+## Section 48.17 requirements governance sync
+- Added Section 48.17 to the canonical website requirements document: supporting documents must trace to it; implementation requires phase/market, owner, manifest path and decision approval; acceptance evidence and truthful status are mandatory.
+- Synced governance references to manifest, master state, QA and requirements traceability. This remains documentation-only and does not authorize app/schema/provider/live-market changes.

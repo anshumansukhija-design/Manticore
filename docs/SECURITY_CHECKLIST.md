@@ -158,3 +158,21 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [ ] Product safety certificates, lot/serial and recall evidence are protected and retained; recall notification targets are derived from verified purchase records.
 - [ ] Chargeback evidence includes only necessary verified records, with deadlines, restricted access, secure provider submission and audited outcome/ledger linkage.
 - [ ] Seller liability/insurance and statutory reporting documents are protected, market-scoped and retention-controlled.
+
+
+## Section 48 security additions
+- Enforce order-level MoR/actor snapshots; protect cross-border compliance evidence and fail closed on unknown lane/category restrictions.
+- Protect seller reserves/payout decisions from self-approval, balance mutation and dispute bypass; audit hold/release.
+- Validate bulk file type/size/encoding/row limits; prevent formula injection in exports, cross-tenant identifiers, mass assignment, duplicate jobs and partial-write corruption.
+- Guest carts use opaque expiring tokens, session rotation, CSRF protection and safe account merge.
+- Protect price/refund APIs from tampering, replay, coupon abuse, rounding manipulation and double refund using server-calculated snapshots and idempotency.
+- Authenticate carrier events; validate provenance/replay/correction and package allocation.
+- Support access is least-privilege, ticket-bound, masked, time-limited and separately audited for export/break-glass; exclude secrets/full payment/bank credentials.
+- Detect credential stuffing/OTP abuse, coupon/checkout abuse, scraping and AI token/cost exhaustion; bound payloads/concurrency and use circuit breakers/fallback.
+- Production migrations require least privilege, verified backup, staging rehearsal, immutable audit and tested rollback or forward-recovery.
+
+
+## Section 48 review refinement security controls
+- Cross-border landed-cost quotes are server-calculated, currency/FX provenance and expiry are captured, mandatory charges are not represented as zero when unknown, and changed quotes require buyer acknowledgement.
+- Checkout uses idempotency and authenticated/deduplicated provider events; unknown payment outcomes are reconciled before retry, preventing double capture/refund and false paid state.
+- Seller recovery for post-payout refunds uses authorized ledger entries, reserves or offsets with audit; no direct seller balance edits or blanket unrelated-fund holds.

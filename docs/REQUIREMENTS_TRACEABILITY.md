@@ -197,3 +197,29 @@ Section 47 requirements in WEBSITE_REQUIREMENTS_AND_PROCESS.md are requirements-
 
 ## Section 47.11 traceability
 Allocate requirement IDs for export/sanctions screening (INT-COMPLY), safety certification/lot recall (TRUST-SAFETY), marketplace disclosures/consumer rights (COM-DISCLOSE), chargeback representment (FIN-CHARGEBACK), and seller liability/statutory reporting (SELL-COMPLY). Section 47.11 status: specified; not implemented unless separate evidence exists.
+
+
+## Section 48 traceability
+| Scope | Required evidence | Status |
+|---|---|---|
+| Export/remittance and order-level MoR | Order snapshots and order/shipment/settlement document reconciliation | Target; not implemented |
+| Lane/category eligibility; seller probation/reserves; vacation mode | Versioned lane tests, payout hold/release audit, pause distinct from suspension | Target; not implemented |
+| Bulk imports, stale prices/stock, guest-cart merge | Staged row reports, concurrency/reservation tests, session/cart isolation | Target; not implemented |
+| Promotions, partial refunds, optional alerts | Line-level financial reconciliation, consent/unsubscribe/suppression tests | Target; not implemented |
+| Split shipment, address/RTO/damage, shipping models | Package-level partial delivery, claims and inspection-before-restock tests | Target; not implemented |
+| Scoped support, abuse/AI controls, migrations | Masking/access audit, quotas/fallback, migration rehearsal/restore evidence | Target; not implemented |
+
+
+## Section 48 review refinement traceability
+| Scope | Required evidence | Status |
+|---|---|---|
+| Delivery term and landed-cost quote | Versioned rule/named place, payer split, itemized quote, FX provenance, expiry and buyer re-acceptance tests | Target; not implemented |
+| Checkout partial failure and refund after payout | Idempotent state machine, provider event deduplication, unknown-outcome reconciliation, ledger recovery and replay/race tests | Target; not implemented |
+
+
+## Section 48.17 governance traceability
+| Requirement | Evidence | Status |
+|---|---|---|
+| Canonical source and supporting-document consistency | Section 48 remains the requirements source; supporting docs are aligned without changing scope | Governance requirement; not a product feature |
+| Implementation authorization and truthful status | Approved phase/market, owner, exact manifest paths, decision records and verification evidence for each implemented claim | Required before implementation; not yet demonstrated by documentation-only changes |
+| Acceptance completeness | Actor/authorization, state transition, idempotency, audit, security/privacy, failure/recovery and user feedback checks as applicable | Required per feature; evidence tracked in future implementation batches |

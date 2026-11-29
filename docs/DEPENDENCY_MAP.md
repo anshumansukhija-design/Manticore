@@ -147,3 +147,21 @@ First complete and verify the focused category/navigation/footer/CI branch. Then
 - Consumer disclosures depend on market legal review, seller legal profile, platform role, price/fee/tax calculation, sponsored-placement labeling and localized policy versions; required disclosures must be server-selected.
 - Chargeback representment depends on verified payment, order/fulfillment/return communications, deadline calendar, protected evidence and ledger-linked outcome.
 - Seller statutory reporting/liability depends on market legal entity, tax/transaction snapshots, reportable seller data, retention and correction/audit workflow.
+
+
+## Section 48 dependency additions
+- Order/MoR snapshots, seller tax/export profile and remittance evidence depend on approved market/legal entity/marketplace-role decisions, seller verification, order snapshots, finance ledger and reconciliation.
+- Lane/category eligibility depends on authoritative versioned rules, product attributes, seller declarations, carrier/service and market configuration; unknown required data fails closed.
+- Seller probation/reserves depend on risk policy, settlement ledger, chargeback/return exposure and payout state machine. Vacation mode depends on shop/listing availability and existing-order lifecycle.
+- Bulk imports and concurrent price/stock edits depend on canonical SKU/variant/offer identity, authorization, version checks, inventory reservations and staged job infrastructure.
+- Guest cart merge depends on secure session/auth rotation, cart identity, market context, stock/price revalidation and conflict resolution.
+- Promotion/refund math depends on versioned pricing waterfall, line allocations, integer minor units, order snapshots, tax rules and balanced ledger/provider reconciliation.
+- Split shipment/RTO depends on fulfillment package model, item-quantity allocation, carrier event validation, return inspection and inventory disposition.
+- Scoped support depends on ticketing, least-privilege RBAC, masking, audit/export controls and break-glass workflow.
+- Abuse controls depend on identity/session, gateway/API quotas, WAF/bot controls, provider budget and deterministic search fallback.
+- Migration safety depends on versioned migrations, compatibility policy, backups, observability, staging fixtures and tested restore/forward-recovery runbooks.
+
+
+## Section 48 review refinement dependencies
+- Cross-border checkout depends on approved market/lane delivery-term rules, importer-of-record capability, duty/tax data source, FX source, quote validity policy and buyer disclosure before price/checkout can be activated.
+- Payment/order activation depends on provider-specific state machine, inventory reservation, durable idempotency/event processing, reconciliation queue and balanced ledger; seller payout recovery depends on the refund policy and finance ledger.
