@@ -72,4 +72,4 @@ The database/server layer, authentication/RBAC, tenant isolation, production AI 
 
 
 ## Scope and phase status
-Manticore's canonical target requirements are documented in Sections 1–66 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and the `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. They are target requirements, not implemented features. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md`, `docs/MASTER_STATE.md` and `docs/BUILD_START_CHECKLIST.md` for the verified state. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md` and `docs/MASTER_STATE.md` for verified implementation status.
+Manticore's canonical target requirements are documented in Sections 1–66 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and the `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. They are target requirements, not implemented features. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md`, `docs/MASTER_STATE.md` and `docs/BUILD_START_CHECKLIST.md` for the verified state.
