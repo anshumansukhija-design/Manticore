@@ -593,7 +593,7 @@ The NAV-2A registry/header/footer batch now exists on main. The complete owner n
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/category-page-data.ts` | Preserve the existing category tree in page data while retaining flat compatibility data and synthetic fallback | Existing DB read guard and max-node bound remain; synthetic categories become root nodes; errors/empty DB still fall back; no unbounded traversal | approved |
+| `src/lib/server/services/category-page-data.ts` | Preserve the existing category tree in page data while retaining flat compatibility data and synthetic fallback | Existing DB read guard and max-node bound remain; synthetic categories become root nodes; errors/empty DB still fall back; no unbounded traversal | verified; CI run 46299760133 |
 | `src/app/categories/page.tsx` | Render recursive category navigation with nested children, selected category, URL-driven state, breadcrumb path and valid filtered-catalogue links | No fixed depth; parent/child hierarchy retained; every category has a valid route; selected path and breadcrumb agree; existing demo type/listing disclosure preserved; empty/error/fallback behavior remains honest | verified; CI run 46299760133 |
 
 Batch limit: two application files. Existing category CSS path remains approved under NAV-2B for a separate presentation follow-up. No new route, taxonomy admin, publication workflow, schema, migration or production category source is authorized.
@@ -692,7 +692,7 @@ The category browser already traverses arbitrary depth iteratively, but a catego
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/categories/page.tsx` | Validate a `childPage` query parameter and paginate direct child category tiles with a stable page size | All children remain reachable; no fixed taxonomy depth; category selection/breadcrumb/back links reset pagination; URL preserves selected category/page; page range and accessible previous/next controls shown only when needed; leaf product types and category results unchanged | in-progress |
+| `src/app/categories/page.tsx` | Validate a `childPage` query parameter and paginate direct child category tiles with a stable page size | All children remain reachable; no fixed taxonomy depth; category selection/breadcrumb/back links reset pagination; URL preserves selected category/page; page range and accessible previous/next controls shown only when needed; leaf product types and category results unchanged | verified; CI run 46299760133 |
 
 Batch limit: one application file. No taxonomy schema, database API, new route, dependency or category-depth cap is authorized.
 
@@ -709,3 +709,7 @@ The 44px profile-link touch-target refinement passed GitHub Actions run 46299607
 
 ### NAV-2F CI status
 The pagination implementation commit 6bad62ecc95d5ab242a044cace2b2172351947c4 is being checked in workflow run 46299760133. Lint and model/integration tests have passed; typecheck/build are still running. Do not mark the category page verified until the run completes successfully.
+
+
+### NAV-2F final status
+The child-category pagination path passed full CI run 46299760133. The category page and preserved-tree service are CI-verified; browser interaction and responsive/accessibility checks are still owner-side.
