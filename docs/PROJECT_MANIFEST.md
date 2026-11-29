@@ -77,7 +77,7 @@ Future modules may include product/catalogue, shops/sellers, inventory, search, 
 ## Self-review corrections
 - The owner-provided roadmap has now been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
 - Avoid moving the working homepage/header/footer into a route group or new folders unless a later approved migration has a clear benefit; preserve existing paths by default.
-- The homepage currently contains sample products and static category counts. Do not present demo content or invented counts as live marketplace data; label sample content clearly or remove unsupported counts in an approved UI batch.
+- The homepage currently contains sample products and static category counts; product cards also display sample star ratings. Do not present demo content or invented counts/ratings as live marketplace data. The proposed Batch 1A removes unsupported counts/ratings and adds visible demo disclosures.
 - Navigation currently points to routes that have not been built. The user confirmed /products returns 404. Add each route only when its supporting feature and manifest batch are approved.
 - The previous batch log grouped four files into one batch despite the 1–3 file rule. Corrected history is recorded in docs/BATCH_LOG.md.
 
