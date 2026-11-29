@@ -109,3 +109,11 @@ This three-file batch does not introduce a database or claim that demo listings 
 - [x] Owner authorized Batch 1A in conversation.
 - [x] Exact paths and scope for Batch 1A approved.
 - [ ] Future batches require separate approval.
+
+
+## Marketplace product operating blueprint — 2026-11-29
+| Exact path | Purpose | Dependencies | Owner/module | Status |
+|---|---|---|---|---|
+| docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md | Durable product, navigation, homepage, taxonomy, seller/shop, admin-control, integrations, internationalization and operational requirements | PROJECT_SPEC.md; ARCHITECTURE.md; owner product direction | product/architecture | approved; documentation batch |
+
+This blueprint records the owner's latest direction: homepage-led discovery; no redundant top-level Discover/Products pages; complete, dynamic product/shop/business discovery; comprehensive admin control; every feature functional; international readiness designed deliberately. It is a product/architecture source, not authorization to implement every future module at once. Each implementation still requires exact file paths, dependencies, staged scope and self-review.
