@@ -81,3 +81,6 @@ This was a documentation-only update. No application code, dependencies, routes 
 ## Operational specification gaps addressed — 2026-11-29
 
 Requirements Section 41 was added to `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, covering order/payment state machines; inventory reservation TTL and late webhook recovery; idempotency; commission/tax/refund/payout accounting; ad charging and invalid traffic; database uniqueness/index/deletion policy; AI search schema and budgets; media validation/variants/orphan cleanup; localization fallback; Stage 0 manifest bootstrap; env/secrets/CI; privacy retention/export/deletion; and storefront/cart/checkout edge cases. It distinguishes fixed safety rules from proposed defaults and market/provider decisions. Target requirements only; current implementation status is unchanged.
+
+
+Section 42 now provides a baseline transition actor matrix for order/payment-related workflows, including customer requests vs accepted cancellation, verified payment confirmation, seller fulfillment, carrier/support delivery evidence, return/refund roles, finance payout actions and restricted admin exception handling. Partial outcomes remain line/fulfillment-group based.
