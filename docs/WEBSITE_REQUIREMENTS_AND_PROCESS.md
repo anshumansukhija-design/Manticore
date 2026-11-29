@@ -1166,3 +1166,114 @@ This section refines the broad Section 44 inventory into module-level acceptance
 
 ## 46.8 Mapping note
 Section 46 explicitly enumerates the owner's 31 Admin modules and detailed Seller, Customer, International and Cross-cutting acceptance criteria. Where Sections 44–45 already state a requirement, Section 46 makes its module-level behavior and completion evidence more precise; it does not silently replace or contradict those earlier sections.
+
+
+## 47. International, financial-close, IP, seller operations, customer documents and delivery expansion (owner review 2026-11-29)
+
+This section extends Sections 41–46. It records requirements and phase gates; it does not mean these capabilities exist in the demo. Requirement IDs below are for traceability and must be linked to manifest paths and acceptance tests before implementation.
+
+### 47.1 International landed cost, customs and cross-border returns
+- Each product/listing may carry reviewed HS/commodity code, country of origin, customs description, declared-value rules, export-control/restricted-market classification and supporting evidence. Codes and origin are seller-entered but validated/reviewed; never AI-inferred as authoritative.
+- Each market/shipping lane must explicitly select supported import-cost mode: DDP (duties/taxes calculated and collected upfront through an approved provider/engine) or DDU/DAP-style delivery with import charges payable by recipient. Do not call DDU and DAP interchangeable legal terms; select the contractual Incoterm/version and responsibility matrix for the lane.
+- Checkout must disclose who is importer of record, which duties/taxes are included/excluded, estimates vs guaranteed amounts, currency, carrier/broker fees, and what happens if customs reassesses. Never promise landed cost without validated data/provider support.
+- Customs documents (commercial/pro-forma invoice, packing list, declarations, origin certificates where required) are generated from immutable order/line snapshots and accessible only to authorized actors; store versions, submission status and correction history.
+- Cross-border return policy is market/lane/product-specific: local return hub/consolidator, direct return to seller/origin, or approved returnless refund. Eligibility, payer, label, customs declaration, import/export charges, inspection, restock/disposal and refund timing must be explicit. Returnless threshold is a configurable, abuse-controlled policy with audit, not a universal hardcoded value.
+- Reverse logistics must support line/quantity-level RMA, carrier tracking, customs status, consolidation and exception/claim evidence. Refunds remain tied to return/inspection policy and ledger events.
+
+### 47.2 Regional payment rails and country-specific identity/address validation
+- Market payment configuration defines available rails by country, currency, order type, seller/consumer eligibility and transaction type. Examples to evaluate—not assumed enabled—include India UPI/net banking/cards, SEPA/European local methods, iDEAL, BNPL only where approved, regional wallets and COD where legal and operationally supported.
+- Provider capability matrix records authorization/capture/refund/partial refund/recurring mandate/chargeback/settlement support, fees, limits, currencies, webhook signature/replay rules and required merchant entity.
+- Recurring billing mandates, cancellation, renewal notice, consent and stored-payment token rules are market/provider-specific. Age-restricted goods/services, product restrictions, local licensing and payment/COD restrictions must be enforced before offer, cart and payment.
+- Country-specific address schemas support required/optional fields, administrative divisions, postal formats, phone country code, tax identifiers (GST/VAT/EORI or other applicable IDs), validation provider/version and manual correction. Do not force a single address template or assume all countries use postal codes.
+- Data residency/transfer rules, processor locations, localization and retention are per market and require legal/privacy approval before activation.
+
+### 47.3 Financial close, period locks and reconciliation exceptions (Admin/Finance)
+- Financial period workflow: open → close_requested → review → closed/locked; reopening requires authorized reason, approval, audit and a controlled adjustment/reversal rather than silent mutation.
+- Closed periods prohibit backdated edits to ledger postings, commissions, tax, payout and reconciliation results. Corrections use current-period compensating entries with links to original transaction and accounting rationale.
+- Reconcile gateway/provider settlement batches, fees, refunds, chargebacks, bank transfers, seller payouts and internal double-entry ledger. Store imported batch identity, currency, value date, source, matching rules and evidence.
+- Exception queue supports unmatched/unallocated funds, duplicate/short/over settlements, chargebacks/disputes, stale payout, currency/fee variance and reconciliation failure; each exception has owner, severity, age, reason, evidence, resolution and audit trail.
+- No editable balances; no deleting financial history; export/close requires role authorization and period lock evidence.
+
+### 47.4 IP, brand authorization, counterfeit, recalls and safety notices
+- Intake supports trademark/copyright/brand authorization/counterfeit reports with claimant verification, rights/territory/expiry, product/listing/shop references, evidence, declaration, timestamps and appeal/counter-notice where legally applicable.
+- Brand registry/authorization checks are evidence-based and scoped by brand, seller, market, product and validity dates. Registry/authorization status must not create a fabricated trust badge.
+- Workflow: received → evidence_review → action_pending → listing/offer restricted or removed → seller/claimant notified → appeal/counter-notice → resolved/reinstated/escalated. Legal deadlines and jurisdiction-specific procedures require counsel-defined configuration.
+- Repeat-infringer policy tracks substantiated outcomes, strike expiry/appeal and proportionate enforcement; avoid automatic punitive action based solely on unreviewed allegations.
+- Product safety/recall notice can identify affected SKU/variant/lot/batch and buyers/sellers from purchase/fulfillment snapshots, pause sale, notify affected parties, track acknowledgements, refunds/returns/disposal and regulator/legal evidence.
+
+### 47.5 Scoped support access, WAF, rate limits and bot controls
+- Support access defaults to masked, read-only record inspection. Any approved impersonation/view-as is disabled by default and requires ticket/reason, target, narrow scope, just-in-time step-up/MFA, time-limited grant, visible session banner, restricted actions and immutable start/stop/access/action audit.
+- Support must never reveal password, full payment credentials, secret tokens or unmasked sensitive documents. No silent account impersonation; user consent/notification and legal policy are explicit decisions.
+- Admin controls/observability for WAF/bot policy, login brute-force and credential stuffing, checkout attempts, coupon enumeration, wallet funding/transfer, search requests/tokens/cost, API/webhook abuse and suspicious scraping.
+- Rate limits are risk- and actor-aware (IP/account/device/tenant/market as lawful), configurable with safe bounds, progressive challenge/lockout, allowlist only by documented exception, metrics and alerting. Avoid revealing account existence or sensitive risk rules.
+- AI search has request/token/cost budgets, schema validation, timeout, abuse detection and deterministic fallback; model output cannot grant access or bypass catalogue filters.
+
+### 47.6 Seller multi-location inventory, fulfillment and staff roles
+- If multi-location is enabled, model seller-owned warehouse/location, address/market, operating hours, pickup capability, carrier service, stock ledger per SKU/variant/location, safety stock, reservation and transfer events.
+- Allocation policy (seller preference, proximity, delivery promise, stock, cost, split shipment) is explicit, deterministic, testable and market-approved. Pickup and shipping location assignment must be visible; no location stock aggregation may oversell.
+- Location-specific low-stock thresholds, reconciliation, transfer, receiving, damaged/quarantined stock, returns/restock and audit. Concurrency-safe reservations are transaction-backed.
+- Carrier label/AWB generation or manual tracking entry, pickup booking, handover manifest, scan/acceptance evidence, cancellation/void, carrier exceptions, failed delivery, RTO and damage-in-transit claims. Label creation is not proof of pickup/delivery.
+- Seller statutory profile includes registered entity, market tax IDs, invoice preferences and responsibility split for platform-collected vs seller-collected tax. Provide downloadable commission/fee/tax/settlement statements and documents according to configured law/provider.
+- Concrete seller roles (least privilege): owner; shop_admin; catalog_manager; inventory_manager; order_fulfillment; customer_support; finance_viewer; marketing_manager. Permission matrix is configurable only within platform-approved boundaries. Fulfillment role cannot see payout/bank/tax secrets; finance_viewer cannot change bank details or approve their own payout; only owner/authorized admin can invite/revoke staff.
+
+### 47.7 Customer documents, saved preferences, returns/disputes and notification controls
+- Customer can access order receipt, tax invoice where issued, warranty/manual/product documents authorized for the purchased item, and split-shipment tracking with per-fulfillment milestones. Document links are private, time-limited where appropriate, and tied to order/listing version.
+- Multiple saved shipping/billing addresses, default address, contact verification, and persisted market/language/currency/unit preferences. Validate address against selected market/carrier at checkout; explain and request correction if stale/incompatible; never silently switch country, currency or address.
+- Customer return/replacement/exchange flow: select eligible line/quantity and reason, choose return vs replacement where policy permits, upload validated evidence, receive RMA/label/instructions, track carrier and inspection, see decision/refund/replacement status, and escalate dispute. Eligibility and deadlines are server-calculated from order/market/product policy.
+- Notification settings distinguish mandatory transactional/security alerts from optional marketing; per-channel email/SMS/WhatsApp/push consent, frequency and quiet hours where legally permissible. Critical fraud/security/order status messages cannot be silently converted into marketing; preferences, suppression, delivery/retry and consent changes are audited.
+
+### 47.8 Delivery operations (conditional capability, not required to launch as own fleet)
+- If Manticore operates or contracts an integrated fleet, define driver/rider onboarding and verification, vehicle/role status (available/on_delivery/offline), hub/zone assignment, shift, dispatch/pickup assignment, safety/incident and access control.
+- Delivery proof may be OTP, recipient signature or photo, according to market/privacy policy. Store timestamp, actor/device/source, location only with lawful basis, evidence retention and dispute handling. Client-submitted status alone is never authoritative.
+- Carrier/fleet event ingestion maps verified events such as label_created, picked_up, in_transit, out_for_delivery, delivered, delivery_failed and rto_initiated to normalized tracking timeline. Validate source/signature, event order, replay/idempotency and corrections.
+- Failure reason (recipient unavailable, unreachable, address issue, refused, damage), configurable maximum attempts, customer contact/reschedule, fee treatment, inventory custody and RTO transition are defined per market/carrier. RTO receipt/inspection determines restock/refund/claim; never auto-restock merely on RTO initiation.
+- Live ETA is displayed only when provider data supports it, with timestamp/freshness and uncertainty; no fabricated precise ETA.
+
+### 47.9 Phase boundaries: launch focus vs. gated target
+
+**Phase 1 — Core marketplace pilot (minimum safe transactional scope):**
+- One approved launch market, one legal entity/operating model, one primary language and currency; country-specific address/tax/policy configuration even if only one market.
+- Durable transaction-capable database, migrations, server/service/repository boundaries, auth/session, RBAC/ownership and tenant/privacy isolation.
+- Seller application/verification with manual review; shop profile; product/variant/offer lifecycle; restricted-product checks; protected media workflow.
+- Inventory ledger and concurrency-safe reservations (single location per seller may be pilot limitation, but schema must not block future locations); deterministic search, filters, category/shop directories; AI search only after deterministic service and only validated intent.
+- Customer account, saved address, cart, server price/stock validation, order snapshots, seller fulfillment groups, one approved payment rail/provider, signed idempotent webhooks, refund/cancel states, basic shipping/tracking and support.
+- Minimum Admin: real queues/reports, moderation, seller/listing review, orders/refunds, market/payment config, roles, audit, health and reconciliation exception visibility. No menu for nonworking actions.
+- Seller: onboarding, listing, stock, order pack/ship, tracking, support and settlement statement visibility; seller cannot mark payment paid or edit balances.
+- Customer: browse/detail, account, checkout, order history/tracking, invoice/receipt when legally required, return/refund request, privacy and transactional notification controls.
+- Financial controls: balanced ledger, immutable snapshots, provider reconciliation, controlled refunds/payouts, basic period close/lock before any production financial close.
+- Pilot gates: legal entity/market/provider approvals, privacy/security review, critical journey tests, all applicable QA gates, backup/restore drill, support and incident runbooks, monitoring, accessible responsive audit.
+
+**Phase 2 — Post-pilot / gated modules:**
+- Multi-country/locale/currency activation; DDP/recipient-paid customs lanes; customs broker/document integration; cross-border reverse logistics.
+- Additional regional payment rails, BNPL/recurring mandates/COD, multiple tax/payment/shipping engines, local data residency and market-specific legal changes.
+- Multi-warehouse allocation, carrier label/manifest automation, fleet/dispatch/POD/live ETA.
+- Advanced IP/brand registry integrations, recall orchestration, advanced fraud/WAF/bot policy console, scoped support elevation.
+- Wallet funding/transfers/withdrawability, advertising billing, B2B credit terms, local services, complex seller financing, external ERP/PIM/WMS integrations. These remain disabled until accounting, legal, licensed-provider, risk and operational approvals are documented.
+
+**Full enterprise/international target:** Sections 41–47 plus the product operating blueprint remain the long-term target. Phase classification is a sequencing guardrail, not deletion of requirements. Phase 1 may use manual operations only when explicitly staffed, audited, documented and not represented as automation.
+
+### 47.10 Open Decisions Checklist — owner sign-off before affected implementation
+
+These decisions are not silently resolved by this requirements section. Record chosen option, rationale, owner, date, affected requirements, migration/rollback and approval evidence in the decision register before coding the dependent module.
+
+- [ ] Launch country/market, legal entity, marketplace role, seller-of-record vs platform-of-record responsibilities and initial seller eligibility.
+- [ ] Auth/session provider, account verification, MFA/step-up policy and support access/impersonation policy.
+- [ ] Database engine/deployment, transaction capability, migration tooling, backup RPO/RTO and restore owner.
+- [ ] Default inventory reservation TTL, renewal/release conditions, oversell policy and cancellation/completion boundaries.
+- [ ] Single customer order with seller suborders vs explicit split orders; shipment/return/refund granularity and partial failure semantics.
+- [ ] Commission base (tax/shipping/discount treatment), seller/platform-funded promotion allocation, fees, refund/chargeback allocation and payout eligibility/hold period.
+- [ ] Tax/invoice engine and responsibility split; payment provider/rail, capture model, settlement reconciliation and live activation approval.
+- [ ] Shipping model: seller-fulfilled vs carrier integration; pickup, delivery promises, RTO attempts/fees, insurance/claims and customs broker.
+- [ ] International Incoterm (named rule + version) per lane; DDP vs recipient-paid import charges; importer of record; HS code/origin responsibility; landed-cost quote guarantees.
+- [ ] Cross-border return destination (local hub/consolidator vs seller/origin), returnless threshold, return shipping payer and customs refund process.
+- [ ] Currency/FX source, quote validity, markup/fees, rounding, wallet currency rules and reconciliation owner.
+- [ ] Locale fallback/completeness thresholds, translation review and localized slug/redirect strategy.
+- [ ] Privacy lawful basis/consent, data residency/transfer, retention schedule, deletion/backup expiry and processor inventory per market.
+- [ ] Media storage/scanning/moderation/rights policy and retention/takedown SLA.
+- [ ] Seller warehouse model and allocation/routing strategy; staff role permission matrix and payout-profile change controls.
+- [ ] Customer replacement/exchange eligibility, return inspection, dispute escalation and notification quiet-hour rules.
+- [ ] Delivery fleet ownership/contract model, driver verification, POD evidence/retention, ETA source and RTO policy (if delivery operations enabled).
+- [ ] IP notice/counter-notice procedure, repeat-infringer thresholds, brand authorization evidence and recall/legal owner.
+- [ ] WAF/rate-limit policy, bot/challenge thresholds, abuse appeals, AI provider/model/token budget and deterministic fallback.
+- [ ] Financial period calendar, close approvers, lock/reopen policy and reconciliation exception ownership.
+- [ ] Pilot acceptance criteria, supported browsers/devices, accessibility/performance budgets, support hours, incident severity and release/rollback owner.
