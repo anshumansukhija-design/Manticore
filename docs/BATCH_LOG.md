@@ -273,3 +273,11 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Synced manifest, master state, dependency map, QA, traceability, security, data model, API contracts, release checklist and roadmap.
 - Self-review: requirements only; India IEC/LUT and remittance timing are conditional on applicable market/law; tax/discount order is not universal; no arbitrary reserve percentages/deadlines/provider behavior invented; exact-path and pilot gates preserved.
 - No app code, schema, dependency, provider, credentials, route or live financial/market capability changed. No app lint/typecheck/build/browser test run; CI must be checked before merge.
+
+
+## Section 48 review refinement and documentation sync — 2026-11-29
+- Rechecked Section 48 and supporting control documents on PR #3. Added 48.15 cross-border delivery-term/version/named-place, itemized landed-cost quote, FX provenance, quote expiry and buyer re-acceptance requirements; added 48.16 provider-aware checkout partial-failure, idempotency, unknown-outcome reconciliation and safe compensation requirements.
+- Corrected refund wording: provider-permitted refund against captured funds is distinct from provider settlement and seller payout; valid refunds after payout require ledger-managed recovery/offset/reserve handling, not direct balance mutation or denial solely due to settlement.
+- Synced manifest, master state, QA, security, release, traceability, roadmap, dependency map, API contracts, data model, architecture decisions, self-review and project status.
+- Verified authoritative ICC material: DDU was removed from Incoterms 2010; DAP/DDP are current Incoterms 2020 rules with different import-clearance/duty responsibilities. Source: ICC history and Incoterms 2020 pages. Legal/market review still required.
+- Documentation only; no app code, schema, provider, credentials or live market/payment capability changed. No app tests are applicable; PR CI status must be checked separately.
