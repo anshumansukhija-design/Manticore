@@ -2,60 +2,52 @@
 
 Last updated: 2026-11-29
 
-## Repository and verification
+## Repository and current branch
 - Repository: https://github.com/anshumansukhija-design/Manticore
-- Branch: main
-- Latest DEMO-1 code commit: `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.\n- UX-1 frontend commits: homepage `6756dfb5b756ecf0e152bf2bdda0b2cb46759a02`; header `b36ca51236b32afaf7e0b80ce39b348a45f09252`; responsive styles `cac4fe05486e8b6ee5117a9a656a0b7b8fae8662`. CI status for these commits must be checked before marking verified.
-- GitHub Actions run `46250986602` passed dependency install, lint, typecheck and production build for that commit. Build output confirmed `/products` and `/products/[slug]`.
-- Earlier CI lint failures were caught and fixed. Final code run passed all steps; the lint step had no ESLint warnings/errors. Upstream npm/Next/Actions deprecation and build-cache notices remain unrelated.
-- The assistant did not run the owner's Codespace or browser. Browser interaction testing remains pending.
+- Branch: main.
+- Category browser PR #1 was merged at commit `d1121d64af6320b81c964d2221360bf3186728ff`.
+- The merged category page and header link are on main; confirm Codespaces has pulled the merge before expecting them locally.
+- The merged PR description said CI and browser visual checks were pending. A check-run query for the merge commit returned zero check runs during this update. Do not mark this category batch CI/browser verified without new evidence.
+- Earlier CI evidence remains: DEMO-1 run `46250986602`; UX-1 run `46251963051`; UX-2 run `46252128856`; all-category homepage run `46252224262`. Those runs cover their respective earlier code commits, not automatically the merged category browser.
 
-## Product direction
-The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`.
+## Durable product direction
+Read `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md` before planning work. It is the owner-directed product and operations source of truth and covers customer navigation, homepage discovery, complete categories/shops, seller/business distinctions, comprehensive Admin Control Center, integrations, ads, payments, international markets, security and functional completion standards.
 
-- Homepage is the primary discovery experience; avoid redundant top-level Discover/Products pages.
-- Products, categories, shops, brands and supported business profiles must be clearly discoverable.
-- All eligible products and approved active shops remain accessible through search and complete directories, not only homepage selections.
-- Taxonomy is dynamic and admin-managed with category-specific attributes and filters.
-- Admin is the marketplace control center for homepage/content, theme/fonts, navigation, catalogue, shops/sellers, customers, orders, finance, shipping, promotions, advertising, search/AI, Google/Meta/other integrations, markets, analytics, support, trust/safety and platform health.
-- Admin configuration must be permissioned, validated, audited and reversible/versioned where appropriate.
-- International readiness is market-specific and operationally gated.
-- Every menu/action must have a real workflow; no dead controls or fabricated marketplace facts.
+The owner specifically requires repository documents to act as durable project memory. Before deciding the next task, read the blueprint, project spec, manifest, master state, architecture/decisions, dependency map, batch log and self-review protocol, then inspect current code and CI. Update these documents when status or decisions change.
 
-## DEMO-1 implemented
-- `src/lib/sample-products.ts` deterministically generates 720 synthetic records: 600 published, 60 draft and 60 suspended.
-- Fixture contains 30 categories (12 item templates each), 45 fictional shops, 30 fictional sellers and 24 demo brands.
-- Each listing includes synthetic SKU, price, stock, condition, variant display values and category-specific attributes.
-- Integrity checks cover counts, unique IDs/slugs/SKUs and taxonomy/shop/seller/brand references, shop-seller ownership, category attributes and coverage, stock/condition states, search/no-results, SKU search, category/shop/brand/condition/price/stock filters, sorting, pagination fixture and non-public listing visibility.
-- Four homepage featured products are selected from published synthetic records with positive demo stock.
-- `/products` has URL-based search, category/shop/brand/stock/condition/price filters, sort, 24-per-page pagination, result counts and empty state.
-- `/products/[slug]` displays published synthetic listing details, generated attributes, variant display values and stock. Draft/suspended or unknown slugs use notFound.
-- No purchase/cart action, real ratings/reviews, verified badges or real offers are fabricated.
+## Current storefront foundation
+- `src/lib/sample-products.ts` has deterministic synthetic data: 30 categories, 45 fictional shops, 30 synthetic sellers, 24 demo brands; 720 listings (600 published, 60 draft, 60 suspended).
+- `/products` supports demo catalogue search, filters, sorting and pagination; `/products/[slug]` shows published synthetic listing details.
+- Homepage shows all 30 synthetic categories plus selected demo products, shops and brands. It is not yet a dynamic production homepage builder.
+- `/shops` searches and paginates all 45 synthetic shops. Shop cards currently filter the catalogue; individual shop storefront profiles and a separate business directory are not implemented.
+- `/categories` was added in merged PR #1. It shows a sidebar of current demo categories and product-type tiles linking to filtered catalogue results. It currently uses symbolic marks, not the product imagery/layout polish in the owner's reference. Do not call the reference design visually completed.
+- Header Categories points to `/categories`; Shops points to `/shops`. The full customer menu and admin-configurable navigation system are not implemented.
 
-## Known limitations
-- Homepage search still submits to missing `/search`; next UX batch must route it to the functional catalogue.
-- Header still includes redundant Discover/Products/Shops and links to seller/login/cart routes not implemented.
-- Product-card heart icon is decorative and not a working wishlist; remove or implement later.
-- Shop links currently filter catalogue; no shop directory/profile route yet.
-- Variants are display-only; no selection, cart, checkout or inventory mutation.
-- Data is generated in-memory, not database-backed.
-- Authentication, seller/customer/admin workflows, production search/AI, payments, shipping, returns, settlements, integrations, advertising and international market activation remain unimplemented.
+## Known limitations / unfinished requirements
+- Synthetic in-memory fixtures only; no production database or real marketplace records.
+- Homepage content is not fully admin-managed or data-driven.
+- Category taxonomy is fixture-based; not yet admin-managed, hierarchical/persisted or market-localized.
+- Category page visuals require further work to approach the supplied reference; menus need a comprehensive route/action audit and redesign.
+- No dedicated shop storefront/business profile pages, seller onboarding, authentication, customer account, seller portal or admin control center.
+- No real wishlist, cart, checkout, order, inventory mutation, payment, payout, shipping, returns or refund workflows.
+- Production AI search, integrations center, Google/Meta connections, advertising, analytics and international market activation are not implemented.
+- No live ratings, reviews, verification, offers or popularity claims are fabricated.
 
-## Self-review performed
-- Read current manifest, master state, roadmap/product blueprint and self-review protocol before changes.
-- Reviewed all changed code and diff; checked 30 category definitions, 12 item templates each, unique category slugs and attribute-pool keys.
-- Identified and corrected duplicate attribute keys, unused variables, an unescaped apostrophe, and featured products initially selecting out-of-stock records.
-- CI was used as an independent lint/typecheck/build check; final DEMO-1 code run passed.
-- Build route output confirmed both catalogue and dynamic detail route.
-- Runtime browser behavior, responsive interaction and hidden-listing 404 are not verified by CI; owner-side Codespace check is required.
+## Self-review and verification boundaries
+- Earlier DEMO-1/UX-1/UX-2 CI results passed their recorded install/lint/typecheck/build checks.
+- PR #1 was merged, but its merge commit did not return check-run evidence in the latest inspection. Check Actions/CI before claiming the category page is verified.
+- Browser visual review of category layout, menus, mobile behavior and full navigation remains pending in Codespaces.
+- Do not ask the owner to inspect code. Provide concise commands for environment/browser checks and diagnose pasted output.
 
-## Next step
-1. Pull latest main into Codespaces and run the browser smoke test.
-2. Next implementation batch: correct homepage/header navigation, route homepage search to `/products`, remove the decorative wishlist icon or clearly make it non-actionable, and avoid adding dead menu destinations.
-3. Then build database-backed catalogue and shop/seller domains in dependency order.
+## Next work — documentation first, then one coherent UI batch
+1. Keep the menu/route contract in `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md` as the source of truth.
+2. Read the current manifest and inspect actual header, homepage, category page, shop directory and CSS before planning code.
+3. Prepare a small, exact-path, manifest-approved menu/navigation batch: functional destinations only, no dead/duplicated items, all categories and all shops accessible, responsive and keyboard usable, with honest demo disclosures.
+4. Improve category page imagery/layout against the supplied reference without fabricating product assets; use approved assets or clearly designed category illustrations until real catalogue media exists.
+5. Run self-review, lint, typecheck, production build and available route/browser checks; record actual results and update this state.
 
 ## Working rules
-- User runs commands in Codespaces; provide copy/paste instructions.
-- Never commit secrets.
-- Require owner action for credentials, paid services, live financial actions, legal/tax decisions, market activation and irreversible/high-risk changes.
-- Record exact commits, checks and limitations in the batch log.
+- At most 1–3 code files per implementation batch; inspect and review the full diff.
+- Preserve local user changes; never use destructive reset/restore without inspecting and obtaining approval.
+- Never commit secrets or claim tests/browser checks passed without observed evidence.
+- Owner approval is required for credentials, paid services, live financial actions, legal/tax decisions, market activation and irreversible/high-risk actions.
