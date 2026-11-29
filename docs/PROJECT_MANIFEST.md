@@ -1400,3 +1400,22 @@ Purpose: begin the database-backed catalogue without confusing canonical product
 - Model tests cover defaults, required category, slug, strict entity separation, SKU normalization, price/currency validation and uniqueness index declarations.
 - Code commit `96b019af25da817f2c3e509e48f606e120ec38fb` passed exact-head GitHub Actions run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787): Compose validation, install, lint, model tests, MongoDB category integration, type-check and production build.
 - No public catalogue route, listing service, seller/shop model, stock/inventory, variant, API, migration, seed or production marketplace behavior was added. Owner browser/database acceptance is not applicable to this schema-only batch and no local DB changes are claimed.
+
+
+## SELLER-SHOP-IDENTITY-1 — seller profile and shop identity models (owner continuation 2026-11-30)
+
+Purpose: add the minimum schema foundation that Listing already references. This is domain identity only; it does not bind a profile to an authenticated user, authorize seller actions, or enable seller onboarding.
+
+### Exact approved code paths — one code batch (3 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/seller-shop.ts` | Define strict Mongoose SellerProfile and Shop models with separate public-facing identity and lifecycle states | SellerProfile has normalized unique slug, display name and draft-first review status; Shop references SellerProfile, has normalized unique public slug, name/description and draft-first status; timestamps and indexes; no PII, payout, KYC or owner-account binding |
+| `src/lib/server/models/seller-shop.test.ts` | Add deterministic model validation/index tests | required fields, slug/name validation, default non-public states, Shop→SellerProfile reference, strict entity separation and unique slug index declarations |
+| `package.json` | Register seller/shop model tests in existing `npm run test:models` | Preserve all existing tests; no new dependency or lockfile change |
+
+### Ownership, cardinality and safety boundary
+- One SellerProfile may have multiple Shops; each Shop references exactly one SellerProfile. Listing already stores sellerId and shopId separately; a future authorized listing service must verify that the referenced Shop belongs to the same SellerProfile before create/update/publication.
+- This batch deliberately does not add account/user ownership because the authentication/session provider and account model are not decided. It does not allow any actor to claim, read privately, mutate or publish a seller/shop.
+- Draft/pending/active status fields are data only. No seller approval or publication is implied.
+- No route, API, service, migration, seed, index deployment, seller portal, KYC, legal identity, payout, inventory or public database-backed shop page is approved.
+- Existing synthetic demo storefront remains unchanged. Acceptance: exact-path diff review, lint, server/model tests, MongoDB integration, type-check and production build in GitHub Actions. No local database/browser acceptance is claimed.
