@@ -738,3 +738,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Catalogue Brand filter now narrows based on the selected Category and ignores mismatched brand slugs.
 - Added category-brand fixture tests and included them in `npm run test:models`.
 - Reviewed committed diffs and route/filter wiring. No actual brand names or relationships are fabricated. CI/status lookup returned no run; verification pending.
+
+
+### BRAND-DISCOVERY-1 search-term refinement
+- Brand dropdown options now derive from matching published listings for the current query, with category+query combined when a category is selected. A search such as “shoes” therefore narrows brand choices to the shoe-related demo listings even before the user applies an explicit category filter.
+- Latest code commit: `63cdc97c9ab0813b98caf0d83d4c38508a040e65`; verification pending.
