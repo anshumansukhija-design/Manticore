@@ -128,3 +128,13 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - The PDF pages were reviewed: page 3 layer boundaries; pages 4–6 target root/routes; pages 7–9 feature/server/shared modules; pages 10–13 staged implementation; pages 14–16 execution prompts; pages 17–18 16 mandatory gates. Screenshot visually reviewed for category rail, selected state and image-led subcategory grid.
 - Self-review: ensured documentation distinguishes desired scope from current implementation; noted Markdown/PDF stage numbering differences; avoided marking features, tests or browser checks complete.
 - No application code, dependencies, credentials or live integrations changed. No lint/typecheck/build/browser tests were run because this was a documentation-only update.
+
+
+## Website requirements document expansion — 2026-11-29
+
+- Owner reported that the renamed `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` was still missing details.
+- Re-read the current 40-section requirements document and compared it with the owner-provided `MARKETPLACE_BUILD_ROADMAP_AND_PROMPTS(3).md`, the 18-page roadmap PDF (including stages 0–12, prompts 1–8 and all 16 gates), `Pasted text(2).txt`, and `ROBUST_MARKETPLACE_ARCHITECTURE_V2.md`. Reviewed the original category screenshot reference via the existing source notes.
+- Expanded the requirements file to 40 sections, adding customer journeys/page-level behavior; a larger category/product-type seed; canonical product/variant/SKU/seller-offer distinctions; seller portal and bulk operations; homepage section/source/completeness rules; shared navigation registry and publication validation; admin shell/common workflows and per-module minimum controls; money/promotion rules; deterministic search/ranking/location; API/event/outbox/job contracts; data governance/audit/migrations; accessibility/performance; production reliability; international-market activation and optional B2B; feature readiness/definition of done; requirement traceability and glossary.
+- Updated `PROJECT_MANIFEST.md` and `MASTER_STATE.md` to record the expanded document and preserve the distinction between target requirements and implemented functionality.
+- Self-review: confirmed the updated file has 40 top-level sections, preserves the existing first 20 sections, removes the old short source inventory in favor of an expanded provenance section, and explicitly states that this change does not implement application features or change current category-page status.
+- GitHub content updates succeeded. No application code or dependencies changed. No lint/typecheck/build/browser tests were run for this documentation-only batch.
