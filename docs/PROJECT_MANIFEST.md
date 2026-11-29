@@ -480,3 +480,17 @@ This batch connects the existing category browser to the guarded local developme
 | `docs/BATCH_LOG.md` | Record exact changes, review and CI evidence | Actual checks | No unverified local database/browser result claimed | complete |
 
 Batch limit: two new/modified application files plus one existing test file (three code files). No `.env`, migration, API, admin route, public production DB connection, product/listing seed or live category publication is authorized.
+
+
+## NAV-1 — align customer header menu with approved navigation blueprint (2026-11-29)
+
+This correction updates the existing customer header navigation to follow the homepage-led marketplace blueprint and removes the redundant top-level Products destination. It keeps only destinations that currently work in the synthetic demo: Categories, All Shops, Brands, catalogue search and the seller-interest section. Offers are omitted until real active campaigns exist; Account, Orders and Cart are omitted until their workflows exist. No dead links or false menu capabilities are added.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/components/site-header.tsx` | Update desktop and mobile header navigation labels/destinations and search/menu behavior | Homepage-led nav; All Categories points to `/categories`; All Shops to `/shops`; Brands to homepage brand section; catalogue remains accessible through search/menu; unsupported offers/account/orders/cart are not shown; keyboard-accessible mobile menu closes after navigation | in-progress |
+| `src/app/globals.css` | Update responsive header/menu presentation only as needed | Desktop/tablet/mobile layouts, visible focus, no horizontal overflow, menu toggle accessible; preserve existing visual system | in-progress |
+| `docs/MASTER_STATE.md` | Record menu correction and scope boundary | No unsupported workflow claimed | approved |
+| `docs/BATCH_LOG.md` | Record changes, self-review and CI evidence | Actual results only | approved |
+
+Batch limit: two application files. No new route, account/cart/order workflow, live offers, market selector or backend capability is included. Those destinations remain gated until their real workflows and owner/provider decisions are ready.
