@@ -50,6 +50,90 @@ test("Product is canonical and defaults to draft", async () => {
   assert.equal("priceMinor" in product, false);
 });
 
+test("Product stores typed attributes against an explicit attribute-set version", async () => {
+  const product = new Product({
+    ...productInput(),
+    attributeSetId: new Types.ObjectId(),
+    attributeSetVersion: 2,
+    attributes: [
+      { key: "Color", type: "enum", enumValue: "Blue" },
+      { key: "Weight", type: "number", numberValue: 1.25 },
+      { key: "Waterproof", type: "boolean", booleanValue: false },
+      { key: "Model-name", type: "text", textValue: "Example model" },
+    ],
+  });
+  await product.validate();
+
+  assert.equal(product.attributeSetVersion, 2);
+  assert.equal(product.attributes[0].key, "color");
+  assert.equal(product.attributes[2].booleanValue, false);
+  assert.equal(product.attributes.length, 4);
+});
+
+test("Product attribute values require both set ID and version", async () => {
+  const valuesWithoutSet = new Product({
+    ...productInput(),
+    attributes: [{ key: "color", type: "enum", enumValue: "Blue" }],
+  });
+  await assert.rejects(valuesWithoutSet.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributeSetId"),
+  );
+
+  const setWithoutVersion = new Product({
+    ...productInput(),
+    attributeSetId: new Types.ObjectId(),
+  });
+  await assert.rejects(setWithoutVersion.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributeSetVersion"),
+  );
+});
+
+test("Product rejects mismatched or multiple typed attribute values", async () => {
+  const mismatchedType = new Product({
+    ...productInput(),
+    attributeSetId: new Types.ObjectId(),
+    attributeSetVersion: 1,
+    attributes: [{ key: "weight", type: "number", textValue: "heavy" }],
+  });
+  await assert.rejects(mismatchedType.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributes"),
+  );
+
+  const multipleValues = new Product({
+    ...productInput(),
+    attributeSetId: new Types.ObjectId(),
+    attributeSetVersion: 1,
+    attributes: [{ key: "color", type: "enum", enumValue: "Blue", textValue: "Blue" }],
+  });
+  await assert.rejects(multipleValues.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributes"),
+  );
+});
+
+test("Product rejects duplicate attribute keys and invalid set versions", async () => {
+  const duplicateKeys = new Product({
+    ...productInput(),
+    attributeSetId: new Types.ObjectId(),
+    attributeSetVersion: 1,
+    attributes: [
+      { key: "Color", type: "text", textValue: "Blue" },
+      { key: "color", type: "text", textValue: "Navy" },
+    ],
+  });
+  await assert.rejects(duplicateKeys.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributes"),
+  );
+
+  const fractionalVersion = new Product({
+    ...productInput(),
+    attributeSetId: new Types.ObjectId(),
+    attributeSetVersion: 1.5,
+  });
+  await assert.rejects(fractionalVersion.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "attributeSetVersion"),
+  );
+});
+
 test("Product requires category and rejects malformed slug", async () => {
   const missingCategory = new Product({ name: "Example", slug: "example" });
   await assert.rejects(missingCategory.validate(), (error: unknown) =>

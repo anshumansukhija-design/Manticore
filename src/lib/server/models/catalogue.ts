@@ -2,6 +2,53 @@ import "server-only";
 
 import { model, models, Schema } from "mongoose";
 
+const productAttributeValueSchema = new Schema(
+  {
+    key: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      match: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+      maxlength: 80,
+    },
+    type: {
+      type: String,
+      enum: ["text", "number", "boolean", "enum"],
+      required: true,
+    },
+    textValue: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      default: undefined,
+    },
+    numberValue: {
+      type: Number,
+      validate: {
+        validator: (value: number | undefined) => value === undefined || Number.isFinite(value),
+        message: "numberValue must be finite",
+      },
+      default: undefined,
+    },
+    booleanValue: {
+      type: Boolean,
+      default: undefined,
+    },
+    enumValue: {
+      type: String,
+      trim: true,
+      minlength: 1,
+      maxlength: 120,
+      default: undefined,
+    },
+  },
+  {
+    _id: false,
+    strict: "throw",
+  },
+);
+
 const productSchema = new Schema(
   {
     name: {
@@ -35,6 +82,61 @@ const productSchema = new Schema(
       ref: "Brand",
       required: false,
     },
+    attributeSetId: {
+      type: Schema.Types.ObjectId,
+      ref: "CategoryAttributeSet",
+      required: false,
+    },
+    attributeSetVersion: {
+      type: Number,
+      min: 1,
+      validate: {
+        validator: (value: number | undefined) =>
+          value === undefined || Number.isInteger(value),
+        message: "attributeSetVersion must be a positive integer",
+      },
+      default: undefined,
+    },
+    attributes: {
+      type: [productAttributeValueSchema],
+      default: [],
+      validate: {
+        validator: (
+          attributes: Array<{
+            key: string;
+            type: string;
+            textValue?: string;
+            numberValue?: number;
+            booleanValue?: boolean;
+            enumValue?: string;
+          }>,
+        ) =>
+          Array.isArray(attributes) &&
+          new Set(attributes.map((attribute) => attribute.key)).size === attributes.length &&
+          attributes.every((attribute) => {
+            const values = [
+              ["text", attribute.textValue],
+              ["number", attribute.numberValue],
+              ["boolean", attribute.booleanValue],
+              ["enum", attribute.enumValue],
+            ] as const;
+            const populated = values.filter(([, value]) => value !== undefined && value !== null);
+            return (
+              populated.length === 1 &&
+              populated[0][0] === attribute.type &&
+              (attribute.type !== "number" ||
+                (typeof attribute.numberValue === "number" &&
+                  Number.isFinite(attribute.numberValue))) &&
+              (attribute.type !== "text" ||
+                (typeof attribute.textValue === "string" && attribute.textValue.trim().length > 0)) &&
+              (attribute.type !== "enum" ||
+                (typeof attribute.enumValue === "string" && attribute.enumValue.trim().length > 0)) &&
+              (attribute.type !== "boolean" || typeof attribute.booleanValue === "boolean")
+            );
+          }),
+        message: "attributes must have unique keys and exactly one value matching each type",
+      },
+    },
     status: {
       type: String,
       enum: ["draft", "approved", "suspended"],
@@ -50,7 +152,32 @@ const productSchema = new Schema(
 
 productSchema.index({ slug: 1 }, { unique: true });
 productSchema.index({ categoryId: 1, status: 1 });
+productSchema.index({ attributeSetId: 1, attributeSetVersion: 1, status: 1 });
 productSchema.index({ status: 1, createdAt: -1 });
+
+productSchema.pre("validate", function () {
+  const product = this as unknown as {
+    attributes: unknown[];
+    attributeSetId?: unknown;
+    attributeSetVersion?: number;
+    invalidate: (path: string, message: string) => void;
+  };
+  const hasAttributeSetId = product.attributeSetId != null;
+  const hasAttributeSetVersion = product.attributeSetVersion != null;
+
+  if (hasAttributeSetId !== hasAttributeSetVersion) {
+    product.invalidate(
+      hasAttributeSetId ? "attributeSetVersion" : "attributeSetId",
+      "attribute values require both attributeSetId and attributeSetVersion",
+    );
+  }
+  if ((product.attributes?.length ?? 0) > 0 && !hasAttributeSetId) {
+    product.invalidate(
+      "attributeSetId",
+      "product attribute values must reference a CategoryAttributeSet version",
+    );
+  }
+});
 
 const variantAttributeSchema = new Schema(
   {
