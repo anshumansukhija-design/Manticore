@@ -32,7 +32,7 @@ Restored/updated:
 - Footer links limited to implemented discovery routes; future seller/help/policy capability is plain, clearly unavailable information.
 - CI install changed to reproducible npm ci with npm cache, because package-lock.json is present.
 
-Status: code committed to the focused branch; CI and browser checks pending. Do not call this branch verified or merged until checks and review complete.
+Status: code committed to the focused branch; CI install/lint/typecheck/build passed in run 46261312912. Browser/visual checks pending; PR #2 is open and not yet merged.
 
 ## Not implemented / launch blockers
 - Production database, migrations and repository/service layer.
