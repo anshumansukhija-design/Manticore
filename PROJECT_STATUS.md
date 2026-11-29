@@ -88,3 +88,11 @@ The build-start audit found no open PRs or issues. PR #1 and closed documentatio
 Repository bootstrap added `.nvmrc` (Node 24), `.env.example` (local-only values), and `compose.yaml` (local MongoDB 8.0, loopback binding, healthcheck and persistent volume). CI now reads `.nvmrc` and validates Compose configuration. Run 46275994101 passed on CI update commit `7218732d917c9a9d4f1ff4e1dd17bfe303de0d42`; later documentation-only commits were also pushed and their head CI is checked separately.
 
 MongoDB + Mongoose and Zod are accepted as initial technical defaults under ADR-004/005, following the supplied roadmap. Production database host/region/cost/backup, authentication, media/email/payment/shipping providers and market/legal activation remain owner decisions. DB-1 and DB-2 exact paths are approved in the manifest; no backend feature has yet been implemented.
+
+
+## Owner requirements update — 2026-11-29
+- Canonical target specification: docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–68.
+- Added detailed international market, consumer-protection, customs, finance-close, regional payment/address, seller warehouse/carrier/staff, customer documents/returns/consent/guest-cart, pricing/refund, payment reconciliation and migration recovery requirements.
+- Reconciled taxonomy cross-reference: Section 51 is present on current repository main.
+- Reconciled QA count: 17 gates (16 base + expanded gate 17). Historical source material's 16-gate count is not current QA policy.
+- Current app remains a synthetic demo; no Section 67 feature is implemented by this requirements update. Owner decisions and release gates remain required.
