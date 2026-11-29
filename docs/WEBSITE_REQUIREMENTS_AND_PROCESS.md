@@ -3152,3 +3152,65 @@ The following stable IDs are reserved for implementation planning; expand each i
 
 ### 68.7 Global requirement ID collision correction (2026-11-29)
 A follow-up traceability audit found that the initial Section 67 planning table reused `ADM-01/02` and `INT-01/02`, which already identify Admin Control Center modules and international readiness requirements in the earlier ledger. This violates the global uniqueness rule in 68.5. The new Section 67 IDs are corrected to `MKTADM-01/02` and `PAYINT-01/02`; existing `ADM-01…ADM-31` and `INT-01…INT-11` remain unchanged. Traceability and QA controls must use the corrected identifiers. QA-17 has one authoritative detailed traceability row; earlier Section 65–66 references are scope indexes, not duplicate ID assignments. No historical implementation evidence or feature status is changed.
+
+
+## 69. Pilot operational readiness, reliability and release control
+
+Section 69 defines the operational evidence required before a Phase 1 pilot is exposed to real customers, sellers or money. These are requirements, not proof that a service, runbook or production environment exists.
+
+### 69.1 Service ownership and environment separation
+- Every production service, scheduled job, queue, integration and critical data store has a named operational owner and backup owner, documented purpose, dependency map, escalation contact and supported hours.
+- Keep development, test/staging and production environments separate. Production data, credentials, payment profiles, webhook secrets and customer documents must not be copied into development; use synthetic or properly sanitized data.
+- Configuration is typed, validated, environment-scoped and auditable. Production secrets are stored in an approved secret manager, access is least-privilege, rotation/revocation is documented and no secret is committed, logged or exposed to client bundles.
+- Define access review, staff offboarding, emergency access, break-glass reason/expiry and audit. Emergency access is reviewed after use.
+
+### 69.2 Backup, restore and disaster recovery
+- Identify authoritative data, backup scope, frequency, encryption, retention, storage/region, access roles, deletion policy and recovery dependencies for database, object/media storage, configuration, audit and required operational records.
+- Owner and operations approve recovery point objective (RPO) and recovery time objective (RTO) for the pilot; do not invent universal values or claim them from a hosting provider's marketing.
+- Backups are protected from ordinary application/admin deletion and tested for integrity. A successful backup job is not proof of recoverability.
+- Perform a documented restore rehearsal into an isolated environment before pilot and at an owner-approved cadence. Record source backup/time, checksum or integrity result, restored version, elapsed recovery time, data-loss window, validation queries, failures and corrective actions.
+- Test consistency across database records and associated media/files, indexes, queues and external provider references. Restore must not replay live payment/refund/payout side effects; reconcile external systems before resuming jobs.
+- Define recovery order, decision authority, customer/seller communication, failover criteria and safe degraded mode. If approved RPO/RTO or restore evidence is absent, pilot launch is blocked.
+
+### 69.3 Incident response and problem management
+- Maintain incident severity definitions, detection/reporting channels, incident commander, technical/domain owners, legal/privacy/security escalation and customer/seller communication responsibilities.
+- Runbooks cover at minimum: database unavailable/corrupt, payment/provider ambiguity, webhook backlog/signature failures, duplicate financial effect, data exposure, credential compromise, malware/unsafe upload, inventory oversell, seller payout failure, carrier outage and AI/search cost or abuse spike.
+- Each runbook states detection signals, immediate containment, evidence preservation, safe disable/kill switch, recovery/reconciliation, communication, decision authority and post-incident validation.
+- Security/privacy incidents include applicable notification assessment and deadlines owned by qualified counsel/privacy lead; do not hardcode a universal statutory clock.
+- Record incident timeline, affected markets/tenants/orders, impact, actions, root cause, corrective/preventive actions, owner and due date. Conduct blameless post-incident review for material incidents and verify corrective actions.
+- Exercise at least one tabletop or controlled recovery scenario before pilot; record participants, scenario, decisions, gaps and retest.
+
+### 69.4 Observability, service objectives and alert hygiene
+- Use correlation/trace IDs across browser/API, server action, database operation, queue/job, provider request/webhook, order, ledger and support case where applicable. IDs must not contain personal or payment secrets.
+- Logs are structured, access-controlled, retention-limited and redacted. Never log passwords, OTP/PIN/CVV, full bank/card credentials, access tokens, secret webhook payloads or unmasked identity documents.
+- Monitor service availability, latency/error rate, database/queue health, background-job lag, webhook age, payment unknown-outcome queue, inventory reservation failures, reconciliation age, backup freshness and security events.
+- Each alert has severity, owner, actionable runbook, threshold rationale, test/heartbeat and suppression/escalation policy. Distinguish expected business declines from technical failures; prevent noisy alert floods.
+- Define owner-approved service-level indicators/objectives (SLI/SLO), measurement window, error budget and alert thresholds for critical pilot journeys. Targets are explicit approved decisions, not arbitrary constants.
+- Dashboards show source, timestamp/freshness, market/environment and denominator/sample size. Avoid unsupported success percentages from synthetic or incomplete data.
+
+### 69.5 Release, rollback and feature-flag safety
+- Releases identify exact commit, build artifact, environment, schema/config version, migrations, dependency changes, test results, approvers, release owner and known limitations.
+- Use staged rollout/canary or a documented equivalent for risk-bearing changes when supported. Define smoke checks, health criteria, pause/abort triggers and post-deploy observation period.
+- Feature flags are server-enforced and scoped by environment, market, seller cohort and capability as appropriate. A hidden UI alone is not a security or market gate.
+- Define kill switches for new checkout/payment method, capture/refund/payout initiation, seller listing/market lane, AI search, upload and outbound notifications. Disable new activity without losing access to in-flight transactions, refund/dispute handling or audit.
+- Database changes use expand/contract and compatible application versions; destructive rollback after writes requires forward-fix/compensating recovery. Never promise rollback that would erase valid financial or customer activity.
+- Verify release artifact and configuration, run smoke tests, check monitoring/alerts and record release outcome. Failed release requires documented containment and recovery.
+
+### 69.6 Pilot acceptance, stop conditions and exit review
+- Define a pilot charter before activation: approved market/legal entity/role, category/lane scope, seller/customer cohort, order/volume limits, operating hours, support coverage, responsible owners, start/end/review dates and customer communication.
+- Owner, product, engineering, operations, security/privacy, finance and legal/provider reviewers approve the acceptance plan appropriate to the market and capability.
+- Define measurable acceptance criteria before pilot for critical journey completion, checkout/payment ambiguity, order/stock correctness, refund/return handling, seller onboarding/fulfillment, grievance response, reconciliation, availability/latency, accessibility, security findings and support capacity. Numeric thresholds require owner approval and recorded rationale.
+- Define immediate stop/disable conditions, including unexplained financial variance, duplicate capture/refund, tenant/privacy breach, unsafe/recalled/restricted offer, inability to reconcile provider outcome, failed restore readiness, unstaffed critical queue or material security incident.
+- During pilot, review daily/owner-approved cadence: incidents, customer/seller complaints, payment/reconciliation exceptions, failed/late shipments, inventory variance, support backlog, risk/fraud, service objectives and cost.
+- Pilot exit requires evidence review, unresolved-risk disposition, corrective-action owners/dates, legal/provider/accounting sign-off, explicit go/no-go decision and approved scope for expansion. A successful demo or green CI is not pilot acceptance.
+
+### 69.7 Accessibility, performance and customer journey evidence
+- Critical pilot journeys receive keyboard-only, screen-reader, focus order, contrast, zoom/reflow, error recovery and mobile responsive review. Target WCAG 2.2 AA as the product accessibility baseline; record exceptions, impact, owner and remediation date, and obtain any required market/legal review.
+- Establish owner-approved performance budgets for key pages and server journeys using representative low/mid-range devices, network conditions and realistic data. Record method, percentile, environment and results; do not claim performance from local development alone.
+- Validate loading, empty, stale, denied, error, retry and offline/degraded states for customer, seller and admin journeys. Critical actions explain outcome and next safe step.
+- Accessibility/performance defects affecting purchase, payment, privacy, complaint or seller fulfillment block pilot unless a documented, approved exception is lawful and safe.
+
+### 69.8 Operational evidence register
+- Store runbooks, restore reports, incident exercise results, alert tests, release records, pilot metrics and sign-offs in an access-controlled evidence location with version, owner, timestamp, environment/commit and retention.
+- Link evidence to OPS-04…OPS-09, relevant QA gates, exact manifest paths and release record. Mark each requirement not implemented, implemented-unverified or verified using the status definitions in Section 63.1.
+- Evidence must be reproducible and must not include unnecessary personal data or secrets. Missing evidence means the gate is pending, not implicitly passed.
