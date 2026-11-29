@@ -5,7 +5,6 @@ import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export default async function HomePage() {
   const categoryData = await getCategoryPageData();
-  const brandCategoryCounts = new Map<string, number>();
   const brandCountsByCategory = new Map<string, Set<string>>();
   for (const listing of publishedDemoListings) {
     const brands = brandCountsByCategory.get(listing.categorySlug) ?? new Set<string>();
