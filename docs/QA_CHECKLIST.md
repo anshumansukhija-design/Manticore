@@ -90,4 +90,5 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] GitHub Actions run `46252128856` passed install, lint, typecheck and build for final UX-2 code commit `78333ca813e807f8151b9bdb121cfb19bba5820d`.
 - [ ] Owner-side browser checks of search, page links and mobile layout.
 - [ ] Individual shop profiles and real business verification remain future work.
-\n- [ ] UX-2 homepage displays all 30 synthetic category tiles; CI for expansion pending.\n
+
+- [ ] UX-2 homepage displays all 30 synthetic category tiles; CI for expansion pending.
