@@ -2,7 +2,7 @@
 
 Status: OWNER-APPROVED FOR BATCH 1A. The owner authorized the three-file storefront correction batch in conversation; subsequent batches require their own approval.
 This is the exact-path authority. Add exact paths and dependencies before generating each future file.
-No application path is approved yet. Entries marked proposed are planning only; they do not authorize code generation.
+Batch 1A's three exact application paths are approved. Entries marked proposed remain planning only and do not authorize code generation.
 
 ## Status meanings
 - proposed: suggested path/batch; not owner-approved and not authorized for code generation.
@@ -30,7 +30,7 @@ No application path is approved yet. Entries marked proposed are planning only; 
 |---|---|---|---|
 | docs/BUILD_ROADMAP_AND_PROMPTS.md | exact copy of user-provided roadmap | project-wide/source | complete; copied verbatim from supplied file |
 | docs/PROJECT_SPEC.md | product requirements | project-wide | complete |
-| docs/PROJECT_MANIFEST.md | exact path authority and batch plan | project-wide | in-progress; awaiting owner approval |
+| docs/PROJECT_MANIFEST.md | exact path authority and batch plan | project-wide | complete for Batch 1A; approved |
 | docs/MASTER_STATE.md | verified milestone and next action | project-wide | complete |
 | docs/ARCHITECTURE.md | logical architecture and request flow | project-wide | complete |
 | docs/ARCHITECTURE_DECISIONS.md | accepted/proposed decisions | project-wide | complete |
@@ -44,8 +44,8 @@ No application path is approved yet. Entries marked proposed are planning only; 
 | docs/SELF_REVIEW_PROTOCOL.md | mandatory assistant self-review loop for every task | project-wide/quality | complete; active
 | docs/RELEASE_CHECKLIST.md | pilot and release readiness | release | complete |
 
-## Stage 1 — Storefront/navigation (proposed next application batch)
-Only start after owner approves the manifest and batch plan.
+## Stage 1 — Storefront/navigation (remaining paths proposed)
+The owner approved Batch 1A only. Future batches require their exact paths and dependencies to be listed and approved.
 | Exact path | Purpose | Dependencies | Owner/module | Status |
 |---|---|---|---|
 | src/config/site.ts | centralized site metadata and nav configuration | existing foundation | config | proposed |
@@ -78,7 +78,7 @@ Future modules may include product/catalogue, shops/sellers, inventory, search, 
 ## Self-review corrections
 - The owner-provided roadmap has now been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
 - Avoid moving the working homepage/header/footer into a route group or new folders unless a later approved migration has a clear benefit; preserve existing paths by default.
-- The homepage currently contains sample products and static category counts; product cards also display sample star ratings. Do not present demo content or invented counts/ratings as live marketplace data. These UI corrections must be listed in their own exact-path batch if not included in the current approved route batch.
+- The homepage previously contained sample products, static category counts and sample star ratings. Batch 1A removes the counts and ratings and clearly discloses demo product/shop/price data.
 - Mandatory assistant self-review is defined in docs/SELF_REVIEW_PROTOCOL.md and is required after every task.
 - Navigation currently points to routes that have not been built. The user confirmed /products returns 404. Add each route only when its supporting feature and manifest batch are approved.
 - The previous batch log grouped four files into one batch despite the 1–3 file rule. Corrected history is recorded in docs/BATCH_LOG.md.
@@ -90,7 +90,7 @@ Future modules may include product/catalogue, shops/sellers, inventory, search, 
 | 1A | src/components/product-card.tsx | Remove sample star ratings that could be mistaken for genuine reviews; keep existing card layout | existing card and sample product type | storefront/product-card | approved |
 | 1A | src/app/products/page.tsx | Create /products to resolve confirmed 404; render existing sample listings with a visible demo-data notice | src/components/product-card.tsx; src/lib/sample-products.ts; existing app styles | storefront/catalogue | approved |
 
-This is a one-file batch and does not introduce a database or claim that demo listings are real. Search, shops, seller, login, cart and checkout routes remain unimplemented until their own exact paths and dependencies are added.
+This three-file batch does not introduce a database or claim that demo listings are real. Search, product-detail, shops, seller, login, cart and checkout routes remain unimplemented until their own exact paths and dependencies are added.
 
 ## Required batch protocol
 - At most 1–3 files per code batch.
