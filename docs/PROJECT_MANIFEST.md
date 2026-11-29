@@ -2,10 +2,12 @@
 
 Status: DRAFT FOR OWNER REVIEW. The owner must approve this manifest before application-code generation.
 This is the exact-path authority. Add exact paths and dependencies before generating each future file.
+No application path is approved yet. Entries marked proposed are planning only; they do not authorize code generation.
 
 ## Status meanings
-- planned: approved target path, not created.
-- in-progress: current batch.
+- proposed: suggested path/batch; not owner-approved and not authorized for code generation.
+- approved: exact path/batch approved by owner; not yet created.
+- in-progress: current approved batch.
 - complete: file exists and has been reviewed.
 - verified: relevant checks were actually run successfully.
 - blocked: dependency or owner decision is missing.
@@ -24,9 +26,9 @@ This is the exact-path authority. Add exact paths and dependencies before genera
 | .gitignore | ignored files/secrets protection | preserved |
 
 ## Stage 0 — Project control documents
-| Exact path | Purpose | Status |
-|---|---|---|
-| docs/BUILD_ROADMAP_AND_PROMPTS.md | exact copy of user-provided roadmap | complete; copied verbatim from supplied file |
+| Exact path | Purpose | Owner/module | Status |
+|---|---|---|---|
+| docs/BUILD_ROADMAP_AND_PROMPTS.md | exact copy of user-provided roadmap | project-wide/source | complete; copied verbatim from supplied file |
 | docs/PROJECT_SPEC.md | product requirements | project-wide | complete |
 | docs/PROJECT_MANIFEST.md | exact path authority and batch plan | project-wide | in-progress; awaiting owner approval |
 | docs/MASTER_STATE.md | verified milestone and next action | project-wide | complete |
@@ -45,27 +47,27 @@ This is the exact-path authority. Add exact paths and dependencies before genera
 Only start after owner approves the manifest and batch plan.
 | Exact path | Purpose | Dependencies | Owner/module | Status |
 |---|---|---|---|
-| src/config/site.ts | centralized site metadata and nav configuration | existing foundation | config | planned |
-| src/components/ui/button.tsx | accessible reusable button primitive | existing styles/conventions | ui | planned |
-| src/app/not-found.tsx | friendly global not-found page | app foundation | app/error-handling | planned |
-| src/app/(storefront)/page.tsx | migrate homepage into route group | current src/app/page.tsx; migration must preserve homepage | storefront/home | planned; migration not recommended unless justified |
-| src/components/layout/site-header.tsx | standardize/move current header | existing header; safe migration | layout/header | planned; migration not recommended unless justified |
-| src/components/layout/site-footer.tsx | standardize/move current footer | existing footer; safe migration | layout/footer | planned; migration not recommended unless justified |
-| src/app/(storefront)/search/page.tsx | search UI shell | search requirements | storefront/search | planned |
-| src/app/(storefront)/products/[slug]/page.tsx | product detail UI shell | product data contract | storefront/product-detail | planned |
-| src/app/(storefront)/shops/[slug]/page.tsx | shop storefront UI shell | shop data contract | storefront/shop | planned |
-| src/app/(storefront)/categories/[slug]/page.tsx | category browse UI shell | category data contract | storefront/category | planned |
+| src/config/site.ts | centralized site metadata and nav configuration | existing foundation | config | proposed |
+| src/components/ui/button.tsx | accessible reusable button primitive | existing styles/conventions | ui | proposed |
+| src/app/not-found.tsx | friendly global not-found page | app foundation | app/error-handling | proposed |
+| src/app/(storefront)/page.tsx | migrate homepage into route group | current src/app/page.tsx; migration must preserve homepage | storefront/home | proposed; migration not recommended unless justified |
+| src/components/layout/site-header.tsx | standardize/move current header | existing header; safe migration | layout/header | proposed; migration not recommended unless justified |
+| src/components/layout/site-footer.tsx | standardize/move current footer | existing footer; safe migration | layout/footer | proposed; migration not recommended unless justified |
+| src/app/(storefront)/search/page.tsx | search UI shell | search requirements | storefront/search | proposed |
+| src/app/(storefront)/products/[slug]/page.tsx | product detail UI shell | product data contract | storefront/product-detail | proposed |
+| src/app/(storefront)/shops/[slug]/page.tsx | shop storefront UI shell | shop data contract | storefront/shop | proposed |
+| src/app/(storefront)/categories/[slug]/page.tsx | category browse UI shell | category data contract | storefront/category | proposed |
 
 ## Stage 2 — Database/server foundation (proposed)
 | Exact path | Purpose | Dependencies | Owner/module | Status |
 |---|---|---|---|
-| .env.example | variable names only, no secrets | provider decisions | configuration/security | planned |
+| .env.example | variable names only, no secrets | provider decisions | configuration/security | proposed |
 | src/server/database/connection.ts | managed DB connection | owner approval of MongoDB Atlas/Mongoose | database | blocked pending decision |
-| src/server/database/indexes.ts | database indexes | approved data model | database | planned |
-| src/server/errors/app-error.ts | typed app errors | architecture | server/errors | planned |
-| src/server/logging/logger.ts | structured server logging | logging choice | server/logging | planned |
-| src/server/validation/parse.ts | Zod parsing helper | Zod dependency approval | server/validation | planned |
-| tests/integration/database-smoke.test.ts | connection smoke test | DB and test framework | tests/integration | planned |
+| src/server/database/indexes.ts | database indexes | approved data model | database | proposed |
+| src/server/errors/app-error.ts | typed app errors | architecture | server/errors | proposed |
+| src/server/logging/logger.ts | structured server logging | logging choice | server/logging | proposed |
+| src/server/validation/parse.ts | Zod parsing helper | Zod dependency approval | server/validation | proposed |
+| tests/integration/database-smoke.test.ts | connection smoke test | DB and test framework | tests/integration | proposed |
 
 ## Unplanned future modules — not approved file paths
 The previous draft listed broad folder families and brace patterns. Those are not exact file paths and therefore do not satisfy the roadmap's manifest rule. They are removed as file-level authorization.
