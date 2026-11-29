@@ -241,3 +241,9 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] DDU is not presented as a current Incoterms 2020 rule; legacy contract use is reviewed and explicit. DAP/DDP payer/import-clearance differences are disclosed accurately; unsupported DDP lanes are disabled.
 - [ ] Checkout tests cover reservation/payment/order partial failures, lost capture response, unknown provider outcome, duplicate/out-of-order webhooks, cancellation/capture race, safe retry and reconciliation recovery.
 - [ ] Legitimate refund remains possible under provider rules after seller settlement; capture, provider settlement, seller payout and refund are separate states, with ledger-managed recovery and no direct balance mutation.
+
+
+## Section 48.17 governance acceptance
+- [ ] Section 48 implementation is traceable to the canonical requirements, approved phase/market, owner, exact manifest paths and recorded decisions.
+- [ ] Feature status is evidence-based; documentation-only edits or a passing PR check are not reported as implemented/production-ready.
+- [ ] Acceptance covers relevant authorization, state transitions, idempotency/replay, audit, security/privacy, accessibility, failure/recovery and user-visible status.
