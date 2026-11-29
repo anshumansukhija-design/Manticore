@@ -196,3 +196,17 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [ ] Restricted-goods/sanctions decisions use approved sources and human review for ambiguous matches; AI output cannot authorize eligibility.
 - [ ] Account recovery/session revocation/step-up, privacy request workflow, security incident/vulnerability response and applicable notification assessment have assigned owners and tested runbooks.
 - [ ] Recall/unsafe-product workflow can pause offers and identify affected purchasers from authoritative order/lot records.
+
+
+## Section 67 international security controls — acceptance requirements
+- [ ] Market/lane screening uses approved authoritative sources, records source/version/time, reviewer, evidence, appeal and refresh; AI classification is not a decision source.
+- [ ] Support access is ticket-bound, reason-coded, masked/read-only and least-privilege; view-as disabled by default. Approved elevation has step-up, scope, expiry, banner and immutable audit.
+- [ ] No password, full card, bank credential or unmasked sensitive document exposure in support/admin UI, logs, exports or browser bundles.
+- [ ] WAF/bot and actor/risk-aware rate limits cover credential stuffing, login, checkout, coupon enumeration, wallet funding/transfer, search/token costs, APIs/webhooks and scraping; allowlist exceptions are documented.
+- [ ] Account-existence responses avoid enumeration; progressive challenge/lockout and abuse monitoring are tested.
+- [ ] AI search has request/token/cost budget, timeout, schema/allowlist validation, prompt-injection tests, abuse detection and deterministic fallback.
+- [ ] Buyer/seller message threads and attachments enforce tenant isolation, scanning/type/size controls, private access, reporting/moderation and retention.
+- [ ] Consent purposes/vendors/channels are recorded; analytics/ads require applicable affirmative consent and respect suppression.
+- [ ] IP claims, counterfeit/brand rights, counter-notice/appeal, repeat-infringer and recall/lot workflows protect evidence and affected parties.
+- [ ] Payment unknown-outcome handling reconciles provider references before retry; idempotency and audit prevent duplicate capture/refund/payout.
+- [ ] Migration/backfill uses least privilege, protected backups, sanitized staging, checkpoints and documented forward recovery.
