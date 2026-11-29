@@ -56,3 +56,16 @@ The owner specifically requires repository documents to act as durable project m
 
 ## Repository reconciliation note
 - The category PR is marked merged in GitHub, but its code is not present in the current main branch tree. This was discovered by checking the recursive current-main Git tree and fetching the current header. The source-of-truth status above is updated to reflect this mismatch.
+
+
+## Owner-provided documents incorporated — 2026-11-29
+
+New required reading: `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md`. It consolidates the owner-provided roadmap Markdown, complete 18-page technical playbook PDF, pasted international marketplace/Admin Control Center requirements, and the category-navigation screenshot.
+
+The following documentation was updated with relevant additions and cross-links: PROJECT_SPEC, ARCHITECTURE, ARCHITECTURE_DECISIONS, DATA_MODEL, API_CONTRACTS, DEPENDENCY_MAP, QA_CHECKLIST, SECURITY_CHECKLIST, RELEASE_CHECKLIST, BUILD_ROADMAP_AND_PROMPTS and PROJECT_MANIFEST.
+
+Key additional requirements: target route and feature boundaries; strict UI/server/module import rules; dynamically managed category hierarchy and category-specific attributes; separate Seller/Shop/Brand/BusinessProfile concepts; full homepage/theme/menu administration; 31 Admin Control Center modules; official, consent-aware integrations; sponsored ad labels and billing controls; finance/payment/idempotency; market activation gates; 16 mandatory QA/security gates; and category page visual acceptance based on the uploaded screenshot.
+
+The uploaded PDF and Markdown differ in stage numbering/order. Do not silently reconcile by changing existing completed stages; use current manifest and dependency order. These documents define target requirements only and do not change implementation status.
+
+Documentation update only. No application code was changed and no app tests/build/browser verification were run for this documentation batch.
