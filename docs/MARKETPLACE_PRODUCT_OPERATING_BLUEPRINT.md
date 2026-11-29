@@ -562,3 +562,7 @@ Also inspect relevant source files, routes, tests, current Git branch and CI evi
 ## 26. Requirements traceability and readiness status
 
 The detailed owner acceptance requirements are indexed in `docs/REQUIREMENTS_TRACEABILITY.md`, with Section 46 as the source checklist. This ledger is for implementation planning and evidence; it does not change the product blueprint or indicate that Admin, Seller, Customer wallet, integrations, advertising or international market operations are live. Use the live manifest, dependency map and current code to select staged implementation slices.
+
+
+## Section 47 additions to the operating blueprint
+Operating policy must cover customs/landed-cost mode and importer responsibility per lane, HS/origin and customs document evidence, cross-border return hubs/origin/returnless policy, regional payment capability/mandates, country-specific address/tax-ID validation, financial period close and reconciliation exceptions, IP/brand/recall response, scoped support inspection/elevation, WAF/bot/abuse controls, seller warehouse allocation/carrier labels/manifests/RTO/statutory docs/staff roles, customer invoices/warranty docs/address continuity/returns/disputes/notification preferences, and conditional fleet dispatch/POD/trusted tracking. These are requirements; Phase 1 vs Phase 2 gates and unresolved decisions are defined in Section 47.
