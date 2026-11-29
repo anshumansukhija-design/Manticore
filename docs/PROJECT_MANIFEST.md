@@ -546,3 +546,14 @@ Implement a small Phase 0 shell baseline before expanding storefront functionali
 | `src/app/globals.css` | Provide global visible focus indicators, skip-link presentation, and ≥44px mobile quick-nav targets | Keyboard focus is visible for links/buttons/form controls; skip link becomes visible on focus; mobile bottom-nav controls meet 44px target; reduced-motion behavior retained | approved |
 
 Batch limit: three application files. No new routes, dependencies, service domains or feature claims. Full responsive, keyboard, contrast and screen-reader audits remain separate acceptance work.
+
+
+## A11Y-SHELL-1 — storefront shell accessibility foundation
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/layout.tsx` | Add keyboard skip link and stable main-content focus target without creating nested `<main>` landmarks | Skip link precedes header; target is focusable; shared shell intact | in-progress |
+| `src/app/page.tsx` | Wrap homepage sections in a semantic main landmark | One homepage main landmark; section IDs/content retained | in-progress |
+| `src/app/globals.css` | Global focus visibility, skip-link presentation, ≥44px mobile quick-nav targets, and responsive header sizing | Keyboard focus visible; skip link visible on focus; touch targets ≥44px; header adjusted for tablet and 320px widths; reduced-motion retained | in-progress |
+
+Batch limit: three application files. No new routes, dependencies or feature claims. Full responsive, keyboard, contrast and screen-reader audits remain outstanding.
