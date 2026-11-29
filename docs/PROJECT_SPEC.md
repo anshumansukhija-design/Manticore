@@ -82,3 +82,7 @@ Key requirements added:
 - The screenshot's category navigation is a visual requirement: selected left rail, image-led subcategory grid, responsive and accessible behavior. It is a reference, not permission to copy third-party assets.
 
 These are target requirements; current implementation status remains in `MASTER_STATE.md` and must not be inferred from this specification.
+
+## Detailed acceptance and status index
+
+Use `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 41–46 for the detailed owner requirements and `docs/REQUIREMENTS_TRACEABILITY.md` for domain IDs, dependencies and acceptance evidence. This index distinguishes target scope from current implementation. Do not describe a feature as implemented or launch-ready without repository code and recorded acceptance evidence.
