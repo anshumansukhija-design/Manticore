@@ -186,3 +186,9 @@ The owner supplement is required reading before planning any future Manticore im
 ## Lifecycle actor matrix registered — 2026-11-29
 
 Section 42 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` defines baseline order, cancellation, fulfillment, delivery, return/refund and payout transitions with permitted actors and invariant checks. It is a target contract; no app implementation is authorized by this documentation update.
+
+
+## Wallet feature requirements registered — 2026-11-29
+
+Owner explicitly requested a wallet feature for Manticore. The wallet is now included in the target product requirements and supporting domain/API/security/QA documents. Customer wallet, seller earnings/payout wallet, promotional-credit separation, ledger, wallet checkout/refunds, finance reconciliation and admin controls are planned. This is documentation scope only; no wallet code path or dependency is authorized by this entry. Exact implementation paths must be proposed and approved in a later manifest batch, after legal/provider/accounting decisions and ledger contracts.
+
