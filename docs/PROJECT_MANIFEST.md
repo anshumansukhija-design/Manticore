@@ -380,3 +380,11 @@ This batch authorizes only a server-side category schema and isolated schema-val
 | `docs/BATCH_LOG.md` | Record implementation, self-review and observed checks for DB-3A | Actual code/test/CI evidence | Only verified results recorded | approved |
 
 Acceptance is limited to model-level validation and static checks. CAT-01 cycle/resource safeguards and CAT-02 recursive attributes, eligibility, seller forms, filters, SEO and sitemap remain blocked for later service/API batches with their own exact-path approval and acceptance tests.
+
+
+## CI-DB-3A — execute isolated category model tests in CI (2026-11-29)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `.github/workflows/ci.yml` | Run the isolated `test:models` command during CI before type-check/build | CI executes category schema tests without a local `.env` or MongoDB service; failures block the workflow | approved |
+
+This CI change verifies only the category schema's model-level tests. It does not verify database persistence, recursive category service behavior, migrations, public routes or production taxonomy readiness.
