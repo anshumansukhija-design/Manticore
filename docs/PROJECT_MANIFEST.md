@@ -664,3 +664,9 @@ Batch limit: two code/config files. No new test framework or dependency.
 - An earlier CI run failed in the new service test because the slug regex was over-escaped. The pattern was corrected to an explicit digit class in commit 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450.
 - Current final-code CI run 46299206198 is in progress. Do not mark these paths verified until it completes successfully.
 - Owner-side browser/profile visual, responsive, keyboard and screen-reader checks remain pending.
+
+
+### SHOP-DISCOVERY-5 verification update — 2026-11-30
+- Shop-profile service and tests passed CI run 46299108554 on commit 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450.
+- The subsequent product-detail linking commit failed lint in run 46299206198 due to a JSX quote typo in the existing price paragraph. Fixed in application commit 94eb12dc22a77d80d36197d9b0d618217acc070a.
+- CI run 46299358107 for the corrected application head is in progress. Do not mark SHOP-DISCOVERY-5/5A verified until that run succeeds.
