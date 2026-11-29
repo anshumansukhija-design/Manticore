@@ -570,3 +570,7 @@ Operating policy must cover customs/landed-cost mode and importer responsibility
 
 ## Section 47 additions to the operating blueprint
 Operating policy must cover customs/landed-cost mode and importer responsibility per lane, HS/origin and customs document evidence, cross-border return hubs/origin/returnless policy, regional payment capability/mandates, country-specific address/tax-ID validation, financial period close and reconciliation exceptions, IP/brand/recall response, scoped support inspection/elevation, WAF/bot/abuse controls, seller warehouse allocation/carrier labels/manifests/RTO/statutory docs/staff roles, customer invoices/warranty docs/address continuity/returns/disputes/notification preferences, and conditional fleet dispatch/POD/trusted tracking. These are requirements; Phase 1 vs Phase 2 gates and unresolved decisions are defined in Section 47.
+
+
+## Section 47.11 operating policy additions
+Define market/lane export and sanctions screening; product safety certification, lot/batch recall and seller liability/insurance; marketplace seller/platform/paid-placement/total-price/consumer-rights disclosures; chargeback representment evidence and deadlines; and seller statutory reporting. Policies and evidence must be jurisdiction-scoped, source-versioned and legally reviewed; AI is never authoritative for sanctions, safety or legal classification.
