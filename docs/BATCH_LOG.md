@@ -426,3 +426,10 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Commits: manifest `b7d396d7e3afe397af7dd70f857bd6168a7737c2`; package script `30766e8ac2303ee31a4e400a2260444dab29cd6c`; initial model `167289903dddb93cd02b5b5c4e5a2332222691ac`; test `e467bffb8d81786886dce5422e0f4405f34a9eaa`; CI authorization `862e82e64227920a6fbd5cb94564261bc89a242c`; workflow `8b07c28b7b86d117653e2b8f2b96846475a9776b`; corrected model `4bde889fcf69da406d9410367357a35657b7125e`; async test update `72cb733d104e8cccdc1f7b2301294576b3f4806a3`.
 - CI self-review: early runs `46291181183`, `46291184794`, and `46291224713` failed TypeScript due to the initial validator typing. This was not hidden; model was corrected. Run `46291249664` passed all workflow steps for corrected model, with synchronous-test deprecation warnings. Test code was then updated to async validation; run `46291305569` for commit `72cb733` was pending when this log was written.
 - Traceability updated to state CAT-01 partial foundation and CAT-02 not implemented. No DB runtime, migrations, recursive service, route/browser, security, or production acceptance is claimed.
+
+
+## DB-3A closure — 2026-11-29
+- Final async category model test commit `72cb733d104e8cccdc1f7b2301294576b3f4806a3` passed CI run `46291305569`: install, lint, 5 isolated model tests, type-check and production build all successful.
+- Self-review: earlier validator typing failures were fixed; deprecated synchronous Mongoose test validation was replaced with async validation. Category is inactive by default. Direct self-parent validation is present; indirect cycles and resource/depth safeguards are not.
+- Manifest commit `88c66b53a875710b2ce74090d904f4cb42f09274` marks the exact DB-3A paths complete and CI-DB-3A verified. Traceability records CAT-01 as partial and CAT-02 as not implemented.
+- No database connection was used by model tests; no schema was persisted, migration created, route switched, or production capability activated. CI for the documentation-only closure commit remains subject to its own latest-head status check.
