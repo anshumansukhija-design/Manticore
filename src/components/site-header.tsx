@@ -187,8 +187,10 @@ export function SiteHeader({
                 {suggestions.some((item) => item.isSynthetic) && <span className="search-suggestions-demo">Demo data</span>}
               </div>
               {suggestionStatus === "loading" && (
-                <p className="search-suggestion-status" role="status" aria-live="polite">Finding matching suggestions…</p>
-                <div className="search-suggestion-skeleton" aria-hidden="true"><span /><span /><span /></div>
+                <>
+                  <p className="search-suggestion-status" role="status" aria-live="polite">Finding matching suggestions…</p>
+                  <div className="search-suggestion-skeleton" aria-hidden="true"><span /><span /><span /></div>
+                </>
               )}
               {suggestionStatus === "empty" && (
                 <p className="search-suggestion-status" role="status" aria-live="polite">No suggestions. Press Enter to search the catalogue.</p>
