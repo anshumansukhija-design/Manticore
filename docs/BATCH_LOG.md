@@ -102,3 +102,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - GitHub Actions run `46252128856` passed install, lint, typecheck and production build for final code commit `78333ca813e807f8151b9bdb121cfb19bba5820d`. Owner-side browser tests remain pending.
 
 - Follow-up self-review expanded the homepage category grid from a curated 12 to all 30 synthetic categories to better match the owner's explicit requirement that categories be prominently visible. Code commit `6539beb8e7a0457a8dd18a856c032790f46945b8`; GitHub Actions run `46252224262` passed install, lint, typecheck and production build.
+
+
+## UX-3 — Category browser inspired by owner reference — 2026-11-29
+- Owner requested a category page matching the supplied reference: category navigation on the left and a product-type tile grid on the right.
+- Added `src/app/categories/page.tsx` using the existing 30 synthetic categories and 12 existing item templates per category. URL selection is validated; item links apply both category and `q` filters on `/products`.
+- Updated `src/components/site-header.tsx` so Categories opens `/categories`.
+- Appended responsive styles to `src/app/globals.css`: sticky desktop sidebar, active state, 3/4-column grid, horizontal mobile category picker, 2-column mobile tiles, hover and keyboard focus feedback.
+- Exact code paths were approved in `docs/PROJECT_MANIFEST.md` before implementation. Code batch contains three app files only; no dependency added.
+- Self-review: verified category selection fallback and slug validation in source; every tile uses an existing `category.items` entry; links are URL-encoded; no image asset, rating, stock or live offer was invented; responsive and keyboard-focus styles are present. CI, local lint/typecheck/build and browser screenshots have not yet been observed for this branch; do not mark verified until evidence is available.
