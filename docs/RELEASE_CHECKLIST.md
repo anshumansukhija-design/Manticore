@@ -89,3 +89,9 @@ Before pilot/production:
 - [ ] Support masking/scoping, abuse quotas and AI circuit-breaker/fallback are verified.
 - [ ] Migration forward and rollback/forward-recovery plans are rehearsed on representative staging data; backup/restore and abort authority recorded.
 - [ ] Unsupported Section 48 paths are disabled or constrained; no UI/API presents unimplemented workflows as available.
+
+
+## Section 48 review refinement release gates
+- [ ] Market/lane delivery rule and named place are approved; landed-cost responsibility and quote expiry/re-acceptance are tested, and unsupported DDP/legacy DDU handling is blocked or legally approved.
+- [ ] Provider-aware checkout partial-failure and unknown-outcome reconciliation drills pass before live payment; payment capture is not conflated with settlement or seller payout.
+- [ ] Refund-after-payout workflow is ledger-controlled, provider-compliant and reconciled before enabling the affected payment/seller lane.
