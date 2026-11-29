@@ -1,0 +1,97 @@
+import Link from "next/link";
+import { demoShops, publishedDemoListings } from "@/lib/sample-products";
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+function firstValue(params: SearchParams, key: string): string {
+  const value = params[key];
+  return typeof value === "string" ? value : Array.isArray(value) ? value[0] ?? "" : "";
+}
+
+function pageHref(query: string, page: number): string {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (page > 1) params.set("page", String(page));
+  const value = params.toString();
+  return value ? "/shops?" + value : "/shops";
+}
+
+export default async function ShopsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<SearchParams>;
+}) {
+  const params = (await searchParams) ?? {};
+  const query = firstValue(params, "q").trim().slice(0, 100);
+  const parsedPage = Number(firstValue(params, "page"));
+  const requestedPage = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const normalizedQuery = query.toLowerCase();
+  const filteredShops = demoShops.filter((shop) => {
+    const searchable = (shop.name + " " + shop.sellerName + " " + shop.slug).toLowerCase();
+    return !normalizedQuery || searchable.includes(normalizedQuery);
+  });
+  const pageSize = 15;
+  const pageCount = Math.max(1, Math.ceil(filteredShops.length / pageSize));
+  const currentPage = Math.min(requestedPage, pageCount);
+  const visibleShops = filteredShops.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  return (
+    <section className="section container shop-directory-page">
+      <div className="section-heading">
+        <div>
+          <span className="section-kicker">SHOP DIRECTORY</span>
+          <h1>Explore all demo shops</h1>
+          <p className="section-description">Search every synthetic shop in the current test catalogue. These are fictional storefronts, not verified businesses.</p>
+        </div>
+        <span className="demo-status">{demoShops.length} FICTIONAL SHOPS</span>
+      </div>
+
+      <form className="directory-search" action="/shops" role="search">
+        <label htmlFor="shop-directory-query">Search shop or seller</label>
+        <div>
+          <input id="shop-directory-query" name="q" defaultValue={query} placeholder="Try Test Shop 12 or Synthetic Seller 03" />
+          <button type="submit">Search shops</button>
+        </div>
+      </form>
+
+      <p className="directory-results" aria-live="polite">
+        {filteredShops.length} shops found{query ? " for “" + query + "”" : ""} · Page {currentPage} of {pageCount}
+      </p>
+
+      {visibleShops.length > 0 ? (
+        <div className="shop-grid shop-directory-grid">
+          {visibleShops.map((shop, index) => {
+            const listingCount = publishedDemoListings.filter((listing) => listing.shopSlug === shop.slug).length;
+            return (
+              <Link className="shop-tile" href={"/products?shop=" + shop.slug} key={shop.id}>
+                <span className={"shop-avatar shop-avatar-" + (index % 6)} aria-hidden="true">{shop.name.slice(-2)}</span>
+                <span className="shop-tile-copy">
+                  <strong>{shop.name}</strong>
+                  <small>{shop.sellerName}</small>
+                  <small>{listingCount} synthetic listings · Browse products</small>
+                </span>
+                <span className="shop-tile-arrow" aria-hidden="true">↗</span>
+              </Link>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="empty-state">
+          <h2>No demo shops matched</h2>
+          <p>Try a different shop or seller name.</p>
+          <Link className="text-link" href="/shops">Clear search <span>→</span></Link>
+        </div>
+      )}
+
+      {pageCount > 1 && (
+        <nav className="directory-pagination" aria-label="Shop directory pages">
+          {currentPage > 1 && <Link href={pageHref(query, currentPage - 1)}>← Previous</Link>}
+          <span>Page {currentPage} / {pageCount}</span>
+          {currentPage < pageCount && <Link href={pageHref(query, currentPage + 1)}>Next →</Link>}
+        </nav>
+      )}
+
+      <p className="catalogue-note">Shop cards currently open their synthetic product listings. Dedicated shop profile pages, seller verification and business profiles are not live yet.</p>
+    </section>
+  );
+}
