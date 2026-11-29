@@ -234,3 +234,10 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Credential/OTP, coupon/checkout, scraping and AI exhaustion controls are tested with legitimate-user recovery and deterministic fallback.
 - [ ] Every migration has forward and rollback/forward-recovery plan, staging rehearsal, backup/restore evidence, compatibility checks and abort criteria.
 - [ ] Acceptance covers duplicate/replay, stale/conflict, unauthorized actor, partial failure and recovery for applicable workflows.
+
+
+## Section 48 review refinement acceptance gates
+- [ ] Cross-border quote snapshots exact delivery rule/version/named place, importer-of-record and payer responsibilities, itemized included/excluded charges, currency/FX source and timestamp, quote expiry and estimate/firm status; expired/changed quote requires customer re-acceptance.
+- [ ] DDU is not presented as a current Incoterms 2020 rule; legacy contract use is reviewed and explicit. DAP/DDP payer/import-clearance differences are disclosed accurately; unsupported DDP lanes are disabled.
+- [ ] Checkout tests cover reservation/payment/order partial failures, lost capture response, unknown provider outcome, duplicate/out-of-order webhooks, cancellation/capture race, safe retry and reconciliation recovery.
+- [ ] Legitimate refund remains possible under provider rules after seller settlement; capture, provider settlement, seller payout and refund are separate states, with ledger-managed recovery and no direct balance mutation.
