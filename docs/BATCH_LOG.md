@@ -254,3 +254,10 @@ The earlier one-file proposal was superseded when the owner authorized the three
 
 ## Post-merge documentation reconciliation — 2026-11-29
 After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PROJECT_MANIFEST.md, docs/REQUIREMENTS_TRACEABILITY.md and docs/QA_CHECKLIST.md to remove stale “PR open/main unchanged/category absent” status. Main now contains /categories and the truthful footer/CI changes. CI evidence remains run 46261452354. Browser/visual review is the only outstanding check for this UI slice; production requirements remain unimplemented.
+
+
+## Section 47 requirements reconciliation — 2026-11-29
+- Added owner-provided gaps to WEBSITE_REQUIREMENTS_AND_PROCESS.md Section 47: international customs/Incoterm/DDP vs recipient-paid charges and reverse logistics; local payment rails/mandates and country address/tax-ID schemas; finance period close/lock and reconciliation exceptions; IP/brand/counterfeit/recall; scoped support access; WAF/rate/bot/AI abuse; seller multi-location, carrier label/manifest/RTO, tax documents and staff roles; customer invoices/warranty docs/address continuity/returns/disputes/notification preferences; conditional fleet/dispatch/POD/RTO/tracking; explicit Phase 1 vs Phase 2 vs enterprise target; owner open decisions.
+- Synchronized manifest, master state, dependency map, QA, release checklist, roadmap, traceability, project spec, architecture decisions, product operating blueprint, self-review, API contracts, data model and security checklist.
+- Documentation-only update. No app source, schema migration, dependency, credential, provider or live feature changed. Requirements are not implementation evidence; open decisions must be resolved before dependent coding.
+- Review distinction: DDP vs DDU/DAP terminology is clarified; selected Incoterm/version and responsibility per lane remain owner/legal decisions. Returnless thresholds, payment rails, support elevation and fleet operations are not assumed enabled.
