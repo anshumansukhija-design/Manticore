@@ -328,3 +328,21 @@ Each gate is independently tracked. All gates below remain **not executed for pr
 | QA-17 | Expanded marketplace integrity: grievance/privacy deadlines; notice/report/appeal; messaging/attachment isolation; consent; disclosures/price evidence; ranking/sponsored transparency; dark-pattern review; seller scorecard fairness/minimum sample/appeal; market regulatory acceptance | Not executed / not implemented |
 
 Identifier namespace correction: Section 67 market/admin controls are `MKTADM-01/02`, and regional payment/provider controls are `PAYINT-01/02`. Do not reuse existing `ADM-01…ADM-31` or `INT-01…INT-11` identifiers. Gate 17 is composite only in scope; its subtopics require separate evidence artifacts.
+
+## Section 69 operational readiness acceptance — pending evidence
+
+These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate count. Every item remains pending until the evidence is recorded against the release/pilot commit.
+
+- [ ] Service owners/backup owners, dependencies, environment separation, secret lifecycle and emergency access review are documented and verified.
+- [ ] Owner-approved RPO/RTO exist; backup scope/retention/access are reviewed; isolated restore rehearsal validates database plus media/config dependencies and records recovery time/data-loss window.
+- [ ] Restore/recovery does not trigger duplicate external payment, refund, payout or notification side effects; external state is reconciled before jobs resume.
+- [ ] Incident severity, commander, privacy/security/legal escalation, communication and runbooks exist for critical financial, data, inventory, provider and safety failures.
+- [ ] Tabletop or controlled recovery exercise completed; gaps have owners/due dates and retest evidence.
+- [ ] Correlation IDs connect critical journeys without secrets; logs are redacted; dashboard freshness, queue age, payment ambiguity, reconciliation and backup alerts are tested and actionable.
+- [ ] Owner-approved SLI/SLO, measurement windows, alert thresholds and error-budget/stop criteria are recorded; no arbitrary target is treated as approved.
+- [ ] Release record identifies commit/artifact/config/migration, approvers, smoke tests, rollout observation, abort triggers and forward recovery.
+- [ ] Feature gates are server-enforced and Phase 2/live capabilities cannot be activated by UI-only hiding.
+- [ ] Pilot charter, cohort/scope/operating coverage, acceptance metrics, immediate stop conditions, review cadence and go/no-go approvers are signed.
+- [ ] Critical customer/seller/admin journeys receive keyboard, screen-reader, contrast, zoom/reflow, mobile and error-state review; WCAG 2.2 AA target exceptions are documented and approved.
+- [ ] Performance budgets are owner-approved and tested under representative data/device/network conditions; evidence includes method and percentile.
+- [ ] OPS-04…OPS-09 evidence links, release record and unresolved risk disposition are present. Green CI alone does not satisfy operational readiness.
