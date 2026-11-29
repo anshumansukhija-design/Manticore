@@ -416,3 +416,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] GitHub Actions run [46316237438](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316237438) passed on exact main head `0b7d4ca41270898094310adadc9a297400cc0007`: install, lint, model tests, MongoDB integration, type-check and production build.
 - [ ] Owner browser acceptance: desktop/footer menu, mobile drawer and fixed bottom navigation, disabled Coming soon entries, Market/Offers conditional behavior, responsive layout, touch targets, keyboard focus and screen-reader announcements.
 - Automated CI does not activate cart/account/market flows or provide seller/admin authorization.
+
+
+## DEMO-WISHLIST-HEADER-COUNT-1 — final CI verification (2026-11-30)
+- Implementation is on exact code head `303e2c865b44f9855975f5d2eafa20d21eecf253`; the six commits from `99e344c9dbf964ba15f8ac544b6a878d900a57c8` touched only the three manifest-approved paths: `src/lib/demo-wishlist.ts`, `src/components/demo-wishlist.tsx`, and `src/components/site-header.tsx`.
+- GitHub Actions run [46316898514](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316898514) passed on exact head `303e2c865b44f9855975f5d2eafa20d21eecf253`: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Header count uses validated browser-local wishlist snapshots; same-tab custom event and cross-tab storage event update the count. Invalid event payloads fall back to storage; homepage anchor scrolls after hydration. No fake cart count or account sync.
+- Static self-review completed. Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
