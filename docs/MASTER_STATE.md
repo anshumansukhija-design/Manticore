@@ -156,3 +156,8 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Traceability now contains individual QA-01 through QA-17 rows with gate-specific acceptance evidence. QA-17's composite topics require separate evidence artifacts.
 - This is a documentation/control correction only. No app source, schema, migration, provider or live-market feature changed. Production gates remain not executed/not implemented; no new app CI or security/market acceptance is claimed.
 - Manifest batch DOC-INTL-TRACE-2 approves the exact documentation paths for this correction. Latest commit in this batch: `12e16bf6ce527b3d523c368013be34b0eecb6acd`.
+
+
+## QA-17 traceability uniqueness correction — 2026-11-29
+- A second self-audit found QA-17 had been listed both in the Section 65–66 scope summary and in the detailed 17-gate register. The summary is now explicitly a scope index; the detailed QA-17 row is authoritative.
+- The initial collision audit now covers both the market/admin and payment/provider ID namespaces and duplicate QA gate rows. No app implementation or test status changed.
