@@ -598,3 +598,9 @@ NAV-2 category-chip self-review correction: root category chips initially linked
 
 ### SHOP-DISCOVERY-5 final verification
 GitHub Actions run 46299358107 passed on code commit 94eb12dc22a77d80d36197d9b0d618217acc070a. Confirmed green steps: install, lint, server model tests (including shop-profile tests), MongoDB integration, typecheck and production build. Manifest code paths are marked CI-verified. This is not a browser or accessibility sign-off; owner-side visual/responsive, keyboard and screen-reader review remains outstanding.
+
+
+### SHOP-DISCOVERY-5B — touch target self-review
+- Self-review identified shop-profile breadcrumbs, category/brand chips and some links under 44px. Added `min-h-11` (44px) to these interactive targets, including listing links and pagination.
+- Changed only the already-authorized `src/app/shops/[slug]/page.tsx`; commit 96618bbd2e8745a2e67f3fb687f86a33e91f31ae.
+- CI run 46299607305 is pending. Previous profile CI run 46299358107 passed before this refinement; do not treat the latest page commit as verified until its run passes.
