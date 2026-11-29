@@ -150,7 +150,7 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "FTR-SHOP-001", surface: "footer-shop", order: 1, label: "All Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
   { id: "FTR-SHOP-002", surface: "footer-shop", order: 2, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "FTR-SHOP-003", surface: "footer-shop", order: 3, label: "Brands", type: "internal", destination: "/#brands", visibility: anyUser, enabled: true, implemented: true },
-  { id: "FTR-SHOP-004", surface: "footer-shop", order: 4, label: "Offers", type: "internal", destination: "/offers", visibility: { ...anyUser, conditions: ["offers.active"] }, enabled: true, implemented: true },
+  { id: "FTR-SHOP-004", surface: "footer-shop", order: 4, label: "Offers", type: "internal", destination: "/offers", visibility: { ...anyUser, conditions: ["offers.active"] }, enabled: true, implemented: false },
   { id: "FTR-SELL-001", surface: "footer-sell", order: 1, label: "Become a Seller", type: "internal", destination: "/seller/apply", visibility: anyUser, enabled: true, implemented: false },
   { id: "FTR-SELL-002", surface: "footer-sell", order: 2, label: "Seller Guidelines", type: "internal", destination: "/seller/guidelines", visibility: anyUser, enabled: true, implemented: false },
   { id: "FTR-SUPPORT-001", surface: "footer-support", order: 1, label: "Help Center", type: "internal", destination: "/help", visibility: anyUser, enabled: true, implemented: false },
