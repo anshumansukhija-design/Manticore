@@ -500,3 +500,14 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Self-review: no unsupported Offers, Account, Orders or Cart links; no false market selector; keyboard focus and aria attributes; close menu on navigation; safe-area and content padding. Search action focuses the existing input. No new dependency.
 - Commits: 6f21deaf2fe69a374b2a9f45973733efe183fcf7, 1a2e9e38cc75b9c6f9daa8b4b96d7e885fa0e70, 41a21076c59a5c48cb6b7247da362ab03944760c, a6084f256eef313a4ecfa2805b2270a7140744da.
 - CI run 46293986930 for the latest code commit is pending. Browser/responsive visual verification remains owner-side; no claim of browser-tested success.
+
+
+## SHOP-DISCOVERY-2 — richer synthetic shop directory (2026-11-29)
+
+- Re-read the owner roadmap, Marketplace Operating Blueprint §7 and CUS-01/CUS-04. Found the current directory showed only shop/seller names and a synthetic listing count; it did not expose location/address or public shop detail fields.
+- Added exact-path approval to the manifest before application edits.
+- Changed src/lib/sample-products.ts: each of the 45 synthetic shops now has an explicitly fictional demo address/location and description. Added a helper that derives category focus from that shop's published synthetic listings. Added dataset checks for fictional labels.
+- Changed src/app/shops/page.tsx: search now includes shop, seller, address, location and description. Cards show seller, demo location/address, description, derived category focus and published synthetic listing count. Search, pagination, empty state and filtered catalogue link are preserved.
+- Changed src/app/page.tsx: homepage shop cards show demo location and address, with a clear note that these are not real business or delivery addresses.
+- Self-review: reviewed current source after commit; no real phone/hours/ratings/reviews/verified badges are invented; shop identity remains distinct from seller; no unsupported profile/onboarding/checkout routes added; search input remains bounded and React text rendering escapes values.
+- GitHub Actions run 46294883207 is in progress for main head ad47eec3e8820b9c122f88b9c3fd95fe829a2818. No CI pass is claimed yet. Owner's Codespaces browser/responsive check remains pending.
