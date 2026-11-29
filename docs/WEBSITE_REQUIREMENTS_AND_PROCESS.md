@@ -1969,3 +1969,87 @@ The following ten notifications are required configurable entries. They remain u
 - Acceptance tests must cover deep nested trees, large sibling counts, cycle prevention, localized slugs and metadata, duplicate prevention, attributes/inheritance, product migration, SEO validation, canonical/robots/hreflang/sitemap, redirect safety, accessibility, responsive editor, bulk import dry-run, role authorization, AI ingestion and reindex events, stale-index recovery, grounding, ambiguous query handling, privacy boundaries and rollback.
 - This section defines requirements only. It does not claim a production category editor, SEO workflow, taxonomy database, search index, embedding pipeline, AI category understanding or admin UI is implemented.
 
+## 57. Admin and Seller Dashboards — Operational Command Centers
+
+The supplied FastKart admin dashboard screenshot is a **layout/reference inspiration only**: role-aware left navigation, top utility/search/quick-action bar, metric cards and order-status summaries. Manticore must use its own brand, accessible design system and real data. Do not copy FastKart branding/assets or display its sample values as Manticore data.
+
+### 57.1 Shared dashboard requirements
+- Build distinct Admin and Seller dashboards with shared UI primitives but separate permissions, navigation, data scope and actions.
+- Dashboards are operational workspaces: every metric, alert and quick action must drill into an authorized list or real workflow; do not create decorative/inert controls.
+- Show period, timezone, currency, last-updated time and whether data is live, delayed, estimated or unavailable. Provide loading, empty, error and stale states. Never silently display zero when a query fails.
+- Maintain a metric dictionary with definitions, inclusions/exclusions, authoritative source, date boundaries and currency/FX basis. Never aggregate unlike currencies without disclosed conversion.
+- Responsive desktop/tablet/mobile; accessible keyboard/focus/contrast, screen-reader labels, reduced motion, localization/RTL and usable data-table alternatives for charts.
+- Permit authorized users to reorder/pin widgets, save views and reset defaults. Personal layout preferences never change authorization or business rules.
+- Search, quick links, notifications and exports return only authorized records; avoid exposing sensitive data in browser storage, URLs or suggestions.
+- Use server-side aggregates, pagination and scoped queries; do not load entire user/order/catalogue datasets into the browser.
+- Alerts show severity, reason, time, status/owner and actionable destination; support acknowledgement/assignment where appropriate and prevent duplicate/noisy alerts.
+- Never expose secrets, full payment credentials, tokens or unnecessary personal data on cards.
+
+### 57.2 Admin Command Center
+Admin overview should support configurable, permissioned widgets for:
+- Platform health: service/provider status, queue backlog, failed jobs/webhooks, search/index freshness, email/SMS delivery and integration errors.
+- Commerce: orders by status, GMV/order value, captured payments, refunds, cancellations, disputes and checkout/payment failure rate.
+- Catalogue: active/draft/rejected/suspended listings, moderation queue, inventory/price anomalies, category coverage, missing attributes/media/SEO.
+- Sellers: applicants, verification/KYC queues, verified/active/on-hold/suspended sellers, shop/listing policy issues, fulfillment exceptions and payout problems.
+- Users/customers: registered/active accounts, verification/security issues, support volume and risk alerts; aggregate by default, reveal records only with role and operational need.
+- Finance: platform fees/commission, seller payable vs settled, payout queue/failures, reconciliation differences, tax/invoice exceptions and refund liabilities. Clearly distinguish GMV, captured payments, platform income, seller payable and cash settlement.
+- Work queues: order exceptions, late fulfillment, returns/refunds/disputes, moderation, support, failed integrations, pending content/SEO and security alerts.
+- Growth: campaigns, sponsored placements, SEO/sitemap health and AI/search quality/no-result trends only when the relevant subsystem exists.
+- Trends by date/market/category/seller/channel with valid permission and currency scope; provide accessible chart data.
+- Admin activity feed with actor, target, time, outcome and audit reference; redact confidential fields.
+
+### 57.3 Admin navigation and quick links
+Use a collapsible, scalable side navigation grouped by domain, active states, nested items and actionable queue counts. Show only implemented and authorized modules—no false “coming soon” links presented as working. Top bar may include authorized global search, Quick Links, market/locale context, alerts, help, profile, secure session controls and theme preference. Quick actions (create category, review seller, moderate listing, inspect order exception, create promotion) appear only when their workflow exists and the actor is permitted.
+
+### 57.4 Admin user management — complete lifecycle
+Provide a searchable/filterable/paginated Users workspace and detailed user record. Search/filter by stable ID, masked verified email/phone, account type/status, verification, market, registration/activity and risk flags. Show privacy-minimized profile, security/consent state, relevant orders/support and linked seller/shop relationships only as authorized.
+
+Admin actions, with granular permissions, should include:
+- Approve/reject/hold verification; request information; initiate approved verification/recovery; require re-verification.
+- Revoke sessions/tokens, sign out all devices, apply/remove restrictions, suspend/reactivate/ban with reason, scope and effective period.
+- Assign/revoke ordinary roles through controlled workflow. Super-admin access must never be granted through routine profile editing; require step-up and/or dual approval.
+- Process correction, access/export, deletion/anonymization and retention requests through privacy workflow; retain legally required transaction/audit records as applicable.
+- Never view plaintext passwords or manually set/view authentication secrets; use secure recovery procedures.
+
+### 57.5 Admin seller and shop control
+Seller management must distinguish seller identity/business, verification, shops, seller staff, listings, orders, inventory, finance and compliance. Admin workspace should support:
+- Application/KYC review, required-document status/expiry, market checks, approve/reject/request information/hold and reasoned re-review.
+- Restrict features, suspend/reinstate seller, shop or listings with reason, scope, duration/effective date, review/appeal path and notifications.
+- Manage selling eligibility, permitted markets/categories, listing limits, shop eligibility and policy settings within approved rules.
+- Inspect seller catalogue, stock, fulfillment, returns, complaints, shop profile and audit trail. Customer details are accessible only for legitimate case handling and minimum necessary.
+- Manage seller team roles, ownership transfer and verified shop relationships.
+- Review statements, fees/commissions, reserves/holds, payout eligibility and exceptions. Financial corrections use audited ledger/reconciliation entries; never edit or erase settled ledger history.
+- Send notices, set remediation deadlines, track appeals/case outcomes.
+- Bulk operations require preview/count, permission checks, rate limits, confirmation and per-entity audit; provide safe undo where possible.
+
+**“Full control” means authorized platform governance, not silent unrestricted access or bypass of privacy, law, financial controls or security.** Every privileged action is server-authorized and tenant/market-scoped; record actor, target, action, reason, timestamp, before/after or change reference, outcome and correlation ID. Sensitive actions (privileged role change, verification decision, suspension, payout release/hold, financial adjustment, export/deletion, provider/live-market activation) use step-up and/or dual approval based on risk. Use separation of duties where appropriate. Never delete audit history.
+
+Before actions, preview impacts on shops/listings, open orders, customer access, pending payouts, ads, search visibility, integrations and legal retention. Suspension must not corrupt open orders, refunds, disputes, invoices or payout obligations. Admin impersonation, if separately approved, is disabled by default, time-limited, clearly bannered, audited, and read-only/narrowly scoped; prohibit payment, password, payout and security-setting changes.
+
+### 57.6 Seller Dashboard — shop operations
+Seller dashboard is scoped to the authenticated seller and only shops they can operate. Include:
+- Business overview: shop status, verification/KYC checklist, profile completeness, market/category eligibility and admin requests.
+- Orders: new/pending/processing/shipped/delivered/cancelled/return/dispute status, actionable queue, deadlines, exceptions and customer messages.
+- Products: active/draft/rejected/suspended listings, Add Product/Edit shortcuts, moderation feedback, missing attributes/media/SEO and product performance.
+- Inventory: available/reserved/committed/low/out-of-stock quantities, stock movements and adjustment workflow; sellers cannot bypass reservation/ledger integrity.
+- Performance: views/clicks/conversion/units, gross sales, discounts, refunds, fees/commission and net proceeds, with period/currency/source. Do not confuse views or AI estimates with confirmed sales.
+- Finance: pending/available/on-hold/paid payout balances, statements/invoices, payout status/failure and reconciliation notices. Clearly separate estimated earnings from settled funds.
+- Promotions/ads: eligible campaigns, sponsored listing status, budgets/spend and impression/click/conversion only when ads subsystem exists; label sponsored content.
+- Shop profile preview/edit, logo/banner, description, policies, shipping/returns, approved shop collections; global taxonomy stays admin-controlled.
+- Support: permitted order inquiries, tickets, returns, response deadlines and privacy-safe templates.
+- Seller-scoped report exports with minimized fields, permission, audit, rate limit and expiring downloads.
+- Alerts for orders, low stock, rejected listings, verification expiry, payout issues, policy notices and integration failures.
+
+Seller navigation may include Overview, Products, Add Product, Inventory, Orders, Returns & Disputes, Shop Profile, Promotions/Ads, Finance & Payouts, Analytics, Messages/Support, Team & Permissions and Settings—but only when implemented and permitted.
+
+### 57.7 Seller teams and tenant isolation
+If multi-user seller teams are supported, provide least-privilege owner/admin/manager/catalogue/fulfillment/support/finance roles. Owners may invite/remove staff and assign only seller-scoped roles; never platform-admin. Enforce seller/shop ownership in every API, query, file access, export, background job and event subscription—not only the UI. Owner transfer, staff removal and session/token revocation require verification and audit. Test seller A cannot access seller B, and each seller's multi-shop scope is correct.
+
+### 57.8 Metric and financial truth
+Define order count by status, GMV, net sales, platform revenue, seller earnings, commission, refunds, payout balance, conversion and inventory availability. Separate order placement, authorization, capture, refund, dispute, settlement and payout. Use immutable financial snapshots/ledger; define partial refunds, discounts, tax/shipping/fees, split orders and FX treatment. Prevent double-counting retries, partial shipments and multi-seller orders with idempotent aggregation and reconciliation. Store timestamps consistently and present market/user timezone with explicit date boundaries.
+
+### 57.9 Acceptance and status
+Test admin vs seller roles, seller-to-seller isolation, direct API authorization, multi-shop scope, bulk safeguards, audit completeness, financial reconciliation, stale/error widgets, role revocation across sessions/caches/jobs, responsive/accessibility/localization, pagination and performance. A read-only admin role may see approved aggregates without access to underlying personal records. If a subsystem is unavailable, mark its widget not configured/unavailable with reason; do not invent figures.
+
+This section is a requirements addition only. It does not claim production Admin/Seller dashboards, user/seller management, authorization, data models or analytics are implemented.
+
