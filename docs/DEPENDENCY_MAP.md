@@ -165,3 +165,12 @@ First complete and verify the focused category/navigation/footer/CI branch. Then
 ## Section 48 review refinement dependencies
 - Cross-border checkout depends on approved market/lane delivery-term rules, importer-of-record capability, duty/tax data source, FX source, quote validity policy and buyer disclosure before price/checkout can be activated.
 - Payment/order activation depends on provider-specific state machine, inventory reservation, durable idempotency/event processing, reconciliation queue and balanced ledger; seller payout recovery depends on the refund policy and finance ledger.
+
+## Section 49 operational assurance dependencies
+- Threat model + asset/trust-boundary inventory + security owner → risk-based tests/remediation/incident runbooks → production release gate.
+- Data inventory + market rights matrix + processor register + transfer assessment → privacy request, deletion propagation and retention/legal-hold controls.
+- Seller identity/organization/payout verification + approved market/provider policy/source → due diligence, applicable screening, revalidation and escalation before seller/payout activation.
+- Product/variant/lot identity + category/market rules + evidence versioning → certificate expiry/revalidation → listing eligibility and recall tracing to inventory/orders/shipments/customers.
+- Authoritative catalogue/search + versioned evaluation set + approved metrics → AI/parser and retrieval regression + index freshness/rebuild/fallback → search release.
+- Accessible shared components + critical journeys + manual audit → remediation/retest → release accessibility evidence.
+- Accountable owners + decision register/runbooks + exact manifest approval → capability activation; missing decision/owner blocks or defers.
