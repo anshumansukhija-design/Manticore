@@ -68,7 +68,7 @@ Admin APIs must not be exposed through public routes. Use explicit role/action p
 - Search may return no results; do not synthesize products or availability.
 ## Additional future service/API contracts
 
-See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 6, 10–15.
+See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 6, 10–15.
 
 - Category browse endpoints must return active taxonomy hierarchy and category-specific validated attributes; search results must apply public eligibility and market filters.
 - Shop directory/storefront contracts must include only approved, active, public shops and supported searchable facets; featured shops are a separate curated result, not the full directory.
