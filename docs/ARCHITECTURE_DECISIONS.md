@@ -67,3 +67,10 @@ This log records decisions and open choices. Update it when a decision changes; 
 - The target roadmap recommends MongoDB Atlas/Mongoose, Zod, an explicitly selected Auth.js/provider, cloud object storage, unit/integration tests and Playwright. These are not automatically installed/approved by this ADR; verify actual current versions and approve each dependency/decision before its stage.
 - Target experience/admin configuration must be data-driven, validated, permissioned, versioned and audited. Integrations must use official APIs/OAuth where available, secret storage, least privilege and consent-aware tracking.
 - Stage numbering differs between the supplied Markdown and PDF. The current manifest controls scheduling; map stages by dependency and capability, never silently renumber existing milestones.
+
+## ADR-012 — Requirements ledger is not implementation authority (2026-11-29)
+
+- Decision: `docs/REQUIREMENTS_TRACEABILITY.md` is the cross-domain acceptance/evidence index for Sections 41–46.
+- It does not supersede `PROJECT_MANIFEST.md` exact-path authority, dependency order, architecture decisions, or owner approval gates.
+- Status labels distinguish requirements recorded, demo-only partial behavior, implementation, and evidence-verified behavior.
+- Rationale: prevent a broad requirements inventory from being mistaken for approval to generate a large batch or a claim that production capabilities exist.
