@@ -101,6 +101,10 @@ export function SiteHeader() {
       } catch {
         // Ignore malformed custom-event payloads; browser storage remains the source of truth.
       }
+      if (rawItems === null) {
+        readStoredCount();
+        return;
+      }
       setWishlistCount(parseDemoWishlist(rawItems).length);
     };
     const initialRead = window.setTimeout(() => {
