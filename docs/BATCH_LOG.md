@@ -712,3 +712,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Modal focus behavior and keyboard controls were implemented and compared with WAI-ARIA APG modal dialog guidance. CSS provides compact desktop and full-screen mobile panel, scrolling, 44px controls and focus styles.
 - Latest code commit: `1888f24cafb7272d6c1e029732ea92ea7424b11c`. Latest manifest commit: `5733707474bc26c5fd6e1a66d6765231d3a4b642`.
 - GitHub CI/status lookup did not return a run. CI and owner browser/responsive/accessibility checks are pending; no verification claim.
+
+
+## NAV-2H — hidden planned menu architecture (2026-11-30)
+- Expanded `src/lib/navigation/registry.ts` with distinct Account, Seller Portal, Admin Control Center and footer utility surfaces. Added stable planned entries and group metadata for 11 account destinations, 12 seller modules, 31 core admin modules plus conditional Wallet administration, and footer Shop/Sell/Support/Legal.
+- Added registry-vs-visible accessors and parent-group visibility filtering. Planned account/seller/admin/footer utility destinations remain unimplemented and hidden. Offers remains hidden even if active because the destination itself is not implemented.
+- Added `src/lib/navigation/registry.test.ts` for ID uniqueness, module/group counts, hidden entries, role/condition checks and preservation of current storefront links. Updated `package.json` test:models command; no dependency or lockfile change.
+- Self-review caught and corrected temporal-order access constants, an optional wallet row's metadata, and the offers visibility rule before final documentation. Final static registry check: 113 unique IDs, no duplicate IDs or malformed records.
+- Latest registry code commit `a088f6fee1e8`; latest test commit `bfe18f9fada8`; package test command commit `a445ed1bba46`. Manifest authorization/status commit `d55e8c99e8c8`.
+- CI/status lookup returned no run. Tests and full build are pending; no CI success claimed.
