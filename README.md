@@ -4,51 +4,59 @@
 
 ## One Marketplace. Endless Possibilities.
 
-Manticore is being developed as a functional multi-vendor marketplace where customers discover products, categories, shops and brands; sellers manage storefronts and listings; and the platform owner operates the marketplace through a comprehensive control center.
+Manticore is being built as a robust multi-vendor marketplace for customers to discover products, categories, shops and brands; sellers to manage their own storefronts and operations; and the platform owner to operate the marketplace through a secure, auditable Admin Control Center.
 
 ## Product direction
-The homepage is the primary discovery experience. We do not create redundant top-level Discover or Products pages merely to repeat a product grid. The complete eligible catalogue and all approved active shops must remain accessible through search and directories.
 
-The long-term product and operations requirements are recorded in:
-- [Marketplace Product & Operations Blueprint](docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md)
-- [Project Specification](docs/PROJECT_SPEC.md)
-- [Build Roadmap](docs/BUILD_ROADMAP_AND_PROMPTS.md)
+The homepage is the primary discovery experience. Do not create redundant top-level Discover and Products pages merely to repeat the same grid. The complete eligible catalogue, category taxonomy, shop and brand directories must remain discoverable through real search and directory workflows.
 
-## Current demo stage
-The current storefront includes a **synthetic test catalogue** with 720 generated records: 600 published demo listings, 60 drafts and 60 suspended records across 30 categories, 45 fictional shops, 30 fictional sellers and 24 demo brands. The catalogue supports query, category/shop/brand/stock/condition/price filters, sorting, pagination and published listing details.
+Owner-approved scope and decisions are documented in:
+- docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md
+- docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md (Sections 1–46)
+- docs/PROJECT_SPEC.md
+- docs/BUILD_ROADMAP_AND_PROMPTS.md
+- docs/REQUIREMENTS_TRACEABILITY.md
 
-All demo content is synthetic and cannot be purchased. There are no real ratings, reviews, shops, prices or stock values in this fixture. It is not a production database or a live marketplace.
+## Current implementation
+
+The current application is a synthetic demo storefront, not a production marketplace:
+- 720 generated listing records: 600 published demo records, 60 drafts and 60 suspended.
+- 30 synthetic categories, 45 fictional shops, 30 synthetic sellers and 24 demo brands.
+- /products supports URL-based search, category/shop/brand/stock/condition/price filters, sorting, pagination and empty states.
+- /products/[slug] shows published synthetic listing details.
+- /shops searches and paginates the synthetic shop directory.
+- The category browser is being restored in the current focused branch; it is not present on main until that branch is merged.
+
+All catalogue facts are synthetic; there are no real shops, prices, ratings, reviews, inventory or offers. Purchases are disabled.
 
 ## Run in GitHub Codespaces
-From the repository root:
 
-```bash
-git pull origin main
-npm ci
-npm run dev
-```
+From the repository root, run:
+- git pull origin main
+- npm ci
+- npm run dev
 
 Open port 3000 from the Codespaces Ports tab.
 
 ## Verify
-```bash
-npm run lint
-npm run typecheck
-npm run build
-```
 
-DEMO-1 code CI passed install, lint, typecheck and build on 2026-11-29: [run 46250986602](https://github.com/anshumansukhija-design/Manticore/actions/runs/46250986602). Browser interaction checks still need to be performed in the owner's Codespace.
+Run:
+- npm run lint
+- npm run typecheck
+- npm run build
+
+Earlier CI runs passed the listed checks for their specific demo/UX commits: DEMO-1 run 46250986602, UX-1 run 46251963051, UX-2 run 46252128856, and homepage category expansion run 46252224262. These do not verify the current focused branch. Browser interaction and visual review in Codespaces remain necessary.
 
 ## Engineering rules
-- Read the operating blueprint, manifest, master state and self-review protocol before implementing.
-- Exact-path manifest approval governs code changes.
-- Work in batches of 1–3 code files and preserve existing paths unless a justified migration is approved.
-- AI interprets typed search intent; database records supply product/shop facts.
-- No OCR or text-to-speech.
-- Every visible menu/button must perform a real workflow; do not create decorative placeholders.
-- Never commit secrets or claim tests passed without evidence.
 
+- Read the operating blueprint, requirements, manifest, master state and self-review protocol before implementation.
+- The exact-path manifest governs application changes.
+- Work in small batches of 1–3 code files; inspect diffs and self-review every batch.
+- AI translates typed natural-language requests into validated search intent; deterministic search/database records provide catalogue truth.
+- No OCR or text-to-speech. Never invent products, shops, prices, stock, reviews, ratings, availability or delivery promises.
+- Every visible link/button must lead to a real route or working action. Do not add empty placeholder routes or hide authorization behind menus.
+- Never commit secrets or claim tests passed without observed evidence.
 
-## Product scope and implementation status
+## Production readiness
 
-The detailed requirements and current readiness evidence are tracked in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/REQUIREMENTS_TRACEABILITY.md`. Manticore currently contains a synthetic demo storefront; it is not yet a production multi-vendor marketplace. Admin, seller/customer accounts, live commerce, wallet, advertising, provider integrations and international market activation remain target scope.
+The database/server layer, authentication/RBAC, tenant isolation, production AI search, seller/customer/admin workflows, inventory, cart/checkout/orders/payments, shipping/returns, wallet, ads, integrations and international market activation remain unimplemented or gated. The complete target scope is requirements-recorded, not launch-ready.
