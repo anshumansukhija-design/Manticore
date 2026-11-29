@@ -3,12 +3,12 @@ import { ProductCard } from "@/components/product-card";
 import { featuredProducts } from "@/lib/sample-products";
 
 const categories = [
-  { name: "Home & Living", symbol: "⌂", tone: "sand", count: "2,400+ items" },
-  { name: "Electronics", symbol: "⌁", tone: "blue", count: "1,800+ items" },
-  { name: "Fashion", symbol: "✳", tone: "rose", count: "3,200+ items" },
-  { name: "Beauty & Care", symbol: "✧", tone: "lavender", count: "950+ items" },
-  { name: "Sports & Outdoor", symbol: "↗", tone: "mint", count: "1,100+ items" },
-  { name: "Artisan Finds", symbol: "❋", tone: "peach", count: "700+ items" },
+  { name: "Home & Living", symbol: "⌂", tone: "sand" },
+  { name: "Electronics", symbol: "⌁", tone: "blue" },
+  { name: "Fashion", symbol: "✳", tone: "rose" },
+  { name: "Beauty & Care", symbol: "✧", tone: "lavender" },
+  { name: "Sports & Outdoor", symbol: "↗", tone: "mint" },
+  { name: "Artisan Finds", symbol: "❋", tone: "peach" },
 ];
 
 export default function HomePage() {
@@ -27,7 +27,6 @@ export default function HomePage() {
               <button type="submit">Search <span aria-hidden="true">→</span></button>
             </form>
             <div className="hero-proof">
-              <div className="avatar-stack" aria-hidden="true"><span>J</span><span>A</span><span>M</span><span>+</span></div>
               <span><strong>Discover something different.</strong><br />Shop small. Find more.</span>
             </div>
           </div>
@@ -54,7 +53,6 @@ export default function HomePage() {
             <Link className="category-tile" href="/products" key={category.name}>
               <span className={`category-symbol tone-${category.tone}`}>{category.symbol}</span>
               <span className="category-name">{category.name}</span>
-              <span className="category-count">{category.count}</span>
               <span className="category-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
@@ -64,7 +62,7 @@ export default function HomePage() {
       <section className="section featured-section">
         <div className="container">
           <div className="section-heading">
-            <div><span className="section-kicker">A LITTLE SOMETHING SPECIAL</span><h2>Picked for you</h2><p className="section-description">A few good finds to get you started.</p></div>
+            <div><span className="section-kicker">A LITTLE SOMETHING SPECIAL</span><h2>Picked for you</h2><p className="section-description">A few good finds to get you started. Demo storefront: product names, shop names and prices are sample content, not live offers.</p></div>
             <Link className="text-link" href="/products">Explore products <span>→</span></Link>
           </div>
           <div className="product-grid">
