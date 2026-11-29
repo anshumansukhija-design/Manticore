@@ -52,3 +52,11 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Inspected current `src/app/products/page.tsx` and `src/components/site-header.tsx`: /products is a demo catalogue; header still has Discover/Products/Shops and links to unimplemented routes. These are recorded as UX findings, not silently changed in this documentation batch.
 - Proposed UX-1 exact code paths: `src/components/site-header.tsx` and `src/app/page.tsx`. They remain proposed pending owner approval. No application code changed in this batch.
 - Verification: GitHub file operations succeeded. Latest CI success is from the prior application commit; documentation-only updates did not run lint/typecheck/build locally. No browser test was run by the assistant.
+
+## Domain model, API and security alignment — 2026-11-29
+- Expanded `docs/DATA_MODEL.md` to distinguish user/customer, seller, shop, business profile, brand, canonical product and seller listing/offer; added conceptual entities for market configuration, homepage/theme publication, integrations, advertising, analytics, finance, support and moderation. This is a planning model, not a schema implementation.
+- Expanded `docs/API_CONTRACTS.md` with future public discovery, customer/seller and admin API families; no endpoints were implemented.
+- Expanded `docs/SECURITY_CHECKLIST.md` for admin configuration, provider secrets/scopes, safe theme publishing, integrations, ads and audit requirements.
+- Updated `docs/QA_CHECKLIST.md` to mark committed lockfile and current CI success accurately, and to add product-level acceptance requirements.
+- Manifest now records the documentation updates and the proposed UX-1 batch. UX-1 remains proposed; no app code changed.
+- GitHub file updates succeeded. No local lint/typecheck/build or browser tests were run for these documentation-only changes.
