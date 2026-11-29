@@ -107,3 +107,8 @@ Every mutation requires server-side authentication, role plus object/tenant/mark
 ## Section 45 API contract follow-up
 
 Section 45 additionally requires contracts for controlled product merge/split and recall workflows; price validation/history; B2B RFQ/quote/PO; support cases and SLA escalation; bulk import/export job creation/status/error reports; versioned configuration/feature flags; API compatibility/deprecation; webhook delivery/replay/dead-letter controls; operational health/incident endpoints; and seller offboarding. Define typed errors, scope/ownership checks, pagination, idempotency, audit and redaction per contract. This is planned contract coverage, not implemented endpoints.
+
+
+
+## Section 46 API acceptance refinements
+Every Admin module action must map to a real typed contract with server-side permission/ownership checks, defined states/errors and audit requirements. Specifically specify APIs for homepage/theme/menu draft-preview-validation-publish-rollback; taxonomy tree impact/slug redirects; seller KYC/appeal and protected documents; customer privacy/export; separate order/payment/fulfillment/return/settlement actions; stock adjustment/reservation/reconciliation; server-calculated checkout; verified payment/webhook/reconciliation; effective-dated commissions and payout holds; promotion/ad eligibility and billing; AI intent validation and deterministic search; integration OAuth scopes/health/revoke/rotate; support SLA cases; market activation; typed config/version/rollback; bulk jobs with dry-run/row reports; customer/seller wallet transaction history and ledger-backed actions. No client-provided state, totals, balances, role or provider redirect may be authoritative.
