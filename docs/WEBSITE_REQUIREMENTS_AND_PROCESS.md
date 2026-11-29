@@ -101,6 +101,8 @@ Taxonomy is dynamic, nested and admin-managed—not a hardcoded permanent list. 
 
 The taxonomy must expand through admin-managed parent/child nodes, localized names, stable slugs, image/icon, order, visibility, activation, SEO, product type, required/optional attributes, filters/sort options, seller/listing eligibility, moderation rules, restricted/prohibited items, market availability, tax/compliance references and homepage placement.
 
+Category hierarchy is recursive and must support **unlimited logical nesting depth**: administrators may create a category beneath any eligible category and continue adding child, grandchild and deeper descendants without a product-defined maximum level or hard-coded depth. The data model, APIs, validation, route generation, breadcrumbs, navigation, category selectors, seller listing forms, filters, SEO metadata, sitemap generation and admin tools must treat categories as a tree/recursive hierarchy rather than fixed fields such as level1/level2/level3. A category may have zero or many children, and any node may itself be a parent while also being assignable as a leaf where the category governance rules permit. Do not impose an arbitrary business depth limit; apply configurable operational safeguards against pathological payloads, cycles, resource exhaustion and abuse, with safe traversal and pagination/lazy loading for large trees. Such safeguards must not silently cap normal category depth or prevent an administrator from creating a deeper valid category.
+
 Examples of category-specific schema: footwear size/colour/material/fit; dental scanners technical specifications; fasteners diameter/length/thread/material/grade. Category forms and filters derive from validated attribute definitions. Category/attribute edits must preserve old listing data and have migration/versioning strategy.
 
 ## 8. Seller, shop, brand and business distinctions
@@ -1469,3 +1471,36 @@ This section defines the target sitemap and crawler-directive capability for Man
 - Verify admin authorization (including seller/unauthorized access denial), configuration validation, audit history, preview isolation, manual rebuild, automatic-update pause behavior, safety-critical invalidation, failure/retry, reconciliation, last-known-good recovery and stale/degraded alerts.
 - Verify robots.txt has the correct sitemap directive and safe environment behavior; test that robots rules are not relied on to protect private pages. Include automated XML/schema/protocol validation and representative browser/crawler checks.
 - Release evidence must include exact tested commit/build, configuration, test cases/results, generated sitemap sample or validation report, failure/recovery evidence, freshness objective and owner approval. A documentation change or green CI alone does not mean this feature is implemented or SEO-ready.
+
+## Section 51 — Recursive category hierarchy with unlimited nesting (2026-11-29)
+
+### 51.1 Unlimited category depth
+- Manticore category taxonomy must support **unlimited levels of subcategories** from the product/business perspective. There is no fixed maximum depth such as 3, 5 or 10 levels and no hard-coded hierarchy schema.
+- Categories form a recursive parent-child tree (or a formally documented recursive taxonomy model if later business needs require multiple classification paths). A category can have child categories at any depth. Administrators must be able to continue creating descendants beneath descendants without requiring a developer, database schema change, deployment or code edit for each new level.
+- A category may be a parent and contain children, and may be selectable as a product/listing category only when its category policy permits. Category creation must support root categories and child categories, with validated parent selection.
+
+### 51.2 Data model and API requirements
+- Store hierarchy using stable category IDs and a parent reference (root parent is null/explicitly represented). Do not model hierarchy using fixed columns or separate hard-coded fields for each level.
+- Enforce referential integrity, valid parent references, uniqueness rules for slugs within the approved route/locale/market scope, and prevention of self-parenting and ancestor cycles. Category moves must validate that the destination is not the category itself or one of its descendants.
+- Category APIs, imports, exports, admin actions, seller listing flows and category-derived attributes must work with recursive depth. Request validation must not reject a valid category solely because it exceeds an arbitrary fixed depth.
+- Define and test safe traversal, pagination/lazy loading, bounded query cost, caching and indexes appropriate to the chosen database. Operational limits may protect against abusive or pathological requests, but must be configurable/documented safeguards rather than a hidden product-level depth cap.
+
+### 51.3 Admin taxonomy management and safe changes
+- Admins with taxonomy permissions can create, edit, reorder, activate/deactivate, move and archive categories at any depth through a tree-aware interface. The interface must support searching/selecting parents in large trees, breadcrumbs, expansion/collapse and lazy loading or equivalent usability controls.
+- Moving, renaming, changing a slug, archiving or deleting a category must provide an impact preview covering descendants, products/listings, seller forms, attributes/facets, navigation, internal links, canonical URLs, redirects and sitemap membership.
+- Prevent orphaning or silently losing descendants/listings. Use explicit migration/reassignment rules, audit history, confirmation for high-impact operations, and rollback/recovery where feasible. Hard deletion is restricted by data-retention, order-history and audit requirements; prefer safe archival/deprecation when referenced.
+- Permissions, validation, concurrency handling and audit logging apply regardless of hierarchy depth. Seller and customer roles cannot create or restructure platform taxonomy unless a separately approved scoped capability explicitly allows it.
+
+### 51.4 Storefront, SEO and international behavior
+- Render breadcrumbs and category navigation from the actual ancestor chain at any depth; ensure accessible keyboard navigation, responsive behavior and no reliance on a fixed number of breadcrumb levels.
+- Generate canonical category routes and metadata from stable IDs and approved slug/route rules. Support slug history and redirects for category moves/renames without creating loops or duplicate canonical URLs.
+- Category-level product attributes, filters, seller eligibility, moderation/restriction, market availability, tax/compliance references and homepage placement must inherit or resolve through the recursive hierarchy according to explicit governance rules. Define precedence and conflict handling between ancestor and descendant settings; never silently assume inheritance when it affects legal, safety, listing or tax decisions.
+- Sitemap generation (Section 50) must discover eligible public category pages at any depth while excluding unpublished, unavailable, noindex, duplicate or non-canonical nodes. Deep URLs must not be omitted merely due to nesting depth.
+- Localized labels and market-specific availability must be supported at every level. Missing translations must follow the approved fallback and indexability policy; do not fabricate localized content or index unapproved fallback pages.
+
+### 51.5 Acceptance and verification
+- Create and browse a test taxonomy substantially deeper than any previous fixed-level implementation; verify creation, editing, parent assignment, API retrieval, category selection, breadcrumbs, URLs and sitemap inclusion without depth-based failure.
+- Verify root categories, empty categories, categories with many children, moving nodes, invalid parent references, self-parenting, cycle attempts, duplicate slugs, concurrent edits and archived descendants.
+- Verify deep category pages and admin tree remain performant and usable with large sibling/descendant counts using pagination/lazy loading, appropriate indexes and bounded requests.
+- Verify category moves/slug changes correctly update descendants, listings, attributes, redirects, canonical metadata and sitemap output, with no orphaned data or redirect loops.
+- Record test evidence and the actual tested depth/scale. Test depth is evidence of implementation robustness, not a new maximum-depth requirement. Documentation alone does not mean recursive taxonomy is implemented.
