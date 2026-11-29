@@ -82,3 +82,8 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 6, 10–15.
 ## Section 41 contract requirements — 2026-11-29
 
 Before commerce implementation, define explicit order/payment/fulfillment/refund transition contracts and permitted actors; provider webhook signature, event deduplication, out-of-order handling and idempotency; late payment after reservation expiry; line-level partial refund and settlement; campaign charge model and eligibility; strict AI search intent schema and fallback; upload intent/media states; locale fallback; and cart/checkout revalidation on price, stock, listing or market changes. Responses must use consistent errors and never trust client status/price/stock. Production decisions remain owner/market/provider approved.
+
+
+## Transition actor matrix — 2026-11-29
+
+API handlers must expose supported lifecycle actions (request-cancel, accept/reject, fulfill, mark/reconcile delivery, request/approve/reject return, issue refund, schedule/reconcile payout) rather than allowing direct status mutation. Enforce the Section 42 actor/precondition matrix server-side, return conflict errors for invalid transitions, and record reason/evidence/idempotency/audit. Aggregate order state derives from lines/fulfillment groups; admin changes use compensating actions/ledger entries.
