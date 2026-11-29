@@ -1,5 +1,7 @@
 # Manticore — QA Checklist
 
+Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_PROTOCOL.md) after every task and before asking the owner to test. This review is the assistant's responsibility; the owner is not expected to inspect code.
+
 ## Per-batch verification
 - [ ] Confirm exact files are approved in PROJECT_MANIFEST.md.
 - [ ] Review imports, dependency order and existing conventions.
