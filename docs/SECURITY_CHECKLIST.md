@@ -133,3 +133,8 @@ Before implementing Section 45 capabilities, include threat/risk review for prod
 
 ## Section 46 security acceptance additions
 Verify: menu visibility is not authorization; every server action checks role, scope and ownership; admin step-up/MFA and immutable reasoned audit for sensitive actions; protected KYC/media storage and upload quarantine; PII masking and controlled exports; seller and customer tenant isolation; seller cannot mark payments paid or alter balances; server-calculated pricing and verified provider payment; signed/idempotent webhooks; risk-case evidence access; ad labeling and organic ranking separation; OAuth least privilege/consent-aware tracking/credential rotation; no arbitrary CSS/JS configuration; typed secret-safe config; safe bulk file validation/formula-injection protection; localized privacy/retention and account deletion; private cache isolation; wallet double-entry/dual approval and legal gates. These are future acceptance controls, not claims of current coverage.
+
+
+## Repository-wide acceptance evidence
+
+Track the 16 mandatory QA/security gates and Section 46 security acceptance in `docs/REQUIREMENTS_TRACEABILITY.md`. A checkbox is not passed until a named test/evidence is recorded. Specifically retain server-side authorization independent of menus, tenant/customer isolation, protected KYC/media, payment webhook signature/replay/idempotency, no client-authoritative totals/balances, secret hygiene, typed configuration, rate limiting, and append-only audit. Requirements registration does not certify the current demo as production-secure.
