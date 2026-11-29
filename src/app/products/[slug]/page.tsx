@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
+import { shopProfileService } from "@/lib/server/services/shop-profile-data";
 
 export default async function DemoProductDetail({
   params,
@@ -11,6 +12,7 @@ export default async function DemoProductDetail({
   const listing = getPublishedDemoListingBySlug(slug);
 
   if (!listing) notFound();
+  const shopProfile = shopProfileService.getPublicProfile(listing.shopSlug);
 
   const stockLabel = listing.stock === 0
     ? "Out of stock (synthetic)"
@@ -45,9 +47,17 @@ export default async function DemoProductDetail({
             Brand: <Link className="underline underline-offset-4" href={"/products?brand=" + listing.brandSlug}>{listing.brand}</Link>
           </p>
           <p className="mt-2 text-sm text-gray-600">
-            Demo shop: <Link className="underline underline-offset-4" href={"/products?shop=" + listing.shopSlug}>{listing.shop}</Link>
+            Demo shop: <Link className="underline underline-offset-4" href={"/shops/" + listing.shopSlug}>{listing.shop}</Link>
           </p>
-          <p className="mt-6 text-3xl font-semibold">₹{listing.price.toLocaleString("en-IN")}</p>
+          {shopProfile && (
+            <div className="mt-3 rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-600">
+              <p className="font-medium">Demo shop location</p>
+              <p className="mt-1">{shopProfile.shop.demoLocation}</p>
+              <address className="mt-1 not-italic leading-5">{shopProfile.shop.demoAddress}</address>
+              <Link className="mt-2 inline-flex font-medium text-[#315b45] underline underline-offset-4" href={"/shops/" + shopProfile.shop.slug}>View shop profile →</Link>
+            </div>
+          )}
+          <p className="mt-6 text-3xl font-semibold>₹{listing.price.toLocaleString("en-IN")}</p>
           <p className="mt-3 text-sm text-gray-700">{stockLabel} · {listing.stock} demo units</p>
           <p className="mt-2 text-sm text-gray-700">Condition: {listing.condition === "new" ? "New (demo)" : "Refurbished (demo)"}</p>
           <p className="mt-2 text-sm text-gray-700">SKU: <span className="font-mono">{listing.sku}</span></p>
