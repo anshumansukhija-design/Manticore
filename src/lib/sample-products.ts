@@ -132,7 +132,6 @@ const attributePools: Record<string, string[]> = {
   "Power rating (demo)": ["Low-power demo", "Standard demo", "High-power demo"],
   "Power input (demo)": ["12 V demo", "24 V demo", "110–240 V demo", "Battery demo"],
   "Warranty (demo)": warranties,
-  "Warranty (demo)": warranties,
   "Capacity": ["250 ml", "500 ml", "1 L", "2 L", "5 L"],
   "Capacity (demo)": ["Compact demo", "Standard demo", "Large demo"],
   "Type": ["Standard", "Compact", "Professional demo", "Portable demo", "Multi-purpose"],
@@ -147,7 +146,6 @@ const attributePools: Record<string, string[]> = {
   "Compatibility (demo)": ["Universal demo", "Model-specific demo", "Compatibility unverified (demo)"],
   "Instrument type": ["String demo", "Wind demo", "Percussion demo", "Electronic demo"],
   "Connection type (demo)": ["Wi-Fi demo", "Bluetooth demo", "Wired demo", "Mixed demo"],
-  "Dimensions": dimensions,
 };
 
 const artTypes: ProductArt[] = ["ceramic", "textile", "desk", "care"];
