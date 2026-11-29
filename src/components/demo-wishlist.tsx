@@ -128,7 +128,9 @@ export function DemoWishlistCardToggle({ product }: { product: DemoWishlistItem 
       title={saved ? "Remove from wishlist" : "Save to wishlist"}
       className="wishlist-card-toggle"
     >
-      <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
+      <svg className="wishlist-card-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+      </svg>
       <span className="sr-only">{saved ? "Saved" : "Save"}</span>
       <span className="sr-only" aria-live="polite">{notice}</span>
     </button>
