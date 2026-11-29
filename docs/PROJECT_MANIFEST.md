@@ -980,3 +980,15 @@ Batch limit: one code file. No new dependency or brand source.
 - Self-review of the committed diffs found category+brand links preserve both query parameters, category brand lists are derived from published records, and the demo labels remain explicit. No real brands or unsupported category relationships were invented.
 - GitHub status/workflow lookup for final code commit `c464e8c1ebaf2ca37714a8b61b4ef6beb30473f8` returned no checks/workflows. Tests, lint, typecheck, build and browser verification are therefore pending; do not claim they passed.
 - Next owner check: pull latest `main`, run `npm run test:models`, `npm run lint`, `npm run typecheck`, `npm run build`; then browse `/brands?category=footwear` and verify a selected brand opens the catalogue with both category and brand filters.
+
+
+## BRAND-DISCOVERY-1 search-query refinement (owner clarification 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/products/page.tsx` | Also scope Brand filter options to the current product search query when no category is selected | Searching for a term such as “shoes” derives brand choices from matching published listings; when Category is selected, both Category and query scope apply; no query/category shows all brands | approved |
+| `docs/PROJECT_MANIFEST.md` | Track this one-file refinement | exact path recorded | approved |
+| `docs/MASTER_STATE.md` | Record query-aware brand options | status truthful | approved |
+| `docs/BATCH_LOG.md` | Record search-to-brand behavior | no unsupported category inference | approved |
+
+Batch limit: one code file. Do not infer or assign real brand identities from search terms; brand choices are listing-backed.
