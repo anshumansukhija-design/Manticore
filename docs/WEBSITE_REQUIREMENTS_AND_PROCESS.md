@@ -1707,3 +1707,88 @@ This section defines Manticore's email infrastructure and admin-managed email te
 - Acceptance tests must cover secure SMTP negotiation (including 587 STARTTLS and 465 implicit TLS), certificate validation, invalid credentials, secret redaction, verified sender/domain, test-send permissions, template variable validation/escaping, locale/RTL, role-specific recipient data isolation, OTP expiry/reuse/rate limits, transactional outbox, retry/idempotency, duplicate/out-of-order events, provider throttling, bounce/complaint/unsubscribe suppression, webhook signature/replay, queue outage/recovery, dead-letter replay, audit, responsive/accessibility behavior and launch-gate enforcement.
 - The FastKart sample values and its suggested port/encryption troubleshooting text are not Manticore production defaults. SMTP port/encryption must match the selected provider's current documented configuration; never disable TLS verification or use a theme's “switch to sendmail” suggestion as an unreviewed production workaround.
 - This section is requirements documentation only. It does not claim SMTP/provider integration, mail templates, test email, notification queues or deliverability operations are implemented.
+
+## Section 54 — Twilio SMS integration and notification management (2026-11-29)
+
+This section defines the target SMS capability represented by the supplied Twilio configuration and notification screens. It extends Sections 52–53 and the account, seller, order, refund, wallet/withdrawal, consent, privacy and operational requirements. This is requirements documentation only; it does not mean Twilio is connected, credentials exist, SMS templates are configured or messages are being sent.
+
+### 54.1 Twilio integration profile and secure configuration
+
+- Provide an approved SMS-provider abstraction with Twilio as an explicitly configured provider. Keep business events and recipient policy independent of Twilio-specific API calls. Do not silently switch providers.
+- The Admin Integrations Center must support a named profile with:
+  - **Title:** human-readable profile name, not a secret or sender identity.
+  - **twilio_sid:** Twilio Account SID, or an explicitly approved subaccount SID where subaccount isolation is designed.
+  - **twilio_number:** verified SMS-capable sender number in E.164 format, including country code, authorized for the selected account and destination markets.
+  - **twilio_auth_token:** Twilio Auth Token, treated as a secret.
+  - **Status:** system-derived connection/configuration health and enabled state, never free text that lets an administrator falsely mark the profile connected.
+- If Messaging Service SID support is added, define it as a separate sender mode and require exactly one valid sender configuration; do not confuse it with a phone number.
+- Store the Auth Token in the approved secret manager or encrypted secret reference. Never commit it, return it to the browser after save, place it in URLs, or expose it in logs, errors, analytics, source maps or client bundles. Show masked metadata and support rotation/revocation without revealing the old value.
+- Restrict profile configuration, enable/disable, rotation and test sending through separate least-privilege permissions enforced server-side. Audit actor, timestamp, profile, action and non-secret change details.
+- Separate test and production configuration. Production test sends require explicit confirmation and recipient allowlisting. Never ship placeholder SID, number or token as working defaults.
+- Distinguish configuration validation, authentication, sender authorization and message acceptance. Successful API authentication does not prove every destination can receive SMS. Monitor provider errors, quotas and spend where available; establish owner-approved limits before launch.
+
+### 54.2 Required SMS event catalog
+
+Implement an event-to-SMS catalog with stable event key, authoritative business trigger, recipient rules, template/version, locale, delivery class, required variables, consent/suppression checks, idempotency key, retry policy and audit/retention policy. Generate messages from committed domain events or a durable outbox—not directly from UI clicks.
+
+The following ten notifications are required configurable entries. They remain unavailable until the underlying business event and recipient policy exist.
+
+1. **Cancel Order SMS Notification** — triggered after an order cancellation by an authorized consumer or admin is committed. Notify the affected customer and, when operationally required, only seller(s) responsible for affected order lines. Distinguish who initiated cancellation only when authoritative and appropriate. Never expose another seller's lines or customer data.
+2. **Refund Request SMS Notification** — triggered when a consumer submits a return/refund request. Acknowledge to the consumer if enabled and notify authorized refund/admin staff and relevant seller(s) under the return-ownership policy. Do not imply approval or payment.
+3. **Withdrawal Request SMS Notification** — triggered when a vendor submits a withdrawal request against eligible wallet balance. Notify authorized finance/admin recipients with a safe reference and submitted status; do not imply funds transferred.
+4. **Pending Order Reminder SMS Notification** — triggered when an order has remained pending for more than 24 hours, using a reliable timestamp and deduplicated scheduled job. A customer may receive a payment/action reminder only if an action is genuinely available; notify seller/admin only when their action is required. Suppress misleading reminders for internal review/provider confirmation and cancel a queued reminder if the order changes state.
+5. **Order Placement SMS Notification** — triggered after successful order placement/commit. Send customer confirmation if enabled. Notify each seller only about their own order lines and fulfillment data. Admin notifications are separately configurable; do not expose the full multi-vendor order to every seller.
+6. **Signup Bonus SMS Notification** — triggered only after an approved bonus/reward is actually credited. Use the rewards ledger for real amount/points and terms; registration alone must not trigger a false bonus message.
+7. **Order Status Update SMS Notification** — triggered by an authoritative, customer-visible status transition. Notify the customer for configured meaningful statuses; suppress internal-only, duplicate or stale transitions. Seller messages remain seller/order-line scoped.
+8. **Refund Request Update SMS Notification** — triggered by a customer-visible refund/return status such as approved, rejected, partially approved, processing or completed, only where those states exist. Approval is not refund completion; claim funds received only when the payment/refund system confirms it.
+9. **Withdrawal Request Update SMS Notification** — triggered by an approved/rejected/needs-information/processing/completed withdrawal transition. Notify only the requesting vendor's verified phone number. Claim payout completion only after authoritative settlement confirmation.
+10. **Vendor Registration SMS Notification** — triggered after a new vendor application is recorded. Notify designated admin/vendor-review recipients, not every seller or an arbitrary number. Use a safe reference or secure admin link, not sensitive application details. Applicant acknowledgement is a separate configurable message.
+
+- The Admin Notification area must show each entry's title, event key, description, enabled state, recipient rule, template/locale, last update and real delivery health. Blank status fields in the supplied theme are not evidence of activation. Use truthful states such as disabled, configured, blocked, queued, degraded or unavailable.
+- Recipients must come from verified, authorized account/contact records or approved operational contacts—not arbitrary numbers supplied by event payloads or templates. Centralize event routing so separate code paths cannot send conflicting messages.
+- Do not activate an SMS entry if its underlying subsystem is not implemented; show it as unavailable/planned rather than a nonfunctional toggle.
+
+### 54.3 Templates, variables and message construction
+
+- Provide an Admin SMS Templates/Notification Settings interface. Authorized admins may draft, preview with safe fixtures, validate variables, test to an allowlisted number, publish/version and roll back. Sellers cannot edit platform-wide templates.
+- Use documented allowlisted template syntax with safe escaping. Disallow arbitrary code, raw database objects, unsafe URLs and access to secrets. Minimize variables by recipient role; never include passwords, tokens, full payment details, internal notes or another customer/vendor's data.
+- Typical permitted variables include recipient display name, safe order/request reference, approved status, actual credited reward, next-step short link and support contact, sourced from authoritative event data.
+- Use clear concise messages, approved Manticore identity where appropriate, and HTTPS links on the canonical domain. Private actions require authentication and authorization; sensitive data must not be placed in query strings. Prevent open redirects.
+- Account for GSM-7 versus Unicode encoding, segment limits and provider billing. Show estimated characters/segments in the editor and warn when Unicode/long content increases cost. Never silently truncate a required reference, status or legal/opt-out text. Provider's current segment rules are authoritative.
+- Support localization and RTL-safe content. Critical legal/security/market wording requires review; do not silently use an inaccurate fallback. Pin template version or rendered snapshot to queued messages so later edits do not unexpectedly alter them.
+
+### 54.4 Consent, opt-out and market compliance
+
+- Before enabling SMS in a market, document applicable sender registration/number requirements, consent, quiet hours, opt-out, content restrictions, data protection, retention and cross-border processing with responsible owner/provider/legal review. Twilio availability alone does not establish legal permission.
+- Maintain channel/category preferences and consent evidence where required (timestamp, source, purpose and policy version). Keep essential transactional/security/operational SMS separate from optional marketing. Any promotional content or campaign must be separately classified and must not be appended to evade consent.
+- Process applicable opt-out keywords, including STOP where supported, and provider suppression promptly. Check suppression immediately before dispatch, including queued messages. Do not bypass opt-out with another sender. Any transactional exception must be lawful and documented.
+- Apply recipient-local quiet hours to non-urgent messages under approved policy; use only approved exceptions for critical security/time-sensitive events. Store verified phone numbers in normalized E.164 form where appropriate, minimize admin exposure and never disclose a customer's number to unrelated sellers.
+- Define retention/deletion for phone numbers, consent records, message bodies, callbacks and provider logs. Default to minimal metadata rather than indefinite full-message retention.
+
+### 54.5 Reliable delivery, callbacks and failure handling
+
+- Use a durable transactional outbox or equivalent so committed order, cancellation, refund, withdrawal or reward events are not lost during provider outages. SMS failure must not roll back or falsely fail the business transaction.
+- Dispatch asynchronously with bounded retries, exponential backoff/jitter, throttling, timeouts, dead-letter inspection, replay/reconciliation and alerts. Avoid blocking checkout or account workflows on SMS delivery.
+- Use stable idempotency keys based on event, recipient, channel and template policy. Prevent duplicates from retries, repeated clicks, duplicate webhooks or replay; handle stale/out-of-order events and cancel obsolete reminders.
+- Record distinct states such as queued, processing, accepted/submitted, sent, delivered (only when provider callback confirms), undelivered, failed, suppressed and cancelled. Store provider message SID, timestamps, event key, template version and sanitized error as appropriate. API acceptance or “sent” is not “delivered.”
+- If Twilio status callbacks are used, validate authenticity using the provider's current documented signature method and exact configured callback URL. Protect against replay and duplicate/out-of-order callbacks; process idempotently. Never trust unsigned callbacks for delivery status or business/financial actions.
+- Do not retry permanent invalid-number, blocked/opted-out, sender-ineligible or policy failures indefinitely. Provide audited recovery controls and an incident runbook for provider outage, token revocation, account suspension and unexpected spend.
+- No automatic provider fallback unless a separately approved policy covers consent, sender identity, market capability, cost, suppression synchronization and audit.
+
+### 54.6 Cost, security and administrative controls
+
+- Treat SMS segments and destination markets as billable. Monitor estimated/actual usage, spend, provider limits/balance where available, delivery ratio, errors, backlog and oldest queued message.
+- Establish owner-approved budgets, alerts, per-event/per-recipient rate limits, frequency caps and emergency stop before production. Protect against loops, signup/order abuse and repeated status transitions that could generate excessive spend.
+- Keep tokens server-side, restrict provider access, use HTTPS, rotate credentials and redact logs. Provide a controlled test SMS action with profile selection, recipient validation/allowlist, rate limit, fixed safe test content, environment warning and audit. Test sends must not impersonate real business events or contact customers.
+- Integrate with Section 52 settings governance and Section 53 notification lifecycle: credentials are secret references; Twilio sender/profile is an integration; templates are versioned content; event routing, queues and delivery records belong to the notification subsystem. Do not store everything in one untyped settings blob.
+- Admin UI must be accessible/responsive, show truthful configuration and health states, and distinguish provider health from individual message status.
+
+### 54.7 Acceptance tests and launch gates
+
+- Test valid/invalid SID, sender number format/capability, wrong-account sender, token authentication, masking, rotation/revocation, environment separation and server-side permissions.
+- Verify all ten events trigger only after the correct authoritative event; recipient roles are correct; multi-vendor data is isolated; variables are accurate; and no message is sent for failed, rolled-back, duplicate, stale or ineligible events.
+- Test admin/customer cancellation; refund request and supported outcomes; withdrawal request and supported outcomes; vendor registration; reward actually credited; order placement/status transitions; pending reminder after 24 hours and suppression when state changes before dispatch.
+- Test consent, phone verification, opt-out, quiet hours, market sender restrictions, localization/RTL, encoding/segment estimation, safe links and no sensitive-data leakage.
+- Test outbox durability, queue outage/recovery, retries, idempotency, dead-letter/replay, throttling, callback signature/replay validation, duplicate/out-of-order callbacks, truthful delivery status, spend/rate limits, alerting and emergency disable.
+- Launch requires approved Twilio profile, verified SMS-capable sender or approved Messaging Service, secret management, market/consent review, reviewed templates, test evidence, delivery monitoring, budget/rate controls, incident/rotation runbook and owner sign-off. Record tested commit/build, redacted configuration, results, sample messages, provider usage/cost evidence, risks and approval.
+- A documentation change, configured SID, successful API test or green CI alone does not mean SMS is production-ready. This section is requirements documentation only and does not claim Twilio integration, SMS sending, templates, event triggers, callbacks or compliance workflows are implemented.
