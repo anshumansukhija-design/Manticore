@@ -95,3 +95,10 @@ Future API families: customer wallet summary/history/detail; provider-backed fun
 
 Contracts must use integer minor units and explicit currency; require authentication, ownership/RBAC, validated market/transaction eligibility, idempotency keys and audit; return safe masked references only. Client-provided balance/payment success is never trusted. Posted entries cannot be edited/deleted; use compensating transactions. Manual adjustments require dedicated finance authorization, reason/reference and approval controls. API implementation is blocked until approved ledger/state transitions, provider contracts, legal/accounting rules and exact manifest paths exist.
 
+
+## Section 44 API coverage — platform capability inventory
+
+Future API families must cover the Section 44 Admin, Seller, Customer and international modules, including: admin overview/configuration preview-publish-rollback, taxonomy/attribute/brand/catalogue moderation and bulk import, seller KYC/shop/staff/listings/inventory/orders/settlements, customer account/privacy/orders/wishlist/cart, category/shop/business directory and product/offer/variant discovery, checkout/payment/refund/shipping/return, promotion/advertising/search administration, reviews/content/SEO/media, integrations health/sync/revoke/webhook config, analytics/reports/support/notifications, market/locale/currency/tax policy, RBAC/audit/platform health, and wallet/finance operations.
+
+Every mutation requires server-side authentication, role plus object/tenant/market authorization, validated state transition, idempotency where repeatable, consistent typed errors, audit/correlation IDs and rate limits. Bulk endpoints require row-level outcomes. Do not expose provider secrets or permit client-controlled status, price, stock, tenant or balance fields. This registers API coverage targets; route implementations are not claimed.
+
