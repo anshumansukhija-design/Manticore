@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { z } from "zod";
 import { demoCategories } from "@/lib/sample-products";
 import type { CategoryNavigationNode } from "@/lib/server/services/category-page-data";
 import { getCategoryPageData } from "@/lib/server/services/category-page-data";
@@ -10,6 +12,12 @@ type SearchParams = Record<string, string | string[] | undefined>;
 function firstValue(params: SearchParams, key: string): string {
   const value = params[key];
   return typeof value === "string" ? value : Array.isArray(value) ? value[0] ?? "" : "";
+}
+
+function childPageHref(categorySlug: string, page: number): string {
+  const params = new URLSearchParams({ category: categorySlug });
+  if (page > 1) params.set("childPage", String(page));
+  return "/categories?" + params.toString();
 }
 
 function findCategoryPath(
@@ -61,6 +69,20 @@ export default async function CategoriesPage({
   );
   const productTypes = selectedDemoCategory?.items ?? [];
   const childCategories = selectedCategory?.children ?? [];
+  const rawChildPage = firstValue(params, "childPage");
+  const parsedChildPage = z.coerce.number().int().min(1).safeParse(rawChildPage);
+  const requestedChildPage = parsedChildPage.success ? parsedChildPage.data : 1;
+  const childPageSize = 24;
+  const childPageCount = Math.max(1, Math.ceil(childCategories.length / childPageSize));
+  const currentChildPage = Math.min(requestedChildPage, childPageCount);
+  const visibleChildCategories = childCategories.slice(
+    (currentChildPage - 1) * childPageSize,
+    currentChildPage * childPageSize,
+  );
+
+  if (rawChildPage && (!parsedChildPage.success || parsedChildPage.data !== currentChildPage)) {
+    redirect(childPageHref(selectedCategory?.slug ?? "", currentChildPage));
+  }
 
   return (
     <main className="category-browser-page">
@@ -141,7 +163,7 @@ export default async function CategoriesPage({
                 <span>{childCategories.length} categories</span>
               </div>
               <div className="category-browser-product-grid">
-                {childCategories.map((category, index) => (
+                {visibleChildCategories.map((category, index) => (
                   <Link
                     className="category-browser-product-tile category-browser-subcategory-tile"
                     href={"/categories?category=" + encodeURIComponent(category.slug)}
@@ -158,6 +180,22 @@ export default async function CategoriesPage({
                   </Link>
                 ))}
               </div>
+              {childPageCount > 1 && (
+                <>
+                  <p className="mt-4 text-sm text-[#6c756b]" role="status" aria-live="polite">
+                    Showing {(currentChildPage - 1) * childPageSize + 1}–{Math.min(currentChildPage * childPageSize, childCategories.length)} of {childCategories.length} subcategories
+                  </p>
+                  <nav className="mt-3 flex items-center justify-between gap-3 text-sm" aria-label="Subcategory pages">
+                    {currentChildPage > 1 ? (
+                      <Link className="inline-flex min-h-11 items-center" href={childPageHref(selectedCategory?.slug ?? "", currentChildPage - 1)}>← Previous</Link>
+                    ) : <span />}
+                    <span>Page {currentChildPage} / {childPageCount}</span>
+                    {currentChildPage < childPageCount ? (
+                      <Link className="inline-flex min-h-11 items-center" href={childPageHref(selectedCategory?.slug ?? "", currentChildPage + 1)}>Next →</Link>
+                    ) : <span />}
+                  </nav>
+                </>
+              )}
             </>
           ) : (
             <>
