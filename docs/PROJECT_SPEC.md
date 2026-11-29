@@ -55,3 +55,15 @@ Build in staged, small batches. The manifest is the authority for exact paths an
 - Live payment or payout actions before legal/business/provider review
 - Microservices before proven scaling need
 - International launch before currency, tax, shipping, seller verification and legal requirements are reviewed
+
+## Marketplace product operating direction (owner-confirmed)
+The comprehensive product and operations requirements are defined in [MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md](./MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md). It is the companion product source of truth and must be read before planning storefront, taxonomy, shop/business discovery, admin, integrations, advertising or internationalization work.
+
+Key requirements:
+- The homepage is the primary discovery experience; avoid redundant top-level Discover/Products destinations.
+- Homepage modules must expose product categories, products, shops, brands and supported business profiles, while complete eligible catalogues and all approved active shops remain searchable/directory-accessible.
+- Categories and category-specific attributes are admin-managed and expandable, not hardcoded as a fixed complete taxonomy.
+- Admin is the marketplace control center, including homepage/content, theme/font tokens, navigation, catalogue, shops/sellers, orders, finance, advertising, Google/Meta/other integrations, markets, security and platform operations.
+- Routine admin changes must be safe, permissioned, validated, auditable and reversible where appropriate.
+- International readiness is implemented market by market; a country/currency selector alone is not international readiness.
+- Every menu/action must have a defined, tested functional workflow.
