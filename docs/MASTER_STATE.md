@@ -571,3 +571,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - GitHub Actions run 46314783888 passed lint, server-side tests, MongoDB category integration, type-check and production build on this exact head.
 - It selects only published synthetic demo listings in the same category, excludes the current item, prefers same synthetic brand deterministically, and is capped. UI discloses that these are not personalized recommendations or live offers.
 - Owner browser/responsive/accessibility acceptance remains pending. No production recommendation or Admin feature is implemented.
+
+
+## DEMO-VARIANT-SELECT-1 — current verified state (2026-11-30)
+- Current main head: `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`.
+- Display-only product option selection is implemented. Touch targets were enlarged (`31fb8c8389a5`), and the component is keyed by product slug to reset selection when the user navigates to a different listing (`d21ee93ab5e8`).
+- GitHub Actions run [46315088885](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315088885) passed on exact head: lint, type-check and production build.
+- Static review complete; owner-side browser/responsive/keyboard/screen-reader acceptance remains pending. This does not enable purchasable SKU variants or affect price/stock/cart.
