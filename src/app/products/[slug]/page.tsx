@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { RecentlyViewedTracker } from "@/components/recently-viewed-products";
+import { ProductCard } from "@/components/product-card";
 import { notFound } from "next/navigation";
 import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
+import { getRelatedDemoListings } from "@/lib/related-demo-listings";
 import { shopProfileService } from "@/lib/server/services/shop-profile-data";
 
 export default async function DemoProductDetail({
@@ -14,6 +16,7 @@ export default async function DemoProductDetail({
 
   if (!listing) notFound();
   const shopProfile = shopProfileService.getPublicProfile(listing.shopSlug);
+  const relatedListings = getRelatedDemoListings(listing);
 
   const stockLabel = listing.stock === 0
     ? "Out of stock (synthetic)"
@@ -96,6 +99,28 @@ export default async function DemoProductDetail({
           </Link>
         </section>
       </div>
+
+      {relatedListings.length > 0 && (
+        <section className="mt-12 border-t border-gray-200 pt-8" aria-labelledby="related-demo-listings-heading">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="min-w-0">
+              <p className="section-kicker">DEMO CATALOGUE</p>
+              <h2 id="related-demo-listings-heading" className="mt-2 font-serif text-3xl font-normal">
+                Explore more in {listing.category}
+              </h2>
+              <p className="section-description">
+                Other synthetic test listings in this category—not personalized recommendations or live offers.
+              </p>
+            </div>
+            <Link className="button button-light" href={"/products?category=" + encodeURIComponent(listing.categorySlug)}>
+              View category <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="product-grid mt-6">
+            {relatedListings.map((product) => <ProductCard key={product.id} product={product} />)}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
