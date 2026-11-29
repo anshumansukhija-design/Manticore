@@ -260,3 +260,15 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Manual accessibility audit supplements automation for keyboard, screen reader, zoom/reflow, focus and critical error/loading/payment journeys; findings retested.
 - [ ] Release evidence identifies commit/build, environment, tests, defects, approvals, exceptions and rollback/recovery; CI alone is not release acceptance.
 - [ ] Owners and market/provider decisions/runbooks exist; missing owner or decision blocks activation.
+
+
+## Current-domain acceptance gates — Sections 65–66 (2026-11-29)
+- [ ] Applicable market grievance intake/contact, acknowledgement/redress clocks, complaint copy, escalation and NCH convergence process tested before India activation.
+- [ ] Required seller/product/offer/invoice disclosures, sponsored labels, ranking explanation and prior-price evidence are accurate and versioned.
+- [ ] Product-safety/illegal-listing report, moderation decision, appeal and recall-to-purchaser workflow tested.
+- [ ] Restricted/prohibited product and applicable sanctions/export-control screening uses approved sources; uncertain match/missing required evidence fails closed to review.
+- [ ] Consent/withdrawal gates optional tracking; privacy rights/retention and secure account/session recovery are tested.
+- [ ] Buyer-seller messaging is either staffed/moderated with tenant isolation/abuse controls or not exposed; PWA/native apps remain explicitly scoped.
+- [ ] Basic seller-quality oversight has an accountable owner and auditable manual queue if automated scoring is deferred.
+- [ ] Applicable 2027 India amendment readiness has Gazette/legal applicability review, implementation evidence and effective-date release gate.
+- [ ] Section 17 current 17 baseline gates plus Section 65–66 integrity tests are mapped to stable IDs and evidence; no status inferred from UI/CI alone.
