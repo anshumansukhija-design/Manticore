@@ -527,7 +527,7 @@ Before selecting the next implementation batch, use Sections 1–70 of WEBSITE_R
 
 ## Repository-wide traceability gate — 2026-11-29
 
-Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 1–66, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and all 17 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
+Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 1–70, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and all 17 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
 
 
 
@@ -561,8 +561,8 @@ Before international checkout is enabled, implement and approve the delivery-ter
 The repository bootstrap is complete and CI verified. Read `docs/BUILD_START_CHECKLIST.md`; current main has Node 24 pinned, local MongoDB 8.0 Compose and `.env.example`. MongoDB/Mongoose and Zod are accepted initial technical defaults. The exact DB-1 and DB-2 paths are approved in `PROJECT_MANIFEST.md`; add dependencies and update `package-lock.json` with npm in Codespaces, never hand-edit the lockfile. The current demo remains synthetic; this update does not claim backend implementation.
 
 
-## Owner requirements continuation — Sections 67–68
-Use canonical Sections 67–68 as the detailed international marketplace operating and documentation reconciliation supplement. Section 67 covers market/consumer/legal activation, customs and landed cost, regional payment/address capability, finance close, IP/recall, scoped support/WAF/AI budgets, sanctions/export/reporting, seller warehouses/carrier/staff/risk/bulk, customer documents/returns/consent/guest carts/alerts, deterministic pricing/refund/seller recovery, payment ambiguity and migration recovery. Section 68 reconciles Section 51 presence, 17 QA gates and the current-state snapshot rule.
+## Owner requirements continuation — Sections 67–70
+Use canonical Sections 67–70 as the detailed international marketplace operating and documentation reconciliation supplement. Section 67 covers market/consumer/legal activation, customs and landed cost, regional payment/address capability, finance close, IP/recall, scoped support/WAF/AI budgets, sanctions/export/reporting, seller warehouses/carrier/staff/risk/bulk, customer documents/returns/consent/guest carts/alerts, deterministic pricing/refund/seller recovery, payment ambiguity and migration recovery. Section 68 reconciles Section 51 presence, 17 QA gates and the current-state snapshot rule.
 
 Phase 1 is one approved market/legal entity/language/currency pilot. Phase 2/gated capabilities include multi-market/locale/currency, DDP/customs, regional rails, multi-warehouse, carrier/fleet/POD/live ETA, advanced IP/recall, customer wallet funding/transfers, advertising billing, B2B credit, ERP/PIM/WMS and PWA/native apps. All market/provider/legal/accounting decisions must be recorded in Section 47.10 before dependent code or activation. Requirements are not implementation proof.
 
