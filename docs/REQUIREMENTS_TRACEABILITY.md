@@ -474,3 +474,7 @@ Section 71 requires safe fallback and independently administered configuration f
 - Exact code: `src/lib/related-demo-listings.ts`, `src/lib/related-demo-listings.test.ts`, `src/app/products/[slug]/page.tsx`; test registered in `package.json`.
 - Application commit `2709932861596edc916d30022ede85d32b57af70`, CI run 46314783888 passed all workflow checks. Owner browser/accessibility acceptance remains pending.
 - No authenticated/customer personalization, live product data, Admin configuration or production recommendation claim.
+
+## RELATED-DEMO-LISTINGS-1 — 2026-11-30
+- Product-detail “Explore more in this category”: demo navigation implemented. Exact helper, test and detail-page integration committed at `2709932861596edc916d30022ede85d32b57af70`; CI run 46314783888 passed. Scope is published synthetic listings within the same category; deterministic ordering, current-item exclusion and bounded results tested.
+- This does not satisfy personalized recommendation features, live listing recommendations, merchandising ranking or Admin configuration. Owner-side visual and accessibility acceptance is pending.
