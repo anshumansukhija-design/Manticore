@@ -29,19 +29,8 @@ The control documents were created through separate GitHub file commits. The ear
 - Recorded the confirmed /products 404 and the need to build routes only when approved.
 - The owner subsequently authorized Batch 1A as a three-file correction and it is now implemented; see the Batch 1A entry below.
 
-## Proposed Batch 1A (not yet approved; manifest is current authority)
-- Exact file: src/app/products/page.tsx.
-- Purpose: create the /products route that the owner confirmed returns 404, using only existing sample products and a clear demo-content notice.
-- Status: proposed in the manifest; no code generated yet.
-- Separate follow-up work is needed for homepage category counts and sample product-card ratings unless the manifest is updated to include those exact paths in a future batch.
-
-## Next
-1. Owner reviews and approves the current manifest and proposed Batch 1A.
-2. Implement only the single exact file currently listed for Batch 1A.
-3. Self-review the change, fix findings, and report checks that were actually run.
-4. Owner runs the provided Codespace checks and tests /products; record the observed results.
-5. Continue only after the batch is verified.
-
+## Batch 1A supersedes the earlier proposal
+The earlier one-file proposal was superseded when the owner authorized the three-file batch described in conversation. The manifest records the approved exact paths and implementation status.
 
 ## Manifest status clarification — 2026-11-29
 - Self-review found status wording that could imply proposed paths were already approved. The manifest now distinguishes proposed from approved; no application path is approved until the owner explicitly approves the manifest and first batch.
