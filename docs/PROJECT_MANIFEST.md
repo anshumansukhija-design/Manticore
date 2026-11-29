@@ -446,3 +446,19 @@ This batch authorizes an isolated integration test against a disposable MongoDB 
 Batch limit: one new integration test plus package-script and CI-workflow updates (three code/config files). No migration, seed, API, route, production connection or public category-page replacement is authorized.
 
 DB-3D verification: CI run `46292255872` passed all workflow steps, including MongoDB 8.0 integration, lint, model tests, type-check, production build and container teardown for commit `33a700c6315ae63dad115d982d14487961fccb39`. This proves the dedicated CI test database integration only; production persistence and route acceptance remain unverified.
+
+
+## DB-4A — guarded local synthetic category seed (2026-11-29)
+
+This batch adds an explicit opt-in seed command for the existing synthetic demo categories only. It is restricted to a loopback MongoDB host and the exact local development database name `manticore`; the operator must also pass an explicit confirmation flag. The seed is idempotent and upserts the existing demo category names/slugs/order, marking them active only in this local synthetic dataset. It does not seed products, sellers, shops, orders or offers, and does not change the public category page.
+
+| Exact path | Purpose | Dependencies | Acceptance | Status |
+|---|---|---|---|---|
+| `src/lib/server/scripts/seed-demo-categories.ts` | Guarded idempotent seed command and seed operation builder | Existing synthetic `demoCategories`, Category model and DB connection | Require explicit `--confirm-demo-seed`; allow only `mongodb://` loopback host and database `manticore`; reject remote/SRV/wrong database; upsert only known demo slugs; label seeded descriptions synthetic | approved |
+| `src/lib/server/scripts/seed-demo-categories.test.ts` | Test seed data integrity and target guard | Node test runner | Unique valid slugs; deterministic order; confirmation/host/database guard cases | approved |
+| `package.json` | Add `seed:demo-categories` command and run seed tests in `test:models` | Existing Node/tsx test setup | Command still requires the explicit confirmation argument; tests run in CI without MongoDB | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record local demo seed as development-only evidence | CAT-01 partial status | No production taxonomy, route or CAT-01 completion claim | approved |
+| `docs/MASTER_STATE.md` | Record DB-4A scope and safe usage boundary | Exact implementation and CI evidence | Local synthetic data only; public route remains unchanged | approved |
+| `docs/BATCH_LOG.md` | Record implementation, self-review and actual CI result | Actual tests and CI | No unverified outcome claimed | approved |
+
+Batch limit: two new script/test files plus one package-script update (three code/config files). No public route, API, migration, admin UI, production seed, category deletion or product/listing seed is authorized. Existing local records sharing one of the demo slugs will be updated to the approved synthetic demo values when the command is explicitly run.
