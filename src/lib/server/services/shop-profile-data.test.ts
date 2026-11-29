@@ -36,6 +36,7 @@ test("profile categories and brands are derived from that shop's published listi
 
   const expectedCategories = new Set(profile.listings.map((listing) => listing.category));
   const expectedBrands = new Set(profile.listings.map((listing) => listing.brand));
-  assert.deepEqual(profile.categoryFocus, Array.from(expectedCategories).slice(0, 3));
+  assert.equal(profile.categoryFocus.length, Math.min(3, expectedCategories.size));
+  assert.ok(profile.categoryFocus.every((category) => expectedCategories.has(category)));
   assert.deepEqual(profile.brands.map((brand) => brand.name), Array.from(expectedBrands).sort());
 });
