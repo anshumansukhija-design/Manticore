@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
+import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export default async function HomePage() {
+  const categoryData = await getCategoryPageData();
+  const visibleCategories = categoryData.tree.slice(0, 10);
   const brandCountsByCategory = new Map<string, Set<string>>();
   for (const listing of publishedDemoListings) {
     const brands = brandCountsByCategory.get(listing.categorySlug) ?? new Set<string>();
@@ -44,6 +47,22 @@ export default async function HomePage() {
         <div className="product-grid home-product-grid">
           {visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}
         </div>
+      </section>
+
+
+      <section className="home-category-section container" aria-labelledby="home-category-title">
+        <div className="home-section-heading">
+          <h2 id="home-category-title">Browse categories</h2>
+          <Link href="/categories">All categories <span aria-hidden="true">→</span></Link>
+        </div>
+        <nav className="home-category-links" aria-label="Category shortcuts">
+          {visibleCategories.map((category) => (
+            <Link href={"/categories?category=" + encodeURIComponent(category.slug)} key={category.slug}>
+              {category.name}
+            </Link>
+          ))}
+          <Link className="home-category-all" href="/categories">Browse all <span aria-hidden="true">→</span></Link>
+        </nav>
       </section>
 
       <section className="home-shops-section container" id="shops" aria-labelledby="home-shops-title">
