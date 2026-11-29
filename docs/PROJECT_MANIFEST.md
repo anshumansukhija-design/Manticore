@@ -176,3 +176,8 @@ The owner supplement is required reading before planning any future Manticore im
 ## Expanded owner requirements document — 2026-11-29
 
 `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` was expanded from the initial 20-section consolidation to 40 sections after owner review. It incorporates the supplied roadmap Markdown, 18-page PDF, international marketplace/Admin Control Center brief, category screenshot and `ROBUST_MARKETPLACE_ARCHITECTURE_V2.md`. The expanded content adds detailed customer journeys, product/variant/listing separation, seller portal operations, broader category examples, homepage completeness, navigation registry and validation, admin workflows, money/promotion integrity, search/location, API/event/job reliability, data governance, accessibility, operations, B2B/market activation, definition of done, traceability and glossary. It remains a target requirements document; no application path or feature status is promoted by this documentation change.
+
+
+## Operational addendum 41 registered — 2026-11-29
+
+`docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Section 41 is a required specification before implementation of stateful commerce, inventory reservation, payments/webhooks, finance/settlement, ads billing, AI search, media, localization, privacy or production CI. No application paths are authorized by this documentation update. Proposed defaults (including reservation TTL and performance targets) require explicit owner/provider/market approval before production; manifest remains the exact-path gate.
