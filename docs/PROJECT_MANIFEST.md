@@ -638,3 +638,13 @@ The directory already exposes concise fictional address/location and seller/cate
 | `src/app/shops/page.tsx` | Link compact directory cards to the dedicated profile and update disclosure | Compact cards retain address/details; search/pagination/empty state unchanged; no repeated long description; route resolves | approved |
 
 Batch limit: three application files. No new dependency, schema, real business data, seller portal, contact/messaging workflow, hours, policies, verification, promotions or live commerce action is authorized. Shop profile data remains synthetic.
+
+
+### SHOP-DISCOVERY-5 test coverage follow-up (owner-authorized continuation 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/server/services/shop-profile-data.test.ts` | Test known/unknown slug behavior, synthetic disclosure, published-only listing filtering and derived brand/category data | Deterministic Node tests; no DB or network; run in existing CI model-test stage | approved |
+| `package.json` | Include the shop-profile service test in the existing `test:models` script | Existing tests remain included; no dependency or lockfile change | approved |
+
+Batch limit: two code/config files. No new test framework or dependency.
