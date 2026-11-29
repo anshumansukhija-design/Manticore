@@ -3214,3 +3214,54 @@ Section 69 defines the operational evidence required before a Phase 1 pilot is e
 - Store runbooks, restore reports, incident exercise results, alert tests, release records, pilot metrics and sign-offs in an access-controlled evidence location with version, owner, timestamp, environment/commit and retention.
 - Link evidence to OPS-04…OPS-09, relevant QA gates, exact manifest paths and release record. Mark each requirement not implemented, implemented-unverified or verified using the status definitions in Section 63.1.
 - Evidence must be reproducible and must not include unnecessary personal data or secrets. Missing evidence means the gate is pending, not implicitly passed.
+
+
+## 70. Revision review: remaining high-impact requirements and acceptance precision (2026-11-29)
+
+This section records additional requirements from the owner's latest revision that were not fully explicit in the earlier summaries. It does not replace Sections 39, 41.7, 43, 46.8, 47.9–47.12, 48.1–48.17, 67 or 69. Where behavior is already specified there, those sections remain authoritative; this section closes the remaining gaps below. Requirements are target-only until implemented and evidenced.
+
+### 70.1 Revision disposition and source-of-truth rules
+- Section 47.9 is the single Phase 1/Phase 2 boundary. Section 47.10/47.12 is the owner decision register; unresolved decisions block dependent coding or activation. Section 39 is a dated snapshot and requires a fresh branch/commit, MASTER_STATE, file and CI/test check before any current-state claim.
+- The latest owner revision's detail is mapped to existing canonical sections rather than duplicated: recursive taxonomy §51; AI metric correction §41.7; seller finance vs customer stored-value wallet §43; module mapping §46.8; international/financial/seller/customer operations §§47–48 and 67; operational readiness §69.
+- Section 17 and active project controls use 17 QA/security gates. Older 16-gate wording in source material is historical provenance only. Every gate and each composite QA-17 subtopic requires its own evidence; lint/build/CI is not marketplace acceptance.
+
+### 70.2 Canonical product merge/split and identity integrity (CANON-01)
+- Canonical catalogue products remain distinct from seller-owned offers/listings, SKUs, variants, inventory and immutable order-line snapshots. A canonical product merge or split must never transfer seller ownership or rewrite historical order, invoice, price, review, return or financial records.
+- Admin merge/split requires permission, reason, duplicate/identity evidence, impact preview, affected offer/variant/reference counts, explicit confirmation, audit, canonical survivor/alias mapping and redirect/search-index/cache update plan. Preserve old identifiers and resolvable history.
+- Split must assign existing offers/variants to the correct resulting canonical product without duplication, orphaning or silent attribute loss. Merge/split must be idempotent where retried and use optimistic version checks.
+- Provide validation and a safe rollback before dependent writes; after irreversible downstream writes, use documented forward recovery/compensating changes. Acceptance covers preview, unauthorized actor, conflicting edits, duplicate retry, redirects, seller ownership, catalogue/search consistency and unchanged historical snapshots.
+
+### 70.3 Bulk import/export spreadsheet and file safety (BULKSAFE-01)
+- CSV/API bulk jobs retain the staged validation, preview, explicit confirmation, idempotency, row diagnostics and atomic-per-row/all-or-nothing policy in §48.5. Add file/parser limits, safe encoding, duplicate detection, resumable/checkpointed job status and auditable downloadable results.
+- CSV exports must neutralize spreadsheet formula injection for untrusted cells (including values beginning with formula-triggering characters after leading whitespace/control characters). CSV quoting alone is not sufficient. XLSX exports, if supported, must write untrusted values as text cells, not formulas.
+- Imports must not execute macros, formulas, external links or embedded content. Validate file type/content, size, encoding, headers, schema version and ownership; quarantine malformed/hostile files and protect export endpoints with role, scope, rate and audit controls.
+- Acceptance covers formula-injection payloads, malformed/oversized files, duplicate/replayed jobs, partial row failure, cross-seller identifiers, permission denial, resume/retry and output integrity.
+
+### 70.4 Versioned price rules and price-history evidence (PRICERULE-01)
+- Price rules require immutable versions and effective-from/effective-to dates, market/currency eligibility, quantity tiers/MOQ where applicable, seller/platform funding, promotion stacking scope, status and audit. Historical orders use the rule/version and price allocation snapshot that applied at purchase.
+- Price changes and prior-price/discount claims must use the approved market source and calculation window; preserve evidence and display eligibility. Do not retroactively rewrite historical price evidence or imply a discount without substantiation.
+- Cache/index invalidation and checkout revalidation must respect rule version and effective time. If price, currency, market or mandatory fees change after cart review, require customer acknowledgement before payment.
+
+### 70.5 B2B procurement and credit boundary (B2B-01)
+- If approved for a later phase, support organization accounts with tenant-isolated membership/roles, RFQ, quote versions/expiry, purchase orders, MOQ/quantity tiers, negotiated price eligibility, approval history and order conversion.
+- Credit terms, net payment, financing, credit limit, collections and seller financing remain separately gated by owner, legal, accounting and provider approval. Do not expose credit/PO menu actions unless their workflow is operational and authorized.
+- Acceptance covers organization isolation, quote expiry/price change, PO approval, role separation, credit-disabled behavior and immutable order/financial snapshots.
+
+### 70.6 Support SLA and case lifecycle (SUPPORT-SLA-01)
+- Support cases require configurable priority, queue/assignee, market/business calendar, first-response and resolution clocks, applicable statutory/contract deadlines, pause reasons, escalation, reopen/close rules, breach reporting and customer-visible next-update expectations.
+- Clock definitions, holidays, time zones and pause conditions are versioned and owner-approved. Statutory grievance deadlines override ordinary support targets; do not invent one global deadline.
+- Acceptance covers deadline calculation, out-of-hours receipt, reassignment, escalation, reopen, breach, privacy/tenant isolation, audit and unresolved-case launch blocking where applicable.
+
+### 70.7 Feature flags and API/integration lifecycle (PLATFORM-CTRL-01)
+- Provide server-enforced, auditable feature flags/kill switches scoped by environment, market, provider, method, category and cohort where appropriate. Flags cannot bypass authorization, legal holds, financial invariants, retention or committed-order obligations. Emergency disable must preserve in-flight payment/refund/reconciliation and customer support paths.
+- API/integration lifecycle includes versioning, compatibility/deprecation notice, owner, OAuth scope least privilege/revocation, provider sandbox fixtures, contract tests, webhook signature validation, idempotent delivery, dead-letter visibility, controlled replay and retirement handling for in-flight events.
+- Acceptance covers flag propagation/failure, unauthorized flag changes, old/new API compatibility, token scope/revocation, duplicate/replay/dead-letter recovery, provider retirement and safe disable during in-flight transactions.
+
+### 70.8 Event taxonomy and analytics governance (EVENT-01)
+- Define event owner, stable name/version, schema, source/trigger, actor/tenant scope, purpose/legal basis, consent requirement, deduplication key, retention, lineage, quality checks and reconciliation source for each event used by analytics, ranking, advertising, operations or financial reporting.
+- Consent withdrawal and market policy must suppress nonessential analytics/advertising events at collection and downstream use as applicable. Transactional/security events remain purpose-limited and must not be repurposed as marketing without lawful consent.
+- Analytics totals must reconcile to authoritative source records; distinguish estimated, delayed and finalized metrics. Acceptance covers duplicate/missing events, schema evolution, consent withdrawal, tenant isolation, retention/deletion and lineage/reconciliation.
+
+### 70.9 Explicit pilot acceptance package
+- Before pilot go/no-go, assemble one evidence package linked to the approved market/entity and tested commit: signed applicable Section 47.10/47.12 decisions; Section 47.9 Phase 1 scope and disabled-path inventory; market/legal/provider/accounting approvals; critical customer/seller/admin journey results; all applicable QA-01…QA-17 evidence; security/privacy/accessibility/performance review; backup/restore and migration recovery; support/grievance and incident runbooks; monitoring/alert ownership; financial reconciliation/period-close evidence; and named stop/exit/recovery authority.
+- Record test environment, dataset/workload, test version, result, defect/risk, owner, due date, approval and evidence location. A missing or failed critical item blocks launch or requires a documented authorized exception with scope, expiry and compensating control. Documentation, a demo or green CI alone cannot satisfy the package.
