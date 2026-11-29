@@ -447,3 +447,8 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Route and navigation destinations resolve to \`/wishlist\`; header shortcut works with zero count; account wishlist remains gated.
 - [ ] Owner browser acceptance: add/remove from product cards and detail, multiple-card synchronization, route load/empty state, remove/clear, reload persistence, storage blocked/corrupt state, mobile/desktop, keyboard/touch and screen-reader review.
 - [ ] Do not claim real catalogue completeness, account sync, live stock, cart or production wishlist.
+
+
+## WISHLIST-PAGE-1 documentation verification closure
+- Documentation/evidence commit \`2d922bd325f70807d1666063a37b155a2f9234e0\` passed GitHub Actions run [46318810743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318810743) on that exact head: install, lint, server/model tests, MongoDB integration, type-check and production build.
+- This confirms the wishlist implementation and owner-pending manual QA status were recorded in the project controls. Browser acceptance remains pending.

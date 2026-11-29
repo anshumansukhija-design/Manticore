@@ -1289,3 +1289,8 @@ Batch B is blocked until Batch A code CI passes. It is limited to the two paths 
 - Public demo wishlist is \`/wishlist\`; header count links there even at zero. Mobile drawer and footer discovery menu include Wishlist. The account-only \`/account/wishlist\` remains unimplemented/auth-gated.
 - Feature is browser-local synthetic demo data only. No account sync, price/stock snapshot, cart/checkout, reservations, alerts or production customer wishlist.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending. Product catalogue assortment remains synthetic and incomplete.
+
+
+## WISHLIST-PAGE-1 documentation verification closure
+- Documentation/evidence commit \`2d922bd325f70807d1666063a37b155a2f9234e0\` passed GitHub Actions run [46318810743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318810743) on that exact head: install, lint, server/model tests, MongoDB integration, type-check and production build.
+- This confirms the wishlist implementation and owner-pending manual QA status were recorded in the project controls. Browser acceptance remains pending.

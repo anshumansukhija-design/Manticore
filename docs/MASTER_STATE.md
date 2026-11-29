@@ -619,3 +619,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Batch B exact code head \`f7c9bf5adf443928f8da333dcc75836abc070395\` passed run [46318601618](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318601618). Header always links to \`/wishlist\`; public Wishlist links added to mobile drawer and footer.
 - A first Batch A CI attempt at \`4991dd554305f8b09a18a17a473f564acccf4476\` failed lint because the initial breadcrumb used a plain anchor. Replaced with Next Link in \`66b0017717fc914f7c460455ae89e2c22fb93879\`; corrected exact-head CI passed. No failure is hidden.
 - Owner browser/responsive/keyboard/screen-reader acceptance remains pending; no browser acceptance is claimed.
+
+
+## WISHLIST-PAGE-1 documentation verification closure
+- Documentation/evidence commit \`2d922bd325f70807d1666063a37b155a2f9234e0\` passed GitHub Actions run [46318810743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318810743) on that exact head: install, lint, server/model tests, MongoDB integration, type-check and production build.
+- This confirms the wishlist implementation and owner-pending manual QA status were recorded in the project controls. Browser acceptance remains pending.
