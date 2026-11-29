@@ -789,6 +789,18 @@ Batch limit: one application file. No new dependency, route, taxonomy schema, pr
 - Actual nested category nodes are traversed at arbitrary depth. Current synthetic taxonomy is flat at the family level, so the menu labels its product-type shortcuts as synthetic rather than pretending they are real child categories.
 - Accessibility implementation includes modal dialog semantics, initial focus, Escape close, Tab focus containment, return focus, root-rail arrow/Home/End navigation, native Enter/Space activation and visible focus styles. WAI-ARIA APG modal-dialog guidance was consulted: <Link url="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" title="WAI-ARIA APG Dialog (Modal) Pattern"/>.
 - GitHub status/workflow lookup for latest code commit `1888f24cafb7` did not surface a run/status. CI and owner-side desktop/mobile/keyboard/screen-reader verification remain pending; do not mark verified until evidence is available.
+## NAV-2H — planned account, seller, admin and utility menu registry (owner continuation 2026-11-30)
+
+Purpose: establish the distinct menu surfaces and stable planned item/group IDs from the owner checklist and requirements Sections 6, 9, 24 and 44. This is registry architecture only. Do not create pages or expose unfinished destinations.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/navigation/registry.ts` | Add customer-account, seller-portal, admin-control-center and footer sell/support/legal surfaces; group metadata; stable planned entries; registry-vs-visible queries | Account items require authenticated context; seller/admin items are role-scoped; wallet/offers conditional; every future entry remains unimplemented and hidden; group visibility gates child links; current storefront behavior preserved; no authorization implied | approved |
+| `src/lib/navigation/registry.test.ts` | Test stable IDs, surface/group registration, hidden planned entries, role/condition filtering and existing storefront visibility | Node test runner passes; no planned route becomes visible; duplicate IDs rejected/absent | approved |
+| `package.json` | Add registry test to existing `test:models` script | No dependency/lockfile change; existing model tests remain included | approved |
+
+Batch limit: three code files. No route/page, authentication, seller/admin feature, API, permission enforcement or new dependency is authorized by this registry batch. Menu visibility is not access control; server-side RBAC/ownership remains mandatory.
+
 ## CATALOGUE-UX-1 — separate search from filters and pin mobile quick navigation (owner request 2026-11-30)
 
 The catalogue page currently places the text search field in the same visual grid as all filters. Keep search and filters as distinct actions and sections. Category browsing cards are discovery/navigation; the catalogue category selector is an optional filter to narrow catalogue results and must be clearly labeled as such.
