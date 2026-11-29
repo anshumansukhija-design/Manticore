@@ -530,3 +530,11 @@ Self-review: documentation changes do not implement the listed features. No appl
 
 
 SHOP-DISCOVERY-4 verification: final code head `70cb2bac3dbb1b84b42cf9fba947293638be6b3f` passed CI run `46295400348` (install, lint, model tests, MongoDB integration, type-check, build). Manifest paths are marked verified for CI only. Owner browser/responsive and accessibility review remains pending.
+
+
+## A11Y-SHELL-1 — storefront accessibility baseline (2026-11-29)
+
+- Added a skip-to-main-content link before the site header and a focusable shared content wrapper in `src/app/layout.tsx`.
+- Added a semantic main landmark around homepage sections in `src/app/page.tsx`; the shared layout no longer wraps all route children in a main landmark, avoiding nested main landmarks on existing routes.
+- Added visible focus styling, skip-link reveal-on-focus, 44px minimum targets for existing header/menu/mobile quick navigation, and header sizing adjustments for tablet and 320px layouts in `src/app/globals.css`. Existing reduced-motion rule retained.
+- Reviewed three code diffs; no new dependencies/routes or marketplace functionality added. CI run `46296288773` for final CSS head is queued/in progress. Browser, keyboard-only, screen-reader, contrast and full responsive acceptance remain unverified.
