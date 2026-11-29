@@ -59,9 +59,11 @@ export default async function ProductsPage({
 
   const category = demoCategories.some((item) => item.slug === rawCategory) ? rawCategory : undefined;
   const shop = demoShops.some((item) => item.slug === rawShop) ? rawShop : undefined;
-  const availableBrandSlugs = category
-    ? new Set(publishedDemoListings.filter((listing) => listing.categorySlug === category).map((listing) => listing.brandSlug))
-    : new Set(demoBrands.map((item) => item.slug));
+  const query = valueOf(params, "q").trim().slice(0, 100) || undefined;
+  const brandScopeListings = category || query
+    ? filterDemoListings({ category, q: query })
+    : publishedDemoListings;
+  const availableBrandSlugs = new Set(brandScopeListings.map((listing) => listing.brandSlug));
   const availableBrands = demoBrands.filter((item) => availableBrandSlugs.has(item.slug));
   const brand = availableBrandSlugs.has(rawBrand) ? rawBrand : undefined;
   const stock = stockOptions.includes(rawStock as (typeof stockOptions)[number])
@@ -75,7 +77,7 @@ export default async function ProductsPage({
     : "featured";
 
   const filters: DemoListingFilters = {
-    q: valueOf(params, "q").trim().slice(0, 100) || undefined,
+    q: query,
     category,
     shop,
     brand,
