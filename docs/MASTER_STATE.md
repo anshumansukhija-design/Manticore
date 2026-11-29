@@ -2,38 +2,54 @@
 
 Last updated: 2026-11-29
 
-## Verified milestone
-- GitHub repository: https://github.com/anshumansukhija-design/Manticore
+## Verified application milestone
+- Repository: https://github.com/anshumansukhija-design/Manticore
 - Branch: main
-- Foundation: Next.js App Router, TypeScript, Tailwind CSS v4.
-- Homepage and shared header/footer/product card/sample data are present.
-- User's Codespaces terminal successfully installed dependencies after `git pull origin main`.
-- User-provided terminal output confirmed `npm run lint`, `npm run typecheck`, and `npm run build` passed.
-- Development server started successfully; homepage returned HTTP 200.
-- A request to `/products` returned 404 because that route has not been implemented. This is expected at this stage.
-- GitHub Actions CI workflow exists, but its run status has not yet been verified.
+- Next.js App Router, TypeScript and Tailwind CSS v4 foundation exists.
+- User terminal output confirmed dependency installation completed after syncing from origin/main.
+- User terminal output confirmed lint, TypeScript typecheck and production build passed.
+- User terminal output showed dev server ready and homepage GET / returned HTTP 200.
+- GET /products returned 404 because no product route exists yet.
+- GitHub Actions workflow exists; its run status has not been verified.
+
+## Project control documents
+The following have been created on GitHub under docs/:
+- PROJECT_SPEC.md
+- PROJECT_MANIFEST.md
+- MASTER_STATE.md
+- ARCHITECTURE.md
+- ARCHITECTURE_DECISIONS.md
+- DEPENDENCY_MAP.md
+- BATCH_LOG.md
+- API_CONTRACTS.md
+- DATA_MODEL.md
+- AI_SEARCH_SPEC.md
+- SECURITY_CHECKLIST.md
+- QA_CHECKLIST.md
+- RELEASE_CHECKLIST.md
+
+The user-provided detailed build roadmap remains attached in this conversation; docs/BUILD_ROADMAP_AND_PROMPTS.md is planned but not yet copied into the repository.
 
 ## Current status
-- Project control documents: being initialized.
-- Manifest: draft; requires owner review/approval before application-code batches.
-- Database/API/authentication: not implemented.
+- Stage 0 control docs: substantially initialized.
+- Manifest: draft and requires owner review/approval before application-code generation.
+- Database/API/auth: not implemented.
 - Product/shop database search: not implemented.
 - AI search: not implemented.
-- Customer/seller/admin workflows: not implemented beyond static homepage presentation.
-- Checkout/payments: not implemented.
+- Seller/customer/admin workflows: not implemented beyond homepage foundation.
+- Orders/payments: not implemented.
 
-## Next approved process
-1. Complete and review project control documents.
-2. Review/approve the manifest and dependency order.
-3. Start the next manifest-approved batch only.
-4. User runs provided terminal commands and shares actual output.
-5. Update this state and batch log only with verified results.
+## Next step
+1. User syncs the new docs from GitHub into Codespaces.
+2. User reviews docs/PROJECT_MANIFEST.md and confirms approval.
+3. Complete remaining Stage 0 housekeeping, including adding the supplied roadmap file and recording the manifest approval.
+4. Begin the first approved application batch only.
+5. User runs checks and shares actual output; update state only after evidence.
 
 ## Working rules
-- User handles Codespaces terminal commands; provide beginner-friendly copy/paste instructions.
-- Work in batches of 1–3 files, complete contents only.
-- Preserve existing files and working behavior.
-- Do not create files outside the approved manifest.
-- Do not claim unrun tests or builds passed.
-- Keep secrets out of source control.
+- User handles terminal commands; provide clear, beginner-friendly copy/paste steps.
+- Work in batches of 1–3 files and only exact manifest-approved paths.
+- Preserve existing work and behavior.
+- Do not claim unrun tests/builds passed.
+- Never commit secrets.
 - Ask only for account verification, secrets, paid services, live transactions, legal/business choices or irreversible actions.
