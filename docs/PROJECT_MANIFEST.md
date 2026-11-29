@@ -488,7 +488,7 @@ This correction updates the existing customer header navigation to follow the ho
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/components/site-header.tsx` | Update desktop and mobile header navigation labels/destinations and search/menu behavior | Homepage-led nav; All Categories points to `/categories`; All Shops to `/shops`; Brands to homepage brand section; catalogue remains accessible through search/menu; unsupported offers/account/orders/cart are not shown; keyboard-accessible mobile menu closes after navigation | in-progress |
+| `src/components/site-header.tsx` | Update desktop and mobile header navigation labels/destinations and search/menu behavior | Homepage-led nav; All Categories points to `/categories`; All Shops to `/shops`; Brands to homepage brand section; catalogue remains accessible through search and mobile menu; mobile bottom bar provides Home/Categories/Search/Shops/Sell; Search focuses the header input; unsupported offers/account/orders/cart are not shown; keyboard-accessible menu closes after navigation | in-progress |
 | `src/app/globals.css` | Update responsive header/menu presentation only as needed | Desktop/tablet/mobile layouts, visible focus, no horizontal overflow, menu toggle accessible; preserve existing visual system | in-progress |
 | `docs/MASTER_STATE.md` | Record menu correction and scope boundary | No unsupported workflow claimed | approved |
 | `docs/BATCH_LOG.md` | Record changes, self-review and CI evidence | Actual results only | approved |
