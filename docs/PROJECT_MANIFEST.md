@@ -228,3 +228,8 @@ Section 47 in WEBSITE_REQUIREMENTS_AND_PROCESS.md is approved requirements-only 
 
 
 Section 47.11 additionally specifies market/lane export-control and sanctions screening, product safety certification and lot/recall traceability, marketplace consumer disclosures (seller/platform roles, ranking/sponsored placement, total price and rights), chargeback representment evidence/deadlines, seller risk/liability and market-specific statutory reporting. Requirements only; exact implementation paths/tests need future manifest approval.
+
+
+## Section 48 owner requirements and documentation sync (2026-11-29)
+- Requirements source: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` §48. No new application paths are authorized by this requirements batch; no schema, dependency, credential, provider or live market/payment capability is approved.
+- Follow-up implementation must add exact paths to this manifest before coding and remain within the small, reviewed code-batch protocol. Section 48 Phase 1 acceptance is limited to the approved pilot market and owner decisions; later cross-border/advanced capabilities remain gated.
