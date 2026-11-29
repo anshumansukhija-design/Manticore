@@ -108,5 +108,10 @@ Canonical requirements source: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sectio
 - Second-pass audit corrected stale authority/traceability ranges, clarified Phase 1 mandatory safeguards versus deferred optional features, and tied restricted-product screening, baseline account/session/privacy and incident handling to market/category activation.
 - `docs/REQUIREMENTS_TRACEABILITY.md` was extended to Sections 50–66 at commit `867a70e33852542f9a7017b2c535b9e34f36001f`. This ledger records new requirements as specified/not implemented and identifies the current Phase 1 blockers.
 - Current app remains a synthetic demo storefront; no production database/auth/RBAC, real seller/customer/admin workflows, commerce/payment/fulfillment, grievance/consent/compliance workflows or market activation is verified. Prior CI runs cover only the named UI commits; browser/visual review remains pending.
-- Pending next governance step: reconcile exact requirement IDs and actual status across PROJECT_MANIFEST, MASTER_STATE, architecture/contracts, QA/security/release checklist and the implementation batch log before selecting the next small code batch. Do not add broad application code from this requirements update.
+- Documentation synchronization is complete for the current Sections 1–66 scope across requirements, traceability, manifest, master state, architecture decisions, API/data contracts, dependency map, QA/security/release checklists and batch log. Before the next code batch, inspect the actual current branch/tree and tests, then select exact manifest-approved paths and update implementation status only from observed evidence. Do not add broad application code from this requirements update.
 
+
+
+## Current-domain supporting-document synchronization completed — 2026-11-29
+
+The second-pass audit synchronized current Sections 65–66 into QA, security, release, dependency, architecture-decision, API-contract, conceptual data-model and batch-log docs. Latest canonical requirements closure commit: `688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905`; traceability closure commit: `c0587b2e91f4ae7452a6364d806f95625fdcdeb7`. All changes are documentation-only. Production marketplace features remain unimplemented; next step is current-code inspection and a small approved implementation batch.
