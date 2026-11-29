@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DemoWishlistProducts } from "@/components/demo-wishlist";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export default function WishlistPage() {
   return (
     <main className="section container">
       <nav aria-label="Breadcrumb" className="section-description">
-        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Wishlist</span>
+        <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span aria-current="page">Wishlist</span>
       </nav>
       <header className="mb-4">
         <p className="section-kicker">BROWSER-LOCAL DEMO</p>
