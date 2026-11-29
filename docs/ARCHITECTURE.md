@@ -68,7 +68,7 @@ Admin modules call authorized server services; configuration writes are validate
 Market configuration is an explicit domain object containing supported locale/currency, tax and invoice settings, payment methods, shipping/returns, seller eligibility, product restrictions and policies. A market is not public/active until its readiness requirements are met.
 ## Additional architecture constraints from the complete engineering playbook
 
-See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 2–5 and 16–17.
+See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2–5 and 16–17.
 
 - Keep the modular monolith and explicit feature-service boundaries.
 - Routes/pages orchestrate feature services; no raw DB queries or direct model imports from UI/routes.
