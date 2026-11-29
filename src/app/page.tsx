@@ -75,7 +75,7 @@ export default function HomePage() {
       <section className="section container discovery-section" id="shops">
         <div className="section-heading">
           <div><span className="section-kicker">SHOP DISCOVERY</span><h2>Meet the shops</h2><p className="section-description">Browse sample storefronts and explore the products assigned to each demo shop.</p></div>
-          <span className="demo-status">45 FICTIONAL SHOPS</span>
+          <Link className="text-link" href="/shops">Browse all 45 shops <span>→</span></Link>
         </div>
         <div className="shop-grid">
           {visibleShops.map((shop, index) => (
