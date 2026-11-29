@@ -467,3 +467,10 @@ Section 71 requires safe fallback and independently administered configuration f
 - `STOREFRONT-03`, feature #12 (Recently viewed / Continue shopping): **demo-only partial**. Browser-local history and tests are present on main commit `1e61ce1b49bd54d9c8611066e6599ec7ed06f676`; CI run 46314339422 passed lint, server tests, MongoDB integration, type-check and build. No account sync, real catalogue personalization, purchase or cross-device tracking.
 - `STOREFRONT-01`, predictive search: **synthetic demo implementation exists** in `src/components/site-header.tsx`, `src/app/api/search/suggest/route.ts` and `src/lib/server/services/search-suggestion-data.ts`; typed suggestions are backed by demo categories, listings, shops and brands. This is not production/live search.
 - Owner-side browser/accessibility acceptance remains pending. All other Section 71 items remain not implemented or dependency-gated; Admin Experience Manager is blocked by auth/RBAC and persistent config/audit.
+
+
+## Section 71 demo category exploration evidence — 2026-11-30
+- Related demo category browsing is a limited storefront demonstration for feature #13, not the production recommendation engine. `getRelatedDemoListings` selects up to four published synthetic listings within the current category, excludes the current listing, and deterministically prefers same-brand records.
+- Exact code: `src/lib/related-demo-listings.ts`, `src/lib/related-demo-listings.test.ts`, `src/app/products/[slug]/page.tsx`; test registered in `package.json`.
+- Application commit `2709932861596edc916d30022ede85d32b57af70`, CI run 46314783888 passed all workflow checks. Owner browser/accessibility acceptance remains pending.
+- No authenticated/customer personalization, live product data, Admin configuration or production recommendation claim.
