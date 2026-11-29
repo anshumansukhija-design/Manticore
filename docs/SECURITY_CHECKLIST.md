@@ -66,3 +66,18 @@ Use this checklist during feature implementation and before pilot launch. Mark i
 - [ ] Audit logs cover sensitive actions.
 - [ ] Dependency and CI checks are maintained.
 - [ ] Privacy, terms, seller policy, tax and legal review completed before public launch.
+## Additional security requirements from complete roadmap
+
+See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 2, 10–17.
+- [ ] Server-side RBAC and tenant/resource ownership checks on every private seller/customer/admin operation.
+- [ ] Validate all request/query/form/env/AI payloads; allowlist sort/filter/provider/destination types.
+- [ ] Rate-limit authentication, search/AI, uploads, checkout and sensitive admin endpoints.
+- [ ] Validate upload MIME/size, safe filenames and storage access; do not trust extension alone.
+- [ ] Prevent XSS/NoSQL injection; safely render user-generated content and restrict URL destinations.
+- [ ] Encrypt integration credentials at rest, mask after save, support rotation/revocation; never expose secrets to client bundles or logs.
+- [ ] OAuth scopes are least-privilege; consent-aware Google/Meta tracking and privacy by market.
+- [ ] Verify payment webhook signatures and idempotency; protect replay/duplicate effects.
+- [ ] Use transactions/atomic conditional updates to prevent oversell and double stock/payout operations.
+- [ ] Audit privileged actions immutably; sensitive configuration is permissioned and reviewed.
+- [ ] No arbitrary script/HTML/JS or unrestricted CSS injection through admin theme/menu configuration.
+- [ ] Restricted products, seller verification, appeals and moderation controls are enforced server-side.
