@@ -484,3 +484,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 ### Brand URL refinement
 - Brand card URLs now use the brand slug as the path identity and preserve only the selected category query; removed the redundant duplicate brand query parameter.
 - Latest application code commit: a5e3de33a64f7b261e532525c2b64681b67e4fde. New CI run pending.
+
+
+## Correction — restore homepage catalogue sections (2026-11-30)
+- Owner clarified that the existing homepage category catalogue and product catalogue were to be preserved. Only the **Browse by brands** section was meant to be redesigned using the existing catalogue/category visual language.
+- Restored the original compact **Browse categories** section, using the existing category page data source and its previous category chips. The **Products to explore / Browse catalogue** section was retained; it was not intended to be removed.
+- The brand discovery section remains separate: category → associated brands → dedicated brand product catalogue → product detail. Do not remove or replace the category/product catalogue sections when iterating on brand discovery.
+- Correction commits: homepage category section `045afc901ccec7b4a5e46eb99a7a8e53f55e2676`; category styles `3db7adea98016dfb977fec327e95fef33fb3ae21`. CI/browser verification pending.
