@@ -166,3 +166,10 @@ Follow Section 44 priority and Section 46 acceptance, with actual manifest and r
 14. Wallet, ads, integrations, B2B and market activation only after core/legal/provider gates.
 
 Every future batch must name exact manifest-approved paths, dependencies, acceptance tests and evidence. At most 1–3 code files per batch. No empty routes, decorative actions, broad code generation, direct balance mutation, client-authoritative totals, or claims of test success without observed results.
+
+
+## Live application source recheck — 2026-11-29
+
+Fetched the current `main` versions of `src/lib/sample-products.ts`, `src/app/page.tsx`, `src/app/products/page.tsx`, `src/app/products/[slug]/page.tsx`, `src/app/shops/page.tsx`, `src/components/site-header.tsx`, `src/app/globals.css` and `package.json`.
+
+Observed: storefront routes use synthetic fixtures and contain no database-backed catalogue or real checkout/payment flow; package scripts provide dev/build/lint/typecheck. The category-browser page `src/app/categories/page.tsx` is **absent** from current main; header Categories still points to the homepage anchor, and the category-browser styles are absent. This remains a known repository reconciliation issue, not a Section 46 implementation. Do not mark category navigation complete or claim all menu destinations are implemented. Restore/reconcile the prior approved category-browser change in a separate exact-path, small code batch, then run CI/browser checks.
