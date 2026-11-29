@@ -680,3 +680,14 @@ GitHub Actions run 46299358107 passed on application commit 94eb12dc22a77d80d361
 - Updated the shop profile breadcrumbs, category/brand chips, product listing links and pagination links to meet the 44px minimum touch target requirement.
 - Exact path: `src/app/shops/[slug]/page.tsx` (already authorized in SHOP-DISCOVERY-5).
 - Latest profile-page code commit: 96618bbd2e8745a2e67f3fb687f86a33e91f31ae. CI run 46299607305 is pending; the profile route remains in-progress until this run passes.
+
+
+## NAV-2F — paginate large category sibling lists (owner-authorized continuation 2026-11-30)
+
+The category browser already traverses arbitrary depth iteratively, but a category with a very large direct-child list currently renders every child tile at once. Add URL-preserving pagination for child tiles to keep the recursive taxonomy usable without introducing a depth limit.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/categories/page.tsx` | Validate a `childPage` query parameter and paginate direct child category tiles with a stable page size | All children remain reachable; no fixed taxonomy depth; category selection/breadcrumb/back links reset pagination; URL preserves selected category/page; page range and accessible previous/next controls shown only when needed; leaf product types and category results unchanged | approved |
+
+Batch limit: one application file. No taxonomy schema, database API, new route, dependency or category-depth cap is authorized.
