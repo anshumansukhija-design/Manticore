@@ -97,3 +97,14 @@ Architecture target remains a modular monolith with explicit domain/service cont
 - Node.js 24 LTS is pinned in `.nvmrc` and consumed by CI.
 - Local MongoDB 8.0 is provided by `compose.yaml`; use `.env.example` as a local-only template.
 - No database connection/model/service code has been implemented yet. DB-1 and DB-2 are the next approved server-foundation batches in `PROJECT_MANIFEST.md`.
+
+
+## International market and transaction integrity architecture — 2026-11-29
+- Keep market rules, payment/shipping provider capability, address/tax validation, sanctions/export screening, consent, legal disclosure and shipping eligibility behind versioned, evidence-backed domain services. No AI-generated classification may authorize restricted goods, sanctions clearance or tax treatment.
+- Model seller warehouses and per-location inventory as a ledger with transaction-backed reservations and explicit allocation; carrier label creation, acceptance, pickup, delivery and RTO inspection are distinct events.
+- Finance uses immutable ledger/journal entries, effective-dated rules, period close locks, reconciliation queues and compensating corrections. Capture, provider settlement, seller payout and refund are separate state machines.
+- Checkout/payment orchestration uses idempotency and provider reconciliation for unknown outcomes; retry only after lookup/reconciliation. Do not release committed stock or ask customers to repeat payment while status is unknown.
+- Customer documents are private, time-limited and order/version-bound; package status is independent; line/quantity eligibility drives partial delivery/return/refund.
+- Support access is ticket-bound, masked/read-only by default; elevated view-as requires separately approved just-in-time controls and immutable audit. WAF/rate/AI budgets are actor- and risk-aware.
+- Use expand/contract migrations, checkpointed idempotent backfills, staging rehearsal and forward-fix recovery. Destructive rollback after writes is not presumed safe.
+- Phase 1/2 and owner decisions in Sections 47.10 and 67.1 gate implementation. See canonical Sections 67–68; requirements are not deployed capabilities.
