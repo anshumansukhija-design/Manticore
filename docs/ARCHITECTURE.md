@@ -87,3 +87,7 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` to map owner requirements to domain boun
 
 ## Current implementation snapshot and navigation integrity
 The current main application is a Next.js synthetic demo using fixture data; it is not connected to the target modular-monolith domain/server layers. The focused branch restores the approved category browser, removes footer links to absent routes and makes CI lockfile-based. Keep route registry truthful: do not add placeholder seller/help/policy routes merely to satisfy presentation. Domain services, server auth/ownership and durable persistence must precede protected workflows.
+
+
+## Section 47 architecture implications and phase boundaries
+Architecture target remains a modular monolith with explicit domain/service contracts. Section 47 requires market-aware customs/landed-cost and reverse-logistics services; provider capability adapters for regional payments/address/tax validation; immutable finance periods and reconciliation exceptions; evidence-based IP/recall workflows; scoped support access and centralized risk/WAF policy; location-aware inventory/allocation and carrier/fleet event adapters; private customer document/return/notification services. These modules must not bypass server RBAC, tenant ownership, audit, outbox/idempotency or immutable snapshots. Phase 1 uses one approved market and only core provider/operational capabilities; advanced international, fleet, wallet, ads and integrations remain gated. No domain module is approved to be implemented directly in UI/page components.
