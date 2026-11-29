@@ -25,7 +25,7 @@ The current application is a synthetic demo storefront, not a production marketp
 - /products supports URL-based search, category/shop/brand/stock/condition/price filters, sorting, pagination and empty states.
 - /products/[slug] shows published synthetic listing details.
 - /shops searches and paginates the synthetic shop directory.
-- The category browser is being restored in the current focused branch; it is not present on main until that branch is merged.
+- The category browser is available at /categories on main. It uses the synthetic demo taxonomy; browser/visual review remains to be performed in Codespaces.
 
 All catalogue facts are synthetic; there are no real shops, prices, ratings, reviews, inventory or offers. Purchases are disabled.
 
@@ -45,7 +45,7 @@ Run:
 - npm run typecheck
 - npm run build
 
-Earlier CI runs passed the listed checks for their specific demo/UX commits: DEMO-1 run 46250986602, UX-1 run 46251963051, UX-2 run 46252128856, and homepage category expansion run 46252224262. These do not verify the current focused branch. Browser interaction and visual review in Codespaces remain necessary.
+Earlier CI runs passed the listed checks for their specific demo/UX commits: DEMO-1 run 46250986602, UX-1 run 46251963051, UX-2 run 46252128856, and homepage category expansion run 46252224262. The focused branch CI run 46261452354 passed install, lint, typecheck and production build. Browser interaction and visual review in Codespaces remain necessary.
 
 ## Engineering rules
 
