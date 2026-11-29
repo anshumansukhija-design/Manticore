@@ -1351,3 +1351,11 @@ Acceptance requires static review of exact diffs, lint, model/server tests, type
 - Code commit `a6e95138de7f1bbd44c9c2a9000b899d51153549` passed GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) on the exact head: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - The card heart is now a standalone heart treatment without an enclosing circular surface; the mobile search is a lower full-width row below brand/actions; product detail save action is placed beside the price.
 - Browser-local wishlist behavior, route, events and storage semantics are unchanged. Owner visual/mobile/touch/keyboard/screen-reader acceptance remains pending; no local browser test is claimed.
+
+
+## PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 — owner-authorized detail layout refinement (2026-11-30)
+Owner requests the product-card heart closer to the upper-right corner and a compact product detail purchase area: price with heart-only wishlist control aligned right, followed by an Add to cart placement below. Exact paths authorized:
+- `src/app/globals.css`: card heart offsets and detail price/action layout styling.
+- `src/components/demo-wishlist.tsx`: detail wishlist control becomes icon-only while retaining accessible name, pressed state, storage sync and status feedback.
+- `src/app/products/[slug]/page.tsx`: place price and heart on one row; show a disabled, clearly marked “Add to cart — Coming soon” because cart/checkout is not implemented. No cart behavior, inventory reservation, payment or order functionality is authorized.
+CI must pass on exact code head. Owner browser/mobile/keyboard/screen-reader review remains pending.
