@@ -35,7 +35,7 @@ Restored/updated:
 Status: PR #2 merged to main. Final-head CI run 46261452354 passed npm ci, lint, typecheck and production build. Browser/visual checks remain pending.
 
 ## Requirements update
-Sections 1–66 are the canonical owner requirements. Section 47 separates Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target; it adds customs/DDP and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/WAF, seller location/carrier/tax/staff, customer documents/returns/preferences and conditional fleet operations. All are requirements, not implemented features. See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/REQUIREMENTS_TRACEABILITY.md`.
+Sections 1–70 are the canonical owner requirements. Section 47 separates Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target; it adds customs/DDP and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/WAF, seller location/carrier/tax/staff, customer documents/returns/preferences and conditional fleet operations. All are requirements, not implemented features. See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/REQUIREMENTS_TRACEABILITY.md`.
 
 ## Not implemented / launch blockers
 - Production database, migrations and repository/service layer.
@@ -91,8 +91,12 @@ MongoDB + Mongoose and Zod are accepted as initial technical defaults under ADR-
 
 
 ## Owner requirements update — 2026-11-29
-- Canonical target specification: docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–68.
+- Canonical target specification: docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–70.
 - Added detailed international market, consumer-protection, customs, finance-close, regional payment/address, seller warehouse/carrier/staff, customer documents/returns/consent/guest-cart, pricing/refund, payment reconciliation and migration recovery requirements.
 - Reconciled taxonomy cross-reference: Section 51 is present on current repository main.
 - Reconciled QA count: 17 gates (16 base + expanded gate 17). Historical source material's 16-gate count is not current QA policy.
 - Current app remains a synthetic demo; no Section 67 feature is implemented by this requirements update. Owner decisions and release gates remain required.
+
+
+## Current requirements snapshot — Section 70
+The current target specification extends through Section 70. The owner revision adds canonical product merge/split, safe bulk spreadsheet/file handling, effective-dated price rules, gated B2B procurement/credit, support SLA clocks, server-enforced feature/API lifecycle, event taxonomy and consent-aware analytics, and signed pilot evidence. These are requirements only. The 17 QA/security gates remain evidence-based and pending where tests have not run. Phase 1/2 and unresolved owner decisions remain governed by §§47.9–47.12.
