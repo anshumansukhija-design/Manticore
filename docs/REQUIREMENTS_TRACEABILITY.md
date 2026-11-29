@@ -294,3 +294,58 @@ All rows begin as **Requirement recorded / Not implemented** unless implementati
 | CONS | Purpose/vendor/channel consent, affirmative market consent, transactional/security vs marketing, suppression and audit | §65.4, §67.2, §67.14 | Consent lifecycle and send-suppression tests |
 
 **Traceability completeness rule:** exact IDs must be expanded into individual requirement rows during batch planning; family labels above are an index, not permission to omit requirements. Each final row names exact manifest path(s), API/data contract, test ID, status, commit/CI evidence and owner decision. No row is Verified without evidence.
+
+
+## Section 67 detailed stable IDs — reserved, not implemented
+
+| ID | Requirement | Source / evidence |
+|---|---|---|
+| EXP-01 | Exporter/importer identity, registration and liability evidence | §67.12; seller verification/export file |
+| EXP-02 | License/credential and export clearance references | §67.12; permissioned document and status tests |
+| EXP-03 | HS/origin/customs declarations and versioned documents | §67.3, §67.12; customs lane fixtures |
+| EXP-04 | Order-to-invoice/shipment/settlement/payout/FX/remittance reconciliation | §67.12; reconciliation report |
+| CAT-01 | Unlimited recursive category depth, cycle prevention and resource safeguards | §7, §22, §51; deep-tree tests |
+| CAT-02 | Recursive attributes, eligibility, seller forms, filters, SEO and sitemap | §51, §56; deep route and inheritance tests |
+| SHOP-01 | Seller-owned warehouse/location metadata and pickup/carrier capability | §67.9; ownership/validation tests |
+| SHOP-02 | Per-location inventory ledger, reservation, safety stock and transfers | §67.9; concurrency/reconciliation tests |
+| SHOP-03 | Allocation/split fulfillment and no location oversell | §67.9; allocation and stress tests |
+| ADM-01 | Market activation checklist and legal evidence register | §67.2; signed market evidence |
+| ADM-02 | Grievance, consumer disclosure, price-history and ranking controls | §67.2; market acceptance tests |
+| INT-01 | Provider capability, merchant entity, fee/limit/webhook matrix | §67.4; provider contract/capability tests |
+| INT-02 | Regional rails, mandate lifecycle, address/tax-ID and data-transfer controls | §67.4; country test suite |
+| COM-01 | Payment/order/reservation idempotency and unknown-outcome recovery | §67.16; provider failure matrix |
+| COM-02 | Deterministic pricing waterfall and integer-minor-unit allocation | §67.15; currency rounding/property tests |
+| COM-03 | Partial refund, captured-refundable ceiling and seller recovery | §67.15; partial refund ledger reconciliation |
+| FIN-01 | Financial close/lock/reopen and prohibition on backdated edits | §67.5; period close audit |
+| FIN-02 | Settlement imports, reconciliation exception queue and chargeback evidence | §67.5; settlement batch tests |
+| ADV-01 | Sponsored labeling, organic separation, budget/billing and transparency | §67.2; ranking/label audit |
+| MKT-01 | Consumer, seller/product, price-history, total price and grievance disclosure | §67.2; market sign-off |
+| MKT-02 | Ranking explanation, consent/data-use, fee bundling and dark-pattern review | §67.2; audit and consent tests |
+| SEC-01 | Ticket-bound masked support access and controlled view-as | §67.7; negative RBAC/audit tests |
+| SEC-02 | WAF, bot, actor-aware rate limits and account enumeration resistance | §67.7; abuse simulations |
+| SEC-03 | AI budgets, schema/timeout/fallback and cost abuse controls | §67.7; latency/cost/prompt-injection tests |
+| OPS-01 | Carrier label vs acceptance/pickup/delivery evidence | §67.10, §67.16; carrier event tests |
+| OPS-02 | RTO receipt/inspection, claims and authorized restock/quarantine | §67.10, §67.16; physical disposition workflow |
+| OPS-03 | Expand/contract migrations, checkpointed backfill and forward recovery | §67.17; staging rehearsal |
+| QA-01…QA-17 | Full canonical 17-gate suite | §17; each test ID/result/commit recorded |
+| GRV-01 | Complaint privacy, deadline/SLA, escalation and helpline process | §67.2; deadline tests |
+| MSG-01 | Thread/attachment tenant isolation, safety, report/appeal and retention | §65.2, §67.7; hostile attachment tests |
+| TRU-01 | IP/counterfeit/brand rights intake, evidence, notice and appeal | §67.6; rights-scope lifecycle tests |
+| TRU-02 | Repeat-infringer policy, strike expiry and proportionate enforcement | §67.6; appeal/outcome tests |
+| TRU-03 | Lot/batch recall, sale pause, buyer notice and disposition | §67.6; recall drill |
+| DISC-01 | Seller/product and seller-of-record disclosure snapshot | §67.2, §67.13; checkout snapshot test |
+| DISC-02 | Private time-limited order documents bound to version | §67.13; authorization/expiry test |
+| DISC-03 | Split-package status and line/quantity completion/return | §67.13; partial delivery test |
+| CONS-01 | Purpose/vendor/market consent and audit | §67.2, §67.14; consent lifecycle tests |
+| CONS-02 | Channel preferences, transactional/security separation and suppression | §67.14; notification test matrix |
+| SELLQ-01 | Seller probation, reserve/hold eligibility, review and appeal | §67.10; fairness/threshold decision tests |
+| SELLQ-02 | Seller scorecard minimum sample, fairness, correction and appeal | §17, §65.7; sample and bias tests |
+| SELLQ-03 | Vacation/pause, existing-order access and offboarding | §67.10; lifecycle tests |
+| MOB-01 | PWA/native app scope and phase decision | §65.3, §67.1; owner decision |
+| REG-01 | Incoterm edition/place, importer responsibility and landed cost | §67.3; quote acknowledgement test |
+| REG-02 | Customs docs, cross-border return lane/payer and validity | §67.3; return-lane tests |
+| REG-03 | Sanctions/embargo/dual-use screening, review and appeal | §67.8; approved-source screening tests |
+| REG-04 | Seller/platform reporting and filing evidence | §67.8, §67.12; correction/retention tests |
+| REG-05 | Shipping/category eligibility and fail-closed missing attributes | §67.12; effective-date lane tests |
+
+These IDs are reserved and must be tied to exact manifest paths, API/data contracts, acceptance tests, status and evidence in the next relevant implementation planning batch. They are not completed features.
