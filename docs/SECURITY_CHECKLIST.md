@@ -81,3 +81,14 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2, 10–17.
 - [ ] Audit privileged actions immutably; sensitive configuration is permissioned and reviewed.
 - [ ] No arbitrary script/HTML/JS or unrestricted CSS injection through admin theme/menu configuration.
 - [ ] Restricted products, seller verification, appeals and moderation controls are enforced server-side.
+
+## Section 41 security additions — 2026-11-29
+
+- [ ] Enforce server-side order/payment state transitions and actor/ownership permissions.
+- [ ] Atomic stock reservation; reservation expiry and late-payment reconciliation cannot oversell.
+- [ ] Verify webhook signatures, provider/event dedupe, replay protection and idempotency.
+- [ ] Keep secrets server-side; validate env at startup; separate/rotate credentials by environment.
+- [ ] Upload validation includes detected MIME/magic bytes, decoded pixel limits, ownership and quarantine; no unreviewed SVG/script execution.
+- [ ] AI output uses strict schema/allowlist; reject arbitrary query fields/SQL and validate all IDs/attributes.
+- [ ] Retention, export, account deletion/anonymization and consent propagation are documented by market.
+- [ ] Audit privileged policy changes and finance/ads corrections; redact sensitive payloads.
