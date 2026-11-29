@@ -75,7 +75,10 @@ export function DemoWishlistProducts() {
     setLoaded(true);
   }, []);
 
-  if (!loaded || items.length === 0) return null;
+  if (!loaded) return null;
+  if (items.length === 0) {
+    return storageNotice ? <p className="container py-4 text-sm text-gray-600" role="status">{storageNotice}</p> : null;
+  }
 
   const clearWishlist = () => {
     let cleared = false;
