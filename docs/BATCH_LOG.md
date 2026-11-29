@@ -411,3 +411,11 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Updated exact paths: `README.md`, `PROJECT_STATUS.md`, `docs/PROJECT_SPEC.md`, `docs/BUILD_ROADMAP_AND_PROMPTS.md`, `docs/MASTER_STATE.md`, and `docs/BATCH_LOG.md`. Manifest already includes the relevant documentation authority; no application path changed.
 - Self-audit: root README and project status now state Sections 1–70; project spec and roadmap include Section 70; requirements remain target-only; Phase 1/2 authority and owner sign-off gates unchanged.
 - CI on the earlier commit `adfb6f6be462e0ff05dd83cbb8d611cd54ac3943` passed (run `46278728031`), but final-head CI must be checked for this follow-up batch.
+
+
+## DOC-REVISION-2C — final self-review of active scope references (2026-11-29)
+- Fresh audit found one current authority line in `docs/MASTER_STATE.md` still pointing to Sections 1–68; corrected it to Sections 1–70 and added a clear note that earlier dated entries are historical snapshots.
+- Confirmed the earlier final-head CI run `46278728031` passed for commit `adfb6f6be462e0ff05dd83cbb8d611cd54ac3943`. This does not cover the subsequent documentation synchronization commits.
+- Active current-range references in README, PROJECT_STATUS, PROJECT_SPEC and BUILD_ROADMAP now point to Sections 1–70. Remaining 1–66/1–68 mentions in MASTER_STATE/BATCH_LOG are preserved historical records and are labeled as such at the current-state boundary.
+- Section 70 exists in canonical requirements; all eight `REV70-*` traceability rows remain unique; the 17-gate QA/release controls remain intact. No application implementation or feature acceptance is claimed.
+- Final commit CI is pending and must be checked against the exact final SHA before reporting this documentation batch as CI-verified.
