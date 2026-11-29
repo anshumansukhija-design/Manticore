@@ -1372,3 +1372,22 @@ CI must pass on exact code head. Owner browser/mobile/keyboard/screen-reader rev
 - Updated only `src/app/globals.css`: `.product-price-wishlist-row` now uses `justify-content: space-between` and `width: 100%`; price remains left-aligned, the icon-only heart is flush right within the purchase-summary row, and the disabled “Add to cart — Coming soon” remains below.
 - Exact code commit `27c9c5aa9b618eacb4bacf4607ff362e0b3175ac` passed GitHub Actions run [46322572313](https://github.com/anshumansukhija-design/Manticore/actions/runs/46322572313) on the exact head. No wishlist behavior, cart functionality, data, or local browser state was changed.
 - Owner visual/responsive/touch/keyboard/screen-reader confirmation remains pending; no local browser update or visual test is claimed.
+
+
+## CATALOGUE-IDENTITY-1 — canonical product and seller listing model (owner continuation 2026-11-30)
+
+Purpose: begin the database-backed catalogue without confusing canonical product identity with seller-specific offers. This is schema/model foundation only; it does not create migrations, records, APIs, seller access or public product results.
+
+### Exact approved code paths — one batch (3 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/catalogue.ts` | Define separate Mongoose Product and Listing models with explicit references and lifecycle defaults | Product is canonical and has no seller/shop ownership or offer price; Listing references Product and owns seller/shop/SKU/price/currency/condition/status; strict schemas; indexes enforce canonical slug and shop-scoped seller SKU uniqueness; default states are non-public |
+| `src/lib/server/models/catalogue.test.ts` | Add model validation and schema/index tests for both entities | Required fields, slug/SKU formats, ObjectId references, integer minor-unit price, currency code, defaults, unique indexes and strict field separation are covered without a database |
+| `package.json` | Register catalogue model tests in `npm run test:models` | CI runs tests; no new dependency and no lockfile change |
+
+### Domain boundary and limits
+- Product and Listing remain distinct; seller/shop identifiers are references only and do not establish authentication or ownership.
+- Product/Listing status defaults are draft. No model alone grants publication; a future service must enforce category/product/listing eligibility, seller/shop approval, market policy and server authorization.
+- Price is stored as integer minor units plus explicit ISO currency code. No FX, tax, promotion, stock, reservation, checkout or price display calculation is implemented.
+- No variant/SKU inventory model, Brand model, seller/shop model, migration, seed, route/API, admin/seller portal or public database-backed catalogue is included.
+- Existing synthetic demo storefront remains unchanged. Batch acceptance requires exact-path diff review, model tests, lint, type-check and production build in GitHub Actions. No local DB/browser acceptance is claimed.
