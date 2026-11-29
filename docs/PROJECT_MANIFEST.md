@@ -1,6 +1,6 @@
 # Manticore — Project Manifest
 
-Status: DRAFT FOR OWNER REVIEW. The owner must approve this manifest before application-code generation.
+Status: OWNER-APPROVED FOR BATCH 1A. The owner authorized the three-file storefront correction batch in conversation; subsequent batches require their own approval.
 This is the exact-path authority. Add exact paths and dependencies before generating each future file.
 No application path is approved yet. Entries marked proposed are planning only; they do not authorize code generation.
 
@@ -83,10 +83,12 @@ Future modules may include product/catalogue, shops/sellers, inventory, search, 
 - Navigation currently points to routes that have not been built. The user confirmed /products returns 404. Add each route only when its supporting feature and manifest batch are approved.
 - The previous batch log grouped four files into one batch despite the 1–3 file rule. Corrected history is recorded in docs/BATCH_LOG.md.
 
-## Proposed first application batch (not approved yet)
+## Approved first application batch — Batch 1A
 | Batch | Exact path | Purpose | Dependencies | Owner/module | Status |
 |---|---|---|---|---|
-| 1A | src/app/products/page.tsx | Create a basic products route to resolve the confirmed /products 404; use only existing sample products and visibly label the page as demo content | src/components/product-card.tsx; src/lib/sample-products.ts; existing app styles | storefront/catalogue | proposed; owner approval required |
+| 1A | src/app/page.tsx | Remove unsupported category counts and clearly disclose demo products/prices on the homepage without changing the layout | existing homepage, styles and sample products | storefront/home | approved |
+| 1A | src/components/product-card.tsx | Remove sample star ratings that could be mistaken for genuine reviews; keep existing card layout | existing card and sample product type | storefront/product-card | approved |
+| 1A | src/app/products/page.tsx | Create /products to resolve confirmed 404; render existing sample listings with a visible demo-data notice | src/components/product-card.tsx; src/lib/sample-products.ts; existing app styles | storefront/catalogue | approved |
 
 This is a one-file batch and does not introduce a database or claim that demo listings are real. Search, shops, seller, login, cart and checkout routes remain unimplemented until their own exact paths and dependencies are added.
 
@@ -99,6 +101,6 @@ This is a one-file batch and does not introduce a database or claim that demo li
 - Keep secrets out of source control.
 
 ## Owner approval
-- [ ] I reviewed the manifest and stage order.
-- [ ] I approve the manifest for implementation.
-- [ ] I approve the next batch plan.
+- [x] Owner authorized Batch 1A in conversation.
+- [x] Exact paths and scope for Batch 1A approved.
+- [ ] Future batches require separate approval.
