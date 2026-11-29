@@ -185,3 +185,23 @@ Current main already includes the focused category/navigation/footer/CI work. Be
 - Buyer-seller messaging (only if approved) → identity/tenant isolation, moderation, abuse, notifications, retention and staffed support.
 - Approved screening source + category attributes + human review queue → seller/listing/order/lane checks; unknown mandatory data blocks affected activation.
 - Requirements 1–66 + owner decisions + stable IDs + manifest exact paths + acceptance tests → safe next implementation batch; later-stage decisions remain deferred with trigger.
+
+
+## Updated dependency order for Sections 67–68
+
+1. Owner decision register and approved single-market pilot scope (legal entity, seller/platform role, grievance/consumer disclosures, privacy/consent, tax, payments, shipping, return rules, data residency and acceptance owner).
+2. Database transaction/replica-set deployment, schema/migration framework, immutable audit and financial ledger foundations.
+3. Authentication/session/MFA decision, server RBAC, seller/customer tenant isolation and scoped support access.
+4. Market configuration registry, legal/disclosure/consent versions, country address schemas, product/lane eligibility and evidence register.
+5. Recursive taxonomy + product/variant/offer + seller/shop/brand, category attributes, seller/product disclosure and moderation.
+6. Seller verification, staff roles, warehouse/location, inventory ledger/reservations/transfers and allocation policy.
+7. Deterministic search and listing eligibility; AI parser only after budgets, schema, fallback and evaluation are ready.
+8. Customer account/address/preferences, guest cart/session, cart quote and immutable pricing allocation snapshot.
+9. Order/package/suborder model, payment state machine, provider capability adapter, unknown-outcome reconciliation, refund and seller recovery.
+10. Shipping/carrier acceptance, customs/Incoterm/landed-cost and documents only for approved market/lane; RTO/inspection/return disposition.
+11. Finance settlement import, reconciliation exceptions, chargebacks, period close/lock and authorized reports.
+12. Grievance, support, messages, IP/recall, notifications/consent, alerts, seller lifecycle/offboarding and operational queues.
+13. Market-specific pilot QA: all 17 gates, legal/provider/accounting sign-off, migration/restore drills, accessibility/security/performance evidence.
+14. Phase 2 integrations/markets/features only by explicit gate; expand/contract migrations and forward recovery are required.
+
+No step implies all target features are approved or implemented. Manifest remains exact-path authority; batch size 1–3 code files.
