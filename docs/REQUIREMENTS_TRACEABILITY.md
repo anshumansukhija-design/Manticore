@@ -215,3 +215,11 @@ Allocate requirement IDs for export/sanctions screening (INT-COMPLY), safety cer
 |---|---|---|
 | Delivery term and landed-cost quote | Versioned rule/named place, payer split, itemized quote, FX provenance, expiry and buyer re-acceptance tests | Target; not implemented |
 | Checkout partial failure and refund after payout | Idempotent state machine, provider event deduplication, unknown-outcome reconciliation, ledger recovery and replay/race tests | Target; not implemented |
+
+
+## Section 48.17 governance traceability
+| Requirement | Evidence | Status |
+|---|---|---|
+| Canonical source and supporting-document consistency | Section 48 remains the requirements source; supporting docs are aligned without changing scope | Governance requirement; not a product feature |
+| Implementation authorization and truthful status | Approved phase/market, owner, exact manifest paths, decision records and verification evidence for each implemented claim | Required before implementation; not yet demonstrated by documentation-only changes |
+| Acceptance completeness | Actor/authorization, state transition, idempotency, audit, security/privacy, failure/recovery and user feedback checks as applicable | Required per feature; evidence tracked in future implementation batches |
