@@ -411,3 +411,14 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code head: `1888f24cafb7272d6c1e029732ea92ea7424b11c`; manifest update: `5733707474bc26c5fd6e1a66d6765231d3a4b642`.
 - GitHub status/workflow lookup did not surface CI evidence. CI and owner-side desktop/mobile/responsive/keyboard/screen-reader checks remain pending. Do not claim verified.
 - Next: owner pulls latest `main`, tests category menu on desktop and 320/375px mobile, then report screenshot/console issues. Continue with next exact-path approved batch only after this review.
+
+
+## NAV-2H — planned menu registry surfaces (2026-11-30)
+- Extended the registry with distinct customer-account, seller-portal, admin-control-center and footer shop/sell/support/legal surfaces, stable item/group IDs and parent grouping.
+- Registered 11 customer-account items (including Security & Sessions and conditional Wallet), 12 seller items, 31 core Admin modules plus conditional Wallet administration, and footer utility targets. The six Admin groups, five Seller groups and two Account groups remain unimplemented/hidden.
+- All account/seller/admin entries and footer Sell/Support/Legal destinations remain `implemented: false`; no pages were created. Footer Shop exposes only existing category/shop/brand destinations; Offers remains hidden even if its condition is true because its route is not implemented.
+- Added registry query helpers for all registered records versus currently visible records. Visible child entries require their parent group to be implemented and visible. Menu visibility is not authorization; server RBAC/ownership remains required.
+- Added registry integrity/visibility tests to `test:models` without new dependencies. Static review found 113 unique item/group IDs, 31 Admin core entries plus Wallet, and no malformed item rows.
+- Code commits: registry `a49d751613c4`, correction `6428ab3c8b50`, wallet metadata `3193770dadf3`, offers guard `05d9e6ece451`, final cleanup `a088f6fee1e8`; test `4e6af39e77db` and `bfe18f9fada8`; package script `a445ed1bba46`.
+- GitHub CI/status lookup did not surface a run. Registry tests, lint, typecheck and build remain pending; no verification claim.
+- Next: pull latest `main`, run `npm run test:models`, `npm run lint`, `npm run typecheck`, and `npm run build`. Do not expose planned items until corresponding route/action and server authorization are implemented.
