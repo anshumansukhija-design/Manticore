@@ -82,3 +82,7 @@ For each implementation batch touching Section 47, verify phase eligibility and 
 
 ## Section 48 self-review prompts
 For relevant batches, check order MoR snapshots; market/lane restrictions; seller reserve/pause separation; bulk import atomicity and stale concurrency; guest cart/session leakage; coupon/partial-refund reconciliation; consent/unsubscribe; package tracking and RTO inspection; support masking/access audit; credential/OTP/coupon/scraping/AI quotas; and migration recovery rehearsal. Mark implemented only with evidence; document approved pilot exclusions.
+
+
+## Section 48 review refinement self-review checks
+When reviewing cross-border/payment requirements, verify delivery rule/version/named place and DDU terminology against an authoritative Incoterms source; distinguish estimated vs guaranteed landed cost and quote expiry; distinguish capture from settlement/payout; test ambiguous provider outcomes, replay and race recovery; and ensure each supporting control document has a matching acceptance/traceability/release reference. Do not infer legal/provider approval.
