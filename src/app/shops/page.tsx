@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { demoShops, publishedDemoListings } from "@/lib/sample-products";
+import { demoShops, getDemoShopCategoryFocus, publishedDemoListings } from "@/lib/sample-products";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -27,7 +27,7 @@ export default async function ShopsPage({
   const requestedPage = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const normalizedQuery = query.toLowerCase();
   const filteredShops = demoShops.filter((shop) => {
-    const searchable = (shop.name + " " + shop.sellerName + " " + shop.slug).toLowerCase();
+    const searchable = (shop.name + " " + shop.sellerName + " " + shop.slug + " " + shop.demoAddress + " " + shop.demoLocation + " " + shop.demoDescription).toLowerCase();
     return !normalizedQuery || searchable.includes(normalizedQuery);
   });
   const pageSize = 15;
@@ -40,16 +40,16 @@ export default async function ShopsPage({
       <div className="section-heading">
         <div>
           <span className="section-kicker">SHOP DIRECTORY</span>
-          <h2>Explore all demo shops</h2>
-          <p className="section-description">Search every synthetic shop in the current test catalogue. These are fictional storefronts, not verified businesses.</p>
+          <h1>Explore all demo shops</h1>
+          <p className="section-description">Search shop names, sellers and demo locations. Every shop, address and description on this page is fictional test data—not a real business or usable delivery address.</p>
         </div>
         <span className="demo-status">{demoShops.length} FICTIONAL SHOPS</span>
       </div>
 
       <form className="mb-6 rounded-lg border border-[#e8e6df] bg-white p-4" action="/shops" role="search">
-        <label className="mb-2 block text-sm font-semibold text-[#20251f]" htmlFor="shop-directory-query">Search shop or seller</label>
+        <label className="mb-2 block text-sm font-semibold text-[#20251f]" htmlFor="shop-directory-query">Search shop, seller or location</label>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <input className="min-w-0 flex-1 rounded border border-[#e8e6df] px-3 py-3 text-sm" id="shop-directory-query" name="q" defaultValue={query} placeholder="Try Test Shop 12 or Synthetic Seller 03" />
+          <input className="min-w-0 flex-1 rounded border border-[#e8e6df] px-3 py-3 text-sm" id="shop-directory-query" name="q" defaultValue={query} placeholder="Try Test Shop 12 or Demo City" />
           <button className="rounded bg-[#315b45] px-5 py-3 text-sm font-semibold text-white" type="submit">Search shops</button>
         </div>
       </form>
@@ -61,14 +61,19 @@ export default async function ShopsPage({
       {visibleShops.length > 0 ? (
         <div className="shop-grid shop-directory-grid">
           {visibleShops.map((shop, index) => {
-            const listingCount = publishedDemoListings.filter((listing) => listing.shopSlug === shop.slug).length;
+            const shopListings = publishedDemoListings.filter((listing) => listing.shopSlug === shop.slug);
+            const categoryFocus = getDemoShopCategoryFocus(shop.slug);
             return (
-              <Link className="shop-tile" href={"/products?shop=" + shop.slug} key={shop.id}>
+              <Link className="shop-tile shop-directory-card" href={"/products?shop=" + shop.slug} key={shop.id}>
                 <span className={"shop-avatar shop-avatar-" + (index % 6)} aria-hidden="true">{shop.name.slice(-2)}</span>
-                <span className="shop-tile-copy">
+                <span className="shop-tile-copy shop-directory-card-copy">
                   <strong>{shop.name}</strong>
-                  <small>{shop.sellerName}</small>
-                  <small>{listingCount} synthetic listings · Browse products</small>
+                  <small>Seller: {shop.sellerName}</small>
+                  <small className="shop-directory-location">⌖ {shop.demoLocation}</small>
+                  <small className="shop-directory-address">{shop.demoAddress}</small>
+                  <span className="shop-directory-description">{shop.demoDescription}</span>
+                  <small className="shop-directory-focus">Category focus: {categoryFocus.length ? categoryFocus.join(" · ") : "No published demo categories"}</small>
+                  <small>{shopListings.length} synthetic listings · Browse products</small>
                 </span>
                 <span className="shop-tile-arrow" aria-hidden="true">↗</span>
               </Link>
@@ -91,7 +96,7 @@ export default async function ShopsPage({
         </nav>
       )}
 
-      <p className="catalogue-note">Shop cards currently open their synthetic product listings. Dedicated shop profile pages, seller verification and business profiles are not live yet.</p>
+      <p className="catalogue-note">The displayed addresses and descriptions are fictional UI test values, not real addresses. Shop cards open filtered synthetic listings. Individual shop profile pages, seller verification and business profiles are not live yet.</p>
     </section>
   );
 }
