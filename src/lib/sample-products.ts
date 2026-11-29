@@ -289,8 +289,6 @@ export function validateDemoDataset(): string[] {
   const ids = new Set<string>();
   const slugs = new Set<string>();
   const skus = new Set<string>();
-  const categorySlugs = new Set(demoCategories.map((category) => category.slug));
-  const shopSlugs = new Set(demoShops.map((shop) => shop.slug));
   const sellerIds = new Set(demoSellers.map((seller) => seller.id));
   const brandSlugs = new Set(demoBrands.map((brand) => brand.slug));
 
