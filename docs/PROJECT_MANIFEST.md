@@ -722,23 +722,29 @@ Implement the missing header suggestion dropdown from the storefront requirement
 ### SEARCH-UX-1A — service and suggestion endpoint
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/search-suggestion-data.ts` | Server-only deterministic suggestion service for categories, published products, shops and brands; Zod query validation; ranked, bounded results | Only existing fixtures/guarded category data; draft/suspended listings excluded; valid existing destination for each item; no fake ratings/prices/availability; query length 1–100 | approved |
-| `src/app/api/search/suggest/route.ts` | GET mock suggestion endpoint with safe input/error responses and no-store response | Invalid query returns 400; service failure returns safe 503; no secrets/PII/logging; no external AI/provider call | approved |
+| `src/lib/server/services/search-suggestion-data.ts` | Server-only deterministic suggestion service for categories, published products, shops and brands; Zod query validation; ranked, bounded results | Only existing fixtures/guarded category data; draft/suspended listings excluded; valid existing destination for each item; no fake ratings/prices/availability; query length 1–100 | in-progress |
+| `src/app/api/search/suggest/route.ts` | GET mock suggestion endpoint with safe input/error responses and no-store response | Invalid query returns 400; service failure returns safe 503; no secrets/PII/logging; no external AI/provider call | in-progress |
 
 Batch limit: two application files. No new dependency or real search provider.
 
 ### SEARCH-UX-1B — accessible header interaction
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/components/site-header.tsx` | Add debounced suggestion fetch, grouped typed suggestions, keyboard selection and fallback to ordinary catalogue search | Products/categories/shops/brands; arrow keys, Enter, Esc; focus/selection announced; loading/empty/error/offline states; no fabricated claims; mobile search focus remains functional | approved |
-| `src/app/globals.css` | Style dropdown without clipping on desktop/tablet/mobile and keep option targets at least 44px | Responsive panel within viewport; keyboard focus visible; reduced motion respected; existing header and compact shop cards preserved | approved |
+| `src/components/site-header.tsx` | Add debounced suggestion fetch, grouped typed suggestions, keyboard selection and fallback to ordinary catalogue search | Products/categories/shops/brands; arrow keys, Enter, Esc; focus/selection announced; loading/empty/error/offline states; no fabricated claims; mobile search focus remains functional | in-progress |
+| `src/app/globals.css` | Style dropdown without clipping on desktop/tablet/mobile and keep option targets at least 44px | Responsive panel within viewport; keyboard focus visible; reduced motion respected; existing header and compact shop cards preserved | in-progress |
 
 Batch limit: two application files.
 
 ### SEARCH-UX-1C — service tests
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/search-suggestion-data.test.ts` | Test query validation, type coverage, destination correctness, deterministic results and published-only products | Node tests, no database/network/provider required beyond guarded category fallback | approved |
-| `package.json` | Include suggestion service tests in existing model-test script | Existing tests retained; no dependency or lockfile change | approved |
+| `src/lib/server/services/search-suggestion-data.test.ts` | Test query validation, type coverage, destination correctness, deterministic results and published-only products | Node tests, no database/network/provider required beyond guarded category fallback | in-progress |
+| `package.json` | Include suggestion service tests in existing model-test script | Existing tests retained; no dependency or lockfile change | in-progress |
 
 Batch limit: two code/config files.
+
+
+### SEARCH-UX-1 implementation/CI status — 2026-11-30
+- Suggestion service and endpoint are implemented; service tests passed in run 46300196668 before the header interaction batch.
+- Header CI exposed React lint and JSX issues in early commits (runs 46300262553, 46300282723 and 46300352045). The effect was revised to avoid synchronous setState; loading JSX was grouped; duplicate test-script entry was removed.
+- Current application head: 50e6bbbd7e11587f2ff24093bad306aa71d9586d. CI run 46300450685 is in progress. Do not mark SEARCH-UX-1 paths verified until the complete workflow succeeds.
