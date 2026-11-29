@@ -3265,3 +3265,65 @@ This section records additional requirements from the owner's latest revision th
 ### 70.9 Explicit pilot acceptance package
 - Before pilot go/no-go, assemble one evidence package linked to the approved market/entity and tested commit: signed applicable Section 47.10/47.12 decisions; Section 47.9 Phase 1 scope and disabled-path inventory; market/legal/provider/accounting approvals; critical customer/seller/admin journey results; all applicable QA-01…QA-17 evidence; security/privacy/accessibility/performance review; backup/restore and migration recovery; support/grievance and incident runbooks; monitoring/alert ownership; financial reconciliation/period-close evidence; and named stop/exit/recovery authority.
 - Record test environment, dataset/workload, test version, result, defect/risk, owner, due date, approval and evidence location. A missing or failed critical item blocks launch or requires a documented authorized exception with scope, expiry and compensating control. Documentation, a demo or green CI alone cannot satisfy the package.
+
+
+
+## 71. Dynamic, personalized and Admin-controlled storefront (owner request 2026-11-30)
+
+This section records the owner's 30-feature dynamic storefront inventory. All 30 are accepted into target product requirements, but this requirements update does not claim implementation or authorize all-at-once development. Section 47.9, exact-path manifest approval and dependency readiness remain controlling.
+
+### 71.1 Storefront Experience Manager and configuration contract
+- The storefront must be data/configuration-driven so routine merchandising does not require code edits. A future Storefront Experience Manager in Admin Control Center must let authorized admins create, edit, preview, validate, schedule, publish, pause, duplicate and roll back configurations.
+- Each homepage placement is independently configurable: stable section key; enabled state; title/description; order/placement; layout; audience/market/device; source mode (automatic, rule-based, curated); eligible categories/brands/products; item limit; schedule/time zone; campaign/UTM rules; fallback/empty state; and view-all label/destination.
+- Lifecycle: draft → validated preview → approved/published version → scheduled/active → expired/paused/rolled back. Publishing requires server-side authorization, validation, optimistic versioning, audit trail and cache invalidation. Public rendering reads only validated published configuration.
+- Server-enforced feature flags must be auditable and scoped by environment, market, currency, provider, method, category and cohort where applicable. Flags cannot bypass authorization, legal/consent, listing eligibility, price, stock, financial or transaction invariants. Emergency disable must preserve in-flight payments/refunds/reconciliation, committed orders and support paths.
+- Invalid, stale, empty or unavailable sources must hide the section, use an approved fallback or show an honest empty state. Never fabricate products, stock, sales, ratings, reviews, savings, delivery dates, customer activity or popularity.
+
+### 71.2 Header and navigation dynamics (features 1–6)
+1. Geo-targeted announcement bar: choose shipping thresholds, currency and regional promotions from approved market configuration. Avoid precise location without permission; allow manual market/PIN selection.
+2. Predictive search: debounced, validated suggestions for queries, categories, brands and eligible products, optionally including trending queries and instant previews. Ground results in current searchable catalogue and listing/market eligibility.
+3. Personalized navigation: optionally rank top-level categories using consented, bounded affinity signals. Preserve a stable default order, user control and accessible navigation; personalization never changes authorization or hides essential categories.
+4. Live cart/wishlist counters and mini-cart: use actual session/account state, reconcile guest/account merges safely and prevent stale or cross-account data.
+5. Dynamic account/loyalty widget: show points/tier only from authoritative services. Guest sign-in offers must be tied to valid promotions and terms. Loyalty requires a separately approved rewards/ledger design.
+6. Store locator/delivery estimator: use user-entered or consented PIN/ZIP and configured stores/warehouses. Show serviceability, stock and delivery estimates only from approved inventory/shipping data, with qualification/freshness and fallback.
+
+### 71.3 Above-the-fold and promotional dynamics (features 7–11)
+7. Audience-segmented hero for approved guest/new/returning or other non-sensitive segments, with frequency and consent controls.
+8. UTM/ad-matched hero from validated campaign parameters and approved content; sanitize inputs, prevent reflected injection and use generic fallback.
+9. Scheduled promotional carousel with explicit start/end instants, time zone, priority, market and eligibility; prevent expired or overlapping campaign errors.
+10. Weather/season banner: calendar/market season rules may work without weather. Weather targeting requires approved provider, disclosed/consented location basis, freshness/cache policy and provider-failure fallback.
+11. Dynamic category grid using approved taxonomy and documented performance/affinity windows, minimum-data thresholds and admin overrides.
+
+### 71.4 Personalized product sections (features 12–17)
+12. Recently viewed/continue shopping from first-party session/account history with retention, privacy and clear-history controls where required.
+13. Recommended for you from approved catalogue/customer signals, market/listing eligibility and bounded model/rule policy; no fabricated products or unsupported AI claims.
+14. Inspired by browsing: category/attribute-similar alternatives, excluding unavailable, blocked or ineligible listings.
+15. Buy it again/replenishment from completed order lines; exclude cancelled/refunded/recalled/unsafe items and avoid unsupported consumption assumptions.
+16. Complete the look/frequently bought together from curated or statistically supported complementary/co-purchase data; recalculate actual cart prices.
+17. Abandoned-cart reminder from real persisted cart state, consented channel, frequency caps, expiry and valid discount eligibility; prevent account leakage and unsolicited messaging.
+
+### 71.5 Real-time merchandising and inventory feeds (features 18–23)
+18. Best sellers ranked from reconciled eligible completed-sale metrics over an explicit rolling window; define returns, cancellations, fraud and market scope.
+19. Trending/most wishlisted from governed view/click/wishlist events with deduplication, bot/abuse filtering, time window and minimum sample size; distinguish trending from wishlisted.
+20. New arrivals from authoritative publication timestamps and configured period.
+21. Back in stock from real restock events; verify listing is purchasable before display or opted-in notification.
+22. Low stock/selling fast from actual available-to-sell inventory or measured sales velocity and configured thresholds; no false scarcity.
+23. Price-drop/clearance from versioned effective price rules and substantiated reference-price/discount policy (Section 70.4); record clearance eligibility and funding.
+
+### 71.6 Urgency, gamification and engagement (features 24–26)
+24. Flash deals/deal of the day from scheduled campaigns, eligible SKUs, authoritative price/stock and server-calculated end time. Expiry stops the offer; no reset or false urgency.
+25. Spin-to-win/dynamic offer popup only with approved coupon rules, clear eligibility/terms, required odds disclosures, consent, accessible controls, frequency caps, abuse prevention and server-side redemption validation. Do not block essential content or manipulate users deceptively.
+26. Bundle builder/tiered discount bar calculates bundle eligibility, quantity tiers, shipping/savings progress and final price server-side from current cart, market and promotion rules; disclose exclusions and revalidate at checkout.
+
+### 71.7 Social proof and content dynamics (features 27–30)
+27. Live purchase ticker uses genuine recent order events only; aggregate/anonymize location, obtain required consent, suppress small cohorts and never reveal names, precise location or order IDs. Disable if privacy-safe data is unavailable.
+28. Shoppable UGC/social gallery requires approved platform integration, rights/consent, moderation, attribution, removal/expiry and safe media processing. No unauthorized scraping or republication.
+29. Verified reviews/top-rated feed uses actual order linkage for verified status, defined eligible review counts/averages, moderation and anti-fraud. No synthetic review/rating claims on live storefront.
+30. Dynamic blog/buying-guide feed uses published reviewed content mapped to categories/brands and approved audience/market, respecting editorial schedule, freshness, accessibility and SEO.
+
+### 71.8 Admin operations and acceptance
+- Admin independently configures each feature's source, section order, audience/market, schedule, eligibility, limits, fallback and activation. Categories and Browse by brands remain separate independently editable sections.
+- Preview must identify market/audience/device and distinguish preview from live data. Publish validates links, media, campaign dates, product/listing status, price/inventory dependencies and accessibility; record actor, reason, old/new version and rollback.
+- Personalization, analytics, advertising, weather and social integrations follow consent, purpose limitation, retention and vendor controls in Sections 48, 67 and 70.8. Provide a default non-personalized experience when consent/signals are absent.
+- Acceptance includes independent feature toggles; role-protected versioned config; correct scheduling/expiry; safe stale-source fallback; server-enforced audience/market boundaries; authoritative products/prices/stock; customer isolation; accessibility/privacy/security; deduplicated/auditable events; no deceptive urgency or fabricated social proof; and safe kill switches for in-flight obligations.
+- Feature inventory: 30/30 requirements recorded. Each remains not implemented unless separately evidenced in manifest, traceability, tests and current-state snapshot. Section 71 selects no vendors, approves no market/legal activation, adds no dependencies or application paths, and authorizes no code.
