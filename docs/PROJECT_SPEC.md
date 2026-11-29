@@ -109,3 +109,8 @@ The canonical requirements now extend through Sections 1–70. Section 70 supple
 The current mandatory QA/security suite is 17 gates. The original 16-gate count in older source material is historical provenance only; each gate and every QA-17 subtopic requires separate evidence. The project remains requirements-first: Section 47.9 defines Phase 1/Phase 2, Section 47.10 and 47.12 decisions require owner sign-off where applicable, and unsupported capabilities must be disabled server-side. Section 70 is not implementation evidence.
 
 Use `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/QA_CHECKLIST.md` and `docs/RELEASE_CHECKLIST.md` for the acceptance and evidence mapping. Current-state claims must follow Section 39 and be refreshed against the actual branch/commit, MASTER_STATE, files and CI/test results.
+
+
+
+## Dynamic storefront requirements — Section 71 (2026-11-30)
+The canonical target requirements now extend through Section 71. All 30 owner-requested dynamic storefront features are included: geo-aware announcements, predictive/personalized navigation, cart/account/delivery widgets, segmented and scheduled campaigns, weather/season/category merchandising, customer-history recommendations, inventory/sales feeds, genuine promotions, engagement and moderated social/content feeds. Admin must manage each placement independently through secure, versioned draft/preview/validate/publish/rollback with server-enforced feature controls, audit and safe fallbacks. Categories and Browse by brands remain independently editable. Section 71 is requirements-only: no feature is marked implemented, no provider is selected, and no code/dependency/live activation is authorized. Section 47.9 and the exact-path manifest remain controlling.
