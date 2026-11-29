@@ -865,6 +865,7 @@ This supersedes HOME-UX-3. The owner clarified that the homepage must NOT redire
 | `src/lib/navigation/registry.ts` | Hide the nonfunctional seller invitation links now that the homepage no longer contains a seller CTA | Header and drawer do not link to a missing `#seller-interest` section; seller entry remains hidden until a real onboarding destination is implemented | implemented; CI pending |
 | `docs/PROJECT_MANIFEST.md` | Record owner correction and exact implementation scope | HOME-UX-3 explicitly superseded; new scope tracked | implemented; CI pending |
 | `docs/BATCH_LOG.md` | Record implementation and verification evidence | No unsupported CI or browser claims | implemented; CI pending |
+| `docs/MASTER_STATE.md` | Reconcile the current homepage direction and CI/browser status | implemented; CI pending |
 
 Homepage content rule: keep useful marketplace discovery, not a blank redirect and not a marketing landing page. Use existing eligible catalogue/category/shop/brand sources. Current data is synthetic demo data and must remain clearly disclosed. Categories should be offered as compact navigation, not another large category-card showcase or duplicate desktop header strip. Product cards and shop/brand links must navigate to existing working pages. No campaign/banner, sponsored content, “popular/best-selling” claim, real seller identity, or live offer is shown unless its eligible source and required admin/marketing feature exist. Homepage/Experience Manager is a future feature; do not pretend it exists or add a CMS in this batch.
 
