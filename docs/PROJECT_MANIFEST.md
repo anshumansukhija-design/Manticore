@@ -140,4 +140,4 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 | src/components/site-header.tsx | Route Shops navigation to /shops | complete; CI pending |
 | src/app/page.tsx | Add a visible Browse all shops link from homepage shop discovery | complete; CI pending |
 
-Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for final code commit 78333ca813e807f8151b9bdb121cfb19bba5820d.
+Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for shop directory commit 78333ca813e807f8151b9bdb121cfb19bba5820d. The homepage category expansion commit 6539beb8e7a0457a8dd18a856c032790f46945b8 passed all four checks in run 46252224262.
