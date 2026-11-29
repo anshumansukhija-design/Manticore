@@ -209,3 +209,11 @@ The owner-requested Section 45 in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` sup
 
 ## Detailed acceptance checklist — Section 46
 Section 46 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md refines Sections 44–45 into the 31 Admin module acceptance inventory, admin shell states/authorization, Seller/Customer/International acceptance details, and cross-cutting acceptance evidence. It is requirements-only and does not authorize app paths, dependencies, provider activation or live operations. Exact manifest path approval remains required.
+
+
+## Repository-wide acceptance traceability — 2026-11-29
+| Exact path | Purpose | Status |
+|---|---|---|
+| docs/REQUIREMENTS_TRACEABILITY.md | Trace the owner-approved Sections 41–46 requirements to domain groups, dependencies, acceptance evidence and implementation status | documentation artifact; approved for documentation only |
+
+The owner requested a repository-wide reassessment against the detailed Admin/Seller/Customer/International/Cross-cutting checklist. Section 46 already records the detailed requirements. This traceability ledger makes their implementation status and evidence explicit across the repository. It does not approve app-code paths, database migrations, dependencies, provider credentials, live payments/wallet, tax/legal decisions or market activation. Every feature remains unimplemented unless code and acceptance evidence are explicitly recorded.
