@@ -27,24 +27,52 @@ function writeWishlist(items: DemoWishlistItem[]): boolean {
     window.localStorage.setItem(DEMO_WISHLIST_STORAGE_KEY, JSON.stringify(items));
     return true;
   } catch {
-    // Wishlist persistence is optional; storage restrictions should not break the page.
+    // Browser storage is optional; a failed write must not break navigation.
     return false;
   }
 }
 
-export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
+function useBrowserWishlist(productSlug?: string) {
   const [items, setItems] = useState<DemoWishlistItem[]>([]);
   const [loaded, setLoaded] = useState(false);
-  const [storageNotice, setStorageNotice] = useState("");
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
+    const load = () => {
       setItems(readWishlist());
       setLoaded(true);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [product.slug]);
+    };
+    const timer = window.setTimeout(load, 0);
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === DEMO_WISHLIST_STORAGE_KEY || event.key === null) load();
+    };
+    const handleChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ items?: unknown }>).detail;
+      if (Array.isArray(detail?.items)) {
+        try {
+          setItems(parseDemoWishlist(JSON.stringify(detail.items)));
+          setLoaded(true);
+          return;
+        } catch {
+          // Fall through to browser storage.
+        }
+      }
+      load();
+    };
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener(DEMO_WISHLIST_CHANGE_EVENT, handleChange);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(DEMO_WISHLIST_CHANGE_EVENT, handleChange);
+    };
+  }, [productSlug]);
 
+  return { items, setItems, loaded };
+}
+
+export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
+  const { items, setItems, loaded } = useBrowserWishlist(product.slug);
+  const [storageNotice, setStorageNotice] = useState("");
   const saved = items.some((item) => item.slug === product.slug);
 
   const toggle = () => {
@@ -75,18 +103,40 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
   );
 }
 
-export function DemoWishlistProducts() {
-  const [items, setItems] = useState<DemoWishlistItem[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  const [storageNotice, setStorageNotice] = useState("");
+export function DemoWishlistCardToggle({ product }: { product: DemoWishlistItem }) {
+  const { items, setItems, loaded } = useBrowserWishlist(product.slug);
+  const [notice, setNotice] = useState("");
+  const saved = items.some((item) => item.slug === product.slug);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setItems(readWishlist());
-      setLoaded(true);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+  const toggle = () => {
+    const next = toggleDemoWishlistItem(product, items);
+    setItems(next);
+    const persisted = writeWishlist(next);
+    notifyWishlistChange(next);
+    setNotice(persisted
+      ? (next.some((item) => item.slug === product.slug) ? "Saved to wishlist" : "Removed from wishlist")
+      : "Storage unavailable; may not persist");
+  };
+
+  return (
+    <button
+      type="button"
+      disabled={!loaded}
+      aria-pressed={saved}
+      aria-label={saved ? "Remove " + product.name + " from demo wishlist" : "Save " + product.name + " to demo wishlist"}
+      onClick={toggle}
+      className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 transition-colors hover:border-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+    >
+      <span aria-hidden="true">{saved ? "♥" : "♡"}</span>
+      <span>{saved ? "Saved" : "Save"}</span>
+      <span className="sr-only" aria-live="polite">{notice}</span>
+    </button>
+  );
+}
+
+export function DemoWishlistProducts({ standalone = false }: { standalone?: boolean }) {
+  const { items, setItems, loaded } = useBrowserWishlist();
+  const [storageNotice, setStorageNotice] = useState("");
 
   useEffect(() => {
     if (!loaded || items.length === 0 || window.location.hash !== "#demo-wishlist") return;
@@ -96,10 +146,15 @@ export function DemoWishlistProducts() {
     return () => window.clearTimeout(timer);
   }, [loaded, items.length]);
 
-  if (!loaded) return null;
-  if (items.length === 0) {
-    return storageNotice ? <p className="container py-4 text-sm text-gray-600" role="status">{storageNotice}</p> : null;
-  }
+  const removeItem = (slug: string) => {
+    const next = items.filter((item) => item.slug !== slug);
+    setItems(next);
+    const persisted = writeWishlist(next);
+    notifyWishlistChange(next);
+    setStorageNotice(persisted
+      ? "Item removed from this browser wishlist."
+      : "Could not update browser storage; the item may return after refresh.");
+  };
 
   const clearWishlist = () => {
     let cleared = false;
@@ -116,13 +171,36 @@ export function DemoWishlistProducts() {
       : "Could not clear browser storage; saved items may reappear after refresh.");
   };
 
+  if (!loaded) {
+    return standalone ? <p className="py-8 text-sm text-gray-600" role="status">Loading browser wishlist…</p> : null;
+  }
+
+  if (items.length === 0) {
+    if (!standalone && !storageNotice) return null;
+    return (
+      <section id={standalone ? undefined : "demo-wishlist"} className={standalone ? "py-8" : "home-products-section container"} aria-labelledby="demo-wishlist-title">
+        <div className="home-section-heading">
+          <div>
+            <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
+            <h2 id="demo-wishlist-title">{standalone ? "Your wishlist is empty" : "Your demo wishlist"}</h2>
+            <p>{standalone ? "Save a demo listing using the heart button on a product card or product page." : "Keep synthetic test listings handy while exploring."}</p>
+          </div>
+        </div>
+        <p className="mt-4 text-sm text-gray-600" role="status">{storageNotice}</p>
+        <Link className="mt-4 inline-flex min-h-11 items-center font-medium text-[#315b45] underline underline-offset-4" href="/products">
+          Explore demo catalogue <span aria-hidden="true" className="ml-2">→</span>
+        </Link>
+      </section>
+    );
+  }
+
   return (
-    <section id="demo-wishlist" className="home-products-section container scroll-mt-24" aria-labelledby="demo-wishlist-title">
+    <section id={standalone ? undefined : "demo-wishlist"} className={standalone ? "py-8" : "home-products-section container scroll-mt-24"} aria-labelledby="demo-wishlist-title">
       <div className="home-section-heading">
         <div>
           <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
-          <h2 id="demo-wishlist-title">Your demo wishlist</h2>
-          <p>Keep synthetic test listings handy while exploring.</p>
+          <h2 id="demo-wishlist-title">{standalone ? "Your wishlist" : "Your demo wishlist"}</h2>
+          <p>{standalone ? "Saved synthetic test listings from this browser." : "Keep synthetic test listings handy while exploring."}</p>
         </div>
         <button className="min-h-11 text-sm font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" type="button" onClick={clearWishlist}>
           Clear wishlist
@@ -131,14 +209,22 @@ export function DemoWishlistProducts() {
       <div className="product-grid home-product-grid">
         {items.map((item) => (
           <article className="product-card" key={item.slug}>
-            <Link className={`product-image product-${item.art}`} href={`/products/${item.slug}`} aria-label={`View ${item.name}`}>
+            <Link className={"product-image product-" + item.art} href={"/products/" + item.slug} aria-label={"View " + item.name}>
               <span className="product-art-symbol" aria-hidden="true">{item.symbol}</span>
               <span className="product-image-label">Demo product</span>
             </Link>
             <div className="product-info">
-              <Link className="product-title" href={`/products/${item.slug}`}>{item.name}</Link>
+              <Link className="product-title" href={"/products/" + item.slug}>{item.name}</Link>
               <p className="product-shop">{item.shop}</p>
               <p className="mt-2 text-xs text-gray-500">Synthetic saved item · not a live offer</p>
+              <button
+                type="button"
+                className="mt-3 min-h-11 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 hover:border-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                onClick={() => removeItem(item.slug)}
+                aria-label={"Remove " + item.name + " from wishlist"}
+              >
+                Remove
+              </button>
             </div>
           </article>
         ))}
