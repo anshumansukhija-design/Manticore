@@ -24,7 +24,15 @@ Last reviewed: 2026-11-29
 
 Control documents have been created under docs/, including PROJECT_SPEC.md, PROJECT_MANIFEST.md (draft, awaiting owner approval), MASTER_STATE.md, ARCHITECTURE.md, ARCHITECTURE_DECISIONS.md, DEPENDENCY_MAP.md, BATCH_LOG.md, API_CONTRACTS.md, DATA_MODEL.md, AI_SEARCH_SPEC.md, SECURITY_CHECKLIST.md, QA_CHECKLIST.md and RELEASE_CHECKLIST.md.
 
-The detailed roadmap supplied by the user remains attached to the ChatGPT conversation; it is planned to be copied into docs/BUILD_ROADMAP_AND_PROMPTS.md.
+The detailed roadmap supplied by the user has been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
+
+## Self-review notes
+
+- The manifest was audited and corrected to remove wildcard path families that were not exact file entries.
+- Avoid unnecessary route-group or component-path migrations; preserve the working homepage and existing paths.
+- The homepage has demo products and static category counts; these must be labeled as sample/demo or removed before public use.
+- The user confirmed /products returns 404; routes should be implemented only in approved small batches.
+- The prior batch log grouped too many documentation files together and has been corrected to avoid claiming that grouped batch discipline was followed.
 
 ## Not implemented
 
