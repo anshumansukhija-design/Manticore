@@ -1232,3 +1232,15 @@ One 3-file code batch (maximum allowed). No new route, API, database, dependency
 - GitHub Actions run [46316898514](https://github.com/anshumansukhija-design/Manticore/actions/runs/46316898514) passed on exact head `303e2c865b44f9855975f5d2eafa20d21eecf253`: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Header count uses validated browser-local wishlist snapshots; same-tab custom event and cross-tab storage event update the count. Invalid event payloads fall back to storage; homepage anchor scrolls after hydration. No fake cart count or account sync.
 - Static self-review completed. Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 — browser-local recently viewed navigation (approved 2026-11-30)
+Purpose: provide a compact “Continue shopping” shortcut to the existing browser-local Recently viewed section. This is a convenience link and validated count for synthetic demo browsing, not account history or personalized recommendations.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/recently-viewed-history.ts` | Export a stable same-tab change-event name for the existing history store | Reuse existing versioned key/parser/retention; no schema or dependency changes |
+| `src/components/recently-viewed-products.tsx` | Dispatch a change notification when a product is recorded or history is cleared; assign stable section anchor | Do not store extra data; storage failures remain nonfatal; existing browser-local disclosure retained |
+| `src/components/site-header.tsx` | Render an accessible compact “Continue shopping” link and validated history count | Initial count from existing localStorage; same-tab event and cross-tab storage event update count; link targets homepage section; no purchase/cart/account behavior |
+
+One 3-file code batch. No new route, API, database, dependency, provider, account sync, seller/admin access, live catalogue behavior, price/stock mutation or claim of personalized recommendations. Existing Recently viewed records and retention rules remain authoritative.
