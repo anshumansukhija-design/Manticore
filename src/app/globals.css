@@ -697,3 +697,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .brand-products-grid .product-image { height:clamp(145px,44vw,220px); }
   .brand-products-pagination { gap:10px; font-size:11px; }
 }
+
+
+/* Restore the original compact homepage category catalogue; this section is separate from brand discovery. */
+.home-category-section { padding-block:18px 24px; }
+.home-category-links { display:flex; flex-wrap:wrap; gap:8px; }
+.home-category-links a { display:inline-flex; align-items:center; min-height:38px; padding:0 13px; border:1px solid #e1e4dc; border-radius:5px; background:#fff; color:#4f5b4e; font-size:12px; text-decoration:none; transition:background .15s,border-color .15s; }
+.home-category-links a:hover { border-color:#b8c8b6; background:#f0f4ed; }
+.home-category-links .home-category-all { border-color:transparent; background:transparent; color:var(--green); font-weight:600; }
+.home-category-links a:focus-visible { outline:3px solid #6ba8b0; outline-offset:2px; }
+@media (max-width:700px) {
+  .home-category-section { padding-block:16px 20px; }
+  .home-category-links { gap:7px; }
+  .home-category-links a { min-height:36px; padding-inline:10px; font-size:11px; }
+}
