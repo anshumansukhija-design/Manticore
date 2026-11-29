@@ -12,11 +12,10 @@ export type CategoryTreeNode = CategoryTreeRecord & {
 };
 
 function compareCategories(left: CategoryTreeNode, right: CategoryTreeNode): number {
-  return (
-    left.sortOrder - right.sortOrder ||
-    left.name.localeCompare(right.name) ||
-    left.id.localeCompare(right.id)
-  );
+  const nameOrder = left.name < right.name ? -1 : left.name > right.name ? 1 : 0;
+  const idOrder = left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+
+  return left.sortOrder - right.sortOrder || nameOrder || idOrder;
 }
 
 /**
@@ -122,7 +121,9 @@ export function buildCategoryTree(
     }
 
     node.children.sort(compareCategories);
-    pending.push(...node.children);
+    for (const child of node.children) {
+      pending.push(child);
+    }
   }
 
   return roots;
