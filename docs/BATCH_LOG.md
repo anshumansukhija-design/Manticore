@@ -33,3 +33,8 @@ The control documents were created through separate GitHub file commits. The ear
 2. Generate only src/app/products/page.tsx, using clearly labeled demo data.
 3. User runs lint, typecheck, build and checks /products; record actual results.
 4. Continue only after the batch is verified.
+
+
+## Manifest status clarification — 2026-11-29
+- Self-review found status wording that could imply proposed paths were already approved. The manifest now distinguishes proposed from approved; no application path is approved until the owner explicitly approves the manifest and first batch.
+- Stage 0 owner/module columns and exact-path status wording were corrected. No application tests were run for this documentation-only correction.
