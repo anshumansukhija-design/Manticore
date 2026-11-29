@@ -293,3 +293,10 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Synchronized manifest, master state, QA, security, architecture decisions, dependency map, release checklist and traceability.
 - Self-review: regulatory/provider details remain market-specific; no universal AML obligation, legal deadline, threshold, SLO or provider behavior was invented. Numeric targets require accountable approval.
 - Documentation-only; no app code, schema, dependency, provider, credentials or live capability changed. App lint/typecheck/build/browser tests are not applicable; inspect final diff and PR checks before merge.
+
+
+## Current-domain documentation sync — Sections 50–66 (2026-11-29)
+- Reassessed canonical requirements through Section 66; corrected stale authority and phase wording.
+- Updated traceability ledger for Sections 50–66; reconciled MASTER_STATE and PROJECT_MANIFEST current-main snapshots.
+- Synced QA, security, release, dependency, architecture-decision, API-contract and conceptual data-model controls for grievance, disclosure, consent, safety/reporting, restricted-goods screening and market activation.
+- No application code, schema, dependency, provider, credentials or live market capability changed. CI/browser tests are not applicable to this documentation-only batch; each file was fetched before update and final content must be re-fetched to verify commit/blob hashes.
