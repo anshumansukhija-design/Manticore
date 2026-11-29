@@ -66,3 +66,15 @@ Admin modules call authorized server services; configuration writes are validate
 
 ### International market boundary
 Market configuration is an explicit domain object containing supported locale/currency, tax and invoice settings, payment methods, shipping/returns, seller eligibility, product restrictions and policies. A market is not public/active until its readiness requirements are met.
+## Additional architecture constraints from the complete engineering playbook
+
+See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 2–5 and 16–17.
+
+- Keep the modular monolith and explicit feature-service boundaries.
+- Routes/pages orchestrate feature services; no raw DB queries or direct model imports from UI/routes.
+- Shared components remain presentation-only and never access secrets/database/domain logic.
+- Feature modules communicate through public service contracts; avoid cross-feature internal imports.
+- Server-only infrastructure contains DB, auth, permission checks, validation, logging, rate limits, security, storage, transactions, payment adapters and jobs.
+- Create routes/modules incrementally when dependencies and manifest paths are approved.
+- Payment/inventory operations require idempotency, immutable snapshots, atomic reservation and safe release.
+- Homepage, theme, menus and integration configuration should be versioned configuration with validation, preview/publish and rollback where applicable—not arbitrary executable code.
