@@ -1135,3 +1135,17 @@ This is documentation-only. Existing exact-path authority remains in force; no a
 - The earlier dfe332b3… and 1c083b93… status notes are historical; the current feature code and test follow-up are now CI-verified. Owner-side Codespace browser, responsive, keyboard and screen-reader acceptance remains pending.
 - Current Section 71 status: recently viewed (#12) is demo-only browser-local partial; predictive search already exists as a synthetic-fixture-backed header/API feature. Neither is real customer personalization or live marketplace data.
 - No next dynamic storefront placement is dependency-ready for live activation until secure authentication/RBAC, persistent versioned storefront configuration and authoritative data sources exist. Admin editor remains blocked; do not add an unprotected Admin route.
+
+
+## RELATED-DEMO-LISTINGS-1 — honest category discovery on product detail (owner continuation 2026-11-30)
+
+Purpose: improve the synthetic product-detail browsing path with a small deterministic “Explore more in this category” section. This is a catalogue navigation aid, not a personalized recommendation system.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/related-demo-listings.ts` | Select a bounded set of related published synthetic listings | Same category only; exclude current listing; prefer same demo brand then deterministic name/slug order; cap at 12; return empty for non-published current listing |
+| `src/lib/related-demo-listings.test.ts` | Test category isolation, current-item exclusion, published-only behavior, uniqueness, deterministic order and bounds | Node tests; no network/database |
+| `package.json` | Include the new test in existing `test:models` script | Preserve all existing test entries; no dependency or lockfile change |
+| `src/app/products/[slug]/page.tsx` | Render up to four related demo cards after product detail | Heading explicitly identifies category exploration; visible demo disclosure; cards use existing ProductCard and existing detail routes; no “recommended for you”, fake relevance score, purchase action or live offer |
+ 
+Batch A: helper + test + package script (3 files). Batch B: product-detail integration (1 application file). Reuse existing product-grid/card styles; no new stylesheet unless review proves necessary. The feature is demo-only and not Admin-configurable. It does not satisfy production recommendations or Section 71 personalization. No new provider, dependency, route, account tracking or data source.
