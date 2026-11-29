@@ -205,3 +205,16 @@ Current main already includes the focused category/navigation/footer/CI work. Be
 14. Phase 2 integrations/markets/features only by explicit gate; expand/contract migrations and forward recovery are required.
 
 No step implies all target features are approved or implemented. Manifest remains exact-path authority; batch size 1–3 code files.
+
+
+
+## Section 71 — dynamic storefront dependency map (requirements only)
+- Secure Admin identity/RBAC + persistent configuration/version/audit + preview/publish/rollback → Storefront Experience Manager and independently configurable homepage placements.
+- Market/currency/shipping rules + approved location/PIN basis + inventory/shipping serviceability → announcement bar, delivery estimator and store locator.
+- Catalogue/listing eligibility + deterministic search/index + governed event taxonomy/consent → predictive search, dynamic categories, best-seller/trending/new-arrival/price-drop feeds.
+- Customer/session/cart/wishlist/order history + privacy/retention/consent → counters, recently viewed, recommendations, buy-again, cart reminders and loyalty display (loyalty ledger separately gated).
+- Effective-dated pricing/promotion engine + stock validation + campaign scheduler/time-zone policy → scheduled campaigns, flash deals, bundles, tiered discounts and offer popups.
+- Approved weather/social providers + data rights/consent/moderation → weather banners and shoppable UGC; absent provider or lawful basis means disabled.
+- Verified order/review linkage + privacy-safe event aggregation → purchase ticker and verified-review feed; never use fabricated social proof.
+- Editorial CMS + category/brand mapping → dynamic blog/buying-guide feed.
+- All features depend on server-side flags, safe fallbacks, audit, cache invalidation, accessibility/privacy/security review and Section 47.9 phase gates. Section 71 authorizes no app paths, dependencies or activation.
