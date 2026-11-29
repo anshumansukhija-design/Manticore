@@ -527,3 +527,6 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Shortened address label to `Demo address:` while preserving Unit, Test Trade Lane, Demo District, Demo City and India. Updated dataset validation to require that prefix.
 - Reduced card padding/gaps and type size; category focus is limited to two lines; avatar and arrow remain stable. No backend, route, dependency or real shop data changes.
 - Final head 70cb2bac3dbb1b84b42cf9fba947293638be6b3f CI pending at this log update; browser/responsive visual check pending in owner's Codespace.
+
+
+SHOP-DISCOVERY-4 verification: final code head `70cb2bac3dbb1b84b42cf9fba947293638be6b3f` passed CI run `46295400348` (install, lint, model tests, MongoDB integration, type-check, build). Manifest paths are marked verified for CI only. Owner browser/responsive and accessibility review remains pending.
