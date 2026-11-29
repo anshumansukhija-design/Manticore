@@ -908,3 +908,21 @@ This supersedes HOME-UX-3. The owner clarified that the homepage must NOT redire
 Homepage content rule: keep useful marketplace discovery, not a blank redirect and not a marketing landing page. Use existing eligible catalogue/category/shop/brand sources. Current data is synthetic demo data and must remain clearly disclosed. Categories should be offered as compact navigation, not another large category-card showcase or duplicate desktop header strip. Product cards and shop/brand links must navigate to existing working pages. No campaign/banner, sponsored content, “popular/best-selling” claim, real seller identity, or live offer is shown unless its eligible source and required admin/marketing feature exist. Homepage/Experience Manager is a future feature; do not pretend it exists or add a CMS in this batch.
 
 Batch limit: three application files. No root redirect, CMS, new data source, new route, live commerce or new dependency.
+
+
+## NAV-2G-CORRECTION — remove unnecessary category mega-menu (owner request 2026-11-30)
+
+The owner clarified that the previous direct category navigation was already sufficient and the newly built full-screen/modal category explorer was unnecessary. This correction supersedes the NAV-2G modal/mega-menu UI and keeps the existing category page as the single category browsing experience.
+
+| Exact path | Change | Acceptance | Status |
+|---|---|---|---|
+| `src/components/site-header.tsx` | Remove modal state, trigger handlers and mega-menu rendering; preserve existing search, header, drawer and bottom bar | No overlay/dialog; category actions are ordinary links | implemented; CI pending |
+| `src/app/layout.tsx` | Remove category tree/product-type data loading that existed only for the modal | Layout renders the original `SiteHeader` without menu-only props | implemented; CI pending |
+| `src/app/globals.css` | Remove category modal and full-screen mobile panel styles | No category modal styling remains; existing header/search styles retained | implemented; CI pending |
+| `src/lib/navigation/registry.ts` | Restore All Categories/Categories entries to internal `/categories` links | Desktop/header, drawer and mobile category link navigate to existing page | implemented; CI pending |
+| `src/components/category-mega-menu.tsx` | Delete unnecessary component | No modal component/import remains | deleted |
+| `docs/PROJECT_MANIFEST.md` | Record owner correction and supersession | This correction is the active decision | pending |
+| `docs/MASTER_STATE.md` | Record current UX decision and verification status | No claim of CI/browser success | pending |
+| `docs/BATCH_LOG.md` | Record why feature was removed | Traceable owner correction | pending |
+
+Do not rebuild this modal/mega-menu unless the owner explicitly asks for it. Category hierarchy and filtering remain on the existing `/categories` page; search and catalogue filters remain separate controls on the product listing page. The previous compact navigation is the accepted direction.
