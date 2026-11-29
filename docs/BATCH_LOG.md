@@ -83,3 +83,13 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Final lint step had no ESLint warnings/errors. Upstream npm/Next/Actions deprecation and build-cache notices remain unrelated to the code change.
 - Manifest and QA checklist mark DEMO-1 CI verified. Browser-level interaction checks remain pending in owner's Codespace; no claim of full end-to-end marketplace functionality is made.
 - Next batch: homepage search/header navigation correction, then database-backed catalogue/shop/seller functionality. Existing dead routes and decorative wishlist icon are explicitly tracked in MASTER_STATE.
+
+
+## UX-1 — Homepage and global discovery frontend — 2026-11-29
+- Owner asked for the actual frontend to be changed carefully and directly authorized the homepage/header work. The previous DEMO-1 primarily expanded data and catalogue/detail routes; it did not deliver the requested visible homepage redesign.
+- Rebuilt `src/app/page.tsx`: marketplace-led hero, functional search to `/products`, category tiles based on the fixture taxonomy, featured synthetic products, demo shop discovery, demo brand discovery, and seller-onboarding status. Links apply category/shop/brand query filters rather than pointing at missing routes.
+- Reworked `src/components/site-header.tsx`: task-based Categories/Products/Shops/Brands navigation, working header search to `/products`, mobile menu state and removal of dead account/cart/seller links.
+- Added responsive styles in `src/app/globals.css` for header search, demo-status labels, shop/brand cards and mobile layout.
+- Self-review limitation: only the first 12 of 30 categories, 8 of 45 shops and 8 of 24 brands are featured on the homepage; the catalogue filters contain the complete synthetic fixture. A complete shop directory/profile and business directory remain unimplemented and are disclosed. Seller onboarding is not live. Wishlist heart remains decorative and is tracked.
+- Commits: `6756dfb5b756ecf0e152bf2bdda0b2cb46759a02` (homepage), `b36ca51236b32afaf7e0b80ce39b348a45f09252` (header), `cac4fe05486e8b6ee5117a9a656a0b7b8fae8662` (styles).
+- CI and browser verification: pending at log entry time. Do not mark UX-1 verified until CI passes; browser interaction and responsive checks remain owner-side in Codespaces.
