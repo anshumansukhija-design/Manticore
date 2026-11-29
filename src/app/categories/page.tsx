@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { demoCategories } from "@/lib/sample-products";
+import type { CategoryNavigationNode } from "@/lib/server/services/category-page-data";
 import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +10,33 @@ type SearchParams = Record<string, string | string[] | undefined>;
 function firstValue(params: SearchParams, key: string): string {
   const value = params[key];
   return typeof value === "string" ? value : Array.isArray(value) ? value[0] ?? "" : "";
+}
+
+function findCategoryPath(
+  roots: CategoryNavigationNode[],
+  slug: string,
+): CategoryNavigationNode[] {
+  if (!slug) return roots[0] ? [roots[0]] : [];
+
+  const pending = roots.slice().reverse().map((node) => ({ node, path: [node] }));
+  const visited = new Set<string>();
+
+  while (pending.length > 0) {
+    const current = pending.pop();
+    if (!current || visited.has(current.node.slug)) continue;
+    visited.add(current.node.slug);
+
+    if (current.node.slug === slug) return current.path;
+
+    for (let index = current.node.children.length - 1; index >= 0; index -= 1) {
+      const child = current.node.children[index];
+      if (child && !visited.has(child.slug)) {
+        pending.push({ node: child, path: [...current.path, child] });
+      }
+    }
+  }
+
+  return roots[0] ? [roots[0]] : [];
 }
 
 const categoryMarks = ["⌂", "▦", "✳", "◈", "◇", "✧", "♡", "↗", "▤", "♧", "▣", "✿"];
@@ -24,12 +52,15 @@ export default async function CategoriesPage({
     getCategoryPageData(),
   ]);
   const requestedSlug = firstValue(params, "category");
-  const selectedCategory = pageData.categories.find((category) => category.slug === requestedSlug)
-    ?? pageData.categories[0];
+  const selectedPath = findCategoryPath(pageData.tree, requestedSlug);
+  const selectedCategory = selectedPath[selectedPath.length - 1];
+  const selectedRootSlug = selectedPath[0]?.slug;
+  const parentCategory = selectedPath.length > 1 ? selectedPath[selectedPath.length - 2] : undefined;
   const selectedDemoCategory = demoCategories.find(
     (category) => category.slug === selectedCategory?.slug,
   );
   const productTypes = selectedDemoCategory?.items ?? [];
+  const childCategories = selectedCategory?.children ?? [];
 
   return (
     <main className="category-browser-page">
@@ -39,21 +70,21 @@ export default async function CategoriesPage({
             <span className="section-kicker">SHOP BY DEPARTMENT</span>
             <h2>Categories</h2>
           </div>
-          <nav className="category-browser-list" aria-label="All categories">
-            {pageData.categories.map((category, index) => {
-              const active = category.slug === selectedCategory?.slug;
+          <nav className="category-browser-list" aria-label="Root category families">
+            {pageData.tree.map((category, index) => {
+              const active = category.slug === selectedRootSlug;
               return (
                 <Link
                   className={"category-browser-nav-item" + (active ? " is-active" : "")}
-                  href={"/categories?category=" + category.slug}
+                  href={"/categories?category=" + encodeURIComponent(category.slug)}
                   key={category.slug}
-                  aria-current={active ? "page" : undefined}
+                  aria-current={active && selectedCategory?.slug === category.slug ? "page" : undefined}
                 >
                   <span className={"category-browser-nav-mark mark-tone-" + (index % 6)} aria-hidden="true">
                     {categoryMarks[index % categoryMarks.length]}
                   </span>
                   <span className="category-browser-nav-name">{category.name}</span>
-                  <span className="category-browser-nav-arrow" aria-hidden="true">›</span>
+                  {category.children.length > 0 && <span className="category-browser-nav-arrow" aria-hidden="true">›</span>}
                 </Link>
               );
             })}
@@ -65,17 +96,31 @@ export default async function CategoriesPage({
         </aside>
 
         <section className="category-browser-content" aria-labelledby="selected-category-title">
-          <div className="category-browser-breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Categories</span>
-          </div>
+          <nav className="category-browser-breadcrumb" aria-label="Category breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span>
+            <Link href="/categories">Categories</Link>
+            {selectedPath.map((category, index) => (
+              <span className="category-breadcrumb-segment" key={category.slug}>
+                <span aria-hidden="true">/</span>
+                {index === selectedPath.length - 1 ? (
+                  <span aria-current="page">{category.name}</span>
+                ) : (
+                  <Link href={"/categories?category=" + encodeURIComponent(category.slug)}>{category.name}</Link>
+                )}
+              </span>
+            ))}
+          </nav>
+
           <header className="category-browser-heading">
             <div>
               <span className="section-kicker">EXPLORE THE MARKETPLACE</span>
               <h1 id="selected-category-title">{selectedCategory?.name ?? "Categories"}</h1>
               <p>
-                {pageData.source === "local-database"
-                  ? "Category names are loaded from your local database. Product types and catalogue results remain synthetic."
-                  : "Browse product types in this category and open matching synthetic catalogue results."}
+                {childCategories.length > 0
+                  ? "Choose a subcategory to continue browsing this category."
+                  : pageData.source === "local-database"
+                    ? "Category names are loaded from your local database. Product types and catalogue results remain synthetic."
+                    : "Browse product types in this category and open matching synthetic catalogue results."}
               </p>
             </div>
             <span className="category-browser-demo-tag">
@@ -83,36 +128,77 @@ export default async function CategoriesPage({
             </span>
           </header>
 
-          <div className="category-browser-grid-heading">
-            <h2>Browse by product type</h2>
-            <span>{productTypes.length} demo types</span>
-          </div>
-          {productTypes.length > 0 ? (
-            <div className="category-browser-product-grid">
-              {productTypes.map((item, index) => (
-                <Link
-                  className="category-browser-product-tile"
-                  href={"/products?category=" + selectedCategory?.slug + "&q=" + encodeURIComponent(item)}
-                  key={item}
-                >
-                  <span className={"category-browser-product-art art-tone-" + (index % 6)} aria-hidden="true">
-                    <span>{productMarks[index % productMarks.length]}</span>
-                  </span>
-                  <span className="category-browser-product-name">{item}</span>
-                  <span className="category-browser-product-action">Explore results <span aria-hidden="true">↗</span></span>
-                </Link>
-              ))}
-            </div>
+          {parentCategory && (
+            <Link className="category-browser-back-link" href={"/categories?category=" + encodeURIComponent(parentCategory.slug)}>
+              ← Back to {parentCategory.name}
+            </Link>
+          )}
+
+          {childCategories.length > 0 ? (
+            <>
+              <div className="category-browser-grid-heading">
+                <h2>Browse subcategories</h2>
+                <span>{childCategories.length} categories</span>
+              </div>
+              <div className="category-browser-product-grid">
+                {childCategories.map((category, index) => (
+                  <Link
+                    className="category-browser-product-tile category-browser-subcategory-tile"
+                    href={"/categories?category=" + encodeURIComponent(category.slug)}
+                    key={category.slug}
+                  >
+                    <span className={"category-browser-product-art art-tone-" + (index % 6)} aria-hidden="true">
+                      <span>{categoryMarks[index % categoryMarks.length]}</span>
+                    </span>
+                    <span className="category-browser-product-name">{category.name}</span>
+                    <span className="category-browser-product-action">
+                      {category.children.length > 0 ? "Explore subcategories" : "Browse category"}
+                      <span aria-hidden="true">↗</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </>
           ) : (
-            <p className="category-browser-footer-note">
-              This category has no synthetic product-type fixtures yet. Its catalogue is not live.
-            </p>
+            <>
+              <div className="category-browser-grid-heading">
+                <h2>Browse by product type</h2>
+                <span>{productTypes.length} demo types</span>
+              </div>
+              {productTypes.length > 0 ? (
+                <div className="category-browser-product-grid">
+                  {productTypes.map((item, index) => (
+                    <Link
+                      className="category-browser-product-tile"
+                      href={"/products?category=" + encodeURIComponent(selectedCategory?.slug ?? "") + "&q=" + encodeURIComponent(item)}
+                      key={item}
+                    >
+                      <span className={"category-browser-product-art art-tone-" + (index % 6)} aria-hidden="true">
+                        <span>{productMarks[index % productMarks.length]}</span>
+                      </span>
+                      <span className="category-browser-product-name">{item}</span>
+                      <span className="category-browser-product-action">Explore results <span aria-hidden="true">↗</span></span>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <p className="category-browser-footer-note">
+                  This category has no synthetic product-type fixtures yet. Its catalogue is not live.
+                </p>
+              )}
+            </>
+          )}
+
+          {selectedCategory && (
+            <Link className="category-browser-view-listings" href={"/products?category=" + encodeURIComponent(selectedCategory.slug)}>
+              View listings assigned to {selectedCategory.name} <span aria-hidden="true">→</span>
+            </Link>
           )}
 
           <div className="category-browser-footer-note">
             <strong>{pageData.source === "local-database" ? "Local database demo." : "Demo catalogue."}</strong>
             {pageData.source === "local-database"
-              ? " Category names and order come from your local MongoDB database. Product-type tiles and product listings remain synthetic test data, not live offers."
+              ? " Category hierarchy and names come from your local MongoDB database. Product-type tiles and product listings remain synthetic test data, not live offers."
               : " Category names and product types come from Manticore’s synthetic test dataset. Product tiles open filtered demo listings; they are not live offers."}
           </div>
         </section>
