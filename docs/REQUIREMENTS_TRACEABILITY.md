@@ -181,3 +181,7 @@ Main head observed: 045c4a36b92d67edf7bf434aede762377467e52d. Main routes are /,
 
 ## Post-merge focused implementation status — 2026-11-29
 PR #2 merged to main at 464b365e87e4869ab3fb7aac8b87fa3064b19ec5. Main now contains /categories; header links to it; footer no longer links to unavailable seller/help/contact/shipping/privacy/terms pages; CI uses npm ci and cache. Final-head GitHub Actions run 46261452354 passed install, lint, typecheck and production build. This is a verified synthetic-demo UI improvement only. Browser/visual checks remain pending, and all production Admin/Seller/Customer/International foundations remain not implemented.
+
+
+## Current main superseding snapshot — after PR #2 merge
+Main now contains the category-browser demo route and header navigation; footer links to unavailable seller/help/contact/shipping/privacy/terms routes were removed; CI uses npm ci with cache. PR #2 merge commit 464b365e87e4869ab3fb7aac8b87fa3064b19ec5. CI run 46261452354 passed install, lint, typecheck and build for the final focused head. The prior audit paragraphs above describe the pre-merge snapshot and are historical. Browser/visual testing is still pending. No production domain feature or security gate is marked complete.
