@@ -69,3 +69,10 @@ Key additional requirements: target route and feature boundaries; strict UI/serv
 The uploaded PDF and Markdown differ in stage numbering/order. Do not silently reconcile by changing existing completed stages; use current manifest and dependency order. These documents define target requirements only and do not change implementation status.
 
 Documentation update only. No application code was changed and no app tests/build/browser verification were run for this documentation batch.
+
+
+## Website requirements document expanded — 2026-11-29
+
+`docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` now contains 40 sections (expanded from the prior 20-section version) with detailed customer journeys, product/variant/listing distinctions, seller portal workflows, category seed taxonomy and attribute governance, homepage/menu/admin operations, finance and promotion integrity, search/location, API/events/jobs, data lifecycle, accessibility, production operations, market activation/B2B, feature readiness and requirement traceability. It incorporates the supplied roadmap Markdown, 18-page PDF, owner marketplace brief, category screenshot and the prior robust architecture document.
+
+This was a documentation-only update. No application code, dependencies, routes or integrations changed. No lint/typecheck/build/browser tests were run. Current implementation status and category-page/main-branch discrepancy remain unchanged; future implementation must read the expanded requirements before planning.
