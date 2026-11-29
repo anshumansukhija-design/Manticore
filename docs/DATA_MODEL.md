@@ -173,3 +173,21 @@ Conceptually account for grievance cases and deadline events; complaint copies a
 
 ## Persistence decision and implementation status — 2026-11-29
 Initial persistence default is MongoDB + Mongoose (ADR-004), following the supplied roadmap. Local development uses MongoDB 8.0 Compose. This conceptual model remains unimplemented: no Mongoose models, repositories, indexes, migrations or database-backed service exists. Production host/region/backup/secret decisions remain separate from the local foundation. Preserve marketplace invariants through explicit ownership, unique constraints/indexes, atomic updates, idempotency and immutable financial/order records; do not rely on ODM validation alone for concurrency or financial integrity.
+
+
+## International operating entities and finance model additions — requirements only
+Before implementation, extend and review the conceptual model for these distinct records (names are illustrative domain concepts, not approved code paths):
+- MarketActivation / LegalRegisterEntry / ConsumerDisclosureVersion / GrievanceCase / ConsentPurpose / ProcessorTransferAssessment.
+- MarketAddressSchema / PaymentProviderCapability / PaymentMandate / ExportScreeningCase / ProductLaneEligibility / SellerReportingRecord.
+- CustomsClassification / OriginEvidence / IncotermQuoteSnapshot / LandedCostComponent / CustomsDocumentVersion / CrossBorderReturnLane.
+- WarehouseLocation / LocationInventoryLedger / StockTransfer / AllocationDecision / CarrierLabel / PickupManifest / CarrierAcceptanceEvent / RTOInspection.
+- SellerStaffMembership / SellerRoleAssignment / SellerProbationPolicy / ReserveHold / SellerPauseSchedule / SellerOffboardingCase.
+- FinancialPeriod / SettlementBatch / ReconciliationException / ChargebackRepresentment / FinancialCloseApproval.
+- IPClaim / BrandAuthorization / CounterNotice / RepeatInfringerOutcome / RecallCase / LotBatch / SafetyAcknowledgement.
+- SupportAccessGrant / ImpersonationSession (disabled unless approved) / AbuseRatePolicy / AISearchBudget.
+- SellerProductDisclosureSnapshot / OrderDocumentGrant / FulfillmentPackage / PackageMilestone / ReturnLine / ReplacementCase / DisputeCase.
+- NotificationConsent / DeliveryAttempt / GuestCartToken / CartMergeResult / WishlistAlertSubscription / AlertSuppression.
+- PriceAllocationSnapshot / PromotionFundingAllocation / RefundAllocation / SellerRecoveryEntry / PaymentOutcomeReconciliation.
+- MigrationExecution / BackfillCheckpoint / MigrationRecoveryEvidence.
+
+All financial entries are immutable/append-only with compensating corrections; amounts use integer minor units and currency-specific rounding. Store market, seller/merchant-of-record, tax, price, currency, Incoterm, disclosure, payment and fulfillment snapshots at the relevant transaction boundary. Keep customer wallet/stored-value separate from seller earnings/payables/payouts and gated per Sections 43 and 47.10. Do not generate schemas until exact field contracts, indexes, retention, ownership and acceptance tests are approved.
