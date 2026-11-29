@@ -419,3 +419,10 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Active current-range references in README, PROJECT_STATUS, PROJECT_SPEC and BUILD_ROADMAP now point to Sections 1–70. Remaining 1–66/1–68 mentions in MASTER_STATE/BATCH_LOG are preserved historical records and are labeled as such at the current-state boundary.
 - Section 70 exists in canonical requirements; all eight `REV70-*` traceability rows remain unique; the 17-gate QA/release controls remain intact. No application implementation or feature acceptance is claimed.
 - Final commit CI is pending and must be checked against the exact final SHA before reporting this documentation batch as CI-verified.
+
+
+## DB-3A — category model foundation (2026-11-29)
+- Authorized exact paths in manifest before code: `src/lib/server/models/category.ts`, `src/lib/server/models/category.test.ts`, `package.json`; separately authorized `.github/workflows/ci.yml` to execute `npm run test:models`.
+- Commits: manifest `b7d396d7e3afe397af7dd70f857bd6168a7737c2`; package script `30766e8ac2303ee31a4e400a2260444dab29cd6c`; initial model `167289903dddb93cd02b5b5c4e5a2332222691ac`; test `e467bffb8d81786886dce5422e0f4405f34a9eaa`; CI authorization `862e82e64227920a6fbd5cb94564261bc89a242c`; workflow `8b07c28b7b86d117653e2b8f2b96846475a9776b`; corrected model `4bde889fcf69da406d9410367357a35657b7125e`; async test update `72cb733d104e8cccdc1f7b2301294576b3f4806a3`.
+- CI self-review: early runs `46291181183`, `46291184794`, and `46291224713` failed TypeScript due to the initial validator typing. This was not hidden; model was corrected. Run `46291249664` passed all workflow steps for corrected model, with synchronous-test deprecation warnings. Test code was then updated to async validation; run `46291305569` for commit `72cb733` was pending when this log was written.
+- Traceability updated to state CAT-01 partial foundation and CAT-02 not implemented. No DB runtime, migrations, recursive service, route/browser, security, or production acceptance is claimed.
