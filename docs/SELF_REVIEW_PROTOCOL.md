@@ -86,3 +86,7 @@ For relevant batches, check order MoR snapshots; market/lane restrictions; selle
 
 ## Section 48 review refinement self-review checks
 When reviewing cross-border/payment requirements, verify delivery rule/version/named place and DDU terminology against an authoritative Incoterms source; distinguish estimated vs guaranteed landed cost and quote expiry; distinguish capture from settlement/payout; test ambiguous provider outcomes, replay and race recovery; and ensure each supporting control document has a matching acceptance/traceability/release reference. Do not infer legal/provider approval.
+
+
+## International requirements update review
+After adding Section 67–68, review canonical requirements and all project controls for: Phase 1/Phase 2 boundary; owner decisions in Section 47.10/47.12; Section 51 taxonomy reference; 17 QA gate count; traceability ID families; market/provider/legal/accounting gating; API/data model dependencies; exact manifest paths; current-state snapshot and evidence. Check for duplicate/contradictory requirement text and distinguish source-history wording from current policy. Documentation coverage is not implementation acceptance; no feature status changes without actual code/tests/CI evidence.
