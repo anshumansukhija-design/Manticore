@@ -254,3 +254,12 @@ DB-3B final verification update (2026-11-29): CI run `46291581808` passed instal
 - The category page renders database category names/order when local reads are enabled and populated. The page is force-dynamic so the development switch is evaluated per request. Product-type tiles and product listings remain synthetic; the UI identifies local DB categories and synthetic product types separately.
 - Tests cover the feature flag, URI restrictions and deterministic synthetic fallback. No production DB, API, migration, admin workflow, category publication or live product data is enabled.
 - CI run `46293189374` passed the full workflow, including category page-data tests, MongoDB integration, type-check and production build. DB-4B paths are complete in the manifest. Owner still needs to run the guarded local seed and verify the browser in Codespaces; no local data mutation is claimed.
+
+
+## NAV-1 — customer header and mobile quick navigation (2026-11-29)
+
+- Updated the desktop header to the blueprint's homepage-led navigation: All Categories, All Shops, Brands, global catalogue search and Sell on Manticore. Removed the redundant top-level Products link; catalogue remains reachable through search and the mobile menu.
+- Added a mobile dropdown shortcut to Browse catalogue and Sell on Manticore, plus a fixed five-item quick bar: Home, Categories, Search, Shops and Sell. Search focuses the header search input. The bottom bar accounts for mobile safe-area inset and adds page bottom space so it does not cover content.
+- Offers are not shown because no active campaign workflow exists. Account, Orders and Cart are not shown because those workflows are not implemented; no dead links were added. Market/delivery selector remains owner-decision-gated.
+- Code commits: header menu 6f21deaf2fe69a374b2a9f45973733efe183fcf7; responsive styles 1a2e9e38cc75b9c6f9daa8b4b96d7e885fa0e70; mobile quick-nav interaction 41a21076c59a5c48cb6b7247da362ab03944760c; bottom-bar styles a6084f256eef313a4ecfa2805b2270a7140744da.
+- Self-review checked keyboard focus, aria-expanded/controls, menu close behavior, mobile search focus, safe-area padding and honest omission of unimplemented destinations. CI run 46293986930 is still in progress; do not mark NAV-1 verified until it passes. Browser/visual review in the owner's Codespace remains required.
