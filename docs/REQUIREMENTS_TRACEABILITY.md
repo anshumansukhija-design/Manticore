@@ -208,3 +208,10 @@ Allocate requirement IDs for export/sanctions screening (INT-COMPLY), safety cer
 | Promotions, partial refunds, optional alerts | Line-level financial reconciliation, consent/unsubscribe/suppression tests | Target; not implemented |
 | Split shipment, address/RTO/damage, shipping models | Package-level partial delivery, claims and inspection-before-restock tests | Target; not implemented |
 | Scoped support, abuse/AI controls, migrations | Masking/access audit, quotas/fallback, migration rehearsal/restore evidence | Target; not implemented |
+
+
+## Section 48 review refinement traceability
+| Scope | Required evidence | Status |
+|---|---|---|
+| Delivery term and landed-cost quote | Versioned rule/named place, payer split, itemized quote, FX provenance, expiry and buyer re-acceptance tests | Target; not implemented |
+| Checkout partial failure and refund after payout | Idempotent state machine, provider event deduplication, unknown-outcome reconciliation, ledger recovery and replay/race tests | Target; not implemented |
