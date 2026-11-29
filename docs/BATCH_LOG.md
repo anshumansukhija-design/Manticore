@@ -935,3 +935,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Exact code paths: `src/components/demo-wishlist.tsx`, `src/app/globals.css`; exact approved scope only. Product card placement, separate navigation link, browser-local storage model, events, route and failure behavior are unchanged.
 - Code commit `9ef32a3d520b0ab13043cf4fa5d10b50b83a9dcb` passed GitHub Actions run [46320430429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46320430429) on the exact SHA: install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Static self-review: no circle border; 46px target exceeds 44px minimum; SVG is decorative and the button retains dynamic accessible name, `aria-pressed`, keyboard focus, and screen-reader status; control remains a sibling of product link and does not trigger navigation. Owner visual/mobile/touch/keyboard/screen-reader acceptance remains pending; no browser acceptance is claimed.
+
+
+## WISHLIST-AND-MOBILE-SEARCH-UX-2 — 2026-11-30
+- Manifest exact-path approval was recorded before code changes. Code paths: `src/app/globals.css`, `src/components/demo-wishlist.tsx`, `src/app/products/[slug]/page.tsx`.
+- Refined the product-card heart to remove the enclosing circle/surface while preserving the button's accessible state and minimum touch target; moved mobile search to a lower full-width row; moved and redesigned product-detail save action beside the price.
+- Self-review inspected the exact compare diff and caught/corrected a first-pass placement issue so the detail toggle is actually beside the price, not left in the variants section.
+- Final code head `a6e95138de7f1bbd44c9c2a9000b899d51153549` passed GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498): Compose validation, install, lint, model/server tests, MongoDB integration, type-check and production build.
+- Browser visual/responsive/accessibility review remains owner-pending; no local site or browser acceptance is claimed.

@@ -532,3 +532,10 @@ Section 71 requires safe fallback and independently administered configuration f
 - Exact code paths: `src/components/demo-wishlist.tsx`, `src/app/globals.css`; exact approved scope only. Product card placement, separate navigation link, browser-local storage model, events, route and failure behavior are unchanged.
 - Code commit `9ef32a3d520b0ab13043cf4fa5d10b50b83a9dcb` passed GitHub Actions run [46320430429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46320430429) on the exact SHA: install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Static self-review: no circle border; 46px target exceeds 44px minimum; SVG is decorative and the button retains dynamic accessible name, `aria-pressed`, keyboard focus, and screen-reader status; control remains a sibling of product link and does not trigger navigation. Owner visual/mobile/touch/keyboard/screen-reader acceptance remains pending; no browser acceptance is claimed.
+
+
+## WISHLIST-AND-MOBILE-SEARCH-UX-2 — limited UX implementation evidence (2026-11-30)
+- `DEMO-WISH-UX-02`: product-card save affordance is visually simplified (no enclosing circle) and product-detail Save/Saved control is promoted beside price. This is a UI improvement to the browser-local demo wishlist only; it does not satisfy authenticated wishlist, cross-device sync, alerts or live merchandising requirements.
+- `MOBILE-SEARCH-UX-02`: mobile header search is placed in a dedicated full-width row below brand/actions while retaining the existing deterministic suggestion interaction and `/products` fallback.
+- Exact code head `a6e95138de7f1bbd44c9c2a9000b899d51153549` passed run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) for Compose validation, install, lint, server/model tests, MongoDB integration, type-check and production build.
+- Manual owner visual/mobile/keyboard/screen-reader acceptance remains pending. Do not mark production storefront wishlist/search requirements fully implemented.

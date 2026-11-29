@@ -639,3 +639,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Exact code paths: `src/components/demo-wishlist.tsx`, `src/app/globals.css`; exact approved scope only. Product card placement, separate navigation link, browser-local storage model, events, route and failure behavior are unchanged.
 - Code commit `9ef32a3d520b0ab13043cf4fa5d10b50b83a9dcb` passed GitHub Actions run [46320430429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46320430429) on the exact SHA: install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Static self-review: no circle border; 46px target exceeds 44px minimum; SVG is decorative and the button retains dynamic accessible name, `aria-pressed`, keyboard focus, and screen-reader status; control remains a sibling of product link and does not trigger navigation. Owner visual/mobile/touch/keyboard/screen-reader acceptance remains pending; no browser acceptance is claimed.
+
+
+## WISHLIST-AND-MOBILE-SEARCH-UX-2 — verified code state (2026-11-30)
+- Owner-requested visual refinement is implemented on exact code head `a6e95138de7f1bbd44c9c2a9000b899d51153549`: no enclosing circle around the product-card heart; mobile search sits in a separate full-width row beneath the brand/header actions; product-detail save action appears directly below the product price.
+- The product-card control remains a separate button from the product link and retains accessible Save/Remove naming, `aria-pressed`, focus behavior, and existing browser-local synchronization. Detail CTA remains a demo wishlist only; no purchase flow was introduced.
+- Exact-head GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) succeeded: Compose validation, install, lint, server/model tests, MongoDB integration, type-check and production build.
+- Owner browser visual/responsive/touch/keyboard/screen-reader acceptance remains pending. The assistant did not claim to update or test the owner's local browser.

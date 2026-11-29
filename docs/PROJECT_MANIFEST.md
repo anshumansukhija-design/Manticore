@@ -1345,3 +1345,9 @@ The owner requests a less awkward wishlist heart, a lower/cleaner mobile search 
 | `src/app/products/[slug]/page.tsx` | Move the detail wishlist action near the product title/price | Save action appears in the first product information block, before secondary metadata/description; no purchase action or false availability added | approved |
 
 Acceptance requires static review of exact diffs, lint, model/server tests, type-check and production build in GitHub Actions on the exact code head. Owner visual/mobile/touch/keyboard/screen-reader review remains pending until performed in the local browser.
+
+
+### WISHLIST-AND-MOBILE-SEARCH-UX-2 — verification closure
+- Code commit `a6e95138de7f1bbd44c9c2a9000b899d51153549` passed GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) on the exact head: Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- The card heart is now a standalone heart treatment without an enclosing circular surface; the mobile search is a lower full-width row below brand/actions; product detail save action is placed beside the price.
+- Browser-local wishlist behavior, route, events and storage semantics are unchanged. Owner visual/mobile/touch/keyboard/screen-reader acceptance remains pending; no local browser test is claimed.

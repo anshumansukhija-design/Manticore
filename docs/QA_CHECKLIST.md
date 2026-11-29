@@ -467,3 +467,12 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - Exact code paths: `src/components/demo-wishlist.tsx`, `src/app/globals.css`; exact approved scope only. Product card placement, separate navigation link, browser-local storage model, events, route and failure behavior are unchanged.
 - Code commit `9ef32a3d520b0ab13043cf4fa5d10b50b83a9dcb` passed GitHub Actions run [46320430429](https://github.com/anshumansukhija-design/Manticore/actions/runs/46320430429) on the exact SHA: install, lint, server/model tests, MongoDB integration, type-check and production build.
 - Static self-review: no circle border; 46px target exceeds 44px minimum; SVG is decorative and the button retains dynamic accessible name, `aria-pressed`, keyboard focus, and screen-reader status; control remains a sibling of product link and does not trigger navigation. Owner visual/mobile/touch/keyboard/screen-reader acceptance remains pending; no browser acceptance is claimed.
+
+
+## WISHLIST-AND-MOBILE-SEARCH-UX-2 — implementation and CI evidence (2026-11-30)
+- [x] Product-card heart no longer has an enclosing circular surface; saved and unsaved states remain distinguishable.
+- [x] Mobile search is placed in its own full-width row below the brand and header actions; input and submit target retain accessible labels and existing suggestions behavior.
+- [x] Product-detail wishlist action is moved beside the price and styled as a prominent Save/Saved control.
+- [x] Exact-head GitHub Actions run [46321102498](https://github.com/anshumansukhija-design/Manticore/actions/runs/46321102498) passed Compose validation, install, lint, server/model tests, MongoDB integration, type-check and build.
+- [ ] Owner browser visual/responsive/mobile-touch/keyboard/screen-reader acceptance; do not mark complete until checked on actual devices/browser.
+- [ ] No claim of real wishlist/account sync, real catalogue, purchase/checkout or live offer functionality.
