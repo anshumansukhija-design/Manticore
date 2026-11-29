@@ -58,3 +58,9 @@ No browser test has been performed by the assistant in the owner's Codespace. Bu
 1. Owner performs the browser click-through and responsive review of /categories and the footer in Codespaces.
 2. Continue with database/server foundation, then auth/session/RBAC/ownership, taxonomy/catalogue/media, seller identity/listings, inventory, deterministic search, AI search and customer cart/checkout in the documented dependency order.
 3. Keep wallet, ads, integrations, B2B and market activation behind legal/provider/accounting gates.
+
+
+## Owner scope update — Section 47 (2026-11-29)
+Section 47 has been added to docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md and cross-referenced in the manifest, master state, dependency map, QA/release checklists, roadmap, traceability, project spec, architecture decisions, operating blueprint, self-review, API contracts, data model, security checklist and batch log. It covers customs/DDP vs recipient-paid import charges and reverse logistics; regional rails/mandates and country address/tax-ID validation; financial close/period lock/reconciliation exceptions; IP/brand/recall; scoped support and WAF/bot controls; seller locations/carrier operations/tax documents/roles; customer documents/addresses/returns/notifications; conditional fleet/POD/RTO/tracking; Phase 1 vs gated Phase 2; and owner open decisions.
+
+Documentation-only. No production app capability, schema migration, provider, dependency or live feature was added. Section 47 is requirements, not implementation evidence. The pilot must be explicitly scoped and all dependent owner/legal/provider/accounting decisions resolved before coding.
