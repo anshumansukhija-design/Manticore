@@ -21,7 +21,7 @@ export function SiteHeader() {
           <button type="submit" aria-label="Search">→</button>
         </form>
         <nav className={"main-nav " + (menuOpen ? "nav-open" : "")} aria-label="Marketplace navigation">
-          <Link href="/#categories" onClick={closeMenu}>Categories</Link>
+          <Link href="/categories" onClick={closeMenu}>Categories</Link>
           <Link href="/#products" onClick={closeMenu}>Products</Link>
           <Link href="/shops" onClick={closeMenu}>Shops</Link>
           <Link href="/#brands" onClick={closeMenu}>Brands</Link>
