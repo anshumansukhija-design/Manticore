@@ -176,3 +176,13 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - Cross-border landed-cost quotes are server-calculated, currency/FX provenance and expiry are captured, mandatory charges are not represented as zero when unknown, and changed quotes require buyer acknowledgement.
 - Checkout uses idempotency and authenticated/deduplicated provider events; unknown payment outcomes are reconciled before retry, preventing double capture/refund and false paid state.
 - Seller recovery for post-payout refunds uses authorized ledger entries, reserves or offsets with audit; no direct seller balance edits or blanket unrelated-fund holds.
+
+## Section 49 security assurance controls
+- [ ] Threat model covers identity/session, RBAC/tenant isolation, media, moderation, checkout/payments/webhooks, wallet/ledger/payout, integrations/secrets, AI abuse and sensitive data.
+- [ ] Risk-based security testing is recorded; critical/high findings block release unless a time-limited accountable exception; fixes are retested.
+- [ ] Dependency provenance/vulnerability monitoring has an owner; emergency patch, key rotation, containment and recovery runbooks are exercised.
+- [ ] Incident response includes evidence preservation, containment, recovery, notification assessment and corrective actions with market-specific deadlines.
+- [ ] Privacy export/deletion is verified, tenant-isolated, audited and propagated to relevant processors/derived systems under retention/backup policy.
+- [ ] Applicable seller due diligence/screening uses approved sources, protected evidence, human review/escalation and revalidation; AI is not authoritative.
+- [ ] Certificate evidence has scope/version/expiry/renewal/revocation controls; recall targets derive from verified order records.
+- [ ] Search/AI evaluation data is privacy-safe; query logs minimize PII; model/provider changes cannot bypass deterministic eligibility or permissions.
