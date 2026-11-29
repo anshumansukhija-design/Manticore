@@ -543,3 +543,7 @@ Section 47 records new requirements and phase boundaries. Do not build the entir
 
 ## Section 47 — phase-safe roadmap update (2026-11-29)
 Section 47 records new requirements and phase boundaries. Do not build the entire enterprise target as the first release. Phase 1: one approved market/legal model, durable transaction database, auth/RBAC/ownership, seller/listing/inventory, deterministic search then validated AI intent, customer/cart/order/payment/webhook, basic shipping/returns/support, minimum operational Admin, seller/customer essentials, finance controls and pilot safety gates. Phase 2/post-pilot: multi-market/locale/currency, DDP/customs and cross-border reverse logistics, regional rails/mandates, multi-warehouse, automated carrier labels/manifests, fleet/POD/live ETA, advanced IP registry, scoped support elevation, advanced WAF console, wallet/ads/B2B/external integrations as approved. Each gated capability needs owner decision + legal/provider/accounting/operational approval. See Section 47.10 for pre-code open decisions.
+
+
+## Section 47.11 compliance gates
+Before activating a market or product category, resolve export/sanctions/restricted-goods screening, product safety certification/lot recall, seller/platform/paid-placement/total-price consumer disclosures, chargeback representment and seller statutory reporting/liability. These are legal/provider/operational gates, not optional post-launch polish for affected market/category. Add exact implementation paths and tests only after decisions are approved.
