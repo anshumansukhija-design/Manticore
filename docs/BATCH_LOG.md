@@ -743,3 +743,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 ### BRAND-DISCOVERY-1 search-term refinement
 - Brand dropdown options now derive from matching published listings for the current query, with category+query combined when a category is selected. A search such as “shoes” therefore narrows brand choices to the shoe-related demo listings even before the user applies an explicit category filter.
 - Latest code commit: `63cdc97c9ab0813b98caf0d83d4c38508a040e65`; verification pending.
+
+
+## BRAND-DISCOVERY-2 — Browse Brands visual redesign (2026-11-30)
+- Owner asked for Browse Brands to resemble the category browsing experience shown in their screenshots, or improve on it.
+- Redesigned the directory with a category-first title and description, selectable category chips, category overview cards, selected-category brand cards, compact brand search, listing counts and category-preserving product links.
+- Category associations continue to come from published synthetic listings. Brand marks are synthetic numeric identifiers, not fabricated logos. The page avoids a large decorative hero and does not display an unrelated global brand list.
+- Added responsive 3/2/1-column card grids, horizontal category chips on mobile, keyboard focus visibility and reduced-motion support.
+- Static review completed; no CI result returned for latest style commit `fc967b8fda48`. Tests/lint/typecheck/build and owner browser check remain pending.
