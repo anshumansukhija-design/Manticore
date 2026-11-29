@@ -125,7 +125,7 @@ All INT items: **Requirement recorded / Not implemented**. A currency selector i
 
 All FND items: **Requirement recorded / Not implemented** unless an individual existing baseline check is specifically evidenced in the batch log.
 
-## Mandatory 16 QA/security gates
+## Mandatory 17 QA/security gates (16 foundational + expanded gate 17)
 
 Each gate is **required; not yet proven for production**. Add exact test IDs and evidence when the test suite is implemented/run.
 
@@ -376,3 +376,19 @@ A duplicate QA-17 row existed in the earlier Section 65–66 summary and the Sec
 | OPS-07 | Correlation, redacted observability, actionable alerts and owner-approved SLI/SLO | §69.4; alert tests and dashboard freshness checks |
 | OPS-08 | Staged release, server-enforced feature gates, kill switches and compatible recovery | §69.5; release/abort/forward-recovery rehearsal |
 | OPS-09 | Pilot charter, measurable acceptance/stop conditions, exit sign-off, accessibility and performance evidence | §§69.6–69.8; approved pilot report and journey test evidence |
+
+
+## Section 70 revision delta traceability — 2026-11-29
+
+| Requirement ID | Requirement | Source / acceptance evidence | Status |
+|---|---|---|---|
+| REV70-CANON-01 | Canonical product merge/split preview, identity/ownership checks, alias/redirect, audit and safe recovery; immutable offers and order snapshots | §70.2; merge/split integration, authorization, retry, redirect and history-preservation tests | specified; not implemented |
+| REV70-BULK-01 | Spreadsheet formula-injection neutralization, safe text exports, hostile file/parser bounds and resumable idempotent bulk jobs | §70.3; formula payload, malformed file, permission, retry and output-integrity tests | specified; not implemented |
+| REV70-PRICE-01 | Effective-dated versioned price rules, market/currency/quantity eligibility and evidence-backed prior-price claims | §70.4; version/time-bound price, cart acknowledgement and price-history tests | specified; not implemented |
+| REV70-B2B-01 | Tenant-isolated RFQ/quote/PO/MOQ/tier-price scope; credit remains separately gated | §70.5; org isolation, expiry, approval and disabled-credit tests | gated; not implemented |
+| REV70-SLA-01 | Support business calendar, first-response/resolution clocks, statutory deadlines, escalation, reopen and breach reporting | §70.6; clock/calendar/escalation/privacy tests and market sign-off | specified; not implemented |
+| REV70-CTRL-01 | Server-side market/provider/capability kill switches; API version/deprecation, OAuth scopes, webhook DLQ/replay and contract fixtures | §70.7; flag propagation, scope/revoke, compatibility, replay and in-flight recovery tests | specified; not implemented |
+| REV70-EVENT-01 | Owned/versioned event taxonomy with purpose/consent, dedup, retention, lineage and reconciliation | §70.8; schema evolution, consent withdrawal, duplicate/missing event and source reconciliation tests | specified; not implemented |
+| REV70-PILOT-01 | Signed Phase 1 evidence package and go/no-go/stop/exit authority; missing critical evidence blocks launch | §70.9, §§47.9, 69; release evidence register and pilot approval | owner/evidence gated; not implemented |
+
+The revision's other details are mapped to existing authoritative requirements: §39 snapshot discipline; §41.7 AI metrics; §43 wallet scope; §46.8 mapping; §§47.9–47.12 decisions and phase boundary; §§48.1–48.17 transaction/operational edges; §51 recursive taxonomy; §§67–69 international and operational readiness. Do not duplicate these as new IDs. Current status must be refreshed from branch/commit, actual files and CI/test evidence before any implementation claim.
