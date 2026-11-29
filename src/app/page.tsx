@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { demoBrands, demoCategories, demoShops, demoListingStats, featuredProducts } from "@/lib/sample-products";
-
-const categorySymbols = ["⌂", "▦", "✳", "◈", "◇", "✧", "♡", "↗", "▤", "♧", "▣", "✿"];
-const categoryTones = ["sand", "blue", "rose", "lavender", "mint", "peach"];
+import { demoBrands, demoShops, demoListingStats, featuredProducts } from "@/lib/sample-products";
 
 export default function HomePage() {
-  const visibleCategories = demoCategories;
   const visibleShops = demoShops.slice(0, 8);
   const visibleBrands = demoBrands.slice(0, 8);
 
@@ -40,24 +36,6 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-bottom-line" />
-      </section>
-
-      <section className="section container category-section" id="categories">
-        <div className="section-heading">
-          <div><span className="section-kicker">BROWSE BY CATEGORY</span><h2>Explore every side of the marketplace</h2><p className="section-description">Start with a category and narrow down your search.</p></div>
-          <Link className="text-link" href="/products">Browse catalogue <span>→</span></Link>
-        </div>
-        <div className="category-grid">
-          {visibleCategories.map((category, index) => (
-            <Link className="category-tile" href={"/products?category=" + category.slug} key={category.slug}>
-              <span className={"category-symbol tone-" + categoryTones[index % categoryTones.length]}>{categorySymbols[index % categorySymbols.length]}</span>
-              <span className="category-name">{category.name}</span>
-              <span className="category-count">Browse category</span>
-              <span className="category-arrow" aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
-        <p className="catalogue-note">All {demoListingStats.categories} demo categories are shown here. Choose any category to filter the catalogue.</p>
       </section>
 
       <section className="section featured-section" id="products">
