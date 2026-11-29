@@ -428,3 +428,19 @@ This batch authorizes a server-only read service over the existing Category mode
 Batch limit: two new service/test files plus one package-script update. No workflow, route, schema, migration, seed, admin or storefront file is authorized. The isolated test stubs the query chain and is not proof of live MongoDB persistence; a separate DB integration/CI batch is required before route integration.
 
 DB-3C code verification: CI run `46291972210` passed install, lint, category model/tree/service tests, type-check and production build for commit `2f177484499f9f57918806bed319990607bbd2b3`. This verifies the isolated service/query tests, not a live MongoDB integration or public route.
+
+
+## DB-3D — MongoDB category service integration test (2026-11-29)
+
+This batch authorizes an isolated integration test against a disposable MongoDB 8.0 service in GitHub Actions. It proves that the Category model persists records and the DB-3C service reads and filters them through Mongoose. The test must fail closed unless its URI targets loopback and the dedicated `manticore_test` database. No local/production database is touched by CI; no public route is connected.
+
+| Exact path | Purpose | Dependencies | Acceptance | Status |
+|---|---|---|---|---|
+| `src/lib/server/services/category-service.integration.test.ts` | Persist a small fixture set in an isolated test database and verify the service result | Existing Mongoose model, DB connection helper, DB-3C service | Loopback + dedicated test DB guard; unique test slugs; cleanup; verifies active ancestor visibility and real query execution | approved |
+| `package.json` | Add a separate `test:integration` script | Existing Node 24/tsx | Script runs integration test only when `MONGODB_URI` is explicitly supplied | approved |
+| `.github/workflows/ci.yml` | Add ephemeral MongoDB 8.0 CI service and run integration test with CI-only credentials/database | GitHub Actions service container | Health-checked service; no repository secrets; integration tests run before type-check/build; all workflow steps pass | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 persistence/service integration evidence | CAT-01 | Still partial; no route or production readiness claim | approved |
+| `docs/MASTER_STATE.md` | Record DB-3D scope and verification limits | CI and actual changed files | Dedicated test DB only; synthetic public route unchanged | approved |
+| `docs/BATCH_LOG.md` | Record exact implementation, review and CI evidence | Actual CI result | No unobserved result claimed | approved |
+
+Batch limit: one new integration test plus package-script and CI-workflow updates (three code/config files). No migration, seed, API, route, production connection or public category-page replacement is authorized.
