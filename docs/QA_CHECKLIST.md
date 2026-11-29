@@ -91,4 +91,4 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [ ] Owner-side browser checks of search, page links and mobile layout.
 - [ ] Individual shop profiles and real business verification remain future work.
 
-- [ ] UX-2 homepage displays all 30 synthetic category tiles; CI for expansion pending.
+- [x] UX-2 homepage displays all 30 synthetic category tiles; CI run `46252224262` passed install, lint, typecheck and build for commit `6539beb8e7a0457a8dd18a856c032790f46945b8`.
