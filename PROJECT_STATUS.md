@@ -10,25 +10,25 @@ Last reviewed: 2026-11-29
 
 ## Current repository evidence
 - Next.js App Router, TypeScript and Tailwind CSS v4 foundation.
-- Homepage, shared header/footer, product card and synthetic catalogue generator.
+- Homepage, shared header/footer and product card.
+- Synthetic catalogue: 720 records (600 published, 60 draft, 60 suspended), 30 categories, 45 fictional shops, 30 fictional sellers and 24 demo brands.
 - `/products` supports URL-based search, category/shop/brand/stock/condition/price filters, sorting, pagination and empty state.
 - `/products/[slug]` displays published synthetic listing details; non-public listing slugs return not-found.
-- Dataset: 720 synthetic records (600 published, 60 draft, 60 suspended), 30 categories, 45 fictional shops, 30 fictional sellers and 24 fictional brands.
+- Four homepage demo products are selected from published records with positive synthetic stock.
 - `package-lock.json` is committed.
-- Previous foundation CI passed: [46246881941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46246881941).
-- DEMO-1 latest CI run at the time of update is in progress; an earlier lint failure was fixed. Do not call the latest batch fully verified until final CI is green.
+- DEMO-1 code CI passed install, lint, typecheck and build: [run 46250986602](https://github.com/anshumansukhija-design/Manticore/actions/runs/46250986602), code commit `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.
 - Assistant has not performed browser testing in the user's Codespace.
 
 ## Product direction
 Read `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. Manticore is a functional, international-ready multi-vendor marketplace, not a decorative site. The homepage is the primary discovery experience. Avoid redundant top-level Discover/Products pages. Complete product and approved shop discovery must be supported by search/directories. Admin is intended to control the full marketplace through secure, auditable configuration and operations.
 
 ## Implemented demo functionality
-- Synthetic catalogue generation and build-time data integrity checks.
-- Public listing filter: search, category, shop, brand, stock, condition, price range.
+- Deterministic synthetic catalogue generation and integrity checks.
+- Public catalogue search and filters: query, category, shop, brand, stock, condition, price range.
 - Sort: default, price ascending/descending, name, newest demo records.
 - Pagination: 24 results per page, URL query state and preserved filters.
-- Product detail display: generated attributes, variant options, shop/brand/category filter links and synthetic stock labels.
-- Non-public draft/suspended fixtures are excluded from public search and detail lookup.
+- Product detail display: generated attributes, variant display values, shop/brand/category filter links and synthetic stock labels.
+- Draft/suspended fixtures are excluded from public search and detail lookup.
 - All synthetic data is disclosed and not purchasable.
 
 ## Not implemented / known limitations
@@ -41,4 +41,4 @@ Read `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. Manticore is a functiona
 - Authentication, seller/customer/admin workflows, AI search, payments, shipping, returns, settlements, integrations, advertising and international market activation remain future work.
 
 ## Next step
-Pull latest main, check CI, and run the synthetic catalogue browser smoke test in Codespaces. Then implement the homepage/header correction as the next small manifest-approved batch.
+Pull latest main, run the Codespace browser smoke test, then implement the homepage/header correction as the next small manifest-approved batch.
