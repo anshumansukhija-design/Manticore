@@ -507,4 +507,10 @@ Do not mark the relevant feature verified until these are tested:
 7. Run the commands and send the actual errors/results to ChatGPT.
 8. Continue only after the current batch is verified.
 
-This guide is a target roadmap, not a guarantee that every future file or feature can be completed without testing. The manifest should be refined as real implementation decisions are made.
+This guide is a target roadmap, not a guarantee that every future file or feature can be completed without testing. The manifest should be refined as real implementation decisions are made.## Owner supplement and source reconciliation (2026-11-29)
+
+The owner supplied a newer roadmap Markdown, a complete 18-page technical playbook PDF, the comprehensive marketplace operating blueprint, and a category-navigation reference screenshot. Their additional requirements are consolidated in `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md`; read that file alongside this roadmap before planning work.
+
+The PDF adds important details not to lose: strict layer import boundaries (page 3), target route/module/server structures (pages 4–9), detailed staged file batches (pages 10–13), eight copy-paste execution prompts (pages 14–16), and 16 mandatory QA/security gates (pages 17–18). The screenshot specifies a selected vertical category rail and image-led subcategory grid; see the supplement's visual acceptance criteria.
+
+Stage numbering and some route grouping differ between the Markdown and PDF. Treat the roadmap as a dependency guide, not a live status report. Current `PROJECT_MANIFEST.md` and `MASTER_STATE.md` govern actual files, stages, blockers and next batch. Do not create the entire target tree or empty routes upfront.
