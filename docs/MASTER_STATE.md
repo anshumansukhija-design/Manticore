@@ -16,7 +16,7 @@ Last updated: 2026-11-29
 Section 47 adds international customs/DDP and reverse logistics; regional payment rails/mandates and country address/tax-ID validation; financial close/period locks/reconciliation exceptions; IP/brand/recall; scoped support access and WAF/bot controls; seller multi-location/carrier/tax/staff operations; customer documents/returns/preferences/notifications; conditional fleet/POD/RTO/tracking; Phase 1 vs gated Phase 2; and an Open Decisions Checklist. This is requirements-only; main remains a synthetic non-purchasable demo.
 
 ## Product direction and source authority
-The durable product/operations authority is docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, alongside the detailed docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–66. The implementation/evidence index is docs/REQUIREMENTS_TRACEABILITY.md.
+The durable product/operations authority is docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, alongside the detailed docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–68. The implementation/evidence index is docs/REQUIREMENTS_TRACEABILITY.md.
 
 Manticore is intended to be a robust, international-ready multi-vendor marketplace. Homepage-led discovery; complete category/catalogue/shop/brand discovery; separate canonical products, variants, seller offers, sellers, shops and brands; secure Admin Control Center; full Seller Portal and customer account/commerce; operational finance; and market activation gates are all part of the target.
 
@@ -125,3 +125,11 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Bootstrap: `.nvmrc` Node 24, `.env.example`, `compose.yaml` MongoDB 8.0 local service. CI uses `.nvmrc` and validates Compose. Run `46275994101` passed for commit `7218732d917c9a9d4f1ff4e1dd17bfe303de0d42`.
 - Initial DB/ODM default accepted: MongoDB + Mongoose; Zod accepted for runtime validation. Production managed host/region/cost/backup and external providers remain owner decisions.
 - `docs/BUILD_START_CHECKLIST.md` is the beginner run guide. DB-1 and DB-2 are exact-path-approved next batches in the manifest. No backend service/model/production marketplace capability is implemented yet.
+
+
+## Section 67–68 requirements update — 2026-11-29
+- Canonical specification: Sections 1–68 in docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md. Added the owner’s international marketplace operating detail, explicit Phase 1/Phase 2 scope, and documentation conflict reconciliation.
+- QA gate count is 17: Section 17 has 16 numbered foundation gates and a composite gate 17. Older “16 gates” source references are historical; QA checklist was aligned. Section 51 is present on current main and is the referenced recursive taxonomy specification.
+- Requirements and traceability are target-only. Latest documentation updates do not implement DB/auth/RBAC, seller/customer/admin workflows, payments, shipping, compliance or international launch.
+- Current verified app baseline remains the synthetic demo documented above. The latest repository documentation commits require their own CI status check; do not imply app tests ran as part of doc edits.
+- Next work remains the manifest-approved DB-1 batch only after checking current branch/commit, package files and exact approved paths. Phase 1 market/entity/legal/provider/financial decisions remain owner gates.
