@@ -481,3 +481,12 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Self-review: fixture slugs are checked for uniqueness/format; ordering is deterministic; tests cover missing confirmation, missing URI, remote host, wrong database, SRV and accepted loopback target. Only two new script/test files and `package.json` changed in the code batch; no route or production data path changed.
 - CI run `46292695682` for package-script commit `c10f0ee2abf75076a0df982e5317f234cea83436` passed the full workflow, including seed guard/fixture tests, MongoDB category integration, type-check, production build and teardown. The seed command's local data mutation remains owner-run and unverified.
 - CAT-01 remains partial. This local seed does not complete taxonomy governance or replace the synthetic public page.
+
+
+## DB-4B — local database category browser integration (2026-11-29)
+
+- Manifest authorization commit: `8f52399505c82b8bf54d2c4b3f144dde5f9d75a7`.
+- Code commits: page data helper `3c91d8e8a77fa2dd3f65b4bd3735eab99d9cebf2`; category page integration `71d6d9ca8c52ff948d0f90f8c7d4891a43dce7f3`; guard/fallback tests `e22324fb63d77d277d9507176279a396471d0789`; import-order review `e81c00e3cf9ceb3c84dfdf49187d46d9468e7bf1`; force-dynamic route `4d82f246d4ecabcdc10b6d3c7129ee346a0ce9e0`.
+- Self-review: feature flag is checked before DB modules are imported; the URI must be loopback and `/manticore`; service read is bounded to 1,000 nodes; empty/error returns synthetic data; unknown database category does not display another category's product types; the page retains explicit synthetic product/listing disclosure.
+- CI for the final code commit is still in progress at this note. Update with actual lint/test/type-check/build result before closing the manifest.
+- No public production taxonomy, API, migration, admin route, product seed or live marketplace behavior is authorized or implemented.
