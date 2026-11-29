@@ -1,6 +1,6 @@
 import "server-only";
 
-import { model, models, Schema } from "mongoose";
+import { model, models, Schema, Types } from "mongoose";
 
 const categorySchema = new Schema(
   {
@@ -24,8 +24,8 @@ const categorySchema = new Schema(
       ref: "Category",
       default: null,
       validate: {
-        validator(parentId: Schema.Types.ObjectId | null) {
-          return parentId === null || !parentId.equals(this._id);
+        validator(this: { _id: Types.ObjectId }, parentId: Types.ObjectId | null | undefined) {
+          return parentId == null || !parentId.equals(this._id);
         },
         message: "A category cannot be its own parent",
       },
