@@ -12,7 +12,7 @@ export function ProductCard({ product }: { product: SampleProduct }) {
       <div className="product-info">
         <Link className="product-title" href={`/products/${product.slug}`}>{product.name}</Link>
         <p className="product-shop">{product.shop}</p>
-        <div className="product-price-row"><strong>₹{product.price.toLocaleString("en-IN")}</strong><span className="product-rating">★ {product.rating}</span></div>
+        <div className="product-price-row"><strong>₹{product.price.toLocaleString("en-IN")}</strong></div>
       </div>
     </article>
   );
