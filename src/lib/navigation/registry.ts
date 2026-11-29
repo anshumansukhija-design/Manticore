@@ -252,7 +252,7 @@ export function getNavigationMenu(surface: NavSurface, context: NavContext = {})
     .filter((item) => isNavigationEligible(item, context))
     .filter((item) => !item.parentId || eligibleGroupIds.has(item.parentId));
 
-  const grouped = eligibleGroups.map((group) => ({
+  const grouped: NavigationMenuGroup[] = eligibleGroups.map((group) => ({
     group,
     items: eligibleItems.filter((item) => item.parentId === group.id),
   })).filter((entry) => entry.items.length > 0);
