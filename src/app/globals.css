@@ -259,3 +259,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Current demo footer: non-available destinations are informational, not links. */
 .footer-column-note { margin: 0; max-width: 190px; color: #777c71; font-size: 11px; line-height: 1.6; }
 .footer-demo-disclosure { margin: 10px 0 0; max-width: 220px; color: #777c71; font-size: 10px; line-height: 1.6; }
+
+
+/* SHOP-DISCOVERY-3: let the newly exposed demo shop details remain readable. */
+.shop-directory-card { align-items: flex-start; }
+.shop-directory-card .shop-avatar { flex-shrink: 0; margin-top: 2px; }
+.shop-directory-card-copy { flex: 1; gap: 8px; }
+.shop-directory-card-copy strong { overflow: visible; font-size: 16px; line-height: 1.35; white-space: normal; }
+.shop-directory-card-copy small { color: #686f65; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.shop-directory-location { font-weight: 600; }
+.shop-directory-address { color: #72766e; }
+.shop-directory-description { display: block; color: #5f665d; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.shop-directory-focus { color: #315b45 !important; }
+.shop-directory-card .shop-tile-arrow { flex-shrink: 0; margin-top: 2px; }
+.discovery-section .shop-tile-copy small { line-height: 1.45; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .shop-directory-card { gap: 10px; padding: 14px; }
+  .shop-directory-card-copy strong { font-size: 15px; }
+  .shop-directory-card .shop-tile-arrow { font-size: 14px; }
+}
