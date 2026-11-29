@@ -294,3 +294,11 @@ This section supersedes earlier manifest statements that said no next batch was 
 | `src/lib/server/db.ts` | Mongoose connection lifecycle/singleton for development and server runtime | DB-1 env module, Mongoose | no duplicate hot-reload connections; safe errors; connection tested against local Compose | approved |
 
 No seller/customer/admin, payment, wallet, payout, advertising, external integration, legal compliance or live-market feature is authorized by these bootstrap batches. Those remain staged behind their domain dependencies and owner/provider/legal/accounting gates. Keep code batches to 1–3 files and update actual evidence after CI/test results.
+
+
+## Owner requirements update — 2026-11-29 (Sections 67–68)
+- Canonical requirements now extend through Sections 1–68. Section 67 integrates international market/consumer protection, customs/landed cost, regional payments/address schemas, financial close, IP/recalls, support/WAF/AI budgets, export controls/reporting, seller warehouse/carrier/staff/risk/bulk operations, customer documents/returns/consent/guest carts/alerts, deterministic pricing/refunds, payment failure invariants and migration recovery.
+- Section 68 reconciles the current taxonomy reference and QA count: Section 51 exists on current canonical main; Section 17 has 17 gates (16 foundational + expanded gate 17). Historical 16-gate source wording is provenance only.
+- Requirements/QA/traceability documentation updates do not authorize implementation paths or activate Phase 2. Existing exact-path manifest rules and 1–3-file code batches remain in force.
+- Before next code batch: re-read Section 47.10 owner decision checklist; audit exact paths/dependencies/acceptance tests; update traceability with specific IDs and manifest paths. Unresolved decisions block affected capability.
+- Current code remains synthetic demo. No Section 67 feature is implemented by this documentation update.
