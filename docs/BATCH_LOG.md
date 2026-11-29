@@ -687,3 +687,16 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - GitHub CI status was not surfaced for the latest application commit; do not claim CI passed. Owner-side desktop/mobile browser check remains pending.
 
 - Follow-up self-review positioned the expanded filter form as an anchored dropdown below the funnel icon so it does not widen the toolbar's grid column; latest CSS commit `6f17264438d368e62e42efd147e15afd8e7dd068`.
+
+
+## HOME-UX-4 — rethink and redesign Manticore homepage (owner correction, 2026-11-30)
+
+- Owner corrected the previous interpretation: “direct products view/no decorative banners” did not mean redirect `/` to `/products`. The homepage is required by the product blueprint to remain Manticore's primary discovery hub.
+- Superseded the approved-but-not-implemented HOME-UX-3 root redirect proposal in `docs/PROJECT_MANIFEST.md`. No redirect was added; `src/app/products/page.tsx` and its breadcrumb were left unchanged.
+- Rebuilt `src/app/page.tsx` as a concise marketplace discovery page: small brand/introduction and truthful demo notice; product listings appear before category shortcuts; category shortcuts use the existing guarded category data and link to the recursive category browser; product cards link to product details; demo shops link to existing shop pages; brands link to filtered catalogue results.
+- Removed the oversized abstract hero illustration, homepage category tile grid, default seller-promotion banner, decorative shop/brand tile layouts and any implication of a live campaign. No campaign banner is shown because an admin homepage/experience manager is not implemented.
+- Updated `src/components/product-card.tsx` to remove the inert heart/favourite affordance and promotional “MANTICORE FIND” overlay. Kept the product detail link, name, shop and demo price.
+- Updated `src/app/globals.css` with compact responsive homepage layout; removed old hero-art, category-tile, campaign-banner and inert-favourite selectors. Existing shared header, product card, catalogue, category browser and mobile bottom-navigation styles remain.
+- Data honesty: current products, shops, brands and prices are synthetic fixtures and are explicitly labeled. The page does not claim best-selling/popular, verified seller, real stock or live offer status. All categories and complete directories remain available through existing destinations.
+- Self-review: fetched current homepage/card/CSS and confirmed (a) no root redirect, (b) products render before category shortcuts, (c) category source uses the existing guarded service, (d) old hero/banner/category-grid CSS selectors are absent, and (e) inert favourite control is absent. Latest application code commit: `5972096a4310486f915db96180f1461ff059813f`.
+- CI status lookup for the latest code commit returned no surfaced status/workflow run. Do not claim CI passed. Owner-side live preview, desktop/mobile visual, keyboard and accessibility checks remain pending.
