@@ -260,3 +260,13 @@ Canonical Brand model and optional Product.brandId are implemented and exact-hea
 3. Plan unique slug index preflight/migration and conflict handling before deployment.
 4. Add brand directory, brand-to-category/product discovery and public routes only after database-backed eligible catalogue reads, visibility rules and pagination are implemented.
 5. Keep seller/shop identity and sponsored placement separate from canonical Brand.
+
+
+## CATEGORY-ATTRIBUTE-SET-1 dependency closure (2026-11-30)
+
+Versioned category attribute schema model is implemented and exact-head CI passed. Continue in dependency order:
+1. Add canonical Product attribute values linked to an explicit approved CategoryAttributeSet version; future product service must enforce required keys, data types, enum membership and category consistency.
+2. Resolve auth/session and product ownership before product editing/moderation service or admin attribute-set editor.
+3. Add controlled attribute-set version creation, approval, immutable publication and rollback service; schema status alone is not a publication workflow.
+4. Only after product values and deterministic catalogue query exist, implement attribute filters/facets and product listing forms.
+5. Plan unique category/version index preflight and migration before deploying indexes; no current database index was created.

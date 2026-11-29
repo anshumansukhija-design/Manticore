@@ -1496,3 +1496,11 @@ Purpose: model typed, category-specific product attributes as versioned configur
 - Approved versions must be treated as immutable by future authorized service; version creation, activation, rollback and category assignment are service-level workflows not implemented here.
 - No product/listing schema change, service/API, admin route, migration/index deployment, seed, public catalogue or category activation is approved. No local DB/browser acceptance is claimed.
 - Acceptance requires exact-path diff review, model tests, lint, MongoDB integration, type-check and production build in GitHub Actions.
+
+
+### CATEGORY-ATTRIBUTE-SET-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths only: `src/lib/server/models/category-attributes.ts` and `src/lib/server/models/category.test.ts` (2-file code batch; no package/dependency change because category.test.ts was already included in test:models).
+- Added strict, timestamped CategoryAttributeSet with required Category reference, positive integer version, embedded typed definitions (`text | number | boolean | enum`), required/searchable/filterable flags, numeric unit, enum values, unique attribute keys and draft-first status. Unique index declaration: `(categoryId, version)`.
+- Tests cover normalization/defaults, required fields, integer version, non-empty attributes, unique keys/enum values, type/unit rules and index declaration.
+- Exact code commit `13e814b1e75e5183ddeb9a66251628a1370504ec` passed GitHub Actions run [46324953802](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324953802): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- No Product/Listing attribute values, admin editing, version publication/rollback service, migration/index deployment, seed, API, UI or public category activation was added. Approved versions must be immutable by future service policy. No local DB/browser acceptance is claimed.

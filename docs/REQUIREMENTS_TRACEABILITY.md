@@ -592,3 +592,12 @@ These rows do not complete variant option administration, listing service, selle
 | PRODUCT-BRAND-01 | Product may optionally reference Brand while unbranded products remain valid | `src/lib/server/models/catalogue.ts`, `catalogue.test.ts`; exact-head CI 46324566201 | reference shape implemented; product service/eligibility not implemented |
 
 These rows do not complete brand verification, moderation, seller authorization, public brand directory, catalogue search, migration/index deployment or production assortment.
+
+
+## CATEGORY-ATTRIBUTE-SET-1 — model implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| CATEGORY-ATTRIBUTES-01 | Versioned category-specific attribute schema with typed definitions, flags, enum/unit validation and unique category/version index | `src/lib/server/models/category-attributes.ts`, tests in `category.test.ts`; exact-head CI 46324953802 | implemented at schema/model validation scope; no publication workflow |
+
+This row does not complete Product attribute values, admin taxonomy, service-level versioning/immutability, search facets, product forms, migration/index deployment or public category activation.

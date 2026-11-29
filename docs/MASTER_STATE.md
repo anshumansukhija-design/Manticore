@@ -689,3 +689,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added strict, timestamped canonical Brand model: name, normalized unique slug, description, optional category references and draft-first lifecycle. Product.brandId is optional; no existing Product requires a brand.
 - Tests cover required fields, slug, category reference uniqueness, index declaration, optional product reference and rejection of seller/verification fields.
 - Model-only; no records, migrations/index deployment, brand verification, seller/admin workflow, public brand page, API, or local DB/browser acceptance. The storefront still uses synthetic demo data.
+
+
+## CATEGORY-ATTRIBUTE-SET-1 — verified model foundation (2026-11-30)
+- Exact code head `13e814b1e75e5183ddeb9a66251628a1370504ec`; exact-head CI [46324953802](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324953802) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Added versioned CategoryAttributeSet with typed text/number/boolean/enum definitions, flags, optional numeric unit, enum values, duplicate-key/value validation and draft-first lifecycle. Unique category/version index declaration.
+- Category model tests now cover the new schema; no test script/dependency change was needed because category.test.ts was already registered.
+- Schema-only: no product attribute values, admin UI, publication/rollback service, migration/index deployment, records or local DB/browser acceptance. Current storefront remains synthetic.

@@ -229,3 +229,12 @@ Brand is a canonical catalogue identity, separate from seller/shop and verificat
 - `draft | pendingReview | approved | suspended | archived` status (default `draft`); strict schema and timestamps.
 - Product.brandId is an optional Brand ObjectId reference. Future authorized product service must verify Brand status and category compatibility before publication.
 - No official/verified claim, alias/import, moderation service, admin/public route, API, migration/index deployment, seed or storefront page is implemented.
+
+
+## CATEGORY-ATTRIBUTE-SET-1 — implemented model slice (2026-11-30)
+
+CategoryAttributeSet is a versioned category schema model in `src/lib/server/models/category-attributes.ts` (no migration or records):
+- Required Category ObjectId reference and positive integer version.
+- Embedded attributes have normalized key, label, `text | number | boolean | enum` type, required/searchable/filterable flags, optional unit for numeric attributes and allowed values only for enum type.
+- Unique attribute keys and case-insensitive enum values; draft-first lifecycle; unique `(categoryId, version)` index declaration.
+- Product/listing attribute values, service-level validation against an approved set, immutability/publication/rollback, admin forms, API and migration/index deployment are not implemented.
