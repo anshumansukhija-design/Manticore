@@ -1,6 +1,5 @@
 export type NavSurface =
   | "header-top"
-  | "header-category-row"
   | "mobile-drawer"
   | "mobile-bottom"
   | "footer-discovery";
@@ -54,7 +53,6 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-HDR-011", surface: "header-top", order: 11, label: "Help", type: "internal", destination: "/help", visibility: anyUser, enabled: true, implemented: false },
   { id: "EXP-HDR-002", surface: "header-top", order: 12, label: "Market / delivery location", type: "action", destination: "openMarketSelector", visibility: { ...anyUser, conditions: ["market.enabled"] }, enabled: true, implemented: false },
 
-  { id: "EXP-CATROW-001", surface: "header-category-row", order: 1, label: "All Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
 
   { id: "EXP-MOB-001", surface: "mobile-bottom", order: 1, label: "Home", type: "internal", destination: "/", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-MOB-002", surface: "mobile-bottom", order: 2, label: "Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
