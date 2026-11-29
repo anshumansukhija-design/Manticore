@@ -177,3 +177,7 @@ Observed: storefront routes use synthetic fixtures and contain no database-backe
 
 ## Full repository and focused branch audit — 2026-11-29
 Main head observed: 045c4a36b92d67edf7bf434aede762377467e52d. Main routes are /, /products, /products/[slug], /shops; /categories is absent. PR #1 is open, not merged; earlier merge claims were incorrect. Main footer has dead links to unavailable routes. CI comment was stale because package-lock.json is committed. Focused branch audit-current-focus-2026-11-29 restores the approved category browser, routes Categories to /categories, removes unavailable footer links and switches CI to npm ci with cache. CI/browser evidence pending; not production completion. Admin/Seller/Customer/International requirements remain recorded/not implemented.
+
+
+## Post-merge focused implementation status — 2026-11-29
+PR #2 merged to main at 464b365e87e4869ab3fb7aac8b87fa3064b19ec5. Main now contains /categories; header links to it; footer no longer links to unavailable seller/help/contact/shipping/privacy/terms pages; CI uses npm ci and cache. Final-head GitHub Actions run 46261452354 passed install, lint, typecheck and production build. This is a verified synthetic-demo UI improvement only. Browser/visual checks remain pending, and all production Admin/Seller/Customer/International foundations remain not implemented.
