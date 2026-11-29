@@ -21,9 +21,11 @@ const suggestionTypeLabels: Record<SearchSuggestion["type"], string> = {
 export function SiteHeader({
   categoryTree,
   categorySource,
+  categoryProductTypes,
 }: {
   categoryTree: CategoryNavigationNode[];
   categorySource: "local-database" | "synthetic";
+  categoryProductTypes: { categorySlug: string; items: string[] }[];
 }) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -323,7 +325,7 @@ export function SiteHeader({
         })}
       </nav>
       {categoryMenuOpen && (
-        <CategoryMegaMenu tree={categoryTree} source={categorySource} onClose={closeCategoryMenu} />
+        <CategoryMegaMenu tree={categoryTree} source={categorySource} productTypes={categoryProductTypes} onClose={closeCategoryMenu} />
       )}
     </>
   );
