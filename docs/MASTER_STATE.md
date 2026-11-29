@@ -539,6 +539,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 
 
 ## DYNAMIC-STOREFRONT-REQ-1 — 30 owner-requested capabilities registered (2026-11-30)
+
+## RECENTLY-VIEWED-1 — demo browser history implementation (2026-11-30)
+- Added client component at src/components/recently-viewed-products.tsx and integrated it with published synthetic product detail and homepage.
+- Behavior: stores up to 8 recently viewed demo listings in browser localStorage, deduplicates by slug, expires entries after 30 days, validates bounded stored data, and provides a clear-history action. It does not sync to an account, track location, send analytics or enable purchase.
+- Code commit currently on main: dfe332b3e38e1b30e6ca2018118946f2dfcae8ca. Static self-review done; latest GitHub Actions CI is still running. Owner-side Codespace/browser acceptance has not been performed.
+- Section 71 feature #12 is demo-only partial implementation; real customer history and the other 29 dynamic storefront features remain unimplemented/gated.
 - Added canonical Section 71 to docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md and cross-referenced product specification, dependency map, manifest and traceability.
 - All 30 features are accepted into target requirements: header/navigation (1–6), promotional/hero/category (7–11), personalized sections (12–17), merchandising/inventory (18–23), engagement (24–26), and social/content (27–30).
 - Required foundation: secure Admin Control Center with server RBAC, persistent versioned storefront configuration, draft/preview/validate/publish/schedule/rollback, independent section controls, audited server-enforced feature flags, consent/privacy, authoritative catalogue/order/inventory/pricing/event sources and safe fallbacks.
