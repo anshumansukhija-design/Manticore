@@ -79,14 +79,14 @@ export default function HomePage() {
         </div>
         <div className="shop-grid">
           {visibleShops.map((shop, index) => (
-            <Link className="shop-tile" href={"/products?shop=" + shop.slug} key={shop.id}>
+            <Link className="shop-tile" href={"/shops/" + shop.slug} key={shop.id}>
               <span className={"shop-avatar shop-avatar-" + (index % 6)} aria-hidden="true">{shop.name.slice(-2)}</span>
-              <span className="shop-tile-copy"><strong>{shop.name}</strong><small>{shop.demoLocation}</small><small>{shop.demoAddress}</small><small>Fictional demo shop · View listings</small></span>
+              <span className="shop-tile-copy"><strong>{shop.name}</strong><small>{shop.demoLocation}</small><small>{shop.demoAddress}</small><small>Fictional demo shop · View shop</small></span>
               <span className="shop-tile-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
-        <p className="catalogue-note">Shop names, addresses and descriptions are fictional test data—not real business or delivery addresses. The complete searchable demo directory is available; individual shop profiles and verified business records are not implemented.</p>
+        <p className="catalogue-note">Shop names, addresses and descriptions are fictional test data—not real business or delivery addresses. The complete searchable demo directory and individual synthetic shop profiles are available. Verified business records are not implemented.</p>
       </section>
 
       <section className="section featured-section brand-section" id="brands">
