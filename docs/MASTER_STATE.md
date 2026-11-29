@@ -93,3 +93,8 @@ Section 48 was rechecked on PR #3. Added explicit cross-border delivery-term/ver
 
 ## Section 48.17 governance addition
 Section 48.17 makes the website requirements document the canonical source for Section 48 and requires supporting documents to remain aligned. A documentation update or green CI check does not mean a feature is implemented, legally approved or production-ready. Future implementation needs phase/market approval, owner, exact manifest paths, decisions and acceptance evidence.
+
+## Section 49 operational hardening — 2026-11-29
+Section 49 of docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md adds operational assurance for security testing/remediation/incidents; privacy rights and processor/transfer operations; risk-based seller due diligence and applicable financial-crime escalation; product evidence expiry/revalidation and recall; measurable AI/search evaluation and index freshness; manual accessibility evidence; and accountable owners/decision records. Requirements only. The live application remains a synthetic demo; no production capability, legal approval or market activation is implied.
+
+Repository reconciliation: PR #2 and PR #3 are merged. PR #1 was closed as superseded because its category-browser functionality was already represented on main; it was not merged. This supersedes older historical entries that described PR #1 as open. Recheck current main and CI before the next implementation batch.
