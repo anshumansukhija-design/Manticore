@@ -284,3 +284,8 @@ Approved and implemented a one-file CSS follow-up for the enriched shop director
 Owner screenshot feedback: directory cards were too tall due to a repeated generic multi-sentence description and verbose synthetic address. Reduced the card content to shop name, seller, location, compact but complete demo address, up to two category-focus entries, and demo listing count/action. Description remains indexed by search and is not repeated on every card. The fixture address now begins `Demo address:` and keeps the unit, Test Trade Lane, Demo District, Demo City and India. The page-level notice still states these are fictional and not real businesses/delivery addresses. CSS tightens padding/gaps and limits category focus to two lines.
 
 Self-review: verified changed code via GitHub; updated the existing dataset validator to check the compact address disclosure prefix. Search, pagination, empty state and shop-to-filtered-products links remain unchanged. CI for final compact-card head 70cb2bac3dbb1b84b42cf9fba947293638be6b3f is pending; owner browser check still required.
+
+
+## SHOP-DISCOVERY-4 verification (2026-11-29)
+
+Compact shop-card batch is CI-verified at `70cb2bac3dbb1b84b42cf9fba947293638be6b3f`. GitHub Actions run `46295400348` passed dependency install, lint, server model tests, MongoDB category integration, type-check and production build. This is CI verification only; owner-side visual checks at the required responsive widths and keyboard/screen-reader checks remain outstanding. The shop directory remains synthetic and cards still link to filtered catalogue listings; dedicated public shop profiles are not implemented.
