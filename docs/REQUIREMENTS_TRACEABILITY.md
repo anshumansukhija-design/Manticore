@@ -461,3 +461,9 @@ All rows below are requirements recorded / implementation not evidenced. Detaile
 | STOREFRONT-ADMIN-01 | All | Secure Admin Experience Manager; independently configurable sections; draft/preview/validate/publish/schedule/rollback; audit/versioning and server-enforced kill switches | requirements recorded; blocked by auth/RBAC/config foundation |
 
 Section 71 requires safe fallback and independently administered configuration for each applicable placement. Feature implementation is gated by Section 47.9, exact manifest paths, dependencies, privacy/legal/provider/accounting decisions and 1–3 code-file batches. CI alone does not satisfy feature acceptance.
+
+
+## Current Section 71 implementation evidence — 2026-11-30
+- `STOREFRONT-03`, feature #12 (Recently viewed / Continue shopping): **demo-only partial**. Browser-local history and tests are present on main commit `1e61ce1b49bd54d9c8611066e6599ec7ed06f676`; CI run 46314339422 passed lint, server tests, MongoDB integration, type-check and build. No account sync, real catalogue personalization, purchase or cross-device tracking.
+- `STOREFRONT-01`, predictive search: **synthetic demo implementation exists** in `src/components/site-header.tsx`, `src/app/api/search/suggest/route.ts` and `src/lib/server/services/search-suggestion-data.ts`; typed suggestions are backed by demo categories, listings, shops and brands. This is not production/live search.
+- Owner-side browser/accessibility acceptance remains pending. All other Section 71 items remain not implemented or dependency-gated; Admin Experience Manager is blocked by auth/RBAC and persistent config/audit.
