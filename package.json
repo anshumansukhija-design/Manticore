@@ -10,7 +10,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --conditions=react-server --env-file=.env --import=tsx --test src/lib/server/db.test.ts",
-    "test:models": "node --conditions=react-server --import=tsx --test src/lib/server/models/category.test.ts"
+    "test:models": "node --conditions=react-server --import=tsx --test src/lib/server/models/category.test.ts src/lib/server/services/category-tree.test.ts"
   },
   "dependencies": {
     "mongoose": "^9.13.1",
