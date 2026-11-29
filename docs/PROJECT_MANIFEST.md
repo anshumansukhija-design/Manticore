@@ -168,6 +168,6 @@ The category browser currently uses symbolic marks rather than the reference pro
 
 | Exact path | Purpose | Status |
 |---|---|---|
-| docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md | Consolidated owner requirements from roadmap Markdown, 18-page PDF, operating blueprint and category screenshot; authoritative supplement for target product/engineering requirements | created and committed; documentation source, not feature implementation |
+| docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md | Consolidated owner requirements from roadmap Markdown, 18-page PDF, operating blueprint and category screenshot; authoritative supplement for target product/engineering requirements | created and committed; documentation source, not feature implementation |
 
 The owner supplement is required reading before planning any future Manticore implementation. Related docs updated with references: PROJECT_SPEC, ARCHITECTURE, ARCHITECTURE_DECISIONS, DATA_MODEL, API_CONTRACTS, DEPENDENCY_MAP, QA_CHECKLIST, SECURITY_CHECKLIST, RELEASE_CHECKLIST and BUILD_ROADMAP_AND_PROMPTS. This is documentation scope only; no application code paths or dependencies were added.
