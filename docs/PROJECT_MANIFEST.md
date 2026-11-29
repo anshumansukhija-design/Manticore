@@ -633,9 +633,9 @@ The directory already exposes concise fictional address/location and seller/cate
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/shop-profile-data.ts` | Deterministic mock profile service from existing synthetic shop/listing fixtures; validate slug; return published listings, derived category focus and brands | Invalid/unknown slug returns null; draft/suspended listings excluded; no invented contact/hours/rating/verification/policy claims; server-only reusable service | in-progress |
-| `src/app/shops/[slug]/page.tsx` | Render unique profile with breadcrumb, shop/seller identity, fictional address/location, description, category focus, derived brands and paginated catalogue | Known shops only; visible Demo data disclosure; listing links use existing product route; pagination validates; empty state; no dead contact/follow/cart actions; unsupported fields omitted | in-progress |
-| `src/app/shops/page.tsx` | Link compact directory cards to the dedicated profile and update disclosure | Compact cards retain address/details; search/pagination/empty state unchanged; no repeated long description; route resolves | in-progress |
+| `src/lib/server/services/shop-profile-data.ts` | Deterministic mock profile service from existing synthetic shop/listing fixtures; validate slug; return published listings, derived category focus and brands | Invalid/unknown slug returns null; draft/suspended listings excluded; no invented contact/hours/rating/verification/policy claims; server-only reusable service | verified; CI run 46299358107 |
+| `src/app/shops/[slug]/page.tsx` | Render unique profile with breadcrumb, shop/seller identity, fictional address/location, description, category focus, derived brands and paginated catalogue | Known shops only; visible Demo data disclosure; listing links use existing product route; pagination validates; empty state; no dead contact/follow/cart actions; unsupported fields omitted | verified; CI run 46299358107 |
+| `src/app/shops/page.tsx` | Link compact directory cards to the dedicated profile and update disclosure | Compact cards retain address/details; search/pagination/empty state unchanged; no repeated long description; route resolves | verified; CI run 46299358107 |
 
 Batch limit: three application files. No new dependency, schema, real business data, seller portal, contact/messaging workflow, hours, policies, verification, promotions or live commerce action is authorized. Shop profile data remains synthetic.
 
@@ -644,8 +644,8 @@ Batch limit: three application files. No new dependency, schema, real business d
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/page.tsx` | Link homepage shop discovery tiles to the dedicated shop profile and update the outdated profile-availability note | Existing compact homepage shop cards and fictional address disclosure preserved; link resolves to implemented profile route | in-progress |
-| `src/app/products/[slug]/page.tsx` | Link product detail seller/shop identity to the dedicated profile route | Known synthetic shop slug resolves; seller identity remains labeled demo; no new contact or purchase action | in-progress |
+| `src/app/page.tsx` | Link homepage shop discovery tiles to the dedicated shop profile and update the outdated profile-availability note | Existing compact homepage shop cards and fictional address disclosure preserved; link resolves to implemented profile route | verified; CI run 46299358107 |
+| `src/app/products/[slug]/page.tsx` | Link product detail seller/shop identity to the dedicated profile route | Known synthetic shop slug resolves; seller identity remains labeled demo; no new contact or purchase action | verified; CI run 46299358107 |
 
 Batch limit: two application files. No new route, profile fields, seller workflow, business claim or dependency.
 
@@ -653,8 +653,8 @@ Batch limit: two application files. No new route, profile fields, seller workflo
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/shop-profile-data.test.ts` | Test known/unknown slug behavior, synthetic disclosure, published-only listing filtering and derived brand/category data | Deterministic Node tests; no DB or network; run in existing CI model-test stage | in-progress |
-| `package.json` | Include the shop-profile service test in the existing `test:models` script | Existing tests remain included; no dependency or lockfile change | in-progress |
+| `src/lib/server/services/shop-profile-data.test.ts` | Test known/unknown slug behavior, synthetic disclosure, published-only listing filtering and derived brand/category data | Deterministic Node tests; no DB or network; run in existing CI model-test stage | verified; CI run 46299358107 |
+| `package.json` | Include the shop-profile service test in the existing `test:models` script | Existing tests remain included; no dependency or lockfile change | verified; CI run 46299358107 |
 
 Batch limit: two code/config files. No new test framework or dependency.
 
@@ -670,3 +670,7 @@ Batch limit: two code/config files. No new test framework or dependency.
 - Shop-profile service and tests passed CI run 46299108554 on commit 75e05c244d5a57e2fea3f7f3d4ae9658a0c1b450.
 - The subsequent product-detail linking commit failed lint in run 46299206198 due to a JSX quote typo in the existing price paragraph. Fixed in application commit 94eb12dc22a77d80d36197d9b0d618217acc070a.
 - CI run 46299358107 for the corrected application head is in progress. Do not mark SHOP-DISCOVERY-5/5A verified until that run succeeds.
+
+
+### SHOP-DISCOVERY-5 final CI result — 2026-11-30
+GitHub Actions run 46299358107 passed on application commit 94eb12dc22a77d80d36197d9b0d618217acc070a. Observed successful steps: dependency install, lint, server-side model tests (including the new shop profile tests), MongoDB integration, typecheck and production build. This verifies the code/CI scope only. Owner-side visual, responsive, keyboard and screen-reader acceptance remains pending.
