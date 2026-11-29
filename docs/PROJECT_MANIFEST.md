@@ -418,11 +418,13 @@ This batch authorizes a server-only read service over the existing Category mode
 
 | Exact path | Purpose | Dependencies | Acceptance | Status |
 |---|---|---|---|---|
-| `src/lib/server/services/category-service.ts` | Query a bounded category snapshot and build the active public tree | Existing Category model, DB-3B tree utility and DB connection foundation | Server-only; explicit positive node budget; fetch at most budget + 1; reject overflow/invalid graph; inactive nodes and their descendants are omitted; deterministic tree | approved |
-| `src/lib/server/services/category-service.test.ts` | Isolated service/query tests using a stubbed Mongoose query chain | Node test runner and existing test infrastructure | Verify query fields/limit, active ancestor visibility, deterministic output and node-budget rejection without requiring .env/MongoDB | approved |
-| `package.json` | Include category-service tests in `npm run test:models` | Existing `test:models` CI step | CI executes the service tests; no new dependency | approved |
-| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 service scope as partial and state integration limits | CAT-01/CAT-02 registry | No CAT requirement marked complete; no DB persistence/route claim without integration evidence | approved |
-| `docs/MASTER_STATE.md` | Record DB-3C scope and next integration dependency | Current main and actual CI evidence | Synthetic category page remains unchanged; limitations explicit | approved |
-| `docs/BATCH_LOG.md` | Record exact implementation, self-review and observed checks | Actual code/test/CI evidence | No unobserved test result claimed | approved |
+| `src/lib/server/services/category-service.ts` | Query a bounded category snapshot and build the active public tree | Existing Category model, DB-3B tree utility and DB connection foundation | Server-only; explicit positive node budget; fetch at most budget + 1; reject overflow/invalid graph; inactive nodes and their descendants are omitted; deterministic tree | complete |
+| `src/lib/server/services/category-service.test.ts` | Isolated service/query tests using a stubbed Mongoose query chain | Node test runner and existing test infrastructure | Verify query fields/limit, active ancestor visibility, deterministic output and node-budget rejection without requiring .env/MongoDB | complete |
+| `package.json` | Include category-service tests in `npm run test:models` | Existing `test:models` CI step | CI executes the service tests; no new dependency | complete |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 service scope as partial and state integration limits | CAT-01/CAT-02 registry | No CAT requirement marked complete; no DB persistence/route claim without integration evidence | complete |
+| `docs/MASTER_STATE.md` | Record DB-3C scope and next integration dependency | Current main and actual CI evidence | Synthetic category page remains unchanged; limitations explicit | complete |
+| `docs/BATCH_LOG.md` | Record exact implementation, self-review and observed checks | Actual code/test/CI evidence | No unobserved test result claimed | complete |
 
 Batch limit: two new service/test files plus one package-script update. No workflow, route, schema, migration, seed, admin or storefront file is authorized. The isolated test stubs the query chain and is not proof of live MongoDB persistence; a separate DB integration/CI batch is required before route integration.
+
+DB-3C code verification: CI run `46291972210` passed install, lint, category model/tree/service tests, type-check and production build for commit `2f177484499f9f57918806bed319990607bbd2b3`. This verifies the isolated service/query tests, not a live MongoDB integration or public route.
