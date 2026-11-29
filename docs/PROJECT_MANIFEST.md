@@ -1185,3 +1185,18 @@ Batch A: helper + tests + package script (3 files). Batch B: selector component 
 - GitHub Actions run [46315088885](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315088885) passed on exact latest head: lint, type-check and production build (workflow job `Install, lint, typecheck and build`). Earlier selector runs are now historical; no failing/pending CI remains for this batch.
 - Static self-review checked option validation/default resolution, accessible selected-state behavior, touch target sizing and per-listing reset. Owner browser/responsive/keyboard/screen-reader acceptance remains pending; no browser test is claimed.
 - Selection is display-only and does not change price, inventory, SKU, cart or checkout.
+
+
+## DEMO-WISHLIST-1 — browser-local demo wishlist (owner continuation 2026-11-30)
+Purpose: add/remove synthetic catalogue listings from a small browser-local wishlist and show saved items on the homepage. This is not an account wishlist, real commerce or a checkout/cart feature.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/demo-wishlist.ts` | Pure validation and toggle/clear helpers for bounded wishlist snapshots | Versioned key; validate slug/name/shop/art/symbol; deduplicate by slug; cap at 50; no account/contact/location data; snapshots contain no price or stock |
+| `src/lib/demo-wishlist.test.ts` | Unit tests for parsing, corrupt/invalid records, dedupe, bounds and add/remove behavior | Node tests; no network or DB |
+| `package.json` | Register wishlist tests in existing `test:models` | Preserve existing tests; no dependency/lockfile change |
+| `src/components/demo-wishlist.tsx` | Client-side product toggle and homepage saved-list section | Accessible add/remove state; browser storage failures do not break UI; list links only to internal product detail; clear action; explicit browser-local synthetic-demo disclosure; no price/stock claims |
+| `src/app/products/[slug]/page.tsx` | Add wishlist toggle to published synthetic product detail | Existing demo listing only; no cart, purchase, SKU, price or inventory mutation |
+| `src/app/page.tsx` | Render browser-local saved demo items on homepage | Empty/corrupt storage hides section; only validated snapshots render; no account sync or personalization claim |
+
+Batch A: pure helper + tests + test registration (3 files). Batch B: client component + product-detail + homepage integration (3 files). Reuse existing product art/card conventions; no new route, API, provider, dependency, Admin configuration or live catalogue behavior. The browser snapshot is a convenience display only and must never be treated as authoritative price, stock or availability.
