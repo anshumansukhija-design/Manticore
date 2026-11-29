@@ -86,3 +86,13 @@ Add decision records for: launch market/legal marketplace role; DDP vs recipient
 
 ## Section 47.11 owner decisions
 Before launch, record approved export/sanctions/restricted-party data source and screening stage; product safety certification/lot trace and seller liability/insurance policy; consumer disclosure/paid-ranking/total-price/rights review per market; chargeback evidence owner, deadline calendar and reserve/accounting policy; seller statutory reporting obligations and filing owner. Do not choose legal rules or screening providers in code.
+
+
+## Section 48 architecture constraints
+- Persist seller/MoR/tax/invoice responsibility as immutable order snapshots.
+- Separate customer order, seller suborder and shipment/package lifecycles; represent partial delivery by package and quantity.
+- Keep vacation pause distinct from policy suspension; reserves affect payout eligibility, not editable balances.
+- Bulk changes are staged/idempotent with validation and concurrency versions; checkout revalidates server-side.
+- Pricing/refund calculation is deterministic, versioned and line-allocation based; legal tax ordering is market-configured.
+- Support access is ticket-scoped/masked/audited; AI and bulk endpoints are quota/circuit-breaker bounded.
+- Migrations use compatibility and documented rollback or forward-recovery; no destructive change without verified backup and rehearsal.
