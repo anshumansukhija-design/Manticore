@@ -138,3 +138,16 @@ Verify: menu visibility is not authorization; every server action checks role, s
 ## Repository-wide acceptance evidence
 
 Track the 16 mandatory QA/security gates and Section 46 security acceptance in `docs/REQUIREMENTS_TRACEABILITY.md`. A checkbox is not passed until a named test/evidence is recorded. Specifically retain server-side authorization independent of menus, tenant/customer isolation, protected KYC/media, payment webhook signature/replay/idempotency, no client-authoritative totals/balances, secret hygiene, typed configuration, rate limiting, and append-only audit. Requirements registration does not certify the current demo as production-secure.
+
+
+## Section 47 security additions
+- [ ] Customs/tax IDs and seller legal documents are encrypted/protected, access-scoped, redacted in logs and retention-controlled.
+- [ ] Provider payment mandate/token handling follows provider/market rules; never store raw card credentials.
+- [ ] Financial close locks are enforced server-side; reopen/adjustment is privileged, reasoned, dual-approved where policy requires and audited.
+- [ ] IP claimant evidence is protected; moderation supports appeal/counter-notice and avoids irreversible action on unreviewed allegation alone.
+- [ ] Support view-as is disabled by default; grants are step-up protected, ticketed, scope-limited, time-bound, bannered and audited per viewed/acted record.
+- [ ] WAF/rate/bot controls protect auth, checkout, coupon, wallet and AI cost; lockout/challenge does not expose account existence or permit admin bypass without audit.
+- [ ] Warehouse/location access is tenant-scoped; stock reservation/allocation is atomic; seller staff cannot cross role boundaries.
+- [ ] Customer invoices/warranty documents and return evidence are private, order-authorized and protected against public URL enumeration.
+- [ ] Carrier/fleet event authenticity, replay/idempotency and POD privacy are verified; client-side delivered state cannot mutate fulfillment.
+- [ ] Data residency/processor transfer, retention and deletion are approved per market; secrets/credentials are never exposed in config UI/logs.
