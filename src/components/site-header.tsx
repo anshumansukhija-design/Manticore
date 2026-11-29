@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { SearchSuggestion } from "@/lib/server/services/search-suggestion-data";
-import { getNavigationItems } from "@/lib/navigation/registry";
+import { getNavigationItems, getNavigationMenu } from "@/lib/navigation/registry";
 
 type SuggestionStatus = "idle" | "loading" | "ready" | "empty" | "error";
 
@@ -80,8 +80,8 @@ export function SiteHeader() {
   const headerItems = getNavigationItems("header-top");
   const homeItem = headerItems.find((item) => item.id === "EXP-HDR-001");
   const desktopItems = headerItems.filter((item) => item.id !== "EXP-HDR-001");
-  const drawerItems = getNavigationItems("mobile-drawer");
-  const bottomItems = getNavigationItems("mobile-bottom");
+  const drawerItems = getNavigationMenu("mobile-drawer").flatMap((group) => group.items);
+  const bottomItems = getNavigationMenu("mobile-bottom").flatMap((group) => group.items);
   const listboxVisible = suggestionsOpen && suggestionStatus === "ready" && suggestions.length > 0;
   const brandContent = (
     <>
@@ -237,8 +237,20 @@ export function SiteHeader() {
             return <Link className="nav-desktop-item" href={item.destination} key={item.id} onClick={closeMenu}>{item.label}</Link>;
           })}
           {drawerItems.map((item) => {
-            if (item.type !== "internal") return null;
-            return <Link className="nav-drawer-item" href={item.destination} key={item.id} onClick={closeMenu}>{item.label}</Link>;
+            const comingSoon = !item.implemented;
+            const label = (
+              <>
+                <span>{item.label}</span>
+                {comingSoon && <span className="nav-coming-soon">Coming soon</span>}
+              </>
+            );
+            if (item.type === "internal" && item.implemented) {
+              return <Link className="nav-drawer-item" href={item.destination} key={item.id} onClick={closeMenu}>{label}</Link>;
+            }
+            if (item.type === "action" && item.implemented && item.destination === "focusSearch") {
+              return <button className="nav-drawer-item" type="button" key={item.id} onClick={focusSearch}>{label}</button>;
+            }
+            return <span className="nav-drawer-item is-unavailable" aria-disabled="true" key={item.id}>{label}</span>;
           })}
         </nav>
         <div className="header-actions">
@@ -260,19 +272,28 @@ export function SiteHeader() {
     </header>
       <nav className="mobile-bottom-nav" aria-label="Quick navigation">
         {bottomItems.map((item) => {
-          if (item.type === "action" && item.destination === "focusSearch") {
+          if (item.type === "action" && item.destination === "focusSearch" && item.implemented) {
             return (
               <button type="button" onClick={focusSearch} key={item.id} aria-label={item.accessibleName}>
                 <span aria-hidden="true">⌕</span><span>{item.label}</span>
               </button>
             );
           }
-          if (item.type !== "internal") return null;
-          const symbol = item.id === "EXP-MOB-001" ? "⌂" : "▦";
+          const symbol = item.id === "EXP-MOB-001" ? "⌂"
+            : item.id === "EXP-MOB-002" ? "▦"
+            : item.id === "EXP-MOB-004" ? "🛒"
+            : item.id === "EXP-MOB-005" ? "♙" : "⌕";
+          if (item.type === "internal" && item.implemented) {
+            return (
+              <Link href={item.destination} onClick={closeMenu} key={item.id}>
+                <span aria-hidden="true">{symbol}</span><span>{item.label}</span>
+              </Link>
+            );
+          }
           return (
-            <Link href={item.destination} onClick={closeMenu} key={item.id}>
-              <span aria-hidden="true">{symbol}</span><span>{item.label}</span>
-            </Link>
+            <span className="mobile-nav-unavailable" aria-disabled="true" key={item.id} aria-label={item.label + ", coming soon"}>
+              <span aria-hidden="true">{symbol}</span><span>{item.label}</span><span className="mobile-nav-status">Soon</span>
+            </span>
           );
         })}
       </nav>
