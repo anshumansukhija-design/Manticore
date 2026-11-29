@@ -2,6 +2,8 @@ import Link from "next/link";
 import { demoCategories } from "@/lib/sample-products";
 import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
+export const dynamic = "force-dynamic";
+
 type SearchParams = Record<string, string | string[] | undefined>;
 
 function firstValue(params: SearchParams, key: string): string {
