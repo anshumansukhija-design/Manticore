@@ -65,11 +65,11 @@ test("limits parsed history to eight items", () => {
 
 test("recording a product moves it to the front and caps history", () => {
   const previous = Array.from({ length: 8 }, (_, index) => stored(index, now - index));
-  const result = recordRecentlyViewed(product(4), previous, now);
+  const result = recordRecentlyViewed(product(9), previous, now);
 
   assert.equal(result.length, RECENTLY_VIEWED_MAX_ITEMS);
-  assert.equal(result[0].slug, "demo-product-4");
+  assert.equal(result[0].slug, "demo-product-9");
   assert.equal(result[0].viewedAt, now);
-  assert.equal(result.filter((item) => item.slug === "demo-product-4").length, 1);
-  assert.equal(result.some((item) => item.slug === "demo-product-0"), false);
+  assert.equal(result.filter((item) => item.slug === "demo-product-9").length, 1);
+  assert.equal(result.some((item) => item.slug === "demo-product-7"), false);
 });
