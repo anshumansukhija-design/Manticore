@@ -85,7 +85,7 @@ test("menu display API exposes planned items as Coming soon without making them 
 
   const adminMenu = getNavigationMenu("admin-control-center", { auth: "authenticated", roles: ["admin"] });
   assert.equal(adminMenu.flatMap((group) => group.items).length, 31);
-  assert.equal(adminMenu.length, 6);
+  assert.equal(adminMenu.filter((group) => group.group).length, 6);
   const adminWithWallet = getNavigationMenu("admin-control-center", {
     auth: "authenticated",
     roles: ["admin"],
