@@ -518,3 +518,12 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Added a separate manifest-approved one-file styling batch in src/app/globals.css after self-review found existing shop tile styles were optimized for short teaser text.
 - Added wrapping/readability rules for shop names, demo locations, addresses, descriptions and category focus; prevented avatar/arrow shrink; added mobile spacing and homepage snippet wrapping.
 - Presentation only: no routes, data, dependencies or backend behavior changed. CI and owner-side visual check remain pending at this log entry.
+
+
+## SHOP-DISCOVERY-4 — compact shop directory cards (2026-11-29)
+
+- Owner shared a screenshot showing oversized/tall shop cards. Reviewed the exact current page, CSS and synthetic fixture.
+- Removed repeated long generic description from card body; retained description in search. Cards now show name, seller, location, compact full demo address, up to two category focus entries and listing count/action.
+- Shortened address label to `Demo address:` while preserving Unit, Test Trade Lane, Demo District, Demo City and India. Updated dataset validation to require that prefix.
+- Reduced card padding/gaps and type size; category focus is limited to two lines; avatar and arrow remain stable. No backend, route, dependency or real shop data changes.
+- Final head 70cb2bac3dbb1b84b42cf9fba947293638be6b3f CI pending at this log update; browser/responsive visual check pending in owner's Codespace.
