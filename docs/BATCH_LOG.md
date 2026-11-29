@@ -36,10 +36,11 @@ The control documents were created through separate GitHub file commits. The ear
 - Separate follow-up work is needed for homepage category counts and sample product-card ratings unless the manifest is updated to include those exact paths in a future batch.
 
 ## Next
-1. Owner reviews and approves the corrected manifest and proposed Batch 1A.
-2. Generate only these three files, with complete contents and no new dependencies.
-3. User runs lint, typecheck, build and checks the homepage and /products; record actual results.
-4. Continue only after the batch is verified.
+1. Owner reviews and approves the current manifest and proposed Batch 1A.
+2. Implement only the single exact file currently listed for Batch 1A.
+3. Self-review the change, fix findings, and report checks that were actually run.
+4. Owner runs the provided Codespace checks and tests /products; record the observed results.
+5. Continue only after the batch is verified.
 
 
 ## Manifest status clarification — 2026-11-29
