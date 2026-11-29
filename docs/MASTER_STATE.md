@@ -370,3 +370,7 @@ Self-review found that category-family chips should drill into the category brow
 
 ### Shop profile accessibility CI result
 The 44px touch-target refinement passed CI run 46299607305 on commit 96618bbd2e8745a2e67f3fb687f86a33e91f31ae (install, lint, model tests, MongoDB integration, typecheck and build). Owner-side visual/keyboard/screen-reader acceptance is still pending.
+
+
+### NAV-2F final CI result (2026-11-30)
+GitHub Actions run 46299760133 passed on category pagination commit 6bad62ecc95d5ab242a044cace2b2172351947c4. Full workflow succeeded: install, lint, model tests, MongoDB integration, typecheck and build. Recursive category browsing and direct-child pagination are CI-verified. Owner-side visual/responsive, keyboard and screen-reader review remains pending.
