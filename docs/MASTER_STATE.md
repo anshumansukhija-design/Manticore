@@ -237,3 +237,12 @@ DB-3B final verification update (2026-11-29): CI run `46291581808` passed instal
 - CI run `46292255872` for workflow commit `33a700c6315ae63dad115d982d14487961fccb39` passed install, lint, model tests, MongoDB integration, type-check and production build; teardown was completing when this note was prepared.
 - No production database, migration, seed, category API, admin taxonomy or public category route was added. The public `/categories` page remains synthetic. CAT-01 remains partial; CAT-02 remains not implemented.
 - Next safe step: add the minimal server route/read integration only after exact-path authorization, and preserve the synthetic fallback/notice until a category seeding or admin publication path exists. Do not switch the public page to an empty database tree.
+
+
+## DB-4A — guarded local synthetic category seed (2026-11-29)
+
+- Added `src/lib/server/scripts/seed-demo-categories.ts` and tests. It maps the existing 30 synthetic category fixtures to active local development records and idempotently upserts by known demo slug; it does not delete other categories.
+- Safety checks run before importing the database connection/model: explicit `--confirm-demo-seed`, a present MongoDB URI, `mongodb://`, loopback hostname and exact database path `/manticore`. The script rejects production/remote, SRV and `manticore_test` targets.
+- Usage from the project terminal after the local MongoDB service is running: `npm run seed:demo-categories -- --confirm-demo-seed`. The project's `.env` must point to the local `manticore` database. This command changes local category records sharing the demo slugs to the synthetic fixture values.
+- `npm run test:models` now includes seed fixture/guard tests. Public `/categories` remains synthetic and unchanged; no API, migration, admin interface, production seed or products/orders seed was added.
+- CI verification for the code commit is pending at the time of this entry; update with the actual result before closing the manifest.
