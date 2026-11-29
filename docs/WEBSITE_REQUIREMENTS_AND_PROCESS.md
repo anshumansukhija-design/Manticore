@@ -3090,7 +3090,7 @@ Before coding, audit section links, gate counts, requirement IDs, exact manifest
 
 ### 68.5 Traceability ID registry requirement
 
-For Section 67, assign stable individual IDs before implementation and expand each into a row with exact paths/tests/evidence. Minimum ID groups: EXP-01… (exporter/importer and evidence); CAT-01… (recursive taxonomy, schema and safety); SHOP-01… (seller/shop/warehouse); ADM-01… (market/admin queues); INT-01… (provider capabilities); COM-01… (payment/order state); FIN-01… (close/settlement/reconciliation); ADV-01… (ad disclosure/billing); MKT-01… (market activation/consumer disclosure); SEC-01… (support/WAF/AI budgets); OPS-01… (carrier/RTO/migration); QA-01…QA-17 (all 17 gates); GRV-01… (grievance); MSG-01… (thread/attachment safety); TRU-01… (IP/recall); DISC-01… (seller/product/order disclosure); CONS-01… (purpose/channel consent); SELLQ-01… (seller quality/probation/fair scorecards); MOB-01… (PWA/native decision); REG-01… (customs/sanctions/reporting). Avoid reusing IDs; keep source and status history.
+For Section 67, assign stable individual IDs before implementation and expand each into a row with exact paths/tests/evidence. Minimum ID groups: EXP-01… (exporter/importer and evidence); CAT-01… (recursive taxonomy, schema and safety); SHOP-01… (seller/shop/warehouse); MKTADM-01… (new market/admin controls; distinct from existing ADM-01…ADM-31); PAYINT-01… (new regional payment/provider controls; distinct from existing INT-01…INT-11); COM-01… (payment/order state); FIN-01… (close/settlement/reconciliation); ADV-01… (ad disclosure/billing); MKT-01… (market activation/consumer disclosure); SEC-01… (support/WAF/AI budgets); OPS-01… (carrier/RTO/migration); QA-01…QA-17 (all 17 gates); GRV-01… (grievance); MSG-01… (thread/attachment safety); TRU-01… (IP/recall); DISC-01… (seller/product/order disclosure); CONS-01… (purpose/channel consent); SELLQ-01… (seller quality/probation/fair scorecards); MOB-01… (PWA/native decision); REG-01… (customs/sanctions/reporting). Avoid reusing IDs; keep source and status history.
 
 
 ### 68.6 Minimum individual requirement IDs for the Section 67 owner update
@@ -3108,10 +3108,10 @@ The following stable IDs are reserved for implementation planning; expand each i
 | SHOP-01 | Seller warehouse/location identity, address, hours, pickup and carrier capability |
 | SHOP-02 | Per-location SKU/variant stock ledger, safety stock, reservation and transfer |
 | SHOP-03 | Allocation policy, split fulfillment and no location-level oversell |
-| ADM-01 | Market activation evidence and legal register |
-| ADM-02 | Consumer disclosure, grievance contact/SLA and market policy controls |
-| INT-01 | Provider capability/merchant entity matrix and payment adapter rules |
-| INT-02 | Regional payment rails, mandates, address/tax-ID validation and data transfer controls |
+| MKTADM-01 | Market activation evidence and legal register |
+| MKTADM-02 | Consumer disclosure, grievance contact/SLA and market policy controls |
+| PAYINT-01 | Provider capability/merchant entity matrix and payment adapter rules |
+| PAYINT-02 | Regional payment rails, mandates, address/tax-ID validation and data transfer controls |
 | COM-01 | Idempotent payment/order/reservation state machine and unknown-outcome reconciliation |
 | COM-02 | Versioned pricing waterfall, integer minor units and line funding allocation |
 | COM-03 | Partial refund, provider refundable limit and seller recovery/offset |
@@ -3128,7 +3128,7 @@ The following stable IDs are reserved for implementation planning; expand each i
 | OPS-01 | Carrier label/void/pickup/manifest/acceptance and delivery evidence distinction |
 | OPS-02 | RTO, claims, physical receipt/inspection and authorized inventory disposition |
 | OPS-03 | Expand/contract migration, checkpointed backfill and forward recovery |
-| QA-01…QA-17 | The 17 gates in Section 17; QA-17 includes all expanded integrity topics |
+| QA-01…QA-17 | Individually numbered and independently evidenced gates; QA-17 includes expanded integrity topics |
 | GRV-01 | Private grievance intake, deadline/SLA, escalation, resolution and applicable helpline process |
 | MSG-01 | Buyer–seller thread and attachment tenant isolation, safety, reporting and retention |
 | TRU-01 | IP/counterfeit/brand authorization claim, rights scope, evidence and counter-notice/appeal |
@@ -3148,3 +3148,7 @@ The following stable IDs are reserved for implementation planning; expand each i
 | REG-03 | Sanctions, embargo, dual-use and restricted-market screening source/review/appeal |
 | REG-04 | Market-specific seller/platform tax/reporting obligations and filing evidence |
 | REG-05 | Effective-dated category/lane/carrier eligibility; unknown mandatory attributes fail closed |
+
+
+### 68.7 Global requirement ID collision correction (2026-11-29)
+A follow-up traceability audit found that the initial Section 67 planning table reused `ADM-01/02` and `INT-01/02`, which already identify Admin Control Center modules and international readiness requirements in the earlier ledger. This violates the global uniqueness rule in 68.5. The new Section 67 IDs are corrected to `MKTADM-01/02` and `PAYINT-01/02`; existing `ADM-01…ADM-31` and `INT-01…INT-11` remain unchanged. Traceability and QA controls must use the corrected identifiers. No historical implementation evidence or feature status is changed.
