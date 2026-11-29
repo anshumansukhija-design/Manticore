@@ -74,3 +74,7 @@ Routine technical decisions, code review, debugging, safe fixes, documentation u
 ## Traceability review requirement
 
 For every documentation or implementation batch that changes feature status or acceptance scope, reconcile `docs/REQUIREMENTS_TRACEABILITY.md` with the source requirements, live repository, manifest, tests and batch log. Update status only with observed evidence. A requirement written in a document, route link, successful build or demo fixture is not proof of a production workflow.
+
+
+## Section 47 review extension
+For each implementation batch touching Section 47, verify phase eligibility and owner decision first; market/provider/legal/accounting gate evidence; exact manifest path approval; actor/tenant/privacy scope; immutable order/financial/customs snapshots; idempotency and verified event source; audit/evidence/appeal; failure/retry/rollback; customer/seller disclosure; accessibility/localization; and tests. Do not expose gated menu/action or claim a capability based on configuration fields alone. Review DDP/recipient-paid disclosure, period lock, support session expiry, IP false-positive appeals, WAF lockout safety, warehouse concurrency, RTO custody and notification consent as applicable.
