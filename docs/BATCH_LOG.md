@@ -145,3 +145,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Final heading audit found that the first expansion had replaced the former Section 20 source inventory and began new material at Section 21, leaving a numbering gap despite 39 actual top-level sections.
 - Added Section 20, `Source authority, precedence and conflict resolution`, defining owner decision, verified implementation state, manifest, technical contracts and roadmap precedence. This makes the file's 40 top-level sections continuous and clarifies that target trees/provider examples do not authorize implementation.
 - Re-fetched the final file and verified 40 sequential top-level section headings (1–40), including the expanded source inventory at Section 40. This correction is documentation-only; application code/tests remain unchanged.
+
+
+## Operational missing-spec review and addendum — 2026-11-29
+
+- Owner supplied a gap review covering commercial state machines, reservation TTL/late webhooks, accounting, ad billing, database constraints/deletion, AI search contract/budgets, media pipeline, localization, Stage 0 manifest bootstrap, environment/secrets/CI, privacy lifecycle and storefront/cart edge cases.
+- Compared those topics against current `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and found principles but insufficient explicit operational detail.
+- Added Section 41 with separate order/payment/fulfillment/return/settlement states; permitted transitions; proposed 15-minute reservation default (requires owner/provider/market approval); late payment no-oversell recovery; webhook idempotency/out-of-order handling; proposed commission base and payout rule pending approval; ad charging models and eligibility; uniqueness/index/soft-delete guidance; allowlisted AI schema and proposed performance targets; image formats/size/processing/orphan cleanup; locale fallback; Stage 0 manifest reconciliation; env/secret categories and CI gates; privacy export/deletion/retention; and cart/checkout race handling.
+- Self-review: addendum explicitly labels proposals vs fixed safety requirements; no global tax rate or legally binding retention/payout period was invented; live financial/legal/provider decisions block production activation. Current feature status was not changed.
+- Documentation-only changes. No app code/dependencies changed and no application tests/build/browser tests were run.
