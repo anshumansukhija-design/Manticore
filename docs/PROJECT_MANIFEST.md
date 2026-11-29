@@ -1028,3 +1028,19 @@ Batch limit: two code files. No logos or real-world brand artwork are invented; 
 | `docs/BATCH_LOG.md` | Record implementation and self-review | no unverified CI/browser claims | approved |
 
 Required buyer flow: Homepage **Browse by brands** → choose a product category → view brands associated with that category → select a brand → catalogue shows matching products with category and brand filters preserved → select a product to open its detail page. This does not create a new route or real-brand data.
+
+
+## HOME-BRAND-FLOW-2 — two-stage brand catalogue and brand product page (owner clarification 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/page.tsx` | Make homepage Browse by brands show category choices derived from actual published demo listing-brand relationships | Category selection routes into brand catalogue; all supported demo categories with brand listings are reachable; no unrelated global brand list | approved |
+| `src/app/brands/page.tsx` | First catalogue-like page: category → associated brand catalogue | Brand cards are category-scoped; search preserves category; selecting a brand opens its dedicated brand product page | approved |
+| `src/app/brands/[slug]/page.tsx` | Second catalogue-like page: selected brand → its products | Valid brand slug; products filtered by brand and optional category; search, category and sort preserve brand; product cards link to product detail; invalid brand shows not-found; no dead links | approved |
+| `src/app/globals.css` | Style both brand catalogue pages using existing catalogue/product-card visual language | Compact toolbar and responsive product grid; consistent spacing/borders/type; 4/3/2 product columns; mobile no overflow; visible focus; no decorative banners | approved |
+| `src/lib/brand-discovery.test.ts` | Test brand/category product flow fixtures | Every brand link maps to published products in its selected category; brand-only results never leak other brands; category+brand scope returns only matching records | approved |
+| `docs/PROJECT_MANIFEST.md` | Record exact paths and acceptance | exact scope recorded | approved |
+| `docs/MASTER_STATE.md` | Record the two-page brand flow | verification status truthful | approved |
+| `docs/BATCH_LOG.md` | Record implementation and self-review | no unverified CI/browser claims | approved |
+
+Required path: Homepage **Browse by brands** → category → **Brand catalogue** → brand → **Brand product catalogue** → product detail. The brand product catalogue is a dedicated URL under `/brands/[slug]`; the general `/products` catalogue remains available and unchanged.
