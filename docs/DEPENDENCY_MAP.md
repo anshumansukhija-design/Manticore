@@ -79,3 +79,16 @@ Use capability prerequisites rather than implementing isolated dashboards:
 
 Section 44's owner priority is the planning baseline; reconcile current code and manifest before each batch. Do not build dashboard shells disconnected from the underlying service and permission contracts.
 
+
+
+## Section 45 dependency additions
+
+- Catalogue governance/recall depends on canonical product–variant–seller offer identity, provenance, moderation, immutable order snapshots and search/index reconciliation.
+- Price integrity and B2B quotes depend on versioned price rules, currency precision, market/tax/shipping validation and immutable accepted quote/order snapshots.
+- Trust/risk and support operations depend on case records, evidence permissions, actor/tenant guards, event history and audited domain actions.
+- Bulk operations depend on storage quarantine, validation, job/outbox infrastructure, idempotency, authorization and safe export handling.
+- Feature/release/API governance depends on environment configuration, secrets management, compatibility contracts, deployment/rollback and CI gates.
+- Reliability/analytics depend on observability, versioned events, authoritative financial/order records, backups, restore drills and owner-approved SLO/RPO/RTO.
+- Seller offboarding depends on order/return/dispute/settlement obligations, staff access revocation, retention policy and customer communication.
+
+These dependencies refine planning only; exact implementation paths remain manifest-controlled.
