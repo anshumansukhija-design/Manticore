@@ -105,3 +105,14 @@ Before pilot/production:
 - [ ] Manual accessibility review covers affected critical journeys; findings retested or exception recorded.
 - [ ] Release record includes commit/build, environment, tests, limitations, owners, approvals and rollback/recovery.
 - [ ] Missing legal/provider decision, owner, evidence source or runbook is blocked/deferred, not silently defaulted.
+
+
+## Current-domain release gates — Sections 65–66 (2026-11-29)
+- [ ] Selected market/entity/role and category eligibility are approved; legal and operational owner/contact are assigned.
+- [ ] Applicable grievance contacts, response clocks, complaint copy, external referral/NCH process and escalation are operationally tested.
+- [ ] Seller/product/offer/invoice disclosure, sponsored-label, ranking explanation and price-history/prior-price controls are verified for all active surfaces.
+- [ ] Product-safety reporting/appeal/recall and restricted-goods screening are tested; unsupported lanes/categories remain disabled.
+- [ ] Privacy notice, rights/retention, consent/withdrawal and account/session security are tested for activated market.
+- [ ] PWA/native app/messaging scope is explicitly decided; unstaffed messaging and unsupported offline transactional actions are not exposed.
+- [ ] Applicable India Consumer Protection (E-Commerce) Amendment Rules, 2026 readiness is counsel-confirmed and evidenced before applicable effective date/market operation.
+- [ ] Traceability, manifest, master state, architecture/contracts, QA/security/release and batch log match actual main/test evidence.
