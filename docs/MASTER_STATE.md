@@ -352,3 +352,9 @@ Self-review found that category-family chips should drill into the category brow
 - GitHub Actions run 46299358107 passed on code commit 94eb12dc22a77d80d36197d9b0d618217acc070a: install, lint, model tests (including shop profile tests), MongoDB integration, typecheck and build.
 - The earlier JSX parse failure was corrected before this passing run.
 - Code/CI acceptance is verified. Owner-side visual/responsive, keyboard and screen-reader review remains pending; the shop data is still synthetic and addresses are not real delivery locations.
+
+
+### Shop profile accessibility refinement (2026-11-30)
+- Self-review found the profile's category/brand chips and some text links were below the frontend specification's 44px touch-target minimum.
+- Updated breadcrumbs, category/brand links, product listing links, view-all and pagination links to have at least 44px target height.
+- Latest profile page commit 96618bbd2e8745a2e67f3fb687f86a33e91f31ae; CI run 46299607305 is pending. The prior profile CI run 46299358107 passed the code before this small refinement.
