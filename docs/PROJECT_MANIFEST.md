@@ -1294,3 +1294,16 @@ Batch B is blocked until Batch A code CI passes. It is limited to the two paths 
 ## WISHLIST-PAGE-1 documentation verification closure
 - Documentation/evidence commit \`2d922bd325f70807d1666063a37b155a2f9234e0\` passed GitHub Actions run [46318810743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318810743) on that exact head: install, lint, server/model tests, MongoDB integration, type-check and production build.
 - This confirms the wishlist implementation and owner-pending manual QA status were recorded in the project controls. Browser acceptance remains pending.
+
+## WISHLIST-CARD-VISIBILITY-1 — approved UI discoverability correction (2026-11-30)
+
+Owner reported the wishlist option was not findable on the catalogue product cards. Inspection confirmed a Save control exists in \`ProductCard\`, but it is rendered below title/shop/price as a small secondary button; the image itself has no visible save affordance. Treat this as a discoverability/UI placement defect, not user error.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| \`src/components/product-card.tsx\` | Place a clear wishlist heart control at the upper-right of each product-card image area, outside the product navigation link | Visible without scrolling card details; button and product link remain separate interactive elements |
+| \`src/components/demo-wishlist.tsx\` | Provide compact, clear visual state for the card control while preserving accessible name/pressed state and existing storage logic | Unsaved/saved heart states distinguishable; accessible Save/Remove label; loading/storage behavior unchanged |
+| \`src/app/globals.css\` | Style the card media wrapper and prominent heart control with responsive position, contrast, touch target and keyboard focus | Overlay visible on desktop/mobile; minimum 44px target; no clipping/overlap with demo label; focus ring visible |
+
+Scope: visibility and placement only. Preserve the existing browser-local demo wishlist data model and route. No new persistence, account sync, live product claims, cart/checkout, dependencies, unrelated card redesign or catalogue data changes. After implementation, inspect exact diff and run full CI. Owner visual browser confirmation remains required.
