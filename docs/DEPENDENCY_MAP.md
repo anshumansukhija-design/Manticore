@@ -45,3 +45,7 @@ The full target module/route dependency map is in `docs/WEBSITE_REQUIREMENTS_AND
 - auth/RBAC/ownership + audit + validation → all seller/admin/finance/support mutations.
 
 Do not implement downstream UI before its data/service/permission contract exists. The supplied PDF and Markdown differ in stage numbering; use capability dependencies and current manifest statuses.
+
+## Section 41 dependency additions — 2026-11-29
+
+Order/payment state machine + idempotent provider events + reservation ledger → safe checkout and fulfillment; inventory TTL/late-payment reconciliation → no oversell; immutable order/commission/tax snapshots + finance ledger → refunds/settlements/reconciliation; campaign eligibility + event filtering + billing ledger → ads; taxonomy/market validation + AI intent schema → grounded search; upload intent + scanning/processing + asset lifecycle → safe media; stable IDs/localized versions/fallback → market-ready content; data inventory/retention/consent → privacy export/deletion; Stage 0 source reconciliation + exact manifest approval → every implementation batch. These prerequisites must precede dependent UI or live activation.
