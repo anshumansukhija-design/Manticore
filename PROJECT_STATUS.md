@@ -9,11 +9,11 @@ Last reviewed: 2026-11-29
 - Default branch: main
 
 ## Current main snapshot
-- Main head observed during repository audit: 045c4a36b92d67edf7bf434aede762377467e52d.
-- Current tracked storefront routes: /, /products, /products/[slug], and /shops.
-- /categories is absent from main at this snapshot. PR #1 is open, not merged; its earlier category-browser code is being reconciled in branch audit-current-focus-2026-11-29.
-- Main header Categories link still points to the homepage category anchor until the focused branch is merged.
-- Main footer still contains links to unavailable seller/help/contact/shipping/privacy/terms pages; the focused branch removes those dead destinations.
+- Current main head after focused merge: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5.
+- Current tracked storefront routes: /, /categories, /products, /products/[slug], and /shops.
+- PR #2 (focused repository audit and navigation correction) is merged. PR #1 remains open but its earlier category patch has been restored through PR #2.
+- Header Categories now opens /categories.
+- Footer no longer links to unavailable seller/help/contact/shipping/privacy/terms pages; these are shown as unavailable demo information.
 
 ## Synthetic demo functionality
 - Deterministic fixture: 720 listings (600 published, 60 draft, 60 suspended), 30 categories, 45 fictional shops, 30 synthetic sellers, 24 demo brands.
