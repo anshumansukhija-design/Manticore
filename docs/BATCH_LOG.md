@@ -318,3 +318,9 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Accepted initial technical defaults MongoDB + Mongoose and Zod; production host and external providers remain owner decisions.
 - Added `docs/BUILD_START_CHECKLIST.md`; approved exact DB-1/DB-2 paths in the manifest. No backend code or production marketplace feature has yet been implemented.
 - Self-review: local credentials are clearly development-only and `.env` is ignored; DB port is loopback-only; volume persists; no dependency lock was hand-edited; current main CI checked and latest head run is being monitored.
+
+
+## Build-start audit correction — 2026-11-29
+- Corrected historical stale records: PR #1 is closed as superseded, not open; `/categories` is present on main; PRs #5/#6 are closed unmerged and relevant requirements are already in the canonical main document.
+- Current owner requirements are Sections 1–66; Node 24 + local MongoDB Compose bootstrap is complete and CI run 46275994101 passed.
+- DB-1/DB-2 are now explicitly approved exact-path batches. This supersedes older batch-log entries saying no next batch was authorized or the category browser was absent.
