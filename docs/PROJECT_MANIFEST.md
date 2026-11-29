@@ -926,3 +926,19 @@ The owner clarified that the previous direct category navigation was already suf
 | `docs/BATCH_LOG.md` | Record why feature was removed | Traceable owner correction | pending |
 
 Do not rebuild this modal/mega-menu unless the owner explicitly asks for it. Category hierarchy and filtering remain on the existing `/categories` page; search and catalogue filters remain separate controls on the product listing page. The previous compact navigation is the accepted direction.
+
+
+## BRAND-DISCOVERY-1 — category-specific brand discovery (owner request 2026-11-30)
+
+Purpose: when a buyer is browsing a product category such as Footwear, show only brands with published catalogue listings in that category, and make each brand lead to listings narrowed by both category and brand. This is a category-scoped discovery page, not a generic mixed-brand list.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/sample-products.ts` | Make synthetic brand-to-category fixture associations meaningfully scoped instead of assigning nearly every brand to every category | Each category has a small deterministic subset of fixture brands; listing data remains explicitly synthetic; dataset validation still passes | approved |
+| `src/app/brands/page.tsx` | Add category-first brand directory at `/brands`, with category selection, category-scoped brand counts and search | No category selected: choose a category; selected category: only brands found in its published listings; brand links preserve both category and brand in `/products`; empty state is truthful | approved |
+| `src/lib/navigation/registry.ts` | Point Brands navigation to the new working directory | Header, drawer and footer Brands links go to `/brands`; no dead route | approved |
+| `docs/PROJECT_MANIFEST.md` | Authorize and track exact paths | Scope recorded before code changes | approved |
+| `docs/MASTER_STATE.md` | Record implementation and verification status | No unsupported CI/browser claims | approved |
+| `docs/BATCH_LOG.md` | Record owner intent, self-review and verification | Clear synthetic-data limitation | approved |
+
+Rules: do not invent real brand/category relationships. Brand associations are derived from the published synthetic listing fixtures and must be disclosed as demo data. A category brand link must apply both the selected category and brand to the catalogue. Search within the brand directory must not broaden beyond the selected category. No new dependency, brand detail page, admin brand management, real brand data or live offer is authorized. Batch limit: three code files.
