@@ -828,3 +828,9 @@ Scope clarification: remove only the redundant category showcase from the homepa
 | `docs/PROJECT_MANIFEST.md` | Track this targeted correction | Exact paths and scope recorded; no category page/taxonomy deletion | approved |
 
 Rationale: the strip was added as a quick category-family browsing shortcut, but it duplicated the main All Categories navigation and the dedicated category browser. Owner says it is unwanted. Remove it; do not replace it with another desktop strip. Keep categories accessible through the existing main nav and mobile navigation.
+
+
+## NAV-2G follow-up — remove unused category-row registry surface
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/navigation/registry.ts` | Remove the obsolete `header-category-row` surface and its All Categories item after the visual strip is deleted | Registry has no unused category-row surface/item; All Categories remains in the main header and mobile drawer/bottom nav | approved |
