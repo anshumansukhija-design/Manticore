@@ -3091,3 +3091,60 @@ Before coding, audit section links, gate counts, requirement IDs, exact manifest
 ### 68.5 Traceability ID registry requirement
 
 For Section 67, assign stable individual IDs before implementation and expand each into a row with exact paths/tests/evidence. Minimum ID groups: EXP-01… (exporter/importer and evidence); CAT-01… (recursive taxonomy, schema and safety); SHOP-01… (seller/shop/warehouse); ADM-01… (market/admin queues); INT-01… (provider capabilities); COM-01… (payment/order state); FIN-01… (close/settlement/reconciliation); ADV-01… (ad disclosure/billing); MKT-01… (market activation/consumer disclosure); SEC-01… (support/WAF/AI budgets); OPS-01… (carrier/RTO/migration); QA-01…QA-17 (all 17 gates); GRV-01… (grievance); MSG-01… (thread/attachment safety); TRU-01… (IP/recall); DISC-01… (seller/product/order disclosure); CONS-01… (purpose/channel consent); SELLQ-01… (seller quality/probation/fair scorecards); MOB-01… (PWA/native decision); REG-01… (customs/sanctions/reporting). Avoid reusing IDs; keep source and status history.
+
+
+### 68.6 Minimum individual requirement IDs for the Section 67 owner update
+
+The following stable IDs are reserved for implementation planning; expand each into its own traceability row with exact manifest paths and tests. Keep historical IDs intact.
+
+| Requirement ID | Scope |
+|---|---|
+| EXP-01 | Exporter/importer identities, registrations and liability evidence |
+| EXP-02 | Export/import licenses, credentials and clearance references |
+| EXP-03 | Origin, HS classification, customs declarations and document versions |
+| EXP-04 | Order/invoice/shipment/export/payment/payout/FX/remittance reconciliation |
+| CAT-01 | Recursive taxonomy with no fixed depth or sibling cap; cycle/resource safeguards |
+| CAT-02 | Category attributes, eligibility and seller form/filter/SEO/sitemap inheritance |
+| SHOP-01 | Seller warehouse/location identity, address, hours, pickup and carrier capability |
+| SHOP-02 | Per-location SKU/variant stock ledger, safety stock, reservation and transfer |
+| SHOP-03 | Allocation policy, split fulfillment and no location-level oversell |
+| ADM-01 | Market activation evidence and legal register |
+| ADM-02 | Consumer disclosure, grievance contact/SLA and market policy controls |
+| INT-01 | Provider capability/merchant entity matrix and payment adapter rules |
+| INT-02 | Regional payment rails, mandates, address/tax-ID validation and data transfer controls |
+| COM-01 | Idempotent payment/order/reservation state machine and unknown-outcome reconciliation |
+| COM-02 | Versioned pricing waterfall, integer minor units and line funding allocation |
+| COM-03 | Partial refund, provider refundable limit and seller recovery/offset |
+| FIN-01 | Financial period close, lock, reopen approval and no backdating |
+| FIN-02 | Settlement batch import and gateway/bank/refund/payout reconciliation |
+| FIN-03 | Exception queue ownership, SLA, evidence and resolution audit |
+| FIN-04 | Chargeback representment deadlines, evidence, submission receipt and outcome |
+| ADV-01 | Sponsored label, organic ranking separation, budget and billing transparency |
+| MKT-01 | Market-specific consumer, seller/product, price-history and total-price disclosure |
+| MKT-02 | Ranking explanation, dark-pattern review, data-use/fee bundling and annual obligations |
+| SEC-01 | Ticket-bound masked support access and approved time-limited view-as controls |
+| SEC-02 | WAF/bot/actor-aware rate limits, challenge/lockout and enumeration resistance |
+| SEC-03 | AI request/token/cost budgets, schema validation, timeout and deterministic fallback |
+| OPS-01 | Carrier label/void/pickup/manifest/acceptance and delivery evidence distinction |
+| OPS-02 | RTO, claims, physical receipt/inspection and authorized inventory disposition |
+| OPS-03 | Expand/contract migration, checkpointed backfill and forward recovery |
+| QA-01…QA-17 | The 17 gates in Section 17; QA-17 includes all expanded integrity topics |
+| GRV-01 | Private grievance intake, deadline/SLA, escalation, resolution and applicable helpline process |
+| MSG-01 | Buyer–seller thread and attachment tenant isolation, safety, reporting and retention |
+| TRU-01 | IP/counterfeit/brand authorization claim, rights scope, evidence and counter-notice/appeal |
+| TRU-02 | Repeat-infringer policy and proportionate substantiated enforcement |
+| TRU-03 | SKU/variant/lot recall, sale pause, buyer notification and disposition evidence |
+| DISC-01 | Seller/product legal disclosure and seller-of-record snapshot at checkout/order |
+| DISC-02 | Order documents, private time-limited access and version binding |
+| DISC-03 | Split-package milestones and line/quantity-based order completion/return |
+| CONS-01 | Purpose/vendor/market affirmative consent and preference audit |
+| CONS-02 | Transactional/security vs marketing channel preferences, suppression and delivery audit |
+| SELLQ-01 | New-seller probation, risk thresholds, payout holds/reserves and appeal |
+| SELLQ-02 | Seller scorecard minimum sample, fairness, correction and appeal |
+| SELLQ-03 | Vacation/pause, existing-order access and offboarding obligations |
+| MOB-01 | PWA/native app scope, rollout and explicit phase decision |
+| REG-01 | Exact Incoterm rule/edition/named place, importer and landed-cost quote |
+| REG-02 | Customs documents, cross-border return route/payer and quote validity/acknowledgement |
+| REG-03 | Sanctions, embargo, dual-use and restricted-market screening source/review/appeal |
+| REG-04 | Market-specific seller/platform tax/reporting obligations and filing evidence |
+| REG-05 | Effective-dated category/lane/carrier eligibility; unknown mandatory attributes fail closed |
