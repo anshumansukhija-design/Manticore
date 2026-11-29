@@ -550,3 +550,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Required foundation: secure Admin Control Center with server RBAC, persistent versioned storefront configuration, draft/preview/validate/publish/schedule/rollback, independent section controls, audited server-enforced feature flags, consent/privacy, authoritative catalogue/order/inventory/pricing/event sources and safe fallbacks.
 - Categories and Browse by brands remain independently configurable, preserving the category/product catalogue and category → brand → brand products journey.
 - Status: requirements recorded only. No application code, provider, dependency or live activation was added/approved. All 30 remain unimplemented unless separately evidenced. Section 47.9, exact-path manifest and 1–3 code-file batch rule remain active.
+
+
+## Current-head reconciliation — 2026-11-30
+- Current main: `1e61ce1b49bd54d9c8611066e6599ec7ed06f676`.
+- RECENTLY-VIEWED-1 code and its pure history tests are included on this head. GitHub Actions run 46314339422 passed the full CI workflow: install, lint, server-side tests, MongoDB category integration, type-check and production build. Earlier pending/failure notes for the same batch are historical.
+- Recently viewed remains a browser-local synthetic demo, not account history or production personalization. Owner-side browser/responsive/accessibility acceptance is still pending.
+- Predictive search is already implemented in the header and `/api/search/suggest`, with deterministic synthetic category/product/shop/brand suggestions and service tests. It is not a live catalogue search.
+- Section 71 remaining features and Admin Experience Manager remain gated by secure authentication/RBAC, persistent versioned configuration/audit and authoritative catalogue/market/event sources. Do not expose Admin/Seller routes before server-side protection.
