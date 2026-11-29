@@ -48,9 +48,9 @@ export default async function ShopsPage({
 
       <form className="mb-6 rounded-lg border border-[#e8e6df] bg-white p-4" action="/shops" role="search">
         <label className="mb-2 block text-sm font-semibold text-[#20251f]" htmlFor="shop-directory-query">Search shop or seller</label>
-        <div>
-          <input id="shop-directory-query" name="q" defaultValue={query} placeholder="Try Test Shop 12 or Synthetic Seller 03" />
-          <button type="submit">Search shops</button>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <input className="min-w-0 flex-1 rounded border border-[#e8e6df] px-3 py-3 text-sm" id="shop-directory-query" name="q" defaultValue={query} placeholder="Try Test Shop 12 or Synthetic Seller 03" />
+          <button className="rounded bg-[#315b45] px-5 py-3 text-sm font-semibold text-white" type="submit">Search shops</button>
         </div>
       </form>
 
