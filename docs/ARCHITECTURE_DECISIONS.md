@@ -103,3 +103,7 @@ No provider, transaction sequence, Incoterm, importer-of-record role, duty calcu
 
 ## Section 49 decisions required before high-risk activation
 Record market/provider decisions for security testing scope/cadence and remediation SLAs; incident roles/notification escalation; privacy rights/deadlines and processor/transfer mechanisms; seller due-diligence/beneficial-owner and applicable screening sources; certificate categories/authorities/expiry policy and recall owner; AI/search evaluation dataset/metrics/approved thresholds and index freshness objective; accessibility audit scope; and accountable release/operations owners. Decisions must be scoped, dated, evidence-linked and reviewed. Section 49 does not select vendors, impose universal legal duties or authorize implementation.
+
+
+## Sections 65–66 architecture decision register — no selections made (2026-11-29)
+The requirements audit does not select providers, legal roles, market contacts, NCH API/integration method, screening vendor/source, PWA scope, messaging staffing, complaint SLA beyond applicable law, data retention periods, seller score thresholds or automated risk decisions. Record owner, market, rationale, evidence, cost, migration/rollback and approval before dependent implementation. Statutory/safety applicability cannot be waived by leaving a product preference undecided.
