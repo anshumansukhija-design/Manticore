@@ -447,3 +447,15 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Final code commit `cb28ec07c7ba25a8900e078145415935783dae30` passed CI run `46291581808`: install, lint, category model/tree tests, type-check and production build.
 - Manifest closure commit `11c78209d83255fb1fe860ad6902a5ccc8af1479` marks DB-3B exact paths complete. CAT-01 remains partial; CAT-02 is not implemented.
 - No database persistence, API, migration, category admin, public category route or synthetic catalogue replacement was added. The tree utility is only a validated in-memory graph transformation.
+
+
+## DB-3C — bounded public category read service (2026-11-29)
+
+- Manifest exact-path authorization: `8306a56334922d6c6c26c6e88fa0761e5c3b03c7`.
+- Code commits: service `89a2480244382c18007d0431a52a27b763d9344a`; query/visibility tests `e5f03d0ac289ef0fbff311a3aae5780bbd56d5f3`; test script `2f177484499f9f57918806bed319990607bbd2b3`.
+- Added a server-only bounded snapshot query using existing Category model and DB-3B tree utility. It fetches at most node budget + 1, rejects overflow/invalid graph and prunes inactive categories plus their descendants.
+- Test coverage stubs the Mongoose query chain and verifies projection, deterministic query order, bounded limit, active ancestor visibility and overflow handling. The service tests are included in the existing CI model-test step.
+- Self-review: tree construction and active-branch pruning are iterative; no recursive call-stack risk; no unbounded result fetch; no client import, write operation, seed, route/API or change to synthetic page. Query tests are isolated and do not prove actual MongoDB persistence. Need a DB integration/CI service before route integration.
+- CI run `46291972210` for final package-script commit `2f177484499f9f57918806bed319990607bbd2b3`: install, lint, category tests and type-check passed; build was in progress at this note. Final CI status must be checked before claiming closure.
+- Documentation commits: traceability `f75952e02f7f981962fb0714a0a494857e72f851`; master state `9342fdb6b37465caf1e21643be4eb9449c6b4c24`. Manifest completion status and final CI evidence to be reconciled after CI completes.
+- CAT-01 remains partial; CAT-02 not implemented. Public category route remains synthetic.
