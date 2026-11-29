@@ -838,3 +838,16 @@ Rationale: the strip was added as a quick category-family browsing shortcut, but
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
 | `src/lib/navigation/registry.ts` | Remove the obsolete `header-category-row` surface and its All Categories item after the visual strip is deleted | Registry has no unused category-row surface/item; All Categories remains in the main header and mobile drawer/bottom nav | implemented; CI status not surfaced |
+
+
+## HOME-UX-3 — catalogue-first storefront with no unconfigured promotions (owner request 2026-11-30)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/page.tsx` | Make the root route open the functional catalogue directly instead of rendering decorative hero art, generic shop/brand tiles or an unconfigured seller-promotion banner | Visiting `/` redirects to `/products`; no decorative homepage modules or banner are rendered by default | approved |
+| `src/app/products/page.tsx` | Remove the Home breadcrumb that would loop back to the root redirect | Catalogue page remains clear and functional; no self-redirect breadcrumb; search, filters, results, sorting and pagination unchanged | approved |
+| `docs/PROJECT_MANIFEST.md` | Track this catalogue-first storefront correction | Exact code paths and acceptance recorded | approved |
+| `docs/BATCH_LOG.md` | Record code, self-review and actual CI/visual status | No unsupported CI/browser verification claims | approved |
+
+Owner requirement: storefront should show the functional catalogue directly, not decorative banners or promotional sections. Banner/campaign placements may appear only when a future implemented Homepage/Experience Manager has an admin-created, explicitly published and eligible placement. Admin CMS/banner management is not implemented in this synthetic demo; therefore the default state is no banner. Do not fabricate active promotions. Existing demo listings remain visibly labelled synthetic/non-purchasable.
+
+Batch limit: two application files. No admin CMS, banner schema, route, dependency, production data source or live-commerce workflow is added in this batch.
