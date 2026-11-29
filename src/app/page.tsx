@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { demoBrands, demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
+import { demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
 import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export default async function HomePage() {
@@ -11,7 +11,6 @@ export default async function HomePage() {
     .filter((listing): listing is (typeof publishedDemoListings)[number] => Boolean(listing))
     .slice(0, 12);
   const visibleShops = demoShops.slice(0, 4);
-  const visibleBrands = demoBrands.slice(0, 12);
 
   return (
     <main className="marketplace-home">
@@ -79,22 +78,17 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="home-brands-section container" id="brands" aria-labelledby="home-brands-title">
+      <section className="home-brands-section container" aria-labelledby="home-brands-title">
         <div className="home-section-heading">
           <div>
             <span className="home-section-kicker">BRAND DISCOVERY</span>
-            <h2 id="home-brands-title">Browse brands</h2>
+            <h2 id="home-brands-title">Find brands by category</h2>
           </div>
-          <Link href="/products">Find brand listings <span aria-hidden="true">→</span></Link>
+          <Link href="/brands">Browse brand directory <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="home-brand-links">
-          {visibleBrands.map((brand) => (
-            <Link href={"/products?brand=" + encodeURIComponent(brand.slug)} key={brand.slug}>
-              {brand.name}
-            </Link>
-          ))}
-        </div>
-        <p className="home-data-note">All brand records shown here are synthetic demo entries.</p>
+        <p className="home-data-note">
+          Choose a category first to see brands associated with its listings. Brand/category records in this demo are synthetic.
+        </p>
       </section>
     </main>
   );
