@@ -86,18 +86,21 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
   };
 
   return (
-    <div className="mt-4">
+    <div className="wishlist-detail-wrap">
       <button
         type="button"
         disabled={!loaded}
         aria-pressed={saved}
         onClick={toggle}
-        className="min-h-11 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 transition-colors hover:border-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+        className="wishlist-detail-action"
       >
-        {saved ? "♥ Remove from demo wishlist" : "♡ Save to demo wishlist"}
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+        </svg>
+        <span>{saved ? "Saved to wishlist" : "Save to wishlist"}</span>
       </button>
-      <p className="mt-2 text-xs text-gray-500" aria-live="polite">
-        {loaded ? (storageNotice || (saved ? "Saved in this browser." : "Wishlist is stored only in this browser.")) : "Checking browser wishlist…"}
+      <p className="wishlist-detail-status" aria-live="polite">
+        {loaded ? (storageNotice || (saved ? "Saved in this browser." : "Saved items stay in this browser.")) : "Checking your wishlist…"}
       </p>
     </div>
   );
