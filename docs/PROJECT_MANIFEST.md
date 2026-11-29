@@ -464,3 +464,19 @@ This batch adds an explicit opt-in seed command for the existing synthetic demo 
 Batch limit: two new script/test files plus one package-script update (three code/config files). No public route, API, migration, admin UI, production seed, category deletion or product/listing seed is authorized. Existing local records sharing one of the demo slugs will be updated to the approved synthetic demo values when the command is explicitly run.
 
 DB-4A CI verification: run `46292695682` completed successfully for package-script commit `c10f0ee2abf75076a0df982e5317f234cea83436`; install, lint, model/seed tests, MongoDB category integration, type-check, production build and service teardown passed. Seed tests validate fixture shape and target guard. The command's actual upsert against a local development database has not been run by the owner; no local data change is claimed.
+
+
+## DB-4B — local database category browser integration (2026-11-29)
+
+This batch connects the existing category browser to the guarded local development category tree only. Database reads are opt-in through `MANTICORE_CATEGORY_DB_READS=true` and must target a loopback MongoDB host and exact `manticore` database. Without the flag, with an empty category tree, or when the local DB is unavailable, the page keeps the existing clearly labeled synthetic category navigation. Product-type tiles and catalogue results remain synthetic.
+
+| Exact path | Purpose | Dependencies | Acceptance | Status |
+|---|---|---|---|---|
+| `src/lib/server/services/category-page-data.ts` | Provide safe category-page navigation data from local DB or synthetic fallback | DB-3C read service, DB-4A local seed, existing demo fixture | Opt-in flag; local-loopback + `manticore` URI guard before DB imports; bounded read; flatten valid active tree; fallback on empty/error; return source indicator; no remote/production read | approved |
+| `src/app/categories/page.tsx` | Render category navigation using page-data helper while preserving synthetic product-type tiles | Existing category page, helper and styles | DB category names/slugs appear only when local read is enabled and populated; disclose local DB categories and synthetic product types; fallback remains labeled; unknown DB category does not falsely show another category's product types | approved |
+| `src/lib/server/services/category-service.test.ts` | Test DB-read feature flag/URI guard and fallback behavior | Existing `test:models` script | Disabled flag never reads DB; only loopback `manticore` is accepted; remote/SRV/wrong DB rejected; synthetic fallback deterministic | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record limited local category browser integration | CAT-01 remains partial | No live taxonomy/publication/admin/production claim | approved |
+| `docs/MASTER_STATE.md` | Record local-only route behavior and run instructions | Exact implementation and CI | Synthetic products remain unchanged; production read flag stays off | approved |
+| `docs/BATCH_LOG.md` | Record exact changes, review and CI evidence | Actual checks | No unverified local database/browser result claimed | approved |
+
+Batch limit: two new/modified application files plus one existing test file (three code files). No `.env`, migration, API, admin route, public production DB connection, product/listing seed or live category publication is authorized.
