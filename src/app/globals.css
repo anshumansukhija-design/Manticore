@@ -368,3 +368,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .category-family-scroll { scroll-behavior: auto; }
 }
+
+
+/* NAV-2D recursive category browser */
+.category-browser-breadcrumb { flex-wrap: wrap; row-gap: 7px; overflow-wrap: anywhere; }
+.category-breadcrumb-segment { display: inline-flex; align-items: center; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.category-browser-back-link,
+.category-browser-view-listings { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 18px; padding: 9px 13px; border: 1px solid #dfe8e2; border-radius: 5px; background: #f7faf7; color: #315b45; font-size: 12px; font-weight: 600; }
+.category-browser-back-link:hover,
+.category-browser-view-listings:hover { border-color: #b7cdbb; background: #eaf1e9; }
+.category-browser-subcategory-tile .category-browser-product-art { height: 92px; }
+.category-browser-back-link:focus-visible,
+.category-browser-view-listings:focus-visible { outline: 3px solid #6ba8b0; outline-offset: 2px; }
