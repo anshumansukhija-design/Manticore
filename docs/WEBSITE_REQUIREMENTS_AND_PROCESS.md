@@ -325,6 +325,8 @@ Target account areas: profile, verified email/phone, addresses, market/language 
 
 The taxonomy is dynamic. This comprehensive seed is not a fixed global limit; administrators may add, merge, rename, localize, deactivate or market-restrict categories with a migration and redirect plan.
 
+The category tree is recursively nested with no fixed number of levels or children per node. Admins may add categories beneath any eligible node at any depth; safe operational resource controls are permitted, but must not create a hidden shallow depth cap or silently truncate children. See Section 51 for the complete hierarchy, ownership, inheritance, safe-change and acceptance requirements.
+
 | Family | Example subcategories/product types |
 |---|---|
 | Electronics | Mobiles, tablets, TVs, monitors, cameras, lenses, audio, speakers, headphones, smart devices, cables, chargers |
@@ -1478,6 +1480,7 @@ This section defines the target sitemap and crawler-directive capability for Man
 - Manticore category taxonomy must support **unlimited levels of subcategories** from the product/business perspective. There is no fixed maximum depth such as 3, 5 or 10 levels and no hard-coded hierarchy schema.
 - Categories form a recursive parent-child tree (or a formally documented recursive taxonomy model if later business needs require multiple classification paths). A category can have child categories at any depth. Administrators must be able to continue creating descendants beneath descendants without requiring a developer, database schema change, deployment or code edit for each new level.
 - A category may be a parent and contain children, and may be selectable as a product/listing category only when its category policy permits. Category creation must support root categories and child categories, with validated parent selection.
+- There is no fixed maximum number of child categories/siblings per node from the product perspective. Any parent may have zero or many children; enforce only documented operational safeguards (such as pagination, payload/query budgets and abuse limits) without silently dropping valid children.
 
 ### 51.2 Data model and API requirements
 - Store hierarchy using stable category IDs and a parent reference (root parent is null/explicitly represented). Do not model hierarchy using fixed columns or separate hard-coded fields for each level.
@@ -1497,6 +1500,13 @@ This section defines the target sitemap and crawler-directive capability for Man
 - Category-level product attributes, filters, seller eligibility, moderation/restriction, market availability, tax/compliance references and homepage placement must inherit or resolve through the recursive hierarchy according to explicit governance rules. Define precedence and conflict handling between ancestor and descendant settings; never silently assume inheritance when it affects legal, safety, listing or tax decisions.
 - Sitemap generation (Section 50) must discover eligible public category pages at any depth while excluding unpublished, unavailable, noindex, duplicate or non-canonical nodes. Deep URLs must not be omitted merely due to nesting depth.
 - Localized labels and market-specific availability must be supported at every level. Missing translations must follow the approved fallback and indexability policy; do not fabricate localized content or index unapproved fallback pages.
+
+### 51.6 Seller-facing category capabilities and ownership
+- The platform administrator owns and governs the shared global category taxonomy. Sellers may not directly create, rename, move, reorder, deactivate, delete or publish global categories, nor change global attributes, restrictions, tax/compliance mappings or eligibility rules.
+- Seller listing workflows must allow sellers to browse/search the complete hierarchy, expand or navigate to any depth, see useful breadcrumbs, and select the deepest applicable category that is allowed for their seller, product and market. Do not force sellers into a shallow category merely because a picker has a limited number of visible levels; use searchable/lazy-loaded tree selection and retain selection state accessibly.
+- Where enabled, sellers may create and manage their own shop collections/custom navigation (including separately configured nesting), but these are seller-owned merchandising structures—not global taxonomy. They must not alter category IDs, shared category routes, other shops, global search facets, tax/compliance rules or marketplace-wide sitemap eligibility. Apply shop-ownership checks, validation, moderation and audit as appropriate.
+- Sellers may submit category creation, placement or mapping requests with rationale, proposed parent, product examples and relevant market/context. Provide request status and admin review history. Admin approval is required before a request changes the shared taxonomy or seller category eligibility.
+- If no valid category exists or a seller is unsure, allow draft save or a category-review request according to listing policy. Do not publish an inaccurately classified product or bypass restricted-category controls to keep the workflow moving.
 
 ### 51.5 Acceptance and verification
 - Create and browse a test taxonomy substantially deeper than any previous fixed-level implementation; verify creation, editing, parent assignment, API retrieval, category selection, breadcrumbs, URLs and sitemap inclusion without depth-based failure.
