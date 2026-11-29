@@ -377,3 +377,11 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Verified corrected MKTADM-01/02 and PAYINT-01/02 in canonical requirements and traceability; no old colliding assignments remain.
 - Converted the earlier QA-17 occurrence into a scope index; detailed QA-17 is the single authoritative row.
 - Marked DOC-INTL-TRACE-2 exact paths complete in manifest (commit `38a0680e2d18239e451f92d6a9a6883a1ae54e34`). Documentation batch closed. Latest CI status must still be checked; no production feature or test pass is inferred.
+
+
+
+## DOC-OPS-READINESS-1 — pilot reliability and release evidence (2026-11-29)
+- Added exact-path manifest authorization first (commit `4e49fe3965f079d7bb4929df1ad8442ac0382823`).
+- Added canonical Section 69 (OPS-04…OPS-09), traceability rows, supplemental QA acceptance, release gates, and roadmap dependency.
+- Requirements include restore rehearsal and approved RPO/RTO, incident/runbook/tabletop, redacted observability and approved SLI/SLO, staged release/kill switches/forward recovery, pilot charter/stop/exit criteria, accessibility/performance evidence and evidence retention.
+- Self-audit: documentation-only; no source paths authorized or changed. Values requiring owner approval remain unset; no production readiness or pilot acceptance is claimed. CI status for the latest documentation head must be checked separately.
