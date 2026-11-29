@@ -510,7 +510,7 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Changed src/app/shops/page.tsx: search now includes shop, seller, address, location and description. Cards show seller, demo location/address, description, derived category focus and published synthetic listing count. Search, pagination, empty state and filtered catalogue link are preserved.
 - Changed src/app/page.tsx: homepage shop cards show demo location and address, with a clear note that these are not real business or delivery addresses.
 - Self-review: reviewed current source after commit; no real phone/hours/ratings/reviews/verified badges are invented; shop identity remains distinct from seller; no unsupported profile/onboarding/checkout routes added; search input remains bounded and React text rendering escapes values.
-- GitHub Actions run 46294883207 is in progress for main head ad47eec3e8820b9c122f88b9c3fd95fe829a2818. No CI pass is claimed yet. Owner's Codespaces browser/responsive check remains pending.
+- GitHub Actions run 46294883207 passed install, lint, model tests, MongoDB integration, type-check and production build for the three-file shop detail code batch. Owner's Codespaces browser/responsive check remains pending.
 
 
 ## SHOP-DISCOVERY-3 — shop detail card readability (2026-11-29)
