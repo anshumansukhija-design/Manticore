@@ -114,102 +114,106 @@ export default async function ProductsPage({
         <strong>Test data only.</strong> Every product, seller, shop, brand, price, SKU and stock value here is generated. Nothing is for sale, and no real ratings or reviews are supplied. The fixture also contains {demoListingStats.draft} draft and {demoListingStats.suspended} suspended listings; these are deliberately excluded from this public catalogue.
       </aside>
 
-      <form action="/products" method="get" className="catalogue-search-form" aria-label="Search catalogue listings">
-        <label className="flex min-w-0 flex-1 flex-col gap-2 text-sm font-medium">
-          Search listings
+      <div className="catalogue-search-toolbar" aria-label="Catalogue search and filters">
+        <form action="/products" method="get" className="catalogue-search-form" aria-label="Search catalogue listings">
           <input
             name="q"
             type="search"
             maxLength={100}
             defaultValue={filters.q}
-            placeholder="Search by name, SKU, shop or brand…"
-            className="min-w-0 rounded-md border border-gray-300 px-3 py-3 font-normal"
+            placeholder="Search listings…"
+            aria-label="Search listings"
+            className="min-w-0"
           />
-        </label>
-        {filters.category && <input type="hidden" name="category" value={filters.category} />}
-        {filters.shop && <input type="hidden" name="shop" value={filters.shop} />}
-        {filters.brand && <input type="hidden" name="brand" value={filters.brand} />}
-        {filters.stock && <input type="hidden" name="stock" value={filters.stock} />}
-        {filters.condition && <input type="hidden" name="condition" value={filters.condition} />}
-        {typeof filters.minPrice === "number" && <input type="hidden" name="minPrice" value={filters.minPrice} />}
-        {typeof filters.maxPrice === "number" && <input type="hidden" name="maxPrice" value={filters.maxPrice} />}
-        {filters.sort && filters.sort !== "featured" && <input type="hidden" name="sort" value={filters.sort} />}
-        <button type="submit" className="button bg-[#315b45] text-white">Search</button>
-      </form>
-
-      <details className="catalogue-filter-panel mb-8">
-        <summary>
-          <span>
-            <strong>Filter catalogue</strong>
-            <small>Optional filters to narrow the listings shown below</small>
-          </span>
-          <span className="catalogue-filter-toggle" aria-hidden="true">＋</span>
-        </summary>
-        <form action="/products" method="get" className="catalogue-filter-form" aria-label="Filter catalogue listings">
-          {filters.q && <input type="hidden" name="q" value={filters.q} />}
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            Category filter
-            <select name="category" defaultValue={filters.category ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
-              <option value="">All categories</option>
-              {demoCategories.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
-            </select>
-            <small className="catalogue-field-help">Browse category cards to explore; use this to narrow catalogue results.</small>
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            Shop
-            <select name="shop" defaultValue={filters.shop ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
-              <option value="">All demo shops</option>
-              {demoShops.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            Brand
-            <select name="brand" defaultValue={filters.brand ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
-              <option value="">All demo brands</option>
-              {demoBrands.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            Availability
-            <select name="stock" defaultValue={filters.stock ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
-              <option value="">Any stock status</option>
-              <option value="in-stock">In stock</option>
-              <option value="out-of-stock">Out of stock</option>
-              <option value="low-stock">Low stock (1–5)</option>
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            Condition
-            <select name="condition" defaultValue={filters.condition ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
-              <option value="">Any condition</option>
-              <option value="new">New</option>
-              <option value="refurbished">Refurbished (demo)</option>
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            Minimum price (₹)
-            <input name="minPrice" type="number" min="0" max="10000000" step="1" defaultValue={filters.minPrice} className="rounded-md border border-gray-300 px-3 py-2 font-normal" />
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium">
-            Maximum price (₹)
-            <input name="maxPrice" type="number" min="0" max="10000000" step="1" defaultValue={filters.maxPrice} className="rounded-md border border-gray-300 px-3 py-2 font-normal" />
-          </label>
-          <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
-            Sort results
-            <select name="sort" defaultValue={filters.sort ?? "featured"} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
-              <option value="featured">Default demo order</option>
-              <option value="price-low">Price: low to high</option>
-              <option value="price-high">Price: high to low</option>
-              <option value="name">Name: A to Z</option>
-              <option value="newest">Newest demo records</option>
-            </select>
-          </label>
-          <div className="catalogue-filter-actions sm:col-span-2 lg:col-span-2">
-            <button type="submit" className="button bg-[#315b45] text-white">Apply filters</button>
-            <Link href="/products" className="text-sm font-medium underline underline-offset-4">Clear filters</Link>
-          </div>
+          {filters.category && <input type="hidden" name="category" value={filters.category} />}
+          {filters.shop && <input type="hidden" name="shop" value={filters.shop} />}
+          {filters.brand && <input type="hidden" name="brand" value={filters.brand} />}
+          {filters.stock && <input type="hidden" name="stock" value={filters.stock} />}
+          {filters.condition && <input type="hidden" name="condition" value={filters.condition} />}
+          {typeof filters.minPrice === "number" && <input type="hidden" name="minPrice" value={filters.minPrice} />}
+          {typeof filters.maxPrice === "number" && <input type="hidden" name="maxPrice" value={filters.maxPrice} />}
+          {filters.sort && filters.sort !== "featured" && <input type="hidden" name="sort" value={filters.sort} />}
+          <button type="submit" className="catalogue-search-submit" aria-label="Search listings" title="Search listings">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.8" cy="10.8" r="6.6" />
+              <path d="m16 16 4.2 4.2" />
+            </svg>
+          </button>
         </form>
-      </details>
+
+        <details className="catalogue-filter-panel">
+          <summary aria-label="Show catalogue filters" title="Filters">
+            <span className="sr-only">Show catalogue filters</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3.5 5h17l-6.7 7.5v5l-3.6 1.8v-6.8z" />
+            </svg>
+          </summary>
+          <form action="/products" method="get" className="catalogue-filter-form" aria-label="Filter catalogue listings">
+            {filters.q && <input type="hidden" name="q" value={filters.q} />}
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Category filter
+              <select name="category" defaultValue={filters.category ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+                <option value="">All categories</option>
+                {demoCategories.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+              </select>
+              <small className="catalogue-field-help">Use this to narrow catalogue results.</small>
+            </label>
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Shop
+              <select name="shop" defaultValue={filters.shop ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+                <option value="">All demo shops</option>
+                {demoShops.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Brand
+              <select name="brand" defaultValue={filters.brand ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+                <option value="">All demo brands</option>
+                {demoBrands.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Availability
+              <select name="stock" defaultValue={filters.stock ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+                <option value="">Any stock status</option>
+                <option value="in-stock">In stock</option>
+                <option value="out-of-stock">Out of stock</option>
+                <option value="low-stock">Low stock (1–5)</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Condition
+              <select name="condition" defaultValue={filters.condition ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+                <option value="">Any condition</option>
+                <option value="new">New</option>
+                <option value="refurbished">Refurbished (demo)</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Minimum price (₹)
+              <input name="minPrice" type="number" min="0" max="10000000" step="1" defaultValue={filters.minPrice} className="rounded-md border border-gray-300 px-3 py-2 font-normal" />
+            </label>
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Maximum price (₹)
+              <input name="maxPrice" type="number" min="0" max="10000000" step="1" defaultValue={filters.maxPrice} className="rounded-md border border-gray-300 px-3 py-2 font-normal" />
+            </label>
+            <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
+              Sort results
+              <select name="sort" defaultValue={filters.sort ?? "featured"} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+                <option value="featured">Default demo order</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="name">Name: A to Z</option>
+                <option value="newest">Newest demo records</option>
+              </select>
+            </label>
+            <div className="catalogue-filter-actions sm:col-span-2 lg:col-span-2">
+              <button type="submit" className="button bg-[#315b45] text-white">Apply filters</button>
+              <Link href="/products" className="text-sm font-medium underline underline-offset-4">Clear filters</Link>
+            </div>
+          </form>
+        </details>
+      </div>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600" aria-live="polite">
         <p>Showing {firstResult.toLocaleString("en-IN")}–{lastResult.toLocaleString("en-IN")} of {results.length.toLocaleString("en-IN")} published demo listings</p>
