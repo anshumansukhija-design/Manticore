@@ -134,3 +134,7 @@ Every Admin module action must map to a real typed contract with server-side per
 - Product safety/recall endpoints scope by market/product/variant/lot, validate evidence, create affected-order notification jobs and audit acknowledgements.
 - Marketplace disclosure endpoints return effective localized policy/disclosure versions; checkout and listing render required market disclosures server-authoritatively.
 - Chargeback endpoints enforce provider deadlines, evidence access, submission idempotency and outcome-to-ledger linkage; seller statutory report endpoints are role/market scoped and audited.
+
+
+## Section 48 API implications (requirements only)
+Future contracts must define actor, authorization and idempotency for export/remittance evidence, lane eligibility, seller hold/release and vacation pause, staged bulk import/preview/commit/report, cart merge, price/stock conflict and reconfirmation, promotion quote/partial refund allocation, alert opt-out, package tracking/partial delivery, address correction/RTO/claims/inspection, scoped support/export, abuse quotas/circuit-breaker response and migration/recovery. Never accept client-authoritative price, tax, payout, inventory, carrier or compliance status. No endpoint paths are authorized by this update.
