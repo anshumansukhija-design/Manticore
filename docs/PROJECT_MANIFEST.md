@@ -1479,3 +1479,20 @@ Purpose: establish canonical brand identity independently from products, sellers
 - Model tests cover Brand required fields/slug/status/category references/index, optional Product.brandId and strict rejection of seller/verification claims.
 - Exact code commit `4ffa39cf7b5ed68ea42328dcf71fc393a6a458b4` passed GitHub Actions run [46324566201](https://github.com/anshumansukhija-design/Manticore/actions/runs/46324566201): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - No brand verification/official status, alias/import workflow, migration/index deployment, seed, admin/public route, API, seller portal or storefront page was added. Brand status alone does not prove authenticity. Future product service must validate brand approval and category association. No local DB/browser acceptance is claimed.
+
+
+## CATEGORY-ATTRIBUTE-SET-1 — versioned category attribute schema (owner continuation 2026-11-30)
+
+Purpose: model typed, category-specific product attributes as versioned configuration. This batch defines schema only; it does not store product attribute values or alter the current synthetic catalogue.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/category-attributes.ts` | Add strict, timestamped CategoryAttributeSet model with embedded attribute definitions | Required Category reference and positive integer version; typed attribute key/label; `text | number | boolean | enum` type; required/searchable/filterable flags; optional numeric unit; enum values validated; unique attribute keys; draft-first status; unique `(categoryId, version)` index declaration |
+| `src/lib/server/models/category.test.ts` | Extend existing category model test file (already registered in `npm run test:models`) | valid set/version, required fields, type/enum/unit rules, duplicate keys/values, status default and index declaration; no product-value or seller data |
+
+### Domain and safety boundaries
+- Attribute sets define category schema only. They do not contain product attribute values, seller listing values, inventory, price, media, search execution or UI forms.
+- Approved versions must be treated as immutable by future authorized service; version creation, activation, rollback and category assignment are service-level workflows not implemented here.
+- No product/listing schema change, service/API, admin route, migration/index deployment, seed, public catalogue or category activation is approved. No local DB/browser acceptance is claimed.
+- Acceptance requires exact-path diff review, model tests, lint, MongoDB integration, type-check and production build in GitHub Actions.
