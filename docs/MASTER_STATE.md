@@ -64,3 +64,7 @@ Earlier CI runs passed for their specific commits: DEMO-1 46250986602, UX-1 4625
 - Preserve local Codespaces changes; no destructive reset.
 - Never mark CI/browser/security tests passed without observed evidence.
 - Owner approval required for credentials, paid services, live money, legal/tax, provider activation, market launch and irreversible/high-risk actions.
+
+
+## Owner scope update — Section 47 (2026-11-29)
+Section 47 added to WEBSITE_REQUIREMENTS_AND_PROCESS.md. It expands international customs/landed cost and reverse logistics; regional payment/address/tax-ID compliance; finance period lock/reconciliation; IP/brand/recall; scoped support access/WAF/abuse; seller multi-location/carrier/tax/staff; customer documents/returns/preferences/notifications; conditional fleet dispatch/POD/RTO/tracking; Phase 1 vs gated Phase 2; and a pre-code owner decision checklist. Requirements only; no implementation or production readiness claim. Main remains a synthetic demo.
