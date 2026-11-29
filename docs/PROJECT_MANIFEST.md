@@ -1005,3 +1005,13 @@ Batch limit: one code file. Do not infer or assign real brand identities from se
 | `docs/BATCH_LOG.md` | Record design rationale and self-review | category-first and demo-data behavior documented | approved |
 
 Batch limit: two code files. No logos or real-world brand artwork are invented; brand marks use initials derived from synthetic fixture names.
+
+
+## MOBILE-DRAWER-UX-1 — remove redundant Browse catalogue item (owner request 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/navigation/registry.ts` | Remove the mobile-drawer-only “Browse catalogue” link | Mobile drawer contains no “Browse catalogue” item; buyers can still browse/search products through header search, Categories and product cards; do not remove the actual `/products` route or catalogue filters | approved |
+| `docs/PROJECT_MANIFEST.md` | Record exact one-file navigation correction | exact path and scope documented | approved |
+| `docs/MASTER_STATE.md` | Record drawer correction | status truthful | approved |
+| `docs/BATCH_LOG.md` | Log redundant mobile link removal | no claim of browser/CI verification without evidence | approved |
