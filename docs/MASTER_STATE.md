@@ -324,3 +324,8 @@ GitHub Actions run `46296288773` for commit `014ee1da39d8766197a1841f87b5122f6b5
 - Existing local category read remains opt-in, restricted to loopback MongoDB and exact /manticore; the category page-data helper retains synthetic fallback. No database credentials or private shop/category fields are sent to the client.
 - Additional commits: layout d79998d87456da358316a9a7ae6332576797450c; header taxonomy/logo 51e73f4f314f80c57e4dd12a1dfde90c178b8d48; footer logo 885171da98af5c339dd8b3bfd2183b502ed6dc82.
 - Latest application code head is 885171da98af5c339dd8b3bfd2183b502ed6dc82. NAV-2 CI still has no observed run/check result in the GitHub status response. Owner-side browser verification remains pending.
+
+
+## NAV-2 category-chip route correction (2026-11-30)
+
+Self-review found that category-family chips should drill into the category browser rather than bypass child navigation by linking directly to catalogue results. Updated the header chips to use /categories?category={slug}; leaf categories then expose product types and the explicit category-listings link. Code commit e4785c174c13019f0d82f80a4043237947be8b7e. CI and owner browser checks remain pending.
