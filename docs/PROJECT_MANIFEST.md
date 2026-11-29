@@ -364,3 +364,19 @@ Batch limit: documentation files are updated sequentially in small commits; each
 | `docs/BATCH_LOG.md` | Recorded exact commit sequence and self-audit | complete |
 
 Self-review: exact approved paths were updated only. No application path, package/dependency, provider, schema, migration or live-market activation was authorized. Final-head CI must be checked after this manifest commit.
+
+
+## DB-3A — minimal category persistence model (2026-11-29)
+
+This batch authorizes only a server-side category schema and isolated schema-validation tests. It does not implement recursive category services, cycle detection beyond direct self-parent validation, category APIs/pages, public database reads, migrations, attribute inheritance, market/locale rules or taxonomy administration. Categories default inactive so this foundation cannot publish records by accident.
+
+| Exact path | Purpose | Dependencies | Acceptance | Status |
+|---|---|---|---|---|
+| `src/lib/server/models/category.ts` | Define the initial Mongoose Category model with name, globally unique slug, optional parent reference, description, non-negative display order and inactive-by-default status | Existing Mongoose/server-only foundation; no new dependency | Strict server-only schema; required/format/range validation; parent reference; index declarations; no client import | approved |
+| `src/lib/server/models/category.test.ts` | Unit-test schema validation without connecting to MongoDB | Node test runner, tsx, Mongoose already installed | Valid category passes; missing name, malformed slug, negative order and direct self-parent fail; no network/database needed | approved |
+| `package.json` | Add a dedicated schema-test script without changing the existing DB runtime test | Existing Node 24/tsx scripts | `npm run test:models` runs category tests without requiring `.env` or MongoDB | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Map CAT-01/CAT-02 to this limited schema foundation and explicitly mark remaining recursive/service capabilities unimplemented | CAT-01/CAT-02 registry | No full CAT requirement marked complete; exact paths and pending deeper tests recorded | approved |
+| `docs/MASTER_STATE.md` | Record the approved category-model scope and limitations | Current main and manifest | No production taxonomy or public category data claimed | approved |
+| `docs/BATCH_LOG.md` | Record implementation, self-review and observed checks for DB-3A | Actual code/test/CI evidence | Only verified results recorded | approved |
+
+Acceptance is limited to model-level validation and static checks. CAT-01 cycle/resource safeguards and CAT-02 recursive attributes, eligibility, seller forms, filters, SEO and sitemap remain blocked for later service/API batches with their own exact-path approval and acceptance tests.
