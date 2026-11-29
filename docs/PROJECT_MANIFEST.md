@@ -244,3 +244,16 @@ Section 48.17 is requirements/process guidance only. It does not authorize appli
 
 ## Section 49 operational hardening — documentation-only (2026-11-29)
 Canonical source: docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md §49.1–49.7. Supporting controls synchronized in MASTER_STATE, BATCH_LOG, QA_CHECKLIST, SECURITY_CHECKLIST, ARCHITECTURE_DECISIONS, DEPENDENCY_MAP, RELEASE_CHECKLIST and REQUIREMENTS_TRACEABILITY. No application source, schema, dependency, provider, credential, live-money or market-activation paths are approved or changed. Requirements remain target/market-gated until exact paths, decisions and acceptance evidence are approved.
+
+
+## Superseding current-main and requirements audit snapshot — 2026-11-29
+
+This is the latest reconciliation record and supersedes earlier statements in this manifest that describe the category browser as absent/open or the canonical requirements as ending at an earlier section. Older entries are retained as historical audit records.
+
+- Current application baseline: synthetic storefront demo only. Existing routes and fixture-backed behavior are documented in `docs/MASTER_STATE.md`; production marketplace domains remain not implemented.
+- The category-browser route and responsive styles are present on `main` following focused merge commit `464b365e87e4869ab3fb7aac8b87fa3064b19ec5`; CI run `46261452354` passed install, lint, typecheck and build. Browser/visual acceptance remains pending.
+- Canonical owner requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66. Current-domain closure audit Section 66 is requirements/governance only; it does not approve application paths.
+- Traceability ledger now covers Sections 50–66 and records those capabilities as specified/not implemented unless later code/test evidence exists.
+- No new application-code paths, database migrations, dependencies, providers, credentials, live-money actions or market activation are approved by the latest requirements/traceability updates.
+- Before the next code batch, reconcile the exact next 1–3 manifest-approved paths, dependencies, acceptance tests, rollback and current branch/CI; update statuses only from observed repository/test evidence.
+
