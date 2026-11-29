@@ -766,3 +766,35 @@ Before activating each related production capability, record owner-approved deci
 
 Each record includes owner, rationale, market/provider scope, effective date, config key, migration impact, tests, monitoring and rollback/disable path. Unresolved financial/legal/provider decisions block live activation, but need not block safe demo UI or non-purchasing catalogue work.
 
+
+
+
+## 42. Baseline transition actor matrix
+
+The following is the default permission model to implement and test. Provider/market-specific exceptions must be documented in a decision record; clients never write lifecycle status directly.
+
+| Transition | Permitted initiator | Required checks / side effects |
+|---|---|---|
+| draft/cart → awaiting_payment | Customer checkout / system | Revalidate listing, market, price, quantity, address and totals; create immutable checkout/order snapshot |
+| awaiting_payment → confirmed | Payment service after verified capture, or approved configured payment method flow | Payment evidence, stock reservation/allocation, idempotency; send confirmation |
+| awaiting_payment → cancelled/expired | Customer before payment, or expiry worker | No captured payment; release hold; record reason |
+| confirmed → processing | Seller authorized staff or configured auto-accept service | Seller ownership, fulfillment capacity/policy, payment/stock validity |
+| confirmed/processing → cancellation_requested | Customer or support acting for customer | Check line-level cancellation eligibility; this is a request, not terminal cancellation |
+| cancellation_requested → cancelled | Seller within policy, or authorized support/system policy | Confirm no disallowed dispatch; void/refund payment as required; release unconsumed stock; ledger/audit |
+| processing → partially_fulfilled/fulfilled | Seller fulfillment staff or verified fulfillment integration | Valid quantities, shipment/tracking evidence where required; consume reservation/stock |
+| partially_fulfilled → fulfilled | Seller/fulfillment integration | All remaining eligible lines shipped/handed over |
+| fulfilled → delivered | Carrier integration, customer confirmation, or support reconciliation | Verify shipment/line reference; preserve delivery evidence/source |
+| delivered → completed | System after configured completion/return rule, or customer confirmation if policy permits | No unresolved return/dispute/payment exception |
+| eligible state → exception/on_hold | System risk/reconciliation rules or authorized operations | Reason code, owner/queue, audit; block unsafe next actions |
+| exception → eligible state/closed | Authorized operations/finance/support role per reason | Evidence/reconciliation, no invariant bypass, audit |
+| delivered/completed → return_requested | Customer within policy, or support acting for customer | Eligible lines/quantities, window, reason and evidence |
+| return_requested → approved/rejected | Seller/support/returns role under policy | Eligibility, reason, seller/market rules; rejection reason and appeal where applicable |
+| approved → return_in_transit → received/inspected | Customer/carrier/seller warehouse or verified integration | RMA/label, quantity and condition evidence |
+| inspected → refund_pending → refunded | Refund service/finance approval according to limits | Original payment/refund idempotency, line/component calculation, provider confirmation and ledger |
+| payout eligible → scheduled/processing → paid | Finance automation or authorized finance role | KYC/hold checks, available balance, provider idempotency, reconciliation |
+| payout processing → failed/held/reversed | Provider event or finance/risk system | Keep payable/hold reason; reconcile before retry or reversal |
+
+Payment state is authoritative from verified provider evidence and reconciliation. A seller cannot mark a payment paid, a customer cannot mark an order shipped/delivered, and an admin cannot directly edit balances. Admin intervention must use a supported action with reason, permission, audit and compensating ledger/event entries.
+
+Partial order cancellation, fulfillment, return and refund operate on order lines/fulfillment groups. Aggregate order state is derived from those records; do not force an entire multi-seller order into a single terminal status while other lines remain active.
+
