@@ -2053,3 +2053,94 @@ Test admin vs seller roles, seller-to-seller isolation, direct API authorization
 
 This section is a requirements addition only. It does not claim production Admin/Seller dashboards, user/seller management, authorization, data models or analytics are implemented.
 
+## 58. Advanced Dashboard Design, Intelligence and Operational Resilience
+
+This section extends Section 57 with additional design and workflow capabilities. These are target requirements, not a claim that dashboard intelligence, analytics or live operational data currently exist.
+
+### 58.1 Dashboard information architecture and visual system
+- Use a clear hierarchy: global context/utility bar, page title and primary action, critical alerts/action queue, high-value KPI summary, trends/analysis, then detailed operational tables and activity.
+- Avoid a wall of equally prominent cards. Use progressive disclosure, sensible grouping, consistent spacing, typography, alignment, icon semantics and restrained status colors. Color must never be the only way to communicate status.
+- Define reusable dashboard design tokens and component patterns for KPI cards, trend indicators, status chips, charts, tables, filters, empty states, alerts, confirmation dialogs and action menus.
+- Provide compact/comfortable density, collapsible navigation, breadcrumbs, page-level help and a clear active workspace. Keep critical navigation discoverable when the sidebar is collapsed.
+- Use consistent status vocabulary and color semantics across admin and seller areas; include text labels and accessible contrast.
+- Make cards configurable by widget library, size, position and visibility. Prevent invalid layouts and preserve a usable default. Store preferences per user/role and migrate safely when widgets change.
+- Support a saved dashboard layout per role and optional personal layouts; administrators may publish role-default layouts without overwriting users' private preferences.
+- Provide a focused full-screen or expanded view for complex charts/tables, with a way back to the dashboard and preserved filters.
+
+### 58.2 Universal dashboard filter and comparison bar
+- Support applicable shared filters: date range/preset, comparison period, market/country, currency/display basis, locale, category, shop/seller, order channel and status.
+- Filter availability is permission-aware and feature-aware. Seller filters are limited to their own authorized shops; seller must never select another seller as a scope.
+- Show active filters as removable chips, offer clear/reset, preserve filters when drilling into a list and provide shareable saved views only through safe authorized references.
+- Date presets include today, yesterday, last 7/30/90 days, month-to-date, previous month and custom range where supported. Define timezone and inclusive/exclusive boundaries.
+- Comparison indicators must use equivalent periods and compatible data; explain whether change is absolute or percentage and handle zero/negative baselines without misleading percentages.
+- Distinguish current-period partial data from completed periods. Do not compare partial today with a full prior day without a clear label.
+- Filter changes update all dependent widgets consistently. Display when a widget does not support a selected filter rather than silently ignoring it.
+
+### 58.3 Action Center and task workflow
+- Add a prioritized Action Center for work requiring attention, such as seller verification, product moderation, low stock, late orders, refund/dispute deadlines, failed payouts, integration failures and security review.
+- Each action has a unique case/task ID, type, priority, source entity, created/updated time, due date/SLA if defined, assigned owner/team, state, reason and authorized next action.
+- Support assign/reassign, acknowledge, snooze where policy permits, resolve, reopen and escalation with audit. Resolve tasks automatically only when the authoritative event confirms completion.
+- Group duplicate alerts by root cause and provide linked affected records/counts. Do not discard distinct cases merely because they share a message.
+- Provide queue filters, bulk triage with preview, saved work queues and workload distribution where supported.
+- SLA timers must use defined business calendars, timezone, pause conditions and escalation rules. Do not invent an SLA where the business has not configured one.
+
+### 58.4 Smart insights, anomaly detection and forecasts
+- Provide optional rule-based insights for unusual changes: sudden order/payment failures, refund spikes, suspicious listing growth, stock-out risk, late fulfillment, seller inactivity, search no-result increase, indexing lag, email/SMS bounce spikes and payout/reconciliation mismatches.
+- Insights must identify metric, observed value, comparison baseline, time window, threshold/method, confidence/limitations and affected scope. Link to evidence and a safe investigation workflow.
+- Start with explainable deterministic rules; advanced statistical/AI detection requires an approved architecture, data quality, evaluation, privacy and cost controls.
+- Forecasts (sales, demand, inventory, payout/cash planning) must be clearly marked estimates, disclose horizon/assumptions and uncertainty, and never become authoritative financial or inventory records.
+- AI-generated dashboard summaries must cite the underlying authorized metrics/records, distinguish observation from inference, avoid unsupported causal claims and provide a way to inspect source data.
+- No automatic high-impact action based solely on an AI insight. Admin/seller must review and confirm; sensitive actions follow existing approval controls.
+- Provide mute/feedback controls and monitor false positives, drift and usefulness. Do not expose one seller's patterns or customer-level information to another seller.
+
+### 58.5 KPI details, drill-down and data lineage
+- Every KPI opens a definition/detail view with calculation, source systems, inclusion/exclusion, applied filters, data freshness, currency/FX basis and relevant records or aggregate breakdown.
+- Drill-down must preserve dashboard filters and apply the same authorization rules as the destination page/API.
+- Provide metric lineage/versioning: metric definition version, aggregation job/version, source event window and last successful refresh. If values are recalculated, indicate refresh and reconcile differences.
+- Support downloadable detail only where allowed, with field-level permission, export reason where sensitive, audit, rate limits and expiring links.
+- Charts support meaningful time granularity, accessible tooltips, legends, no-data states, outlier handling and data-table view. Do not smooth or omit material values without disclosure.
+- Keep historical snapshots/reports reproducible where business or financial reporting requires it; dashboard aggregates must reconcile with source ledgers and operational records.
+
+### 58.6 Notification and alert center
+- Central notification center with unread/read, severity, category, timestamp, source entity, concise message and authorized deep link.
+- Separate actionable operational alerts from informational announcements and marketing. Respect user notification preferences except legally/security-critical notices.
+- Support in-app and approved email/SMS/push channels only when configured, consented and supported by notification rules.
+- Deduplicate by event/case key, batch repetitive notices, support mark-read/mark-all-read and controlled retention.
+- Never include full personal, financial or secret information in notification text; verify permission again when opening a deep link.
+- Admin may configure alert thresholds, routing, escalation and quiet hours for non-critical alerts with audit. Critical security and compliance alerts follow policy overrides.
+
+### 58.7 Admin governance and operational controls from dashboard
+- Admin dashboard may surface system-wide maintenance mode/status, feature/provider health, queue controls, scheduled jobs, failed webhook/job review, backup/restore health and security posture only when the corresponding infrastructure provides verified signals.
+- Provide controlled feature flags/market rollout status, release health and rollback links where supported; dashboards must not allow arbitrary code/config execution.
+- Critical controls (market disable, payment provider stop, payout hold, seller-wide restriction, emergency ad stop) require explicit scope preview, reason, confirmation, role permission and step-up/dual approval according to risk.
+- Distinguish platform-wide incident, market-specific issue, provider outage and individual seller/customer case.
+- Keep incident timeline, owner, severity, status, affected services/markets, updates and post-incident reference; avoid exposing internal sensitive incident details to sellers/customers.
+- Do not display “healthy” merely because a status endpoint responds; define meaningful health checks and freshness.
+
+### 58.8 Seller business coach and operational recommendations
+- Seller dashboard may provide grounded recommendations such as complete required listing attributes, improve valid product media/SEO, replenish stock based on actual sales/lead time, respond to pending orders/messages, review rejected listings or check payout documentation.
+- Recommendations must be based on seller's own authorized data and explain the evidence, expected action and uncertainty. Avoid guarantees of sales/ranking or fabricated demand.
+- Product performance comparisons use appropriate category/market cohorts only when privacy-safe, sufficiently aggregated and approved; never reveal competitor confidential data.
+- Provide seller goals/targets only when seller/admin explicitly sets them; distinguish target from actual performance.
+- Allow seller to dismiss, mark done or provide feedback; dismissal must not bypass mandatory compliance tasks.
+- Recommendations must not promote prohibited products, deceptive SEO, policy evasion or paid placements as a condition of organic visibility.
+
+### 58.9 Dashboard reliability, performance and security
+- Establish performance budgets for initial dashboard shell, first useful data, widget refresh and interactive filtering; use lazy loading for noncritical widgets and avoid layout shifts.
+- Widget failures are isolated: one failed chart must not take down the dashboard. Provide retry, last successful data with clear stale label, and per-widget diagnostics appropriate to the role.
+- Use caching only with correct user/tenant/market keys, permission-aware invalidation and no private data leakage. Sensitive data must not be cached in shared/public caches.
+- Refresh strategies must be documented (event-driven, polling interval or manual refresh), rate-limited and respectful of provider/API quotas. Show refresh time and prevent duplicate concurrent requests.
+- Protect dashboard APIs against injection, broken object-level authorization, over-fetching, mass assignment, scraping, export abuse and denial-of-service. Validate filters and enforce server-side limits.
+- Audit privileged actions and sensitive exports; redact logs and telemetry. Avoid recording full query strings, personal data or credentials.
+- Provide resilience tests for partial outage, delayed events, duplicate events, stale cache, failed aggregation, permission revocation and recovery/reconciliation.
+
+### 58.10 Dashboard acceptance checklist
+- Validate consistent filter propagation, saved views/layouts, widget permissions and accessible chart/table alternatives.
+- Verify KPI drill-down matches its metric definition and reconciles with authoritative source data.
+- Verify Action Center ownership, SLA, escalation, deduplication and case closure.
+- Test anomaly/forecast labels, uncertainty, source evidence and non-automatic high-impact actions.
+- Test admin critical controls with approval, scope preview and audit; test seller recommendations for grounding and tenant isolation.
+- Test keyboard/screen-reader/mobile/RTL, large datasets, slow networks, widget failures, stale data, refresh limits and safe exports.
+- Ensure all sample/demo data is visibly marked and never mixed with production metrics.
+- These are requirements only; implementation and production readiness must be verified separately.
+
