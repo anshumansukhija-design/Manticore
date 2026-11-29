@@ -470,3 +470,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - The existing brand directory already presents brands for the selected category; brand cards preserve both category and brand in the catalogue URL. Product results/detail routes remain existing functionality.
 - Code commits: homepage `c2d54294ca2651f1b36f8c6d592433cd806d5c6b`; styles `a26d3c9bf8198cdad973935888e225bb2b58b62f`.
 - Self-review confirmed the homepage section exists, category links route to the brand directory, brand cards carry category+brand query values, and catalogue reads those filters. CI and live browser visual verification not yet confirmed.
+
+
+## HOME-BRAND-FLOW-2 — two-stage brand catalogues (2026-11-30)
+- Corrected the owner interpretation: this is a dedicated browsing journey, not a homepage-only category list and not a redirect to the general product catalogue.
+- Homepage Browse by brands now shows compact category shortcuts (counts from published demo listings) and “Browse all brands”; removed the redundant separate homepage category-shortcut section.
+- Page 1: /brands → select category → brand cards from listings in that category. Search remains category-scoped.
+- Page 2: /brands/[slug] → dedicated catalogue for that brand. Brand products are filtered by brand, optionally category, with search, sort and pagination; product cards open their product details. The general /products catalogue is unchanged and still available.
+- Brand card links preserve the selected category in the URL. Invalid brand slugs return not-found; brand product results cannot include other brand slugs.
+- Latest code commit: bbea5b02740245d96b522486eced73a6b6f15bfc. Static self-review completed; CI, actual Codespace browser/responsive and owner visual checks are pending.
