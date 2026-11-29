@@ -185,3 +185,7 @@ PR #2 merged to main at 464b365e87e4869ab3fb7aac8b87fa3064b19ec5. Main now conta
 
 ## Current main superseding snapshot — after PR #2 merge
 Main now contains the category-browser demo route and header navigation; footer links to unavailable seller/help/contact/shipping/privacy/terms routes were removed; CI uses npm ci with cache. PR #2 merge commit 464b365e87e4869ab3fb7aac8b87fa3064b19ec5. CI run 46261452354 passed install, lint, typecheck and build for the final focused head. The prior audit paragraphs above describe the pre-merge snapshot and are historical. Browser/visual testing is still pending. No production domain feature or security gate is marked complete.
+
+
+## Section 47 traceability — 2026-11-29
+Section 47 requirements in WEBSITE_REQUIREMENTS_AND_PROCESS.md are requirements-only; map each to exact manifest path/API/data contract/test before coding. ID families to allocate: INT-CUSTOMS (HS/origin/Incoterm/DDP vs recipient-paid charges/customs docs/return lane), FIN-CLOSE (period lock, settlement batches, exception queue), SEC-IP (rights claims/brand authorization/recall), SEC-SUPPORT (masked/scoped time-limited support session), SEC-ABUSE (WAF/rate/bot/AI cost), SELL-LOC (warehouse allocation/stock ledger/carrier label-manifest/RTO/tax documents/staff roles), COM-DOC (invoice/warranty/tracking/address/return/dispute/notifications), DEL-OPS (conditional fleet/zone/POD/event ingestion/RTO/ETA), PHASE (pilot/gated target), DEC (owner decision register). Status: specified; not implemented unless evidenced separately.
