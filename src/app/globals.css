@@ -27,6 +27,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .main-nav { display: flex; align-items: center; gap: 34px; margin-left: auto; }
 .main-nav a { color: #565b53; font-size: 13px; transition: color .2s; }
 .main-nav a:hover, .footer-column a:hover { color: var(--green); }
+.nav-catalogue-mobile, .nav-sell-mobile { display: none; }
+.main-nav a:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .header-actions { display: flex; align-items: center; gap: 16px; }
 .header-sell { font-size: 12px; font-weight: 600; color: var(--green); white-space: nowrap; }
 .icon-button { position: relative; display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 50%; font-size: 18px; }
@@ -109,6 +111,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .header-sell { display: none; }.account-button { display: none; }.header-actions { gap: 10px; }.menu-toggle { display: block; }
   .main-nav { position: absolute; top: 68px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 16px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
   .main-nav.nav-open { display: flex; }.main-nav a { padding: 14px 8px; border-bottom: 1px solid #eeece5; }
+  .nav-catalogue-mobile, .nav-sell-mobile { display: block; }
+  .nav-sell-mobile { color: var(--green) !important; font-weight: 600; }
   .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-block: 48px 38px; }.hero-copy h1 { font-size: clamp(48px, 13vw, 65px); letter-spacing: -2.5px; }.hero-copy > p { font-size: 14px; }.hero-search { gap: 8px; padding-left: 12px; }.hero-search button { gap: 8px; padding-inline: 12px; }.hero-search input { font-size: 11px; }
   .hero-art { justify-self: center; height: 310px; max-width: 440px; }.art-sun { width: 185px; height: 185px; top: 42px; }.art-vase { left: 18%; transform: scale(.82); transform-origin: bottom left; }.art-bag { left: 41%; transform: scale(.82) rotate(-3deg); transform-origin: bottom left; }.art-lamp { right: 6%; transform: scale(.82); transform-origin: bottom right; }.art-plant { right: 3%; transform: scale(.82); transform-origin: bottom right; }
   .section { padding-block: 58px; }.section-heading { align-items: flex-start; flex-direction: column; gap: 17px; margin-bottom: 24px; }.section-heading h2 { font-size: 34px; }.section-description { font-size: 12px; }.text-link { margin: 0; }
