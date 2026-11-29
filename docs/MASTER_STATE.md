@@ -366,3 +366,7 @@ Self-review found that category-family chips should drill into the category brow
 - Category selection and breadcrumb/back links omit pagination so a new selection starts at page 1. Out-of-range/invalid page values are normalized through a redirect.
 - Traversal remains iterative and taxonomy depth remains uncapped; this is sibling-list pagination, not a depth limit.
 - Code commit 6bad62ecc95d5ab242a044cace2b2172351947c4. CI pending; browser/keyboard review remains owner-side.
+
+
+### Shop profile accessibility CI result
+The 44px touch-target refinement passed CI run 46299607305 on commit 96618bbd2e8745a2e67f3fb687f86a33e91f31ae (install, lint, model tests, MongoDB integration, typecheck and build). Owner-side visual/keyboard/screen-reader acceptance is still pending.
