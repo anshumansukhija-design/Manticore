@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { demoBrands, demoShops, featuredProducts } from "@/lib/sample-products";
+import { demoBrands, demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
 import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export default async function HomePage() {
   const categoryData = await getCategoryPageData();
   const visibleCategories = categoryData.tree.slice(0, 10);
-  const visibleProducts = featuredProducts.slice(0, 8);
+  const visibleProducts = demoCategories
+    .map((category) => publishedDemoListings.find((listing) => listing.categorySlug === category.slug && listing.stock > 0))
+    .filter((listing): listing is (typeof publishedDemoListings)[number] => Boolean(listing))
+    .slice(0, 12);
   const visibleShops = demoShops.slice(0, 4);
   const visibleBrands = demoBrands.slice(0, 12);
 
