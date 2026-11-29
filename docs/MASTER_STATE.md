@@ -28,7 +28,14 @@ The following have been created on GitHub under docs/:
 - QA_CHECKLIST.md
 - RELEASE_CHECKLIST.md
 
-The user-provided detailed build roadmap remains attached in this conversation; docs/BUILD_ROADMAP_AND_PROMPTS.md is planned but not yet copied into the repository.
+The user-provided detailed build roadmap has now been copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
+
+## Self-review findings
+- The prior manifest contained wildcard/folder-family placeholders; these are not exact file paths. The manifest has been corrected to require individually listed files.
+- The proposed homepage/header/footer route-group migration is unnecessary at this point; preserve existing paths unless an approved migration has clear value.
+- Existing homepage category counts are static demo numbers and must not be treated as real marketplace metrics. Sample products must be visibly identified as demo data.
+- Several navigation destinations are not implemented; /products was confirmed by the user's terminal to return 404. Build routes in small, approved batches rather than generating all future pages.
+- The prior batch log incorrectly grouped four documentation files under a single batch. It is being corrected.
 
 ## Current status
 - Stage 0 control docs: substantially initialized.
