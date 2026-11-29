@@ -107,3 +107,8 @@ These dependencies refine planning only; exact implementation paths remain manif
 - Wallet and international markets depend on core commerce, money integrity, legal/accounting/provider approval, localization, tax and market activation checklist.
 - Customer/seller experience depends on instrumented events, authoritative states, accessible shared UI and privacy/tenant isolation.
 - Restore/SLO/incident readiness and traceability evidence are prerequisites for production pilot, not post-launch optional chores.
+
+
+## Repository-wide acceptance traceability — 2026-11-29
+
+`docs/REQUIREMENTS_TRACEABILITY.md` is the acceptance evidence index for Sections 41–46. It does not replace this dependency map or the exact-path manifest. Admin routes/actions depend on domain services and server RBAC; seller workflows depend on identity/ownership; customer checkout depends on deterministic catalogue, stock reservations and immutable snapshots; AI search depends on deterministic search; wallet/ads/international activation remain behind accounting/legal/provider gates. Do not implement menu shells or route placeholders ahead of their dependencies.
