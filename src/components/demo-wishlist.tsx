@@ -90,22 +90,22 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
       <button
         type="button"
         disabled={!loaded}
+        aria-label={saved ? "Remove from demo wishlist" : "Save to demo wishlist"}
         aria-pressed={saved}
+        title={saved ? "Remove from wishlist" : "Save to wishlist"}
         onClick={toggle}
         className="wishlist-detail-action"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
         </svg>
-        <span>{saved ? "Saved to wishlist" : "Save to wishlist"}</span>
       </button>
-      <p className="wishlist-detail-status" aria-live="polite">
-        {loaded ? (storageNotice || (saved ? "Saved in this browser." : "Saved items stay in this browser.")) : "Checking your wishlist…"}
-      </p>
+      <span className="sr-only" aria-live="polite">
+        {loaded ? (storageNotice || (saved ? "Saved in this browser." : "Wishlist is stored only in this browser.")) : "Checking your wishlist…"}
+      </span>
     </div>
   );
 }
-
 export function DemoWishlistCardToggle({ product }: { product: DemoWishlistItem }) {
   const { items, setItems, loaded } = useBrowserWishlist(product.slug);
   const [notice, setNotice] = useState("");

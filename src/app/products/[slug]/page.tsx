@@ -47,8 +47,15 @@ export default async function DemoProductDetail({
         <section className="min-w-0">
           <p className="section-kicker">DEMO PRODUCT DETAIL</p>
           <h1 className="mt-3 font-serif text-4xl font-normal tracking-tight sm:text-5xl">{listing.name}</h1>
-          <p className="mt-6 text-3xl font-semibold">₹{listing.price.toLocaleString("en-IN")}</p>
-          <DemoWishlistToggle key={listing.slug} product={{ slug: listing.slug, name: listing.name, shop: listing.shop, art: listing.art, symbol: listing.symbol }} />
+          <div className="product-purchase-summary">
+            <div className="product-price-wishlist-row">
+              <p className="product-detail-price">₹{listing.price.toLocaleString("en-IN")}</p>
+              <DemoWishlistToggle key={listing.slug} product={{ slug: listing.slug, name: listing.name, shop: listing.shop, art: listing.art, symbol: listing.symbol }} />
+            </div>
+            <button type="button" className="product-add-to-cart" disabled aria-disabled="true">
+              Add to cart <span>Coming soon</span>
+            </button>
+          </div>
           <p className="mt-4 text-sm text-gray-600">
             Category: <Link className="underline underline-offset-4" href={"/products?category=" + listing.categorySlug}>{listing.category}</Link>
           </p>

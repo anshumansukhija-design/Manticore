@@ -1106,3 +1106,50 @@ a.registered-navigation-item:hover { color: var(--green); }
   .header-search button { width: 44px; min-width: 44px; height: 44px; min-height: 44px; border-radius: 8px; }
   .main-nav { top: 100%; }
 }
+
+
+/* PRODUCT-PRICE-WISHLIST-CART-PLACEMENT-1 */
+.wishlist-card-toggle { top: 7px; right: 7px; }
+.product-purchase-summary { margin-top: 18px; max-width: 430px; }
+.product-price-wishlist-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.product-detail-price { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 650; letter-spacing: -.025em; }
+.wishlist-detail-wrap { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; margin: 0; max-width: none; }
+.wishlist-detail-action {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #315b45;
+  cursor: pointer;
+  transition: color .18s ease, transform .18s ease, background .18s ease;
+}
+.wishlist-detail-action svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wishlist-detail-action:hover { background: #f3f5f0; color: #a22e45; transform: translateY(-1px); }
+.wishlist-detail-action[aria-pressed="true"] { color: #a22e45; }
+.wishlist-detail-action[aria-pressed="true"] svg { fill: currentColor; }
+.wishlist-detail-action:focus-visible { outline: 3px solid #315b45; outline-offset: 2px; }
+.wishlist-detail-action:disabled { cursor: wait; opacity: .6; transform: none; }
+.product-add-to-cart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border: 1px solid #d7dbd4;
+  border-radius: 8px;
+  background: #e8ebe6;
+  color: #6e756c;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: not-allowed;
+}
+.product-add-to-cart span { font-size: 11px; font-weight: 500; color: #7c8379; }
