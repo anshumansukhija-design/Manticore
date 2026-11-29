@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Category } from "../models/category";
+import { demoCategories } from "../../sample-products";
 import { getPublicCategoryTree } from "./category-service";
+import {
+  getCategoryPageData,
+  isLocalCategoryReadAllowed,
+} from "./category-page-data";
 
 type TestCategoryDocument = {
   _id: { toString(): string };
@@ -111,8 +116,6 @@ test("queries a bounded snapshot and omits inactive branches from the public tre
   }
 });
 
-
-import { demoCategories } from "../../sample-products";
 import {
   getCategoryPageData,
   isLocalCategoryReadAllowed,
