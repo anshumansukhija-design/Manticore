@@ -1520,14 +1520,14 @@ This section defines the target sitemap and crawler-directive capability for Man
 - Sitemap generation (Section 50) must discover eligible public category pages at any depth while excluding unpublished, unavailable, noindex, duplicate or non-canonical nodes. Deep URLs must not be omitted merely due to nesting depth.
 - Localized labels and market-specific availability must be supported at every level. Missing translations must follow the approved fallback and indexability policy; do not fabricate localized content or index unapproved fallback pages.
 
-### 51.6 Seller-facing category capabilities and ownership
+### 51.5 Seller-facing category capabilities and ownership
 - The platform administrator owns and governs the shared global category taxonomy. Sellers may not directly create, rename, move, reorder, deactivate, delete or publish global categories, nor change global attributes, restrictions, tax/compliance mappings or eligibility rules.
 - Seller listing workflows must allow sellers to browse/search the complete hierarchy, expand or navigate to any depth, see useful breadcrumbs, and select the deepest applicable category that is allowed for their seller, product and market. Do not force sellers into a shallow category merely because a picker has a limited number of visible levels; use searchable/lazy-loaded tree selection and retain selection state accessibly.
 - Where enabled, sellers may create and manage their own shop collections/custom navigation (including separately configured nesting), but these are seller-owned merchandising structures—not global taxonomy. They must not alter category IDs, shared category routes, other shops, global search facets, tax/compliance rules or marketplace-wide sitemap eligibility. Apply shop-ownership checks, validation, moderation and audit as appropriate.
 - Sellers may submit category creation, placement or mapping requests with rationale, proposed parent, product examples and relevant market/context. Provide request status and admin review history. Admin approval is required before a request changes the shared taxonomy or seller category eligibility.
 - If no valid category exists or a seller is unsure, allow draft save or a category-review request according to listing policy. Do not publish an inaccurately classified product or bypass restricted-category controls to keep the workflow moving.
 
-### 51.5 Acceptance and verification
+### 51.6 Acceptance and verification
 - Create and browse a test taxonomy substantially deeper than any previous fixed-level implementation; verify creation, editing, parent assignment, API retrieval, category selection, breadcrumbs, URLs and sitemap inclusion without depth-based failure.
 - Verify root categories, empty categories, categories with many children, moving nodes, invalid parent references, self-parenting, cycle attempts, duplicate slugs, concurrent edits and archived descendants.
 - Verify deep category pages and admin tree remain performant and usable with large sibling/descendant counts using pagination/lazy loading, appropriate indexes and bounded requests.
