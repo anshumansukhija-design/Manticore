@@ -374,3 +374,11 @@ The 44px touch-target refinement passed CI run 46299607305 on commit 96618bbd2e8
 
 ### NAV-2F final CI result (2026-11-30)
 GitHub Actions run 46299760133 passed on category pagination commit 6bad62ecc95d5ab242a044cace2b2172351947c4. Full workflow succeeded: install, lint, model tests, MongoDB integration, typecheck and build. Recursive category browsing and direct-child pagination are CI-verified. Owner-side visual/responsive, keyboard and screen-reader review remains pending.
+
+
+## SEARCH-UX-1 — typed header search suggestions (2026-11-30)
+
+- Added server-only deterministic mock suggestion service and GET endpoint for category, published product, shop and brand suggestions. Query is Zod-validated to 1–100 characters; results have explicit type, valid destination and synthetic disclosure.
+- Header search now fetches suggestions with a short debounce, shows loading skeleton/empty/error states, and supports arrow-key selection, Enter navigation and Escape dismissal. Search submit remains a safe fallback to the existing catalogue route.
+- Suggestion result details do not display full fictional shop addresses; the shop profile is the destination for full demo address information.
+- Service test run 46300196668 passed. Early header commits had lint/JSX failures and were corrected; current code head 50e6bbbd7e11587f2ff24093bad306aa71d9586d is under CI run 46300450685. Do not claim the header batch verified until it passes.
