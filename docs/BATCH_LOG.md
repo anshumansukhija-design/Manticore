@@ -261,3 +261,8 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Synchronized manifest, master state, dependency map, QA, release checklist, roadmap, traceability, project spec, architecture decisions, product operating blueprint, self-review, API contracts, data model and security checklist.
 - Documentation-only update. No app source, schema migration, dependency, credential, provider or live feature changed. Requirements are not implementation evidence; open decisions must be resolved before dependent coding.
 - Review distinction: DDP vs DDU/DAP terminology is clarified; selected Incoterm/version and responsibility per lane remain owner/legal decisions. Returnless thresholds, payment rails, support elevation and fleet operations are not assumed enabled.
+
+
+## Section 47.11 compliance gap review — 2026-11-29
+- Added high-impact omissions identified during review: export-control/sanctions/restricted-goods screening; product safety certification and lot/batch recall traceability; marketplace consumer disclosures and total-price/paid-placement transparency; chargeback representment deadlines/evidence; seller liability/insurance and market-specific statutory reporting.
+- Updated manifest, QA, security and traceability. Requirements-only; no app, schema, provider or live feature changed. Legal source, market scope and responsible owner must be decided before implementation.
