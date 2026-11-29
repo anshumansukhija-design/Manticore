@@ -314,3 +314,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .mobile-bottom-nav a,
   .mobile-bottom-nav button { min-height: 44px; }
 }
+
+/* A11Y-SHELL-1 follow-up: keep header usable at narrow and tablet widths. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .header-inner { gap: 12px; }
+  .brand-word { font-size: 22px; }
+  .brand-mark { width: 31px; height: 31px; }
+  .header-search { width: min(200px, 23vw); flex-shrink: 1; }
+  .main-nav { gap: 12px; }
+  .main-nav a { font-size: 12px; }
+  .header-sell { display: none; }
+  .header-actions { gap: 4px; }
+}
+@media (max-width: 700px) {
+  .header-inner { gap: 10px; }
+}
+@media (max-width: 380px) {
+  .header-inner { gap: 4px; }
+  .brand { gap: 6px; }
+  .brand-word { font-size: 20px; letter-spacing: -1.3px; }
+  .brand-mark { width: 28px; height: 28px; font-size: 23px; }
+  .header-search { width: auto; min-width: 0; flex: 1; gap: 5px; padding-inline: 8px; }
+  .header-search > span { display: none; }
+  .header-search button { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; }
+  .menu-toggle { padding: 0; }
+}
