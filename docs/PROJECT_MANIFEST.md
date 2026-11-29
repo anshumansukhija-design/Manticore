@@ -1,6 +1,6 @@
 # Manticore — Project Manifest
 
-Status: exact-path authority. Batch 1A was owner-approved and implemented. The owner authorized a comprehensive documentation/architecture alignment update on 2026-11-29. Future application-code batches require exact paths, dependencies and approval before implementation.
+Status: exact-path authority. Batch 1A, DEMO-1 and UX-1 are owner-authorized and implemented in staged commits. Future application-code batches require exact paths, dependencies and approval before implementation.
 
 ## Status meanings
 - proposed: suggested exact path/batch; not yet approved for code generation.
@@ -53,11 +53,11 @@ All paths below exist. The comprehensive product blueprint was added and linked 
 ## Next application batch — proposed, not yet authorized
 | Batch | Exact path | Purpose | Dependencies | Status |
 |---|---|---|---|---|
-| UX-1 | src/components/site-header.tsx | Remove redundant Discover/Products top-level navigation; establish task-based global header and ensure no newly added dead links | product blueprint; current route inventory; existing styles | proposed |
-| UX-1 | src/app/page.tsx | Rework homepage information architecture so categories, product discovery, shops/brands/business discovery are prominent and data/demo disclosure remains truthful | existing sample data and styles; UX-1 header | proposed |
-| UX-1 | docs/PROJECT_MANIFEST.md | Update acceptance/path status after UX-1 approval | owner approval | documentation |
+| UX-1 | src/components/site-header.tsx | Task-based marketplace header; header search submits to /products; no dead account/cart destinations | product blueprint; existing catalogue route | complete; reviewed |
+| UX-1 | src/app/page.tsx | Homepage prominently exposes categories, product discovery, demo shops and brands with honest synthetic-data disclosures | existing synthetic sample data and styles | complete; reviewed |
+| UX-1 | src/app/globals.css | Responsive layout for new marketplace discovery sections and header search | existing design tokens | complete; reviewed |\n| UX-1 | docs/PROJECT_MANIFEST.md | Record approved paths and acceptance status | owner instruction 2026-11-29 | documentation |
 
-Do not generate these application files until the owner approves UX-1. Avoid showing unsupported shop/business data as real; if the current demo dataset cannot ground a section, design the component contract or leave it unpopulated rather than inventing facts.
+UX-1 was directly authorized by the owner's 2026-11-29 instruction to make the actual frontend marketplace discovery experience visible. The implementation uses only existing synthetic fixtures and discloses their demo status. Full shop directory/profile and business profile workflows remain future work.
 
 ## Later implementation stages (not yet approved)
 1. Server/database foundation and environment/validation/logging/test utilities.
@@ -125,7 +125,7 @@ Purpose: populate the existing demo storefront with a large, explicitly syntheti
 - Homepage featured demo products are selected from published synthetic listings with positive demo stock.
 - Run lint, typecheck and build in CI; review changed files/diffs and all edge cases. Browser interactions remain owner-side Codespace verification unless an actual browser tool is available.
 
-UX-1 homepage/header correction remains proposed and is not included in DEMO-1.
+UX-1 homepage/header correction is implemented in the exact paths above; full shop directory/profile and seller onboarding remain unimplemented.
 
 ### DEMO-1 verification record
 - Code commit: `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.
