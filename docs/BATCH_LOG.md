@@ -763,3 +763,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Flow: `/` → `/brands?category=<slug>` → category-specific brand cards → `/products?category=<slug>&brand=<slug>` → product detail.
 - Changed `src/app/page.tsx` and `src/app/globals.css` only. No routes, APIs, dependencies, real brand claims or banners added.
 - Code commits: `c2d54294ca2651f1b36f8c6d592433cd806d5c6b`, `a26d3c9bf8198cdad973935888e225bb2b58b62f`. CI and browser verification pending.
+
+
+## HOME-BRAND-FLOW-2 — dedicated brand product catalogue (2026-11-30)
+- Owner clarified that two catalogue-like pages are required: first a category-scoped brand catalogue, then a brand-specific product catalogue.
+- Homepage now links into category → brands; /brands lists brands for the chosen category; brand cards navigate to /brands/[slug]?category=...; the new route displays only that brand's products, with optional category, search, sort and pagination. Product cards link to product details.
+- Removed the duplicate generic “Browse categories” shortcut section from homepage; kept the dedicated category browser and compact brand-category selector.
+- Test coverage extended to verify brand-only and category+brand filtering returns no other brand/category records. Existing npm run test:models already includes the test file; no dependency changes.
+- Latest code commit: bbea5b02740245d96b522486eced73a6b6f15bfc. Static review performed. CI status and owner browser/responsive check not confirmed.
