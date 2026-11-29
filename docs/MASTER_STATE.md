@@ -558,3 +558,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Recently viewed remains a browser-local synthetic demo, not account history or production personalization. Owner-side browser/responsive/accessibility acceptance is still pending.
 - Predictive search is already implemented in the header and `/api/search/suggest`, with deterministic synthetic category/product/shop/brand suggestions and service tests. It is not a live catalogue search.
 - Section 71 remaining features and Admin Experience Manager remain gated by secure authentication/RBAC, persistent versioned configuration/audit and authoritative catalogue/market/event sources. Do not expose Admin/Seller routes before server-side protection.
+
+
+## RELATED-DEMO-LISTINGS-1 — product-detail category exploration (2026-11-30)
+- Added a deterministic selector and product-detail section titled “Explore more in [category]”.
+- Returns up to four published synthetic listings in the same category, excludes the current listing, prefers same demo brand, and sorts deterministically. It uses existing ProductCard and catalogue routes.
+- Code commit: `2709932861596edc916d30022ede85d32b57af70`; GitHub Actions run 46314783888 passed lint, model tests, MongoDB integration, type-check and production build.
+- This is a synthetic category-navigation aid, not personalized/AI recommendations, live offers or Admin-managed content. Owner browser/responsive/keyboard/screen-reader review remains pending.
