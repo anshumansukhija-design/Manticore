@@ -301,3 +301,30 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Checkout/payment reconciles ambiguous provider outcomes before retry; no duplicate capture/refund, false paid status or unsafe stock release.
 - [ ] Migration compatibility, checkpointed idempotent backfill, staging validation and forward-recovery plan are documented.
 - [ ] Evidence is linked to stable IDs in REQUIREMENTS_TRACEABILITY.md; owner/legal/provider/accounting decisions are recorded before dependent activation.
+
+
+## Individual mandatory QA gate register — Sections 17 and 68.7
+
+Each gate is independently tracked. All gates below remain **not executed for production marketplace flows** until the named tests and evidence are recorded; passing lint/typecheck/build alone only satisfies the baseline build portion of QA-16.
+
+| Gate ID | Required acceptance | Status |
+|---|---|---|
+| QA-01 | Tenant isolation: seller/shop/organization objects cannot cross tenant boundaries | Not executed / not implemented |
+| QA-02 | Customer privacy isolation: private account, order, address and document records are owner-scoped | Not executed / not implemented |
+| QA-03 | Moderation/public visibility: unapproved, suspended, recalled or restricted offers are excluded from public surfaces | Not executed / not implemented |
+| QA-04 | AI schema allowlist: natural-language interpretation produces only validated permitted filters | Not executed / not implemented |
+| QA-05 | No AI catalogue hallucinations: catalogue facts originate from authoritative records | Not executed / not implemented |
+| QA-06 | Safe AI fallback and prompt-injection resilience: malformed/uncertain/unavailable AI falls back deterministically | Not executed / not implemented |
+| QA-07 | Live database accuracy: public search/detail reflects current persisted eligibility, price and stock | Not executed / not implemented |
+| QA-08 | Secure uploads: content/type/size/pixel/quarantine/access validation and orphan cleanup | Not executed / not implemented |
+| QA-09 | XSS and NoSQL injection: inputs/queries are validated, escaped/parameterized and bounded | Not executed / not implemented |
+| QA-10 | Oversell/concurrency: concurrent purchases cannot commit beyond available inventory | Not executed / not implemented |
+| QA-11 | Reservation release: failed, expired or cancelled holds release only when safe and idempotently | Not executed / not implemented |
+| QA-12 | Webhook idempotency: signed/replayed/duplicate/out-of-order events cannot duplicate financial effects | Not executed / not implemented |
+| QA-13 | Immutable order snapshots: price, seller, tax, discount and item facts remain historical snapshots | Not executed / not implemented |
+| QA-14 | Secret/bundle hygiene: secrets are not committed or exposed to client bundles/logs | Not executed / not implemented |
+| QA-15 | Rate limiting and input validation: sensitive endpoints enforce actor-aware limits and bounded schemas | Not executed / not implemented |
+| QA-16 | Immutable audit logs and baseline quality: privileged events are append-only; lint/typecheck/build pass for the exact commit | Not executed / not implemented |
+| QA-17 | Expanded marketplace integrity: grievance/privacy deadlines; notice/report/appeal; messaging/attachment isolation; consent; disclosures/price evidence; ranking/sponsored transparency; dark-pattern review; seller scorecard fairness/minimum sample/appeal; market regulatory acceptance | Not executed / not implemented |
+
+Identifier namespace correction: Section 67 market/admin controls are `MKTADM-01/02`, and regional payment/provider controls are `PAYINT-01/02`. Do not reuse existing `ADM-01…ADM-31` or `INT-01…INT-11` identifiers. Gate 17 is composite only in scope; its subtopics require separate evidence artifacts.
