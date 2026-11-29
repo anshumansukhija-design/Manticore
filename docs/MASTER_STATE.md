@@ -5,11 +5,11 @@ Last updated: 2026-11-29
 ## Repository identity and current snapshot
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Default branch: main
-- Main head observed during full audit: 045c4a36b92d67edf7bf434aede762377467e52d
-- Focused work branch: audit-current-focus-2026-11-29
+- Main head after focused merge: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5
+- PR #2 from audit-current-focus-2026-11-29 is merged
 - Previous category PR #1 (ux-category-browse) is open, not merged. Its category page/header/CSS were absent from the recursive main tree. Earlier records calling it merged were incorrect; the current manifest and batch log correct that error.
-- Current main routes: /, /products, /products/[slug], /shops. Category page is being restored on the focused branch.
-- Current main footer links to unavailable seller/help/contact/shipping/privacy/terms pages; the focused branch removes them instead of adding empty routes.
+- Current main routes: /, /categories, /products, /products/[slug], /shops.
+- Footer removes unavailable seller/help/contact/shipping/privacy/terms links and presents limitations as plain text.
 - package-lock.json exists. CI now uses npm ci on the focused branch.
 
 ## Product direction and source authority
@@ -34,7 +34,7 @@ AI Search is a typed intent parser over deterministic search. The database and e
 - Makes CI use npm ci and npm cache with the committed lockfile.
 - Exact paths are recorded in docs/PROJECT_MANIFEST.md; no dependencies or secrets were added.
 
-Status: branch changes committed; CI install/lint/typecheck/build passed in run 46261312912. Browser/visual checks pending. PR #2 is open; main remains unchanged until merge. Do not tell the owner that main already contains the category route.
+Status: PR #2 merged. Final-head CI run 46261452354 passed install, lint, typecheck and production build. Browser/visual review remains pending. Do not tell the owner that main already contains the category route.
 
 ## Production implementation gaps
 No production DB/schema/migrations, authentication/session/RBAC/tenant isolation, real catalogue/shop/seller records, seller onboarding/portal, customer account, Admin Control Center, production AI search, inventory reservation, cart/checkout/orders/payments, shipping/returns/refunds/settlements/payouts, wallet, ads, integrations, analytics, tax/legal workflows or international market activation exist. The full owner requirements are recorded but not implemented.
@@ -56,7 +56,7 @@ No production DB/schema/migrations, authentication/session/RBAC/tenant isolation
 14. Wallet, advertising, integrations, B2B and international activation only after core and legal/provider/accounting gates.
 
 ## Verification boundaries
-Earlier CI runs passed for their specific commits: DEMO-1 46250986602, UX-1 46251963051, UX-2 46252128856, and homepage category expansion 46252224262. They do not verify the focused branch. Current branch checks are pending. No browser review in the owner's Codespace has been performed by the assistant.
+Earlier CI runs passed for their specific commits: DEMO-1 46250986602, UX-1 46251963051, UX-2 46252128856, and homepage category expansion 46252224262. They do not verify the focused branch. Final focused-head CI run 46261452354 passed; browser review remains pending. No browser review in the owner's Codespace has been performed by the assistant.
 
 ## Working rules
 - Read blueprint, project spec, manifest, master state, architecture/decisions, dependency map, batch log, traceability and self-review protocol before planning.
