@@ -36,10 +36,10 @@ cp .env.example .env
 docker compose up -d
 docker compose ps
 npm ci
-npm run dev
+npm run dev -- --hostname 0.0.0.0
 ```
 
-Open port 3000 in the Codespaces Ports tab.
+Keep the terminal running. In the Codespaces **Ports** tab, open port **3000** in the browser. If it is not listed, forward port `3000` manually. Keep port visibility **Private**.
 
 To stop MongoDB without deleting local data:
 
@@ -72,3 +72,15 @@ Production managed database provider/region/cost, authentication provider, objec
 ## Definition of build-start readiness
 
 Repository setup and CI are ready for the first backend foundation batch. This is **not** a claim that Manticore is production-ready: real accounts, database-backed marketplace records, seller/customer/admin workflows, inventory, checkout, payments, grievance/privacy operations and market compliance are still unimplemented.
+
+
+## View the running Manticore preview on your phone
+
+1. Resume the Manticore Codespace from [GitHub Codespaces](https://github.com/codespaces).
+2. Run `git status -sb`. Only when the working tree is clean, update with `git pull --ff-only origin main`; do not overwrite or discard local work.
+3. Install dependencies with `npm ci` when needed.
+4. Start the Next.js server using `npm run dev -- --hostname 0.0.0.0` and keep that terminal open.
+5. Open **Ports** → port **3000** → **Open in Browser**. If missing, choose **Forward a Port** and type `3000`.
+6. Leave the forwarded port **Private** and sign in to GitHub on the phone to open the preview URL.
+
+Next.js hot reload reflects code edits while the server runs. Restart the server after a pull if needed. The preview is available only while the Codespace and dev server are running; this procedure does not create a public deployment. The current storefront contains synthetic demo data only.
