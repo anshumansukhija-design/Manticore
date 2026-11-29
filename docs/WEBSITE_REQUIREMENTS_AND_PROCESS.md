@@ -2577,3 +2577,135 @@ This section defines customer-facing and seller-facing payment workflows that co
 - Production acceptance requires customer support playbooks, seller finance support, accurate status language, tested notification delivery, finance reconciliation and market/provider approval.
 - This section is requirements only. It does not assert that customer checkout, saved methods, seller finance dashboard, payouts or payment support are currently implemented.
 
+## 62. Payment System Master Blueprint — End-to-End Integrity and Production Governance
+
+Section 62 is the cross-cutting master blueprint for Sections 59–61. It establishes shared invariants and operating rules across Admin, customer, seller, provider, finance and support experiences. This is a requirements specification, not evidence of implementation or regulatory approval.
+
+### 62.1 One payment truth across all portals
+- Establish a single authoritative payment domain service and ledger-backed financial records. Admin, customer, seller, support, reporting, notifications and checkout consume permission-scoped projections of the same source records; they must not maintain independent editable payment balances or competing status databases.
+- Define a canonical payment vocabulary and state-transition matrix for intent, attempt, authorization, capture, refund, reversal, dispute, settlement, COD/cash collection and seller payout. For every state define entry evidence, permitted transitions, terminal/ non-terminal status, timeout behavior, responsible service and customer/seller/admin wording.
+- Maintain distinct status dimensions: customer action, provider processing, Manticore payment state, order fulfillment state, accounting posting state, provider settlement state and seller payout state. Do not compress these into one ambiguous “paid” flag.
+- Use authoritative server-side state for all permissions and actions. UI status, client storage, URL parameters, uploaded receipts, customer screenshots and seller claims are not proof of payment.
+- Define state transition guards and invariants centrally; all APIs, background jobs, webhooks, admin actions and seller/customer workflows use the same rules.
+- Preserve raw provider status/event references securely alongside canonical mapping and mapping version, so provider-specific meaning is not lost.
+
+### 62.2 Marketplace payment model and legal/business decisions
+- Before implementation, document Manticore's marketplace funds flow per market and legal entity: who is merchant of record, who contracts with customer, who receives customer funds, who owes seller proceeds, who issues invoices, who handles refunds/chargebacks/tax and who controls payout.
+- Select a legally and contractually approved marketplace payment model (for example, PSP marketplace/split settlement, provider-managed submerchant accounts or another approved model) after specialist legal, tax, finance and provider review. Do not assume a generic gateway account may receive and distribute funds for many sellers.
+- Determine whether Manticore may hold, control, pool, transfer or safeguard funds in each jurisdiction; do not implement an internal wallet, stored value, escrow-like balance or money-transfer functionality without explicit legal/provider approval and appropriate safeguards.
+- Map seller onboarding/KYC, beneficial-owner checks, sanctions/AML screening where applicable, tax identity, submerchant registration and payout eligibility to provider and market rules. Define who performs each check, how status is verified and how re-verification/expiry is handled.
+- Record approved funds-flow diagrams, contract owner, provider responsibilities, liability allocation, settlement/payout model, restricted markets and launch approvals. Reassess on provider, entity, product or market change.
+- Do not represent Manticore as holding or guaranteeing customer/seller funds unless the approved legal and provider model supports that representation.
+
+### 62.3 Method-specific user journeys and edge cases
+- Maintain a tested journey and state model for every enabled method/provider combination, including initiation, authentication, customer return, asynchronous confirmation, failure, expiry, cancellation, refund, dispute and reconciliation.
+- UPI/QR: bind dynamic QR/reference to the intended payment/order and amount where supported; define expiry, customer bank/app handoff, app not installed, customer returns late, repeated scan, partial/incorrect amount, duplicate transfer, payer name mismatch and delayed bank confirmation. Do not treat static QR or uploaded screenshot as automatically reconciled payment.
+- Cards: use provider-hosted/tokenized collection, supported authentication/3DS flows, issuer decline categories, soft/hard decline handling, authorization expiry, capture/void, token lifecycle and recurring-payment controls only when separately approved.
+- Redirect/net banking/wallet: preserve safe return state, handle bank/provider session expiry, browser close, delayed confirmation, callback loss and provider status query; no success solely from redirect.
+- COD: define confirmation, shipment eligibility, delivery collection, remittance, refused/returned delivery, partial fulfillment and dispute path. COD status is not equivalent to online capture or platform settlement.
+- Cash/POS/offline: require authorized operator, receipt, location/register, evidence and reconciliation; define cash drawer/remittance differences and correction procedure.
+- Bank transfer: use unique reference/virtual account or approved reconciliation mechanism where available; define unmatched, short, excess, wrong-reference and late transfer handling. Do not mark paid based solely on a customer-entered transfer reference.
+- Local/international methods: maintain market-specific currency, amount limits, payer authentication, settlement currency, refund behavior, provider support, consumer disclosure and legal approval.
+
+### 62.4 Authentication, authorization and payment security lifecycle
+- Define when payment authentication is required, delegated to PSP, stepped-up or repeated for high-risk actions. Never collect or store customer PIN, OTP, CVV or authentication secrets in Manticore application/support systems.
+- Separate customer payment authentication from account login and seller/admin authorization. Successful payment authentication does not authorize account changes or payout destination changes.
+- Protect payment initiation and action endpoints with CSRF protections as applicable, strict origin/return URL allowlists, rate limiting, bot/abuse controls, anti-replay and server-side amount/order validation.
+- Use secure, short-lived, single-purpose payment action tokens where needed; bind them to customer/session, order/payment, amount, currency, operation and expiry. Do not put secrets or reusable tokens in analytics, logs or public URLs.
+- Define tokenized saved-method lifecycle: provider token creation, consent, scope, display masking, expiry/update, revocation, deletion and behavior when provider account/profile changes. Token migration between providers is never assumed.
+- Payment profile credential changes require approval, test, activation record and rollback/disable plan. Alert on credential expiry, unexpected provider account changes and signature/key rotation failure.
+- Conduct threat modeling and independent security review for checkout, payment APIs, provider adapters, webhooks, saved methods, admin operations, payout profile changes and financial exports.
+
+### 62.5 Financial ledger, allocation and correction rules
+- Define a controlled double-entry or equivalent formally balanced accounting ledger before live marketplace money movement. Establish chart of accounts, legal entity, currency, debit/credit conventions, posting events, period rules and reconciliation ownership with finance.
+- Every financial event has a unique posting key and source reference. Repeated event processing cannot post twice. Ledger entries are append-only; corrections are compensating entries linked to original entries with reason, actor and approval.
+- Define allocation for multi-seller baskets, shipping, platform commission, seller/platform-funded discount, tax, refund, chargeback, provider fee, reserve, payout and currency conversion. Version allocation rules and snapshot the rule used for each order.
+- Specify rounding method and residual allocation at currency minor-unit precision. Reconcile line-level allocations to order total and provider amount exactly; show any supported rounding residual transparently.
+- Keep operational payment events, provider settlement data and accounting postings separate but linked. Failed/late event processing must trigger reconciliation rather than silently altering a posted ledger.
+- Define negative seller balance handling, recovery/offset policy, reserve liability, seller termination and dormant/closed account treatment; do not create unapproved collection or set-off behavior.
+- Historical statements, invoices, fees, FX rates and allocations must remain reproducible after settings, provider fees, tax rules or currency rates change.
+
+### 62.6 Provider contract, account and lifecycle control
+- For each provider/profile, maintain an integration record with owner, legal entity, merchant account, environment, methods/markets/currencies, contract/pricing version, settlement terms, provider support/escalation, API version, webhook key version, status, last tested time and approval.
+- Use explicit lifecycle: discovered, evaluated, contract/KYC pending, configured, sandbox verified, production approved, staged, active, degraded, suspended, retiring and retired. Do not show unverified provider as available for live checkout.
+- Support several providers/profiles concurrently with deterministic routing and independent enable/disable. Prevent credential/profile mix-ups across market, entity, currency and test/live environment.
+- Provider activation requires validated credentials, account capability, webhook verification, successful test matrix, reconciliation test, operational owner, support plan and required business/security/legal approvals.
+- Provider retirement includes stop-new-routing, preserve in-flight transaction access, refunds/disputes/reconciliation, key retention/rotation, data export/retention and documented fallback.
+- Track provider API and SDK lifecycle, deprecation notices, security advisories, rate limits, outages, commercial changes and account restrictions. Assign owner and deadline for remediation.
+
+### 62.7 Payment resilience, customer impact and degraded modes
+- Define service-level objectives and recovery objectives separately for checkout initiation, provider confirmation, webhook processing, payment status, refund submission, settlement reconciliation and seller payout.
+- When a provider is degraded, preserve customer cart/order and payment reference; show a truthful status and only offer an alternative when safe. Do not automatically redirect a customer to a second provider while the first attempt may have succeeded.
+- Define degraded modes: provider unavailable, webhook delayed, status API unavailable, bank network outage, internal queue backlog, ledger posting delay, settlement file missing and payout provider outage.
+- Use bounded retries with exponential backoff/jitter, provider-specific rate limits, circuit breakers, queue backpressure and dead-letter alerts. Retry only idempotent operations and respect provider acceptance ambiguity.
+- Maintain durable payment metadata and event queues across restart/failover. Recovery procedures reconcile provider state before replaying any financial operation.
+- Define customer-facing status page/incident messaging where appropriate, support macros, seller notices, incident owner and post-recovery reconciliation plan.
+- No fallback mode may bypass amount validation, authentication, ledger posting, risk checks or financial approvals.
+
+### 62.8 Reconciliation and financial close control framework
+- Define reconciliation ownership, frequency, source systems, match keys, tolerances, aging buckets, escalation and sign-off for each reconciliation layer.
+- Separate automatic exact-match, policy-approved tolerance match and manual exception. Manual match requires evidence, reason, permission and audit; high-risk adjustment requires maker-checker.
+- Reconcile payment attempts/captures/refunds, provider settlement, bank deposits, cash/COD remittance, seller payable and payout independently; no single “reconciled” badge may conceal incomplete layers.
+- Require control totals and completeness checks: transaction count, gross, refund, fee, tax, net, currency and date window. Identify missing/duplicate provider records and gaps in event sequence.
+- Period close includes cutoff/timezone, pending items, unresolved exceptions, ledger balance validation, report snapshot, preparer/reviewer sign-off and controlled reopen.
+- Late transactions, provider adjustments and chargeback fees after close post in a later period or controlled adjustment according to accounting policy; never silently rewrite a closed report.
+- Provide audit-ready exports with provenance, filters, extraction timestamp, source cutoff, currency and definitions; sensitive export requires access approval and expiration.
+
+### 62.9 Customer trust, seller trust and support service levels
+- Define customer and seller communication policy for each payment state and exception: what happened, what is confirmed, what is pending, whether action is needed, what not to do (e.g. do not pay again while status is unresolved), case reference and next update.
+- Provide support staff a role-limited payment case workspace with safe status lookup, event timeline, provider reconciliation request, receipt resend, refund/payout escalation and reason-coded resolution.
+- Support must not have unrestricted access to payment credentials, full bank/card details, seller risk rules or other tenants' data.
+- Define response/update targets by case severity and provider/market, and display only approved service targets. If an estimated resolution is not known, state that it is being investigated rather than inventing a date.
+- Customer and seller can view case progress, submit permitted evidence, receive updates and reopen/appeal within policy.
+- Maintain translated, accessible support content for pending, failed, duplicate, refund, payout, COD and dispute cases. Review critical payment language with operations/legal and test comprehension.
+
+### 62.10 Payments observability and alerting
+- Use correlation IDs across checkout, payment intent, attempt, provider request, webhook, order, ledger, refund, settlement and payout without exposing secrets.
+- Monitor technical metrics: initiation latency, provider/API errors, timeout and ambiguous outcomes, webhook lag/signature failures, queue backlog, retry/dead-letter count, reconciliation lag, payout processing and provider availability.
+- Monitor business/financial metrics: method/provider conversion, decline/abandonment categories, duplicate payment reports, refund aging, dispute deadlines, settlement variance, unmatched funds, COD variance and seller payout failures.
+- Alert thresholds are configurable and owned; distinguish provider/issuer/customer decline from Manticore technical failure. Avoid paging for expected customer declines as if they were system outages.
+- Dashboards show data freshness, sample size, market/method/provider filters and alert severity. Do not expose personal or payment secrets in logs, traces or metrics labels.
+- Conduct regular alert tests and incident exercises; track alert acknowledgement, mitigation, root cause, corrective action and recurrence.
+
+### 62.11 Payment configuration governance and safe change
+- All payment settings are typed, validated, versioned and scoped by environment, legal entity, market, currency, method, provider/profile and effective time.
+- Changes to provider credentials, live enablement, routing, fee/commission, refund policy, payout schedule, settlement currency, limits and risk rules require impact preview, authorized approver, reason, change ticket where appropriate, staged publish and audit.
+- Detect conflicting/incompatible settings before publish; display which customer/seller/order cohorts are affected and what happens to in-flight transactions.
+- Support rollback for configuration only where safe. Rollback must not reverse completed charges/refunds, rewrite historical terms or change original provider references.
+- Provide configuration export/import with schema/version validation, secret exclusion, diff preview and environment protection; never copy production secrets into sandbox or development.
+- Maintain emergency kill switches by provider, method, market and operation (new payment, capture, refund submission, payout initiation) with precise scope and clear impact on existing transactions.
+
+### 62.12 Fraud, abuse and seller/customer fairness
+- Establish policy for stolen payment instruments, account takeover, card testing, UPI/payment abuse, refund abuse, COD refusal, seller collusion, payout redirection and dispute manipulation.
+- Use layered controls: provider signals, velocity/rate limits, account security, transaction context, manual review and market-specific authentication. Define data minimization and retention.
+- Provide proportionate review and appeal for customer/seller restrictions where legally and operationally appropriate. Distinguish suspected risk from confirmed fraud.
+- Avoid unfair or unsupported use of sensitive attributes or proxy features. Monitor false positives and disparate impact where lawful and appropriate.
+- Seller/customer risk decisions must be explainable at an appropriate level without revealing exploitable internal thresholds. Preserve decision evidence and reviewer identity.
+- Define abuse reporting, evidence preservation, incident escalation and account recovery; do not let payment support bypass security controls.
+
+### 62.13 Data lifecycle, privacy and vendor boundaries
+- Inventory payment data fields, purpose, legal basis/consent where applicable, controller/processor roles, provider sharing, residency, retention, deletion and access rights per market.
+- Store only minimum payment metadata and provider tokens needed for operations. Never store raw authentication secrets or unnecessary card/bank data.
+- Define secure retention and deletion for webhook payloads, provider files, receipts, dispute evidence, support attachments, audit logs and exported reports. Legal/accounting retention exceptions must be documented.
+- Review provider data-processing agreements, subprocessors, breach notification, cross-border transfers, security posture and termination/export obligations.
+- Keep payment analytics aggregated or pseudonymized where possible; prevent marketing/AI features from using sensitive payment data without approved purpose, consent/legal basis and access controls.
+- Data subject/account deletion must not erase records legally required for financial, fraud, dispute or accounting retention; handle with documented restriction/anonymization rules.
+
+### 62.14 Payment product quality and acceptance matrix
+- Maintain a version-controlled test matrix by method × provider/profile × market × currency × order type × customer/seller scenario. Only tested combinations may be activated.
+- Each matrix case records preconditions, expected state transitions, amount/currency, provider evidence, ledger effect, customer wording, seller impact, notifications, reconciliation result and rollback/recovery.
+- Required scenarios include success, decline, pending, delayed/late success, timeout ambiguity, duplicate submission, duplicate/out-of-order webhook, provider outage, account/credential expiry, refund concurrency, partial capture/refund, chargeback, settlement variance, multi-seller allocation, FX/rounding, COD/cash exception, payout failure and recovery.
+- Test access controls, tenant isolation, step-up approvals, maker-checker, audit, privacy redaction, accessibility, localization, load and chaos resilience.
+- Run regression tests after provider/API/SDK change, routing/config change, payment state-machine change, ledger/allocation change and market activation.
+- Production activation is per combination, not a global checkbox. Require business, finance, security, legal/provider and operations sign-off as applicable.
+- Define rollback and kill-switch drill before launch; verify in-flight payment/refund/payout handling during rollback.
+
+### 62.15 Ownership and implementation sequencing
+- Assign accountable owners for payment architecture, provider integrations, checkout UX, financial ledger, refunds/disputes, settlement/reconciliation, seller payouts, security/compliance, customer support and seller finance support.
+- Maintain decision log for unresolved choices: merchant-of-record/funds flow, provider contracts, markets/currencies, split payment model, settlement/payout model, fee/commission rules, tax treatment, refund policy, reserves, risk thresholds and service targets.
+- Build in dependency order: legal/business funds-flow decision and architecture; canonical domain/state machine and ledger; sandbox provider adapter; checkout and customer status; webhook/idempotency/reconciliation; refund and dispute workflows; seller payable/statement/payout; Admin operations and reporting; additional providers/methods/markets.
+- Use feature flags and sandbox fixtures, but never use fake payment success as production fallback. Demo/simulated payments must be visibly marked and segregated from live orders, ledger, seller balances, reports and notifications.
+- Keep a requirements traceability matrix linking each requirement to design, manifest-approved files, implementation PR, tests, evidence, unresolved risks and acceptance owner.
+- Payment launch is not complete until end-to-end financial reconciliation, operational support, provider approval, security review, market/legal review and recovery testing are signed off.
+- This section is requirements only and does not assert any payment capability is currently implemented.
+
