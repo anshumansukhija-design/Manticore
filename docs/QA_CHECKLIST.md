@@ -87,6 +87,6 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] Pagination displays 15 shops per page and preserves the query.
 - [x] Empty search result and clear-search route exist.
 - [x] Shop cards link to the catalogue with the shop filter.
-- [ ] CI install, lint, typecheck and build for UX-2.
+- [x] GitHub Actions run `46252128856` passed install, lint, typecheck and build for final UX-2 code commit `78333ca813e807f8151b9bdb121cfb19bba5820d`.
 - [ ] Owner-side browser checks of search, page links and mobile layout.
 - [ ] Individual shop profiles and real business verification remain future work.
