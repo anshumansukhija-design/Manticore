@@ -533,3 +533,16 @@ Owner reviewed the shop directory screenshot and reported the cards had become t
 | `src/app/globals.css` | Restore compact card sizing, tighter spacing and controlled line lengths; preserve responsive layout | Cards no longer grow from a long generic description; no text clipping of shop address; grid remains responsive; no horizontal overflow; avatar/arrow stable | verified; CI run 46295400348 passed |
 
 Batch limit: three application files. No change to real-business data, database, routes, seller workflows or dependencies.
+
+
+## A11Y-SHELL-1 — storefront shell accessibility foundation (owner frontend specification)
+
+Implement a small Phase 0 shell baseline before expanding storefront functionality. Scope is limited to skip navigation, valid main landmark structure on homepage, visible keyboard focus, and minimum touch sizing for the existing mobile quick navigation. This does not claim full Phase 0 acceptance or full WCAG audit.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/layout.tsx` | Add keyboard skip link and stable main-content focus target without creating nested `<main>` landmarks | Skip link is first focusable page control; target receives focus; shared shell remains intact | approved |
+| `src/app/page.tsx` | Wrap homepage sections in a semantic main landmark | Exactly one homepage main landmark; existing section IDs/links/content unchanged | approved |
+| `src/app/globals.css` | Provide global visible focus indicators, skip-link presentation, and ≥44px mobile quick-nav targets | Keyboard focus is visible for links/buttons/form controls; skip link becomes visible on focus; mobile bottom-nav controls meet 44px target; reduced-motion behavior retained | approved |
+
+Batch limit: three application files. No new routes, dependencies, service domains or feature claims. Full responsive, keyboard, contrast and screen-reader audits remain separate acceptance work.
