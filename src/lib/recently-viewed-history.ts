@@ -15,6 +15,7 @@ export type StoredRecentlyViewedProduct = RecentlyViewedDemoProduct & {
 };
 
 export const RECENTLY_VIEWED_STORAGE_KEY = "manticore:recently-viewed-demo:v1";
+export const RECENTLY_VIEWED_CHANGE_EVENT = "manticore:recently-viewed-demo:change";
 export const RECENTLY_VIEWED_MAX_ITEMS = 8;
 export const RECENTLY_VIEWED_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_STORAGE_CHARS = 32_000;

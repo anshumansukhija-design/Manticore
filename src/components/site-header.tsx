@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { SearchSuggestion } from "@/lib/server/services/search-suggestion-data";
 import { getNavigationItems, getNavigationMenu } from "@/lib/navigation/registry";
 import { DEMO_WISHLIST_CHANGE_EVENT, DEMO_WISHLIST_STORAGE_KEY, parseDemoWishlist } from "@/lib/demo-wishlist";
+import { RECENTLY_VIEWED_CHANGE_EVENT, RECENTLY_VIEWED_STORAGE_KEY, parseRecentlyViewed } from "@/lib/recently-viewed-history";
 
 type SuggestionStatus = "idle" | "loading" | "ready" | "empty" | "error";
 
@@ -20,6 +21,7 @@ export function SiteHeader() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [wishlistCount, setWishlistCount] = useState(0);
+  const [recentlyViewedCount, setRecentlyViewedCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [suggestionStatus, setSuggestionStatus] = useState<SuggestionStatus>("idle");
@@ -116,6 +118,43 @@ export function SiteHeader() {
       window.clearTimeout(initialRead);
       window.removeEventListener("storage", handleStorage);
       window.removeEventListener(DEMO_WISHLIST_CHANGE_EVENT, handleWishlistChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    let changeObserved = false;
+    const readStoredCount = () => {
+      try {
+        setRecentlyViewedCount(parseRecentlyViewed(window.localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY), Date.now()).length);
+      } catch {
+        setRecentlyViewedCount(0);
+      }
+    };
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === RECENTLY_VIEWED_STORAGE_KEY || event.key === null) readStoredCount();
+    };
+    const handleHistoryChange = (event: Event) => {
+      changeObserved = true;
+      const detail = (event as CustomEvent<{ items?: unknown }>).detail;
+      try {
+        if (Array.isArray(detail?.items)) {
+          setRecentlyViewedCount(parseRecentlyViewed(JSON.stringify(detail.items), Date.now()).length);
+          return;
+        }
+      } catch {
+        // Malformed event data is ignored; validated browser storage remains the fallback.
+      }
+      readStoredCount();
+    };
+    const initialRead = window.setTimeout(() => {
+      if (!changeObserved) readStoredCount();
+    }, 0);
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener(RECENTLY_VIEWED_CHANGE_EVENT, handleHistoryChange);
+    return () => {
+      window.clearTimeout(initialRead);
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(RECENTLY_VIEWED_CHANGE_EVENT, handleHistoryChange);
     };
   }, []);
 
@@ -296,6 +335,16 @@ export function SiteHeader() {
           })}
         </nav>
         <div className="header-actions">
+          {recentlyViewedCount > 0 && (
+            <Link
+              href="/#recently-viewed-demo"
+              className="inline-flex min-h-11 items-center justify-center gap-1 rounded-md px-2 text-xs font-medium text-gray-700 hover:text-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              aria-label={`Continue shopping, ${recentlyViewedCount} recently viewed demo ${recentlyViewedCount === 1 ? "product" : "products"}`}
+              title="Recently viewed demo products"
+            >
+              <span aria-hidden="true">↺</span><span>Continue shopping</span><span>{recentlyViewedCount}</span>
+            </Link>
+          )}
           <Link
             href={wishlistCount > 0 ? "/#demo-wishlist" : "/"}
             className="inline-flex min-h-11 min-w-9 items-center justify-center gap-1 rounded-md px-2 text-xs font-medium text-gray-700 hover:text-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"

@@ -7,6 +7,7 @@ import {
   recordRecentlyViewed,
   RECENTLY_VIEWED_MAX_ITEMS,
   RECENTLY_VIEWED_STORAGE_KEY,
+  RECENTLY_VIEWED_CHANGE_EVENT,
   type RecentlyViewedDemoProduct,
   type StoredRecentlyViewedProduct,
 } from "@/lib/recently-viewed-history";
@@ -38,7 +39,9 @@ export function RecentlyViewedTracker({ product }: { product: RecentlyViewedDemo
   useEffect(() => {
     const now = Date.now();
     const currentProduct = { id, slug, name, shop, price, art, symbol };
-    writeRecentlyViewed(recordRecentlyViewed(currentProduct, readRecentlyViewed(now), now));
+    const updated = recordRecentlyViewed(currentProduct, readRecentlyViewed(now), now);
+    writeRecentlyViewed(updated);
+    window.dispatchEvent(new CustomEvent(RECENTLY_VIEWED_CHANGE_EVENT, { detail: { items: updated } }));
   }, [id, slug, name, shop, price, art, symbol]);
 
   return null;
@@ -56,6 +59,14 @@ export function RecentlyViewedProducts() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (!loaded || items.length === 0 || window.location.hash !== "#recently-viewed-demo") return;
+    const timer = window.setTimeout(() => {
+      document.getElementById("recently-viewed-demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loaded, items.length]);
+
   if (!loaded || items.length === 0) return null;
 
   const clearHistory = () => {
@@ -65,10 +76,11 @@ export function RecentlyViewedProducts() {
       // The visible list still clears for this page if storage is unavailable.
     }
     setItems([]);
+    window.dispatchEvent(new CustomEvent(RECENTLY_VIEWED_CHANGE_EVENT, { detail: { items: [] } }));
   };
 
   return (
-    <section className="home-products-section container" aria-labelledby="recently-viewed-title">
+    <section id="recently-viewed-demo" className="home-products-section container scroll-mt-24" aria-labelledby="recently-viewed-title">
       <div className="home-section-heading">
         <div>
           <span className="home-section-kicker">YOUR BROWSER HISTORY</span>
