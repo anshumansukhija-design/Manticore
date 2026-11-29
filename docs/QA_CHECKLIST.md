@@ -394,3 +394,12 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Tests cover same-category and published-only filtering, current listing exclusion, unique results, deterministic same-brand preference, bounds and empty results.
 - [ ] Owner-side browser acceptance: product page related section, category link, mobile grid, keyboard navigation and screen-reader heading/description.
 - Scope remains synthetic category navigation; not live or personalized recommendations.
+
+
+## DEMO-VARIANT-SELECT-1 final CI checklist — 2026-11-30
+- [x] Pure helper coverage: empty/duplicate options, default selection, invalid choice fallback and bounded options.
+- [x] Client selector exposes selected state and keyboard interaction; touch target sizing corrected.
+- [x] Product detail keys selector by listing slug, resetting state between different products.
+- [x] GitHub Actions run 46315088885 passed on exact main head `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`: lint, type-check and production build.
+- [ ] Owner-side browser review: responsive layout, touch interaction, keyboard focus and screen-reader announcement.
+- [x] Confirmed scope is display-only; no SKU/price/stock/cart/checkout behavior.
