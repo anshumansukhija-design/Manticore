@@ -2,71 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  parseRecentlyViewed,
+  recordRecentlyViewed,
+  RECENTLY_VIEWED_MAX_ITEMS,
+  RECENTLY_VIEWED_STORAGE_KEY,
+  type RecentlyViewedDemoProduct,
+  type StoredRecentlyViewedProduct,
+} from "@/lib/recently-viewed-history";
 
-type DemoProductArt = "ceramic" | "textile" | "desk" | "care";
-
-export type RecentlyViewedDemoProduct = {
-  id: string;
-  slug: string;
-  name: string;
-  shop: string;
-  price: number;
-  art: DemoProductArt;
-  symbol: string;
-};
-
-type StoredRecentlyViewedProduct = RecentlyViewedDemoProduct & {
-  viewedAt: number;
-};
-
-const STORAGE_KEY = "manticore:recently-viewed-demo:v1";
-const MAX_ITEMS = 8;
-const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-const VALID_ART: DemoProductArt[] = ["ceramic", "textile", "desk", "care"];
-
-function isRecentlyViewedProduct(value: unknown): value is StoredRecentlyViewedProduct {
-  if (!value || typeof value !== "object") return false;
-  const item = value as Partial<StoredRecentlyViewedProduct>;
-  return typeof item.id === "string" &&
-    item.id.length > 0 &&
-    item.id.length <= 160 &&
-    typeof item.slug === "string" &&
-    item.slug.length <= 180 &&
-    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) &&
-    typeof item.name === "string" &&
-    item.name.length > 0 &&
-    item.name.length <= 160 &&
-    typeof item.shop === "string" &&
-    item.shop.length > 0 &&
-    item.shop.length <= 160 &&
-    typeof item.price === "number" &&
-    Number.isFinite(item.price) &&
-    item.price >= 0 &&
-    typeof item.art === "string" &&
-    VALID_ART.includes(item.art as DemoProductArt) &&
-    typeof item.symbol === "string" &&
-    item.symbol.length <= 8 &&
-    typeof item.viewedAt === "number" &&
-    Number.isFinite(item.viewedAt);
-}
+export type { RecentlyViewedDemoProduct } from "@/lib/recently-viewed-history";
 
 function readRecentlyViewed(now: number): StoredRecentlyViewedProduct[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    if (raw.length > 32_000) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-
-    const valid = parsed.slice(0, 64).filter(isRecentlyViewedProduct).filter((item) => {
-      const age = now - item.viewedAt;
-      return age >= 0 && age <= RETENTION_MS;
-    });
-    const unique = new Map<string, StoredRecentlyViewedProduct>();
-    for (const item of valid) {
-      if (!unique.has(item.slug)) unique.set(item.slug, item);
-    }
-    return [...unique.values()].sort((a, b) => b.viewedAt - a.viewedAt).slice(0, MAX_ITEMS);
+    return parseRecentlyViewed(window.localStorage.getItem(RECENTLY_VIEWED_STORAGE_KEY), now);
   } catch {
     return [];
   }
@@ -74,9 +23,12 @@ function readRecentlyViewed(now: number): StoredRecentlyViewedProduct[] {
 
 function writeRecentlyViewed(items: StoredRecentlyViewedProduct[]): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, MAX_ITEMS)));
+    window.localStorage.setItem(
+      RECENTLY_VIEWED_STORAGE_KEY,
+      JSON.stringify(items.slice(0, RECENTLY_VIEWED_MAX_ITEMS)),
+    );
   } catch {
-    // Browsing history is optional; private browsing/storage restrictions should not break the page.
+    // Browsing history is optional; storage restrictions should not break the page.
   }
 }
 
@@ -85,9 +37,8 @@ export function RecentlyViewedTracker({ product }: { product: RecentlyViewedDemo
 
   useEffect(() => {
     const now = Date.now();
-    const current: StoredRecentlyViewedProduct = { id, slug, name, shop, price, art, symbol, viewedAt: now };
-    const existing = readRecentlyViewed(now).filter((item) => item.slug !== slug);
-    writeRecentlyViewed([current, ...existing].slice(0, MAX_ITEMS));
+    const currentProduct = { id, slug, name, shop, price, art, symbol };
+    writeRecentlyViewed(recordRecentlyViewed(currentProduct, readRecentlyViewed(now), now));
   }, [id, slug, name, shop, price, art, symbol]);
 
   return null;
@@ -109,7 +60,7 @@ export function RecentlyViewedProducts() {
 
   const clearHistory = () => {
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(RECENTLY_VIEWED_STORAGE_KEY);
     } catch {
       // The visible list still clears for this page if storage is unavailable.
     }
