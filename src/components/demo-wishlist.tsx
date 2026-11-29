@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
+  DEMO_WISHLIST_CHANGE_EVENT,
   DEMO_WISHLIST_STORAGE_KEY,
   parseDemoWishlist,
   toggleDemoWishlistItem,
@@ -15,6 +16,10 @@ function readWishlist(): DemoWishlistItem[] {
   } catch {
     return [];
   }
+}
+
+function notifyWishlistChange(items: DemoWishlistItem[]) {
+  window.dispatchEvent(new CustomEvent(DEMO_WISHLIST_CHANGE_EVENT, { detail: { items } }));
 }
 
 function writeWishlist(items: DemoWishlistItem[]): boolean {
@@ -45,7 +50,9 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
   const toggle = () => {
     const next = toggleDemoWishlistItem(product, items);
     setItems(next);
-    setStorageNotice(writeWishlist(next)
+    const persisted = writeWishlist(next);
+    notifyWishlistChange(next);
+    setStorageNotice(persisted
       ? (next.some((item) => item.slug === product.slug) ? "Saved in this browser." : "Removed from this browser wishlist.")
       : "Browser storage is blocked; this selection may not persist after navigation or refresh.");
   };
@@ -95,13 +102,14 @@ export function DemoWishlistProducts() {
       // The visible list still clears for this page if storage is unavailable.
     }
     setItems([]);
+    notifyWishlistChange([]);
     setStorageNotice(cleared
       ? "Wishlist cleared from this browser."
       : "Could not clear browser storage; saved items may reappear after refresh.");
   };
 
   return (
-    <section className="home-products-section container" aria-labelledby="demo-wishlist-title">
+    <section id="demo-wishlist" className="home-products-section container" aria-labelledby="demo-wishlist-title">
       <div className="home-section-heading">
         <div>
           <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
