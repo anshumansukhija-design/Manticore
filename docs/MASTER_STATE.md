@@ -277,3 +277,10 @@ Self-review reviewed the changed fixture, directory and homepage source on GitHu
 ## SHOP-DISCOVERY-3 — responsive shop card styling (2026-11-29)
 
 Approved and implemented a one-file CSS follow-up for the enriched shop directory: shop addresses/descriptions/category-focus text wrap and remain readable; the avatar and arrow retain their size; mobile spacing is adjusted; homepage shop snippets wrap. This is presentation-only. CI for the shop detail code batch is still being monitored, and the styling commit has its own CI run pending. Browser/responsive visual acceptance in the owner's Codespace remains required.
+
+
+## SHOP-DISCOVERY-4 — compact shop cards (2026-11-29)
+
+Owner screenshot feedback: directory cards were too tall due to a repeated generic multi-sentence description and verbose synthetic address. Reduced the card content to shop name, seller, location, compact but complete demo address, up to two category-focus entries, and demo listing count/action. Description remains indexed by search and is not repeated on every card. The fixture address now begins `Demo address:` and keeps the unit, Test Trade Lane, Demo District, Demo City and India. The page-level notice still states these are fictional and not real businesses/delivery addresses. CSS tightens padding/gaps and limits category focus to two lines.
+
+Self-review: verified changed code via GitHub; updated the existing dataset validator to check the compact address disclosure prefix. Search, pagination, empty state and shop-to-filtered-products links remain unchanged. CI for final compact-card head 70cb2bac3dbb1b84b42cf9fba947293638be6b3f is pending; owner browser check still required.
