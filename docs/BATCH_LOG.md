@@ -729,3 +729,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Restored the All Categories/Categories registry entries to direct `/categories` links. The existing category page remains in place.
 - Search and filters remain distinct; no large modal/overlay or extra category-card showcase is added.
 - Self-review checked changed files and registry destinations; no modal references remain in header/layout/CSS. CI and owner browser check are pending.
+
+
+## BRAND-DISCOVERY-1 — category-aware brand browsing (2026-11-30)
+- Owner requested brands differentiated by product category so a buyer searching/browsing footwear can see footwear brands rather than an unrelated global brand list.
+- Added `/brands` category-first directory; category-scoped brand search and listing counts are based on published synthetic listings. Selecting a brand links to the catalogue with both category and brand filters.
+- Brand fixture assignment now maps five synthetic brands to each category. Updated header/drawer/footer navigation and replaced homepage's mixed brand tiles with a category-directory entry.
+- Catalogue Brand filter now narrows based on the selected Category and ignores mismatched brand slugs.
+- Added category-brand fixture tests and included them in `npm run test:models`.
+- Reviewed committed diffs and route/filter wiring. No actual brand names or relationships are fabricated. CI/status lookup returned no run; verification pending.
