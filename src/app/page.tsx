@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { RecentlyViewedProducts } from "@/components/recently-viewed-products";
 import { demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
 import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
@@ -49,6 +50,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <RecentlyViewedProducts />
 
       <section className="home-category-section container" aria-labelledby="home-category-title">
         <div className="home-section-heading">
