@@ -5,6 +5,7 @@ import {
   demoCategories,
   demoListingStats,
   demoShops,
+  publishedDemoListings,
   filterDemoListings,
   type DemoListingFilters,
 } from "@/lib/sample-products";
@@ -58,7 +59,11 @@ export default async function ProductsPage({
 
   const category = demoCategories.some((item) => item.slug === rawCategory) ? rawCategory : undefined;
   const shop = demoShops.some((item) => item.slug === rawShop) ? rawShop : undefined;
-  const brand = demoBrands.some((item) => item.slug === rawBrand) ? rawBrand : undefined;
+  const availableBrandSlugs = category
+    ? new Set(publishedDemoListings.filter((listing) => listing.categorySlug === category).map((listing) => listing.brandSlug))
+    : new Set(demoBrands.map((item) => item.slug));
+  const availableBrands = demoBrands.filter((item) => availableBrandSlugs.has(item.slug));
+  const brand = availableBrandSlugs.has(rawBrand) ? rawBrand : undefined;
   const stock = stockOptions.includes(rawStock as (typeof stockOptions)[number])
     ? rawStock as DemoListingFilters["stock"]
     : undefined;
@@ -168,9 +173,10 @@ export default async function ProductsPage({
             <label className="flex flex-col gap-1 text-sm font-medium">
               Brand
               <select name="brand" defaultValue={filters.brand ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
-                <option value="">All demo brands</option>
-                {demoBrands.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+                <option value="">All {category ? "brands in this category" : "demo brands"}</option>
+                {availableBrands.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
               </select>
+              {category && <small className="catalogue-field-help">Brand choices are limited to published listings in {demoCategories.find((item) => item.slug === category)?.name}.</small>}
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium">
               Availability
