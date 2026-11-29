@@ -436,11 +436,13 @@ This batch authorizes an isolated integration test against a disposable MongoDB 
 
 | Exact path | Purpose | Dependencies | Acceptance | Status |
 |---|---|---|---|---|
-| `src/lib/server/services/category-service.integration.test.ts` | Persist a small fixture set in an isolated test database and verify the service result | Existing Mongoose model, DB connection helper, DB-3C service | Loopback + dedicated test DB guard; unique test slugs; cleanup; verifies active ancestor visibility and real query execution | approved |
-| `package.json` | Add a separate `test:integration` script | Existing Node 24/tsx | Script runs integration test only when `MONGODB_URI` is explicitly supplied | approved |
-| `.github/workflows/ci.yml` | Add ephemeral MongoDB 8.0 CI service and run integration test with CI-only credentials/database | GitHub Actions service container | Health-checked service; no repository secrets; integration tests run before type-check/build; all workflow steps pass | approved |
-| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 persistence/service integration evidence | CAT-01 | Still partial; no route or production readiness claim | approved |
-| `docs/MASTER_STATE.md` | Record DB-3D scope and verification limits | CI and actual changed files | Dedicated test DB only; synthetic public route unchanged | approved |
-| `docs/BATCH_LOG.md` | Record exact implementation, review and CI evidence | Actual CI result | No unobserved result claimed | approved |
+| `src/lib/server/services/category-service.integration.test.ts` | Persist a small fixture set in an isolated test database and verify the service result | Existing Mongoose model, DB connection helper, DB-3C service | Loopback + dedicated test DB guard; unique test slugs; cleanup; verifies active ancestor visibility and real query execution | complete |
+| `package.json` | Add a separate `test:integration` script | Existing Node 24/tsx | Script runs integration test only when `MONGODB_URI` is explicitly supplied | complete |
+| `.github/workflows/ci.yml` | Add ephemeral MongoDB 8.0 CI service and run integration test with CI-only credentials/database | GitHub Actions service container | Health-checked service; no repository secrets; integration tests run before type-check/build; all workflow steps pass | complete |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 persistence/service integration evidence | CAT-01 | Still partial; no route or production readiness claim | complete |
+| `docs/MASTER_STATE.md` | Record DB-3D scope and verification limits | CI and actual changed files | Dedicated test DB only; synthetic public route unchanged | complete |
+| `docs/BATCH_LOG.md` | Record exact implementation, review and CI evidence | Actual CI result | No unobserved result claimed | complete |
 
 Batch limit: one new integration test plus package-script and CI-workflow updates (three code/config files). No migration, seed, API, route, production connection or public category-page replacement is authorized.
+
+DB-3D verification: CI run `46292255872` passed all workflow steps, including MongoDB 8.0 integration, lint, model tests, type-check, production build and container teardown for commit `33a700c6315ae63dad115d982d14487961fccb39`. This proves the dedicated CI test database integration only; production persistence and route acceptance remain unverified.
