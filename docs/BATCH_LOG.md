@@ -771,3 +771,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Removed the duplicate generic “Browse categories” shortcut section from homepage; kept the dedicated category browser and compact brand-category selector.
 - Test coverage extended to verify brand-only and category+brand filtering returns no other brand/category records. Existing npm run test:models already includes the test file; no dependency changes.
 - Latest code commit: bbea5b02740245d96b522486eced73a6b6f15bfc. Static review performed. CI status and owner browser/responsive check not confirmed.
+
+
+### Brand URL refinement
+- Brand card URLs now use the brand slug as the path identity and preserve only the selected category query; removed the redundant duplicate brand query parameter.
+- Latest application code commit: a5e3de33a64f7b261e532525c2b64681b67e4fde. New CI run pending.
