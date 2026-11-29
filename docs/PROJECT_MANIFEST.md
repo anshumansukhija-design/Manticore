@@ -17,7 +17,7 @@ Status: exact-path authority. Batch 1A was owner-approved and implemented. The o
 | next.config.ts, tsconfig.json, eslint.config.mjs, postcss.config.mjs, next-env.d.ts | framework/tool configuration | existing foundation |
 | src/app/layout.tsx, src/app/page.tsx, src/app/globals.css | app shell, homepage and styles | existing; user previously verified homepage HTTP 200 |
 | src/components/site-header.tsx, site-footer.tsx, product-card.tsx | shared storefront components | existing; header navigation is planned for correction |
-| src/lib/sample-products.ts | demo catalogue | complete; must remain clearly labeled as sample |
+| src/lib/sample-products.ts | deterministic synthetic test fixture | complete; must remain clearly labeled as synthetic |
 | public/manticore-mark.svg | brand mark | existing |
 | .github/workflows/ci.yml | CI workflow | latest inspected CI run passed |
 | README.md, PROJECT_STATUS.md | project overview/status | reconciled 2026-11-29 |
@@ -106,9 +106,9 @@ Purpose: populate the existing demo storefront with a large, explicitly syntheti
 
 | Exact path | Purpose | Status |
 |---|---|---|
-| src/lib/sample-products.ts | Replace four samples with deterministic synthetic fixtures: 30 categories, 45 shops, 30 sellers, 24 demo brands, 600 published listings plus 60 draft and 60 suspended records; category-specific attributes, variants, SKU, price, stock, condition, and dataset integrity checks | approved; implemented; CI pending |
-| src/app/products/page.tsx | Implement GET-based search, category/shop/brand/stock/condition/price filters, sorting, pagination, result counts and truthful demo disclosure | approved; in-progress |
-| src/app/products/[slug]/page.tsx | Add functional detail route for each published synthetic listing; show generated attributes/variants/stock and no fake purchase action | approved; in-progress |
+| src/lib/sample-products.ts | Replace four samples with deterministic synthetic fixtures: 30 categories, 45 shops, 30 sellers, 24 demo brands, 600 published listings plus 60 draft and 60 suspended records; category-specific attributes, variants, SKU, price, stock, condition, and dataset integrity checks | complete; CI verified (run 46250986602) |
+| src/app/products/page.tsx | Implement GET-based search, category/shop/brand/stock/condition/price filters, sorting, pagination, result counts and truthful demo disclosure | complete; CI verified (run 46250986602) |
+| src/app/products/[slug]/page.tsx | Add functional detail route for each published synthetic listing; show generated attributes/variants/stock and no fake purchase action | complete; CI verified (run 46250986602) |
 | docs/PROJECT_MANIFEST.md | Record exact approved paths and acceptance criteria | in-progress |
 | docs/QA_CHECKLIST.md | Add synthetic catalogue acceptance and validation coverage | approved |
 | docs/BATCH_LOG.md | Record review and verification evidence | approved |
@@ -126,3 +126,9 @@ Purpose: populate the existing demo storefront with a large, explicitly syntheti
 - Run lint, typecheck and build in CI; review changed files/diffs and all edge cases. Browser interactions remain owner-side Codespace verification unless an actual browser tool is available.
 
 UX-1 homepage/header correction remains proposed and is not included in DEMO-1.
+
+### DEMO-1 verification record
+- Code commit: `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.
+- GitHub Actions run `46250986602`: install, lint, typecheck and build all succeeded. Build output includes `/products` and `/products/[slug]`.
+- Dataset self-checks are included in the module and the successful CI build completed without throwing.
+- Browser-level checks in the owner's Codespace remain pending; CI does not prove every user interaction works in a real browser.
