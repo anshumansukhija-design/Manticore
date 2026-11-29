@@ -401,3 +401,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Homepage now presents product listings first, followed by compact category shortcuts, demo shop discovery and brand links. The oversized abstract hero, category tile grid, default seller banner and inert product-card favourite/marketing overlay were removed.
 - No campaign banner is rendered because an admin homepage/experience manager is not implemented. Demo products, prices, shops and brands are synthetic and labeled. Full catalogue, category browser and shop directory remain separate functional destinations.
 - Latest application code commit: `2b0def564781ed32e8873e3d6393e28387468307`. The homepage displays 12 in-stock published synthetic listings across categories before compact category shortcuts. Dead header/drawer seller links are hidden until onboarding has a real destination. GitHub CI status was not surfaced; CI and owner-side live browser/responsive/accessibility checks are pending. Do not claim verified until evidence is available.
+
+
+## NAV-2G — category mega-menu implementation (2026-11-30)
+- Added the real desktop category dialog and mobile full-screen category panel. Desktop All Categories, mobile drawer All Categories and bottom Categories now open the menu; there is no separate desktop category strip. The duplicate desktop Search nav action is hidden; global search remains in the header and Search remains in mobile bottom navigation.
+- The menu uses the same category tree/source as the category browser via the existing guarded `getCategoryPageData()` service. It supports arbitrary-depth traversal, root rail, path breadcrumbs, back-one-level, view-all-family and browse-all links.
+- Existing synthetic taxonomy has flat category families, so it shows explicitly labeled synthetic product-type shortcuts when a family has no children. Product-type fixture labels are passed compactly from the server; the entire demo catalogue is not imported into the client bundle.
+- Accessibility implementation: modal dialog, initial focus, Escape close, Tab/Shift+Tab containment, focus return, root-rail arrow/Home/End, native Enter/Space activation, visible focus and mobile safe-area handling.
+- Code head: `1888f24cafb7272d6c1e029732ea92ea7424b11c`; manifest update: `5733707474bc26c5fd6e1a66d6765231d3a4b642`.
+- GitHub status/workflow lookup did not surface CI evidence. CI and owner-side desktop/mobile/responsive/keyboard/screen-reader checks remain pending. Do not claim verified.
+- Next: owner pulls latest `main`, tests category menu on desktop and 320/375px mobile, then report screenshot/console issues. Continue with next exact-path approved batch only after this review.
