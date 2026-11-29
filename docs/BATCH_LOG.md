@@ -392,3 +392,14 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Audited unique IDs: no duplicates; OPS-04 through OPS-09 each appear once. Cross-document checks passed for Section 69 and its required references.
 - Manifest completion commit: `9e3b1f199527df7b4a075dd9a8a43a086b69f725`.
 - CI run `46278297890` for preceding head `f9128e41d04578a287ebb8b6180a1f32c805795a` was in progress; latest commit CI was not yet checked. No application/operational tests or pilot acceptance were performed.
+
+
+## DOC-REVISION-2 — owner revision review and remaining acceptance closure (2026-11-29)
+- Verified default branch `main` at the start of this batch and checked canonical requirements against the latest owner revision. Most requested operational details were already specified in §§39, 41.7, 43, 46.8, 47.9–47.12, 48.1–48.17, 51 and 67–69; avoided copying them into duplicate sections.
+- Approved exact documentation paths in manifest commit `f42e66c37d0b64c08d414d4a41dfab302b600b06`.
+- Added canonical Section 70: remaining gaps for canonical product merge/split; spreadsheet formula-injection and file safety; effective-dated price rules; gated B2B procurement/credit; support SLA clocks; feature/API/integration lifecycle; event taxonomy/analytics governance; signed pilot evidence package. Canonical commit `93965ab83899b40e6abf2a79a5d4515651e82bf1`.
+- Added unique `REV70-*` traceability rows and corrected active traceability heading to 17 gates (commit `6251c11e6a0ef600b8bcec79dc378ed7f0f9339e`). Added pending QA acceptance (commit `910cf2386b6ede3d530839470c38faa9da96f2df`) and release gates/corrected stale 16-gate wording (commit `7426a4a39e627131cfe4b2eb5e6e3b95523e10d9`).
+- Updated roadmap references to current 17 gates and Sections 1–70, preserving source PDF's old 16-gate count as historical provenance (commit `7ab3f4bdf455ef6158bacc4301c643600e5f63ac`). Recorded the audit and implementation boundary in MASTER_STATE (commit `2925182b7ef3f551af846118587e70682c126ba6`).
+- Self-audit: Section 70 exists; all eight `REV70-*` IDs appear once in traceability; QA has all revision acceptance topics; release checklist states 17 gates; active 16-gate release/traceability wording is absent; roadmap explicitly labels source PDF's 16 as historical. Section 47.9 remains phase authority and 47.10/47.12 owner decisions remain gated.
+- Documentation-only. No application code, schema, migration, provider, market activation or live-money capability changed. No feature/security/browser/operational acceptance tests were run.
+- CI for main head `2925182b7ef3f551af846118587e70682c126ba6` was in progress at log preparation: run `46278672102`. Do not claim a green result until this run completes; later documentation commits will also need their own final-head check.
