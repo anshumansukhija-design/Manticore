@@ -433,3 +433,11 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Self-review: earlier validator typing failures were fixed; deprecated synchronous Mongoose test validation was replaced with async validation. Category is inactive by default. Direct self-parent validation is present; indirect cycles and resource/depth safeguards are not.
 - Manifest commit `88c66b53a875710b2ce74090d904f4cb42f09274` marks the exact DB-3A paths complete and CI-DB-3A verified. Traceability records CAT-01 as partial and CAT-02 as not implemented.
 - No database connection was used by model tests; no schema was persisted, migration created, route switched, or production capability activated. CI for the documentation-only closure commit remains subject to its own latest-head status check.
+
+
+## DB-3B — safe category tree utility (2026-11-29)
+- Manifest authorization commit: `73ba831eb200abae2e1d692f2e64d766a17b49cc`.
+- Code commits: package test command `238dbb94e18473174ae5d83efd78de60a05366cc`; initial utility `10840c3cb29ce93e7ca37427fc998d4a9130f784`; tests `c15ff9b2e52524fe4374a4790929a3b3924abe07`; audit fixes `5daa58f4ec263345a82ace65c7a0fc457301aeb2`; server-only boundary `cb28ec07c7ba25a8900e078145415935783dae30`.
+- CI on earlier tree-test commit `c15ff9b` passed; its model/tree test step passed and workflow completed successfully. CI run `46291581808` for final code commit `cb28ec07` had lint, tests and type-check passed; production build was in progress when recorded.
+- Self-review changed locale-dependent `localeCompare` ordering to deterministic code-point comparisons and removed spread-based child stack insertion to avoid argument-size failure for large sibling sets. No recursion is used by tree construction/cycle checking/sorting.
+- Partial CAT-01 utility only; no DB persistence/API or storefront integration. CAT-02 remains not implemented. Final code CI status must be checked before closure.
