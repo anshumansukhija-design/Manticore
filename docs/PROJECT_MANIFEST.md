@@ -48,7 +48,7 @@ All paths below exist. The comprehensive product blueprint was added and linked 
 - src/app/page.tsx — homepage foundation (demo content; next design correction pending).
 - src/app/products/page.tsx — demo catalogue route; not intended to be a redundant top-level destination in final navigation.
 - src/components/site-header.tsx — current header still contains Discover, Products and Shops; this is known to conflict with the accepted navigation direction and some destinations are not implemented.
-- Individual product detail, complete shop directory, category browsing/search, seller/customer/admin, database/API and commerce routes are not implemented.
+- Individual product detail and searchable shop directory are implemented. The category browse page is being added in UX-3. Seller/customer/admin, database/API and commerce routes are not implemented.
 
 ## Next application batch — proposed, not yet authorized
 | Batch | Exact path | Purpose | Dependencies | Status |
@@ -141,3 +141,18 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 | src/app/page.tsx | Add a visible Browse all shops link from homepage shop discovery | complete; CI pending |
 
 Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for shop directory commit 78333ca813e807f8151b9bdb121cfb19bba5820d. The homepage category expansion commit 6539beb8e7a0457a8dd18a856c032790f46945b8 passed all four checks in run 46252224262.
+
+
+## UX-3 — Category browser inspired by owner reference (owner-authorized 2026-11-29)
+
+| Exact path | Purpose | Dependencies | Status |
+|---|---|---|---|
+| src/app/categories/page.tsx | Add a category discovery page with a left category rail and a responsive grid of product-type links for the selected category; use existing fixture taxonomy only | demoCategories and /products query filters | approved; in progress |
+| src/app/globals.css | Add responsive category-browser styling, active state, accessible focus and mobile category navigation | existing design tokens | approved; in progress |
+| src/components/site-header.tsx | Make Categories navigation open /categories instead of only scrolling to homepage | category browser route | approved; in progress |
+| docs/PROJECT_MANIFEST.md | Record exact approved paths and acceptance | owner request and reference screenshot | documentation |
+| docs/MASTER_STATE.md | Record implementation, verification and limitations | UX-3 outcome | documentation |
+| docs/BATCH_LOG.md | Record review and verification evidence | UX-3 outcome | documentation |
+| docs/QA_CHECKLIST.md | Record category-browser acceptance and test evidence | UX-3 outcome | documentation |
+
+Acceptance: all 30 existing synthetic categories are navigable; the active category is URL-driven and validated; its 12 existing fixture item types link to /products with category and query filters; desktop uses a vertical left rail and tile grid; mobile remains usable; demo content is clearly disclosed; no product facts or image assets are invented. Code batch is limited to the three approved application files. Browser visual testing remains owner-side unless actual browser access is available.
