@@ -432,3 +432,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Application changes: `2e1c6a927c4f`, `fe4f1a0ac9f9`, `a06467272baf`, `f7ca0d523805`, deletion `d8b7704c3293`.
 - Static self-review confirms no category mega-menu import/state/render, no modal CSS, no category-tree data loaded in root layout, and category registry entries point to `/categories`.
 - CI and owner browser verification pending; no successful build claimed.
+
+
+## BRAND-DISCOVERY-1 — category-specific brands (2026-11-30)
+- Added `/brands`: select a category (e.g. Footwear), then search/choose only brand fixtures linked to published listings in that category. Brand cards show listing counts and preserve category+brand in the catalogue destination.
+- Synthetic listing brand assignment now gives each category five associated brand fixtures instead of almost every brand appearing in every category. These remain generic synthetic brands, not real brand data.
+- Header/drawer/footer Brands links point to `/brands`; homepage brand discovery now points to the category-first directory instead of showing a mixed generic brand list.
+- Catalogue Brand filter is category-dependent: selecting a category limits available brands to that category's published listing associations. Invalid category/brand combinations are cleared.
+- Added brand-category dataset tests to `test:models`.
+- Static diff self-review: checked route destinations, query preservation, category-based association derivation, and synthetic disclosure. No real-world brand associations were invented.
+- Latest code commit: `c464e8c1ebaf2ca37714a8b61b4ef6beb30473f8`. GitHub status/workflow response was empty; tests, lint, typecheck, build and browser checks remain pending.
