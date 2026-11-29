@@ -277,6 +277,22 @@ After any change, update only relevant docs with observed facts. Preserve histor
 
 ---
 
+## 20. Source authority, precedence and conflict resolution
+
+Use this document as the expanded owner requirements reference, not as a substitute for the live implementation or exact manifest.
+
+Precedence for decisions:
+1. Explicit, latest owner-approved product decision.
+2. Current repository implementation and verified state for claims about what exists.
+3. Approved PROJECT_MANIFEST.md for which exact paths may be changed.
+4. PROJECT_SPEC.md, architecture/decision records, data/API contracts and dependency map for technical contracts.
+5. This requirements/process document and MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md for target product scope.
+6. Roadmap/prompt examples and proposed architecture trees as guidance, not automatic file or dependency approval.
+
+When two sources conflict, record the conflict in project controls and batch log, preserve working code and user changes, and ask only for the decision that cannot be safely inferred. Do not treat a target route/tree, sample category, provider suggestion, stage number or example prompt as permission to create files, select a paid provider, activate a market or claim a feature is live.
+
+Requirements may be refined as the business model and provider constraints become known. Preserve the original intent, identify the reason for the change, update traceability and ensure the new requirement is reflected in the manifest, contracts, tests and current-state records before implementation.
+
 ## 21. Customer journeys and page-level behavior
 
 This is a functional contract, not a claim that these routes or services already exist.
