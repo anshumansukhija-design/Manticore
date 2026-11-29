@@ -1894,3 +1894,78 @@ The following ten notifications are required configurable entries. They remain u
 - Acceptance tests must cover every content type; create/edit/preview/schedule/publish/pause/expire/rollback; role restrictions; invalid and deleted destinations; market/locale/device eligibility; conflict/fallback; mobile/keyboard/screen-reader behavior; reduced motion; popup frequency/dismissal; ad labeling; impression/click deduplication; consent; cache invalidation; and audit history.
 - These are product requirements only. They do not mean banner/hero/popup/carousel/ad management, ad serving, ad network integrations, analytics, campaign billing or any related Admin UI has been implemented or is production-ready.
 
+## 56. Admin Category Creation, SEO Governance and AI-Readable Taxonomy
+
+### 56.1 Category Management workspace and creation workflow
+
+- Build a robust, dedicated **Admin Categories & Taxonomy workspace** with a category tree, search, filters, status, market/locale, product count, SEO/indexing health and last updated information. It must remain usable for very large taxonomies through pagination, lazy tree loading and server-side search.
+- Provide a full create/edit category page—not a minimal name-and-image form—with logically grouped sections/tabs such as identity and hierarchy; category page content and media; product type and attribute schema; SEO and URL; AI/search understanding; market, seller and compliance rules; preview, validation and publication.
+- Required identity fields include stable internal ID, category name, parent category (or root), localized display names, slug, category type, status and sort/order. Stable IDs must not change when names, slugs, parent or translations change.
+- Support create, edit, duplicate-as-draft, move, reorder, publish, unpublish, deactivate and archive with permission checks and audit. Merge only through an approved migration workflow. Deletion must be guarded by product/child/URL/attribute references and normally use deactivation or explicit migration instead of destructive deletion.
+- Parent selection must support any depth of the recursive taxonomy; do not limit the editor to a fixed number of levels. Show the complete breadcrumb path and parent/child context. Prevent self-parenting, descendant-parenting, cycles, invalid root transitions and conflicting slugs.
+- Support bulk import/export with schema validation, dry-run, row-level error report, duplicate detection, parent resolution by stable ID or validated path, safe rollback and permission controls. Never partially publish a malformed import.
+- Provide autosave or safe draft saving, unsaved-change warning, server validation, helpful field-level errors, keyboard accessibility, responsive layout and a preview of the resulting public category page.
+- A category may be a navigable parent and also receive products only when its category policy explicitly permits it. Show this setting clearly and validate resulting listing/filter behavior.
+
+### 56.2 Category content and page composition
+
+- Category page content may include localized H1/title, concise introduction, longer editorial description, category image/thumbnail, optional banner, approved content blocks, subcategory navigation, product listing configuration, filters, sorting and FAQ only when supported.
+- Admin can select validated subcategories, curated products/shops or campaign references. Auto-populated content must use real, eligible catalogue records and deterministic approved rules; never invent products, ratings, prices, availability or shop facts.
+- Separate user-facing copy from internal admin notes and AI instructions. Internal notes must never be published or indexed.
+- Provide desktop/mobile preview and locale/market preview, including breadcrumb, heading hierarchy, image crop, filters, product grid, empty state and structured data preview.
+- Category-specific content must be useful and distinct. Avoid automatically generating large volumes of near-duplicate or thin SEO pages. Publication/indexing must be governed by content quality and real catalogue value.
+
+### 56.3 Category attributes, product type and seller listing forms
+
+- Admin can define a category's product type and reusable attribute schema, including attribute key/stable ID, localized label, data type, unit, allowed values/range, required/optional status, filter/sort/facet behavior, display order, search relevance and validation rules.
+- Support appropriate types such as text, number, boolean, controlled vocabulary, multi-select, measurement with unit, date and structured specifications. Avoid treating all attributes as untyped text.
+- Define inheritance from parent categories with explicit override/add/remove behavior and visible effective schema. Changes must be versioned and must not silently erase existing listing values.
+- Configure which attributes appear in seller create/edit forms, product detail specifications, filters, facets, AI retrieval and product feed/export. Sellers may supply values only for permitted fields; admin owns the global taxonomy and schema.
+- Provide attribute validation, unit normalization, synonyms, locale-aware labels and controlled value mapping. Do not mix product-specific factual values with category-level descriptive defaults.
+- Category schema edits require impact preview: affected products/listing forms/search facets/filters/feeds/AI index/SEO content and migration needs. Preserve historical listing data and provide a safe migration/reindex plan.
+
+### 56.4 SEO fields and URL governance
+
+- Every category should have a dedicated SEO panel with per-locale fields where relevant: SEO/meta title with length guidance and preview; meta description with guidance and snippet preview; stable slug and canonical public URL preview; indexing directive governed by policy and publication eligibility; optional Open Graph/social title, description and image; optional approved SEO content/FAQ fields; and breadcrumb/title overrides only where semantically valid.
+- Generate sensible default title, description and slug from approved category data, but allow authorized editorial correction. AI-generated suggestions must be labeled as suggestions and require human review before publication.
+- Slugs must be normalized, unique within the correct routing/locale scope, safe, stable and localized when market/locale routing requires it. Preserve stable category IDs independently of slugs.
+- When a published slug or URL changes, require a redirect-impact preview, create an appropriate permanent redirect when approved, prevent redirect loops/chains where possible, and update internal links, canonical references, breadcrumbs, sitemap and feeds. Never silently break old URLs.
+- Canonical URLs must derive from the configured trusted canonical domain and route policy—not the incoming Host header or user-controlled URL. Define canonical treatment for filter/sort/query parameter variants to prevent crawl traps and duplicate pages.
+- Category pages must use semantic heading structure, descriptive internal links, accessible images and clean crawlable HTML. Important category content and links must not depend solely on client-side interaction or AI runtime calls.
+- Add appropriate structured data only when supported by actual page content and current schema policy (for example BreadcrumbList and valid category/product listing structures). Validate schema and do not invent aggregate ratings, reviews, prices or product availability.
+- Category SEO must integrate with the sitemap system: only eligible canonical public pages included; publish/unpublish/slug/locale changes trigger reliable updates; sitemap lastmod reflects meaningful content changes; noindex/private/draft/empty or policy-excluded pages remain out.
+- Support localized metadata, locale-specific canonical and hreflang relationships only for genuinely equivalent translated pages. Do not emit hreflang to missing, unpublished or unrelated translations.
+- Provide SEO health checks and warnings for missing/duplicate titles, missing/duplicate descriptions, invalid or duplicate slugs, broken links, missing alt text, thin content, orphan categories, invalid canonical, redirect issues, noindex conflicts, sitemap mismatch and structured-data errors.
+- Include SEO preview for search snippets, social sharing, breadcrumb trail, canonical, robots directive, sitemap eligibility and URL redirect outcome. Preview is diagnostic, not a guarantee of ranking or indexing.
+
+### 56.5 AI/Search understanding fields and taxonomy ingestion
+
+- The category record must expose a structured, versioned, machine-readable representation to Manticore's AI/search services. AI must be able to read and process all approved category fields and relationships—not just the visible category name.
+- AI/search ingestion should include, where present and authorized: stable category ID, parent ID, full ancestor/descendant path and sibling context; canonical category name, localized names, aliases, synonyms, abbreviations and spelling variants; approved description, product type, intended product scope and inclusion/exclusion guidance; category attributes, units, controlled values, required fields and attribute synonyms; category-specific filters/facets and searchable attribute mapping; approved brand/product-type associations, seller eligibility, market availability and restrictions; SEO title/description and public page content as contextual signals, not higher authority than structured taxonomy or catalogue data; related categories and approved cross-category mappings.
+- Maintain a versioned taxonomy/search document or equivalent structured projection. Do not make AI scrape the public category page as its only source of truth.
+- Category create/edit/move/rename/publish/deactivate, attribute changes, translations and approved synonym updates must trigger durable, idempotent downstream events/jobs to refresh search indexes, embeddings/vector indexes where used, AI retrieval caches, category suggestions, filters/facets, sitemap and relevant feeds.
+- Provide queue health, last indexed version/time, indexing status, retry/reconciliation and safe reindex controls. UI must distinguish saved/published category data from successfully indexed AI/search data.
+- AI retrieval must be grounded in the current authorized taxonomy and actual catalogue. It may suggest a category or map a user's query to category IDs and validated attribute filters, but search service must verify category status, market eligibility, product visibility and permissions before returning results.
+- AI must not invent categories, attribute values, products, shops, pricing, stock, ratings, delivery promises or category membership. If category intent is ambiguous, return multiple valid candidates or ask a clarifying question rather than fabricate a taxonomy node.
+- AI category recommendations for seller listing creation must use the approved category tree and category-specific attribute schema. Suggestions are advisory until confirmed or accepted through a validated workflow; sellers cannot use AI to bypass category eligibility or restricted-product checks.
+- Support query/category mapping evaluation: representative natural-language queries, expected category IDs, attribute extraction, synonyms, ambiguous terms, no-result cases, locale variants and regression tests. Admin may review approved mappings and synonym rules with audit/versioning.
+- Use embeddings or semantic indexing only where an architecture decision approves provider/model, privacy, cost, update lifecycle, fallback and evaluation. Store model/index version metadata and support re-embedding/reindexing without losing canonical taxonomy.
+- AI context must be scoped to public/approved category content and permitted operational metadata. Never send secrets, private admin notes, seller/customer personal data or restricted records to an AI provider. Respect configured data retention and provider privacy terms.
+
+### 56.6 AI-assisted category content and administration
+
+- Admin may request AI assistance to draft category descriptions, SEO titles/descriptions, synonyms, attribute suggestions, FAQ drafts, related-category suggestions and natural-language query examples.
+- AI output must be grounded in existing category schema, approved source facts and market policy. Show source fields/assumptions, flag unsupported claims and allow edit/reject. Do not auto-publish AI-generated content or automatically create unrestricted categories/attributes without human approval.
+- Do not generate deceptive keyword stuffing, repeated doorway pages, fabricated specifications, unsupported health/safety claims, false compatibility, misleading brand claims or copied competitor text.
+- Provide an AI preview/test panel where an admin can enter a sample shopper query and see interpreted intent, selected valid category candidate(s), extracted validated attributes, retrieval sources and fallback/ambiguity behavior. Do not expose hidden chain-of-thought; show concise user-appropriate explanations and grounded evidence.
+- Keep AI-generated suggestions, admin edits, approval and published values separately traceable. Record actor, model/provider/version where applicable, prompt/template version, source category version, review outcome and timestamp without logging sensitive data.
+
+### 56.7 Publication, permissions, governance and acceptance
+
+- Category publication must validate required identity/content fields, parent validity, slug uniqueness, category schema, market/legal restrictions, SEO settings, media and internal references. Provide blocking errors separately from warnings.
+- Define states such as draft, pending review, published, scheduled, inactive and archived, with explicit transitions and role permissions. Public pages, product assignment, AI retrieval and sitemap must follow the authoritative state.
+- Require granular permissions for taxonomy edit, SEO edit, attribute/schema edit, publish, move/merge, bulk import, AI suggestion approval and reindex. Hiding controls is not authorization; enforce all actions server-side.
+- Maintain audit history and versioned rollback. For structural changes, preview affected descendants, products, seller forms, URLs/redirects, SEO, feeds, filters and AI/search index before committing.
+- Acceptance tests must cover deep nested trees, large sibling counts, cycle prevention, localized slugs and metadata, duplicate prevention, attributes/inheritance, product migration, SEO validation, canonical/robots/hreflang/sitemap, redirect safety, accessibility, responsive editor, bulk import dry-run, role authorization, AI ingestion and reindex events, stale-index recovery, grounding, ambiguous query handling, privacy boundaries and rollback.
+- This section defines requirements only. It does not claim a production category editor, SEO workflow, taxonomy database, search index, embedding pipeline, AI category understanding or admin UI is implemented.
+
