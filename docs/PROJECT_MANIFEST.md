@@ -122,6 +122,7 @@ Purpose: populate the existing demo storefront with a large, explicitly syntheti
 - Search/filter controls are labeled, keyboard accessible and submit through URL query parameters.
 - Product cards link to an implemented detail route; detail pages have a clear synthetic-data warning and no purchase/cart action.
 - No fake ratings/reviews, verified badges, real-shop claims or real availability claims are displayed.
+- Homepage featured demo products are selected from published synthetic listings with positive demo stock.
 - Run lint, typecheck and build in CI; review changed files/diffs and all edge cases. Browser interactions remain owner-side Codespace verification unless an actual browser tool is available.
 
 UX-1 homepage/header correction remains proposed and is not included in DEMO-1.
