@@ -89,3 +89,7 @@ Section 48 of `WEBSITE_REQUIREMENTS_AND_PROCESS.md` adds cross-border exporter/r
 
 ## Section 48 review refinement — 2026-11-29
 Section 48 was rechecked on PR #3. Added explicit cross-border delivery-term/version/named-place and itemized landed-cost quote requirements, quote expiry/re-acceptance and DDP lane gating; added checkout/payment partial-failure, idempotency and reconciliation cases. Refund accounting now distinguishes capture, provider settlement and seller payout. These are requirements only; production commerce remains unimplemented.
+
+
+## Section 48.17 governance addition
+Section 48.17 makes the website requirements document the canonical source for Section 48 and requires supporting documents to remain aligned. A documentation update or green CI check does not mean a feature is implemented, legally approved or production-ready. Future implementation needs phase/market approval, owner, exact manifest paths, decisions and acceptance evidence.
