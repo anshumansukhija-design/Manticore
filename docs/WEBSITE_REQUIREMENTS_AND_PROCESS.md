@@ -1063,3 +1063,106 @@ This addendum captures cross-module capabilities that are not fully explicit in 
 - A feature is not production-ready solely because its UI, API or build exists; readiness requires functional, security, operational, legal/provider and market-specific evidence.
 
 These requirements are additional planning coverage, not implementation status. Decisions involving legal obligations, money movement, provider selection, risk thresholds, service objectives or data retention require explicit owner/provider/market approval before activation.
+
+
+## 46. Detailed functional acceptance scope supplied by the owner
+
+This section refines the broad Section 44 inventory into module-level acceptance expectations and records the detailed Admin/Seller/Customer/International checklist supplied by the owner on 2026-11-29. It complements Sections 41–45; it does not mark any capability implemented or override the manifest, dependency order, legal/provider gates or the small-batch rule.
+
+### 46.1 Admin shell — prerequisite for all 31 admin modules
+- Searchable navigation grouped by business domain; no flat, unsearchable menu.
+- Overview widgets configurable by authorized users, with time-range and market selectors. Every metric must be sourced, defined, and link to a filtered report.
+- Breadcrumbs, contextual help, saved filters and recent actions.
+- Reusable data tables: pagination, sorting, filtering, column preferences and permissioned bulk actions.
+- Detail pages show summary, status, relationships, history and permitted actions.
+- All routes/actions define loading, empty, validation, permission-denied, conflict, partial-success and service-error states.
+- A menu item is visible only when its destination is implemented and available to that actor. Hiding a menu is not authorization: every server action independently checks role, scope and ownership.
+- Every bulk operation previews affected records, validates each row, is idempotent, and reports partial failures.
+
+### 46.2 Admin Control Center — module acceptance inventory
+1. **Overview/command center:** real linked metrics and queues for order/payment exceptions, seller/listing moderation, inventory discrepancies, integration health, failed jobs, support SLA, security alerts and ad pacing.
+2. **Homepage/experience manager:** section library; add/remove/reorder; auto-rule, manual, campaign, category, shop and recommendation sources; device/market preview; scheduling and empty-state behavior; draft → preview → validation → atomic publish → monitor → rollback.
+3. **Design/theme/branding:** typed design tokens; licensed fonts with validated weights/sizes/line heights; density/image-ratio controls; light/dark modes; prohibit arbitrary CSS/JS injection; contrast preview, versioning and rollback.
+4. **Navigation/menus:** header, mega-menu, mobile/bottom, account, seller and footer surfaces; internal route, approved external URL, category, search preset, campaign or action item types; validate destinations, duplicate IDs, parent loops, required policy links and safe protocols; menu configuration never grants access.
+5. **Categories/taxonomy:** complete node schema, attribute sets, facets, market availability, seller eligibility, moderation/restriction, tax/compliance mapping, SEO and homepage eligibility; draft/review/publish/change/deprecate; slug history/redirects; prevent orphaned products; preview tree edits and impact.
+6. **Products/catalogue:** canonical products, variants, seller listings/offers, listing review, bulk import and duplicate review; validate transitions; duplicates are suggestions for human review, never silently merged.
+7. **Shops/brands/businesses:** complete public directory; featured is only a curated subset; exclude suspended/closed entities; no unsupported verified/popular/top-rated badges.
+8. **Sellers/verification:** applications, protected KYC cases/documents, information requests, suspend/reactivate, ownership/staff controls and appeals; step-up authentication for sensitive actions.
+9. **Customers/customer groups:** masked support tools, consent/preferences, lock/unlock, privacy requests and controlled exports; mask PII in lists and logs.
+10. **Orders/fulfillment:** independent order, payment, fulfillment, return and settlement state machines; seller suborders/fulfillment groups and partial outcomes; each transition specifies actor, precondition, side effect, event, reason and audit.
+11. **Inventory/stock:** adjustments, append-only ledger, reservations, reconciliation and negative-stock prevention; adjustment requires permission and reason.
+12. **Cart/checkout/commerce rules:** order limits, compatible payment/shipping methods, cart validation and market rules; server-calculated totals; client totals are untrusted.
+13. **Payments/gateways:** provider state, transactions, failures, refunds, reconciliation, signed webhook monitoring, sandbox/live separation and live activation approval; only verified provider evidence confirms payment, never a browser redirect.
+14. **Commissions/fees/payouts:** versioned effective-date rules, category/seller overrides, ledger, holds, statements, failed-payout queue and reconciliation; immutable amount/currency snapshots; payout lifecycle pending → eligible → scheduled → processing → paid, or failed/held/reversed.
+15. **Shipping/delivery/returns:** zones, rates, coverage, protected carrier credentials, labels/tracking, exceptions and return windows; returns scoped by line and quantity.
+16. **Promotions/coupons/campaigns:** eligibility, exclusions, stacking, budgets/usage caps, schedules/timezones, rounding, refund treatment and abuse controls; separate seller-funded and platform-funded discount ledger treatment.
+17. **Advertising/sponsored listings:** placements/inventory limits, creative review, budgets, pacing, billing, reporting and invalid-traffic handling; conspicuous labels, independent organic ranking and immediate suppression of ineligible listings.
+18. **Search/AI Search:** provider/model, status, limits/cost, synonyms, mapping, relevance/ranking, query analytics, no-result/failure reports, fallback, test console, evaluation and abuse/rate controls; AI returns validated intent only, while deterministic search enforces permissions, eligibility and database truth.
+19. **Reviews/ratings/moderation:** reports, evidence, policy decisions, appeals, verified-purchase eligibility and rating aggregation; no fabricated reviews/ratings.
+20. **Content/SEO/media:** campaign/static/help pages, metadata, sitemap, redirects, structured metadata, media library, alt text and publication workflow; draft/publish versions.
+21. **Google/Meta/marketing:** approved GA4, Search Console, Merchant Center, Ads, sign-in, reCAPTCHA, Maps/address, Tag Manager only under approved tracking design; Meta Pixel, Conversions API, catalogue sync, attribution and supported FB/IG sign-in; consent-aware tracking and least-privilege OAuth.
+22. **Other integrations/API connections:** payment, email/SMS, WhatsApp Business, push, logistics, tax, FX, ERP/PIM/WMS/accounting/CRM, affiliate, feeds, webhooks and marketplace APIs; lifecycle connect/authorize/scopes/configure/test/status/logs/sync/health/disconnect/revoke/rotate with masked credentials.
+23. **Analytics/reports/exports:** sales, orders, customers, sellers, product/category/search/ad performance, revenue, commissions, payouts, refunds, inventory and geography; permissioned, audited exports with documented metric definitions and freshness.
+24. **Support/tickets/communication:** queues, assignment, escalation, SLA, templates, localization, retries and suppression; customer/seller communication history.
+25. **Countries/languages/currencies:** market configuration for country, locale/language, currency/format, timezone, units, tax, payments, shipping, returns, KYC, product restrictions, localized policies/catalogue/support and URL/domain; activation requires checklist and explicit approval.
+26. **Tax/legal/policies:** jurisdiction/product/transaction-based tax, VAT/GST, invoices, policies, restrictions, seller eligibility and approval evidence; never use a global hardcoded tax rate.
+27. **Trust/safety/risk/fraud:** risk queues, reports, alerts, account actions, appeals and audit; seller verification, counterfeit reports, complaints and disputes.
+28. **Notifications/templates:** rules, localization, retries, suppression, email/SMS/WhatsApp templates, order alerts and seller/platform announcements.
+29. **Users/roles/permissions:** role templates, permission matrix, MFA, sessions and step-up auth; server checks; sensitive/irreversible changes require confirmation and immutable audit.
+30. **System settings/platform health:** feature flags, health, backups, incidents and typed configuration registry with key, scope, schema/type, default, allowed values, secret flag, rollout, owner, validation, audit and version; no giant untyped settings bag.
+31. **Audit/security/compliance:** immutable events with actor/role/action/target/time/request ID/reason/redacted before-after/source/result; ordinary users cannot edit/delete audit records.
+
+### 46.3 Seller portal — detailed acceptance
+- Onboarding: application, identity/business verification, validated document types/sizes and protected storage; case states draft → submitted → under_review → info_requested → approved/rejected/appeal; market-specific eligibility; seller → shops → listings → inventory → orders ownership.
+- Dashboard: real pending approvals, low stock, unfulfilled orders, returns and payout status from instrumented records only.
+- Shop: logo/banner, description, industry/category, policies, service areas, hours, approved contact channels; least-privilege staff invitations/revocation if enabled; suspension/closure immediately removes public visibility and purchase eligibility.
+- Listings: create/edit/duplicate/draft/submit/pause/archive; validated bulk edit/import/export with row-level results; variants, SKU/barcode, category attributes, media, pricing, MOQ and market availability; controlled lifecycle draft → submitted → under review → approved/published → rejected/paused/out of stock/suspended/archived.
+- Inventory: reasoned append-only adjustments, history, optional approved locations, low-stock thresholds, reservations, returns/restock and reconciliation; concurrency-safe no-negative-stock controls.
+- Orders: seller-specific fulfillment groups; accept/decline rules, packing, shipment/pickup, tracking, cancellation and exceptions; seller cannot mark payment paid.
+- Promotions/analytics: eligible seller-funded promotions with budget controls; analytics only from instrumented events.
+- Settlements: fee/commission breakdown, pending/held/available/paid, statements, payout history; failed payouts remain payable pending reconciliation; seller cannot edit balance or self-approve payout.
+- Support/security: disputes, returns, appeals, notification preferences, payout/tax/legal profile and security settings.
+- Mandatory tenant QA: Seller A cannot read/change/delete Seller B private shop/listing/inventory/order data. Bulk actions are idempotent and return row-level validation/partial-failure reports.
+
+### 46.4 Customer/storefront — detailed acceptance
+- Discovery: homepage exposes search, categories, products, shops/brands and active campaigns; complete active nested taxonomy; category selection synchronizes URL, selected state, heading, breadcrumb and results; filters/sort preserve valid query state and reset/validate pagination.
+- Category mega-menu: vertical family rail with distinct active state; selected family heading and multi-column subcategory tiles with image/concise label; valid destination links; mobile accessible selector/drawer/scroll; keyboard/focus/touch-target support; licensed/owned imagery and meaningful alt text; imagery does not define catalogue membership; category-specific attributes/facets.
+- Product detail: breadcrumbs, title/brand/model, accessible gallery; canonical product separate from seller offer; shop, price/currency/tax/shipping disclosure, variant/SKU, stock/quantity rules, specs, approved manuals, configured delivery coverage, market warranty/returns, only implemented actions, grounded related products, report action and all states.
+- Shop profile/directory: unique URL, identity/description/category, approved public location/service area/hours/contact, catalogue/brands/offers/policies/evidence-backed status, search/filter/pagination/report/contact; follow/save only if implemented; suspension/closure immediately affects visibility and eligibility.
+- Account/post-purchase: verified contact, addresses, market/language, consent/privacy, session security; orders/tracking/cancellation/returns/refunds/reviews/wishlist/notifications; event-based timelines and address-change rules; customer private-data isolation.
+- Cart/checkout: out-of-stock variants remain identifiable but disabled; paused/suspended listings show safe unavailable state without private moderation details; zero-result filters retain selections and offer clear/relax controls; price/stock changes require clear notice and acknowledgement where material; atomic stock reservation/revalidation; block ineligible market/shipping/listings before charge; expired holds revalidate; partial fulfillment/cancel/return/refund by line/group; safe deep links and appropriate unavailable/410 behavior.
+- Wallet: available/pending/processing/promotional balances and currency; verified provider funding only; split tender shown clearly; complete final breakdown; supported refund destination choice; transaction detail/reference/history/filter/pagination/states; promo credit separated from cash and with explicit expiry/eligibility/refund/transfer rules.
+
+### 46.5 International market acceptance
+- Market profile fields: country/region, locale/language, currency/format, timezone/date, units, tax, payment, shipping, returns, KYC, restrictions, localized policy/catalogue/support and URL/domain.
+- Enforce activation checklist: legal entity/market role; seller KYC; product restrictions; tax/invoice; payment/refund/reconciliation/settlement; shipping/returns; local policies/support; FX/rounding; privacy/consent/retention; security/QA/monitoring and owner sign-off.
+- Money: integer minor units or documented decimal-safe representation; ISO currency; immutable order/payment/refund/commission/payout snapshots; FX source/time/fees/rounding; no historic rewrite or implicit conversion; separate approved conversion quote; reconcile order ledger/provider/refund/settlement/payout.
+- Tax from approved jurisdiction/product/transaction facts and engine; no hardcoded global rate; category compliance and market invoices.
+- Payment method eligibility by market/order type, verified webhooks and live approval; licensed providers where required.
+- Shipping coverage/zones/rates/carriers/returns/cross-border customs.
+- Localization: stable language-neutral IDs; localized taxonomy/attributes/CMS/menus/policies/help/templates; source locale and reviewed machine translation; do not auto-change specs/legal/safety text; fallback requested locale → market default → platform default; critical legal/checkout text blocks activation if missing unless approved fallback; version translations and reindex; test RTL/collation/pluralization/format/slugs/redirects/completeness.
+- Privacy: purpose/market consent, revocation propagation, data inventory, legally reviewed retention, verified privacy request workflow; deletion revokes sessions/tokens, disables account, anonymizes non-required public data, unlinks integrations and retains only required records; document cache/search/derived/backup expiry.
+- Optional B2B and local-service modules only with explicit approval; negotiated pricing must not leak into public search/cache; local services require separate booking/liability/provider model.
+- Wallet legal gates: market-specific legal/tax/accounting/provider/compliance approval; Manticore must not imply bank/licensed wallet status; funding/transfers/withdrawals stay disabled until approved.
+
+### 46.6 Cross-cutting acceptance details
+- Data/server: connection pooling/indexes/migrations/transaction-capable deployment; one DB access pattern; repository/service layer; explicit module contracts.
+- Auth: recorded provider decision; server-side roles/ownership; MFA/session controls; step-up for sensitive actions.
+- APIs/events: versioned schema/auth/permission/ownership/pagination/errors/rate/idempotency/audit; typed errors/correlation IDs/no stack trace leakage; signed/replay-protected bounded webhooks; reliable outbox; durable retry/backoff/dead-letter jobs; safe operator replay; cache freshness/invalidation and private-cache isolation.
+- Media: authenticated upload intents; detected MIME/magic/extension/size/dimensions/pixel/ownership checks; proposed JPEG/PNG/WebP/AVIF, max source 10 MB and bounded pixels (limits to be validated/approved); SVG disabled absent reviewed sanitization/rasterization; quarantine/scan/moderate; responsive variants; controlled private access; localized alt/rights/takedown; orphan cleanup grace; lifecycle initiated → uploaded → scanning → processing → approved/rejected → cleanup_pending.
+- Reliability: isolated dev/preview/staging/prod; safe liveness/readiness; redacted structured logs, request IDs, errors/metrics/traces/alerts; monitor API/search/DB/queue/payment/webhooks/inventory/storage/provider cost; backup/restore drills; deployment/migration order, flags, canary/rollback/release notes; incident severity/owner/runbook/customer comms/evidence/postmortem; owner-defined RPO/RTO.
+- CI/QA: reproducible lockfile install, format/lint/typecheck/unit/integration/build/migration validation/secret+dependency scan/browser smoke; branch protection; unavailable tests disclosed; maintain 16 mandatory gates already enumerated in Section 44/QA.
+- Accessibility/performance: WCAG 2.2 AA target; semantic/keyboard/focus/forms/status/contrast/reduced motion/touch targets; menus/dialogs/drawers/tabs/filters/carousels/pagination focus; responsive widths and no hover-only/overflow; measured Core Web Vitals/image/JS/API/search budgets.
+- Traceability: requirement ID → source → journey/module → exact manifest paths → API/data contract → acceptance test → status/evidence; ID families EXP, CAT, SHOP, ADM, INT, COM, FIN, ADV, MKT, SEC, OPS, QA.
+- Decision register: reservation TTL, cancellation/completion, commission/discount/refund/payout, tax/invoice, ad charging/attribution/invalid traffic, AI provider/model/schema/budget/evaluation, media/storage/retention, locale fallback/completeness, privacy retention/deletion, secrets/rotation, incident response.
+
+### 46.7 Explicit acceptance definition
+- Admin: every visible item has a real route/action; sensitive actions are server-authorized, reasoned and audited; no editable raw balances/fake metrics/dead links; bulk actions are previewed, validated, idempotent and row-resulted.
+- Seller: tenant isolation proven; only permitted actors transition listings/inventory/orders/payouts; seller cannot confirm payment or edit balances.
+- Customer: private data isolation proven; no fabricated claims; cart/checkout edge cases tested; wallet reconciles.
+- International: activation gate enforced; money snapshots immutable; localization fallback/RTL/formatting tested; legal/provider approvals evidenced.
+- Cross-cutting: all mandatory gates have evidence; CI/a11y tests run; restore drill and incident runbook exist.
+- These criteria define completion evidence. They do not assert that any area is complete today.
+
+## 46.8 Mapping note
+Section 46 explicitly enumerates the owner's 31 Admin modules and detailed Seller, Customer, International and Cross-cutting acceptance criteria. Where Sections 44–45 already state a requirement, Section 46 makes its module-level behavior and completion evidence more precise; it does not silently replace or contradict those earlier sections.
