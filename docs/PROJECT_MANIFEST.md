@@ -801,6 +801,25 @@ Purpose: establish the distinct menu surfaces and stable planned item/group IDs 
 
 Batch limit: three code files. No route/page, authentication, seller/admin feature, API, permission enforcement or new dependency is authorized by this registry batch. Menu visibility is not access control; server-side RBAC/ownership remains mandatory.
 
+## NAV-2H — planned account, seller, admin and utility menu registry (owner continuation 2026-11-30)
+
+Purpose: register the distinct menu surfaces and stable planned IDs from the owner checklist and requirements Sections 6, 9, 24 and 44. This is registry architecture only. No empty pages or dead links are exposed.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/navigation/registry.ts` | Add customer-account, seller-portal, admin-control-center and footer shop/sell/support/legal surfaces; group metadata; stable planned entries; registry-vs-visible queries | Account entries require authenticated context; seller/admin entries role-scoped; wallet/offers conditional and unfinished destinations stay hidden; parent group must be visible before child link; current storefront behavior preserved; no authorization implied | implemented; CI pending |
+| `src/lib/navigation/registry.test.ts` | Test stable IDs, surface/group registration, hidden planned entries, role/condition filtering and current storefront behavior | Node test runner passes; no planned route becomes visible; duplicate IDs absent | implemented; CI pending |
+| `package.json` | Add registry test to existing `test:models` script | No dependency/lockfile change; all existing model tests remain included | implemented; CI pending |
+
+Batch limit: three code files. No route/page, authentication, seller/admin feature, API, permission enforcement or new dependency is authorized by this registry batch. Menu visibility is not access control; server-side RBAC/ownership remains mandatory.
+
+### NAV-2H implementation and self-review
+- Registered 10+ customer account destinations (including Security & Sessions and conditional Wallet), 12 seller portal destinations, 31 core admin modules plus conditional wallet administration, and footer Shop/Sell/Support/Legal destinations. The customer-account count includes the additional session/security item from Section 44.
+- Added six admin groups and five seller groups plus two account groups. All account/seller/admin modules and footer utility destinations remain `implemented: false` and are filtered from visible navigation. Footer Shop registry exposes only the three implemented discovery links; Offers remains hidden even when the active-offers condition is true until its route is implemented.
+- Added `getRegisteredNavigationItems/groups` for future menu editor/preview and `getNavigationGroups` / `getNavigationItems` for visible, context-filtered entries. Parent-group visibility gates child items.
+- Registry self-review: 113 stable IDs across items and groups; no duplicates; 31 core Admin items plus one wallet extension; no malformed item records detected. No pages/routes or authorization behavior were added.
+- Latest code commit: `a088f6fee1e80f7fe5b197aa256378be605144d8`. CI/status lookup did not surface a run; lint, tests, typecheck and build are pending.
+
 ## CATALOGUE-UX-1 — separate search from filters and pin mobile quick navigation (owner request 2026-11-30)
 
 The catalogue page currently places the text search field in the same visual grid as all filters. Keep search and filters as distinct actions and sections. Category browsing cards are discovery/navigation; the catalogue category selector is an optional filter to narrow catalogue results and must be clearly labeled as such.
