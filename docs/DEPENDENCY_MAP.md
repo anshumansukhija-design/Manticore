@@ -128,3 +128,14 @@ First complete and verify the focused category/navigation/footer/CI branch. Then
 - Delivery event ingestion depends on trusted carrier/fleet adapter, signature/source validation, replay/idempotency, event normalization and custody state machine. Browser/client status is never proof.
 - Country-specific address/tax ID validation, payment mandates and data-residency checks are market activation prerequisites, not optional polish.
 - Section 47 Open Decisions Checklist must be resolved before dependent implementation; no default values inferred by coding.
+
+
+## Section 47 dependency and phase sequencing
+- Phase 1 pilot is a single approved market/currency/legal model, with country-aware address/tax/policy config, server/data/auth/ownership foundations, seller/listing/inventory, deterministic search then validated-intent AI, customer/cart/order/payment/webhook, basic shipping/returns/support, Admin moderation/audit/reconciliation and seller/customer essentials.
+- Customs/DDP, multiple regional rails, multi-market localization/residency, cross-border returns, multi-warehouse allocation, carrier label/manifest automation, fleet/dispatch/POD/live ETA, advanced IP registry, scoped support elevation and WAF control console are post-pilot or provider/legal/operational gated as applicable.
+- Financial period lock/reconciliation exception ownership is a prerequisite for production financial operations; immutable ledger and compensating entries precede close/reopen.
+- IP/recall workflow depends on listing identity, order/lot/variant snapshots, evidence storage, notification and moderation/audit.
+- Support view-as depends on RBAC, step-up/MFA, session scope, audit and privacy policy; disabled by default.
+- Delivery event ingestion depends on trusted carrier/fleet adapter, signature/source validation, replay/idempotency, event normalization and custody state machine. Browser/client status is never proof.
+- Country-specific address/tax ID validation, payment mandates and data-residency checks are market activation prerequisites, not optional polish.
+- Section 47 Open Decisions Checklist must be resolved before dependent implementation; no default values inferred by coding.
