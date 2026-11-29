@@ -867,3 +867,121 @@ The wallet is a first-class marketplace feature with customer-facing, seller-fac
 - Before customer funds are held, transferable or withdrawable, obtain market-specific legal, tax, accounting, payment-provider and compliance approval. Use licensed payment/escrow/wallet providers where required. Manticore must not represent itself as a bank or licensed wallet operator without authorization. Live wallet funding, transfers and payouts remain disabled until approved.
 - Acceptance requires ledger, concurrency, webhook, reconciliation, refund, payout, access-control, fraud and market-compliance tests; a successful build alone is not wallet readiness.
 
+
+## 44. Full platform capability expansion — Admin, Seller, Customer and International
+
+This section registers the owner's supplied capability inventory as target requirements. It does not imply that the features are implemented or that every item is authorized for the next coding batch. Preserve existing architecture, manifest exact-path control, actor matrix, financial invariants and market activation gates.
+
+### 44.1 Admin Control Center — target module inventory
+
+The Admin Control Center must ultimately provide a permissioned, auditable operational interface covering:
+
+1. Overview/command center; homepage experience manager; design/theme/branding; navigation/menu manager.
+2. Categories/product taxonomy; attribute definitions; brands; catalogue moderation; duplicate review; bulk import.
+3. Seller verification/KYC; shop/business management; suspension/appeals; ownership and staff controls.
+4. Customer management; consent/preferences; masked support tools; privacy requests; controlled exports.
+5. Orders/fulfillment; seller suborders/fulfillment groups; exceptions; cancellation/refund eligibility; disputes.
+6. Inventory/stock: adjustments, inventory ledger, reservations, reconciliation and negative-stock prevention.
+7. Checkout/commerce rules: cart validation, market rules and order limits.
+8. Payments/gateways: provider state, refunds, webhook/idempotency monitoring, sandbox/live separation and reconciliation.
+9. Commissions/fees/settlements/payouts: versioned effective-date rules, holds, statements and failed-payout queues.
+10. Shipping/delivery/returns: zones, rates, coverage, carrier credentials, labels/tracking and return windows.
+11. Promotions/coupons/campaigns: stacking, exclusions, budgets and abuse controls.
+12. Advertising/sponsored listings: placements, inventory, creative review, budgets, pacing, billing and invalid-click handling.
+13. Search/AI Search administration: synonyms, facets, ranking, provider health/cost, query test console, no-result reports and fallback settings.
+14. Reviews/ratings/moderation; content/SEO/media library; redirects; structured metadata; publication workflow.
+15. Google/Meta/other integrations center: OAuth/scopes, health, test/sync, logs, revoke/rotate and webhook configuration.
+16. Analytics/reports/exports; support/tickets/communications; notifications/templates.
+17. Countries/languages/currencies; tax/legal/marketplace policies; trust/safety/fraud.
+18. Users/roles/permissions; system settings/platform health; audit logs/security/compliance.
+19. Wallet/finance administration: ledger reconciliation, payout batches, exception queues and restricted manual adjustments with dual approval and audit.
+
+Admin requirements:
+- Modules must use server-enforced RBAC, object/market scope, audited actions and safe error handling; hiding a control in the UI is not authorization.
+- Financial, identity, integration and security data must be masked/minimized by role. Support access is scoped and logged.
+- Configuration must be validated, versioned, previewable where applicable, and published/rolled back through supported workflows. Secrets are never displayed after saving.
+- Bulk operations require preview, per-row validation, idempotency, permission checks, result summaries and partial-failure reporting.
+- Admin state changes must use domain actions and compensating ledger/events, not direct arbitrary status or balance editing.
+
+### 44.2 Seller Portal — target module inventory
+
+- Seller application; identity/business verification; document submission; approval/rejection workflow and appeals.
+- Seller dashboard with real pending approvals, low stock, unfulfilled orders, returns and payout status.
+- Shop profile: logo/banner, policies, service areas and seller staff access/roles.
+- Listing lifecycle: draft → submitted → review → approved/published → rejected/paused/suspended/archived, with authorized transition reasons.
+- Product variants, SKU/barcode, category-specific attributes, media, pricing, MOQ and market availability.
+- Inventory ledger, adjustment reasons, reservations, low-stock thresholds, returns/restock and reconciliation.
+- Order fulfillment groups; accept/decline rules; packing; shipment/pickup; tracking; cancellation and exception handling.
+- Seller-funded promotions with eligibility and budget limits.
+- Analytics based only on instrumented events and clearly defined metrics.
+- Settlements with commission/fee breakdown, pending/held/available/paid balances, statements and payout history.
+- Support/disputes/returns/appeals; notification preferences; payout profile; tax/legal details; security settings.
+- Mandatory seller tenant isolation: Seller A must not read or mutate Seller B's listings, inventory, orders, staff or shop settings.
+- Bulk operations must be idempotent and return row-level validation and partial-failure results.
+
+### 44.3 Customer account and storefront — target module inventory
+
+- Authentication: registration/login, recovery, session and security management.
+- Account: profile, verified email/phone, addresses, market/language preferences and consent/privacy preferences.
+- Orders: list/detail, tracking, cancellation eligibility, return/refund requests, reviews, wishlist and notifications.
+- Product detail separates canonical product, seller offer and variant/SKU; shows price/currency/tax/shipping disclosure, stock rules, category specifications, warranty/returns and report-listing action.
+- Shop/business profiles and complete searchable shop directory.
+- Category mega-menu/browse page: accessible responsive selector, complete taxonomy, real category links, selected state synchronized with content, licensed imagery and alt text.
+- Search: keyword/identifier, brand, shop, category facets, filters, sort, pagination, no-result recovery and grounded AI search.
+- Cart/checkout/payment: price/stock revalidation, reservation handling, split payments, wallet checkout, immutable order snapshots and clear price/stock-change notices.
+- Customer wallet: available balance, transaction history, funding, wallet checkout/refunds; promotional credits separated from cash value (Section 43).
+- Mandatory customer privacy isolation: Customer A cannot access Customer B's profile, cart, wishlist or orders.
+- Edge cases include out-of-stock variants, paused/suspended listings, zero-result filters, late payment/webhook, partial fulfillment and partial refund.
+
+### 44.4 International marketplace capability
+
+International readiness is operational, not a currency selector. Required target capabilities:
+
+- Market profiles: country/region, locale/language, currency, timezone, date/number format and measurement units.
+- Market activation gate: legal entity review, seller KYC, product restrictions, tax/invoice requirements, payment acceptance/refunds/settlement, shipping/returns, localized policies/support, FX/rounding policy, privacy/consent review and security/QA sign-off.
+- Multi-currency ledger with immutable currency/amount snapshots; historical FX values must not be rewritten.
+- Tax/VAT/GST engine supporting jurisdiction/product/transaction rules and invoice requirements; no universal tax rate assumption.
+- Country/order-type payment methods and provider reconciliation.
+- Shipping zones, coverage, carriers, return windows and cross-border logistics.
+- Localized catalogue, categories, attributes, menus, policies, help, notifications and support languages.
+- RTL, locale-aware collation, pluralization, localized slugs/redirects, translation completeness and fallback.
+- Market-specific privacy/consent, consumer-law review, product restrictions and seller eligibility.
+- Market domain/path strategy and routing; a currency dropdown alone does not constitute internationalization.
+
+### 44.5 Cross-cutting technical foundations
+
+Before dependent production modules, establish and verify:
+
+- Database connection, migrations, query indexes and transaction-capable deployment.
+- Authentication/session provider and server-side role/ownership/tenant guards.
+- API contracts, typed errors, correlation IDs, pagination, rate limits and idempotency.
+- Media storage/upload adapter, MIME and size validation, image variants, alt text, quarantine and moderation.
+- Signed webhooks with replay protection, idempotency and retry/reconciliation handling.
+- Background jobs/outbox for reservation expiry, reconciliation, notifications, payouts and indexing.
+- Structured logs with PII/secret redaction, monitoring/alerts, backups/restore drills and incident runbook.
+- CI: lockfile install, lint, typecheck, unit/integration tests, production build, migration validation, secret/dependency scanning and end-to-end smoke tests.
+- WCAG 2.2 AA as an accessibility target; responsive testing and measurable performance budgets.
+- Privacy retention/export/deletion workflows and data inventory.
+- Decision register for reservation TTL, commissions, refunds, payouts, tax, ads, AI provider/budgets, media retention, locale fallback, privacy and secret rotation.
+
+### 44.6 Owner's recommended implementation priority
+
+Use this sequence for planning; reconcile it with the actual repository, current manifest and dependency map before each batch:
+
+1. Reconcile documentation/manifest/current state and freeze the next approved batch.
+2. Database/server foundation.
+3. Authentication, sessions, RBAC and ownership guards.
+4. Taxonomy/product/media/seller listing foundation.
+5. Seller onboarding/shop/verification.
+6. Seller listings and inventory ledger.
+7. Deterministic search/filters/sort/pagination.
+8. AI search through validated filters and existing search service.
+9. Customer account/wishlist/cart.
+10. Checkout, orders, payments, reservations and immutable snapshots.
+11. Admin moderation/taxonomy/finance/audit.
+12. Shipping/returns/support/notifications.
+13. Security/performance/accessibility hardening, backup/restore, legal review and pilot launch.
+14. Wallet, advertising, advanced integrations, B2B and international market activation after core commerce and required legal/provider gates.
+
+This ordering is a planning baseline, not a claim that the stages are complete or a substitute for exact-path manifest approval. Live-money and market activation remain gated by Sections 41–43 and applicable approvals.
+
