@@ -116,10 +116,6 @@ test("queries a bounded snapshot and omits inactive branches from the public tre
   }
 });
 
-import {
-  getCategoryPageData,
-  isLocalCategoryReadAllowed,
-} from "./category-page-data";
 
 test("local category reads require an explicit flag and a loopback manticore database", () => {
   const localUri = "mongodb://127.0.0.1:27017/manticore";
