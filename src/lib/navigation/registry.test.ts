@@ -67,5 +67,6 @@ test("footer shop registry exposes working discovery links and only conditionall
   const links = getNavigationItems("footer-shop");
   assert.deepEqual(links.map((item) => item.label), ["All Categories", "All Shops", "Brands"]);
   const withOffers = getNavigationItems("footer-shop", { conditions: { "offers.active": true } });
-  assert.deepEqual(withOffers.map((item) => item.label), ["All Categories", "All Shops", "Brands", "Offers"]);
+  assert.deepEqual(withOffers.map((item) => item.label), ["All Categories", "All Shops", "Brands"]);
+  assert.equal(getRegisteredNavigationItems("footer-shop").find((item) => item.id === "FTR-SHOP-004")?.implemented, false);
 });
