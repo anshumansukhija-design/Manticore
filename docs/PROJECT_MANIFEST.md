@@ -780,3 +780,15 @@ Batch limit: two application files.
 | `src/app/globals.css` | Style compact desktop mega-menu and full-screen mobile category panel | Root/child lists scroll safely; no page overflow at 320–1920px; 44px targets; visible focus; reduced motion; existing compact header/shop cards preserved | approved |
 
 Batch limit: one application file. No new dependency, route, taxonomy schema, production database source or category depth limit is authorized.
+
+
+## CATALOGUE-UX-1 — separate search from filters and pin mobile quick navigation (owner request 2026-11-30)
+
+The catalogue page currently places the text search field in the same visual grid as all filters. Keep search and filters as distinct actions and sections. Category browsing cards are discovery/navigation; the catalogue category selector is an optional filter to narrow catalogue results and must be clearly labeled as such.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/products/page.tsx` | Separate the catalogue text-search form from the filter form; retain current applied filters when searching and retain query when applying filters; place optional filters in a clearly labeled filter section | Search submits to existing catalogue; filters remain independently applicable; no lost query/filter state; category selector clearly labeled as a filter; no duplicate field names; existing pagination/results/no-results behavior preserved | approved |
+| `src/app/globals.css` | Style distinct catalogue search and filter sections; ensure mobile quick navigation is explicitly fixed to viewport bottom | Search row visually separate; filters grouped under clear heading/optional disclosure; no horizontal overflow; bottom quick-nav remains fixed at bottom on mobile with safe-area padding and sufficient page clearance; existing design/focus/reduced-motion preserved | approved |
+
+Batch limit: two application files. No new route, search provider, product data source or dependency.
