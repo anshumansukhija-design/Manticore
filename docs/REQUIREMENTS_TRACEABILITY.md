@@ -309,10 +309,10 @@ All rows begin as **Requirement recorded / Not implemented** unless implementati
 | SHOP-01 | Seller-owned warehouse/location metadata and pickup/carrier capability | §67.9; ownership/validation tests |
 | SHOP-02 | Per-location inventory ledger, reservation, safety stock and transfers | §67.9; concurrency/reconciliation tests |
 | SHOP-03 | Allocation/split fulfillment and no location oversell | §67.9; allocation and stress tests |
-| ADM-01 | Market activation checklist and legal evidence register | §67.2; signed market evidence |
-| ADM-02 | Grievance, consumer disclosure, price-history and ranking controls | §67.2; market acceptance tests |
-| INT-01 | Provider capability, merchant entity, fee/limit/webhook matrix | §67.4; provider contract/capability tests |
-| INT-02 | Regional rails, mandate lifecycle, address/tax-ID and data-transfer controls | §67.4; country test suite |
+| MKTADM-01 | Market activation checklist and legal evidence register | §67.2; signed market evidence |
+| MKTADM-02 | Grievance, consumer disclosure, price-history and ranking controls | §67.2; market acceptance tests |
+| PAYINT-01 | Provider capability, merchant entity, fee/limit/webhook matrix | §67.4; provider contract/capability tests |
+| PAYINT-02 | Regional rails, mandate lifecycle, address/tax-ID and data-transfer controls | §67.4; country test suite |
 | COM-01 | Payment/order/reservation idempotency and unknown-outcome recovery | §67.16; provider failure matrix |
 | COM-02 | Deterministic pricing waterfall and integer-minor-unit allocation | §67.15; currency rounding/property tests |
 | COM-03 | Partial refund, captured-refundable ceiling and seller recovery | §67.15; partial refund ledger reconciliation |
@@ -327,7 +327,23 @@ All rows begin as **Requirement recorded / Not implemented** unless implementati
 | OPS-01 | Carrier label vs acceptance/pickup/delivery evidence | §67.10, §67.16; carrier event tests |
 | OPS-02 | RTO receipt/inspection, claims and authorized restock/quarantine | §67.10, §67.16; physical disposition workflow |
 | OPS-03 | Expand/contract migrations, checkpointed backfill and forward recovery | §67.17; staging rehearsal |
-| QA-01…QA-17 | Full canonical 17-gate suite | §17; each test ID/result/commit recorded |
+| QA-01 | Tenant isolation: seller/shop/organization objects cannot cross tenant boundaries | §17; negative cross-tenant API and repository tests |
+| QA-02 | Customer privacy isolation: private account, order, address and document records are owner-scoped | §17; cross-account denial and private-link expiry tests |
+| QA-03 | Moderation/public visibility: unapproved, suspended, recalled or restricted offers are excluded from public surfaces | §17; status/market/recall visibility tests |
+| QA-04 | AI schema allowlist: natural-language interpretation produces only validated permitted filters | §17; schema rejection and injection tests |
+| QA-05 | No AI catalogue hallucinations: catalogue facts originate from authoritative records | §17; grounded-result and no-invention tests |
+| QA-06 | Safe AI fallback and prompt-injection resilience: malformed/uncertain/unavailable AI falls back deterministically | §17; prompt-injection, timeout and fallback tests |
+| QA-07 | Live database accuracy: public search/detail reflects current persisted eligibility, price and stock | §17; stale-index and authoritative-read tests |
+| QA-08 | Secure uploads: content/type/size/pixel/quarantine/access validation and orphan cleanup | §17; hostile file and private media tests |
+| QA-09 | XSS and NoSQL injection: inputs/queries are validated, escaped/parameterized and bounded | §17; security regression tests |
+| QA-10 | Oversell/concurrency: concurrent purchases cannot commit beyond available inventory | §17; transaction/load tests |
+| QA-11 | Reservation release: failed, expired or cancelled holds release only when safe and idempotently | §17; lifecycle and race tests |
+| QA-12 | Webhook idempotency: signed/replayed/duplicate/out-of-order events cannot duplicate financial effects | §17; provider event replay tests |
+| QA-13 | Immutable order snapshots: price, seller, tax, discount and item facts remain historical snapshots | §17; mutation and partial-refund tests |
+| QA-14 | Secret/bundle hygiene: secrets are not committed or exposed to client bundles/logs | §17; secret scan and bundle inspection |
+| QA-15 | Rate limiting and input validation: sensitive endpoints enforce actor-aware limits and bounded schemas | §17; abuse, enumeration and recovery tests |
+| QA-16 | Immutable audit logs and baseline quality: privileged events are append-only; lint/typecheck/build pass for the exact commit | §17; audit tamper tests plus recorded CI results |
+| QA-17 | Expanded marketplace integrity: grievance/privacy deadlines; notice/report/appeal; messaging/attachment isolation; consent; disclosures/price evidence; ranking/sponsored transparency; dark-pattern review; seller scorecard fairness/minimum sample/appeal; market regulatory acceptance | §17, §§65–67; separate evidence per subtopic and signed market acceptance |
 | GRV-01 | Complaint privacy, deadline/SLA, escalation and helpline process | §67.2; deadline tests |
 | MSG-01 | Thread/attachment tenant isolation, safety, report/appeal and retention | §65.2, §67.7; hostile attachment tests |
 | TRU-01 | IP/counterfeit/brand rights intake, evidence, notice and appeal | §67.6; rights-scope lifecycle tests |
