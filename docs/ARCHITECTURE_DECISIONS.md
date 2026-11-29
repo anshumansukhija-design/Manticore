@@ -114,3 +114,13 @@ The requirements audit does not select providers, legal roles, market contacts, 
 - Decision: pin the development runtime with `.nvmrc` (Node 24 LTS); provide a local MongoDB 8.0 service through `compose.yaml` and a clearly development-only `.env.example`; bind the database port to loopback and persist data in a named volume.
 - CI reads the same runtime pin and validates Compose configuration before npm install/lint/typecheck/build.
 - Security: `.env` is ignored; the example credentials are only for the local container and must never be used in production or committed as real credentials. Production secrets remain in the deployment secret manager.
+
+
+## International market and finance architecture decisions — 2026-11-29
+- Phase 1 is one approved market/entity/language/currency pilot; Phase 2/gated scope is explicitly described in canonical Sections 47.9 and 67.1. No production market/provider/legal/finance activation without recorded owner approval.
+- Market eligibility, consumer disclosure, address schema, tax/payment/shipping capability, sanctions/export screening and consent are versioned, evidence-backed services; AI is not an authority for legal or restricted-product decisions.
+- Financial periods lock; immutable ledger/journal records are corrected by approved compensating entries. Capture, settlement, payout and refund remain distinct.
+- Seller warehouse/location inventory is ledgered and reservation-aware; carrier label, acceptance, pickup, delivery and RTO inspection are separate evidence events.
+- Unknown payment outcomes require provider lookup/reconciliation before retry; no duplicate capture/refund or unsafe stock release.
+- Cross-border quote and order snapshots include exact Incoterm rule/edition/named place, importer responsibility, itemized landed cost and quote validity/acknowledgement.
+- Migration strategy is expand/contract with checkpointed idempotent backfill and forward-fix recovery where destructive rollback is unsafe.
