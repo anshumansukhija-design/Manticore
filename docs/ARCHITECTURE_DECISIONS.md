@@ -82,3 +82,7 @@ Add decision records for: launch market/legal marketplace role; DDP vs recipient
 
 ## Section 47 decisions to record before dependent implementation
 Add decision records for: launch market/legal marketplace role; DDP vs recipient-paid import charges and named Incoterm/version per lane; importer of record/HS-code and customs document responsibility; cross-border return destination/returnless threshold/payer; regional payment/provider capability and recurring mandate rules; country address/tax-ID schema/provider; data residency/transfer; period calendar/close approvers/reopen adjustment; IP/counter-notice/repeat infringer/recall owner; support elevation/consent/session TTL; WAF/rate/AI budgets; warehouse allocation; carrier labels/manifests/RTO/POD/ETA; seller role matrix; invoice/tax responsibility; customer exchange/dispute/notification controls; pilot scope and acceptance. Section 47.10 is the source checklist; do not decide by implementation defaults.
+
+
+## Section 47.11 owner decisions
+Before launch, record approved export/sanctions/restricted-party data source and screening stage; product safety certification/lot trace and seller liability/insurance policy; consumer disclosure/paid-ranking/total-price/rights review per market; chargeback evidence owner, deadline calendar and reserve/accounting policy; seller statutory reporting obligations and filing owner. Do not choose legal rules or screening providers in code.
