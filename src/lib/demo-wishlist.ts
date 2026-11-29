@@ -9,6 +9,7 @@ export type DemoWishlistItem = {
 };
 
 export const DEMO_WISHLIST_STORAGE_KEY = "manticore:demo-wishlist:v1";
+export const DEMO_WISHLIST_CHANGE_EVENT = "manticore:demo-wishlist:change";
 export const DEMO_WISHLIST_MAX_ITEMS = 50;
 const MAX_STORAGE_CHARS = 64_000;
 const MAX_PARSED_ITEMS = 200;
