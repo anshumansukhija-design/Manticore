@@ -68,7 +68,7 @@ Use this checklist during feature implementation and before pilot launch. Mark i
 - [ ] Privacy, terms, seller policy, tax and legal review completed before public launch.
 ## Additional security requirements from complete roadmap
 
-See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` Sections 2, 10–17.
+See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2, 10–17.
 - [ ] Server-side RBAC and tenant/resource ownership checks on every private seller/customer/admin operation.
 - [ ] Validate all request/query/form/env/AI payloads; allowlist sort/filter/provider/destination types.
 - [ ] Rate-limit authentication, search/AI, uploads, checkout and sensitive admin endpoints.
