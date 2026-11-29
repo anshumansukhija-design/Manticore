@@ -557,3 +557,8 @@ Before a navigation batch is accepted:
 Before deciding or proposing the next Manticore implementation task, read the current repository versions of docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, docs/PROJECT_SPEC.md, docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md, docs/ARCHITECTURE.md, docs/ARCHITECTURE_DECISIONS.md, docs/DEPENDENCY_MAP.md, docs/BATCH_LOG.md and docs/SELF_REVIEW_PROTOCOL.md.
 
 Also inspect relevant source files, routes, tests, current Git branch and CI evidence. Update the control documents when a product decision, implementation status, dependency or verification result changes. Repository documents are the durable project memory; conversational memory is a pointer, not a substitute for reading current files.
+
+
+## 26. Requirements traceability and readiness status
+
+The detailed owner acceptance requirements are indexed in `docs/REQUIREMENTS_TRACEABILITY.md`, with Section 46 as the source checklist. This ledger is for implementation planning and evidence; it does not change the product blueprint or indicate that Admin, Seller, Customer wallet, integrations, advertising or international market operations are live. Use the live manifest, dependency map and current code to select staged implementation slices.
