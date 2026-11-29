@@ -234,3 +234,10 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Updated README, root project status, master state, manifest, traceability ledger and QA to reflect the full owner scope and current branch truth.
 - No new dependency, credential, provider or production commerce capability. Synthetic fixtures remain demo-only. CI and browser checks pending; no tests claimed passed.
 - Self-review after CI: inspect full branch diff, verify manifest paths, category URL/filter behavior, footer destinations, keyboard/mobile behavior and lockfile consistency. Do not merge until CI passes; owner browser review remains necessary.
+
+
+## Focused branch CI result — 2026-11-29
+- GitHub Actions run 46261312912 for PR #2 head 06334386d2e0f0a6c367d170fe7c43cb4b8c4196 completed successfully.
+- Observed steps: npm ci passed; ESLint passed; TypeScript typecheck passed; Next.js production build passed.
+- This verifies compilation/static checks for the focused branch only. Browser click-through, category rail behavior, visual layout, keyboard/mobile testing remain pending; no production/security gate is implied.
+- PR #2 is mergeable and open at this log entry. Merge only after review of the exact changed paths; main still unchanged.
