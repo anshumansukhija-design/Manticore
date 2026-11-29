@@ -906,3 +906,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 ## DEMO-CONTINUE-SHOPPING-HEADER-1 documentation CI — 2026-11-30
 - Documentation/evidence commit `c3872629c279c0356e85e172b5b111e38aad675b` passed exact-head GitHub Actions run [46317674685](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317674685): lint, server tests, MongoDB integration, type-check and production build.
 - Docs CI is green. Owner browser/mobile/accessibility review remains an outstanding acceptance item.
+
+
+## WISHLIST-PAGE-1 — 2026-11-30
+- Approved Batch A implemented: shared validated browser-local wishlist view now supports standalone \`/wishlist\`, saved listing links, empty state, individual removal and clear-all; shared ProductCard has an accessible save/remove toggle.
+- Batch A exact code head \`66b0017717fc914f7c460455ae89e2c22fb93879\` passed GitHub Actions run [46318438033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318438033): install, lint, model/server tests, MongoDB integration, type-check and production build.
+- Approved Batch B implemented: header wishlist count/shortcut targets \`/wishlist\` at zero and nonzero; public Wishlist destinations added to mobile drawer and footer discovery. Account-specific wishlist remains gated/unimplemented.
+- Batch B exact code head \`f7c9bf5adf443928f8da333dcc75836abc070395\` passed GitHub Actions run [46318601618](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318601618).
+- Static self-review: exact approved paths only per batch; local snapshot contains no price/stock; product navigation is not nested inside save button; clear/remove notify same-tab and storage listeners; empty and error states disclose local demo limitations.
+- Outstanding owner browser checks: save/remove from multiple product cards; product detail save; saved page, empty state, clear and reload; storage disabled/corrupt; desktop/mobile responsive layout; keyboard/touch targets and screen-reader labels. No browser tests were run by assistant.

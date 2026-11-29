@@ -609,3 +609,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 ## DEMO-CONTINUE-SHOPPING-HEADER-1 documentation CI — 2026-11-30
 - Documentation/evidence commit `c3872629c279c0356e85e172b5b111e38aad675b` passed GitHub Actions run [46317674685](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317674685).
 - The exact documentation head passed lint, server-side model tests, MongoDB category integration, type-check and production build. This closes the documentation CI pending note for this batch; owner browser/accessibility acceptance remains pending.
+
+
+## WISHLIST-PAGE-1 — verified implementation (2026-11-30)
+- Dedicated public \`/wishlist\` route with metadata, breadcrumb, browser-local synthetic-data disclosure, empty state, catalogue link, saved listing links, per-item removal and clear-all.
+- Shared product cards now include accessible Save/Saved controls. Product links remain separate from the toggle; product detail save control remains available.
+- Wishlist view and controls synchronize using the existing validated browser-local storage key, same-tab custom event and cross-tab storage event. Storage failures are nonfatal and disclosed; no price or stock is stored.
+- Batch A exact code head \`66b0017717fc914f7c460455ae89e2c22fb93879\` passed run [46318438033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318438033).
+- Batch B exact code head \`f7c9bf5adf443928f8da333dcc75836abc070395\` passed run [46318601618](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318601618). Header always links to \`/wishlist\`; public Wishlist links added to mobile drawer and footer.
+- A first Batch A CI attempt at \`4991dd554305f8b09a18a17a473f564acccf4476\` failed lint because the initial breadcrumb used a plain anchor. Replaced with Next Link in \`66b0017717fc914f7c460455ae89e2c22fb93879\`; corrected exact-head CI passed. No failure is hidden.
+- Owner browser/responsive/keyboard/screen-reader acceptance remains pending; no browser acceptance is claimed.

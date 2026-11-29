@@ -436,3 +436,14 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 ## DEMO-CONTINUE-SHOPPING-HEADER-1 documentation CI — 2026-11-30
 - [x] Documentation commit `c3872629c279c0356e85e172b5b111e38aad675b` passed GitHub Actions run [46317674685](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317674685): lint, server-side tests, MongoDB integration, type-check and production build.
 - [ ] Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## WISHLIST-PAGE-1 — QA evidence (2026-11-30)
+- [x] Exact approved Batch A paths implemented: wishlist component, shared product card, new wishlist route.
+- [x] Batch A exact-head CI run [46318438033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318438033) passed install, lint, server/model tests, MongoDB integration, type-check and production build.
+- [x] Exact approved Batch B paths implemented: site header and navigation registry.
+- [x] Batch B exact-head CI run [46318601618](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318601618) passed full workflow.
+- [x] Static review: browser-local validated snapshots; accessible pressed-state controls; separate product links; per-item remove and clear; same-tab/cross-tab updates; no price/stock persistence; storage errors do not break page.
+- [x] Route and navigation destinations resolve to \`/wishlist\`; header shortcut works with zero count; account wishlist remains gated.
+- [ ] Owner browser acceptance: add/remove from product cards and detail, multiple-card synchronization, route load/empty state, remove/clear, reload persistence, storage blocked/corrupt state, mobile/desktop, keyboard/touch and screen-reader review.
+- [ ] Do not claim real catalogue completeness, account sync, live stock, cart or production wishlist.

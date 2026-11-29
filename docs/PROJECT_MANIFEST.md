@@ -1281,3 +1281,11 @@ Batch B is blocked until Batch A code CI passes. It is limited to the two paths 
 - After each code batch, inspect exact diff and path scope; test saved/unsaved state, empty list, removal, clear, corrupt/unavailable storage, product-card navigation, mobile layout and keyboard semantics; run the repository CI.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains required. CI alone does not establish browser acceptance.
 - Product variety remains a separate requirement: the current 600-item catalogue is synthetic test content, not a complete real marketplace assortment. Do not claim catalogue completeness or generate real sellers/products without an approved data source and truthful provenance.
+
+
+## WISHLIST-PAGE-1 — code and navigation verification (2026-11-30)
+- Batch A exact paths: \`src/components/demo-wishlist.tsx\`, \`src/components/product-card.tsx\`, \`src/app/wishlist/page.tsx\`. Final corrected code head \`66b0017717fc914f7c460455ae89e2c22fb93879\`; GitHub Actions run [46318438033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318438033) passed exact-head lint, server/model tests, MongoDB integration, type-check and production build.
+- Batch B exact paths: \`src/components/site-header.tsx\`, \`src/lib/navigation/registry.ts\`. Code head \`f7c9bf5adf443928f8da333dcc75836abc070395\`; GitHub Actions run [46318601618](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318601618) passed exact-head workflow.
+- Public demo wishlist is \`/wishlist\`; header count links there even at zero. Mobile drawer and footer discovery menu include Wishlist. The account-only \`/account/wishlist\` remains unimplemented/auth-gated.
+- Feature is browser-local synthetic demo data only. No account sync, price/stock snapshot, cart/checkout, reservations, alerts or production customer wishlist.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending. Product catalogue assortment remains synthetic and incomplete.

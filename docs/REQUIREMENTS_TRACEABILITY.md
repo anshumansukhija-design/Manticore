@@ -509,3 +509,11 @@ Section 71 requires safe fallback and independently administered configuration f
 - Exact approved code paths: `src/lib/recently-viewed-history.ts`, `src/components/recently-viewed-products.tsx`, `src/components/site-header.tsx`.
 - Exact code head `d16ee81ad446e17f183cb5f67f59de9827fea892`; GitHub Actions run 46317459112 passed. Header count is based on validated local history and is not account-synced or personalized.
 - Browser/mobile/accessibility acceptance remains pending; production customer history and all other Section 71 feature requirements remain unimplemented or gated.
+
+
+## WISHLIST-PAGE-1 — traceability update (2026-11-30)
+- Customer-facing demo discovery requirement: users can save synthetic product cards and access the saved list at \`/wishlist\`.
+- Traceable implementation: existing validated \`manticore:demo-wishlist:v1\` browser-local model; shared product-card toggle; standalone wishlist page; header count shortcut; public mobile drawer and footer navigation.
+- Verification: Batch A run [46318438033](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318438033) passed exact code head \`66b0017717fc914f7c460455ae89e2c22fb93879\`; Batch B run [46318601618](https://github.com/anshumansukhija-design/Manticore/actions/runs/46318601618) passed exact code head \`f7c9bf5adf443928f8da333dcc75836abc070395\`.
+- Scope limitation: this does not satisfy production account wishlist, seller/customer auth, live alerts, inventory reservation, cart/checkout or complete real product assortment.
+- Manual acceptance remains owner-pending.
