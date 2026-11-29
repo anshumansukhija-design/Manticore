@@ -60,3 +60,7 @@ Earlier CI runs passed the listed checks for their specific demo/UX commits: DEM
 ## Production readiness
 
 The database/server layer, authentication/RBAC, tenant isolation, production AI search, seller/customer/admin workflows, inventory, cart/checkout/orders/payments, shipping/returns, wallet, ads, integrations and international market activation remain unimplemented or gated. The complete target scope is requirements-recorded, not launch-ready.
+
+
+## Scope and phase status
+Manticore's complete target requirements are documented in Sections 41–47 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`. Section 47 adds international customs/landed cost and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/security abuse controls, seller multi-location/carrier/tax/staff workflows, customer documents/returns/preferences, conditional delivery operations, Phase 1 vs gated Phase 2 boundaries and an owner decision checklist. These are target requirements, not implemented features. The current storefront remains a synthetic non-purchasable demo; see `PROJECT_STATUS.md` and `docs/MASTER_STATE.md` for verified implementation status.
