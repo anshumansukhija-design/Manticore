@@ -69,7 +69,7 @@ Key requirements:
 - Every menu/action must have a defined, tested functional workflow.
 ## Additional owner-approved product and engineering requirements (2026-11-29)
 
-See `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md` for the complete consolidated supplement derived from the newly supplied roadmap Markdown, 18-page technical playbook PDF, owner marketplace blueprint and category-page screenshot.
+See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` for the complete consolidated supplement derived from the newly supplied roadmap Markdown, 18-page technical playbook PDF, owner marketplace blueprint and category-page screenshot.
 
 Key requirements added:
 - Four connected areas: customer storefront/account, seller portal, admin console and optional later delivery operations.
