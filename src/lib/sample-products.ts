@@ -214,7 +214,10 @@ export const demoListings = createListings();
 export const publishedDemoListings = demoListings.filter((listing) => listing.status === "published");
 export const draftDemoListings = demoListings.filter((listing) => listing.status === "draft");
 export const suspendedDemoListings = demoListings.filter((listing) => listing.status === "suspended");
-export const featuredProducts: SampleProduct[] = publishedDemoListings.filter((_, index) => index % 20 === 0).slice(0, 4);
+export const featuredProducts: SampleProduct[] = demoCategories
+  .map((category) => publishedDemoListings.find((listing) => listing.categorySlug === category.slug && listing.stock > 0))
+  .filter((listing): listing is DemoListing => Boolean(listing))
+  .slice(0, 4);
 
 export const demoListingStats = {
   total: demoListings.length,
@@ -358,6 +361,9 @@ export function validateDemoDataset(): string[] {
   if (observedBrandSlugs.size !== demoBrands.length) errors.push("Every synthetic brand must have at least one published listing");
   if (observedStockStates.size !== 3) errors.push("Published listings must cover in-stock, low-stock and out-of-stock states");
   if (observedConditions.size !== 2) errors.push("Published listings must cover new and refurbished demo conditions");
+  if (featuredProducts.length !== 4 || featuredProducts.some((listing) => listing.stock <= 0)) {
+    errors.push("Homepage featured demo items must be four published, in-stock synthetic listings");
+  }
   if (filterDemoListings({ q: "synthetic test listing" }).length !== 600) errors.push("Search self-check did not return all published demo listings");
   if (filterDemoListings({ q: "no-such-demo-product-xyz" }).length !== 0) errors.push("Zero-result search self-check failed");
   const exampleListing = publishedDemoListings[0];
