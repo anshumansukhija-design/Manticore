@@ -520,3 +520,16 @@ The first shop-detail batch adds longer address, description and category-focus 
 | `src/app/globals.css` | Style enriched shop directory cards and homepage shop snippets with readable type, wrapping, alignment and responsive spacing | Address/description text wraps without truncation; directory card remains a clear clickable row/card; avatar and arrow do not compress; desktop/tablet/mobile grids remain usable; no horizontal overflow; existing theme and focus styles preserved | in-progress |
 
 Batch limit: one application file. No data, route, backend, dependency or behavior change is included.
+
+
+## SHOP-DISCOVERY-4 — compact shop directory cards (owner feedback 2026-11-29)
+
+Owner reviewed the shop directory screenshot and reported the cards had become too large/tall. The previous cards displayed a repeated multi-sentence demo description and verbose synthetic address on every card. Keep useful public details while restoring a compact marketplace-card density.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/sample-products.ts` | Shorten fictional demo address text while retaining unit, test street/district, demo city and country | Addresses remain explicitly test/demo and cannot be mistaken for real addresses | approved |
+| `src/app/shops/page.tsx` | Condense card content to shop name, seller, location/address, category focus and listing count/action; remove repeated long description from card body | Key address and shop details remain visible; demo disclosure remains prominent on page; search still indexes description; links/search/pagination/empty state preserved | approved |
+| `src/app/globals.css` | Restore compact card sizing, tighter spacing and controlled line lengths; preserve responsive layout | Cards no longer grow from a long generic description; no text clipping of shop address; grid remains responsive; no horizontal overflow; avatar/arrow stable | approved |
+
+Batch limit: three application files. No change to real-business data, database, routes, seller workflows or dependencies.
