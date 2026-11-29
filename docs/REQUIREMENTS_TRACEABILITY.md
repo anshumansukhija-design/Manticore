@@ -268,7 +268,7 @@ Current `main` remains a synthetic demo storefront. Existing homepage/category/p
 
 
 ## Supporting documentation synchronization status — completed 2026-11-29
-The current Sections 1–66 scope has been synchronized across the canonical requirements, this traceability ledger, PROJECT_MANIFEST, MASTER_STATE, QA_CHECKLIST, SECURITY_CHECKLIST, RELEASE_CHECKLIST, DEPENDENCY_MAP, ARCHITECTURE_DECISIONS, API_CONTRACTS, DATA_MODEL and BATCH_LOG. Latest canonical requirements closure: `688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905`. This is documentation completion only; application implementation and browser/visual acceptance remain pending.
+Historical ledger entry: at that earlier snapshot, Sections 1–66 were synchronized (commit 688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905). The current canonical scope is Sections 1–68; see the Section 67–68 international traceability addendum below. This remains documentation coverage only, not implementation or browser/visual acceptance.
 
 
 ## Section 67–68 international, financial and integrity traceability
