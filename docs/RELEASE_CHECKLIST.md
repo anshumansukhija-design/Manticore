@@ -116,3 +116,15 @@ Before pilot/production:
 - [ ] PWA/native app/messaging scope is explicitly decided; unstaffed messaging and unsupported offline transactional actions are not exposed.
 - [ ] Applicable India Consumer Protection (E-Commerce) Amendment Rules, 2026 readiness is counsel-confirmed and evidenced before applicable effective date/market operation.
 - [ ] Traceability, manifest, master state, architecture/contracts, QA/security/release and batch log match actual main/test evidence.
+
+
+## International market pilot release gates — Section 67
+- [ ] One market, legal entity, primary language/currency and pilot acceptance owner approved.
+- [ ] Consumer/legal disclosures, grievance contact/SLA, privacy/consent, seller/product eligibility and required reporting approved with evidence.
+- [ ] Tax, invoice, payment provider/merchant entity, refund/chargeback, shipping, customs/Incoterm and return model approved for the selected lane.
+- [ ] Financial ledger, period close, settlement reconciliation, exception ownership and payout controls tested.
+- [ ] Seller verification, staff roles, location inventory, reservations, carrier acceptance/RTO and offboarding tested.
+- [ ] Customer documents, split packages, line-level return/refund, address validation, consented notifications and support access tested.
+- [ ] All 17 QA gates have relevant test evidence; no gate inferred from documentation or successful build.
+- [ ] Backup/restore, migration rehearsal, security/accessibility/performance review and incident/recovery ownership accepted.
+- [ ] Phase 2 features remain disabled unless separately approved and market/provider/legal/accounting gates pass.
