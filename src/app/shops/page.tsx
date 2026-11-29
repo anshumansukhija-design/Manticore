@@ -71,9 +71,8 @@ export default async function ShopsPage({
                   <small>Seller: {shop.sellerName}</small>
                   <small className="shop-directory-location">⌖ {shop.demoLocation}</small>
                   <small className="shop-directory-address">{shop.demoAddress}</small>
-                  <span className="shop-directory-description">{shop.demoDescription}</span>
-                  <small className="shop-directory-focus">Category focus: {categoryFocus.length ? categoryFocus.join(" · ") : "No published demo categories"}</small>
-                  <small>{shopListings.length} synthetic listings · Browse products</small>
+                  <small className="shop-directory-focus">Focus: {categoryFocus.length ? categoryFocus.slice(0, 2).join(" · ") : "Demo catalogue"}</small>
+                  <small className="shop-directory-listings">{shopListings.length} demo listings · View products</small>
                 </span>
                 <span className="shop-tile-arrow" aria-hidden="true">↗</span>
               </Link>
