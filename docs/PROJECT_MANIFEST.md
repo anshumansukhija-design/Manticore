@@ -517,7 +517,7 @@ The first shop-detail batch adds longer address, description and category-focus 
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/globals.css` | Style enriched shop directory cards and homepage shop snippets with readable type, wrapping, alignment and responsive spacing | Address/description text wraps without truncation; directory card remains a clear clickable row/card; avatar and arrow do not compress; desktop/tablet/mobile grids remain usable; no horizontal overflow; existing theme and focus styles preserved | in-progress |
+| `src/app/globals.css` | Style enriched shop directory cards and homepage shop snippets with readable type, wrapping, alignment and responsive spacing | Address/description text wraps without truncation; directory card remains a clear clickable row/card; avatar and arrow do not compress; desktop/tablet/mobile grids remain usable; no horizontal overflow; existing theme and focus styles preserved | verified; CI run 46295013923 passed |
 
 Batch limit: one application file. No data, route, backend, dependency or behavior change is included.
 
@@ -528,8 +528,8 @@ Owner reviewed the shop directory screenshot and reported the cards had become t
 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/sample-products.ts` | Shorten fictional demo address text while retaining unit, test street/district, demo city and country | Addresses remain explicitly test/demo and cannot be mistaken for real addresses | approved |
-| `src/app/shops/page.tsx` | Condense card content to shop name, seller, location/address, category focus and listing count/action; remove repeated long description from card body | Key address and shop details remain visible; demo disclosure remains prominent on page; search still indexes description; links/search/pagination/empty state preserved | approved |
-| `src/app/globals.css` | Restore compact card sizing, tighter spacing and controlled line lengths; preserve responsive layout | Cards no longer grow from a long generic description; no text clipping of shop address; grid remains responsive; no horizontal overflow; avatar/arrow stable | approved |
+| `src/lib/sample-products.ts` | Shorten fictional demo address text while retaining unit, test street/district, demo city and country | Addresses remain explicitly test/demo and cannot be mistaken for real addresses | in-progress |
+| `src/app/shops/page.tsx` | Condense card content to shop name, seller, location/address, category focus and listing count/action; remove repeated long description from card body | Key address and shop details remain visible; demo disclosure remains prominent on page; search still indexes description; links/search/pagination/empty state preserved | in-progress |
+| `src/app/globals.css` | Restore compact card sizing, tighter spacing and controlled line lengths; preserve responsive layout | Cards no longer grow from a long generic description; no text clipping of shop address; grid remains responsive; no horizontal overflow; avatar/arrow stable | in-progress |
 
 Batch limit: three application files. No change to real-business data, database, routes, seller workflows or dependencies.
