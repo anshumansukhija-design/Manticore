@@ -169,3 +169,7 @@ Order/quote snapshots should retain delivery rule and edition, named place, impo
 
 ## Sections 65–66 conceptual data-model requirements (no schema authorization)
 Conceptually account for grievance cases and deadline events; complaint copies and external referral receipts; market compliance profiles/rule versions; seller/product/offer disclosure snapshots; price history and ranking/sponsored policy versions; consent purpose/vendor/version/withdrawal records; notice/appeal/recall and affected lot/order/customer links; seller-quality metrics with denominator/window/provenance/dispute; and message threads/attachments/moderation/retention only if messaging is approved. Protect PII and legal evidence with scoped access/retention. Exact schema/migration paths require manifest approval.
+
+
+## Persistence decision and implementation status — 2026-11-29
+Initial persistence default is MongoDB + Mongoose (ADR-004), following the supplied roadmap. Local development uses MongoDB 8.0 Compose. This conceptual model remains unimplemented: no Mongoose models, repositories, indexes, migrations or database-backed service exists. Production host/region/backup/secret decisions remain separate from the local foundation. Preserve marketplace invariants through explicit ownership, unique constraints/indexes, atomic updates, idempotency and immutable financial/order records; do not rely on ODM validation alone for concurrency or financial integrity.
