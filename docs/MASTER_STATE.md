@@ -34,7 +34,7 @@ AI Search is a typed intent parser over deterministic search. The database and e
 - Makes CI use npm ci and npm cache with the committed lockfile.
 - Exact paths are recorded in docs/PROJECT_MANIFEST.md; no dependencies or secrets were added.
 
-Status: branch changes committed; CI/visual/browser checks pending. Main remains unchanged until PR merge. Do not tell the owner that main already contains the category route.
+Status: branch changes committed; CI install/lint/typecheck/build passed in run 46261312912. Browser/visual checks pending. PR #2 is open; main remains unchanged until merge. Do not tell the owner that main already contains the category route.
 
 ## Production implementation gaps
 No production DB/schema/migrations, authentication/session/RBAC/tenant isolation, real catalogue/shop/seller records, seller onboarding/portal, customer account, Admin Control Center, production AI search, inventory reservation, cart/checkout/orders/payments, shipping/returns/refunds/settlements/payouts, wallet, ads, integrations, analytics, tax/legal workflows or international market activation exist. The full owner requirements are recorded but not implemented.
