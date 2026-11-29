@@ -103,3 +103,16 @@ test("footer utility menu can display registered entries without exposing dead l
   assert.equal(items.length, 5);
   assert.ok(items.every((item) => !item.implemented));
 });
+
+test("mobile menus expose the complete five-item bottom bar and planned drawer items", async () => {
+  const { getNavigationMenu } = await import("./registry");
+  const bottom = getNavigationMenu("mobile-bottom").flatMap((group) => group.items);
+  assert.deepEqual(bottom.map((item) => item.label), ["Home", "Categories", "Search", "Cart", "Account"]);
+  assert.equal(bottom.filter((item) => !item.implemented).length, 2);
+
+  const drawer = getNavigationMenu("mobile-drawer").flatMap((group) => group.items);
+  assert.ok(drawer.some((item) => item.label === "Account" && !item.implemented));
+  assert.ok(drawer.some((item) => item.label === "Orders" && !item.implemented));
+  assert.ok(drawer.some((item) => item.label === "Market / delivery location" && !item.implemented));
+  assert.ok(!drawer.some((item) => item.label === "Offers"), "offers stay hidden until active");
+});
