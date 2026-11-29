@@ -511,3 +511,10 @@ Self-review: documentation changes do not implement the listed features. No appl
 - Changed src/app/page.tsx: homepage shop cards show demo location and address, with a clear note that these are not real business or delivery addresses.
 - Self-review: reviewed current source after commit; no real phone/hours/ratings/reviews/verified badges are invented; shop identity remains distinct from seller; no unsupported profile/onboarding/checkout routes added; search input remains bounded and React text rendering escapes values.
 - GitHub Actions run 46294883207 is in progress for main head ad47eec3e8820b9c122f88b9c3fd95fe829a2818. No CI pass is claimed yet. Owner's Codespaces browser/responsive check remains pending.
+
+
+## SHOP-DISCOVERY-3 — shop detail card readability (2026-11-29)
+
+- Added a separate manifest-approved one-file styling batch in src/app/globals.css after self-review found existing shop tile styles were optimized for short teaser text.
+- Added wrapping/readability rules for shop names, demo locations, addresses, descriptions and category focus; prevented avatar/arrow shrink; added mobile spacing and homepage snippet wrapping.
+- Presentation only: no routes, data, dependencies or backend behavior changed. CI and owner-side visual check remain pending at this log entry.
