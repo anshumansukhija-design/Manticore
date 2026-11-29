@@ -272,3 +272,12 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Basic seller-quality oversight has an accountable owner and auditable manual queue if automated scoring is deferred.
 - [ ] Applicable 2027 India amendment readiness has Gazette/legal applicability review, implementation evidence and effective-date release gate.
 - [ ] Section 17 current 17 baseline gates plus Section 65–66 integrity tests are mapped to stable IDs and evidence; no status inferred from UI/CI alone.
+
+
+## Build-start environment acceptance — 2026-11-29
+- [x] `.nvmrc` pins Node 24 LTS; CI uses `node-version-file` from the same source.
+- [x] `.env.example` contains local-only MongoDB credentials and connection URI; `.env` is ignored by Git.
+- [x] `compose.yaml` binds MongoDB 8.0 to loopback, has a healthcheck and persistent named volume.
+- [x] CI Compose validation, npm ci, lint, typecheck and build passed in run `46275994101` on commit `7218732d917c9a9d4f1ff4e1dd17bfe303de0d42`.
+- [ ] Owner/Codespaces startup check: copy `.env.example` to `.env`, `docker compose up -d`, verify healthy service, then `npm run dev`.
+- [ ] DB-1/DB-2 tests and database-backed feature acceptance remain pending; no database code is implemented by this bootstrap.
