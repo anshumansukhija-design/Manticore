@@ -30,6 +30,11 @@ const productSchema = new Schema(
       ref: "Category",
       required: true,
     },
+    brandId: {
+      type: Schema.Types.ObjectId,
+      ref: "Brand",
+      required: false,
+    },
     status: {
       type: String,
       enum: ["draft", "approved", "suspended"],

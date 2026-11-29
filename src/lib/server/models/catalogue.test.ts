@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import mongoose, { Types } from "mongoose";
 import { Listing, Product, ProductVariant } from "./catalogue";
+import { Brand } from "./brand";
 
 function hasValidationErrorAt(error: unknown, path: string): boolean {
   return error instanceof mongoose.Error.ValidationError && path in error.errors;
@@ -65,6 +66,72 @@ test("Product strict schema rejects seller-specific fields", () => {
   assert.throws(
     () => new Product({ ...productInput(), sellerId: new Types.ObjectId() }),
     /sellerId/,
+  );
+});
+
+function brandInput() {
+  return {
+    name: "Example Brand",
+    slug: " Example-Brand ",
+    categoryIds: [new Types.ObjectId()],
+  };
+}
+
+test("Brand normalizes slug, defaults to draft and keeps category associations", async () => {
+  const brand = new Brand(brandInput());
+  await brand.validate();
+
+  assert.equal(brand.status, "draft");
+  assert.equal(brand.slug, "example-brand");
+  assert.equal(brand.categoryIds.length, 1);
+  assert.equal("sellerId" in brand, false);
+  assert.equal("isVerified" in brand, false);
+});
+
+test("Brand requires a name and rejects malformed slug", async () => {
+  const missingName = new Brand({ slug: "example-brand" });
+  await assert.rejects(missingName.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "name"),
+  );
+
+  const malformedSlug = new Brand({ ...brandInput(), slug: "Bad Brand!" });
+  await assert.rejects(malformedSlug.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "slug"),
+  );
+});
+
+test("Brand rejects duplicate category references", async () => {
+  const categoryId = new Types.ObjectId();
+  const duplicateCategories = new Brand({
+    ...brandInput(),
+    categoryIds: [categoryId, categoryId],
+  });
+  await assert.rejects(duplicateCategories.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "categoryIds"),
+  );
+});
+
+test("Product brand reference is optional and accepts a Brand ObjectId", async () => {
+  const withoutBrand = new Product(productInput());
+  await withoutBrand.validate();
+  assert.equal(withoutBrand.brandId, undefined);
+
+  const withBrand = new Product({
+    ...productInput(),
+    brandId: new Types.ObjectId(),
+  });
+  await withBrand.validate();
+  assert.equal(withBrand.brandId instanceof Types.ObjectId, true);
+});
+
+test("Brand strict schema rejects seller and verification claims", () => {
+  assert.throws(
+    () => new Brand({ ...brandInput(), sellerId: new Types.ObjectId() }),
+    /sellerId/,
+  );
+  assert.throws(
+    () => new Brand({ ...brandInput(), isVerified: true }),
+    /isVerified/,
   );
 });
 
@@ -176,10 +243,14 @@ test("Listing strict schema rejects canonical product fields", () => {
 });
 
 test("schema declares unique product slug, variant key and shop-scoped seller SKU", () => {
+  const brandIndexes = Brand.schema.indexes();
   const productIndexes = Product.schema.indexes();
   const variantIndexes = ProductVariant.schema.indexes();
   const listingIndexes = Listing.schema.indexes();
 
+  assert.ok(brandIndexes.some(([keys, options]) =>
+    keys.slug === 1 && options.unique === true,
+  ));
   assert.ok(productIndexes.some(([keys, options]) =>
     keys.slug === 1 && options.unique === true,
   ));
