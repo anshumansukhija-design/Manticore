@@ -15,7 +15,7 @@ export type DemoShopProfile = {
   shop: DemoShop;
   listings: DemoListing[];
   categoryFocus: string[];
-  brands: string[];
+  brands: Array<{ name: string; slug: string }>;
   isSynthetic: true;
 };
 
@@ -33,7 +33,9 @@ export const mockShopProfileService: ShopProfileService = {
     if (!shop) return null;
 
     const listings = publishedDemoListings.filter((listing) => listing.shopSlug === shop.slug);
-    const brands = Array.from(new Set(listings.map((listing) => listing.brand))).sort();
+    const brands = Array.from(
+      new Map(listings.map((listing) => [listing.brandSlug, { name: listing.brand, slug: listing.brandSlug }])).values(),
+    ).sort((left, right) => left.name.localeCompare(right.name));
 
     return {
       shop,
