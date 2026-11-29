@@ -511,23 +511,23 @@ This guide is a target roadmap, not a guarantee that every future file or featur
 
 The owner supplied a newer roadmap Markdown, a complete 18-page technical playbook PDF, the comprehensive marketplace operating blueprint, and a category-navigation reference screenshot. Their additional requirements are consolidated in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`; read that file alongside this roadmap before planning work.
 
-The PDF adds important details not to lose: strict layer import boundaries (page 3), target route/module/server structures (pages 4–9), detailed staged file batches (pages 10–13), eight copy-paste execution prompts (pages 14–16), and 16 mandatory QA/security gates (pages 17–18). The screenshot specifies a selected vertical category rail and image-led subcategory grid; see the supplement's visual acceptance criteria.
+The PDF adds important details not to lose: strict layer import boundaries (page 3), target route/module/server structures (pages 4–9), detailed staged file batches (pages 10–13), eight copy-paste execution prompts (pages 14–16), and the source-era 16 QA/security gates (pages 17–18). The current canonical suite is 17 gates (16 foundational plus expanded gate 17); the PDF count is historical provenance, not current gate coverage. The screenshot specifies a selected vertical category rail and image-led subcategory grid; see the supplement's visual acceptance criteria.
 
 Stage numbering and some route grouping differ between the Markdown and PDF. Treat the roadmap as a dependency guide, not a live status report. Current `PROJECT_MANIFEST.md` and `MASTER_STATE.md` govern actual files, stages, blockers and next batch. Do not create the entire target tree or empty routes upfront.
 
 ## Operational specification gate — 2026-11-29
 
-Before implementing any checkout/order/payment/inventory/return/refund/settlement, advertising billing, AI search, media upload, localization, privacy lifecycle or production CI capability, read Sections 41–66 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` in addition to the existing roadmap and project controls. Section 41 defines the missing operational policies and proposed defaults; Section 42 defines baseline transition actors. Proposed defaults are not production approvals. Reconcile any unresolved market/provider/legal/accounting decision and update exact manifest paths/contracts/tests before coding.
+Before implementing any checkout/order/payment/inventory/return/refund/settlement, advertising billing, AI search, media upload, localization, privacy lifecycle or production CI capability, read applicable Sections 41–70 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` in addition to the existing roadmap and project controls. Section 41 defines the missing operational policies and proposed defaults; Section 42 defines baseline transition actors. Proposed defaults are not production approvals. Reconcile any unresolved market/provider/legal/accounting decision and update exact manifest paths/contracts/tests before coding.
 
 
 
 ## Detailed acceptance criteria update — Section 46
-Before selecting the next implementation batch, use Sections 1–66 of WEBSITE_REQUIREMENTS_AND_PROCESS.md as the detailed acceptance checklist for Admin shell/modules, Seller Portal, Customer storefront, international readiness and cross-cutting foundations. Reconcile it with the current manifest and live repo; do not attempt to build all 31 Admin modules or create placeholder routes in one batch. Implement only dependency-ready, exact-path-approved slices (1–3 files), each with visible behavior, server-side authorization where applicable, tests and self-review. Wallet, ads, B2B and market activation remain behind core commerce and legal/provider gates.
+Before selecting the next implementation batch, use Sections 1–70 of WEBSITE_REQUIREMENTS_AND_PROCESS.md as the detailed acceptance checklist for Admin shell/modules, Seller Portal, Customer storefront, international readiness and cross-cutting foundations. Reconcile it with the current manifest and live repo; do not attempt to build all 31 Admin modules or create placeholder routes in one batch. Implement only dependency-ready, exact-path-approved slices (1–3 files), each with visible behavior, server-side authorization where applicable, tests and self-review. Wallet, ads, B2B and market activation remain behind core commerce and legal/provider gates.
 
 
 ## Repository-wide traceability gate — 2026-11-29
 
-Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 1–66, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and 16 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
+Before choosing or implementing a stage, consult `docs/REQUIREMENTS_TRACEABILITY.md` alongside Sections 1–66, `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, and the live repository. The ledger maps Admin (31 modules), Seller, Customer, International, cross-cutting foundations and all 17 mandatory gates to evidence. Its status is requirements-recorded, not implementation-complete. Do not convert its target rows into an all-at-once code task; select only dependency-ready exact paths, at most 1–3 code files, with observable behavior and tests.
 
 
 
@@ -569,3 +569,9 @@ Phase 1 is one approved market/legal entity/language/currency pilot. Phase 2/gat
 ## Section 69 operational readiness gate — 2026-11-29
 
 Before Phase 1 pilot launch, complete Section 69 and the operational gates in `docs/RELEASE_CHECKLIST.md`. Treat backup/restore, incident response, observability, staged release/recovery, accessibility/performance and pilot stop/exit criteria as launch dependencies, not post-launch polish. Owner-approved RPO/RTO, SLI/SLO, performance budgets and pilot thresholds must be recorded before testing against them; do not invent values. Use OPS-04…OPS-09 in the traceability ledger. These are requirements only until evidence is recorded.
+
+
+## Section 70 revision integration — 2026-11-29
+The latest owner revision has been checked against canonical Sections 39, 41.7, 43, 46.8, 47.9–47.12, 48.1–48.17, 51 and 67–69. Those details already exist and remain authoritative; do not duplicate them or claim implementation. Section 70 adds the remaining explicit requirements for canonical product merge/split, spreadsheet formula-injection protection, effective-dated price-rule versions, gated B2B procurement/credit, support SLA clocks, server-enforced feature/API integration lifecycle, event taxonomy/analytics governance and a signed Phase 1 evidence package.
+
+Before coding, consult the Section 70 rows in docs/REQUIREMENTS_TRACEABILITY.md, QA acceptance in docs/QA_CHECKLIST.md, release gates in docs/RELEASE_CHECKLIST.md, and exact-path authority in docs/PROJECT_MANIFEST.md. The current gate count is 17. Section 47.9 remains the only phase authority; Section 47.10/47.12 decisions remain owner sign-off gates. Section 39 requires fresh branch/commit, MASTER_STATE, source-file and CI/test evidence for current-state statements.
