@@ -392,3 +392,13 @@ A duplicate QA-17 row existed in the earlier Section 65–66 summary and the Sec
 | REV70-PILOT-01 | Signed Phase 1 evidence package and go/no-go/stop/exit authority; missing critical evidence blocks launch | §70.9, §§47.9, 69; release evidence register and pilot approval | owner/evidence gated; not implemented |
 
 The revision's other details are mapped to existing authoritative requirements: §39 snapshot discipline; §41.7 AI metrics; §43 wallet scope; §46.8 mapping; §§47.9–47.12 decisions and phase boundary; §§48.1–48.17 transaction/operational edges; §51 recursive taxonomy; §§67–69 international and operational readiness. Do not duplicate these as new IDs. Current status must be refreshed from branch/commit, actual files and CI/test evidence before any implementation claim.
+
+
+## CAT-01 / CAT-02 implementation evidence — DB-3A (2026-11-29)
+
+| Requirement | Implemented slice | Exact paths | Status / remaining acceptance |
+|---|---|---|---|
+| CAT-01 | Initial server-only Mongoose Category schema: parent reference, globally unique slug, indexes for parent/order and active navigation, inactive-by-default; direct self-parent validation | `src/lib/server/models/category.ts`, `src/lib/server/models/category.test.ts`, `package.json` | Partial foundation only. Indirect cycle prevention, recursive tree service, resource/depth safeguards, persistence/integration tests and migrations remain not implemented. |
+| CAT-02 | No recursive attribute or eligibility implementation in this batch | None beyond the category foundation above | Not implemented: attribute sets, inheritance, seller forms, filters, SEO and sitemap behavior. |
+
+The isolated model tests are wired into CI through `.github/workflows/ci.yml`. Do not mark CAT-01 or CAT-02 complete based on this schema slice. Public category routes still use synthetic demo data.
