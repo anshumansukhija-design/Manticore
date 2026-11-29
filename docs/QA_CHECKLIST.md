@@ -77,6 +77,6 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] Category/shop/brand tiles pass the appropriate URL filters.
 - [x] Header navigation no longer advertises dead login/cart/seller routes or redundant Discover/Products/Shops top-level pages.
 - [x] Homepage discloses that seller onboarding and complete shop profiles are not live.
-- [ ] CI install, lint, typecheck and build for UX-1 commits.
+- [x] GitHub Actions run `46251963051` passed install, lint, typecheck and build for final UX-1 code commit `7e7aecf3a6215aa1eaa17447162f7899d6d3a0ba`.
 - [ ] Owner-side desktop/mobile browser review of homepage layout and search/navigation behavior.
 - [ ] Complete searchable shop directory/profile and business directory are still required future work.
