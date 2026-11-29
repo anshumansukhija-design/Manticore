@@ -453,65 +453,102 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* CATALOGUE-UX-1: keep text search separate from optional result filters. */
+/* CATALOGUE-UX-2: compact search with an adjacent filter icon. */
+.catalogue-search-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  margin: 28px 0 30px;
+}
 .catalogue-search-form {
   display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin: 28px 0 14px;
-  padding: 18px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  align-items: center;
+  min-width: 0;
+  gap: 4px;
+  margin: 0;
+  padding: 5px 6px 5px 16px;
+  border: 1px solid #d8ded7;
+  border-radius: 9px;
   background: #fff;
 }
-.catalogue-search-form input { min-height: 48px; width: 100%; }
-.catalogue-search-form > button { flex: 0 0 auto; min-height: 48px; }
+.catalogue-search-form:focus-within {
+  border-color: #315b45;
+  box-shadow: 0 0 0 2px rgba(49, 91, 69, .12);
+}
+.catalogue-search-form input[type="search"] {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+}
+.catalogue-search-form input[type="search"]:focus { outline: 0; box-shadow: none; }
+.catalogue-search-submit {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #315b45;
+  cursor: pointer;
+}
+.catalogue-search-submit:hover { background: #edf2ed; }
+.catalogue-search-submit svg,
+.catalogue-filter-panel > summary svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.catalogue-search-submit:focus-visible,
+.catalogue-filter-panel > summary:focus-visible {
+  outline: 3px solid #6ba8b0;
+  outline-offset: 2px;
+}
 .catalogue-filter-panel {
-  overflow: clip;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fff;
+  position: relative;
+  min-width: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
 }
 .catalogue-filter-panel > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 64px;
-  padding: 14px 18px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #d8ded7;
+  border-radius: 9px;
+  background: #fff;
+  color: #315b45;
   cursor: pointer;
   list-style: none;
 }
 .catalogue-filter-panel > summary::-webkit-details-marker { display: none; }
-.catalogue-filter-panel > summary > span:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.catalogue-filter-panel > summary strong { color: #26342a; font-size: 14px; }
-.catalogue-filter-panel > summary small { color: #72796e; font-size: 11px; font-weight: 400; }
-.catalogue-filter-toggle {
-  display: grid;
-  place-items: center;
-  flex: 0 0 30px;
-  width: 30px;
-  height: 30px;
-  border: 1px solid #e1e6df;
-  border-radius: 50%;
-  color: #315b45;
-  font-size: 20px;
-}
-.catalogue-filter-panel[open] .catalogue-filter-toggle { transform: rotate(45deg); }
-.catalogue-filter-panel > summary:focus-visible {
-  outline: 3px solid #6ba8b0;
-  outline-offset: -3px;
-}
+.catalogue-filter-panel > summary:hover,
+.catalogue-filter-panel[open] > summary { background: #edf2ed; border-color: #b8c9ba; }
+.catalogue-filter-panel[open] > summary svg { transform: translateY(1px); }
 .catalogue-filter-form {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px 18px;
+  width: min(920px, calc(100vw - 40px));
+  margin-top: 10px;
   padding: 18px;
-  border-top: 1px solid #edf0eb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(24, 39, 28, .08);
 }
 .catalogue-filter-form select,
 .catalogue-filter-form input { min-width: 0; min-height: 44px; width: 100%; }
@@ -519,19 +556,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .catalogue-filter-actions { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 14px; }
 .catalogue-filter-actions .button { min-height: 44px; }
 @media (max-width: 700px) {
-  .catalogue-search-form {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 22px;
-    padding: 14px;
-  }
-  .catalogue-search-form > button { width: 100%; }
-  .catalogue-filter-form { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .catalogue-search-toolbar { gap: 8px; margin-top: 22px; margin-bottom: 24px; }
+  .catalogue-search-form { padding-left: 12px; }
+  .catalogue-search-submit { flex-basis: 40px; width: 40px; height: 40px; }
+  .catalogue-filter-panel > summary { width: 50px; height: 50px; }
+  .catalogue-filter-form { grid-template-columns: minmax(0, 1fr); gap: 14px; width: calc(100vw - 32px); padding: 14px; }
   .catalogue-filter-form label,
   .catalogue-filter-actions { grid-column: 1 / -1; }
   .catalogue-filter-actions { align-items: center; }
-  .catalogue-filter-panel > summary { padding: 12px 14px; }
   /* Pin quick navigation to the screen edge, not into the page/header flow. */
   .mobile-bottom-nav {
     position: fixed !important;
