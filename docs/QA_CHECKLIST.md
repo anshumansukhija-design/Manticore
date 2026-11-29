@@ -388,3 +388,9 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Unit coverage: category-only results, published-only/current-item exclusion, uniqueness, deterministic ordering/same-brand preference, result bounds, draft current listing and no-candidate fallback.
 - [ ] Owner browser review: product detail section position, four-card responsive grid, category link, keyboard navigation and screen-reader announcement.
 - Scope remains synthetic category browsing; not live recommendations, personalization or Admin-controlled content.
+
+## RELATED-DEMO-LISTINGS-1 CI evidence — 2026-11-30
+- [x] GitHub Actions run 46314783888 passed on main commit `2709932861596edc916d30022ede85d32b57af70`: lint, server-side tests, MongoDB category integration, type-check and production build.
+- [x] Tests cover same-category and published-only filtering, current listing exclusion, unique results, deterministic same-brand preference, bounds and empty results.
+- [ ] Owner-side browser acceptance: product page related section, category link, mobile grid, keyboard navigation and screen-reader heading/description.
+- Scope remains synthetic category navigation; not live or personalized recommendations.
