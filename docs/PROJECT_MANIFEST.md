@@ -1428,3 +1428,20 @@ Purpose: add the minimum schema foundation that Listing already references. This
 - Code commit `cdc9ba31db584f0cfdfa6480aedfe085ab298925` passed exact-head GitHub Actions run [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - Manifest approval commit `ea2bcbc7444b0d851b96280da0c3b0d0037cda46` passed documentation CI run [46323653863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323653863).
 - No owner-account binding, auth/RBAC, service/API, seller portal, migration/index deployment, seed or public database-backed shop route was added. Shop-to-seller and Listing-to-Shop/Seller consistency must be enforced by a future authorized service. No local database/browser acceptance is claimed.
+
+
+## PRODUCT-VARIANT-IDENTITY-1 — product variant model (owner continuation 2026-11-30)
+
+Purpose: represent canonical product options (for example size/color) separately from seller-specific listing SKU, price and inventory. This is model-only; it does not enable variants in the storefront or seller listing flows.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/catalogue.ts` | Add strict ProductVariant model and optional Listing.variantId reference | Variant references canonical Product; has required label, normalized stable `variantKey`, controlled key/value attributes and draft-first status; unique `(productId, variantKey)`; Listing can optionally reference a variant but retains productId, sellerId, shopId, sellerSku, price and currency |
+| `src/lib/server/models/catalogue.test.ts` | Extend catalogue model tests | required product/label/key, key normalization/validation, attribute validation and unique-key index; optional listing variant reference; strict boundary confirms no seller price/stock on ProductVariant |
+
+### Domain and safety boundaries
+- ProductVariant is canonical and belongs to exactly one Product. Listing.variantId is optional for backward-compatible simple products; when present, future authorized listing service must verify ProductVariant.productId equals Listing.productId and that the variant is eligible.
+- Seller SKU remains on Listing and is shop-scoped. ProductVariant has no seller SKU, price, currency, stock, inventory or purchase state.
+- Attributes are descriptive key/value pairs only; no category-specific schema, option matrix generator, variant explosion, media mapping or buyer selector is approved in this batch.
+- No migration, index deployment, seed, API, seller portal, public catalogue, auth/RBAC or storefront change. Draft defaults do not imply publication. Acceptance is exact-path diff review plus existing model tests, lint, MongoDB integration, type-check and production build in GitHub Actions.
