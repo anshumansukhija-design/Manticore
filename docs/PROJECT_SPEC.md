@@ -85,7 +85,7 @@ These are target requirements; current implementation status remains in `MASTER_
 
 ## Detailed acceptance and status index
 
-Use `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66 for the complete owner requirements and `docs/REQUIREMENTS_TRACEABILITY.md` for domain IDs, dependencies and acceptance evidence. This index distinguishes target scope from current implementation. Do not describe a feature as implemented or launch-ready without repository code and recorded acceptance evidence.
+Use `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–70 for the complete owner requirements and `docs/REQUIREMENTS_TRACEABILITY.md` for domain IDs, dependencies and acceptance evidence. This index distinguishes target scope from current implementation. Do not describe a feature as implemented or launch-ready without repository code and recorded acceptance evidence.
 
 
 
@@ -94,10 +94,18 @@ Main currently contains a synthetic demo homepage/catalogue/detail/shop director
 
 
 ## Phase scope and current requirements
-The product requirements separate Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target. The canonical requirements extend through Sections 1–66. Applicable legal/safety requirements remain launch foundations; provider, market, accounting and high-risk activation choices remain gated. Requirements are not implementation evidence.
+The product requirements separate Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target. The canonical requirements extend through Sections 1–70. Applicable legal/safety requirements remain launch foundations; provider, market, accounting and high-risk activation choices remain gated. Requirements are not implementation evidence.
 
 
 ## International operating scope and release boundary (2026-11-29)
-The canonical requirements now extend through Sections 1–68. Section 67 adds operational international, financial, consumer-protection, seller, customer and transaction-failure requirements; Section 68 resolves document reference/gate-count conflicts. Treat this specification as target product scope, not proof of implementation.
+The canonical requirements now extend through Sections 1–70. Section 67 adds operational international, financial, consumer-protection, seller, customer and transaction-failure requirements; Section 68 resolves document reference/gate-count conflicts. Treat this specification as target product scope, not proof of implementation.
 
 Phase 1 is a single owner-approved market, legal entity, primary language and currency pilot with durable DB, authentication/RBAC, seller onboarding/listings/inventory, deterministic search, basic checkout/payment/refund/shipping/support, admin queues, audit and reconciliation visibility. Multi-market/locale/currency, customs/DDP, regional payment rails, multi-warehouse, carrier automation/fleet/POD/live ETA, advanced IP/recall, customer stored-value funding/transfers, advertising billing, B2B credit, ERP/PIM/WMS and PWA/native apps remain Phase 2/gated unless approved. Unsupported paths must be disabled server-side. Owner/legal/provider/accounting decisions in Section 47.10 block dependent coding/activation.
+
+
+## Owner revision integration — Section 70 (2026-11-29)
+The canonical requirements now extend through Sections 1–70. Section 70 supplements, and does not replace, Sections 39, 41.7, 43, 46.8, 47.9–47.12, 48.1–48.17, 51 and 67–69. It adds target requirements for canonical product merge/split; safe bulk spreadsheet/file processing; immutable effective-dated price rules and prior-price evidence; tenant-isolated B2B procurement with credit separately gated; support SLA clocks and statutory deadlines; server-enforced feature flags and API/integration lifecycle; event taxonomy/consent/analytics reconciliation; and a signed pilot evidence package.
+
+The current mandatory QA/security suite is 17 gates. The original 16-gate count in older source material is historical provenance only; each gate and every QA-17 subtopic requires separate evidence. The project remains requirements-first: Section 47.9 defines Phase 1/Phase 2, Section 47.10 and 47.12 decisions require owner sign-off where applicable, and unsupported capabilities must be disabled server-side. Section 70 is not implementation evidence.
+
+Use `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/QA_CHECKLIST.md` and `docs/RELEASE_CHECKLIST.md` for the acceptance and evidence mapping. Current-state claims must follow Section 39 and be refreshed against the actual branch/commit, MASTER_STATE, files and CI/test results.
