@@ -33,8 +33,11 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
   const [storageNotice, setStorageNotice] = useState("");
 
   useEffect(() => {
-    setItems(readWishlist());
-    setLoaded(true);
+    const timer = window.setTimeout(() => {
+      setItems(readWishlist());
+      setLoaded(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [product.slug]);
 
   const saved = items.some((item) => item.slug === product.slug);
@@ -71,8 +74,11 @@ export function DemoWishlistProducts() {
   const [storageNotice, setStorageNotice] = useState("");
 
   useEffect(() => {
-    setItems(readWishlist());
-    setLoaded(true);
+    const timer = window.setTimeout(() => {
+      setItems(readWishlist());
+      setLoaded(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!loaded) return null;
