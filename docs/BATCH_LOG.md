@@ -369,3 +369,11 @@ Self-review: documentation changes do not implement the listed features. No appl
 ## DOC-INTL-TRACE-2 follow-up audit — QA-17 duplicate row (2026-11-29)
 - Self-review detected QA-17 repeated in a legacy Section 65–66 summary and the detailed gate register. Converted the legacy occurrence to a non-ID scope index; detailed QA-17 is now the sole authoritative row.
 - Re-run the duplicate-ID scan and verify all 17 QA IDs are present exactly once in the detailed table before closing this documentation batch. CI was still in progress at the prior check; no pass is claimed until latest run concludes.
+
+
+## DOC-INTL-TRACE-2 closure self-audit — 2026-11-29
+- Verified all 17 detailed QA table rows occur exactly once (QA-01…QA-17).
+- Verified no duplicate requirement IDs remain among traceability table rows.
+- Verified corrected MKTADM-01/02 and PAYINT-01/02 in canonical requirements and traceability; no old colliding assignments remain.
+- Converted the earlier QA-17 occurrence into a scope index; detailed QA-17 is the single authoritative row.
+- Marked DOC-INTL-TRACE-2 exact paths complete in manifest (commit `38a0680e2d18239e451f92d6a9a6883a1ae54e34`). Documentation batch closed. Latest CI status must still be checked; no production feature or test pass is inferred.
