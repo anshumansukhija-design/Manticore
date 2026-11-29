@@ -14,15 +14,16 @@ The long-term product and operations requirements are recorded in:
 - [Project Specification](docs/PROJECT_SPEC.md)
 - [Build Roadmap](docs/BUILD_ROADMAP_AND_PROMPTS.md)
 
-## Current stage
-The repository currently contains a Next.js App Router + TypeScript + Tailwind CSS v4 foundation, homepage/shared UI, sample product data and a demo `/products` route. It is not yet a production marketplace. Database, production APIs, authentication, search/AI search, seller/shop workflows, admin, inventory, orders, payments, shipping and integrations remain future work.
+## Current demo stage
+The current storefront includes a **synthetic test catalogue** with 720 generated records: 600 published demo listings, 60 drafts and 60 suspended records across 30 categories, 45 fictional shops, 30 fictional sellers and 24 demo brands. The catalogue supports query, category/shop/brand/stock/condition/price filters, sorting, pagination and published listing details.
 
-Sample catalogue content is demonstration data and must not be presented as real marketplace listings.
+All demo content is synthetic and cannot be purchased. There are no real ratings, reviews, shops, prices or stock values in this fixture. It is not a production database or a live marketplace.
 
 ## Run in GitHub Codespaces
 From the repository root:
 
 ```bash
+git pull origin main
 npm ci
 npm run dev
 ```
@@ -36,7 +37,7 @@ npm run typecheck
 npm run build
 ```
 
-The latest inspected GitHub Actions CI run passed on 2026-11-29. See the [CI run](https://github.com/anshumansukhija-design/Manticore/actions/runs/46246881941). Local browser checks must still be run in the owner's Codespace when requested.
+DEMO-1 code CI passed install, lint, typecheck and build on 2026-11-29: [run 46250986602](https://github.com/anshumansukhija-design/Manticore/actions/runs/46250986602). Browser interaction checks still need to be performed in the owner's Codespace.
 
 ## Engineering rules
 - Read the operating blueprint, manifest, master state and self-review protocol before implementing.
