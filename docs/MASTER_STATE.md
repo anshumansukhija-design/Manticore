@@ -394,3 +394,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Category discovery tiles navigate the category browser. The catalogue's "Category filter" is a separate optional narrowing control, with helper copy clarifying its purpose.
 - Mobile quick navigation moved outside the sticky/backdrop-filter header. It is explicitly fixed to the viewport bottom and the page reserves scroll clearance.
 - Current code commits: catalogue form d3f6e13160b8; styles 16da2f56ad63; mobile nav structural fix 3ffd02c55e4a and bottom-position override 3a3500724b7e. Full CI pending; no local browser/mobile check claimed.
+
+
+## Homepage redesign status — HOME-UX-4 (2026-11-30)
+- Root `/` remains the primary discovery homepage; it does not redirect to `/products`. HOME-UX-3 was an approved-but-not-implemented redirect proposal and is superseded by the owner correction.
+- Homepage now presents product listings first, followed by compact category shortcuts, demo shop discovery and brand links. The oversized abstract hero, category tile grid, default seller banner and inert product-card favourite/marketing overlay were removed.
+- No campaign banner is rendered because an admin homepage/experience manager is not implemented. Demo products, prices, shops and brands are synthetic and labeled. Full catalogue, category browser and shop directory remain separate functional destinations.
+- Latest application code commit: `5972096a4310486f915db96180f1461ff059813f`. GitHub CI status was not surfaced; CI and owner-side live browser/responsive/accessibility checks are pending. Do not claim verified until evidence is available.
