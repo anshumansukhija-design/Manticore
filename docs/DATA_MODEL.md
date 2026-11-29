@@ -129,3 +129,8 @@ Before implementing the additional requirements in `WEBSITE_REQUIREMENTS_AND_PRO
 
 ## Section 46 model refinements
 Before implementation, model or explicitly map: typed/versioned configuration; homepage/theme/menu publication versions; taxonomy attribute sets and slug redirects; canonical products/variants/offers and listing moderation; KYC cases/protected document metadata; separate order/payment/fulfillment/return/settlement state records; inventory ledger/reservations; promotions with funding attribution; ad campaign/placement/pacing/billing; integration connections/webhook attempts; support cases/SLA events; market profiles and localization versions; consent/privacy requests; wallet balances derived from immutable ledger; upload/media processing states; bulk jobs and row outcomes; audit events and traceability evidence. Preserve tenant boundaries, immutable financial/order snapshots and append-only histories. This is not a schema migration approval.
+
+
+## Requirements traceability update — 2026-11-29
+
+Use `docs/REQUIREMENTS_TRACEABILITY.md` as the domain acceptance index when turning conceptual entities into schema/API work. Section 46 remains conceptual and does not authorize migrations. Preserve separate canonical product, variant, seller offer, seller, shop, brand, business profile, order/fulfillment/payment/return/settlement/payout records; use immutable financial snapshots and ledger-derived balances. Add exact schema paths and migration tests to the ledger only after manifest approval.
