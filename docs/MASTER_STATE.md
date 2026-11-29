@@ -2,15 +2,13 @@
 
 Last updated: 2026-11-29
 
-## Repository and verified milestone
+## Repository and verification
 - Repository: https://github.com/anshumansukhija-design/Manticore
-- Default branch: main
-- Current implementation head at last inspection: `f9a3cfa451c1f6a60973f25c7756e92e387a6ef9`.
-- Foundation: Next.js App Router, TypeScript and Tailwind CSS v4.
-- `package-lock.json` is committed.
-- Latest previously successful CI for application foundation: run `46246881941`, commit `260d35a332070073e4c41368ca77d1d745488281`, success for install, lint, typecheck and build.
-- DEMO-1 CI: an initial lint run found one unescaped apostrophe and one unused variable. Both were corrected in commits `c7998fa4113e6893271ff5862c63f4aea039987c` and `f9a3cfa451c1f6a60973f25c7756e92e387a6ef9`. Latest CI was in progress at the time of this update; do not mark final lint/typecheck/build passed until it completes.
-- Assistant has not run the owner's Codespace/browser. Browser interaction testing remains pending.
+- Branch: main
+- Latest DEMO-1 code commit: `39ec1b8649f9a22fe4239cc289b140efc9d97abd`.
+- GitHub Actions run `46250986602` passed dependency install, lint, typecheck and production build for that commit. Build output confirmed `/products` and `/products/[slug]`.
+- Earlier CI lint failures were caught and fixed. Final code run passed all steps; the lint step had no ESLint warnings/errors. Upstream npm/Next/Actions deprecation and build-cache notices remain unrelated.
+- The assistant did not run the owner's Codespace or browser. Browser interaction testing remains pending.
 
 ## Product direction
 The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`.
@@ -24,37 +22,37 @@ The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRI
 - International readiness is market-specific and operationally gated.
 - Every menu/action must have a real workflow; no dead controls or fabricated marketplace facts.
 
-## Current implementation
-### Synthetic catalogue DEMO-1
+## DEMO-1 implemented
 - `src/lib/sample-products.ts` deterministically generates 720 synthetic records: 600 published, 60 draft and 60 suspended.
-- Fixture includes 30 categories (12 item templates each), 45 fictional shops, 30 fictional sellers and 24 fictional brands.
-- Listings contain generated SKUs, price, stock state, condition, variant display values and category-specific attributes.
-- A module-level integrity/self-check validates fixture counts, uniqueness, references, shop/seller ownership, category attribute coverage, stock/condition states, query no-result/search behavior, stock filters, price sort and hidden listing visibility. Build/import fails if checks return errors.
-- `/products` now has URL-based search, category/shop/brand/stock/condition/price filters, sorting, pagination, result count and empty state.
-- `/products/[slug]` displays published synthetic listing details, attributes and variants. Draft/suspended listings are intentionally not public.
-- No purchase/cart action, ratings, reviews or verified badges are fabricated. All demo records are explicitly labeled synthetic.
+- Fixture contains 30 categories (12 item templates each), 45 fictional shops, 30 fictional sellers and 24 demo brands.
+- Each listing includes synthetic SKU, price, stock, condition, variant display values and category-specific attributes.
+- Integrity checks cover counts, unique IDs/slugs/SKUs and taxonomy/shop/seller/brand references, shop-seller ownership, category attributes and coverage, stock/condition states, search/no-results, SKU search, category/shop/brand/condition/price/stock filters, sorting, pagination fixture and non-public listing visibility.
+- Four homepage featured products are selected from published synthetic records with positive demo stock.
+- `/products` has URL-based search, category/shop/brand/stock/condition/price filters, sort, 24-per-page pagination, result counts and empty state.
+- `/products/[slug]` displays published synthetic listing details, generated attributes, variant display values and stock. Draft/suspended or unknown slugs use notFound.
+- No purchase/cart action, real ratings/reviews, verified badges or real offers are fabricated.
 
-## Remaining known limitations
-- Homepage search form still points to `/search`, which is not implemented; next UX batch must route it to the functional catalogue.
-- Header still includes redundant Discover/Products/Shops and links to seller/login/cart routes that are not implemented.
-- Product-card heart icon is decorative and not a working wishlist; remove it or implement wishlist in a later authorized batch.
-- Shop links currently filter the demo catalogue; there is not yet a shop profile/directory route.
-- Product variants are display-only; variant selection, cart, checkout and inventory mutations are not implemented.
-- Catalogue is synthetic, in-memory data, not database-backed.
-- Database, real seller onboarding, auth, admin, production search/AI, payments, shipping, returns, settlements, integrations and market activation remain unimplemented.
+## Known limitations
+- Homepage search still submits to missing `/search`; next UX batch must route it to the functional catalogue.
+- Header still includes redundant Discover/Products/Shops and links to seller/login/cart routes not implemented.
+- Product-card heart icon is decorative and not a working wishlist; remove or implement later.
+- Shop links currently filter catalogue; no shop directory/profile route yet.
+- Variants are display-only; no selection, cart, checkout or inventory mutation.
+- Data is generated in-memory, not database-backed.
+- Authentication, seller/customer/admin workflows, production search/AI, payments, shipping, returns, settlements, integrations, advertising and international market activation remain unimplemented.
 
-## Self-review and verification
-- Reviewed current manifest/master state/self-review protocol before implementation.
-- Reviewed changed files and diff; checked category template counts using source analysis: 30 categories, 12 templates each, 720 generated records and 600 published by construction.
-- Found and fixed duplicate attribute-pool keys during implementation review.
-- GitHub Actions lint found an unescaped apostrophe and an unused local; both were fixed. CI for final commit is pending.
-- Reviewed public visibility: search and slug lookup only expose published records; detail route calls notFound for missing/non-published slug.
-- No local browser testing by assistant. User-side Codespace tests must be reported separately.
+## Self-review performed
+- Read current manifest, master state, roadmap/product blueprint and self-review protocol before changes.
+- Reviewed all changed code and diff; checked 30 category definitions, 12 item templates each, unique category slugs and attribute-pool keys.
+- Identified and corrected duplicate attribute keys, unused variables, an unescaped apostrophe, and featured products initially selecting out-of-stock records.
+- CI was used as an independent lint/typecheck/build check; final DEMO-1 code run passed.
+- Build route output confirmed both catalogue and dynamic detail route.
+- Runtime browser behavior, responsive interaction and hidden-listing 404 are not verified by CI; owner-side Codespace check is required.
 
 ## Next step
-1. Pull latest main and wait for final CI status.
-2. Run the owner-side browser smoke test: catalogue loads, search/filter/sort/pagination work, product card opens detail, and draft/suspended listing URLs return 404.
-3. Next implementation batch should correct homepage/header navigation and make homepage search submit to `/products`; do not create decorative menu destinations.
+1. Pull latest main into Codespaces and run the browser smoke test.
+2. Next implementation batch: correct homepage/header navigation, route homepage search to `/products`, remove the decorative wishlist icon or clearly make it non-actionable, and avoid adding dead menu destinations.
+3. Then build database-backed catalogue and shop/seller domains in dependency order.
 
 ## Working rules
 - User runs commands in Codespaces; provide copy/paste instructions.
