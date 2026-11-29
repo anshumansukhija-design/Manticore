@@ -5,13 +5,12 @@ Last updated: 2026-11-29
 ## Repository and verified milestone
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Default branch: main
-- Latest main commit inspected before this master-state update: `d4bcab56fee58a0f7ac737c531e5e343e9675595` (domain model/API/security documentation alignment).
+- Current implementation head at last inspection: `f9a3cfa451c1f6a60973f25c7756e92e387a6ef9`.
 - Foundation: Next.js App Router, TypeScript and Tailwind CSS v4.
-- Existing customer UI: homepage, shared header/footer, product card, sample product data and `/products` catalogue route.
 - `package-lock.json` is committed.
-- Latest successful application CI inspected: run `46246881941`, commit `260d35a332070073e4c41368ca77d1d745488281`, success for install, lint, typecheck and build.
-- Documentation-only commits after that application commit triggered CI runs; latest observed run `46249969069` was queued at the time of this update. No application code changed in the current documentation batch.
-- Earlier owner terminal output confirmed local install, lint, typecheck, build and homepage HTTP 200. Assistant did not run local/browser checks during this documentation batch.
+- Latest previously successful CI for application foundation: run `46246881941`, commit `260d35a332070073e4c41368ca77d1d745488281`, success for install, lint, typecheck and build.
+- DEMO-1 CI: an initial lint run found one unescaped apostrophe and one unused variable. Both were corrected in commits `c7998fa4113e6893271ff5862c63f4aea039987c` and `f9a3cfa451c1f6a60973f25c7756e92e387a6ef9`. Latest CI was in progress at the time of this update; do not mark final lint/typecheck/build passed until it completes.
+- Assistant has not run the owner's Codespace/browser. Browser interaction testing remains pending.
 
 ## Product direction
 The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`.
@@ -25,37 +24,40 @@ The durable owner-directed source is `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRI
 - International readiness is market-specific and operationally gated.
 - Every menu/action must have a real workflow; no dead controls or fabricated marketplace facts.
 
-## Current implementation status
-- Homepage and shared UI exist but remain an early demo/foundation experience.
-- `/products` exists and displays clearly labeled sample catalogue content.
-- Product cards link to individual product slugs, but product detail routes are not implemented.
-- Header currently contains Discover, Products and Shops; this conflicts with the accepted homepage-led navigation direction. `/shops` is not implemented.
-- Header also links to seller, login and cart routes that are not implemented.
-- Category directory, search, shop directory, seller/customer authentication, admin, database, APIs, inventory, cart/checkout, orders, payments, shipping, AI search and integrations remain unimplemented.
+## Current implementation
+### Synthetic catalogue DEMO-1
+- `src/lib/sample-products.ts` deterministically generates 720 synthetic records: 600 published, 60 draft and 60 suspended.
+- Fixture includes 30 categories (12 item templates each), 45 fictional shops, 30 fictional sellers and 24 fictional brands.
+- Listings contain generated SKUs, price, stock state, condition, variant display values and category-specific attributes.
+- A module-level integrity/self-check validates fixture counts, uniqueness, references, shop/seller ownership, category attribute coverage, stock/condition states, query no-result/search behavior, stock filters, price sort and hidden listing visibility. Build/import fails if checks return errors.
+- `/products` now has URL-based search, category/shop/brand/stock/condition/price filters, sorting, pagination, result count and empty state.
+- `/products/[slug]` displays published synthetic listing details, attributes and variants. Draft/suspended listings are intentionally not public.
+- No purchase/cart action, ratings, reviews or verified badges are fabricated. All demo records are explicitly labeled synthetic.
 
-## Documentation updates completed in this work
-- Added the comprehensive marketplace operating blueprint.
-- Aligned project specification, architecture, architecture decisions and dependency map.
-- Expanded conceptual data model, API families and security checklist.
-- Updated QA checklist, README, project status, manifest, batch log and master state.
-- Corrected stale records about the missing lockfile and missing `/products` route.
-- No application code was changed; this avoids building placeholder shop/admin/payment interfaces without real data and service contracts.
+## Remaining known limitations
+- Homepage search form still points to `/search`, which is not implemented; next UX batch must route it to the functional catalogue.
+- Header still includes redundant Discover/Products/Shops and links to seller/login/cart routes that are not implemented.
+- Product-card heart icon is decorative and not a working wishlist; remove it or implement wishlist in a later authorized batch.
+- Shop links currently filter the demo catalogue; there is not yet a shop profile/directory route.
+- Product variants are display-only; variant selection, cart, checkout and inventory mutations are not implemented.
+- Catalogue is synthetic, in-memory data, not database-backed.
+- Database, real seller onboarding, auth, admin, production search/AI, payments, shipping, returns, settlements, integrations and market activation remain unimplemented.
 
-## Current engineering controls
-- `docs/PROJECT_MANIFEST.md` is exact-path authority.
-- `docs/SELF_REVIEW_PROTOCOL.md` is mandatory after every task.
-- Batches: 1–3 code files; no unlisted paths; preserve current paths unless a migration is justified.
-- Do not ask the owner to inspect code or diagnose implementation defects.
-- Do not claim local/browser tests unless actually observed.
+## Self-review and verification
+- Reviewed current manifest/master state/self-review protocol before implementation.
+- Reviewed changed files and diff; checked category template counts using source analysis: 30 categories, 12 templates each, 720 generated records and 600 published by construction.
+- Found and fixed duplicate attribute-pool keys during implementation review.
+- GitHub Actions lint found an unescaped apostrophe and an unused local; both were fixed. CI for final commit is pending.
+- Reviewed public visibility: search and slug lookup only expose published records; detail route calls notFound for missing/non-published slug.
+- No local browser testing by assistant. User-side Codespace tests must be reported separately.
 
 ## Next step
-1. Pull latest `main` into Codespaces.
-2. Run `npm ci`, lint, typecheck and build; verify the homepage and `/products` route in the browser.
-3. Approve or revise proposed UX-1 in `docs/PROJECT_MANIFEST.md`: the exact code paths are `src/components/site-header.tsx` and `src/app/page.tsx`. UX-1 will remove redundant navigation and redesign homepage discovery while keeping demo content honest. Do not add dead links or fake shop/business data.
-4. Then implement the real data/search/shop foundation in dependency order.
+1. Pull latest main and wait for final CI status.
+2. Run the owner-side browser smoke test: catalogue loads, search/filter/sort/pagination work, product card opens detail, and draft/suspended listing URLs return 404.
+3. Next implementation batch should correct homepage/header navigation and make homepage search submit to `/products`; do not create decorative menu destinations.
 
 ## Working rules
-- User runs commands in Codespaces; provide copy/paste steps.
+- User runs commands in Codespaces; provide copy/paste instructions.
 - Never commit secrets.
 - Require owner action for credentials, paid services, live financial actions, legal/tax decisions, market activation and irreversible/high-risk changes.
 - Record exact commits, checks and limitations in the batch log.
