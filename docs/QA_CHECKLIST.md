@@ -210,3 +210,11 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [ ] Customer invoice/receipt/manual access is private and order-bound; address invalidation requires correction; return/replacement evidence/status/escalation works; marketing preferences do not suppress critical security alerts.
 - [ ] If fleet enabled: verified rider lifecycle/zone assignment, trusted event ingestion, POD privacy, max attempts/reschedule/RTO and evidence-based ETA.
 - [ ] Phase 1 pilot gate is independently approved; all Phase 2 features remain disabled until relevant legal/provider/accounting/operational approval. Section 47 open decisions recorded before dependent coding.
+
+
+## Section 47.11 additional release tests
+- [ ] Export/sanctions and restricted-goods screening uses approved source/version and blocks or routes flagged transactions to authorized review; AI cannot make the decision.
+- [ ] Product safety certificates/warnings and lot/batch recall traceability are market scoped; recall can pause affected offers and notify affected purchasers.
+- [ ] Consumer disclosure displays seller legal identity, platform role, seller/shipper/tax responsibility, sponsored placement, total mandatory price and market-specific rights/complaint channels.
+- [ ] Chargeback deadlines/reason codes/evidence packets/submission/outcome are tracked; outcome reconciles through ledger, not direct balance edit.
+- [ ] Seller liability/insurance and statutory reporting requirements are market-configured, legally reviewed and evidence-retained.
