@@ -1,99 +1,97 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { demoBrands, demoShops, demoListingStats, featuredProducts } from "@/lib/sample-products";
+import { demoBrands, demoShops, featuredProducts } from "@/lib/sample-products";
+import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
-export default function HomePage() {
-  const visibleShops = demoShops.slice(0, 8);
-  const visibleBrands = demoBrands.slice(0, 8);
+export default async function HomePage() {
+  const categoryData = await getCategoryPageData();
+  const visibleCategories = categoryData.tree.slice(0, 10);
+  const visibleProducts = featuredProducts.slice(0, 8);
+  const visibleShops = demoShops.slice(0, 4);
+  const visibleBrands = demoBrands.slice(0, 12);
 
   return (
-    <main className="homepage-main">
-      <section className="hero-section">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow"><span className="eyebrow-dot" /> One marketplace. Endless possibilities.</span>
-            <h1>Find what you need.<br /><span>Discover more.</span></h1>
-            <p>Explore a growing marketplace of products, categories and independent shops—all in one place.</p>
-            <form className="hero-search" action="/products">
-              <span className="search-icon" aria-hidden="true">⌕</span>
-              <label className="sr-only" htmlFor="marketplace-search">Search products, shops and brands</label>
-              <input id="marketplace-search" name="q" placeholder="Search products, shops, brands…" />
-              <button type="submit">Search <span aria-hidden="true">→</span></button>
-            </form>
-            <div className="hero-proof">
-              <span><strong>{demoListingStats.published.toLocaleString("en-IN")} demo listings</strong><br />Explore the catalogue and test search.</span>
-              <span className="demo-status">DEMO CONTENT</span>
-            </div>
-          </div>
-          <div className="hero-art" aria-label="Abstract illustration of products from different marketplace categories">
-            <div className="art-label art-label-top">A WORLD OF FINDS <span>✦</span></div>
-            <div className="art-sun" />
-            <div className="art-object art-vase"><span /></div>
-            <div className="art-object art-bag"><span /></div>
-            <div className="art-object art-lamp"><span /></div>
-            <div className="art-plant"><i /><i /><i /><b /></div>
-            <div className="art-label art-label-bottom"><span className="art-label-icon">✳</span> Many categories. One marketplace.</div>
-          </div>
+    <main className="marketplace-home">
+      <section className="home-intro container">
+        <div className="home-intro-copy">
+          <span className="home-kicker">MANTICORE MARKETPLACE</span>
+          <h1>Find products.<br />Discover shops.</h1>
+          <p>Explore products and independent storefronts across one connected marketplace.</p>
         </div>
-        <div className="hero-bottom-line" />
+        <aside className="home-demo-note" role="note" aria-label="Demo storefront notice">
+          <strong>Demo storefront</strong>
+          <span>Products, shops, brands and prices are synthetic test data—not live offers.</span>
+        </aside>
       </section>
 
-      <section className="section featured-section" id="products">
-        <div className="container">
-          <div className="section-heading">
-            <div><span className="section-kicker">PRODUCT DISCOVERY</span><h2>Start with a few finds</h2><p className="section-description">Sample products from the synthetic test catalogue. These are not live offers.</p></div>
-            <Link className="text-link" href="/products">View all {demoListingStats.published} demo listings <span>→</span></Link>
+      <section className="home-category-section container" aria-labelledby="home-category-title">
+        <div className="home-section-heading">
+          <h2 id="home-category-title">Browse categories</h2>
+          <Link href="/categories">All categories <span aria-hidden="true">→</span></Link>
+        </div>
+        <nav className="home-category-links" aria-label="Category shortcuts">
+          {visibleCategories.map((category) => (
+            <Link href={"/categories?category=" + encodeURIComponent(category.slug)} key={category.slug}>
+              {category.name}
+            </Link>
+          ))}
+          <Link className="home-category-all" href="/categories">Browse all <span aria-hidden="true">→</span></Link>
+        </nav>
+      </section>
+
+      <section className="home-products-section container" id="products" aria-labelledby="home-products-title">
+        <div className="home-section-heading">
+          <div>
+            <span className="home-section-kicker">PRODUCT DISCOVERY</span>
+            <h2 id="home-products-title">Products to explore</h2>
+            <p>Sample listings from the demo catalogue.</p>
           </div>
-          <div className="product-grid">
-            {featuredProducts.map((product) => <ProductCard product={product} key={product.id} />)}
-          </div>
+          <Link href="/products">Browse catalogue <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="product-grid home-product-grid">
+          {visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}
         </div>
       </section>
 
-      <section className="section container discovery-section" id="shops">
-        <div className="section-heading">
-          <div><span className="section-kicker">SHOP DISCOVERY</span><h2>Meet the shops</h2><p className="section-description">Browse fictional storefronts with demo locations and explore their assigned catalogue listings.</p></div>
-          <Link className="text-link" href="/shops">Browse all 45 shops <span>→</span></Link>
+      <section className="home-shops-section container" id="shops" aria-labelledby="home-shops-title">
+        <div className="home-section-heading">
+          <div>
+            <span className="home-section-kicker">SHOP DISCOVERY</span>
+            <h2 id="home-shops-title">Explore shops</h2>
+            <p>Open a demo storefront and view its catalogue.</p>
+          </div>
+          <Link href="/shops">All shops <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="shop-grid">
-          {visibleShops.map((shop, index) => (
-            <Link className="shop-tile" href={"/shops/" + shop.slug} key={shop.id}>
-              <span className={"shop-avatar shop-avatar-" + (index % 6)} aria-hidden="true">{shop.name.slice(-2)}</span>
-              <span className="shop-tile-copy"><strong>{shop.name}</strong><small>{shop.demoLocation}</small><small>{shop.demoAddress}</small><small>Fictional demo shop · View shop</small></span>
-              <span className="shop-tile-arrow" aria-hidden="true">↗</span>
+        <div className="home-shop-grid">
+          {visibleShops.map((shop) => (
+            <Link className="home-shop-card" href={"/shops/" + shop.slug} key={shop.id}>
+              <span className="home-shop-mark" aria-hidden="true">{shop.name.slice(-2)}</span>
+              <span className="home-shop-card-copy">
+                <strong>{shop.name}</strong>
+                <small>Demo storefront</small>
+              </span>
+              <span className="home-shop-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
-        <p className="catalogue-note">Shop names, addresses and descriptions are fictional test data—not real business or delivery addresses. The complete searchable demo directory and individual synthetic shop profiles are available. Verified business records are not implemented.</p>
       </section>
 
-      <section className="section featured-section brand-section" id="brands">
-        <div className="container">
-          <div className="section-heading">
-            <div><span className="section-kicker">BRAND DISCOVERY</span><h2>Browse by brand</h2><p className="section-description">Explore sample brand filters across the demo catalogue.</p></div>
-            <span className="demo-status">24 DEMO BRANDS</span>
+      <section className="home-brands-section container" id="brands" aria-labelledby="home-brands-title">
+        <div className="home-section-heading">
+          <div>
+            <span className="home-section-kicker">BRAND DISCOVERY</span>
+            <h2 id="home-brands-title">Browse brands</h2>
           </div>
-          <div className="brand-grid">
-            {visibleBrands.map((brand) => (
-              <Link className="brand-tile" href={"/products?brand=" + brand.slug} key={brand.slug}>
-                <span aria-hidden="true">◇</span><strong>{brand.name}</strong><small>View demo listings</small>
-              </Link>
-            ))}
-          </div>
-          <p className="catalogue-note">All 24 synthetic brands are available through the catalogue brand filter.</p>
+          <Link href="/products">Find brand listings <span aria-hidden="true">→</span></Link>
         </div>
-      </section>
-
-      <section className="shop-banner-section container" id="seller-interest">
-        <div className="shop-banner">
-          <div className="shop-banner-copy">
-            <span className="section-kicker">FOR THE PEOPLE BEHIND THE PRODUCTS</span>
-            <h2>Your shop deserves<br />a bigger stage.</h2>
-            <p>Manticore is being built to help businesses reach customers through one connected marketplace.</p>
-            <span className="seller-status">Seller onboarding is not live in this demo.</span>
-          </div>
-          <div className="banner-stamp" aria-hidden="true"><span>MADE BY<br />MANY, FOUND<br />IN ONE PLACE</span><b>✳</b></div>
+        <div className="home-brand-links">
+          {visibleBrands.map((brand) => (
+            <Link href={"/products?brand=" + encodeURIComponent(brand.slug)} key={brand.slug}>
+              {brand.name}
+            </Link>
+          ))}
         </div>
+        <p className="home-data-note">All brand records shown here are synthetic demo entries.</p>
       </section>
     </main>
   );
