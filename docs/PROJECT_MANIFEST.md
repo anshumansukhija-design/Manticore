@@ -391,3 +391,19 @@ This CI change verifies only the category schema's model-level tests. It does no
 
 
 DB-3A verification evidence: CI run `46291305569` passed install, lint, isolated model tests, type-check and production build for code commit `72cb733d104e8cccdc1f7b2301294576b3f4806a3`. This does not verify DB persistence, migrations, recursive taxonomy services or public route integration.
+
+
+## DB-3B — safe depth-independent category tree utility (2026-11-29)
+
+This batch adds a pure server-side utility for constructing and validating a tree from a bounded flat category snapshot. It does not query MongoDB, expose APIs, publish categories or replace the synthetic storefront.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/server/services/category-tree.ts` | Build a category tree from stable IDs and parent IDs using iterative linking/cycle detection; sort roots/children deterministically; require an explicit node budget | No fixed depth or sibling cap; reject duplicate IDs, missing parents, self/ancestor cycles and node-budget overflow; iterative traversal avoids recursion-stack depth failure | approved |
+| `src/lib/server/services/category-tree.test.ts` | Test tree correctness, invalid graph rejection, deterministic ordering, large depth and node-budget behavior without MongoDB | All tests are isolated and run in CI; test depth is evidence, not a product maximum | approved |
+| `package.json` | Include category-tree tests in the existing `test:models` script | Existing CI test step runs both schema and tree tests | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 tree utility as a partial implementation with exact paths and limitations | CAT-01/CAT-02 remain incomplete; no persistence/API claim | approved |
+| `docs/MASTER_STATE.md` | Record DB-3B scope and current synthetic storefront boundary | No production category browsing claimed | approved |
+| `docs/BATCH_LOG.md` | Record exact changes, self-review and actual CI evidence | No unobserved test result claimed | approved |
+
+No category API, DB repository, migration, admin taxonomy UI, category attribute inheritance, eligibility rules, locale/market scope or SEO/sitemap behavior is authorized by DB-3B.
