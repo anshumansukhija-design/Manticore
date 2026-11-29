@@ -70,3 +70,7 @@ Documentation-only. No production app capability, schema migration, provider, de
 
 
 Section 47.11 also records export/sanctions screening, product safety and lot/recall traceability, marketplace consumer disclosures, chargeback representment, and seller liability/statutory reporting. All Section 47 requirements remain target scope; current demo does not implement these compliance workflows.
+
+
+## Section 48 owner requirements update — 2026-11-29
+Section 48 adds cross-border export/remittance evidence and order-level seller/MoR snapshots; lane/category restrictions; seller probation/reserves and vacation pause; staged bulk imports and stale price/stock handling; guest-cart/session merge; promotion/partial-refund allocation; consented saved-item alerts; package-level split shipment and RTO/inspection; scoped/masked support; anti-abuse/AI cost controls; and tested migration rollback or forward-recovery. These remain target requirements, not implemented features. No app code/schema/provider/live capability changed. See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` §48 and synced controls.
