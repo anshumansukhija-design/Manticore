@@ -446,6 +446,8 @@ The isolated model tests are wired into CI through `.github/workflows/ci.yml`. D
 
 
 ## DYNAMIC-STOREFRONT-REQ-1 — Section 71 feature traceability (2026-11-30)
+
+Status clarification: Section 71 feature #12 (Recently viewed / Continue shopping) has a demo-only browser-local implementation under RECENTLY-VIEWED-1. This is partial evidence only: no authenticated account history, real catalogue lookup, consented cross-device sync or production personalization. The remainder of STOREFRONT-03 and all other Section 71 features remain not implemented. CI and owner browser acceptance are pending for the current implementation.
 All rows below are requirements recorded / implementation not evidenced. Detailed behavior and acceptance criteria are in docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Section 71.
 
 | IDs | Owner feature numbers | Requirement / evidence to collect | Status |
