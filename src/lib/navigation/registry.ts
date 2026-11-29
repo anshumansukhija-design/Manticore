@@ -193,8 +193,14 @@ export const navigationGroups: readonly NavGroup[] = [
   { id: "ADM-GRP-06", surface: "admin-control-center", order: 6, label: "System & Trust", visibility: adminAccess, enabled: true, implemented: false },
 ];
 
-export function isNavigationItemVisible(item: NavItem | NavGroup, context: NavContext = {}): boolean {
-  if (!item.enabled || !item.implemented) return false;
+/**
+ * Checks whether a registered item may appear in a menu for this context.
+ * This is a presentation filter only; it is not authentication or authorization.
+ * It intentionally does not require the destination to be implemented so menu
+ * shells can show planned entries with a non-interactive "Coming soon" state.
+ */
+export function isNavigationEligible(item: NavItem | NavGroup, context: NavContext = {}): boolean {
+  if (!item.enabled) return false;
 
   const visibility = item.visibility;
   const auth = context.auth ?? "guest";
@@ -213,6 +219,10 @@ export function isNavigationItemVisible(item: NavItem | NavGroup, context: NavCo
   return true;
 }
 
+export function isNavigationItemVisible(item: NavItem | NavGroup, context: NavContext = {}): boolean {
+  return item.implemented && isNavigationEligible(item, context);
+}
+
 export function getRegisteredNavigationItems(surface: NavSurface): NavItem[] {
   return storefrontNavigation.filter((item) => item.surface === surface).sort((a, b) => a.order - b.order);
 }
@@ -223,6 +233,28 @@ export function getRegisteredNavigationGroups(surface: NavSurface): NavGroup[] {
 
 export function getNavigationGroups(surface: NavSurface, context: NavContext = {}): NavGroup[] {
   return getRegisteredNavigationGroups(surface).filter((group) => isNavigationItemVisible(group, context));
+}
+
+export type NavigationMenuGroup = {
+  group?: NavGroup;
+  items: NavItem[];
+};
+
+export function getNavigationMenu(surface: NavSurface, context: NavContext = {}): NavigationMenuGroup[] {
+  const eligibleGroups = getRegisteredNavigationGroups(surface).filter((group) => isNavigationEligible(group, context));
+  const eligibleGroupIds = new Set(eligibleGroups.map((group) => group.id));
+  const eligibleItems = getRegisteredNavigationItems(surface)
+    .filter((item) => isNavigationEligible(item, context))
+    .filter((item) => !item.parentId || eligibleGroupIds.has(item.parentId));
+
+  const grouped = eligibleGroups.map((group) => ({
+    group,
+    items: eligibleItems.filter((item) => item.parentId === group.id),
+  })).filter((entry) => entry.items.length > 0);
+
+  const ungrouped = eligibleItems.filter((item) => !item.parentId);
+  if (ungrouped.length > 0) grouped.unshift({ group: undefined, items: ungrouped });
+  return grouped;
 }
 
 export function getNavigationItems(surface: NavSurface, context: NavContext = {}): NavItem[] {
