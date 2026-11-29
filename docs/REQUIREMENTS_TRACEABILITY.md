@@ -369,3 +369,10 @@ These IDs are reserved and must be tied to exact manifest paths, API/data contra
 
 ### QA-17 identifier uniqueness correction — 2026-11-29
 A duplicate QA-17 row existed in the earlier Section 65–66 summary and the Section 67 detailed gate register. The earlier summary is now a non-ID scope index; the detailed Section 67 QA-17 row is the sole authoritative QA-17 identifier. Gate 17 remains one of 17 mandatory gates, and each of its subtopics still requires separate evidence.
+
+| OPS-04 | Service ownership, environment separation, secret lifecycle and access review | §69.1; environment/access audit |
+| OPS-05 | Backup integrity, isolated restore rehearsal and approved RPO/RTO evidence | §69.2; restore report with elapsed time and data validation |
+| OPS-06 | Incident response/runbooks, escalation, tabletop and post-incident corrective action | §69.3; exercise report and runbook drill |
+| OPS-07 | Correlation, redacted observability, actionable alerts and owner-approved SLI/SLO | §69.4; alert tests and dashboard freshness checks |
+| OPS-08 | Staged release, server-enforced feature gates, kill switches and compatible recovery | §69.5; release/abort/forward-recovery rehearsal |
+| OPS-09 | Pilot charter, measurable acceptance/stop conditions, exit sign-off, accessibility and performance evidence | §§69.6–69.8; approved pilot report and journey test evidence |
