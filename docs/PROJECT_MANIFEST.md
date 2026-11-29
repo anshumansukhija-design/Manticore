@@ -144,15 +144,21 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 
 Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for shop directory commit 78333ca813e807f8151b9bdb121cfb19bba5820d. The homepage category expansion commit 6539beb8e7a0457a8dd18a856c032790f46945b8 passed all four checks in run 46252224262.
 
-## UX-3 — Category browser and menu-system planning (merged; visual/menu completion pending)
+## UX-3 — Category browser and menu-system planning (PR marked merged; current-main reconciliation required)
 | Exact path | Purpose | Status |
 |---|---|---|
-| src/app/categories/page.tsx | Category sidebar and product-type browse grid for current synthetic taxonomy | merged in PR #1; verify CI/browser separately |
-| src/components/site-header.tsx | Categories link to /categories | merged in PR #1; full customer navigation contract remains pending |
-| src/app/globals.css | Category browser responsive styling | merged in PR #1; reference-image visual comparison pending |
+| src/app/categories/page.tsx | Category sidebar and product-type browse grid for current synthetic taxonomy | present in PR #1 merge commit, but absent from current main tree; restore/reconcile before claiming available |
+| src/components/site-header.tsx | Route Categories to category browser | current main still links to `/#categories`; PR #1 changed it, but that patch is not in current main tree |
+| src/app/globals.css | Category browser responsive styling | present in PR #1 merge commit; current main CSS does not contain the category-browser styles |
 | docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md | Record menu registry, navigation admin, homepage discovery and acceptance requirements | updated; owner-directed |
 | docs/PROJECT_MANIFEST.md | Record merged category code and next menu audit | updated |
 | docs/MASTER_STATE.md | Correct current routes, limitations and next step | updated |
 | docs/BATCH_LOG.md | Record evidence and limitations for merged category browser and blueprint update | updated |
 
 The category browser currently uses symbolic marks rather than the reference product imagery. Do not describe it as visually complete. Next UI work must audit and implement menus as a coherent system against Blueprint sections 3, 4, 9, 24 and 25; every visible item needs a valid destination/action and the full eligible category/shop directories must remain accessible.
+
+## Current-main reconciliation finding — 2026-11-29
+- GitHub reports PR #1 as merged with merge commit `d1121d64af6320b81c964d2221360bf3186728ff`, and that merge commit contains the category page/header/CSS changes.
+- However, the current main branch at `8c181e341666541e914bdedda119c0d1546ca08c` has a tree that does not contain `src/app/categories/page.tsx`; its `src/components/site-header.tsx` still links Categories to `/#categories`, and current `src/app/globals.css` lacks the UX-3 category-browser CSS.
+- Therefore the PR merge is not reflected in the current main tree (likely branch history/merge divergence). Do not instruct the owner that pulling current main will expose the category page. First reconcile the merge safely and verify the exact files/CI.
+- Keep UX-3 acceptance as desired scope, but status is not complete/available on current main until reconciliation and verification.
