@@ -93,3 +93,10 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Self-review limitation: only the first 12 of 30 categories, 8 of 45 shops and 8 of 24 brands are featured on the homepage; the catalogue filters contain the complete synthetic fixture. A complete shop directory/profile and business directory remain unimplemented and are disclosed. Seller onboarding is not live. Wishlist heart remains decorative and is tracked.
 - Commits: `6756dfb5b756ecf0e152bf2bdda0b2cb46759a02` (homepage), `b36ca51236b32afaf7e0b80ce39b348a45f09252` (header), `cac4fe05486e8b6ee5117a9a656a0b7b8fae8662` (styles).
 - CI and browser verification: pending at log entry time. Do not mark UX-1 verified until CI passes; browser interaction and responsive checks remain owner-side in Codespaces.
+
+## UX-2 — Searchable all-shops directory — 2026-11-29
+- Added `src/app/shops/page.tsx`: lists all 45 synthetic shops; GET search matches shop name, seller name or shop slug; 15/page pagination preserves search; page bounds are clamped; no-results state and per-shop published demo listing counts are shown.
+- Updated header Shops navigation to `/shops` and added a homepage Browse all shops link.
+- Search is bounded to 100 characters and rendered as escaped React text. Directory cards route to `/products?shop=<slug>`; no shop profile or real-business claims are made.
+- Exact code commits: `e7a42fc4479784e0e248c6efbdce63b4a8d69f2d` (directory), `ed29ae4876bb9e42fb2df6c0057b2a03b04155de` (header), `161a12c551c7beda74e4a210ef4485921df6d039` (homepage), `170e4ddf7ccd6fe4b9a11ab69208975786115e45` and `78333ca813e807f8151b9bdb121cfb19bba5820d` (directory search styling).
+- CI for final code commit `78333ca813e807f8151b9bdb121cfb19bba5820d` is running; record final outcome after checking. Owner-side browser tests remain pending.
