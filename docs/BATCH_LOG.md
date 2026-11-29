@@ -241,3 +241,12 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Observed steps: npm ci passed; ESLint passed; TypeScript typecheck passed; Next.js production build passed.
 - This verifies compilation/static checks for the focused branch only. Browser click-through, category rail behavior, visual layout, keyboard/mobile testing remain pending; no production/security gate is implied.
 - PR #2 is mergeable and open at this log entry. Merge only after review of the exact changed paths; main still unchanged.
+
+
+## Focused repository audit — merged and verified — 2026-11-29
+- PR #2 merged to main (squash) at commit 464b365e87e4869ab3fb7aac8b87fa3064b19ec5.
+- Final branch head: 19b1c51739d9e020709ba86da7344c7c86a91704. GitHub Actions run 46261452354 completed successfully: npm ci, lint, typecheck and production build.
+- Recursive main tree rechecked after merge: src/app/categories/page.tsx is present; header points to /categories; footer has no links to the absent seller/help/contact/shipping/privacy/terms routes; CI workflow uses npm ci and cache.
+- PR #1 remains open but is no longer needed to deliver the category route; PR #2 restored the approved code directly on current main.
+- Browser/visual testing in Codespaces remains pending. The category UI is synthetic demo functionality only; no production backend/commerce/security readiness is implied.
+- Next focus: database/server foundation, then authentication/session/RBAC/ownership, taxonomy/catalogue/media, seller/shop identity, listings/inventory, deterministic search and AI validated intent, following docs/DEPENDENCY_MAP.md.
