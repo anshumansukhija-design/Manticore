@@ -797,3 +797,13 @@ Batch limit: two application files. No new route, search provider, product data 
 ### CATALOGUE-UX-1 implementation note
 The catalogue search input is now a separate search form. Its hidden fields preserve currently applied filters. The optional filter panel is a separate disclosure/form and preserves the current query. Category browsing cards remain discovery navigation; the catalogue category selector is explicitly labeled "Category filter" and explains that it narrows catalogue results.
 The mobile quick-nav was moved out of the sticky header because the header's backdrop-filter can establish a containing block for fixed descendants. The nav now sits as a sibling and has explicit viewport-bottom positioning and page clearance. CI is pending; do not mark these paths verified until full workflow passes.
+
+
+## LIVE-PREVIEW-1 — private Codespaces browser preview (owner-authorized 2026-11-30)
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `README.md` | Add beginner-friendly instructions to open the running Codespaces dev server in a browser/phone | Clear start, port-forward, private visibility, refresh/restart steps; no secrets or public deployment required | approved |
+| `docs/BUILD_START_CHECKLIST.md` | Add the same verified live-preview workflow to the Codespaces setup checklist | User can open port 3000 from Ports tab; preview remains private by default | approved |
+| `docs/PROJECT_MANIFEST.md` | Authorize and track this documentation-only batch | Exact paths listed; no app code, hosting provider, credentials or public deployment configured | approved |
+
+Scope: this batch documents how the owner can run the existing Next.js demo in their own Codespace and view it through port forwarding. It does not start the Codespace, create a public production deployment, or claim browser verification. The development server must remain running for the preview URL to work.
