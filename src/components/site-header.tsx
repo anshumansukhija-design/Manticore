@@ -95,7 +95,12 @@ export function SiteHeader() {
     const handleWishlistChange = (event: Event) => {
       changeObserved = true;
       const detail = (event as CustomEvent<{ items?: unknown }>).detail;
-      const rawItems = Array.isArray(detail?.items) ? JSON.stringify(detail.items) : null;
+      let rawItems: string | null = null;
+      try {
+        if (Array.isArray(detail?.items)) rawItems = JSON.stringify(detail.items);
+      } catch {
+        // Ignore malformed custom-event payloads; browser storage remains the source of truth.
+      }
       setWishlistCount(parseDemoWishlist(rawItems).length);
     };
     const initialRead = window.setTimeout(() => {
