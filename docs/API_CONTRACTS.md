@@ -1,53 +1,68 @@
 # Manticore — API Contracts (Initial Conventions)
 
-No API endpoints are implemented by this document. Feature-specific routes are added to the manifest only when the supporting service is ready.
+No API endpoints are implemented by this document. Feature-specific routes are added to the manifest only when the supporting service is ready. The Marketplace Product & Operations Blueprint defines product behavior; this document defines API boundary conventions.
 
 ## General conventions
-- Use Next.js App Router route handlers for server APIs where needed.
+- Use Next.js App Router route handlers/server actions where appropriate.
 - Prefer resource-oriented paths and explicit HTTP methods.
-- Validate all request parameters, body data and query filters at the server boundary.
+- Validate request parameters, body data, headers and query filters at server boundaries.
 - Return consistent JSON success/error envelopes; never expose stack traces, database internals or secrets.
 - Use correct HTTP status codes and safe error messages.
 - Authenticate private endpoints and authorize every object-level operation server-side.
 - Apply rate limits to authentication, search abuse, uploads, checkout and sensitive mutations.
-- Paginate collection endpoints; cap page size and use stable ordering.
-- Use allowlists for filter and sort fields; never accept raw database query operators from clients.
-- Use idempotency keys for order/payment-sensitive operations where appropriate.
+- Paginate collection endpoints; cap page size and use stable ordering/cursors.
+- Use allowlists for filter/sort fields; never accept raw database query operators from clients.
+- Use idempotency keys for order/payment/financial operations where appropriate.
 - Log sensitive operations safely, excluding credentials and unnecessary personal data.
+- Public endpoints must apply market, approval, active status and visibility rules.
 
-## Proposed response shape
+## Proposed response shapes
 Success:
 ```json
-{
-  "data": {},
-  "meta": {}
-}
+{ "data": {}, "meta": {} }
 ```
-
 Error:
 ```json
-{
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "The request could not be processed.",
-    "requestId": "..."
-  }
-}
+{ "error": { "code": "VALIDATION_ERROR", "message": "The request could not be processed.", "requestId": "..." } }
 ```
+Exact schemas are defined and tested per endpoint.
 
-These are conventions only; exact schemas will be defined and tested per endpoint.
+## Public discovery API families (future)
+- Homepage/experience: retrieve published, validated homepage layout for a market/locale.
+- Categories: retrieve visible taxonomy, category children and category attribute/filter metadata.
+- Product search: query, category, typed attributes, brand, price/currency, market, sort and pagination.
+- Product detail: public product plus eligible seller offers, variants and policy details.
+- Shops: complete approved/active shop directory with search, filters and pagination.
+- Shop detail: public shop profile, catalogue, policies and eligible offers.
+- Brands/businesses: public directory/detail where product requirements support them.
+- Offers/campaigns: active, eligible promotions with actual terms and schedule.
+- Search suggestions: grounded query suggestions/autocomplete, with rate limits and no private data.
 
-## Initial public API families (future, not yet approved for implementation)
-- GET /api/search/products
-- GET /api/search/shops
-- GET /api/products/[slug]
-- GET /api/shops/[slug]
-- GET /api/categories
-- Later: auth/account, seller listings/inventory, cart, checkout/orders, admin moderation and webhooks.
+## Customer and seller API families (future)
+- Account/profile, address, preferences and privacy requests.
+- Wishlist/recently viewed.
+- Seller application, verification status and shop management.
+- Seller catalogue/listings, inventory movements and bulk import/export.
+- Seller order fulfillment, returns, reports and financial statements.
+- Cart, checkout, order tracking, payment status, returns/refunds and support.
+
+## Admin API families (future)
+- Homepage/content/theme/navigation drafts, preview, publish, version and rollback.
+- Taxonomy/category attributes and catalogue moderation.
+- Seller/shop/business approval and moderation.
+- Orders, inventory exceptions, payments/refunds/settlements with elevated permission.
+- Promotions, ad campaigns, placement configuration and reports.
+- Search synonyms/ranking and AI parser settings.
+- Integration connect/disconnect/configure/test/health/sync.
+- Market/localization/tax/shipping/policy configuration.
+- Users/roles/permissions, audit logs, system health and exports.
+
+Admin APIs must not be exposed through public routes. Use explicit role/action permissions, scope checks, audit records and confirmation/idempotency for high-impact mutations.
 
 ## Search contract principles
 - Query length, page size and filters are bounded.
 - Sorting fields are allowlisted.
 - Public results exclude inactive/unapproved listings and shops.
 - Search response contains database-backed product/listing/shop values.
-- AI search endpoint may return normalized search intent for diagnostics, but the final listing results must be executed by the regular search service.
+- AI search returns validated intent and executes through the regular search service.
+- Search may return no results; do not synthesize products or availability.
