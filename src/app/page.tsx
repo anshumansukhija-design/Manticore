@@ -1,69 +1,70 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { featuredProducts } from "@/lib/sample-products";
+import { demoBrands, demoCategories, demoShops, demoListingStats, featuredProducts } from "@/lib/sample-products";
 
-const categories = [
-  { name: "Home & Living", symbol: "⌂", tone: "sand" },
-  { name: "Electronics", symbol: "⌁", tone: "blue" },
-  { name: "Fashion", symbol: "✳", tone: "rose" },
-  { name: "Beauty & Care", symbol: "✧", tone: "lavender" },
-  { name: "Sports & Outdoor", symbol: "↗", tone: "mint" },
-  { name: "Artisan Finds", symbol: "❋", tone: "peach" },
-];
+const categorySymbols = ["⌂", "▦", "✳", "◈", "◇", "✧", "♡", "↗", "▤", "♧", "▣", "✿"];
+const categoryTones = ["sand", "blue", "rose", "lavender", "mint", "peach"];
 
 export default function HomePage() {
+  const visibleCategories = demoCategories.slice(0, 12);
+  const visibleShops = demoShops.slice(0, 8);
+  const visibleBrands = demoBrands.slice(0, 8);
+
   return (
     <>
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow"><span className="eyebrow-dot" /> A marketplace made for discovery</span>
-            <h1>Find your next<br /><span>favourite thing.</span></h1>
-            <p>Explore thoughtful products from independent shops and trusted sellers — all in one place.</p>
-            <form className="hero-search" action="/search">
+            <span className="eyebrow"><span className="eyebrow-dot" /> One marketplace. Endless possibilities.</span>
+            <h1>Find what you need.<br /><span>Discover more.</span></h1>
+            <p>Explore a growing marketplace of products, categories and independent shops—all in one place.</p>
+            <form className="hero-search" action="/products">
               <span className="search-icon" aria-hidden="true">⌕</span>
-              <label className="sr-only" htmlFor="marketplace-search">Search products and shops</label>
-              <input id="marketplace-search" name="q" placeholder="What are you looking for today?" />
+              <label className="sr-only" htmlFor="marketplace-search">Search products, shops and brands</label>
+              <input id="marketplace-search" name="q" placeholder="Search products, shops, brands…" />
               <button type="submit">Search <span aria-hidden="true">→</span></button>
             </form>
             <div className="hero-proof">
-              <span><strong>Discover something different.</strong><br />Shop small. Find more.</span>
+              <span><strong>{demoListingStats.published.toLocaleString("en-IN")} demo listings</strong><br />Explore the catalogue and test search.</span>
+              <span className="demo-status">DEMO CONTENT</span>
             </div>
           </div>
-          <div className="hero-art" aria-label="Illustration of a curated marketplace collection">
-            <div className="art-label art-label-top">CURATED FOR YOU <span>✦</span></div>
+          <div className="hero-art" aria-label="Abstract illustration of products from different marketplace categories">
+            <div className="art-label art-label-top">A WORLD OF FINDS <span>✦</span></div>
             <div className="art-sun" />
             <div className="art-object art-vase"><span /></div>
             <div className="art-object art-bag"><span /></div>
             <div className="art-object art-lamp"><span /></div>
             <div className="art-plant"><i /><i /><i /><b /></div>
-            <div className="art-label art-label-bottom"><span className="art-label-icon">✳</span> Good things, from good shops.</div>
+            <div className="art-label art-label-bottom"><span className="art-label-icon">✳</span> Many categories. One marketplace.</div>
           </div>
         </div>
         <div className="hero-bottom-line" />
       </section>
 
-      <section className="section container category-section">
+      <section className="section container category-section" id="categories">
         <div className="section-heading">
-          <div><span className="section-kicker">EXPLORE THE MARKETPLACE</span><h2>What are you in the mood for?</h2></div>
-          <Link className="text-link" href="/categories">View all categories <span>→</span></Link>
+          <div><span className="section-kicker">BROWSE BY CATEGORY</span><h2>Explore every side of the marketplace</h2><p className="section-description">Start with a category and narrow down your search.</p></div>
+          <Link className="text-link" href="/products">Browse catalogue <span>→</span></Link>
         </div>
         <div className="category-grid">
-          {categories.map((category) => (
-            <Link className="category-tile" href="/products" key={category.name}>
-              <span className={`category-symbol tone-${category.tone}`}>{category.symbol}</span>
+          {visibleCategories.map((category, index) => (
+            <Link className="category-tile" href={"/products?category=" + category.slug} key={category.slug}>
+              <span className={"category-symbol tone-" + categoryTones[index % categoryTones.length]}>{categorySymbols[index % categorySymbols.length]}</span>
               <span className="category-name">{category.name}</span>
+              <span className="category-count">Browse category</span>
               <span className="category-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
+        <p className="catalogue-note">Showing 12 of {demoListingStats.categories} demo categories. The catalogue filter includes all categories.</p>
       </section>
 
-      <section className="section featured-section">
+      <section className="section featured-section" id="products">
         <div className="container">
           <div className="section-heading">
-            <div><span className="section-kicker">A LITTLE SOMETHING SPECIAL</span><h2>Picked for you</h2><p className="section-description">A few good finds to get you started. Demo storefront: product names, shop names and prices are sample content, not live offers.</p></div>
-            <Link className="text-link" href="/products">Explore products <span>→</span></Link>
+            <div><span className="section-kicker">PRODUCT DISCOVERY</span><h2>Start with a few finds</h2><p className="section-description">Sample products from the synthetic test catalogue. These are not live offers.</p></div>
+            <Link className="text-link" href="/products">View all {demoListingStats.published} demo listings <span>→</span></Link>
           </div>
           <div className="product-grid">
             {featuredProducts.map((product) => <ProductCard product={product} key={product.id} />)}
@@ -71,13 +72,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="shop-banner-section container">
+      <section className="section container discovery-section" id="shops">
+        <div className="section-heading">
+          <div><span className="section-kicker">SHOP DISCOVERY</span><h2>Meet the shops</h2><p className="section-description">Browse sample storefronts and explore the products assigned to each demo shop.</p></div>
+          <span className="demo-status">45 FICTIONAL SHOPS</span>
+        </div>
+        <div className="shop-grid">
+          {visibleShops.map((shop, index) => (
+            <Link className="shop-tile" href={"/products?shop=" + shop.slug} key={shop.id}>
+              <span className={"shop-avatar shop-avatar-" + (index % 6)} aria-hidden="true">{shop.name.slice(-2)}</span>
+              <span className="shop-tile-copy"><strong>{shop.name}</strong><small>Demo storefront · View listings</small></span>
+              <span className="shop-tile-arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+        <p className="catalogue-note">Shop names and listings are fictional test data. A complete searchable shop directory and individual shop profiles are planned but not yet implemented.</p>
+      </section>
+
+      <section className="section featured-section brand-section" id="brands">
+        <div className="container">
+          <div className="section-heading">
+            <div><span className="section-kicker">BRAND DISCOVERY</span><h2>Browse by brand</h2><p className="section-description">Explore sample brand filters across the demo catalogue.</p></div>
+            <span className="demo-status">24 DEMO BRANDS</span>
+          </div>
+          <div className="brand-grid">
+            {visibleBrands.map((brand) => (
+              <Link className="brand-tile" href={"/products?brand=" + brand.slug} key={brand.slug}>
+                <span aria-hidden="true">◇</span><strong>{brand.name}</strong><small>View demo listings</small>
+              </Link>
+            ))}
+          </div>
+          <p className="catalogue-note">All 24 synthetic brands are available through the catalogue brand filter.</p>
+        </div>
+      </section>
+
+      <section className="shop-banner-section container" id="seller-interest">
         <div className="shop-banner">
           <div className="shop-banner-copy">
             <span className="section-kicker">FOR THE PEOPLE BEHIND THE PRODUCTS</span>
             <h2>Your shop deserves<br />a bigger stage.</h2>
-            <p>Bring your products to a marketplace built to help independent businesses get discovered.</p>
-            <Link className="button button-light" href="/seller">Start selling <span>→</span></Link>
+            <p>Manticore is being built to help businesses reach customers through one connected marketplace.</p>
+            <span className="seller-status">Seller onboarding is not live in this demo.</span>
           </div>
           <div className="banner-stamp" aria-hidden="true"><span>MADE BY<br />MANY, FOUND<br />IN ONE PLACE</span><b>✳</b></div>
         </div>
