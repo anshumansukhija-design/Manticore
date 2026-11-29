@@ -11,7 +11,7 @@ export default function HomePage() {
   const visibleBrands = demoBrands.slice(0, 8);
 
   return (
-    <>
+    <main className="homepage-main">
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -117,6 +117,6 @@ export default function HomePage() {
           <div className="banner-stamp" aria-hidden="true"><span>MADE BY<br />MANY, FOUND<br />IN ONE PLACE</span><b>✳</b></div>
         </div>
       </section>
-    </>
+    </main>
   );
 }
