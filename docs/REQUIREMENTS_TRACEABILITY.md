@@ -197,3 +197,14 @@ Section 47 requirements in WEBSITE_REQUIREMENTS_AND_PROCESS.md are requirements-
 
 ## Section 47.11 traceability
 Allocate requirement IDs for export/sanctions screening (INT-COMPLY), safety certification/lot recall (TRUST-SAFETY), marketplace disclosures/consumer rights (COM-DISCLOSE), chargeback representment (FIN-CHARGEBACK), and seller liability/statutory reporting (SELL-COMPLY). Section 47.11 status: specified; not implemented unless separate evidence exists.
+
+
+## Section 48 traceability
+| Scope | Required evidence | Status |
+|---|---|---|
+| Export/remittance and order-level MoR | Order snapshots and order/shipment/settlement document reconciliation | Target; not implemented |
+| Lane/category eligibility; seller probation/reserves; vacation mode | Versioned lane tests, payout hold/release audit, pause distinct from suspension | Target; not implemented |
+| Bulk imports, stale prices/stock, guest-cart merge | Staged row reports, concurrency/reservation tests, session/cart isolation | Target; not implemented |
+| Promotions, partial refunds, optional alerts | Line-level financial reconciliation, consent/unsubscribe/suppression tests | Target; not implemented |
+| Split shipment, address/RTO/damage, shipping models | Package-level partial delivery, claims and inspection-before-restock tests | Target; not implemented |
+| Scoped support, abuse/AI controls, migrations | Masking/access audit, quotas/fallback, migration rehearsal/restore evidence | Target; not implemented |
