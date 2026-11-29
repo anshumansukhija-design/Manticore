@@ -901,3 +901,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code commit `d16ee81ad446e17f183cb5f67f59de9827fea892` passed exact-head GitHub Actions run [46317459112](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317459112): install, lint, model tests, MongoDB integration, type-check and production build.
 - Self-review: validated history count; same-tab custom event and cross-tab storage event; stable section anchor and hydration-aware anchor scroll; compact mobile header link; no count notification when persistence fails; no cart/account/personalization claims.
 - Owner browser/mobile/keyboard/screen-reader acceptance is still pending. No browser test is claimed.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 documentation CI — 2026-11-30
+- Documentation/evidence commit `c3872629c279c0356e85e172b5b111e38aad675b` passed exact-head GitHub Actions run [46317674685](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317674685): lint, server tests, MongoDB integration, type-check and production build.
+- Docs CI is green. Owner browser/mobile/accessibility review remains an outstanding acceptance item.

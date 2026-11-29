@@ -604,3 +604,8 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Implementation is on main code head `d16ee81ad446e17f183cb5f67f59de9827fea892`; GitHub Actions run [46317459112](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317459112) passed on that exact SHA.
 - Recently viewed header shortcut and count are browser-local, validated and linked to the homepage history section. Same-tab/cross-tab updates are implemented; storage write failure does not fabricate a persisted count.
 - No account history, cart behavior, live recommendations or personalized merchandising was added. Owner browser/responsive/accessibility review remains pending.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 documentation CI — 2026-11-30
+- Documentation/evidence commit `c3872629c279c0356e85e172b5b111e38aad675b` passed GitHub Actions run [46317674685](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317674685).
+- The exact documentation head passed lint, server-side model tests, MongoDB category integration, type-check and production build. This closes the documentation CI pending note for this batch; owner browser/accessibility acceptance remains pending.

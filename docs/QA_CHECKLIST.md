@@ -431,3 +431,8 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Static review: count comes from validated browser-local records; same-tab and cross-tab changes update it; anchor navigation accounts for client hydration; header remains compact; persistence failure does not fabricate a saved count.
 - [ ] Owner browser acceptance: recently-viewed link from header, history section anchor/scroll, empty and cleared history, storage unavailable/corrupt states, mobile layout, keyboard focus and screen-reader label/announcement.
 - [ ] No account sync, cart count, live/personalized recommendation or production customer-history behavior is claimed.
+
+
+## DEMO-CONTINUE-SHOPPING-HEADER-1 documentation CI — 2026-11-30
+- [x] Documentation commit `c3872629c279c0356e85e172b5b111e38aad675b` passed GitHub Actions run [46317674685](https://github.com/anshumansukhija-design/Manticore/actions/runs/46317674685): lint, server-side tests, MongoDB integration, type-check and production build.
+- [ ] Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
