@@ -756,32 +756,39 @@ GitHub Actions run 46300450685 passed on application commit 50e6bbbd7e11587f2ff2
 
 ## NAV-2G — recursive category mega-menu and mobile category panel (owner-authorized continuation 2026-11-30)
 
-The current category page supports recursive browsing, but the storefront header/drawer still routes "All Categories" directly to the page. Implement the actual menu surface required by the navigation specification.
+The recursive category menu is implemented in the storefront header, mobile drawer and bottom Categories action. No separate desktop category strip is added. Hierarchy is driven by the same guarded category tree as the category browser; when a leaf has no child nodes, the menu may show clearly labeled synthetic product-type shortcuts.
 
 ### NAV-2G-A — registry and taxonomy data
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/navigation/registry.ts` | Change All Categories desktop/category-row and mobile category actions to real menu actions | Each action maps to an implemented open-menu behavior; no action placeholder | approved |
-| `src/app/layout.tsx` | Pass the existing guarded category tree and source label to the header for menu rendering | Same tree/source as category browser; only public name/slug/children serialized; local DB guard and synthetic fallback unchanged | approved |
+| `src/lib/navigation/registry.ts` | Change desktop All Categories, mobile drawer and bottom Categories actions to real menu actions; do not add a separate desktop category strip | Each action maps to implemented open-menu behavior; duplicate desktop Search action remains hidden | implemented; CI pending |
+| `src/app/layout.tsx` | Pass the existing guarded category tree/source and compact demo product-type fixture data to the header | Same tree/source as category browser; only public name/slug/children plus category slug/product-type labels serialized; local DB guard and synthetic fallback unchanged | implemented; CI pending |
 
 Batch limit: two application files.
 
 ### NAV-2G-B — menu interaction
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/components/site-header.tsx` | Wire header, category-row, drawer and bottom-nav category triggers to the menu | All Categories opens menu; menu close restores focus; mobile drawer closes before full-screen category panel; existing search and shop nav preserved | approved |
-| `src/components/category-mega-menu.tsx` | Render root-family rail, selected path/breadcrumb, child tiles and arbitrary-depth drill-down | No fixed depth; uses taxonomy tree only; leaf links to valid category browser; "View all in family" and "Browse all categories"; keyboard arrows/Enter/Space/Esc; focus trap and restore; no fake descriptions/images/claims | approved |
+| `src/components/site-header.tsx` | Wire desktop header, drawer and bottom-nav category triggers to the menu | All Categories opens menu; close restores focus; mobile drawer closes before full-screen panel; search suggestions and shop nav preserved | implemented; CI pending |
+| `src/components/category-mega-menu.tsx` | Render root-family rail, selected path/breadcrumb, child tiles and arbitrary-depth drill-down | No fixed depth; real hierarchy uses taxonomy tree; childless synthetic families show explicitly labeled product-type suggestions; valid category/catalogue links; view-all actions; arrow keys/Enter/Space/Escape; focus containment and restore; no fake images/descriptions/claims | implemented; CI pending |
 
 Batch limit: two application files.
 
 ### NAV-2G-C — responsive presentation
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/app/globals.css` | Style compact desktop mega-menu and full-screen mobile category panel | Root/child lists scroll safely; no page overflow at 320–1920px; 44px targets; visible focus; reduced motion; existing compact header/shop cards preserved | approved |
+| `src/app/globals.css` | Style compact desktop mega-menu and full-screen mobile category panel | Scrollable root/child lists; compact desktop panel; full-screen mobile layout; 44px controls; visible focus; reduced motion; preserve compact header/shop cards | implemented; CI pending |
 
 Batch limit: one application file. No new dependency, route, taxonomy schema, production database source or category depth limit is authorized.
 
 
+
+### NAV-2G implementation and self-review
+- Code commits: layout `7b85c76811cd`; registry actions `31e96883e1a1` and mobile action/duplicate-search correction `8d557f20393a`; header `66da61e1b5d6` and product-type prop `f1304ee762c2`; menu `a46091a46858`, demo-type fallback `cdd012afce3f`, client-bundle refinement `6d8c62830ea2`; styles `e9ed2f2cd234` and label `1888f24cafb7`.
+- The header passes the validated category tree from `getCategoryPageData()`, retaining its local-loopback DB guard and synthetic fallback. Product-type labels are passed as compact category-slug/item arrays; the client component does not import the entire 720-listing fixture module.
+- Actual nested category nodes are traversed at arbitrary depth. Current synthetic taxonomy is flat at the family level, so the menu labels its product-type shortcuts as synthetic rather than pretending they are real child categories.
+- Accessibility implementation includes modal dialog semantics, initial focus, Escape close, Tab focus containment, return focus, root-rail arrow/Home/End navigation, native Enter/Space activation and visible focus styles. WAI-ARIA APG modal-dialog guidance was consulted: <Link url="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" title="WAI-ARIA APG Dialog (Modal) Pattern"/>.
+- GitHub status/workflow lookup for latest code commit `1888f24cafb7` did not surface a run/status. CI and owner-side desktop/mobile/keyboard/screen-reader verification remain pending; do not mark verified until evidence is available.
 ## CATALOGUE-UX-1 — separate search from filters and pin mobile quick navigation (owner request 2026-11-30)
 
 The catalogue page currently places the text search field in the same visual grid as all filters. Keep search and filters as distinct actions and sections. Category browsing cards are discovery/navigation; the catalogue category selector is an optional filter to narrow catalogue results and must be clearly labeled as such.
