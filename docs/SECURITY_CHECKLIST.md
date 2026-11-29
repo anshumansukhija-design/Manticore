@@ -170,3 +170,9 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - Support access is least-privilege, ticket-bound, masked, time-limited and separately audited for export/break-glass; exclude secrets/full payment/bank credentials.
 - Detect credential stuffing/OTP abuse, coupon/checkout abuse, scraping and AI token/cost exhaustion; bound payloads/concurrency and use circuit breakers/fallback.
 - Production migrations require least privilege, verified backup, staging rehearsal, immutable audit and tested rollback or forward-recovery.
+
+
+## Section 48 review refinement security controls
+- Cross-border landed-cost quotes are server-calculated, currency/FX provenance and expiry are captured, mandatory charges are not represented as zero when unknown, and changed quotes require buyer acknowledgement.
+- Checkout uses idempotency and authenticated/deduplicated provider events; unknown payment outcomes are reconciled before retry, preventing double capture/refund and false paid state.
+- Seller recovery for post-payout refunds uses authorized ledger entries, reserves or offsets with audit; no direct seller balance edits or blanket unrelated-fund holds.
