@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { SearchSuggestion } from "@/lib/server/services/search-suggestion-data";
 import { getNavigationItems, getNavigationMenu } from "@/lib/navigation/registry";
+import { DEMO_WISHLIST_CHANGE_EVENT, DEMO_WISHLIST_STORAGE_KEY, parseDemoWishlist } from "@/lib/demo-wishlist";
 
 type SuggestionStatus = "idle" | "loading" | "ready" | "empty" | "error";
 
@@ -18,6 +19,7 @@ const suggestionTypeLabels: Record<SearchSuggestion["type"], string> = {
 export function SiteHeader() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [wishlistCount, setWishlistCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [suggestionStatus, setSuggestionStatus] = useState<SuggestionStatus>("idle");
@@ -76,6 +78,37 @@ export function SiteHeader() {
       controller.abort();
     };
   }, [searchQuery]);
+
+
+  useEffect(() => {
+    let changeObserved = false;
+    const readStoredCount = () => {
+      try {
+        setWishlistCount(parseDemoWishlist(window.localStorage.getItem(DEMO_WISHLIST_STORAGE_KEY)).length);
+      } catch {
+        setWishlistCount(0);
+      }
+    };
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === DEMO_WISHLIST_STORAGE_KEY || event.key === null) readStoredCount();
+    };
+    const handleWishlistChange = (event: Event) => {
+      changeObserved = true;
+      const detail = (event as CustomEvent<{ items?: unknown }>).detail;
+      const rawItems = Array.isArray(detail?.items) ? JSON.stringify(detail.items) : null;
+      setWishlistCount(parseDemoWishlist(rawItems).length);
+    };
+    const initialRead = window.setTimeout(() => {
+      if (!changeObserved) readStoredCount();
+    }, 0);
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener(DEMO_WISHLIST_CHANGE_EVENT, handleWishlistChange);
+    return () => {
+      window.clearTimeout(initialRead);
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(DEMO_WISHLIST_CHANGE_EVENT, handleWishlistChange);
+    };
+  }, []);
 
   const headerItems = getNavigationItems("header-top");
   const homeItem = headerItems.find((item) => item.id === "EXP-HDR-001");
@@ -254,6 +287,14 @@ export function SiteHeader() {
           })}
         </nav>
         <div className="header-actions">
+          <Link
+            href={wishlistCount > 0 ? "/#demo-wishlist" : "/"}
+            className="inline-flex min-h-11 min-w-9 items-center justify-center gap-1 rounded-md px-2 text-xs font-medium text-gray-700 hover:text-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            aria-label={`Wishlist, ${wishlistCount} saved demo ${wishlistCount === 1 ? "item" : "items"}`}
+            title="Demo wishlist"
+          >
+            <span aria-hidden="true">♡</span><span>{wishlistCount}</span>
+          </Link>
           <button
             className="menu-toggle"
             type="button"
