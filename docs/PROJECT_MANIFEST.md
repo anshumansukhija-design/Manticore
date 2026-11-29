@@ -1015,3 +1015,16 @@ Batch limit: two code files. No logos or real-world brand artwork are invented; 
 | `docs/PROJECT_MANIFEST.md` | Record exact one-file navigation correction | exact path and scope documented | approved |
 | `docs/MASTER_STATE.md` | Record drawer correction | status truthful | approved |
 | `docs/BATCH_LOG.md` | Log redundant mobile link removal | no claim of browser/CI verification without evidence | approved |
+
+
+## HOME-BRAND-FLOW-1 — homepage category-to-brand discovery (owner clarification 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/page.tsx` | Add a real “Browse by brands” section to the homepage using category choices | Shows category choices with counts derived from published demo listings; each choice opens `/brands?category=...`; “All brand categories” opens `/brands`; section explains category → brand → catalogue products; no fake logos, banner or invented brand data | approved |
+| `src/app/globals.css` | Style the homepage brand-category selector consistently with the catalogue/category chip language | Compact category chips/cards, responsive wrapping, clear hover/focus and selected-neutral styling; no oversized decorative module | approved |
+| `docs/PROJECT_MANIFEST.md` | Record exact paths and acceptance | exact scope recorded | approved |
+| `docs/MASTER_STATE.md` | Record the intended discovery sequence | status truthful | approved |
+| `docs/BATCH_LOG.md` | Record implementation and self-review | no unverified CI/browser claims | approved |
+
+Required buyer flow: Homepage **Browse by brands** → choose a product category → view brands associated with that category → select a brand → catalogue shows matching products with category and brand filters preserved → select a product to open its detail page. This does not create a new route or real-brand data.
