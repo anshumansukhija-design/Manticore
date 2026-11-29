@@ -250,3 +250,7 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - PR #1 remains open but is no longer needed to deliver the category route; PR #2 restored the approved code directly on current main.
 - Browser/visual testing in Codespaces remains pending. The category UI is synthetic demo functionality only; no production backend/commerce/security readiness is implied.
 - Next focus: database/server foundation, then authentication/session/RBAC/ownership, taxonomy/catalogue/media, seller/shop identity, listings/inventory, deterministic search and AI validated intent, following docs/DEPENDENCY_MAP.md.
+
+
+## Post-merge documentation reconciliation — 2026-11-29
+After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PROJECT_MANIFEST.md, docs/REQUIREMENTS_TRACEABILITY.md and docs/QA_CHECKLIST.md to remove stale “PR open/main unchanged/category absent” status. Main now contains /categories and the truthful footer/CI changes. CI evidence remains run 46261452354. Browser/visual review is the only outstanding check for this UI slice; production requirements remain unimplemented.
