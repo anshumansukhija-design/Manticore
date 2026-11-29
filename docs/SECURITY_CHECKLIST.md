@@ -186,3 +186,13 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [ ] Applicable seller due diligence/screening uses approved sources, protected evidence, human review/escalation and revalidation; AI is not authoritative.
 - [ ] Certificate evidence has scope/version/expiry/renewal/revocation controls; recall targets derive from verified order records.
 - [ ] Search/AI evaluation data is privacy-safe; query logs minimize PII; model/provider changes cannot bypass deterministic eligibility or permissions.
+
+
+## Current-domain security additions — Sections 65–66 (2026-11-29)
+- [ ] Grievance/complaint records, attachments and internal investigation notes are role-scoped, minimized, encrypted as appropriate and audit-accessed; seller/customer cannot read another party's cases.
+- [ ] Buyer-seller threads/attachments (if enabled) enforce tenant/order context, malware/type/size checks, abuse reporting/blocking, rate limits, retention and audited support access.
+- [ ] Consent state gates analytics/advertising tags and data flows; withdrawal/re-consent is effective and auditable.
+- [ ] Seller/product disclosure, sponsored-placement and price-history evidence cannot be falsified by seller/client/AI; order snapshots preserve displayed terms.
+- [ ] Restricted-goods/sanctions decisions use approved sources and human review for ambiguous matches; AI output cannot authorize eligibility.
+- [ ] Account recovery/session revocation/step-up, privacy request workflow, security incident/vulnerability response and applicable notification assessment have assigned owners and tested runbooks.
+- [ ] Recall/unsafe-product workflow can pause offers and identify affected purchasers from authoritative order/lot records.
