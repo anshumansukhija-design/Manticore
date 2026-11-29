@@ -300,3 +300,11 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Updated traceability ledger for Sections 50–66; reconciled MASTER_STATE and PROJECT_MANIFEST current-main snapshots.
 - Synced QA, security, release, dependency, architecture-decision, API-contract and conceptual data-model controls for grievance, disclosure, consent, safety/reporting, restricted-goods screening and market activation.
 - No application code, schema, dependency, provider, credentials or live market capability changed. CI/browser tests are not applicable to this documentation-only batch; each file was fetched before update and final content must be re-fetched to verify commit/blob hashes.
+
+
+## Second-pass current-domain audit closure — 2026-11-29
+- Reassessed the canonical requirements through Section 66; corrected stale scope ranges and clarified Phase 1 mandatory safeguards versus deferred optional features.
+- Added restricted-product/sanctions screening, baseline account/session/privacy and incident handling to the market/category activation gate.
+- Synced traceability, master state, manifest, QA, security, release, dependency, architecture decisions, API contracts and conceptual data model to Sections 50–66.
+- Final canonical requirements closure commit: `688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905`. Final traceability closure commit: `e0df5dba72c27e949edb92d331df2822925b4bc9`.
+- Self-review: no unsupported market/provider/legal selection; India amendment controls remain applicability/counsel gated; no feature marked implemented without code evidence. Documentation-only; no app code, schema, dependencies, providers, credentials or live services changed.
