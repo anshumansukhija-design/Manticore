@@ -94,8 +94,8 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] UX-2 homepage displays all 30 synthetic category tiles; CI run `46252224262` passed install, lint, typecheck and build for commit `6539beb8e7a0457a8dd18a856c032790f46945b8`.
 ## Additional mandatory marketplace acceptance gates
 
-The complete 16-gate suite from the supplied 18-page engineering playbook is recorded in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Section 17. Add and execute the relevant gates at the appropriate stages:
-1 tenant isolation; 2 customer privacy isolation; 3 moderation/public visibility; 4 AI schema allowlist; 5 no AI catalogue hallucinations; 6 safe AI fallback/prompt-injection resilience; 7 live DB accuracy; 8 secure uploads; 9 XSS/NoSQL injection; 10 oversell/concurrency; 11 reservation release; 12 webhook idempotency; 13 immutable order snapshots; 14 secret/bundle hygiene; 15 rate limiting/input validation; 16 immutable audit logs and clean lint/typecheck/build.
+The current canonical suite is **17 gates** in Section 17: 16 foundational gates plus gate 17's expanded marketplace-integrity requirements. The source playbook's older 16-gate count is historical. Add and execute relevant gates at the appropriate stages:
+1 tenant isolation; 2 customer privacy isolation; 3 moderation/public visibility; 4 AI schema allowlist; 5 no AI catalogue hallucinations; 6 safe AI fallback/prompt-injection resilience; 7 live DB accuracy; 8 secure uploads; 9 XSS/NoSQL injection; 10 oversell/concurrency; 11 reservation release; 12 webhook idempotency; 13 immutable order snapshots; 14 secret/bundle hygiene; 15 rate limiting/input validation; 16 immutable audit logs and clean lint/typecheck/build; 17 expanded integrity topics (grievance deadlines/privacy, notice/report/appeal, messaging isolation/attachments, consent, disclosures, price evidence, ranking/sponsored transparency, dark patterns, fair seller scorecards and market regulatory acceptance).
 
 Additional UX acceptance:
 - All active categories and public shops are reachable beyond homepage featured selections.
@@ -168,7 +168,7 @@ Admin shell: all route destinations exist; permission matrix enforced server-sid
 
 ## Repository-wide traceability status — 2026-11-29
 
-Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance evidence. All target modules/gates are currently recorded as requirements; do not mark them passed from documentation or a successful build alone. For each implemented slice, add test IDs/results and commit/CI evidence to the ledger and batch log. The 16 mandatory gates remain unproven for production until exercised. Existing CI evidence is limited to the commits/checks explicitly listed in the batch log.
+Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance evidence. All target modules/gates are currently recorded as requirements; do not mark them passed from documentation or a successful build alone. For each implemented slice, add test IDs/results and commit/CI evidence to the ledger and batch log. The 17 mandatory gates remain unproven for production until exercised. Existing CI evidence is limited to the commits/checks explicitly listed in the batch log.
 
 
 ## Full repository audit — current focused branch
@@ -281,3 +281,23 @@ Use `docs/REQUIREMENTS_TRACEABILITY.md` as the index for Section 46 acceptance e
 - [x] CI Compose validation, npm ci, lint, typecheck and build passed in run `46275994101` on commit `7218732d917c9a9d4f1ff4e1dd17bfe303de0d42`.
 - [ ] Owner/Codespaces startup check: copy `.env.example` to `.env`, `docker compose up -d`, verify healthy service, then `npm run dev`.
 - [ ] DB-1/DB-2 tests and database-backed feature acceptance remain pending; no database code is implemented by this bootstrap.
+
+
+## Section 67 international operations acceptance — requirements only until tested
+
+- [ ] Phase 1 is one approved market/entity/primary language/currency; unsupported Phase 2 capabilities are server-side disabled.
+- [ ] Market activation evidence covers legal register, grievance officer/contact/SLA, consumer disclosures, price-history source, ranking/sponsored explanations, dark-pattern review, consent purposes/vendors and reporting obligations.
+- [ ] Customs/landed-cost quote is itemized, firm/estimated, time-valid, acknowledged and tied to immutable order data; exact Incoterm rule/edition/named place and importer/exporter responsibility are explicit.
+- [ ] Provider capability matrix, recurring mandate lifecycle, market payment restrictions and country address/tax-ID validation are enforced before offer/cart/checkout.
+- [ ] Period close/lock/reopen, settlement reconciliation, exceptions and chargeback evidence are permissioned, auditable and ledger-consistent.
+- [ ] IP/counterfeit/brand authorization, appeals/counter-notice, repeat-infringer, recall and batch safety workflows have evidence and buyer notification.
+- [ ] Support view is ticket-bound, masked/read-only by default; WAF/bot/actor-aware limits and AI budgets have tested fallback.
+- [ ] Seller warehouses, location ledger/reservations, allocation, carrier acceptance, RTO inspection, staff least privilege, probation/reserve appeals, vacation and offboarding are tested.
+- [ ] Bulk imports have preview, row diagnostics, idempotency, resource bounds and concurrency/version checks; checkout revalidates offer/market/price/tax/stock.
+- [ ] Seller export/import obligations and lane/category shipping restrictions are effective-dated and source-backed; missing mandatory data fails closed for that lane.
+- [ ] Customer documents are private/version-bound; split-package status is correct; addresses/preferences persist without silent market/currency changes; returns/disputes are line/quantity and policy-based.
+- [ ] Notification consent separates transactional/security from marketing; guest cart/session merge is scoped, expiring and race-tested; saved-item alerts recheck eligibility at send time.
+- [ ] Pricing uses integer minor units, versioned allocation, deterministic partial-refund reversal and seller recovery; refund cannot exceed provider-refundable captured funds.
+- [ ] Checkout/payment reconciles ambiguous provider outcomes before retry; no duplicate capture/refund, false paid status or unsafe stock release.
+- [ ] Migration compatibility, checkpointed idempotent backfill, staging validation and forward-recovery plan are documented.
+- [ ] Evidence is linked to stable IDs in REQUIREMENTS_TRACEABILITY.md; owner/legal/provider/accounting decisions are recorded before dependent activation.
