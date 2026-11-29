@@ -154,3 +154,11 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Added Section 41 with separate order/payment/fulfillment/return/settlement states; permitted transitions; proposed 15-minute reservation default (requires owner/provider/market approval); late payment no-oversell recovery; webhook idempotency/out-of-order handling; proposed commission base and payout rule pending approval; ad charging models and eligibility; uniqueness/index/soft-delete guidance; allowlisted AI schema and proposed performance targets; image formats/size/processing/orphan cleanup; locale fallback; Stage 0 manifest reconciliation; env/secret categories and CI gates; privacy export/deletion/retention; and cart/checkout race handling.
 - Self-review: addendum explicitly labels proposals vs fixed safety requirements; no global tax rate or legally binding retention/payout period was invented; live financial/legal/provider decisions block production activation. Current feature status was not changed.
 - Documentation-only changes. No app code/dependencies changed and no application tests/build/browser tests were run.
+
+
+### Lifecycle actor matrix — 2026-11-29
+
+- Additional self-review: Section 41 described lifecycle states and required explicit transition permissions, but did not give a concrete actor-by-transition table.
+- Added Section 42 with baseline allowed transitions and initiators for checkout/payment confirmation, expiry/cancellation, seller processing/fulfillment, delivery evidence, completion, exception handling, returns/refunds and payout; specified preconditions and side effects.
+- Clarified that direct status/balance edits are prohibited, partial outcomes are line/fulfillment-group scoped, and admin intervention must use audited supported actions/ledger events.
+- Documentation-only. No app code/dependencies/tests changed.
