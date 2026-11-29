@@ -182,3 +182,12 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Added unique OPS-04…OPS-09 traceability rows and aligned QA checklist, release checklist and roadmap. Manifest exact paths marked complete at `9e3b1f199527df7b4a075dd9a8a43a086b69f725`.
 - Self-audit found no duplicate traceability table IDs; each OPS-04…OPS-09 row occurs once. Requirements are documentation only. No production backup/restore, incident exercise, monitoring, SLO, pilot or launch evidence is claimed.
 - CI run `46278297890` for code/documentation commit `f9128e41d04578a287ebb8b6180a1f32c805795a` was in progress at last check; manifest completion commit has its own CI pending. Check latest Actions before asserting a result.
+
+
+## DOC-REVISION-2 — owner revision reconciliation and remaining requirement closure (2026-11-29)
+- Rechecked the live default branch and canonical requirements. Main head at this snapshot: `7ab3f4bdf455ef6158bacc4301c643600e5f63ac` (roadmap/gate-count reconciliation). The latest commit's CI check was in progress at the time of this snapshot: run `46278646048`; no pass is claimed here.
+- Review disposition: the owner's detailed requirements are already substantially present in Sections 39, 41.7, 43, 46.8, 47.9–47.12, 48.1–48.17, 51 and 67–69. Section 47.9 remains the single Phase 1/Phase 2 authority; Sections 47.10/47.12 remain unresolved owner decisions where not signed.
+- Added canonical Section 70 for remaining gaps: canonical product merge/split, spreadsheet formula-injection protection, effective-dated price-rule versions, gated B2B procurement/credit, support SLA clocks, server-enforced feature/API lifecycle controls, event taxonomy/analytics governance and the signed pilot evidence package.
+- Corrected active traceability and release checklist wording from 16 to 17 mandatory QA/security gates; roadmap now treats the PDF's 16-gate count as historical source provenance and references current Sections 41–70/1–70.
+- Documentation-only. No application source, schema, migration, provider or live-market capability changed. No marketplace acceptance, security, browser or operational test is claimed. Requirements remain target-only until code and evidence are verified.
+- Next safe action: finish this documentation batch, check CI for the final documentation head, then re-audit exact manifest and DB-1 dependencies before any backend implementation. Do not proceed to live-market or financial coding while relevant owner decisions are unsigned.
