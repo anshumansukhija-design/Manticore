@@ -9,7 +9,7 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [ ] Run `npm run typecheck`.
 - [ ] Run `npm run build`.
 - [ ] Run feature-specific tests when added.
-- [ ] Review the browser behavior and responsive states.
+- [ ] Review browser behavior, responsive states, accessibility and failure states.
 - [ ] Record actual command output in MASTER_STATE.md and BATCH_LOG.md.
 
 ## Current foundation checks
@@ -17,10 +17,24 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [x] User reported TypeScript typecheck passed.
 - [x] User reported production build passed.
 - [x] User reported dev server ready and homepage GET / returned HTTP 200.
-- [x] GitHub Actions CI passed install, lint, typecheck and build for Batch 1A commit `65b78818490cfbf56b0d3beac3a7b7ba9bf81a0e` (run `46246654733`).
-- [ ] Commit `package-lock.json` to the repository for reproducible dependency installs.
+- [x] GitHub Actions CI passed install, lint, typecheck and build for commit `260d35a332070073e4c41368ca77d1d745488281` (run `46246881941`).
+- [x] `package-lock.json` is committed to main; `npm ci` can use the repository lockfile.
+- [ ] Owner-side browser test of `/products` and the full navigation after pulling latest main.
 
-## Critical marketplace acceptance tests
+## Marketplace product acceptance
+- [ ] Homepage is the primary discovery experience; no redundant top-level Discover/Products menu.
+- [ ] Homepage exposes category, product, shop and supported business discovery without treating curated sections as the complete catalogue.
+- [ ] Every approved active public shop is accessible through a complete paginated/searchable directory.
+- [ ] Category taxonomy and category-specific attributes are admin-managed and expandable.
+- [ ] Product/shop facts and trust labels come from verified marketplace records.
+- [ ] Homepage modules support draft, preview, publish, versioning and rollback.
+- [ ] Admin configuration has role-based access, validation, audit events and safe error states.
+- [ ] Theme/font configuration uses safe design tokens; no arbitrary script injection.
+- [ ] Google/Meta/provider integrations use secure credentials, scoped authorization, connection tests and status/logging.
+- [ ] Ads are disclosed, budgeted, attributable and cannot silently override organic relevance.
+- [ ] Market activation requires configured currency, tax, payments, shipping, policies and seller/product eligibility.
+
+## Critical security and commerce acceptance
 - [ ] Seller A cannot read or modify Seller B's private products, listings, orders or shop settings.
 - [ ] Customer A cannot view Customer B's private orders or profile.
 - [ ] Unapproved shops/listings do not appear in public search.
