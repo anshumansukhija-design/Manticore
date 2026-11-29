@@ -59,3 +59,11 @@ This log records decisions and open choices. Update it when a decision changes; 
 - Status: accepted (product direction)
 - Decision: support localization and market-specific currency, tax, payments, shipping, seller eligibility, product restrictions and policies in the architecture. Activate a market only after its readiness checklist is completed.
 - Constraint: a locale/currency selector alone is not proof of international readiness.
+## ADR — Owner product and engineering constraints (2026-11-29)
+
+- Modular monolith first; no premature microservices.
+- Use strict layer boundaries and feature service contracts described in `ARCHITECTURE.md` and the owner requirements supplement.
+- AI scope is typed text intent parsing to validated search filters only; no OCR, voice/TTS or generated catalogue facts.
+- The target roadmap recommends MongoDB Atlas/Mongoose, Zod, an explicitly selected Auth.js/provider, cloud object storage, unit/integration tests and Playwright. These are not automatically installed/approved by this ADR; verify actual current versions and approve each dependency/decision before its stage.
+- Target experience/admin configuration must be data-driven, validated, permissioned, versioned and audited. Integrations must use official APIs/OAuth where available, secret storage, least privilege and consent-aware tracking.
+- Stage numbering differs between the supplied Markdown and PDF. The current manifest controls scheduling; map stages by dependency and capability, never silently renumber existing milestones.
