@@ -44,8 +44,13 @@ export function SiteHeader() {
             }
           }}
         >
+          {desktopItems.map((item) => (
+            <Link className="nav-desktop-item" href={item.destination} key={item.id} onClick={closeMenu}>
+              {item.label}
+            </Link>
+          ))}
           {drawerItems.map((item) => (
-            <Link href={item.destination} key={item.id} onClick={closeMenu}>
+            <Link className="nav-drawer-item" href={item.destination} key={item.id} onClick={closeMenu}>
               {item.label}
             </Link>
           ))}
