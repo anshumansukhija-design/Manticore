@@ -124,3 +124,8 @@ Tenant/market boundaries must be explicit and enforced at query/service level. P
 ## Section 45 domain-model follow-up
 
 Before implementing the additional requirements in `WEBSITE_REQUIREMENTS_AND_PROCESS.md` Section 45, reconcile the model for canonical product/product variant/seller offer identity, product provenance/compliance/recall traceability, versioned price rules and accepted quote snapshots, buyer organizations and purchasing roles, support cases/SLA events, bulk-job records, risk cases, versioned operational configuration, event schemas/lineage, seller offboarding and recovery/audit records. Preserve immutable order/financial snapshots and existing actor/tenant boundaries. This is a model-planning note, not an approved schema migration.
+
+
+
+## Section 46 model refinements
+Before implementation, model or explicitly map: typed/versioned configuration; homepage/theme/menu publication versions; taxonomy attribute sets and slug redirects; canonical products/variants/offers and listing moderation; KYC cases/protected document metadata; separate order/payment/fulfillment/return/settlement state records; inventory ledger/reservations; promotions with funding attribution; ad campaign/placement/pacing/billing; integration connections/webhook attempts; support cases/SLA events; market profiles and localization versions; consent/privacy requests; wallet balances derived from immutable ledger; upload/media processing states; bulk jobs and row outcomes; audit events and traceability evidence. Preserve tenant boundaries, immutable financial/order snapshots and append-only histories. This is not a schema migration approval.
