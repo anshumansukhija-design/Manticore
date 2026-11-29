@@ -667,3 +667,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added seven model tests and registered them in `npm run test:models`; no dependency or lockfile change.
 - Exact-head GitHub Actions run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787) passed Compose validation, install, lint, model tests, MongoDB category integration, type-check and production build.
 - Models do not create or publish records. Seller/shop models and ownership/RBAC, listing service/moderation, inventory, variants, API and database migration/index deployment remain unimplemented. The storefront continues to use synthetic demo data.
+
+
+## SELLER-SHOP-IDENTITY-1 — verified seller/shop model foundation (2026-11-30)
+- Added strict SellerProfile and Shop Mongoose models in `src/lib/server/models/seller-shop.ts`, plus seven deterministic validation/index tests registered in `npm run test:models`.
+- SellerProfile is draft-first with unique slug and display name; Shop is draft-first, references one SellerProfile and has a unique public slug. One SellerProfile may have multiple Shops by design.
+- Exact code commit `cdc9ba31db584f0cfdfa6480aedfe085ab298925` passed GitHub Actions [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189): Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Exact-path approval commit `ea2bcbc7444b0d851b96280da0c3b0d0037cda46` passed CI [46323653863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323653863).
+- Authentication/account binding remains undecided and absent. Models do not authorize seller actions or activate public shops. No service, API, migration/index deployment, seed, seller portal or local DB mutation was performed. Current storefront remains synthetic demo data.

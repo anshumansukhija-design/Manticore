@@ -230,3 +230,13 @@ Canonical Product and seller Listing schema/model validation is now present. Con
 5. Inventory movement/reservation, cart and checkout remain downstream; do not add stock or purchase controls to the current model slice.
 
 No new provider, auth choice, migration or market activation is approved by this dependency note.
+
+
+## SELLER-SHOP-IDENTITY-1 dependency closure (2026-11-30)
+
+SellerProfile and Shop schema/model validation is implemented and exact-head CI passed. Next dependency sequence:
+1. Resolve authentication/session provider and Account/User model before binding seller ownership; add server RBAC and tenant isolation before any seller write route.
+2. Implement seller/shop domain service with ownership, SellerProfile approval, Shop lifecycle, slug conflict handling and audited state transitions.
+3. Implement listing service that verifies Shop belongs to SellerProfile and both match Listing sellerId/shopId; enforce product/category/market eligibility and moderation server-side.
+4. Plan versioned migration/index creation and duplicate/conflict preflight; schema index declarations alone do not deploy indexes.
+5. Only after these controls, add seller portal/API and deterministic public catalogue reads; inventory, cart and checkout remain downstream.

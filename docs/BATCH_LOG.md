@@ -966,3 +966,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Confirmed Product cannot accept seller/offer fields and Listing cannot accept canonical product name; model tests cover validation and index declarations. No migration, API, route, seller/shop ownership enforcement or synthetic fixture changes.
 - **Verification:** Commit `96b019af25da817f2c3e509e48f606e120ec38fb`; exact-head GitHub Actions run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and build.
 - **Limitations:** No local DB/browser work claimed. Database index creation, seller/shop models, listing service/moderation, inventory, variants, API and public database-backed assortment remain future stages.
+
+
+## SELLER-SHOP-IDENTITY-1 — seller profile and shop identity models (2026-11-30)
+- **Approval:** Exact code paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; three-file code batch.
+- **Changed paths:** `src/lib/server/models/seller-shop.ts`, `src/lib/server/models/seller-shop.test.ts`, `package.json`.
+- **Implementation:** Strict, timestamped SellerProfile and Shop schemas; unique normalized slugs; one Shop references one SellerProfile; draft-first statuses; seven deterministic tests registered in existing model test script.
+- **Self-review:** No owner account/user ID or auth provider assumed; no PII/KYC/payout fields; strict schemas reject unknown fields. Confirmed future service must enforce Shop.sellerId ↔ Listing.sellerId/shopId consistency and server authorization. No route/service/API/seed/migration/index deployment.
+- **Verification:** Code commit `cdc9ba31db584f0cfdfa6480aedfe085ab298925`; exact-head GitHub Actions run [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Approval commit `ea2bcbc7444b0d851b96280da0c3b0d0037cda46` passed [46323653863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323653863).
+- **Limitations:** No local DB/browser work claimed; no seller onboarding or production shop/listing behavior.

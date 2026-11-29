@@ -201,3 +201,13 @@ The first persisted-schema model slice is implemented in `src/lib/server/models/
 - **Listing:** Product, SellerProfile and Shop ObjectId references; shop-scoped normalized seller SKU; non-negative safe integer `priceMinor`; explicit three-letter currency; condition and `draft | pendingReview | active | suspended` status (default `draft`).
 - Both schemas are strict and timestamped. Index declarations cover Product slug uniqueness/category-status and Listing shop-SKU uniqueness/product-status/seller-status/shop-status.
 - This does not implement Brand, ProductVariant, inventory, seller/shop records, ownership authorization, moderation services, migrations or public catalogue reads. Status values alone do not grant publication.
+
+
+## SELLER-SHOP-IDENTITY-1 — implemented identity model slice (2026-11-30)
+
+Schema definitions are present in `src/lib/server/models/seller-shop.ts` (no migration or records):
+
+- **SellerProfile:** public display name, normalized unique slug and `draft | pendingReview | approved | suspended | closed` status (default `draft`).
+- **Shop:** required SellerProfile ObjectId reference, name, normalized unique public slug, optional description and `draft | pendingReview | active | paused | suspended | closed` status (default `draft`).
+- Cardinality: one SellerProfile can have many Shops; each Shop references one SellerProfile. Listing retains sellerId and shopId separately, so future listing service must verify Shop.sellerId matches Listing.sellerId.
+- No account/user binding, private legal/KYC fields, payout data, authorization, API, migration, seed, service or public DB-backed shop page is implemented. Status alone does not grant visibility or permissions.

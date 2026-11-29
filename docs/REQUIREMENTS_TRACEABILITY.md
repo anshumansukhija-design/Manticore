@@ -562,3 +562,13 @@ Section 71 requires safe fallback and independently administered configuration f
 | LISTING-IDENTITY-01 | Seller Listing references Product and owns seller/shop/SKU/price/currency/condition/status; shop-scoped SKU uniqueness and integer minor-unit money | `src/lib/server/models/catalogue.ts`; model tests in `catalogue.test.ts`; exact-head CI run 46323305787 | implemented at model-validation scope; ownership, service, stock and publication not implemented |
 
 These partial model rows do not complete CUS-03, seller onboarding, listing moderation, inventory, search, database migration/index deployment or production catalogue requirements.
+
+
+## SELLER-SHOP-IDENTITY-1 — model implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| SELLER-IDENTITY-01 | SellerProfile public identity with normalized unique slug, display name and draft-first lifecycle; strict model validation | `src/lib/server/models/seller-shop.ts`, `seller-shop.test.ts`; exact-head CI 46323703189 | implemented at schema/model scope; account ownership and authorization not implemented |
+| SHOP-IDENTITY-01 | Shop references one SellerProfile, has unique public slug and draft-first lifecycle; SellerProfile may have multiple Shops | same model/tests; exact-head CI 46323703189 | implemented at schema/model scope; service/public route not implemented |
+
+These rows do not complete seller onboarding, auth/session/RBAC, tenant isolation, listing ownership consistency, KYC, seller portal, database migration/index deployment or public marketplace activation.

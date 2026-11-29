@@ -502,3 +502,13 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Exact-head CI run [46323305787](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323305787) passed install, lint, model tests, MongoDB category integration, type-check and production build.
 - [ ] No database migration/index creation or local MongoDB mutation was run; index deployment remains a future controlled step.
 - [ ] Seller/shop ownership, publication authorization, listing service, stock/inventory, variants, public DB-backed catalogue and real assortment remain not implemented.
+
+
+## SELLER-SHOP-IDENTITY-1 model QA evidence — 2026-11-30
+- [x] SellerProfile required display name, normalized slug and draft default tested.
+- [x] Shop required SellerProfile reference/name/slug and draft default tested.
+- [x] Invalid slug and missing required fields rejected by model validation.
+- [x] Strict schema rejects unapproved account/shop fields on SellerProfile and seller-profile fields on Shop.
+- [x] Unique seller-profile/shop slug index declarations and seller/status query index declaration covered.
+- [x] Exact code CI run [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189) passed Compose, install, lint, server/model tests, MongoDB integration, type-check and production build.
+- [ ] Authentication/account ownership, RBAC, seller/shop service, listing cross-reference consistency, migration/index deployment, seller portal and public DB-backed storefront remain unimplemented.

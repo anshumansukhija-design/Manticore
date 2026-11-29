@@ -1419,3 +1419,12 @@ Purpose: add the minimum schema foundation that Listing already references. This
 - Draft/pending/active status fields are data only. No seller approval or publication is implied.
 - No route, API, service, migration, seed, index deployment, seller portal, KYC, legal identity, payout, inventory or public database-backed shop page is approved.
 - Existing synthetic demo storefront remains unchanged. Acceptance: exact-path diff review, lint, server/model tests, MongoDB integration, type-check and production build in GitHub Actions. No local database/browser acceptance is claimed.
+
+
+### SELLER-SHOP-IDENTITY-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths only: `src/lib/server/models/seller-shop.ts`, `src/lib/server/models/seller-shop.test.ts`, and `package.json`.
+- Added strict, timestamped SellerProfile and Shop models. SellerProfile has display name, normalized unique slug and draft-first review status. Shop has a required SellerProfile ObjectId reference, name/slug/description and draft-first shop lifecycle; public shop slug is unique.
+- Seven deterministic model tests cover defaults, required fields, slug validation, strict separation, seller reference and index declarations.
+- Code commit `cdc9ba31db584f0cfdfa6480aedfe085ab298925` passed exact-head GitHub Actions run [46323703189](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323703189): Compose validation, install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- Manifest approval commit `ea2bcbc7444b0d851b96280da0c3b0d0037cda46` passed documentation CI run [46323653863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46323653863).
+- No owner-account binding, auth/RBAC, service/API, seller portal, migration/index deployment, seed or public database-backed shop route was added. Shop-to-seller and Listing-to-Shop/Seller consistency must be enforced by a future authorized service. No local database/browser acceptance is claimed.
