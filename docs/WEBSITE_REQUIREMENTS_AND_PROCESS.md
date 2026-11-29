@@ -1161,7 +1161,7 @@ This section refines the broad Section 44 inventory into module-level acceptance
 - APIs/events: versioned schema/auth/permission/ownership/pagination/errors/rate/idempotency/audit; typed errors/correlation IDs/no stack trace leakage; signed/replay-protected bounded webhooks; reliable outbox; durable retry/backoff/dead-letter jobs; safe operator replay; cache freshness/invalidation and private-cache isolation.
 - Media: authenticated upload intents; detected MIME/magic/extension/size/dimensions/pixel/ownership checks; proposed JPEG/PNG/WebP/AVIF, max source 10 MB and bounded pixels (limits to be validated/approved); SVG disabled absent reviewed sanitization/rasterization; quarantine/scan/moderate; responsive variants; controlled private access; localized alt/rights/takedown; orphan cleanup grace; lifecycle initiated → uploaded → scanning → processing → approved/rejected → cleanup_pending.
 - Reliability: isolated dev/preview/staging/prod; safe liveness/readiness; redacted structured logs, request IDs, errors/metrics/traces/alerts; monitor API/search/DB/queue/payment/webhooks/inventory/storage/provider cost; backup/restore drills; deployment/migration order, flags, canary/rollback/release notes; incident severity/owner/runbook/customer comms/evidence/postmortem; owner-defined RPO/RTO.
-- CI/QA: reproducible lockfile install, format/lint/typecheck/unit/integration/build/migration validation/secret+dependency scan/browser smoke; branch protection; unavailable tests disclosed; maintain 16 mandatory gates already enumerated in Section 44/QA.
+- CI/QA: reproducible lockfile install, format/lint/typecheck/unit/integration/build/migration validation/secret+dependency scan/browser smoke; branch protection; unavailable tests disclosed; maintain the 17 mandatory gates enumerated in Section 17 and mirrored in QA; older source material's 16-gate count is historical.
 - Accessibility/performance: WCAG 2.2 AA target; semantic/keyboard/focus/forms/status/contrast/reduced motion/touch targets; menus/dialogs/drawers/tabs/filters/carousels/pagination focus; responsive widths and no hover-only/overflow; measured Core Web Vitals/image/JS/API/search budgets.
 - Traceability: requirement ID → source → journey/module → exact manifest paths → API/data contract → acceptance test → status/evidence; ID families EXP, CAT, SHOP, ADM, INT, COM, FIN, ADV, MKT, SEC, OPS, QA.
 - Decision register: reservation TTL, cancellation/completion, commission/discount/refund/payout, tax/invoice, ad charging/attribution/invalid traffic, AI provider/model/schema/budget/evaluation, media/storage/retention, locale fallback/completeness, privacy retention/deletion, secrets/rotation, incident response.
@@ -2948,3 +2948,136 @@ This audit checks the existing marketplace offering and its release gates. It do
 - Resolve only decisions that block the next implementation batch. Record later-stage decisions as deferred with a trigger; do not silently choose them or keep them as indefinite blockers to unrelated work.
 - This second-pass audit has now synchronized the traceability ledger, manifest, master state, architecture decisions, API/data contracts, dependency map, QA/security/release checklists and batch log to the current Sections 1–66 scope. The next completion task is to inspect actual code and select the next dependency-safe, exact-path implementation batch. A documentation update alone does not implement the features.
 
+
+
+## 67. International marketplace operating requirements — owner update 2026-11-29
+
+This section integrates the owner's latest international, finance, compliance, seller, customer and failure-path requirements into the canonical product contract. It supplements Sections 47–66; where more specific, it governs. Requirements are targets, not implementation claims. Phase 1 must not expose unsupported flows; Phase 2 capabilities remain disabled until decisions and market/provider/legal/accounting approvals are complete.
+
+### 67.1 Phase boundary and launch discipline
+
+**Phase 1 pilot:** one approved launch market, one legal entity, one primary language/currency, durable transaction-capable database, authentication/session/RBAC, seller onboarding/approval, listing lifecycle, inventory ledger and concurrency-safe reservations, deterministic search, basic checkout/payment/refund/shipping/support, admin queues, audit and reconciliation visibility.
+
+**Phase 2 / gated:** multi-country/locale/currency, DDP/customs lanes, regional payment rails, multi-warehouse, carrier automation, fleet/POD/live ETA, advanced IP/recall automation, customer stored-value wallet funding/transfers, advertising billing, B2B credit, ERP/PIM/WMS integrations, PWA/native apps. Pulling a capability into Phase 1 requires explicit owner approval, scope, legal/provider/accounting acceptance and tests. Unsupported routes, APIs, buttons and configuration must be disabled server-side, not merely hidden.
+
+### 67.2 Market, consumer protection and legal operations (Admin)
+
+Each market requires an activation checklist with evidence, owner, source/version, effective date, review cadence and sign-off. Maintain jurisdiction-specific legal register; grievance officer/contact and complaint SLA/deadline; applicable National Consumer Helpline/convergence process; seller/product disclosure requirements; invoice seller-name presentation; price-history source and prior-price calculation; public ranking-parameter explanation; conspicuous sponsored labels; annual dark-pattern self-audit/certificate responsibility; marketplace data-use/fee-bundling policy; and market-specific affirmative consent purposes/vendors.
+
+Checkout/listing/order disclosures truthfully identify seller legal name/contact, Manticore's role, seller/platform/merchant-of-record arrangement, who sells/ships/collects tax/imports, total price and mandatory fees, cancellation/withdrawal/return rights, complaint/ADR channels, warranty and restrictions. Validate and version disclosures. Price-history/discount claims require source/calculation evidence; ranking and sponsored placement must be explainable and not deceptively blended with organic results. Complaints require privacy, deadlines, escalation, resolution, appeal and evidence retention.
+
+### 67.3 Cross-border trade, landed cost and customs
+
+For each market/lane/product maintain reviewed HS/commodity code, country of origin, customs description, declared-value method, export-control/restricted-market classification and required licenses/evidence. Select Incoterms using exact rule, edition and named place; never use generic ambiguous “DDU”. Explicitly allocate DAP/DDP duties, taxes and brokerage; identify importer/exporter of record.
+
+Landed-cost quotes itemize goods, discounts, carriage, insurance, duty, import tax, brokerage/handling, currency and rounding. Mark each amount firm/estimated; record quote validity/expiry, source/rate timestamp and customer acknowledgement snapshot. Generate controlled commercial/pro-forma invoice, packing list, declarations, origin certificates and lane-required documents from immutable order/line snapshots with version and access audit.
+
+Cross-border returns select and disclose local hub/consolidator, direct return or approved returnless refund; payer, label, customs declaration, destination, inspection, consolidation, restock/disposal, refund timing and claim evidence. RMA/reverse logistics track carrier, customs status, receipt, inspection, claims, owner and escalation.
+
+### 67.4 Regional payments, identity and addresses
+
+Maintain provider capability/contract matrix per merchant entity, market, currency and order type: authorization, capture/partial capture, refund/partial refund, recurring mandate, chargeback, settlement, fees, limits, currencies, webhook/signature/idempotency rules, required merchant entity and approval. Enable only approved country/order methods (UPI/net banking/cards, SEPA, iDEAL, approved BNPL, regional wallets, COD). Recurring mandates require compliant consent, token rules, renewal notice, cancellation and status lifecycle.
+
+Age-restricted goods, local licensing, product/market restrictions and COD restrictions are checked before offer, cart and payment; AI is not authoritative. Address schemas are market-specific: required/optional fields, administrative divisions, postal/phone formats, country calling code and applicable GST/VAT/EORI or other tax IDs, with validator provider/version and correction flow. Never silently change country, currency or address. Record data-residency/transfer rules, processor locations and lawful transfer basis.
+
+### 67.5 Financial period close and reconciliation
+
+Financial periods follow open → close_requested → review → closed/locked. Reopen only with authorized reason, approval, audit and controlled adjustment/reversal. Closed periods prohibit backdated ledger, commission, tax or payout edits; correct through current-period compensating entries. No editable balances, deletion of posted financial history or unauthorized exports.
+
+Import/reconcile gateway settlement batches, fees, refunds, chargebacks, bank transfers, seller payouts and internal ledger. Exception queues cover unmatched funds, duplicate/short/over settlement, stale payout, currency/fee variance and reconciliation failure, each with owner, age/SLA, evidence, resolution and audit. Chargeback representment tracks deadline, reason code, evidence packet, owner, submission receipt, outcome and escalation. Close/export permissions are role-scoped.
+
+### 67.6 IP, counterfeit, brand authorization, recall and safety
+
+Provide trademark/copyright/brand-authorization/counterfeit intake; claimant/rights verification; rights, territory and expiry; evidence, declaration and timestamps; brand registry scoped by brand, seller, market, product and validity. Workflow: received → evidence_review → action_pending → restricted/removed → notified → appeal/counter-notice → resolved/reinstated/escalated. Maintain repeat-infringer policy with substantiated outcomes, strike expiry, appeal and proportionate enforcement.
+
+Recall/safety notice is scoped to SKU, variant, lot/batch and market; pause affected offers, notify sellers/buyers, track acknowledgement, refund/return/disposal and regulator evidence. Preserve traceability; unsafe/recalled/quarantined goods cannot be restocked absent authorized disposition.
+
+### 67.7 Support access, WAF, bot and AI-cost controls
+
+Support access is ticket-bound, reason-coded, least-privilege, read-only/masked by default. View-as/impersonation is disabled by default; if approved, require ticket/reason, target, narrow scope, just-in-time step-up, time limit, persistent session banner, restricted actions and immutable audit. Never expose passwords, full card data, bank credentials or unmasked sensitive documents.
+
+Define WAF/bot and actor-aware rate policies for login/credential stuffing, checkout attempts, coupon enumeration, wallet funding/transfers, search/token/cost, API/webhook abuse and scraping. Use progressive challenge/lockout, safe account-existence responses and documented allowlist exceptions. AI search has request/token/cost budgets, schema validation, timeout, abuse detection and deterministic fallback. AI is not authoritative for legal, sanctions or product eligibility.
+
+### 67.8 Export controls, sanctions and seller reporting
+
+Screen seller/party/destination and market/lane/product against approved authoritative sanctions, embargo, restricted-destination, dual-use and export-control sources at defined transaction stages. Record source/version/time, match resolution, reviewer, evidence, appeal and refresh cadence. Do not rely on AI or unreviewed fuzzy matches as final disposition. Maintain seller/product liability evidence and market-specific platform seller/tax reporting: reportable transaction fields, corrections, filing evidence, retention and authorized access.
+
+### 67.9 Seller warehouses, inventory and allocation
+
+Seller configures owned warehouse/location with address, market, hours, pickup capability and carrier services. Maintain stock ledger per SKU/variant/location, safety stock, reservations and transfer events. Allocation policy is explicit/versioned (seller preference, proximity, delivery promise, stock, cost and split-shipment rules); expose selected origin where appropriate and never aggregate stock in a way that oversells a location.
+
+Support location-specific low-stock thresholds, receiving, reconciliation, transfers, damaged/quarantined stock, returns and authorized restock. Reservations are concurrency-safe and transaction-backed. Inventory cannot be edited around reservations or sold quantity.
+
+### 67.10 Seller carrier, staff, lifecycle and risk operations
+
+Carrier workflow supports label/AWB or manual tracking, pickup booking, handover manifest and carrier scan/acceptance evidence; cancellation/void, exceptions, failed delivery, RTO, damage-in-transit claims and proof. Label creation is not pickup/delivery proof. RTO receipt and inspection determine disposition; never auto-restock on RTO initiation.
+
+Least-privilege roles: owner, shop_admin, catalog_manager, inventory_manager, order_fulfillment, customer_support, finance_viewer, marketing_manager. Fulfillment cannot access payout/bank/tax secrets. Finance viewer cannot change bank details or approve own payout. Only owner/authorized admin invites/revokes staff; enforce server-side seller/shop scope and audit.
+
+New-seller probation may apply listing/volume caps, quality review, delayed payout eligibility, rolling reserve/holdback and enhanced monitoring. Thresholds/duration/release criteria require owner/legal/provider/risk approval, not hardcoded values. Payout eligibility considers settled funds, delivery/return/chargeback exposure, reserve policy, verification and open risk/dispute cases. Hold only affected amount or policy-defined reserve; show reason, amount, review date and appeal. Vacation/pause has start/end/manual resume, buyer message and existing-order handling; it is not suspension and preserves fulfillment, support, returns and finance access. Offboarding unpublishes listings, resolves open orders/returns/disputes/settlements, revokes staff, handles export/retention and customer impact.
+
+### 67.11 Seller bulk catalogue and concurrency
+
+CSV/API import is staged: upload → schema/version and market/currency validation → row diagnostics → preview → explicit confirmation → idempotent job → progress → downloadable result. Invalid rows are rejected/quarantined; valid-row application follows documented atomic-per-row or all-or-nothing policy. Validate ownership, SKU/variant identity, required attributes, duplicate keys, price/currency/market consistency, stock bounds, media references and permissions. Price/stock updates use optimistic version checks. Checkout revalidates current offer, market, price, tax, stock and reservation. Order snapshots remain immutable; inventory respects reservations and sold stock.
+
+### 67.12 Seller cross-border obligations and shipping eligibility
+
+Track exporter/importer identities/registrations, export/import license or credential requirements, customs declaration, HS classification, origin evidence/certificate, export declaration/clearance references and document versions. For India-origin conditional exports validate IEC, LUT/GST export treatment and shipping bill with the seller's qualified tax/customs adviser; no blanket assumption. Reconcile order, invoice, shipment/export declaration, payment settlement, payout, FX/remittance evidence with expected/due and actual dates, currencies/amounts, bank/provider references, exception reason, owner and escalation.
+
+Lane/category shipping eligibility is effective-dated and evidence-backed for batteries/chemistry/Wh, liquids/aerosols, ingredients, food/seed, medical/optical, precious metals/value and carrier restrictions. Unknown/missing mandatory attributes fail closed for that lane. Rules require source, owner, review cadence, exceptions/appeals and audit.
+
+### 67.13 Customer documents, addresses, returns and disputes
+
+Provide order receipt, tax invoice where legally issued, authorized warranty/manual/product documents; private, time-limited, order-bound links tied to order/listing version. Show seller-of-record/merchant-of-record snapshot consistently with checkout disclosure. Split shipments show per-package tracking/milestones; a delivered package cannot mark whole order delivered while another remains open. Completion, cancellation, return window and refund eligibility derive from line/package quantities and authoritative events.
+
+Customers maintain multiple shipping/billing addresses, default address, verified contacts and persisted market/language/currency/unit preferences. Checkout performs market/carrier-aware validation; stale/incompatible addresses require explanation and correction. Never silently switch country, currency or address.
+
+Return/replacement/dispute selects eligible line/quantity, reason, return vs replacement where permitted, validated evidence, RMA/label/instructions, carrier/inspection tracking, decision/refund/replacement status and escalation. Eligibility/deadlines are server-calculated from order, market, product and policy. Cross-border destination and payer are disclosed.
+
+### 67.14 Notifications, guest cart, wishlist and alerts
+
+Separate mandatory transactional/security alerts from optional marketing. Maintain per-channel email/SMS/WhatsApp/push consent, purpose, frequency, quiet hours, suppression, delivery/retry and audited consent changes. Critical fraud/security/order notices cannot be silently treated as marketing or suppressed where legally required.
+
+Guest browsing/cart/checkout eligibility and verification/payment step-up require owner decision. Guest cart identifiers are high-entropy, scoped and expiring server-side; no sensitive personal/payment data in client storage or URLs. Merge deterministically by product/variant/offer and market; preserve valid quantities within limits, report unavailable/price-changed items, never overwrite account cart wholesale, and revalidate ownership/stock/price/reservations. Rotate session IDs at auth/privilege change, revoke guest tokens and prevent fixation/CSRF/cross-account leakage. Test concurrent tabs/devices and sign-out.
+
+Wishlist, back-in-stock and price-drop alerts require opt-in, purpose/channel consent, frequency limits, unsubscribe, suppression and delivery audit. At send time recheck listing status, market eligibility, current price/stock and freshness; suppress discontinued, suspended, recalled or ineligible offers. Never promise stale price/availability.
+
+### 67.15 Pricing waterfall, partial refunds and seller recovery
+
+Use versioned deterministic pricing waterfall per market: offer/item price, item discounts, coupon/promotion allocation, shipping/handling, shipping promotions, taxes/fees, payable total and tender allocation. Store per-line seller/platform-funded discounts, coupon funding, shipping discount, tax, fees and rounding. Money uses integer minor units and documented currency rounding; never floating-point arithmetic.
+
+Partial return/refund reverses original line allocations proportionally or by documented deterministic rule. Re-evaluate minimum-spend/free-shipping benefit only under approved policy; disclose retention/proration/recovery before purchase and in refund details. Refunds cannot exceed provider-permitted remaining refundable captured funds. Capture, provider settlement, seller payout and refund are distinct states. If seller funds have already been paid, valid refunds use ledger-managed seller recovery/offset or approved reserve policy; do not silently deny a legitimate refund solely because settlement occurred.
+
+### 67.16 Cross-border and transaction failure invariants
+
+Market/order policy defines re-shipping, RTO, return shipping, insurance/claim and customer/seller/platform responsibility; disclose fees before purchase or legally required point. Restock only after physical receipt, identity/quantity and condition inspection plus authorized disposition. Damaged, unsafe, recalled or quarantined stock cannot return to sale. Seller-managed vs platform/aggregator shipping distinguishes label-created from carrier-accepted/picked-up; tracks dispatch SLA, late/no tracking, cancellation and claims. Seller-performance calculations require correction/appeal.
+
+Payment/checkout is a provider-aware idempotent state machine covering reservation success/payment failure, authorization/order persistence failure, capture/lost response, webhook before/after customer response, duplicate/out-of-order webhook, provider timeout with unknown outcome, cancellation/capture race and partial capture/refund. For ambiguous results, query/reconcile by provider reference/idempotency key before retry/final state. Never double-capture/refund, mark unpaid as paid or release committed stock incorrectly. Customer/seller views show truthful pending/failed/confirmed states and safe next steps; do not request repeat payment while outcome is unknown. Reconciliation queue records owner, age/SLA, evidence and audit. Provider settlement and seller payout are not order payment confirmation.
+
+### 67.17 Migration compatibility and recovery
+
+Use expand/contract migrations and backward-compatible schema/API changes. Backfills are idempotent, checkpointed, validated and observable; document read/write switch, safe window, old-field removal, migration version/checksum/status/actor/timestamps/evidence/recovery outcome. Test on sanitized staging at realistic scale. Destructive rollback after writes may be unsafe; document forward-fix/compensating recovery instead of promising rollback. Preserve data and audit evidence.
+
+### 67.18 Traceability, approval and evidence
+
+Every requirement maps to stable ID, source, market/phase, owner/decision, domain/journey, exact manifest paths, API/data contracts, acceptance test, status and evidence. Extend IDs to include GRV, MSG, TRU, DISC, CONS, SELLQ, MOB and REG alongside EXP, CAT, SHOP, ADM, INT, COM, FIN, ADV, MKT, SEC, OPS and QA. Complete the traceability matrix; prose does not prove implementation.
+
+Before affected coding, record owner-approved decision, scope, effective date, config key, migration impact, tests, monitoring, rollback/recovery and sign-off in Section 47.10 and decision/manifest controls. Unresolved legal, entity, provider, tax, finance, market, residency, seller-liability or pilot-acceptance choices block dependent capability; do not guess or enable it.
+
+## 68. Documentation reconciliation and version-control corrections (2026-11-29)
+
+### 68.1 Section references
+
+Section 51 exists in the current canonical document and contains recursive/unlimited taxonomy requirements; Section 22's “See Section 51” is valid in this repository revision. The note that the supplied draft ended at 48.16 refers to an older/different input snapshot and is not current repository fact. Keep Section 51 and its acceptance requirements.
+
+### 68.2 QA gate count
+
+Section 17 contains 16 numbered foundational gates plus item 17 consolidating expanded marketplace-integrity checks. The canonical suite is **17 gates**. Historical source material saying “16 mandatory gates” describes the original baseline; current QA and project controls must say 17 and include all gate-17 topics. Do not delete or treat gate 17 as optional.
+
+### 68.3 Current-state snapshot
+
+Section 39's snapshot rule remains mandatory: verify branch/commit, MASTER_STATE, actual files, tests and CI before any current-state claim. Requirements and traceability statuses do not prove implementation.
+
+### 68.4 Cross-document integrity
+
+Before coding, audit section links, gate counts, requirement IDs, exact manifest paths, phase boundaries and decision references across canonical requirements, traceability, manifest, master state, QA, security, architecture, data model, API contracts, dependency map, roadmap, release checklist, status and README. Correct broken links/counts/stale statements; distinguish historical provenance from current policy. Record audit and evidence in batch log.
