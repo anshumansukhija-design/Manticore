@@ -286,3 +286,10 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 ## Section 48.17 requirements governance sync
 - Added Section 48.17 to the canonical website requirements document: supporting documents must trace to it; implementation requires phase/market, owner, manifest path and decision approval; acceptance evidence and truthful status are mandatory.
 - Synced governance references to manifest, master state, QA and requirements traceability. This remains documentation-only and does not authorize app/schema/provider/live-market changes.
+
+## Section 49 operational hardening and documentation sync — 2026-11-29
+- Reviewed Sections 1–48 and added Section 49.1–49.7 only for operational acceptance gaps; avoided duplicating marketplace, landed-cost, checkout-recovery, wallet, privacy, AI, accessibility and release requirements.
+- Added auditable security assurance/incident, privacy rights/processor, risk-based seller due-diligence, certificate expiry/recall, AI/search evaluation/index freshness, manual accessibility and operational ownership requirements.
+- Synchronized manifest, master state, QA, security, architecture decisions, dependency map, release checklist and traceability.
+- Self-review: regulatory/provider details remain market-specific; no universal AML obligation, legal deadline, threshold, SLO or provider behavior was invented. Numeric targets require accountable approval.
+- Documentation-only; no app code, schema, dependency, provider, credentials or live capability changed. App lint/typecheck/build/browser tests are not applicable; inspect final diff and PR checks before merge.

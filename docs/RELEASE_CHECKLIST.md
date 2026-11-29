@@ -95,3 +95,13 @@ Before pilot/production:
 - [ ] Market/lane delivery rule and named place are approved; landed-cost responsibility and quote expiry/re-acceptance are tested, and unsupported DDP/legacy DDU handling is blocked or legally approved.
 - [ ] Provider-aware checkout partial-failure and unknown-outcome reconciliation drills pass before live payment; payment capture is not conflated with settlement or seller payout.
 - [ ] Refund-after-payout workflow is ledger-controlled, provider-compliant and reconciled before enabling the affected payment/seller lane.
+
+## Section 49 operational assurance release gates
+- [ ] Threat model reviewed for changed/high-risk domains; applicable security tests and vulnerability triage attached.
+- [ ] Critical/high findings closed and retested, or valid time-limited exception approved; patch/recovery plan available.
+- [ ] Privacy rights, processor/subprocessor and transfer requirements satisfied for activated market/provider.
+- [ ] Applicable seller due-diligence/screening and product certificate evidence valid; recall readiness/owner confirmed.
+- [ ] AI/search evaluation and index freshness meet owner-approved thresholds when relevant.
+- [ ] Manual accessibility review covers affected critical journeys; findings retested or exception recorded.
+- [ ] Release record includes commit/build, environment, tests, limitations, owners, approvals and rollback/recovery.
+- [ ] Missing legal/provider decision, owner, evidence source or runbook is blocked/deferred, not silently defaulted.

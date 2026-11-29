@@ -241,3 +241,6 @@ The Section 48 review adds 48.15 (cross-border delivery-term/landed-cost quote s
 
 ## Section 48.17 governance addition
 Section 48.17 is requirements/process guidance only. It does not authorize application paths, schema, dependencies, providers, credentials or live market/payment capabilities. Future code must first receive exact manifest path approval and pass the existing reviewed-batch protocol.
+
+## Section 49 operational hardening — documentation-only (2026-11-29)
+Canonical source: docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md §49.1–49.7. Supporting controls synchronized in MASTER_STATE, BATCH_LOG, QA_CHECKLIST, SECURITY_CHECKLIST, ARCHITECTURE_DECISIONS, DEPENDENCY_MAP, RELEASE_CHECKLIST and REQUIREMENTS_TRACEABILITY. No application source, schema, dependency, provider, credential, live-money or market-activation paths are approved or changed. Requirements remain target/market-gated until exact paths, decisions and acceptance evidence are approved.

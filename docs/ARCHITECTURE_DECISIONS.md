@@ -100,3 +100,6 @@ Before launch, record approved export/sanctions/restricted-party data source and
 
 ## Section 48 review refinement — decisions still open
 No provider, transaction sequence, Incoterm, importer-of-record role, duty calculator, FX source, quote lifetime or seller recovery policy is selected by Section 48. Before implementation, document per-market/provider choices for order/reservation/authorization/capture sequencing, compensation behavior, durable event processing and refund recovery after payout. Preserve exact delivery rule/version/named place and quote snapshot as immutable order evidence.
+
+## Section 49 decisions required before high-risk activation
+Record market/provider decisions for security testing scope/cadence and remediation SLAs; incident roles/notification escalation; privacy rights/deadlines and processor/transfer mechanisms; seller due-diligence/beneficial-owner and applicable screening sources; certificate categories/authorities/expiry policy and recall owner; AI/search evaluation dataset/metrics/approved thresholds and index freshness objective; accessibility audit scope; and accountable release/operations owners. Decisions must be scoped, dated, evidence-linked and reviewed. Section 49 does not select vendors, impose universal legal duties or authorize implementation.
