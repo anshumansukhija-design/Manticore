@@ -2424,3 +2424,156 @@ Section 60 strengthens Section 59 with deeper payment governance and operational
 - Production launch gates: approved merchant account and contracts; method/market legal review; security/compliance assessment; verified credentials and webhook; tested refunds and reconciliation; customer/seller terms; support runbook; monitoring/alerts; rollback and incident plan; accountable business/finance owner.
 - No production method/provider is considered active until its specific gate is satisfied. Dashboard toggles alone cannot establish readiness.
 
+## 61. Customer and Seller Payment Experience — End-to-End Payment Reliability
+
+This section defines customer-facing and seller-facing payment workflows that connect to Sections 59–60. The shared payment/ledger services are authoritative; each portal presents only its authorized view and actions. This is a target requirement, not an implementation claim.
+
+### 61.1 Customer checkout payment experience
+- Show eligible payment methods only after server-side evaluation of market, currency, order composition, seller eligibility, shipping method, amount limits, risk policy and provider capability.
+- Before confirmation, display the final payable breakdown: item subtotal, seller/shop grouping where relevant, discounts, shipping, tax/fees, COD fee if applicable, currency and total. Clearly distinguish estimated from final amounts and disclose any supported payment fee before the customer commits.
+- For multi-seller carts, define whether one payment intent covers the order or payment is split into multiple intents; show split-payment status and prevent a single successful sub-payment from falsely marking every seller order paid.
+- Preserve cart/order context when a customer returns from a bank, UPI app, wallet or PSP-hosted page. Never depend solely on browser redirect to confirm payment.
+- Provide accessible, mobile-friendly payment selection, clear method instructions, loading/processing state, expiry, retry/cancel where valid, and safe recovery if the browser closes or connection drops.
+- Prevent accidental double-submit with client UX plus server-side idempotency. Disable repeated submission while a request is in progress, but do not rely on UI locking as the duplicate-charge control.
+- Explain pending payments and expected next steps in plain language. Avoid falsely declaring failure while provider status is unresolved.
+- If payment method/provider is unavailable after selection, explain the reason safely and offer only eligible alternatives without changing order total or terms without renewed customer confirmation.
+
+### 61.2 Customer payment status and payment activity
+- Customer account must include a secure Payments/Transactions view and payment details reachable from the corresponding order.
+- Show Manticore payment reference, order reference, method, amount/currency, created/updated time, status, attempt history where useful, receipt, refund/dispute status and support action.
+- Canonical customer-visible states include awaiting payment/action, processing/pending confirmation, paid, failed, cancelled, expired, partially refunded, refunded and under review/disputed where disclosure is appropriate.
+- Explain what each status means, whether the customer should wait, retry, contact support or avoid paying again. Provide a safe “check payment status” refresh that queries authoritative services.
+- Display provider reference only when safe and useful; mask sensitive identifiers. Never expose raw provider payloads, internal risk rules, credentials or other customers' transactions.
+- Payment history supports pagination, date/method/status filters, accessible empty states and export/receipt access only for the authenticated account.
+- Order/payment linkage must remain available if order is cancelled, returned, split, partially fulfilled or refunded. Financial history is not deleted when the order lifecycle changes.
+
+### 61.3 Customer payment retry, recovery and duplicate-charge handling
+- Offer retry only when the prior attempt is confirmed failed/expired or a recovery policy establishes that a new attempt is safe. Pending/ambiguous attempts show status-check/recovery first.
+- Preserve all attempts under one payment intent/order and identify the currently active attempt. Use stable idempotency for repeat submissions of the same operation.
+- If a customer reports being debited but Manticore shows pending/failed, create a payment investigation case, collect only safe reference details and reconcile with provider; do not instruct the customer to pay again without status verification.
+- Detect possible duplicate successful charges against the same order/customer/amount within configured windows; surface a review case and reconcile before refunding or changing order state.
+- Provide customer-facing issue categories: debited but order unpaid, duplicate charge, incorrect amount, payment pending too long, payment method error, refund not received, receipt missing and COD/cash discrepancy.
+- Case workflow includes reference number, status, expected next update, secure messages/attachments, resolution and reopening. Never ask for PIN, OTP, CVV, password or full card/bank credentials.
+- Late payment success after order cancellation/expiry must be handled through a documented fulfillment-or-refund exception; customer receives an accurate notification.
+
+### 61.4 Customer receipts, invoices and payment documents
+- Provide transaction receipt for confirmed payment and appropriate credit/refund documentation when applicable; invoice/tax invoice is generated by the correct legal entity and authoritative order/tax records.
+- Clearly distinguish payment receipt, order confirmation, tax invoice, refund receipt/credit note and provider transaction acknowledgement.
+- Documents contain stable document number, order/payment references, issue date/timezone, seller/platform legal identity as required, item/tax/discount/shipping breakdown, currency, payment method and status.
+- Support secure PDF/download/email delivery, resend, accessible document metadata and localized formats where required.
+- Document regeneration must preserve original issued version or create a traceable corrected/reissued version; never silently alter historical tax/financial documents.
+- Do not generate an invoice for an unconfirmed payment or claim tax/legal validity until market-specific requirements are verified.
+
+### 61.5 Customer refunds, cancellations and return-related payment views
+- Customer can view refund eligibility and policy for an order/item before submitting a request, based on actual return/cancellation rules.
+- Support full/partial refund requests for eligible order lines/components with reason, evidence where required, request ID, timestamp and status.
+- Show request received, under review, approved/rejected with policy reason, submitted to provider, processing, confirmed, failed or needs customer/support action as supported.
+- Display refund amount, currency, source payment method/destination where safe, provider reference where useful, and estimated timing only from provider/market policy—not invented guarantees.
+- Explain that provider confirmation and bank/card/wallet posting may occur at different times. Do not label “received in bank” without evidence.
+- Prevent repeated requests and overlapping refunds for the same refundable amount; show remaining eligible amount after approved/processed actions.
+- Customer cancellation, return, refund and payment status remain separate but linked. A cancelled order is not automatically proof of refund; a refund is not automatically proof of return completion.
+- Provide appeal/escalation for rejected or delayed refund requests and clear policy links.
+
+### 61.6 Customer payment method preferences and tokenized saved methods
+- Saved payment methods are optional and provider-tokenized; Manticore must not store raw card PAN/CVV or payment authentication secrets.
+- Customer explicitly consents to save a method and sees provider/brand plus safely masked identifier, expiry where applicable and default status.
+- Support add, verify, set default, remove and replace/renew expired methods; reauthenticate/step-up when required.
+- Deleting a saved token prevents future use but does not erase historical transaction records or affect legitimate pending/refund/dispute processing.
+- Saved methods are scoped to the authenticated customer and eligible market/provider account; token portability between providers must never be assumed.
+- UPI mandate/recurring payment, card recurring, wallet balance or any stored-value feature is separate from saving a token and requires distinct legal/provider approval, consent, mandate lifecycle and cancellation controls.
+- No auto-charge, subscription or recurring payment unless a separate explicit agreement and compliant lifecycle are implemented.
+
+### 61.7 Customer payment security and accessibility
+- Secure checkout uses HTTPS, trusted hosted/tokenized payment UI, strict content/security policy and safe return URLs; do not collect sensitive authentication values in Manticore forms or support chats.
+- Apply account/session security, CSRF protection where applicable, rate limits, device/session anomaly controls and risk-based step-up without creating inaccessible barriers.
+- Confirm customer ownership server-side for every payment, receipt, refund, saved-method and support endpoint; use object-level authorization and non-guessable references.
+- Mask personal and payment information by default. Require reauthentication for sensitive saved-method or account actions where risk warrants.
+- Provide keyboard/screen-reader support, accessible errors, focus management, clear labels, reduced-motion support, localization and RTL layouts.
+- Do not expose full transaction details through email/SMS/push or public order lookup. Notifications link to authenticated pages.
+
+### 61.8 Seller payment onboarding and payout readiness
+- Seller portal includes a guided financial onboarding checklist: legal seller/entity details, required KYC/business verification, tax information where required, payout beneficiary/bank account or approved payout instrument, provider/market eligibility, terms acceptance and verification status.
+- Collect only data required for the seller's market and legal/provider requirements; sensitive identity/bank documents use secure upload/storage, restricted access and retention policy.
+- Show onboarding states such as not started, information required, submitted, under review, verified, rejected with actionable reason, restricted or expired/reverification required.
+- Clearly distinguish seller account verification, shop approval, payment receiving eligibility, payout eligibility and seller product/listing approval. One approval must not imply all others.
+- Validate payout details through approved provider/bank verification where available; display masked account/beneficiary data and support controlled correction/reverification.
+- Changes to payout destination require step-up authentication, risk review, cooling-off/hold where policy requires, notifications to old/new contact and audit. Do not allow a compromised session to redirect funds silently.
+- Seller must see which requirements block activation or payout, who must act and how to submit a secure correction/appeal.
+
+### 61.9 Seller finance dashboard and statement
+- Seller finance overview shows gross sales, eligible order amount, commission/platform fees, seller-funded discounts, shipping/tax allocation where applicable, refunds, chargebacks, reserves/holds, adjustments, net seller payable, paid-out amount and pending payout—each with definitions and currency.
+- Clearly separate customer-paid/captured amount, platform/provider settlement, seller payable/available balance and completed seller payout. Never present provider capture as seller earnings available.
+- Include date range, currency, shop/market filters, data freshness and drill-down to authorized order/transaction/statement records.
+- Seller statement is period-based, downloadable and reproducible; it includes opening/closing balances, line-item credits/debits, fees, refund/chargeback/reserve adjustments, payout IDs and reconciliation status.
+- Statements use immutable period snapshots or versioned recalculation history; corrections appear as traceable adjustments in a later/current statement, not silent edits to issued statements.
+- Provide invoice/fee/tax documents relevant to seller's account and applicable legal model, without implying Manticore's tax treatment before finance/legal validation.
+- Support multi-shop sellers with shop-level and seller-entity consolidated views only where account ownership and ledger allocation are defined; prevent mixing unrelated legal entities or currencies.
+
+### 61.10 Seller payout requests, schedules and status
+- Support configured payout models: scheduled automatic payout, minimum-threshold payout, eligible seller-requested payout or other approved schedule. The available model must be explicit per market/provider/seller contract.
+- Show payout eligibility rules, minimum amount, frequency, cutoff/timezone, processing days, fees, reserves, holds and required documents before seller relies on a payout date.
+- Payout lifecycle includes eligible, requested, queued, under review, approved, processing/submitted, paid/confirmed, failed, returned, cancelled or held as supported.
+- Each payout has stable payout ID, seller/legal entity, amount/currency, destination masked, included ledger items, provider reference, timestamps, status history and failure reason/next action.
+- Enforce atomic balance reservation so concurrent payout requests cannot spend the same available funds. A payout request cannot exceed eligible available balance after holds/reserves/fees.
+- Failed/returned payout restores or reclassifies balance through controlled ledger events; never manually increment seller balance.
+- Do not mark payout paid based solely on a submitted request or provider acceptance if settlement/confirmation is still pending.
+- Support payout cancellation only before the provider/state allows it; after submission, use return/reconciliation workflow.
+- Payout schedule changes, destination changes, large payouts and manual release require policy-based risk checks and approvals.
+
+### 61.11 Seller payout holds, reserves and financial restrictions
+- Seller can view the existence, amount, currency, reason category, start date, review date/condition and appeal path for holds/reserves, subject to lawful risk-information limits.
+- Hold reasons may include incomplete verification, chargeback/dispute exposure, returns/refunds, suspected account compromise, legal/regulatory requirement, payout failure or reconciliation exception.
+- Distinguish rolling reserve, fixed reserve, temporary transaction hold, payout pause, account restriction and permanent forfeiture; never use ambiguous “balance unavailable” without explanation.
+- Define hold creation/release authority, evidence, review cadence, expiration/review triggers, maker-checker and audit.
+- Seller-facing notices must be accurate and proportionate; sensitive fraud/risk signals may be withheld where legally/operationally necessary, but provide an appropriate review or appeal route.
+- Admin changes to holds cannot alter underlying sale/refund history; release posts a ledger event and updates eligible balance after validation.
+
+### 61.12 Seller order-level payment and refund operations
+- Seller order detail shows customer payment status needed for fulfillment, payment method category, authorized amount/currency, relevant refund/return status and seller financial allocation; hide sensitive customer payment credentials and unnecessary provider details.
+- Sellers cannot mark customer payment as paid, edit provider references, change captured/refunded amount, manipulate ledger entries or mark their own payout as complete.
+- Seller may request cancellation/refund/return actions only within configured marketplace policy; the platform/payment service validates and performs the financial action.
+- For seller-initiated partial refund, show eligible order lines, quantities, refund components and impact on seller payable/commission/tax; prevent duplicate/concurrent requests.
+- Seller is notified of payment disputes/chargebacks affecting their order and given permitted evidence submission, response deadlines, status and outcome.
+- Seller evidence is limited to their own order lines and necessary customer information. Admin/provider final outcome and financial posting remain authoritative.
+- Show fulfillment/payment mismatch cases (e.g. shipment allowed only after valid payment/COD policy) and clear resolution path.
+
+### 61.13 Seller financial support and dispute resolution
+- Provide seller finance support center with case types: payout delayed/failed/returned, statement mismatch, commission/fee query, reserve/hold review, refund allocation dispute, chargeback/dispute, tax document issue and beneficiary verification.
+- Each case has unique ID, linked payout/order/statement/ledger item, category, attachments, messages, assigned team, status, expected update policy and resolution.
+- Allow seller to submit evidence securely, view platform responses, add clarifying information and appeal a decision within policy.
+- Internal notes and risk data remain hidden; seller-facing responses are reviewed and appropriately redacted.
+- Provide searchable finance help/FAQ and contextual guidance based on actual status; do not give ungrounded bank-processing guarantees.
+- Cases must not permit sellers to alter payment data or bypass payout holds, verification or financial approval.
+
+### 61.14 Seller finance notifications and account protection
+- Notify seller of payout created/processing/paid/failed/returned, payout destination changed, verification required/approved/rejected/expired, hold/reserve applied/reviewed/released, statement available, refund/chargeback impact and finance case updates.
+- Notifications include minimal data, event time, safe reference and authenticated portal link; never include full bank details or secrets.
+- Important payout destination changes and suspicious activity trigger security notifications and appropriate account/session protection.
+- Notification delivery status is separate from financial status; failed email/SMS must not reverse or falsely change payout.
+- Seller controls noncritical notification preferences; mandatory security/legal/financial notices follow applicable policy.
+
+### 61.15 Customer/seller payment permissions and tenant isolation
+- Customer may access only their own payment intents, attempts, orders, refunds, receipts, saved methods and support cases.
+- Seller may access only seller-owned shops, order lines, statements, payouts, financial cases and permitted payment-related customer data.
+- Seller staff permissions are granular: finance viewer, order/payment viewer, refund requester, payout profile manager and statement/export access; sensitive actions may require owner/admin approval.
+- Admin access follows payment role matrix from Section 60; seller portal must not expose admin provider settings, routing rules, platform-wide risk data or other sellers' financial records.
+- Enforce authorization at API/service/data layer, not only UI navigation. Test IDOR/BOLA, guessed IDs, cross-shop staff access, multi-tenant queries, export/download URLs and revoked-session behavior.
+- Audit sensitive seller/customer financial actions, payout destination changes, document access, exports and support evidence handling.
+
+### 61.16 Financial accuracy, multi-currency and international seller experience
+- Show amounts in transaction/statement currency; optionally display converted estimates only with explicit display currency, FX source/rate/time and “indicative” label.
+- Never aggregate unlike currencies into one unqualified total. Provide per-currency totals or a clearly documented conversion basis.
+- Seller settlement currency, payout currency, provider processing currency and customer charge currency may differ; show each distinctly and disclose applicable conversion/fees.
+- Support locale-aware number/date formats, timezone and localized payment/refund/payout status, with consistent canonical amounts and machine-readable values.
+- Market-specific payment methods, payout instruments, seller verification, tax documents, minimums, fees and timing require approved market configuration; do not assume one country’s rules apply globally.
+- Seller statements and customer receipts preserve original historical currency/rate/amount even if market settings or FX rates later change.
+
+### 61.17 Customer and seller payment acceptance tests
+- Customer: successful, failed, pending, delayed success, browser-close/return, safe retry, duplicate submit, duplicate charge, amount mismatch, cancelled order with late payment, receipt/invoice, partial/full refund and refund delay.
+- Customer: saved token add/remove/default, consent withdrawal, expired method, account compromise, payment support case, privacy/accessibility/localization and unauthorized transaction access.
+- Seller: onboarding incomplete/rejected/approved/reverification, payout profile change/hold, scheduled/requested payout, concurrent payout request, failed/returned payout, reserve/hold/release and statement reconciliation.
+- Seller: multi-shop scoping, seller staff permissions, seller-initiated refund request, dispute evidence, finance case, export access and cross-tenant isolation.
+- End-to-end: order payment ↔ provider transaction ↔ platform ledger ↔ seller payable ↔ payout ↔ provider/bank reconciliation; verify every step and exception without duplicate financial posting.
+- Production acceptance requires customer support playbooks, seller finance support, accurate status language, tested notification delivery, finance reconciliation and market/provider approval.
+- This section is requirements only. It does not assert that customer checkout, saved methods, seller finance dashboard, payouts or payment support are currently implemented.
+
