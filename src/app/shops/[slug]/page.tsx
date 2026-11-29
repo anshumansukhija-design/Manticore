@@ -38,9 +38,9 @@ export default async function ShopProfilePage({
 
   return (
     <main className="section container">
-      <nav className="mb-6 text-sm text-[#6c756b]" aria-label="Breadcrumb">
-        <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
-        <Link href="/shops">Shops</Link> <span aria-hidden="true">/</span>{" "}
+      <nav className="mb-6 flex flex-wrap items-center gap-1 text-sm text-[#6c756b]" aria-label="Breadcrumb">
+        <Link className="inline-flex min-h-11 items-center" href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
+        <Link className="inline-flex min-h-11 items-center" href="/shops">Shops</Link> <span aria-hidden="true">/</span>{" "}
         <span aria-current="page" className="font-medium text-[#26342a]">{profile.shop.name}</span>
       </nav>
 
@@ -73,7 +73,7 @@ export default async function ShopProfilePage({
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => {
               const query = new URLSearchParams({ shop: profile.shop.slug, category: category.slug });
-              return <Link className="rounded-full border border-[#dfe6da] bg-[#f5f8f2] px-3 py-2 text-sm text-[#315b45] hover:bg-[#e9f0e4]" href={"/products?" + query.toString()} key={category.slug}>{category.name}</Link>;
+              return <Link className="inline-flex min-h-11 items-center rounded-full border border-[#dfe6da] bg-[#f5f8f2] px-3 text-sm text-[#315b45] hover:bg-[#e9f0e4]" href={"/products?" + query.toString()} key={category.slug}>{category.name}</Link>;
             })}
           </div>
         ) : (
@@ -87,7 +87,7 @@ export default async function ShopProfilePage({
           <div className="flex flex-wrap gap-2">
             {profile.brands.map((brand) => {
               const query = new URLSearchParams({ shop: profile.shop.slug, brand: brand.slug });
-              return <Link className="rounded-full border border-[#e5e3da] px-3 py-2 text-sm text-[#4e594d] hover:border-[#315b45]" href={"/products?" + query.toString()} key={brand.slug}>{brand.name}</Link>;
+              return <Link className="inline-flex min-h-11 items-center rounded-full border border-[#e5e3da] px-3 text-sm text-[#4e594d] hover:border-[#315b45]" href={"/products?" + query.toString()} key={brand.slug}>{brand.name}</Link>;
             })}
           </div>
         ) : (
@@ -101,7 +101,7 @@ export default async function ShopProfilePage({
             <span className="section-kicker">SHOP CATALOGUE</span>
             <h2 id="shop-profile-catalogue" className="mt-1 font-serif text-2xl font-normal text-[#20251f]">Published demo listings</h2>
           </div>
-          <Link className="text-sm font-semibold text-[#315b45] underline underline-offset-4" href={"/products?shop=" + encodeURIComponent(profile.shop.slug)}>View all products</Link>
+          <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-[#315b45] underline underline-offset-4" href={"/products?shop=" + encodeURIComponent(profile.shop.slug)}>View all products</Link>
         </div>
 
         <p className="mb-4 text-sm text-[#6c756b]" role="status" aria-live="polite">
@@ -112,7 +112,7 @@ export default async function ShopProfilePage({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {listings.map((listing) => (
               <article className="min-w-0 rounded-lg border border-[#e5e8e1] bg-white p-4" key={listing.id}>
-                <Link className="font-semibold leading-5 text-[#26342a] underline-offset-4 hover:underline" href={"/products/" + listing.slug}>{listing.name}</Link>
+                <Link className="inline-flex min-h-11 w-full items-center font-semibold leading-5 text-[#26342a] underline-offset-4 hover:underline" href={"/products/" + listing.slug}>{listing.name}</Link>
                 <p className="mt-2 text-sm text-[#6c756b]">{listing.category}</p>
                 <p className="mt-1 text-xs text-[#6c756b]">{listing.brand}</p>
                 <p className="mt-3 text-xs font-medium text-[#315b45]">Demo listing · View details →</p>
@@ -128,9 +128,9 @@ export default async function ShopProfilePage({
 
         {pageCount > 1 && (
           <nav className="mt-8 flex items-center justify-between gap-4 text-sm" aria-label="Shop catalogue pages">
-            {page > 1 ? <Link href={pageHref(profile.shop.slug, page - 1)}>← Previous</Link> : <span />}
+            {page > 1 ? <Link className="inline-flex min-h-11 items-center" href={pageHref(profile.shop.slug, page - 1)}>← Previous</Link> : <span />}
             <span className="text-[#6c756b]">Page {page} / {pageCount}</span>
-            {page < pageCount ? <Link href={pageHref(profile.shop.slug, page + 1)}>Next →</Link> : <span />}
+            {page < pageCount ? <Link className="inline-flex min-h-11 items-center" href={pageHref(profile.shop.slug, page + 1)}>Next →</Link> : <span />}
           </nav>
         )}
       </section>
