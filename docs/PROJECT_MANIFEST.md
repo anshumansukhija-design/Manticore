@@ -181,3 +181,8 @@ The owner supplement is required reading before planning any future Manticore im
 ## Operational addendum 41 registered — 2026-11-29
 
 `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Section 41 is a required specification before implementation of stateful commerce, inventory reservation, payments/webhooks, finance/settlement, ads billing, AI search, media, localization, privacy or production CI. No application paths are authorized by this documentation update. Proposed defaults (including reservation TTL and performance targets) require explicit owner/provider/market approval before production; manifest remains the exact-path gate.
+
+
+## Lifecycle actor matrix registered — 2026-11-29
+
+Section 42 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` defines baseline order, cancellation, fulfillment, delivery, return/refund and payout transitions with permitted actors and invariant checks. It is a target contract; no app implementation is authorized by this documentation update.
