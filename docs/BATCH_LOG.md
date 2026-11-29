@@ -112,3 +112,10 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Self-review: checked current PR metadata (merged), changed-file list and category/header patches; compared documentation against actual merged scope; corrected stale claims instead of marking unfinished menus or visuals complete.
 - Verification: GitHub repository files and PR metadata were read. No local lint/typecheck/build or browser test was run for this documentation update. Check-run query for the merge commit returned zero check runs; this is not evidence of a passing CI run.
 - Next: inspect current main source and manifest, then propose an exact-path UI/menu batch before code changes.
+
+## UX-3 current-main reconciliation correction — 2026-11-29
+- Self-review rechecked the actual recursive tree of current main after documentation updates. GitHub reports PR #1 merged at `d1121d64af6320b81c964d2221360bf3186728ff`, and that merge commit contains `src/app/categories/page.tsx`, the header link change and category CSS.
+- Current main is at `8c181e341666541e914bdedda119c0d1546ca08c`, whose tree does not contain the category page. The current header still points Categories to `/#categories`, and the current stylesheet does not include category-browser CSS. The PR merge is therefore not reflected in current main's tree.
+- Corrected manifest and master state to avoid falsely claiming that `/categories` is available on main. Do not tell the owner to pull current main expecting this feature until the mismatch is reconciled.
+- Check-run query for the PR merge commit returned zero runs; this is not a passing CI result. Visual/browser review remains unverified.
+- This is a repository consistency correction; no code was changed in this update.
