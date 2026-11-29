@@ -535,3 +535,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - The drawer's Market / delivery location item is visible as a disabled Coming soon entry even before market configuration is enabled; no market selector action is fabricated. Offers remains conditionally hidden unless active.
 - Added tests asserting the exact five mobile bottom destinations (Home, Categories, Search, Cart, Account), with Cart and Account nonfunctional/disabled; drawer shows planned Account, Orders and Market items; Offers stays hidden when no active-offers condition is supplied.
 - CI for the corrected typed menu implementation and these acceptance tests pending.
+
+
+
+## DYNAMIC-STOREFRONT-REQ-1 — 30 owner-requested capabilities registered (2026-11-30)
+- Added canonical Section 71 to docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md and cross-referenced product specification, dependency map, manifest and traceability.
+- All 30 features are accepted into target requirements: header/navigation (1–6), promotional/hero/category (7–11), personalized sections (12–17), merchandising/inventory (18–23), engagement (24–26), and social/content (27–30).
+- Required foundation: secure Admin Control Center with server RBAC, persistent versioned storefront configuration, draft/preview/validate/publish/schedule/rollback, independent section controls, audited server-enforced feature flags, consent/privacy, authoritative catalogue/order/inventory/pricing/event sources and safe fallbacks.
+- Categories and Browse by brands remain independently configurable, preserving the category/product catalogue and category → brand → brand products journey.
+- Status: requirements recorded only. No application code, provider, dependency or live activation was added/approved. All 30 remain unimplemented unless separately evidenced. Section 47.9, exact-path manifest and 1–3 code-file batch rule remain active.
