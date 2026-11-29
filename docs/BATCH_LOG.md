@@ -825,3 +825,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Approved exact application paths: `src/components/site-footer.tsx`, `src/app/globals.css`; reuses `src/components/navigation-menu.tsx` and the existing footer surface registry.
 - Footer now presents separate Shop, Sell, Support and Legal columns. Implemented discovery links remain clickable; unfinished seller/support/legal destinations appear as disabled `Coming soon` entries. Offers remains conditionally hidden unless active. The previous placeholder prose columns were replaced with the registered menu lists; no empty destination pages were created.
 - Footer responsive layout updated for five columns including the brand block; tablet/mobile wrap to three/two columns. CI pending.
+
+
+## NAV-DISPLAY-4 — mobile menu acceptance and market entry (owner continuation 2026-11-30)
+- Approved exact paths: `src/lib/navigation/registry.ts`, `src/lib/navigation/registry.test.ts`.
+- The drawer's Market / delivery location item is visible as a disabled Coming soon entry even before market configuration is enabled; no market selector action is fabricated. Offers remains conditionally hidden unless active.
+- Added tests asserting the exact five mobile bottom destinations (Home, Categories, Search, Cart, Account), with Cart and Account nonfunctional/disabled; drawer shows planned Account, Orders and Market items; Offers stays hidden when no active-offers condition is supplied.
+- CI for the corrected typed menu implementation and these acceptance tests pending.
