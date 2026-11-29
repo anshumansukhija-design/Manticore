@@ -216,3 +216,11 @@ The earlier one-file proposal was superseded when the owner authorized the three
 - Added release blocking conditions for missing requirement evidence and market/legal/provider approval; reinforced that menu visibility is not authorization and that ledger entries do not authorize schema/code/provider changes.
 - Final review: requirements are fully represented in the source checklist and centrally traceable. Implementation status remains honest: target Admin/Seller/Customer/International and production foundations are not implemented; demo catalogue/shop/homepage remains synthetic. Documentation-only changes; no app tests/build were run or claimed.
 - New traceability ledger: `docs/REQUIREMENTS_TRACEABILITY.md`. Exact path is registered in the manifest. The ledger enumerates 31 Admin modules, seller/customer/international/foundation requirements and the 16 mandatory QA/security gates, with prerequisites and evidence expectations.
+
+
+## Live application source audit — 2026-11-29
+
+- Re-fetched current-main sample catalogue, homepage, product list/detail, shops, header, stylesheet and package metadata after the documentation sync.
+- Confirmed the current storefront remains synthetic and has no DB-backed catalogue or real checkout/payment flow.
+- Reconfirmed the known UX-3 mismatch: category page absent from main; header Categories still links to the homepage anchor; category-browser styles absent. Recorded this in the traceability ledger and master state. No category code was changed in this requirements/documentation batch.
+- Next code batch should reconcile/restore the previously approved category-browser work, with exact paths and CI/browser verification, before new production foundations.
