@@ -594,3 +594,7 @@ NAV-2 category-chip self-review correction: root category chips initially linked
 ### Final code review correction
 - CI run 46299206198 caught an unterminated JSX attribute in the product-detail price paragraph after the shop location block was inserted. Fixed the missing quote in commit 94eb12dc22a77d80d36197d9b0d618217acc070a.
 - The service and model test suite passed CI run 46299108554 after correcting the shop slug pattern. The corrected full code-head run 46299358107 is still in progress; no final lint/typecheck/build claim is made until it completes.
+
+
+### SHOP-DISCOVERY-5 final verification
+GitHub Actions run 46299358107 passed on code commit 94eb12dc22a77d80d36197d9b0d618217acc070a. Confirmed green steps: install, lint, server model tests (including shop-profile tests), MongoDB integration, typecheck and production build. Manifest code paths are marked CI-verified. This is not a browser or accessibility sign-off; owner-side visual/responsive, keyboard and screen-reader review remains outstanding.
