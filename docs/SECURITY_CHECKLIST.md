@@ -107,3 +107,19 @@ See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 2, 10–17.
 - [ ] No raw card PAN/CVV or bank credentials stored; use provider tokens/hosted payment collection.
 - [ ] Legal, tax, accounting, licensing and provider approval completed for each market before enabling wallet funding, transfers or withdrawal.
 
+
+## Section 44 platform security gates
+
+- [ ] Seller tenant isolation tested across listings, SKU/inventory, orders, shop profile, staff, reports and payouts; cross-seller ID substitution denied.
+- [ ] Customer privacy isolation tested across profile, address, cart, wishlist, orders, reviews and privacy/export requests.
+- [ ] Admin RBAC, market/object scope, step-up/dual approval for sensitive finance/security actions and immutable audit are enforced server-side.
+- [ ] KYC/document access is least-privilege, encrypted, retention-controlled and masked in support tools.
+- [ ] Bulk import/actions validate every row, enforce ownership/permissions, are idempotent and safely report partial failures.
+- [ ] Sandbox/live payment credentials, endpoints, webhook secrets and provider states are separated; no secret is returned to clients.
+- [ ] Integration OAuth scopes are least-privilege; revoke/rotate and webhook verification are supported.
+- [ ] Market activation blocks incomplete tax/legal/payment/shipping/privacy/translation/security readiness.
+- [ ] Tax/FX/commission/payout rules are versioned and historical snapshots cannot be silently rewritten.
+- [ ] Admin theme/content/media/SEO inputs are sanitized and cannot inject executable script or unsafe redirects.
+- [ ] Logs, analytics, exports and support tools redact secrets and minimize personal data.
+- [ ] Backups, restore, retention/deletion, incident response and security monitoring have tested operational controls.
+
