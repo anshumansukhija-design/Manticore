@@ -1,33 +1,220 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { featuredProducts } from "@/lib/sample-products";
+import {
+  demoBrands,
+  demoCategories,
+  demoListingStats,
+  demoShops,
+  filterDemoListings,
+  type DemoListingFilters,
+} from "@/lib/sample-products";
 
-export default function ProductsPage() {
+type SearchParams = Record<string, string | string[] | undefined>;
+
+function valueOf(params: SearchParams, key: string): string {
+  const value = params[key];
+  return typeof value === "string" ? value : Array.isArray(value) ? value[0] ?? "" : "";
+}
+
+function boundedPrice(value: string): number | undefined {
+  if (!value.trim()) return undefined;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed < 0) return undefined;
+  return Math.min(Math.floor(parsed), 10_000_000);
+}
+
+const sortOptions = ["featured", "price-low", "price-high", "name", "newest"] as const;
+const stockOptions = ["in-stock", "out-of-stock", "low-stock"] as const;
+const conditionOptions = ["new", "refurbished"] as const;
+
+function buildPageHref(filters: DemoListingFilters, page: number): string {
+  const params = new URLSearchParams();
+  if (filters.q) params.set("q", filters.q);
+  if (filters.category) params.set("category", filters.category);
+  if (filters.shop) params.set("shop", filters.shop);
+  if (filters.brand) params.set("brand", filters.brand);
+  if (filters.stock) params.set("stock", filters.stock);
+  if (filters.condition) params.set("condition", filters.condition);
+  if (typeof filters.minPrice === "number") params.set("minPrice", String(filters.minPrice));
+  if (typeof filters.maxPrice === "number") params.set("maxPrice", String(filters.maxPrice));
+  if (filters.sort && filters.sort !== "featured") params.set("sort", filters.sort);
+  if (page > 1) params.set("page", String(page));
+  const query = params.toString();
+  return query ? "/products?" + query : "/products";
+}
+
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<SearchParams>;
+}) {
+  const params = (await searchParams) ?? {};
+  const rawCategory = valueOf(params, "category");
+  const rawShop = valueOf(params, "shop");
+  const rawBrand = valueOf(params, "brand");
+  const rawStock = valueOf(params, "stock");
+  const rawCondition = valueOf(params, "condition");
+  const rawSort = valueOf(params, "sort");
+
+  const category = demoCategories.some((item) => item.slug === rawCategory) ? rawCategory : undefined;
+  const shop = demoShops.some((item) => item.slug === rawShop) ? rawShop : undefined;
+  const brand = demoBrands.some((item) => item.slug === rawBrand) ? rawBrand : undefined;
+  const stock = stockOptions.includes(rawStock as (typeof stockOptions)[number])
+    ? rawStock as DemoListingFilters["stock"]
+    : undefined;
+  const condition = conditionOptions.includes(rawCondition as (typeof conditionOptions)[number])
+    ? rawCondition as DemoListingFilters["condition"]
+    : undefined;
+  const sort = sortOptions.includes(rawSort as (typeof sortOptions)[number])
+    ? rawSort as DemoListingFilters["sort"]
+    : "featured";
+
+  const filters: DemoListingFilters = {
+    q: valueOf(params, "q").trim().slice(0, 100) || undefined,
+    category,
+    shop,
+    brand,
+    stock,
+    condition,
+    minPrice: boundedPrice(valueOf(params, "minPrice")),
+    maxPrice: boundedPrice(valueOf(params, "maxPrice")),
+    sort,
+  };
+
+  const results = filterDemoListings(filters);
+  const pageSize = 24;
+  const pageCount = Math.max(1, Math.ceil(results.length / pageSize));
+  const requestedPage = Number.parseInt(valueOf(params, "page"), 10);
+  const page = Number.isFinite(requestedPage) && requestedPage > 0
+    ? Math.min(requestedPage, pageCount)
+    : 1;
+  const pageResults = results.slice((page - 1) * pageSize, page * pageSize);
+  const firstResult = results.length === 0 ? 0 : (page - 1) * pageSize + 1;
+  const lastResult = Math.min(page * pageSize, results.length);
+  const pageNumbers = Array.from({ length: pageCount }, (_, index) => index + 1)
+    .filter((number) => number === 1 || number === pageCount || Math.abs(number - page) <= 1);
+
   return (
     <main className="section container">
       <nav aria-label="Breadcrumb" className="section-description">
-        <Link href="/">Home</Link> <span aria-hidden="true">/</span> Products
+        <Link href="/">Home</Link> <span aria-hidden="true">/</span> Catalogue
       </nav>
 
-      <div className="section-heading">
+      <header className="section-heading mt-5">
         <div>
-          <span className="section-kicker">EXPLORE MANTICORE</span>
-          <h1>Products</h1>
-          <p className="section-description">
-            Browse the sample catalogue. These listings are demonstration content only;
-            product names, shops and prices are not live marketplace offers.
+          <span className="section-kicker">FUNCTIONAL DEMO CATALOGUE</span>
+          <h1 className="mt-2 font-serif text-4xl font-normal tracking-tight sm:text-5xl">Test the marketplace catalogue</h1>
+          <p className="section-description max-w-3xl">
+            This is a synthetic test environment, not a live store. It contains {demoListingStats.published.toLocaleString("en-IN")} published demo listings across {demoListingStats.categories} categories, {demoListingStats.shops} fictional shops and {demoListingStats.brands} fictional brands.
           </p>
         </div>
+      </header>
+
+      <aside className="mb-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note" aria-label="Synthetic catalogue notice">
+        <strong>Test data only.</strong> Every product, seller, shop, brand, price, SKU and stock value here is generated. Nothing is for sale, and no real ratings or reviews are supplied. The fixture also contains {demoListingStats.draft} draft and {demoListingStats.suspended} suspended listings; these are deliberately excluded from this public catalogue.
+      </aside>
+
+      <form action="/products" method="get" className="mb-8 grid grid-cols-1 gap-4 rounded-xl border border-gray-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Filter synthetic catalogue">
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Search listings
+          <input name="q" type="search" maxLength={100} defaultValue={filters.q} placeholder="Name, SKU, category, shop..." className="min-w-0 rounded-md border border-gray-300 px-3 py-2 font-normal" />
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Category
+          <select name="category" defaultValue={filters.category ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+            <option value="">All categories</option>
+            {demoCategories.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Shop
+          <select name="shop" defaultValue={filters.shop ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+            <option value="">All demo shops</option>
+            {demoShops.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Brand
+          <select name="brand" defaultValue={filters.brand ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+            <option value="">All demo brands</option>
+            {demoBrands.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Availability
+          <select name="stock" defaultValue={filters.stock ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+            <option value="">Any stock status</option>
+            <option value="in-stock">In stock</option>
+            <option value="out-of-stock">Out of stock</option>
+            <option value="low-stock">Low stock (1–5)</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Condition
+          <select name="condition" defaultValue={filters.condition ?? ""} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+            <option value="">Any condition</option>
+            <option value="new">New</option>
+            <option value="refurbished">Refurbished (demo)</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Minimum price (₹)
+          <input name="minPrice" type="number" min="0" max="10000000" step="1" defaultValue={filters.minPrice} className="rounded-md border border-gray-300 px-3 py-2 font-normal" />
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          Maximum price (₹)
+          <input name="maxPrice" type="number" min="0" max="10000000" step="1" defaultValue={filters.maxPrice} className="rounded-md border border-gray-300 px-3 py-2 font-normal" />
+        </label>
+        <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
+          Sort results
+          <select name="sort" defaultValue={filters.sort ?? "featured"} className="rounded-md border border-gray-300 px-3 py-2 font-normal">
+            <option value="featured">Default demo order</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+            <option value="newest">Newest demo records</option>
+          </select>
+        </label>
+        <div className="flex flex-wrap items-end gap-3 sm:col-span-2 lg:col-span-2">
+          <button type="submit" className="button bg-[#315b45] text-white">Apply filters</button>
+          <Link href="/products" className="text-sm font-medium underline underline-offset-4">Clear filters</Link>
+        </div>
+      </form>
+
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600" aria-live="polite">
+        <p>Showing {firstResult.toLocaleString("en-IN")}–{lastResult.toLocaleString("en-IN")} of {results.length.toLocaleString("en-IN")} published demo listings</p>
+        <p>Page {page} of {pageCount} · {pageSize} per page</p>
       </div>
 
-      {featuredProducts.length > 0 ? (
+      {pageResults.length > 0 ? (
         <div className="product-grid">
-          {featuredProducts.map((product) => (
-            <ProductCard product={product} key={product.id} />
-          ))}
+          {pageResults.map((product) => <ProductCard product={product} key={product.id} />)}
         </div>
       ) : (
-        <p role="status">There are no demo products to display yet.</p>
+        <div className="rounded-lg border border-dashed border-gray-300 p-10 text-center" role="status">
+          <h2 className="font-serif text-2xl">No demo listings match those filters</h2>
+          <p className="mt-3 text-sm text-gray-600">Try a broader search, a different price range, or clear the filters.</p>
+          <Link href="/products" className="mt-5 inline-flex underline underline-offset-4">Show all demo listings</Link>
+        </div>
+      )}
+
+      {pageCount > 1 && (
+        <nav className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Catalogue pagination">
+          {page > 1 && <Link className="rounded-md border px-3 py-2 text-sm" href={buildPageHref(filters, page - 1)}>Previous</Link>}
+          {pageNumbers.map((number, index) => (
+            <span key={number} className="contents">
+              {index > 0 && pageNumbers[index - 1] !== number - 1 && <span aria-hidden="true" className="px-1 text-gray-500">…</span>}
+              <Link
+                className={number === page ? "rounded-md border border-[#315b45] bg-[#315b45] px-3 py-2 text-sm text-white" : "rounded-md border px-3 py-2 text-sm"}
+                href={buildPageHref(filters, number)}
+                aria-current={number === page ? "page" : undefined}
+              >
+                {number}
+              </Link>
+            </span>
+          ))}
+          {page < pageCount && <Link className="rounded-md border px-3 py-2 text-sm" href={buildPageHref(filters, page + 1)}>Next</Link>}
+        </nav>
       )}
     </main>
   );
