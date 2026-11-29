@@ -410,3 +410,19 @@ No category API, DB repository, migration, admin taxonomy UI, category attribute
 
 
 DB-3B verification evidence: CI run `46291581808` passed install, lint, category model/tree tests, type-check and production build for final code commit `cb28ec07c7ba25a8900e078145415935783dae30`. This validates the pure tree utility only; it does not establish database/API or storefront integration.
+
+
+## DB-3C — bounded read-only public category tree service (2026-11-29)
+
+This batch authorizes a server-only read service over the existing Category model. It reads a bounded category snapshot, validates the parent graph with the DB-3B utility, and returns only active categories whose entire ancestor chain is active. It does not write records, seed data, expose an API/route, change the synthetic storefront, or implement category administration/attributes/market eligibility.
+
+| Exact path | Purpose | Dependencies | Acceptance | Status |
+|---|---|---|---|---|
+| `src/lib/server/services/category-service.ts` | Query a bounded category snapshot and build the active public tree | Existing Category model, DB-3B tree utility and DB connection foundation | Server-only; explicit positive node budget; fetch at most budget + 1; reject overflow/invalid graph; inactive nodes and their descendants are omitted; deterministic tree | approved |
+| `src/lib/server/services/category-service.test.ts` | Isolated service/query tests using a stubbed Mongoose query chain | Node test runner and existing test infrastructure | Verify query fields/limit, active ancestor visibility, deterministic output and node-budget rejection without requiring .env/MongoDB | approved |
+| `package.json` | Include category-service tests in `npm run test:models` | Existing `test:models` CI step | CI executes the service tests; no new dependency | approved |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Record CAT-01 service scope as partial and state integration limits | CAT-01/CAT-02 registry | No CAT requirement marked complete; no DB persistence/route claim without integration evidence | approved |
+| `docs/MASTER_STATE.md` | Record DB-3C scope and next integration dependency | Current main and actual CI evidence | Synthetic category page remains unchanged; limitations explicit | approved |
+| `docs/BATCH_LOG.md` | Record exact implementation, self-review and observed checks | Actual code/test/CI evidence | No unobserved test result claimed | approved |
+
+Batch limit: two new service/test files plus one package-script update. No workflow, route, schema, migration, seed, admin or storefront file is authorized. The isolated test stubs the query chain and is not proof of live MongoDB persistence; a separate DB integration/CI batch is required before route integration.
