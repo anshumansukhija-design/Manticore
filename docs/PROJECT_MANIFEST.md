@@ -233,11 +233,11 @@ The owner requested a repository-wide reassessment against the detailed Admin/Se
 ### Approved focused batch B — remove dead footer destinations and make CI reproducible
 | Exact path | Purpose | Dependencies | Status |
 |---|---|---|---|
-| `src/components/site-footer.tsx` | Remove links to nonexistent seller/help/contact/shipping/privacy/terms routes; retain only real demo discovery routes and truthful status text | actual current route tree | approved; implemented on current focus branch, CI pending |
+| `src/components/site-footer.tsx` | Remove links to nonexistent seller/help/contact/shipping/privacy/terms routes; retain only real demo discovery routes and truthful status text | actual current route tree | approved; implemented on current focus branch; CI verified in run 46261312912 |
 | `.github/workflows/ci.yml` | Use `npm ci` and npm cache with the committed lockfile; remove stale “lockfile missing” comment | committed `package-lock.json` | approved; implemented on current focus branch, CI pending |
 
 Do not add placeholder routes to satisfy footer links. Do not add arbitrary navigation to future seller/admin/customer workflows. Keep AI Search as validated intent over deterministic catalogue search; no OCR/TTS and no invented catalogue facts. After these batches, the next product-development focus is the approved database/server foundation, followed by auth/ownership, taxonomy/catalogue, seller, inventory and deterministic search in the dependency map. The full Admin/Seller/Customer/International requirements remain target scope, not a one-batch build.
 
 
 ## Current focused branch implementation status
-The approved focused batch is now committed on audit-current-focus-2026-11-29: category page/styles/header route (3 files); truthful footer destinations/disclosures (footer + CSS); CI npm ci/cache update. The branch also contains the README, root status, master state and supporting documentation synchronization. CI has not yet been observed for this branch; do not mark verified or merged. Main remains at its observed audit snapshot until PR merge.
+The approved focused batch is now committed on audit-current-focus-2026-11-29: category page/styles/header route (3 files); truthful footer destinations/disclosures (footer + CSS); CI npm ci/cache update. The branch also contains the README, root status, master state and supporting documentation synchronization. CI install/lint/typecheck/build passed in run 46261312912. Browser/visual acceptance remains pending; do not mark the UI visually verified or merged until owner review. Main remains at its observed audit snapshot until PR merge.
