@@ -640,3 +640,16 @@ GitHub Actions run 46299760133 passed on commit 6bad62ecc95d5ab242a044cace2b2172
 
 ### SEARCH-UX-1 final verification
 GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad306aa71d9586d. Install, lint, model tests (including search suggestion service tests), MongoDB integration, typecheck and production build all succeeded. Manifest paths are CI-verified. Browser/responsive, keyboard and screen-reader checks remain owner-side.
+
+
+## CATALOGUE-UX-1 — separate search from filters; mobile nav bottom (2026-11-30)
+
+### Implementation
+- Search listings now has its own GET form and Search button. Current applied filters are carried as hidden fields so search does not discard them.
+- Filter controls are in a separate collapsed "Filter catalogue" disclosure with Apply filters and Clear filters. The query is preserved when applying filters.
+- "Category filter" is explicitly described as narrowing catalogue results; category cards remain for browsing/discovery.
+- Found the mobile quick-nav was nested inside the sticky header with a backdrop-filter, which can create a containing block for fixed descendants. Moved it outside the header as a sibling and explicitly fixed it to viewport bottom; added scroll clearance and safe-area padding.
+### Self-review / verification
+- Reviewed query and filter state preservation and checked that the category dropdown is not duplicated in the search form.
+- Found a type error in the earlier category-tree prop change (CI run 46300893599) and reverted that incomplete menu wiring. All Categories currently uses the implemented /categories route; the recursive mega-menu remains unfinished and is not claimed complete.
+- Catalogue and mobile-nav changes are awaiting full CI and owner-side browser check. No claim that the user's local Codespace has been tested.
