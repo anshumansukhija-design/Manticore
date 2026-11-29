@@ -1,12 +1,14 @@
 # Manticore — Security Checklist
 
-Use this checklist during feature implementation and before pilot launch. Mark items only with evidence.
+Use this checklist during feature implementation and before pilot launch. Mark items only with evidence. Follow docs/SELF_REVIEW_PROTOCOL.md for every batch.
 
 ## Secrets and configuration
-- [ ] Secrets stored only in local environment variables or hosting secrets.
+- [ ] Secrets stored only in local environment variables or hosting/provider secret vaults.
 - [ ] No .env files, API keys, database URLs or credentials committed.
 - [ ] Server-only variables are not exposed through NEXT_PUBLIC_.
 - [ ] Environment configuration is validated at startup.
+- [ ] Provider credentials are encrypted, masked after save, scoped and rotatable.
+- [ ] Logs and admin UI never reveal full secrets or tokens.
 
 ## Authentication and authorization
 - [ ] Authentication provider and session strategy documented.
@@ -14,7 +16,9 @@ Use this checklist during feature implementation and before pilot launch. Mark i
 - [ ] Seller resource access is scoped to authenticated seller.
 - [ ] Customer cannot access another customer's profile/order.
 - [ ] Admin permissions are checked server-side and least-privilege.
+- [ ] Admin configuration actions use action/scope permissions.
 - [ ] Unapproved shops/listings are not public.
+- [ ] High-impact admin operations require confirmation/elevated permissions and audit.
 
 ## Input and API security
 - [ ] All external input validated.
@@ -29,6 +33,7 @@ Use this checklist during feature implementation and before pilot launch. Mark i
 - [ ] Uploads use signed/provider-controlled storage paths.
 - [ ] User cannot overwrite another seller's assets.
 - [ ] No executable uploads are served unsafely.
+- [ ] Fonts/images require safe format, size and licensing review.
 
 ## Marketplace integrity
 - [ ] Prices and totals recalculated server-side.
@@ -36,6 +41,8 @@ Use this checklist during feature implementation and before pilot launch. Mark i
 - [ ] Order item snapshots are immutable.
 - [ ] Payment webhooks have signature verification and idempotency.
 - [ ] Refund/payout permissions and audit records are enforced.
+- [ ] Sponsored placements are disclosed and cannot bypass listing eligibility.
+- [ ] Public shop/product directories enforce approval and market visibility.
 
 ## AI search
 - [ ] AI output validated against strict schema.
@@ -43,6 +50,15 @@ Use this checklist during feature implementation and before pilot launch. Mark i
 - [ ] AI cannot create records or alter prices/stock/orders.
 - [ ] Prompt injection and malformed output tests exist.
 - [ ] Conventional search fallback exists.
+
+## Admin, content and integrations
+- [ ] Homepage/theme/CMS drafts are validated before publishing.
+- [ ] Published configuration is versioned and rollback is tested.
+- [ ] No arbitrary untrusted script or CSS injection is permitted.
+- [ ] OAuth/provider scopes are minimized and revocable.
+- [ ] Webhooks are authenticated, idempotent and replay-resistant.
+- [ ] Integration disconnect/revoke and credential rotation paths exist.
+- [ ] Audit logs record actor, action, target, scope and time without secrets.
 
 ## Operations
 - [ ] Database access least-privilege and TLS.
