@@ -128,3 +128,14 @@ Before pilot/production:
 - [ ] All 17 QA gates have relevant test evidence; no gate inferred from documentation or successful build.
 - [ ] Backup/restore, migration rehearsal, security/accessibility/performance review and incident/recovery ownership accepted.
 - [ ] Phase 2 features remain disabled unless separately approved and market/provider/legal/accounting gates pass.
+
+## Section 69 operational readiness release gates
+
+- [ ] Named service owners/backup owners, environment separation, secrets/access lifecycle and emergency access review accepted.
+- [ ] Owner-approved RPO/RTO; backup integrity and isolated restore rehearsal validated, including media/config consistency and safe external-system reconciliation.
+- [ ] Incident runbooks, escalation/communications, security/privacy response and a tabletop/recovery exercise completed with corrective actions tracked.
+- [ ] Monitoring/correlation/log redaction, alert ownership/actionability, dashboard freshness and owner-approved SLI/SLO thresholds verified.
+- [ ] Release artifact/commit/config/migration record, staged rollout, smoke tests, abort/kill switches and forward-recovery plan approved.
+- [ ] Pilot charter, cohort/scope, support coverage, measurable acceptance/stop criteria, review cadence and go/no-go authority signed.
+- [ ] Critical journey accessibility and performance evidence reviewed; approved exceptions and remediation owners recorded.
+- [ ] OPS-04…OPS-09 and relevant QA evidence are linked to the release. Missing evidence blocks launch; no readiness is inferred from CI or a demo.
