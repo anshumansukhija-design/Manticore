@@ -509,3 +509,14 @@ Re-read the owner roadmap, marketplace operating blueprint (shop/business discov
 | `docs/BATCH_LOG.md` | Record requirement review, self-review, changed paths and actual verification evidence | Only observed checks/results recorded | in-progress |
 
 Batch limit: three application files. No new route, database shop model, migration, API, real seller contact data, shop verification, ratings/reviews, ordering, seller onboarding or production business-directory behavior is included. Future real shop address/contact/policy fields must come from owner-verified public shop records and be filtered by visibility/approval rules.
+
+
+## SHOP-DISCOVERY-3 — readable responsive shop detail cards (2026-11-29)
+
+The first shop-detail batch adds longer address, description and category-focus fields. The existing shared shop-tile styles were designed for a single-line teaser and would make the newly exposed information cramped. This follow-up is a separate one-file styling batch.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/globals.css` | Style enriched shop directory cards and homepage shop snippets with readable type, wrapping, alignment and responsive spacing | Address/description text wraps without truncation; directory card remains a clear clickable row/card; avatar and arrow do not compress; desktop/tablet/mobile grids remain usable; no horizontal overflow; existing theme and focus styles preserved | approved |
+
+Batch limit: one application file. No data, route, backend, dependency or behavior change is included.
