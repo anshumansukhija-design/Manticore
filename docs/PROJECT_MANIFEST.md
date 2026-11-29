@@ -992,3 +992,16 @@ Batch limit: one code file. No new dependency or brand source.
 | `docs/BATCH_LOG.md` | Record search-to-brand behavior | no unsupported category inference | approved |
 
 Batch limit: one code file. Do not infer or assign real brand identities from search terms; brand choices are listing-backed.
+
+
+## BRAND-DISCOVERY-2 visual directory redesign (owner request 2026-11-30)
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/brands/page.tsx` | Redesign Browse Brands to follow the category browser's visual language and category-first flow | Category chips/cards remain visible; selected category shows only associated brands; compact search stays in category; brand card links preserve category and brand; no generic global brand grid | approved |
+| `src/app/globals.css` | Add responsive styling for brand directory category tiles and brand cards | Consistent Manticore surfaces/borders; 3/2/1 responsive grid; clear selected category, visible focus; compact search; no oversized decorative hero/banner | approved |
+| `docs/PROJECT_MANIFEST.md` | Track exact page and stylesheet scope | exact paths authorized | approved |
+| `docs/MASTER_STATE.md` | Record redesign and verification status | truthful status | approved |
+| `docs/BATCH_LOG.md` | Record design rationale and self-review | category-first and demo-data behavior documented | approved |
+
+Batch limit: two code files. No logos or real-world brand artwork are invented; brand marks use initials derived from synthetic fixture names.
