@@ -45,10 +45,12 @@ All paths below exist. The comprehensive product blueprint was added and linked 
 | docs/RELEASE_CHECKLIST.md | pilot/release readiness | existing |
 
 ## Current implemented application
-- src/app/page.tsx — homepage foundation (demo content; next design correction pending).
-- src/app/products/page.tsx — demo catalogue route; not intended to be a redundant top-level destination in final navigation.
-- src/components/site-header.tsx — current header still contains Discover, Products and Shops; this is known to conflict with the accepted navigation direction and some destinations are not implemented.
-- Individual product detail, complete shop directory, category browsing/search, seller/customer/admin, database/API and commerce routes are not implemented.
+- src/app/page.tsx — homepage discovery foundation with all 30 synthetic categories and selected demo products/shops/brands; all content remains synthetic.
+- src/app/products/page.tsx and src/app/products/[slug]/page.tsx — searchable/filterable demo catalogue and published synthetic listing detail.
+- src/app/shops/page.tsx — searchable/paginated directory of all 45 synthetic shops; cards currently lead to filtered catalogue results, not dedicated storefront profiles.
+- src/app/categories/page.tsx — category browser merged through PR #1; sidebar selects from the current synthetic categories and product-type tiles link to filtered catalogue results. Reference-image visual polish and complete navigation/menu redesign remain unfinished.
+- src/components/site-header.tsx — Categories and Shops links route to their directories, but the full customer menu is not yet implemented. Audit every item for dead/duplicate destinations and real workflows.
+- Database-backed catalogue, shop storefront/business profiles, seller/customer/admin workflows, production AI search and commerce are not implemented.
 
 ## Next application batch — proposed, not yet authorized
 | Batch | Exact path | Purpose | Dependencies | Status |
@@ -141,3 +143,16 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 | src/app/page.tsx | Add a visible Browse all shops link from homepage shop discovery | complete; CI pending |
 
 Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for shop directory commit 78333ca813e807f8151b9bdb121cfb19bba5820d. The homepage category expansion commit 6539beb8e7a0457a8dd18a856c032790f46945b8 passed all four checks in run 46252224262.
+
+## UX-3 — Category browser and menu-system planning (merged; visual/menu completion pending)
+| Exact path | Purpose | Status |
+|---|---|---|
+| src/app/categories/page.tsx | Category sidebar and product-type browse grid for current synthetic taxonomy | merged in PR #1; verify CI/browser separately |
+| src/components/site-header.tsx | Categories link to /categories | merged in PR #1; full customer navigation contract remains pending |
+| src/app/globals.css | Category browser responsive styling | merged in PR #1; reference-image visual comparison pending |
+| docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md | Record menu registry, navigation admin, homepage discovery and acceptance requirements | updated; owner-directed |
+| docs/PROJECT_MANIFEST.md | Record merged category code and next menu audit | updated |
+| docs/MASTER_STATE.md | Correct current routes, limitations and next step | updated |
+| docs/BATCH_LOG.md | Record evidence and limitations for merged category browser and blueprint update | updated |
+
+The category browser currently uses symbolic marks rather than the reference product imagery. Do not describe it as visually complete. Next UI work must audit and implement menus as a coherent system against Blueprint sections 3, 4, 9, 24 and 25; every visible item needs a valid destination/action and the full eligible category/shop directories must remain accessible.
