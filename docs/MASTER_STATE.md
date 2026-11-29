@@ -7,7 +7,7 @@ Last updated: 2026-11-29
 - Default branch: main
 - Focused feature merge commit: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5
 - PR #2 from audit-current-focus-2026-11-29 is merged
-- Previous category PR #1 (ux-category-browse) is open, not merged. Its category page/header/CSS were absent from the recursive main tree. Earlier records calling it merged were incorrect; the current manifest and batch log correct that error.
+- PR #1 (ux-category-browse) is closed as superseded; category-browser functionality is present on main through PR #2. No open PRs or issues were found in the current build-start audit.
 - Current main routes: /, /categories, /products, /products/[slug], /shops.
 - Footer removes unavailable seller/help/contact/shipping/privacy/terms links and presents limitations as plain text.
 - package-lock.json exists. CI now uses npm ci on the focused branch.
@@ -16,7 +16,7 @@ Last updated: 2026-11-29
 Section 47 adds international customs/DDP and reverse logistics; regional payment rails/mandates and country address/tax-ID validation; financial close/period locks/reconciliation exceptions; IP/brand/recall; scoped support access and WAF/bot controls; seller multi-location/carrier/tax/staff operations; customer documents/returns/preferences/notifications; conditional fleet/POD/RTO/tracking; Phase 1 vs gated Phase 2; and an Open Decisions Checklist. This is requirements-only; main remains a synthetic non-purchasable demo.
 
 ## Product direction and source authority
-The durable product/operations authority is docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, alongside the detailed docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–47. The implementation/evidence index is docs/REQUIREMENTS_TRACEABILITY.md.
+The durable product/operations authority is docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md, alongside the detailed docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md Sections 1–66. The implementation/evidence index is docs/REQUIREMENTS_TRACEABILITY.md.
 
 Manticore is intended to be a robust, international-ready multi-vendor marketplace. Homepage-led discovery; complete category/catalogue/shop/brand discovery; separate canonical products, variants, seller offers, sellers, shops and brands; secure Admin Control Center; full Seller Portal and customer account/commerce; operational finance; and market activation gates are all part of the target.
 
@@ -42,7 +42,7 @@ Status: PR #2 merged to main. Final-head CI run 46261452354 passed install, lint
 ## Production implementation gaps
 No production DB/schema/migrations, authentication/session/RBAC/tenant isolation, real catalogue/shop/seller records, seller onboarding/portal, customer account, Admin Control Center, production AI search, inventory reservation, cart/checkout/orders/payments, shipping/returns/refunds/settlements/payouts, wallet, ads, integrations, analytics, tax/legal workflows or international market activation exist. The full owner requirements are recorded but not implemented.
 
-## Required development sequence
+## Required development sequence (historical; current build-start checklist below)
 1. Reconcile current branch/manifest/control docs and verify focused UI branch.
 2. Database/server and migration/deployment decision.
 3. Auth/session/RBAC/ownership and tenant isolation.
@@ -115,3 +115,13 @@ Canonical requirements source: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sectio
 ## Current-domain supporting-document synchronization completed — 2026-11-29
 
 The second-pass audit synchronized current Sections 65–66 into QA, security, release, dependency, architecture-decision, API-contract, conceptual data-model and batch-log docs. Latest canonical requirements closure commit: `688362490fd8e1f89f7c7dd4e6a1feb2bbdc5905`; traceability closure commit: `e0df5dba72c27e949edb92d331df2822925b4bc9`. All changes are documentation-only. Production marketplace features remain unimplemented; next step is current-code inspection and a small approved implementation batch.
+
+
+## Build-start snapshot — 2026-11-29 (authoritative current state)
+
+- Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–66. Exact paths/batches: `docs/PROJECT_MANIFEST.md`.
+- Current main head at audit start: `82e025439999e4720bd72c0a6902b57c7834b8bd`; subsequent bootstrap and documentation commits are on main. Current route tree includes `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`.
+- GitHub repository audit found zero open pull requests and zero open issues. Closed unmerged PRs #1/#5/#6 are not pending merge actions; relevant code/spec content was checked against main.
+- Bootstrap: `.nvmrc` Node 24, `.env.example`, `compose.yaml` MongoDB 8.0 local service. CI uses `.nvmrc` and validates Compose. Run `46275994101` passed for commit `7218732d917c9a9d4f1ff4e1dd17bfe303de0d42`.
+- Initial DB/ODM default accepted: MongoDB + Mongoose; Zod accepted for runtime validation. Production managed host/region/cost/backup and external providers remain owner decisions.
+- `docs/BUILD_START_CHECKLIST.md` is the beginner run guide. DB-1 and DB-2 are exact-path-approved next batches in the manifest. No backend service/model/production marketplace capability is implemented yet.
