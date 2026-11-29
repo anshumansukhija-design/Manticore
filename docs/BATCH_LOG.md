@@ -281,3 +281,8 @@ After PR #2 merge, updated root PROJECT_STATUS.md, docs/MASTER_STATE.md, docs/PR
 - Synced manifest, master state, QA, security, release, traceability, roadmap, dependency map, API contracts, data model, architecture decisions, self-review and project status.
 - Verified authoritative ICC material: DDU was removed from Incoterms 2010; DAP/DDP are current Incoterms 2020 rules with different import-clearance/duty responsibilities. Source: ICC history and Incoterms 2020 pages. Legal/market review still required.
 - Documentation only; no app code, schema, provider, credentials or live market/payment capability changed. No app tests are applicable; PR CI status must be checked separately.
+
+
+## Section 48.17 requirements governance sync
+- Added Section 48.17 to the canonical website requirements document: supporting documents must trace to it; implementation requires phase/market, owner, manifest path and decision approval; acceptance evidence and truthful status are mandatory.
+- Synced governance references to manifest, master state, QA and requirements traceability. This remains documentation-only and does not authorize app/schema/provider/live-market changes.
