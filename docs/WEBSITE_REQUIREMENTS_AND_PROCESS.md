@@ -274,11 +274,375 @@ The following docs must remain synchronized: project spec, manifest, master stat
 
 After any change, update only relevant docs with observed facts. Preserve historical log entries. Record blockers, dependencies, risks, migrations/indexes, environment variables and next approved batch. A successful build does not prove browser visual behavior, business readiness or production integration.
 
-## 20. Source inventory and provenance
 
-- `MARKETPLACE_BUILD_ROADMAP_AND_PROMPTS(3).md`: beginner-oriented incremental build guide, recommended stack, target route/module/server trees, stages and copy-paste prompts.
-- `Beginner's Master Build Roadmap - Multi-Vendor AI Marketplace(1).pdf`: complete 18-page technical playbook; includes layer-boundary table (page 3), target tree/routes (pages 4–6), feature/server modules (pages 7–9), staged file batches (pages 10–13), prompts (pages 14–16), and 16 mandatory acceptance gates (pages 17–18).
-- `Pasted text(2).txt`: owner direction for international marketplace, full category taxonomy, complete shop/business discovery, Admin Control Center, homepage builder, theme/fonts, Google/Meta and other integrations, ads, payments, finance, AI search, localization, trust/safety and analytics.
-- `Screenshot_20261129-160206.png`: category browse layout reference described in Section 6 and 18.
+---
 
-The source documents are incorporated as requirements and guidance; they are not evidence that the corresponding features are implemented.
+## 21. Customer journeys and page-level behavior
+
+This is a functional contract, not a claim that these routes or services already exist.
+
+### Discover and browse
+1. Homepage immediately exposes search, categories, products, shops/brands and active campaigns.
+2. All Categories exposes the complete active taxonomy, including nested subcategories.
+3. Selecting a category updates URL, selected state, heading, breadcrumb and results consistently.
+4. Filters/sort preserve valid query state; changing filters resets or validates pagination.
+5. Product detail identifies the actual seller listing/offer, valid options, price, stock and supported delivery data.
+6. Shop/business profiles expose eligible catalogue and profile details.
+7. Search supports product intent, SKU/model where available, brand, shop and business; no-result recovery must not fabricate results.
+
+### Product/listing detail
+Support, when applicable: breadcrumbs; title/brand/model; media gallery and alt text; canonical product information separated from seller offer; shop identity; price/currency/tax/shipping disclosure; variant/SKU selector; stock and quantity rules; category specifications; authorized manuals; delivery coverage from a configured service; market-applicable warranty/returns; wishlist/compare/share/contact/add-to-cart only when implemented; data-grounded related products; report-listing action; and loading/error states.
+
+Never fabricate stars, savings, urgency, “bestseller”, low-stock warnings or delivery promises. Discounts and reference prices must be supported by price history and promotion rules.
+
+### Shop/business profile
+Public profile fields may include name, unique URL, logo/banner, description, industry/category, public business location/service area when consented, hours, approved contact channel, catalogue, brands, offers, policies and evidence-backed status. Provide shop search, filters, catalogue pagination, report/contact actions and eligible follow/save actions only when implemented. Suspension/closure must immediately affect public visibility and purchase eligibility.
+
+### Account and post-purchase
+Target account areas: profile, verified email/phone, addresses, market/language preferences, privacy/consent preferences, security/session management, orders, tracking, cancellation eligibility, return/refund requests, eligible reviews, wishlist/lists and notifications. Customers may access only their own private records. Order timelines use authoritative events. Address changes follow shipping-state rules.
+
+---
+
+## 22. Expanded category and product-type catalogue
+
+The taxonomy is dynamic. This comprehensive seed is not a fixed global limit; administrators may add, merge, rename, localize, deactivate or market-restrict categories with a migration and redirect plan.
+
+| Family | Example subcategories/product types |
+|---|---|
+| Electronics | Mobiles, tablets, TVs, monitors, cameras, lenses, audio, speakers, headphones, smart devices, cables, chargers |
+| Computers & IT | Laptops, desktops, servers, processors, memory, storage, GPUs, peripherals, printers, networking, software/licenses where legal |
+| Home Appliances | Refrigerators, washing machines, ACs, fans, heaters, water purifiers, vacuum cleaners, kitchen appliances |
+| Fashion & Apparel | Men, women, kids, clothing, footwear, bags, belts, eyewear, watches, seasonal wear |
+| Home & Living | Furniture, décor, wall art, lighting, curtains, bedding, rugs, storage and organization |
+| Kitchen & Dining | Cookware, utensils, tableware, glassware, food storage, kitchen tools and appliances |
+| Beauty & Personal Care | Skincare, haircare, cosmetics, grooming, hygiene and beauty tools; restricted claims/products reviewed |
+| Health & Medical | Dental equipment, diagnostic devices, mobility aids, medical furniture, consumables and regulated wellness items subject to eligibility |
+| Industrial & Scientific | Machinery, tools, fasteners, bearings, pumps, motors, sensors, instruments, safety equipment, lab supplies |
+| Automotive & Mobility | Parts, accessories, tyres, batteries, lubricants, tools, helmets and components subject to law |
+| Building & Construction | Hardware, plumbing, electrical supplies, paint, flooring, roofing, insulation and fixtures |
+| Agriculture & Farming | Seeds, irrigation, pumps, farm tools, machinery, animal husbandry, greenhouse items; chemicals subject to rules |
+| Food & Grocery | Packaged foods, pantry, snacks, spices, beverages, specialty foods; fresh foods only with suitable logistics/compliance |
+| Office & Business | Stationery, office furniture, printers, paper, packaging, commercial and workplace supplies |
+| Books & Education | Books, school supplies, educational kits, learning tools and licensed digital resources |
+| Toys & Baby | Toys, games, baby care, nursery, feeding and safety products subject to standards |
+| Sports & Fitness | Fitness equipment, sportswear, cycling, outdoor recreation, camping, team sports and protective gear |
+| Jewellery & Accessories | Jewellery, watches, fashion accessories and precious metals/stones subject to authenticity/legal controls |
+| Luggage & Travel | Suitcases, backpacks, travel organizers and accessories |
+| Pets & Animal Care | Pet food, accessories, grooming, habitats and eligible veterinary-related products |
+| Garden & Outdoor | Plants, seeds, pots, gardening tools, irrigation, outdoor furniture and landscaping |
+| Arts, Crafts & Hobbies | Craft materials, painting, sewing, model kits, collectibles and hobby tools |
+| Musical Instruments | Instruments, studio equipment, microphones, audio accessories and licensed sheet music |
+| Business/Wholesale Supplies | Bulk packs, MOQ-based products, trade supplies, industrial procurement and quote-request products |
+| Digital Products | Eligible downloads, software licenses and subscriptions only after licensing, delivery and refund rules are defined |
+| Services (optional) | Repair, installation, consulting or local services only after booking, verification, scope and liability are designed |
+| Specialty & Other | Admin-created niche families with explicit attributes, owner and market restrictions |
+
+### Category schema and governance
+Each node requires stable ID, parent ID, canonical slug, localized labels, description, image reference, order, active/visible state, market availability, SEO, attribute-set version, product/listing form, filters/facets, seller eligibility, moderation/restriction policy, tax/compliance mapping and homepage eligibility.
+
+Lifecycle: draft → review → published → changed/deprecated. Deactivation must not orphan products. Renames require slug history/redirect. Attribute changes define grandfathering, revalidation, hiding or migration. Tree edits require preview, validation, impact summary and audit.
+
+### Attribute system
+Support typed attributes: text, integer/decimal with unit, boolean, single/multi-select, date, dimension, weight, colour, size, identifier and structured specification. Define allowed values, normalization, display units, searchable/filterable/sortable flags, requiredness by listing status/market and localization. Avoid arbitrary unbounded seller fields in indexes.
+
+---
+
+## 23. Canonical product, variant, seller listing and offer
+
+Do not model a product page as only one seller's record; multiple sellers may offer the same item.
+
+- Canonical product: shared identity, content, specifications, brand and category.
+- Variant/SKU: specific purchasable configuration such as size, colour, capacity or model.
+- Seller listing/offer: seller/shop-specific price, currency, condition, stock, MOQ, fulfillment, status, lead time, warranty/returns and market eligibility.
+- Inventory balance/event: current quantity plus immutable stock movement history.
+- Brand: approved brand identity and aliases.
+- Shop: storefront owning listings.
+- Seller organization/person: operator and verification state.
+
+If product matching is uncertain, keep separate records. Duplicate detection may suggest review; it must not silently merge or overwrite seller data.
+
+Listing states should be explicit and transition-validated: draft, submitted, under review, approved/published, rejected, paused, out of stock, suspended and archived. Public search only returns eligible published listings from active approved shops in the selected market.
+
+---
+
+## 24. Seller portal and business operations
+
+Target seller modules:
+- Application, identity/business verification and controlled document submission.
+- Dashboard with real pending approvals, low stock, unfulfilled orders, returns and payout status.
+- Shop profile, logo/banner, policies, service areas and staff access.
+- Listings: create/edit/duplicate/draft/submit/pause/archive, bulk edit and validated import/export.
+- Variants, SKU/barcode, attributes, media, pricing, MOQ and market availability.
+- Inventory: adjustment reason, ledger/history, locations if approved, low-stock thresholds, reservations, returns/restock and reconciliation.
+- Orders: seller-specific fulfillment groups, valid acceptance/decline rules, packing, shipment/pickup, tracking, cancellation and exceptions.
+- Seller-funded promotions, eligibility and budget limits.
+- Analytics based only on instrumented events.
+- Settlements: commission/fee breakdown, pending/available/paid/held balances, statements and payout status.
+- Support, disputes, returns and appeals.
+- Team roles with least privilege; shop owner invites/revokes staff only if enabled.
+- Notification preferences, payout profile, tax/legal details and security settings.
+
+Seller tenant isolation is mandatory. Bulk operations preview affected records, validate each row, report partial failures and use idempotency where needed.
+
+---
+
+## 25. Homepage content architecture and discovery completeness
+
+The homepage is an admin-configurable composition of reusable section types, not a fixed hand-coded card collection.
+
+Target section types:
+- Hero/seasonal campaign; accessible controls if carousel is used.
+- Search and market/delivery selector.
+- All Categories and category mega-menu entry.
+- Category image grid and category-specific product rows.
+- Featured shops and brands.
+- Shop/business discovery by industry, region or category.
+- New listings based on actual publication date.
+- Popular/trending/best-selling only from defined real events/orders and minimum thresholds.
+- Deals only from valid promotion rules, stock and schedule.
+- Admin collections or validated automatic catalogue rules.
+- Clearly labeled sponsored placements.
+- Seller invitation.
+- Recently viewed/recommendations only with consent and a defined algorithm.
+- Editorial/help/trust content and footer with policies, support, company and market controls.
+
+A homepage row may show a curated subset, but its View All destination exposes the complete eligible directory. All eligible categories/products/shops/brands must be reachable through full directories/search. Never show fake counts, empty popularity claims, duplicated filler products or hidden shops because they were not featured. Omit empty sections or use a deliberate configured empty state.
+
+Homepage Experience Manager workflow: draft → preview across device/market → validation report → schedule/publish version → monitor → rollback. Validate section schema, links, media rights/alt text, market schedule and source query. Publishing must be versioned/atomic; a bad draft cannot replace the current live homepage.
+
+---
+
+## 26. Navigation, menus and route registry
+
+A shared navigation registry defines supported destinations; frontend and admin menu editor use the same validated definitions.
+
+Menu surfaces: desktop header/secondary category row; category mega-menu and All Categories; mobile drawer/bottom nav; account menu; seller/admin navigation; footer/policy links; breadcrumbs and contextual product/shop/category links.
+
+Each item needs stable ID, localized label, type (internal route, approved external URL, category, search preset, campaign or action), destination reference, parent/order, approved icon/media, visibility conditions, market/locale, schedule, role and enabled state.
+
+Publication validation:
+- Internal routes must exist and be implemented.
+- External URLs must use allowed protocols/domains and safe redirect rules.
+- Actions must map to real behavior and permission.
+- Required policy links remain available where applicable.
+- Prevent duplicate IDs, parent loops, inaccessible labels and hidden-only navigation.
+- Preview all states before publishing.
+- Menu configuration cannot grant permissions; server-side authorization remains authoritative.
+- Do not publish dead links; omit unfinished destinations or explicitly explain disabled state.
+
+Acceptance: test every visible item on desktop/mobile, keyboard focus, correct destination, role/market visibility, browser back/forward, deep-link reload and error/not-found behavior.
+
+---
+
+## 27. Admin control center — operational design
+
+The 31 modules in Section 9 are the high-level inventory. Common admin shell requirements:
+- Searchable navigation grouped by business domain.
+- Overview with configurable widgets, time range and market.
+- Breadcrumbs, contextual help, saved filters and recent actions.
+- Tables with pagination, sort, filters, column preferences and permissioned bulk actions.
+- Detail pages with summary, status, relationships, history and actions.
+- Loading, empty, validation, permission-denied, conflict, partial-success and service-error states.
+- No menu item appears functional if route/action is not implemented.
+
+Common record workflow: list/search/filter → detail → create/edit draft → validate/preview impact → approval if needed → publish/activate/schedule → history/audit → safe rollback/deactivation → controlled export.
+
+Command-center metrics should link to real filtered reports: order/payment exceptions, seller/listing queues, inventory/order issues, integration health, failed jobs, support SLA, security alerts and ad pacing. Do not fabricate metrics.
+
+Configuration registry should define key, scope (global/market/category/seller), schema/type, default, allowed values, secret flag, rollout, owner, validation, audit and version. Avoid a giant untyped settings bag. Payments, tax, shipping and permissions need typed domain configuration.
+
+---
+
+## 28. Minimum admin workflows by module
+
+- Homepage: section library/order/source/schedule/market preview/publish/history.
+- Theme: approved tokens/fonts/assets, responsive preview, contrast, version/rollback.
+- Navigation: surfaces/items/routes/localization/preview/publish.
+- Taxonomy/catalogue: category/attribute/brand, listing review, bulk import, duplicate review and restrictions.
+- Sellers/shops/businesses: applications, verification cases, protected documents, approve/reject/re-request, suspend/reactivate, ownership, staff and appeals.
+- Customers: masked support tools, consent/preferences, lock/unlock, privacy requests and controlled export.
+- Orders: timeline, seller groups, exceptions, cancellation/refund eligibility, shipment and disputes.
+- Inventory: adjustments, ledger, reservations, reconciliation, negative-stock prevention and locations if supported.
+- Checkout: order limits, compatible payment/shipping methods, cart validation and market rules.
+- Payments/refunds: provider state, transaction, webhook/idempotency, approval thresholds, reconciliation, sandbox/live separation.
+- Commissions/settlements: versioned effective-date rules, category/seller overrides, ledger, holds, statements and reconciliation.
+- Shipping/returns: zones, rates, coverage, carrier credentials, return windows, labels/tracking and exceptions.
+- Promotions: eligibility, exclusions, stacking, budget/usage caps, schedule and abuse controls.
+- Advertising: inventory, placements, creative review, budgets, pacing, billing, reporting and invalid traffic.
+- Search/AI: synonyms, facets, ranking experiments, query/zero-result analysis, provider health/cost, fallback and evaluation.
+- Reviews: reports, evidence, policy outcome, appeals, verified-purchase eligibility and rating aggregation.
+- Content/SEO/media: page editor, redirects, metadata, asset rights, alt text, sitemap and publishing.
+- Integrations: OAuth/scopes, health, test/sync, logs, revoke/rotate and webhook configuration.
+- Analytics: definitions, filters, market/time, freshness, export permissions and audit.
+- Support/notifications: queues, assignment, escalation, SLA, templates, localization, retries and suppression.
+- Markets/tax/legal: activation checklist, policies, tax, restrictions, seller eligibility and approval evidence.
+- Trust/safety: risk queues, reports, fraud, account actions, appeals and audit.
+- Roles/system/security: role templates, permission matrix, MFA, sessions, feature flags, health, backups, incidents and audit search.
+
+---
+
+## 29. Price integrity, promotions and finance
+
+- Store money as integer minor units or documented decimal-safe representation plus ISO currency; never use floating-point financial arithmetic.
+- Preserve currency/tax snapshots on orders, payment attempts, refunds, commissions and payouts. Never silently recalculate historical amounts using current FX.
+- Version price changes where required. Cart/checkout revalidate listing status, price, quantity, market and stock.
+- Promotion rules define eligibility, dates/timezone, per-customer/global/seller budgets, stacking, exclusions, minimum order, caps, rounding and refund treatment.
+- “Was” prices and savings require lawful, verified reference-price rules.
+- Seller-funded and platform-funded discounts must be separated in ledgers and settlements.
+- Server calculates price/tax/shipping totals; client totals are untrusted.
+- Quote expiry and price/stock changes must be shown before payment.
+
+---
+
+## 30. Search, ranking, location and discovery quality
+
+Search modes: keyword/identifier; product/category/brand; shop/business; faceted category; typed AI intent; location/service-area only when configured and consented.
+
+Deterministic pipeline: normalize query/locale → parse supported fields → validate allowlist → bounded database query → enforce market/status/visibility → facets/ranking → paginated records.
+
+Ranking policy may use textual/attribute relevance, listing completeness, fulfillment eligibility, stock and recency or customer-selected sort. Paid placement is separate, labeled and limited. Avoid undisclosed favoritism. Experiments require version, guardrails and rollback.
+
+Search quality tools: privacy-minimized query logs, zero-result/click/conversion metrics where lawful, synonyms/aliases, typo tolerance, brand/model normalization, query test console and regression suite. Never expose personal/sensitive query data.
+
+Location search requires address normalization, geocoding provider, service coverage/radius, coordinate precision, consent, retention and fallback. Do not expose exact customer/seller coordinates publicly or claim “near me”, open now or delivery time without live supported data.
+
+---
+
+## 31. APIs, events and background work
+
+- Version APIs when external clients/integrations need stability; define deprecation.
+- Contracts specify auth, permission, ownership, schema, pagination, errors, rate limits, idempotency and audit.
+- Use consistent error codes and correlation IDs; do not leak stack traces/secrets.
+- Webhooks require signature verification, replay protection, idempotency, bounded payload and retry handling.
+- Use an outbox or equivalent reliable publication for critical order/payment/notification effects.
+- Jobs need durable scheduling, retry/backoff, idempotency, dead-letter, monitoring and safe operator replay.
+- Potential jobs: reservation expiry, payment/inventory reconciliation, search indexing, notification delivery, payouts, consent-based abandoned-cart messaging, analytics aggregation and media cleanup.
+- Cache only with defined invalidation/freshness; never share private data across authorization boundaries.
+- Integrations need documented scopes, quotas, timeouts, fallback/circuit-breaker behavior and retention.
+
+---
+
+## 32. Data governance, audit and lifecycle
+
+- Define ownership, source of truth, retention, deletion/anonymization and export for each data domain.
+- Separate public storefront data from private seller/customer/admin records.
+- Stable IDs and indexes for slugs, SKU scope, ownership, order lookup, inventory events, webhook IDs and idempotency keys.
+- Schema/index migrations are versioned, reviewed, observable and reversible where possible.
+- Define archive/soft-delete/hard-delete by legal retention; never accidentally cascade-delete finance/audit history.
+- Audit event includes actor/role/action/target/time/request ID/reason/redacted before-after/source/result; ordinary users cannot edit/delete audit.
+- Audit homepage/theme/menu, taxonomy, provider, payment/commission, market activation and permission changes.
+- Data correction tools require authorization, reason, preview and audit.
+- Collect only necessary sensitive data; mask it in admin lists/logs.
+
+---
+
+## 33. Accessibility, responsive design and design system
+
+Target WCAG 2.2 AA as a QA goal; do not claim compliance without audit. Require semantic HTML, heading hierarchy, keyboard operation, visible focus, skip links, accessible names, status announcements and associated form errors. Ensure contrast, scalable text, reduced motion, non-color-only status and adequate touch targets.
+
+Menus/dialogs/drawers/tabs/filters/carousels/pagination need focus management and keyboard behavior. Informative images have alt text; decorative images have empty alt; don't bake text into images. Test narrow mobile/tablet/desktop/wide screens for overflow, clipped controls and hover-only behavior.
+
+Set measured performance budgets for Core Web Vitals, image/JS payload, API and search latency before launch. Shared design tokens/components should unify buttons, forms, spacing, typography, cards, tables and feedback states.
+
+---
+
+## 34. Reliability and production operations
+
+- Separate development, preview, staging and production with isolated data/credentials.
+- Liveness/readiness checks; never leak connection details.
+- Structured logs, request IDs, error reporting, metrics, traces and alert thresholds.
+- Monitor API/search latency, errors, database pool/slow queries, queue age, job failures, payment/webhook health, inventory discrepancies, storage failures and provider quotas/cost.
+- Backup retention and documented restore procedure; perform restore drills.
+- Deployment/migration ordering, feature flags, canary/limited rollout, rollback and release notes.
+- Incident response: severity, owner/contact, runbook, customer communication, evidence and post-incident review.
+- Choose recovery point/time objectives (RPO/RTO) before production.
+- Least-privilege production access; remove temporary credentials/debug routes.
+- Public health page reveals only safe minimal status.
+
+---
+
+## 35. International markets and B2B/local commerce
+
+Each market profile defines country/region, locale/translation completeness, currency, timezone, number/date format, measurement units, tax/VAT/GST, payment methods, shipping/returns, seller KYC, product restrictions, consumer terms, privacy/consent, support language and domain/path.
+
+Market activation gate:
+1. Legal entity and marketplace role review.
+2. Seller KYC/verification standard.
+3. Product restrictions/category eligibility.
+4. Tax/invoice requirements.
+5. Payment acceptance, refunds, reconciliation and settlement.
+6. Shipping coverage, fulfillment and returns.
+7. Local policies/support/customer communication.
+8. Currency rounding/FX policy.
+9. Privacy/consent/retention review.
+10. Security/QA/monitoring and owner sign-off.
+
+Optional B2B: organization accounts, verified business buyers, multiple buyer roles, business IDs, price lists, MOQ/pack size, quantity breaks, quote requests, purchase orders, credit terms only after risk/legal approval, invoices and bulk import. Customer-specific pricing/catalogues must never leak through public search/cache.
+
+Local service listings require a separate booking/contact, provider verification, scope and liability model; do not overload product-shop records.
+
+---
+
+## 36. Feature readiness and definition of done
+
+Before a feature is approved for coding, document:
+- User problem/actor, scope, exclusions and success metric.
+- Routes/menu destinations and responsive behavior.
+- Domain entities/source of truth; API/service and migration/index contracts.
+- Authentication, role, ownership and market rules.
+- Loading/empty/error/permission/conflict states.
+- Security/privacy/retention and abuse cases.
+- Accessibility/performance acceptance.
+- Unit/integration/e2e and applicable mandatory-gate coverage.
+- Dependencies, environment variables, provider/cost and fallback.
+- Exact manifest paths (1–3 files per batch) and rollback.
+- Owner approvals and unresolved decisions.
+
+A page alone is not done. The workflow must persist correct data, enforce permission/state rules, provide feedback, be testable and have operational ownership.
+
+---
+
+## 37. Requirement traceability and change control
+
+Maintain a project-controls traceability matrix mapping:
+Requirement ID → source → journey/module → exact manifest paths → API/data contract → acceptance test → status → evidence.
+
+Suggested ID families: EXP (experience/navigation/home), CAT (taxonomy/catalogue), SHOP (seller/shop/business), ADM (admin), INT (integrations), COM (commerce/orders/payments), FIN (finance), ADV (ads), MKT (markets), SEC (security/privacy), OPS (operations), QA (testing/release).
+
+Any requirement change identifies impact on UX, routes, data/API, security, manifest, dependencies, tests and migration. Preserve history; don't silently remove requirements.
+
+---
+
+## 38. Glossary
+
+- Product: canonical item/content/specification.
+- Variant/SKU: specific purchasable configuration/identifier.
+- Listing/Offer: seller's market-specific commercial offer.
+- Seller: person/organization operating shops.
+- Shop: seller-owned storefront.
+- Brand: brand identity associated with products.
+- Business profile: public business/service identity, distinct from seller account and shop.
+- Market: configured country/region with commercial/legal rules.
+- Campaign: scheduled promotion/content/advertising initiative.
+- Sponsored placement: paid listing clearly labeled and separated from organic results.
+- Published/eligible: record passed moderation and market policy.
+- Admin setting: typed, scoped, permissioned configuration with validation and audit.
+- Verified: status backed by documented verification, not a decorative badge.
+
+---
+
+## 39. Current implementation vs target scope
+
+This document is broad by design. The repository currently has a synthetic in-memory catalogue and demo storefront/directory work; it is not a production database-backed marketplace. Authentication, seller onboarding, shop profiles, admin operations, payments, real integrations, advertising, tax/shipping, settlements and international market activation remain unimplemented unless current MASTER_STATE evidence says otherwise.
+
+Before every task, compare target requirements with current main, actual files and CI. Target requirements must never be reported as implemented features.
+
+## 40. Source inventory and provenance — expanded
+
+- MARKETPLACE_BUILD_ROADMAP_AND_PROMPTS(3).md: staged beginner-friendly rules, target stack/modules/routes and prompts.
+- Beginner's Master Build Roadmap - Multi-Vendor AI Marketplace(1).pdf: 18-page technical plan, 12 staged steps, schema/API planning prompt, implementation/audit/debug/continuation prompts and 16 mandatory gates.
+- Pasted text(2).txt: owner requirements for customer discovery, category taxonomy, shops/businesses, 31 admin domains, homepage/theme/menu management, integrations, advertising, finance and international operations.
+- ROBUST_MARKETPLACE_ARCHITECTURE_V2.md: modular monolith, server platform, domain model, inventory/payment correctness, AI grounding, provider ports, jobs, security, testing and operations.
+- Screenshot_20261129-160206.png: category browser reference described in Sections 6 and 18.
+
+Sources are planning inputs, not proof of feature completion. Future source material must be incorporated into relevant sections, traceability and project controls; conflicts must be recorded before implementation.
