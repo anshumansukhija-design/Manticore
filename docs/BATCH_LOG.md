@@ -853,3 +853,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Full workflow passed: Node 24/Compose validation, install, lint, model/unit tests (including recently-viewed history), MongoDB category persistence/service integration, type-check and production build.
 - Corrected the earlier “CI pending” notes for this batch. No local Codespace browser was accessed; owner visual/responsive/keyboard/screen-reader acceptance remains outstanding.
 - The current recently-viewed implementation is demo-only. Predictive search already exists over deterministic synthetic fixtures. No additional Section 71 feature is promoted to implemented.
+
+
+## RELATED-DEMO-LISTINGS-1 — category discovery on product detail (2026-11-30)
+- Approved exact paths in `docs/PROJECT_MANIFEST.md` before implementation.
+- Batch A: added pure deterministic selector, five behavior tests, and registered the test in existing `test:models` script; no dependencies or lockfile changes.
+- Batch B: added a four-card “Explore more in this category” section to the existing product detail page using ProductCard and existing category URL.
+- Self-review checked published-only/category filtering, current listing exclusion, same-brand preference, deterministic ordering, result cap, empty category, no fake relevance/social proof, internal links, existing styles and unchanged product detail/purchase behavior.
+- Code commit `2709932861596edc916d30022ede85d32b57af70`; CI run 46314783888 passed install, lint, model tests, MongoDB integration, type-check and build. Browser visual/accessibility acceptance is still owner-side.
