@@ -123,7 +123,7 @@ The earlier one-file proposal was superseded when the owner authorized the three
 
 ## Owner source-document incorporation — completion record — 2026-11-29
 
-- Consolidated the owner-supplied `MARKETPLACE_BUILD_ROADMAP_AND_PROMPTS(3).md`, the 18-page *Beginner's Master Build Roadmap — Multi-Vendor AI Marketplace (Complete Edition)* PDF, `Pasted text(2).txt`, and `Screenshot_20261129-160206.png` into `docs/OWNER_PRODUCT_AND_ENGINEERING_REQUIREMENTS.md`.
+- Consolidated the owner-supplied `MARKETPLACE_BUILD_ROADMAP_AND_PROMPTS(3).md`, the 18-page *Beginner's Master Build Roadmap — Multi-Vendor AI Marketplace (Complete Edition)* PDF, `Pasted text(2).txt`, and `Screenshot_20261129-160206.png` into `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`.
 - Updated the project spec, architecture, architecture decisions, data model, API contracts, dependency map, QA checklist, security checklist, release checklist, roadmap, manifest and master state with cross-references and requirement-level details.
 - The PDF pages were reviewed: page 3 layer boundaries; pages 4–6 target root/routes; pages 7–9 feature/server/shared modules; pages 10–13 staged implementation; pages 14–16 execution prompts; pages 17–18 16 mandatory gates. Screenshot visually reviewed for category rail, selected state and image-led subcategory grid.
 - Self-review: ensured documentation distinguishes desired scope from current implementation; noted Markdown/PDF stage numbering differences; avoided marking features, tests or browser checks complete.
