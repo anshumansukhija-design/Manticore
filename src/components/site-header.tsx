@@ -48,13 +48,7 @@ export function SiteHeader({
 
   useEffect(() => {
     const query = searchQuery.trim();
-    if (!query) {
-      setSuggestions([]);
-      setSuggestionStatus("idle");
-      setSuggestionsOpen(false);
-      setActiveSuggestion(-1);
-      return;
-    }
+    if (!query) return;
 
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
