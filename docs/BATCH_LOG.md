@@ -13,6 +13,7 @@ The control documents were created through separate GitHub file commits. The ear
 - README.md and PROJECT_STATUS.md updated.
 - Detailed owner-provided roadmap copied verbatim to docs/BUILD_ROADMAP_AND_PROMPTS.md.
 - Manifest, master state and batch log reviewed and corrected after self-audit.
+- Added docs/SELF_REVIEW_PROTOCOL.md; linked it from QA checklist, master state and manifest. This establishes the required self-review loop; no application code or application tests were added in this documentation task.
 
 ## Verification evidence
 - GitHub file operations succeeded and returned commits.
@@ -28,10 +29,11 @@ The control documents were created through separate GitHub file commits. The ear
 - Recorded the confirmed /products 404 and the need to build routes only when approved.
 - Added a proposed single-file /products page batch, pending owner approval.
 
-## Proposed Batch 1A (not yet approved)
-- Files: src/app/page.tsx, src/components/product-card.tsx, src/app/products/page.tsx.
-- Purpose: remove unsupported demo counts/ratings, clearly disclose sample content, and implement the /products route that currently returns 404.
+## Proposed Batch 1A (not yet approved; manifest is current authority)
+- Exact file: src/app/products/page.tsx.
+- Purpose: create the /products route that the owner confirmed returns 404, using only existing sample products and a clear demo-content notice.
 - Status: proposed in the manifest; no code generated yet.
+- Separate follow-up work is needed for homepage category counts and sample product-card ratings unless the manifest is updated to include those exact paths in a future batch.
 
 ## Next
 1. Owner reviews and approves the corrected manifest and proposed Batch 1A.
@@ -43,3 +45,11 @@ The control documents were created through separate GitHub file commits. The ear
 ## Manifest status clarification — 2026-11-29
 - Self-review found status wording that could imply proposed paths were already approved. The manifest now distinguishes proposed from approved; no application path is approved until the owner explicitly approves the manifest and first batch.
 - Stage 0 owner/module columns and exact-path status wording were corrected. No application tests were run for this documentation-only correction.
+
+
+## Self-review protocol documentation batch — 2026-11-29
+- Created docs/SELF_REVIEW_PROTOCOL.md (commit 6827932039b0db9b16e900d63391d62f0781dede).
+- Updated docs/QA_CHECKLIST.md to make the protocol mandatory after every task (commit d13075f34cfa8059a80ad8bb83dec034201ea241).
+- Updated docs/MASTER_STATE.md to assign self-review ownership and record the reported /categories 404 (commit d7c45b885371109f6d51ce21ffd21a842190708c).
+- Updated docs/PROJECT_MANIFEST.md to register the protocol (commit e1958b657c541fa1e0c0aaf6513f2662fb3fdc52).
+- Documentation changes were inspected for consistency. No application code changed. No lint/typecheck/build or browser tests were run because this was documentation-only; existing user-reported checks remain the only app verification evidence.
