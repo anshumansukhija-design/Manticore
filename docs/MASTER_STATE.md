@@ -9,9 +9,9 @@ Last updated: 2026-11-29
 - User terminal output confirmed dependency installation completed after syncing from origin/main.
 - User terminal output confirmed lint, TypeScript typecheck and production build passed.
 - User terminal output showed dev server ready and homepage GET / returned HTTP 200.
-- GET /products returned 404 because no product route exists yet.
+- Batch 1A added the /products route in GitHub; owner-side route verification is pending.
 - User also reported GET /categories returned 404 because no category route exists yet.
-- GitHub Actions workflow exists; its run status has not been verified.
+- GitHub Actions initially failed because the repository lockfile was absent; the workflow cache setting was corrected. CI for the corrective commit is running.
 
 ## Project control documents
 The following have been created on GitHub under docs/:
@@ -35,7 +35,7 @@ The user-provided detailed build roadmap has now been copied verbatim to docs/BU
 - The prior manifest contained wildcard/folder-family placeholders; these are not exact file paths. The manifest has been corrected to require individually listed files.
 - The proposed homepage/header/footer route-group migration is unnecessary at this point; preserve existing paths unless an approved migration has clear value.
 - Existing homepage category counts are static demo numbers and must not be treated as real marketplace metrics. Sample products must be visibly identified as demo data.
-- Several navigation destinations are not implemented; /products was confirmed by the user's terminal to return 404. Build routes in small, approved batches rather than generating all future pages.
+- Several navigation destinations remain unimplemented, including product details (/products/[slug]), search, shops, categories, seller, login, cart and help routes. Implement them in small approved batches.
 - The prior batch log incorrectly grouped four documentation files under a single batch. It is being corrected.
 
 ## Current status
