@@ -2928,7 +2928,7 @@ Implementation notes:
 This audit checks the existing marketplace offering and its release gates. It does not expand the product into unrelated domains and does not claim implementation. Its corrections are authoritative over earlier stale wording.
 
 ### 66.1 Canonical scope and traceability correction
-- Sections 1–65 are the current canonical owner-requirements scope. Any earlier reference to Sections 1–64 or new requirements in Sections 63–64 is stale and must be corrected in this document and synchronized project-control docs.
+- Sections 1–65 are the current canonical owner-requirements scope. Any earlier narrower scope statement or traceability range is stale and must be corrected in this document and synchronized project-control docs.
 - Sections 63–65 must have stable requirement IDs, owner/domain, phase, dependency, decision state, acceptance test and evidence/status in the project traceability matrix. Section numbering alone is not a requirement ID.
 - Section 47.9 remains the single phase authority. Section 65.9 clarifies the pilot minimum; Section 65.8 contains market-conditional India controls; optional PWA/native-app/advanced automation remains gated.
 
