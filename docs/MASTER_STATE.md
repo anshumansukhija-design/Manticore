@@ -191,3 +191,9 @@ The second-pass audit synchronized current Sections 65–66 into QA, security, r
 - Corrected active traceability and release checklist wording from 16 to 17 mandatory QA/security gates; roadmap now treats the PDF's 16-gate count as historical source provenance and references current Sections 41–70/1–70.
 - Documentation-only. No application source, schema, migration, provider or live-market capability changed. No marketplace acceptance, security, browser or operational test is claimed. Requirements remain target-only until code and evidence are verified.
 - Next safe action: finish this documentation batch, check CI for the final documentation head, then re-audit exact manifest and DB-1 dependencies before any backend implementation. Do not proceed to live-market or financial coding while relevant owner decisions are unsigned.
+
+
+## DOC-REVISION-2 follow-up — specification/status synchronization (2026-11-29)
+- Section 70 is now reflected in `docs/PROJECT_SPEC.md`, root `README.md`, `PROJECT_STATUS.md` and `docs/BUILD_ROADMAP_AND_PROMPTS.md`; stale current-range references to Sections 1–66/1–68 in those active summaries were corrected to Sections 1–70.
+- Section 70 content is summarized as target requirements only. No application feature, DB schema, provider, market, or live transaction status changed.
+- CI for the preceding manifest closure commit `adfb6f6be462e0ff05dd83cbb8d611cd54ac3943` passed (run `46278728031`). The subsequent documentation commits require final-head CI verification; do not reuse the earlier green result as evidence for later commits.
