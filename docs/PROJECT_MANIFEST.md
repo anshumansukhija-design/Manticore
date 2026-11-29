@@ -1200,3 +1200,10 @@ Purpose: add/remove synthetic catalogue listings from a small browser-local wish
 | `src/app/page.tsx` | Render browser-local saved demo items on homepage | Empty/corrupt storage hides section; only validated snapshots render; no account sync or personalization claim |
 
 Batch A: pure helper + tests + test registration (3 files). Batch B: client component + product-detail + homepage integration (3 files). Reuse existing product art/card conventions; no new route, API, provider, dependency, Admin configuration or live catalogue behavior. The browser snapshot is a convenience display only and must never be treated as authoritative price, stock or availability.
+
+## DEMO-WISHLIST-1 verification update — 2026-11-30
+- Current main code head: `01fe6be38caa18511ae846865e8a5301d0507755`.
+- GitHub Actions run [46315910093](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315910093) completed successfully on this exact head. Verified steps: dependency install, lint, server-side/model tests (including wishlist tests), MongoDB category persistence/service integration, type-check and production build.
+- Initial UI CI failures were due to synchronous state updates inside storage effects. The implementation was corrected to defer effect-driven updates; the final exact-head run passed. Earlier failed runs are historical and must not be treated as current.
+- Static self-review: bounded/versioned localStorage snapshot; validated slug and display fields; deduplicated and capped records; no account/contact/location data, price or stock in snapshots; storage exceptions handled in-session; internal product links only; accessible toggle and clear behavior; no cart/checkout or live catalogue mutation.
+- Owner-side browser, mobile, keyboard and screen-reader acceptance remains pending. Do not mark the wishlist as fully UX-accepted. The feature is a browser-local synthetic demo only and does not implement account wishlist, cross-device sync, wishlist alerts, or trending/wishlist merchandising.
