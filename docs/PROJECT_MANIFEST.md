@@ -74,9 +74,9 @@ Do not generate these application files until the owner approves UX-1. Avoid sho
 12. Security, accessibility, performance, backup/restore and pilot readiness.
 
 ## Supporting verification
-- Latest inspected GitHub Actions CI: run 46246881941, success on 260d35a332070073e4c41368ca77d1d745488281.
+- DEMO-1 GitHub Actions CI: run 46250986602, success on code commit 39ec1b8649f9a22fe4239cc289b140efc9d97abd (install, lint, typecheck, build).
 - package-lock.json is committed.
-- Assistant did not run a local browser test during the documentation update.
+- Assistant did not run a local browser test; owner-side Codespace checks remain pending.
 - Mandatory self-review: docs/SELF_REVIEW_PROTOCOL.md.
 
 ## Required batch protocol
@@ -109,10 +109,10 @@ Purpose: populate the existing demo storefront with a large, explicitly syntheti
 | src/lib/sample-products.ts | Replace four samples with deterministic synthetic fixtures: 30 categories, 45 shops, 30 sellers, 24 demo brands, 600 published listings plus 60 draft and 60 suspended records; category-specific attributes, variants, SKU, price, stock, condition, and dataset integrity checks | complete; CI verified (run 46250986602) |
 | src/app/products/page.tsx | Implement GET-based search, category/shop/brand/stock/condition/price filters, sorting, pagination, result counts and truthful demo disclosure | complete; CI verified (run 46250986602) |
 | src/app/products/[slug]/page.tsx | Add functional detail route for each published synthetic listing; show generated attributes/variants/stock and no fake purchase action | complete; CI verified (run 46250986602) |
-| docs/PROJECT_MANIFEST.md | Record exact approved paths and acceptance criteria | in-progress |
-| docs/QA_CHECKLIST.md | Add synthetic catalogue acceptance and validation coverage | approved |
-| docs/BATCH_LOG.md | Record review and verification evidence | approved |
-| docs/MASTER_STATE.md | Record current implementation and test limitations | approved |
+| docs/PROJECT_MANIFEST.md | Record exact approved paths and acceptance criteria | complete |
+| docs/QA_CHECKLIST.md | Add synthetic catalogue acceptance and validation coverage | complete; CI evidence recorded |
+| docs/BATCH_LOG.md | Record review and verification evidence | complete |
+| docs/MASTER_STATE.md | Record current implementation and test limitations | complete |
 
 ### DEMO-1 acceptance criteria
 - Dataset is deterministic and contains exactly 600 published synthetic listings, 60 draft and 60 suspended listings (720 total), 30 categories, 45 synthetic shops, 30 synthetic sellers and 24 synthetic brands.
