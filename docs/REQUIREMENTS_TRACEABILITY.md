@@ -426,3 +426,11 @@ The isolated model tests are wired into CI through `.github/workflows/ci.yml`. D
 - Exact paths: `src/lib/server/services/category-service.integration.test.ts`, `package.json`, `.github/workflows/ci.yml`. CI uses an ephemeral MongoDB 8.0 service and a CI-only URI targeting loopback `manticore_test`; the test rejects any other host/database.
 - CI run `46292255872` for workflow commit `33a700c6315ae63dad115d982d14487961fccb39`: install, lint, model/service tests, MongoDB integration, type-check and production build all passed; container teardown was completing when recorded.
 - CAT-01 is still partial: this verifies model persistence and the read service in a test database only. No migration, seed, public API/route, admin taxonomy, production database or storefront replacement is implemented. CAT-02 remains not implemented.
+
+
+## CAT-01 implementation evidence — DB-4A guarded local synthetic seed (2026-11-29)
+
+- Added an explicit local demo category seed command in `src/lib/server/scripts/seed-demo-categories.ts`, using the existing 30 synthetic category fixtures. It upserts only matching demo slugs and labels each description as a local synthetic fixture.
+- Safety: requires the explicit `--confirm-demo-seed` flag, `MONGODB_URI`, protocol `mongodb://`, a loopback host, and the exact `manticore` database. Remote hosts, SRV URIs and other database names are rejected before database/connection modules load.
+- Added isolated guard/data tests in `src/lib/server/scripts/seed-demo-categories.test.ts`; `npm run test:models` includes them. Added `npm run seed:demo-categories` for the command.
+- CAT-01 remains partial. This is a local synthetic fixture initializer only; it does not publish real taxonomy, add category admin, create API/routes, seed listings or change the synthetic public category page. Seed persistence is not claimed until integration verification passes.
