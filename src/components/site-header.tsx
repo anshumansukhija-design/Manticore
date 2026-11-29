@@ -2,15 +2,23 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { demoCategories } from "@/lib/sample-products";
+import { getNavigationItems } from "@/lib/navigation/registry";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMenuOpen(false);
   const focusSearch = () => {
     closeMenu();
     searchInputRef.current?.focus();
   };
+  const desktopItems = getNavigationItems("header-top").filter(
+    (item) => item.type === "internal" && item.id !== "EXP-HDR-001",
+  );
+  const drawerItems = getNavigationItems("mobile-drawer");
+  const bottomItems = getNavigationItems("mobile-bottom");
 
   return (
     <header className="site-header">
@@ -29,34 +37,70 @@ export function SiteHeader() {
           id="marketplace-navigation"
           className={"main-nav " + (menuOpen ? "nav-open" : "")}
           aria-label="Marketplace navigation"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && menuOpen) {
+              closeMenu();
+              menuToggleRef.current?.focus();
+            }
+          }}
         >
-          <Link href="/categories" onClick={closeMenu}>All Categories</Link>
-          <Link href="/shops" onClick={closeMenu}>All Shops</Link>
-          <Link href="/#brands" onClick={closeMenu}>Brands</Link>
-          <Link className="nav-catalogue-mobile" href="/products" onClick={closeMenu}>Browse catalogue</Link>
-          <Link className="nav-sell-mobile" href="/#seller-interest" onClick={closeMenu}>Sell on Manticore</Link>
+          {drawerItems.map((item) => (
+            <Link href={item.destination} key={item.id} onClick={closeMenu}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <div className="header-actions">
-          <Link className="header-sell" href="/#seller-interest" onClick={closeMenu}>Sell on Manticore</Link>
           <button
             className="menu-toggle"
             type="button"
+            ref={menuToggleRef}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-controls="marketplace-navigation"
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((open) => !open)}
           >
             <span />
             <span />
           </button>
         </div>
       </div>
+
+      <nav className="category-family-row" aria-label="Browse category families">
+        <div className="container category-family-scroll">
+          {getNavigationItems("header-category-row").map((item) => (
+            <Link className="category-family-all" href={item.destination} key={item.id}>
+              {item.label}
+            </Link>
+          ))}
+          {demoCategories.map((category) => (
+            <Link
+              className="category-family-chip"
+              href={"/products?category=" + encodeURIComponent(category.slug)}
+              key={category.slug}
+            >
+              {category.name}
+            </Link>
+          ))}
+        </div>
+      </nav>
+
       <nav className="mobile-bottom-nav" aria-label="Quick navigation">
-        <Link href="/" onClick={closeMenu}><span aria-hidden="true">⌂</span><span>Home</span></Link>
-        <Link href="/categories" onClick={closeMenu}><span aria-hidden="true">▦</span><span>Categories</span></Link>
-        <button type="button" onClick={focusSearch}><span aria-hidden="true">⌕</span><span>Search</span></button>
-        <Link href="/shops" onClick={closeMenu}><span aria-hidden="true">▤</span><span>Shops</span></Link>
-        <Link href="/#seller-interest" onClick={closeMenu}><span aria-hidden="true">＋</span><span>Sell</span></Link>
+        {bottomItems.map((item) => {
+          if (item.type === "action" && item.destination === "focusSearch") {
+            return (
+              <button type="button" onClick={focusSearch} key={item.id} aria-label={item.accessibleName}>
+                <span aria-hidden="true">⌕</span><span>{item.label}</span>
+              </button>
+            );
+          }
+          const symbol = item.id === "EXP-MOB-001" ? "⌂" : "▦";
+          return (
+            <Link href={item.destination} onClick={closeMenu} key={item.id}>
+              <span aria-hidden="true">{symbol}</span><span>{item.label}</span>
+            </Link>
+          );
+        })}
       </nav>
     </header>
   );
