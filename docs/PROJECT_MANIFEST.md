@@ -1156,3 +1156,10 @@ Batch A: helper + test + package script (3 files). Batch B: product-detail integ
 - GitHub Actions run [46314783888](https://github.com/anshumansukhija-design/Manticore/actions/runs/46314783888) completed successfully on this exact head. Lint, server-side tests (including related-listing tests), MongoDB category persistence/service integration, type-check and build passed.
 - Batch A (helper, tests, test registration) and Batch B (product detail integration) are CI-verified. Owner-side browser/mobile/keyboard acceptance remains pending.
 - Demo-only category navigation; not personalized recommendations, live catalogue offers or Admin-controlled placement.
+
+
+## RELATED-DEMO-LISTINGS-1 implementation and CI result — 2026-11-30
+- Batch A implemented: `src/lib/related-demo-listings.ts`, `src/lib/related-demo-listings.test.ts`, and `package.json`. Batch B implemented: `src/app/products/[slug]/page.tsx`.
+- Application commit: `2709932861596edc916d30022ede85d32b57af70`.
+- GitHub Actions run [46314783888](https://github.com/anshumansukhija-design/Manticore/actions/runs/46314783888) passed on that exact commit: Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
+- Feature is a category-scoped demo browsing aid only. Owner-side browser/responsive/accessibility acceptance remains pending. It is not Admin-configurable or a production recommender.
