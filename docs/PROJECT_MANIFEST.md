@@ -1095,3 +1095,9 @@ Required path: Homepage **Browse by brands** → category → **Brand catalogue*
 - Mobile fixed bottom navigation now shows the planned five destinations Home, Categories, Search, Cart and Account. Cart/Account remain visibly disabled with a compact “Soon” state until their workflows exist. Desktop navigation remains compact and unchanged.
 - CI on the first menu-renderer batch found one test expectation mismatch: the admin overview is ungrouped, so menu groups plus overview produce 7 sections while there are exactly 6 named groups. Corrected test to count named groups only at `7861857f3d9770b1b1e52fbb95b8e71c59cdd398`. The earlier CI run failed only on this assertion; rerun CI pending.
 - Portal menu renderer is reusable, but seller/admin sidebars are not mounted because there is no secure auth/RBAC portal shell. Do not publish or expose seller/admin routes until server-side protection exists.
+
+
+## NAV-DISPLAY-3 — render complete footer menus (owner continuation 2026-11-30)
+- Approved exact application paths: `src/components/site-footer.tsx`, `src/app/globals.css`; reuses `src/components/navigation-menu.tsx` and the existing footer surface registry.
+- Footer now presents separate Shop, Sell, Support and Legal columns. Implemented discovery links remain clickable; unfinished seller/support/legal destinations appear as disabled `Coming soon` entries. Offers remains conditionally hidden unless active. The previous placeholder prose columns were replaced with the registered menu lists; no empty destination pages were created.
+- Footer responsive layout updated for five columns including the brand block; tablet/mobile wrap to three/two columns. CI pending.
