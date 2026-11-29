@@ -10,7 +10,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --conditions=react-server --env-file=.env --import=tsx --test src/lib/server/db.test.ts",
-    "test:models": "node --conditions=react-server --import=tsx --test src/lib/server/models/category.test.ts src/lib/server/services/category-tree.test.ts src/lib/server/services/category-service.test.ts src/lib/server/scripts/seed-demo-categories.test.ts src/lib/server/services/shop-profile-data.test.ts src/lib/server/services/search-suggestion-data.test.ts src/lib/navigation/registry.test.ts src/lib/brand-discovery.test.ts src/lib/recently-viewed-history.test.ts",
+    "test:models": "node --conditions=react-server --import=tsx --test src/lib/server/models/category.test.ts src/lib/server/services/category-tree.test.ts src/lib/server/services/category-service.test.ts src/lib/server/scripts/seed-demo-categories.test.ts src/lib/server/services/shop-profile-data.test.ts src/lib/server/services/search-suggestion-data.test.ts src/lib/navigation/registry.test.ts src/lib/brand-discovery.test.ts src/lib/recently-viewed-history.test.ts src/lib/related-demo-listings.test.ts",
     "seed:demo-categories": "node --conditions=react-server --env-file=.env --import=tsx src/lib/server/scripts/seed-demo-categories.ts",
     "test:integration": "node --conditions=react-server --import=tsx --test src/lib/server/services/category-service.integration.test.ts"
   },
