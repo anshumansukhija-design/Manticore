@@ -17,27 +17,34 @@ function readWishlist(): DemoWishlistItem[] {
   }
 }
 
-function writeWishlist(items: DemoWishlistItem[]): void {
+function writeWishlist(items: DemoWishlistItem[]): boolean {
   try {
     window.localStorage.setItem(DEMO_WISHLIST_STORAGE_KEY, JSON.stringify(items));
+    return true;
   } catch {
     // Wishlist persistence is optional; storage restrictions should not break the page.
+    return false;
   }
 }
 
 export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
-  const [saved, setSaved] = useState(false);
+  const [items, setItems] = useState<DemoWishlistItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [storageNotice, setStorageNotice] = useState("");
 
   useEffect(() => {
-    setSaved(readWishlist().some((item) => item.slug === product.slug));
+    setItems(readWishlist());
     setLoaded(true);
   }, [product.slug]);
 
+  const saved = items.some((item) => item.slug === product.slug);
+
   const toggle = () => {
-    const next = toggleDemoWishlistItem(product, readWishlist());
-    writeWishlist(next);
-    setSaved(next.some((item) => item.slug === product.slug));
+    const next = toggleDemoWishlistItem(product, items);
+    setItems(next);
+    setStorageNotice(writeWishlist(next)
+      ? (next.some((item) => item.slug === product.slug) ? "Saved in this browser." : "Removed from this browser wishlist.")
+      : "Browser storage is blocked; this selection may not persist after navigation or refresh.");
   };
 
   return (
@@ -52,7 +59,7 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
         {saved ? "♥ Remove from demo wishlist" : "♡ Save to demo wishlist"}
       </button>
       <p className="mt-2 text-xs text-gray-500" aria-live="polite">
-        {loaded ? (saved ? "Saved in this browser." : "Wishlist is stored only in this browser.") : "Checking browser wishlist…"}
+        {loaded ? (storageNotice || (saved ? "Saved in this browser." : "Wishlist is stored only in this browser.")) : "Checking browser wishlist…"}
       </p>
     </div>
   );
@@ -61,6 +68,7 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
 export function DemoWishlistProducts() {
   const [items, setItems] = useState<DemoWishlistItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [storageNotice, setStorageNotice] = useState("");
 
   useEffect(() => {
     setItems(readWishlist());
@@ -70,12 +78,17 @@ export function DemoWishlistProducts() {
   if (!loaded || items.length === 0) return null;
 
   const clearWishlist = () => {
+    let cleared = false;
     try {
       window.localStorage.removeItem(DEMO_WISHLIST_STORAGE_KEY);
+      cleared = true;
     } catch {
-      // The visible list still clears if browser storage is unavailable.
+      // The visible list still clears for this page if storage is unavailable.
     }
     setItems([]);
+    setStorageNotice(cleared
+      ? "Wishlist cleared from this browser."
+      : "Could not clear browser storage; saved items may reappear after refresh.");
   };
 
   return (
@@ -105,8 +118,8 @@ export function DemoWishlistProducts() {
           </article>
         ))}
       </div>
-      <p className="mt-3 text-xs text-gray-500">
-        Stored locally in this browser only. Saved details are demo snapshots; they do not confirm current price, stock or availability and are not synced to an account.
+      <p className="mt-3 text-xs text-gray-500" aria-live="polite">
+        {storageNotice || "Stored locally in this browser only. Saved details are demo snapshots; they do not confirm current price, stock or availability and are not synced to an account."}
       </p>
     </section>
   );
