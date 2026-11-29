@@ -662,3 +662,107 @@ Before every task, compare target requirements with current main, actual files a
 - Screenshot_20261129-160206.png: category browser reference described in Sections 6 and 18.
 
 Sources are planning inputs, not proof of feature completion. Future source material must be incorporated into relevant sections, traceability and project controls; conflicts must be recorded before implementation.
+
+
+---
+
+## 41. Operational missing-spec addendum and decision tables
+
+This addendum is required before implementing commerce, advertising, AI search, media, localization, privacy or production CI. Distinguish **fixed safety rules**, **proposed defaults**, and **market/provider settings**. Do not silently turn an illustrative default into a legal, financial or production policy. Record owner, rationale, scope, effective date, config key, test evidence and rollback for production decisions.
+
+### 41.1 Order lifecycle state machine
+Use separate order, payment, fulfillment, return/refund and settlement states; one status cannot represent multi-seller and partial outcomes.
+
+Baseline order states: draft/cart; awaiting_payment; confirmed; processing; partially_fulfilled; fulfilled; delivered; completed; cancelled; exception/on_hold; closed. Example path: awaiting_payment → confirmed → processing → partially_fulfilled/fulfilled → delivered → completed. Cancellation is a request evaluated against payment, fulfillment, seller and policy boundaries—not a client-set status. Every transition has permitted actor/role, preconditions, side effects, event, reason and audit requirement. Admin override is restricted, reasoned and cannot bypass accounting/inventory invariants.
+
+Payment attempt states: created → requires_action/processing → authorized (if supported) → captured/paid; alternatives: failed, cancelled, expired, voided, partially_refunded, refunded, disputed/chargeback, reconciliation_required. Verified provider evidence—not browser redirect—confirms payment. Multi-shop orders have seller-specific suborders/fulfillment groups and independent partial states.
+
+### 41.2 Reservation TTL, expiry and late payment
+**Proposed default:** 15-minute reservation TTL, configurable by market/payment provider/checkout type and approved before production.
+
+Reservation states: active, consumed, released, expired, exception. Reserve atomically; prevent concurrent oversell. Expiry worker is a convenience, not correctness dependency: checkout/webhook must independently validate expiration. Release only when payment/authorization state permits. If a late success arrives after stock release, atomically re-reserve; if unavailable, do not oversell—void/refund according to provider capability, mark exception/reconciliation, notify and audit. Reservation and stock movement ledger is append-only; adjustments require reason/permission. Backorders/preorders require a separate explicit policy.
+
+### 41.3 Payment webhooks and idempotency
+Verify signatures; deduplicate by provider + event ID; handle out-of-order events without regressing captured state; validate provider object/version. Every capture/refund/payout uses provider idempotency keys. Unknown outcome means reconcile before retry, never blindly repeat. Store provider IDs, amount/currency, event time and verification/reconciliation result; redact payloads. Payment success with order-confirmation timeout must resolve through idempotent lookup, not create a duplicate order or second charge.
+
+### 41.4 Commission, tax, refund and payout accounting
+These are design defaults pending owner/accounting/legal review per market.
+
+- **Proposed commission base:** eligible item subtotal after seller-funded item discount; exclude separately charged shipping, tax and tips/fees unless a documented contract/market rule says otherwise.
+- Platform-funded discount is separately ledgered and does not automatically reduce seller commission base.
+- Preserve immutable line snapshots: item price, quantity, discount source, tax, shipping allocation, currency, commission rule/version, seller net and rounding method.
+- Tax comes from configured jurisdiction/product/transaction facts and approved engine; no global hardcoded rate.
+- Partial refunds allocate item/tax/shipping/discount/commission/fees against original snapshots, not current rates/rules.
+- **Proposed payout eligibility:** delivery + applicable return/dispute hold elapsed + no unresolved payment/verification hold; exact period is market/contract-configurable and owner-approved.
+- Seller payable, reserve, commission, refund, provider fee and payout are ledger entries, not mutable status-derived balances. Payout states: pending, eligible, scheduled, processing, paid, failed, held, reversed/reconciled. Failed payouts remain payable and require reconciliation.
+- Currency is fixed per transaction. FX records source rate/time/fees/rounding; historic currency is never rewritten. Reconcile order ledger, provider, refunds, settlement and payout.
+
+### 41.5 Advertising charge model and eligibility
+Each campaign explicitly chooses CPC, CPM, fixed placement/sponsorship, or approved hybrid; define rate/bid, currency, attribution, schedule/timezone, placement, market, targeting, daily/total caps, creative approval and billing status. Do not implement every model prematurely.
+
+Sponsored placements are clearly labeled and independently ranked from organic results. Define click/impression eligibility, deduplication, bot/self-click filtering, invalid-traffic credits and appeal before billing. Charge only from server-side validated events. Immediately suppress out-of-stock, paused, suspended, expired, prohibited or market-ineligible listings; pause spend if eligibility cannot be verified. Maintain campaign ledger, invoice, budget alerts, reconciliation and stop-spend control.
+
+### 41.6 Database constraints, indexes and deletion
+Declare required/null fields, uniqueness scope, ownership/FKs, indexes, retention and deletion behavior per entity before migration.
+
+Candidate constraints: slug unique by entity type and market/domain scope with slug history/redirect; seller SKU unique within shop or documented organization scope; provider + event/object ID unique; idempotency key unique within actor/operation/provider scope and retention; normalized verified login unique per rules; reservation/order-line uniqueness where duplicate allocation is invalid; category path/slug consistent with hierarchy.
+
+Index measured query patterns: public listing eligibility/market/category; shop catalogue; SKU; order/customer/seller; inventory ledger; payment events; campaign pacing; audit actor/target/time and search facets. Use reviewed migrations and query plans.
+
+Prefer archive/deactivation/soft deletion where history/relationships matter. Hard-delete only when lawful and no financial, dispute, audit or referential obligation remains. Privacy deletion may anonymize while retaining legally required transaction evidence. Define lifecycle and restore/reuse rules per entity; never cascade-delete finance/audit evidence because a shop/product/user is archived.
+
+### 41.7 AI search schema, ambiguity and budgets
+AI is a typed query interpreter, not a catalogue source or transaction agent. Illustrative allowlisted response shape: query_text; category_ids; brand_ids; shop_ids; attributes [{attribute_id, operator, value}]; price {min_minor, max_minor, currency}; condition; availability; sort; market_id; bounded page_size; clarification_required; clarification_reason. All fields optional as allowed by schema. No SQL, arbitrary fields, executable expressions, unverified IDs or product facts.
+
+Application validates IDs/attributes/operators/values against taxonomy and market policy, then runs normal authorized search. Ambiguous high-impact constraints (compatibility, size, medical/industrial specs) require clarification; low confidence falls back to keyword search and displays applied filters. No results must not fabricate matches.
+
+Proposed initial evaluation targets, to be measured before production: AI interpretation timeout 2 seconds p95; keyword search 500 ms p95; AI-assisted end-to-end search 2 seconds p95 under agreed load. Set provider token, rate and cost caps. Version evaluation cases for typos, multilingual queries, SKU/model, synonyms, negation, attributes, ambiguity, no-result, injection and restricted products. Re-evaluate prompts/models/ranking before rollout.
+
+### 41.8 Media upload and image processing
+Use authenticated upload intents/server-side storage adapter. Validate detected MIME/magic bytes, extension, size, dimensions, decoded pixel count and ownership; never trust client metadata. Proposed initial image types: JPEG, PNG, WebP, AVIF; max source 10 MB and bounded pixel count. Disable SVG uploads unless a reviewed sanitization/rasterization pipeline exists. Quarantine/scanning/moderation before public use.
+
+Store originals under controlled access; generate responsive thumbnail/card/detail variants with bounded dimensions and stable asset IDs. Private assets use controlled/signed access; no storage credentials in client. Track states initiated, uploaded, scanning, processing, approved, rejected, cleanup_pending. Informative images require localized alt text; decorative images empty alt. Track rights/takedown. Orphan cleanup uses grace period/reference scan and must preserve draft, order, dispute and audit evidence.
+
+### 41.9 Localization and translation fallback
+Store stable language-neutral IDs separately from localized labels/content. Localize category/attribute labels/options, CMS, menus, policies/help and templates by locale/version. Product/seller text has source locale; machine translation is internally labeled and reviewed; never auto-alter technical specs, legal text or safety claims without approval.
+
+Fallback: requested locale → market default locale → platform default. Missing critical legal/checkout text blocks market/page activation or uses an explicitly approved fallback. Currency, tax, units, timezone and policy are market settings, not translations. Version translations and refresh indexes. Test RTL, collation, pluralization, date/number formatting, localized slugs/redirects and completeness.
+
+### 41.10 Stage 0 bootstrap and manifest lock
+Before implementation after a roadmap/source change:
+1. Inspect current branch/remote, working tree and control docs; preserve local edits.
+2. Reconcile source stage numbers against completed commits, actual code, dependencies and CI. Never renumber completed work merely to match a new document.
+3. Create mapping: source stage → capability → prerequisite → status/evidence → next safe work.
+4. Approve exact manifest paths, purpose, dependencies and status before creating/modifying code.
+5. Update MASTER_STATE, relevant API/data/dependency docs and batch log; record conflicts, blockers and owner decisions.
+6. Freeze next batch (maximum 1–3 files under the project process), implement, inspect diff, test, fix/re-review and update controls.
+This is a planning gate, not authority to decide legal, commercial or provider policy.
+
+### 41.11 Environment variables, secrets and CI
+Document variable names/purpose in a checked-in example with placeholders only. Plan categories as required: database/pooled connection; auth/session signing and OAuth clients; object storage; AI/search provider; payment secrets/webhook signing/test-live mode; email/SMS/WhatsApp; consent-aware analytics/Google/Meta; queue/cache/monitoring and encryption-key references.
+
+Validate required variables for enabled capabilities. Server secrets never enter client bundles, logs, screenshots, errors or git. Use separate credentials per environment, least privilege, documented owner/rotation/revocation and incident runbook. Optional missing integration should disable that capability with health status, not break browsing.
+
+CI baseline for app changes: reproducible lockfile install; format/lint; typecheck; unit tests; integration tests for changed contracts; production build; migration/schema validation; dependency/secret scanning as available; browser/e2e smoke tests for critical journeys when infrastructure exists. Branch protection requires applicable checks. Record unavailable checks honestly; build success alone is not domain/security/browser proof.
+
+### 41.12 Privacy, retention, export and deletion
+Create data inventory with purpose, lawful basis/consent, owner, sensitivity, provider, access, retention and export/deletion behavior. Retention durations require market/legal review, not one global guess.
+
+Minimize/redact logs; restrict security/audit records. Support tickets and attachments have access/retention rules. Provide authenticated user export and privacy request workflow with identity verification, status, evidence and exceptions. Account deletion revokes sessions/tokens, disables account, removes/anonymizes public profile and unnecessary data, unlinks integrations and retains only legally required transaction/dispute evidence under restricted access. Document search/cache/derived-system and backup expiry; don't claim immediate physical backup deletion if it is scheduled. Consent is purpose- and market-specific, revocable and propagated to processors.
+
+### 41.13 Storefront, cart and checkout edge cases
+- Out-of-stock variant remains identifiable but cannot be selected/added; never silently substitute. Notification is optional and consented.
+- Paused/suspended/discontinued deep link shows safe unavailable/gone state or relevant category/shop redirect; do not expose moderation details or redirect to unrelated product.
+- Zero-result filters retain applied filters, offer clear/relax controls, validate page number and never show unrelated results as matches.
+- Price change after cart add: show current price and change notice; material change requires acknowledgement before payment.
+- Stock drop: atomically revalidate/reserve; clearly adjust/remove unavailable quantity and ask confirmation if contents change.
+- Ineligible listing, unsupported market/shipping or invalid seller blocks checkout before charge.
+- Cart is not a stock guarantee without active reservation; expired hold must revalidate.
+- Partial fulfillment/cancel/return/refund is per line/fulfillment group.
+- Deep links preserve safe product context when allowed, mark unavailable and link to relevant category/brand/shop; use 404/410 only when no safe historical page is allowed.
+
+### 41.14 Decision register and production gates
+Before activating each related production capability, record owner-approved decisions for reservation TTL; cancellation/completion boundaries; commission/discount/refund/payout rules; tax/invoice engine; ad charging/attribution/invalid traffic; AI provider/model/schema/budgets/evaluation; media/storage/retention; locale fallback/completeness; privacy retention/deletion; secrets/rotation and incident response.
+
+Each record includes owner, rationale, market/provider scope, effective date, config key, migration impact, tests, monitoring and rollback/disable path. Unresolved financial/legal/provider decisions block live activation, but need not block safe demo UI or non-purchasing catalogue work.
+
