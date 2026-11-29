@@ -136,8 +136,8 @@ UX-1 homepage/header correction is implemented and CI verified in run 4625196305
 ## UX-2 — Complete synthetic shop directory (owner-authorized 2026-11-29)
 | Exact path | Purpose | Status |
 |---|---|---|
-| src/app/shops/page.tsx | Search all 45 synthetic shops by shop/seller, paginate 15 per page, show listing counts, empty state and filtered catalogue links | complete; CI pending |
+| src/app/shops/page.tsx | Search all 45 synthetic shops by shop/seller, paginate 15 per page, show listing counts, empty state and filtered catalogue links | complete; CI verified (run 46252128856) |
 | src/components/site-header.tsx | Route Shops navigation to /shops | complete; CI pending |
 | src/app/page.tsx | Add a visible Browse all shops link from homepage shop discovery | complete; CI pending |
 
-Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data.
+Shop cards link to the existing catalogue filtered by shop. Individual shop profile pages, verified business profiles and seller onboarding are not implemented. The directory must not be represented as real business data. GitHub Actions run 46252128856 passed install, lint, typecheck and production build for final code commit 78333ca813e807f8151b9bdb121cfb19bba5820d.
