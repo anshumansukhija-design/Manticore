@@ -92,3 +92,16 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [ ] Individual shop profiles and real business verification remain future work.
 
 - [x] UX-2 homepage displays all 30 synthetic category tiles; CI run `46252224262` passed install, lint, typecheck and build for commit `6539beb8e7a0457a8dd18a856c032790f46945b8`.
+
+
+## UX-3 category browser acceptance
+- [x] `/categories` presents category navigation alongside selected category content.
+- [x] All 30 existing synthetic categories are available in the category navigation.
+- [x] Selected category is URL-driven and invalid values fall back safely.
+- [x] Each category exposes its 12 existing item templates as catalogue links filtered by category and item query.
+- [x] Category header navigation opens `/categories`.
+- [x] Demo taxonomy and synthetic catalogue disclosure are visible.
+- [x] Desktop sticky sidebar/grid and mobile horizontal category rail/2-column tile styles are defined.
+- [x] Keyboard focus-visible styles are defined for category and product-type links.
+- [ ] GitHub Actions install, lint, typecheck and production build for UX-3 branch.
+- [ ] Owner-side desktop/mobile visual review and click-through of category and product-type links.
