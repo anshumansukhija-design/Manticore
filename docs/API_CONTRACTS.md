@@ -102,3 +102,8 @@ Future API families must cover the Section 44 Admin, Seller, Customer and intern
 
 Every mutation requires server-side authentication, role plus object/tenant/market authorization, validated state transition, idempotency where repeatable, consistent typed errors, audit/correlation IDs and rate limits. Bulk endpoints require row-level outcomes. Do not expose provider secrets or permit client-controlled status, price, stock, tenant or balance fields. This registers API coverage targets; route implementations are not claimed.
 
+
+
+## Section 45 API contract follow-up
+
+Section 45 additionally requires contracts for controlled product merge/split and recall workflows; price validation/history; B2B RFQ/quote/PO; support cases and SLA escalation; bulk import/export job creation/status/error reports; versioned configuration/feature flags; API compatibility/deprecation; webhook delivery/replay/dead-letter controls; operational health/incident endpoints; and seller offboarding. Define typed errors, scope/ownership checks, pagination, idempotency, audit and redaction per contract. This is planned contract coverage, not implemented endpoints.
