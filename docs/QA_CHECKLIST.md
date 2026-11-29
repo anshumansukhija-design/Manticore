@@ -403,3 +403,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] GitHub Actions run 46315088885 passed on exact main head `d21ee93ab5e841b55c9ad705c173dba1a4672f7a`: lint, type-check and production build.
 - [ ] Owner-side browser review: responsive layout, touch interaction, keyboard focus and screen-reader announcement.
 - [x] Confirmed scope is display-only; no SKU/price/stock/cart/checkout behavior.
+
+## DEMO-WISHLIST-1 CI evidence — 2026-11-30
+- [x] Helper tests cover missing/corrupt/oversized/non-array storage, invalid slug/art/name, duplicate slug, bounded record count, add/remove and invalid additions.
+- [x] GitHub Actions run [46315910093](https://github.com/anshumansukhija-design/Manticore/actions/runs/46315910093) passed on exact code head `01fe6be38caa18511ae846865e8a5301d0507755`: install, lint, server/model tests, MongoDB category integration, type-check and production build.
+- [x] Static review confirms versioned storage, bounded/validated snapshots, no price/stock/account/contact/location data, internal product links, storage exception handling, and no cart/checkout/inventory mutation.
+- [ ] Owner browser acceptance: save/remove on product detail; homepage display and clear; storage unavailable/corrupt cases; navigation between product slugs; mobile layout; keyboard focus and screen-reader announcements.
+- [ ] No account/cross-device sync, wishlist alert, live wishlist count or trending/wishlist merchandising is claimed. Synthetic demo disclosure remains required.
