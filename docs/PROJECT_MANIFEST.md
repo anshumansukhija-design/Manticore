@@ -557,3 +557,31 @@ Batch limit: three application files. No new routes, dependencies, service domai
 | `src/app/globals.css` | Global focus visibility, skip-link presentation, ≥44px mobile quick-nav targets, and responsive header sizing | Keyboard focus visible; skip link visible on focus; touch targets ≥44px; header adjusted for tablet and 320px widths; reduced-motion retained | in-progress |
 
 Batch limit: three application files. No new routes, dependencies or feature claims. Full responsive, keyboard, contrast and screen-reader audits remain outstanding.
+
+
+## NAV-2 — storefront navigation registry and coherent menus (owner-authorized 2026-11-30)
+
+Re-read the owner's frontend requirements Sections 1–4 and the complete Navigation Menus Specification Sections A–R. This batch applies the shared-registry rule to the currently implemented synthetic storefront only. It does not expose incomplete account, cart, order, offers, seller-portal or admin-portal workflows. Existing compact shop directory cards and their explicitly fictional addresses are preserved.
+
+### NAV-2A — registry and storefront components
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/navigation/registry.ts` | Define typed, stable-ID navigation items and a shared implemented/enabled visibility filter for supported storefront surfaces | No dead destination; unimplemented items remain hidden; registry is consumed by header/footer; no authorization implication | approved |
+| `src/components/site-header.tsx` | Use registry for header and mobile navigation; add a compact, horizontally scrollable category-family row sourced from current demo taxonomy; keep search and accessible menu behavior | Homepage-led header; category chips data-driven from fixture; catalogue searchable; mobile menu and bottom navigation keyboard-accessible; no fake offers/account/cart/orders/market selector; preserve skip-link and focus baseline | approved |
+| `src/components/site-footer.tsx` | Render implemented footer discovery links from the shared registry and keep unsupported support/legal/seller destinations non-clickable/hidden | Footer links resolve to existing routes/sections only; no dead links; demo disclosure retained | approved |
+
+Batch limit: three application files. No new route, dependency, seller/customer/admin workflow, account/cart/order action, live campaign, market selector, real business data or backend capability is authorized.
+
+### NAV-2B — responsive menu presentation
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/app/globals.css` | Style category-family row, registry-driven header/footer links and revised mobile navigation | At 320–1920px design widths, no horizontal page overflow; category row scrolls within its own region; 44px touch targets; visible focus; reduced motion respected; existing compact shop cards unchanged | approved |
+
+Batch limit: one application file. Browser visual, keyboard and screen-reader acceptance remains owner-side and must not be claimed from CI alone.
+
+### NAV-2 documentation closeout
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `docs/MASTER_STATE.md` | Record current registry/menu scope and explicit unimplemented surfaces | No production marketplace or portal capability claimed | approved |
+| `docs/BATCH_LOG.md` | Record changed paths, self-review, CI and owner-side verification limitations | Only observed evidence reported | approved |
+| `docs/PROJECT_MANIFEST.md` | Record exact-path authority and actual status | Status updated only after code/CI evidence | complete |
