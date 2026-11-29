@@ -30,7 +30,7 @@ export default async function DemoProductDetail({
       </aside>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className={"product-image product-" + listing.art + " min-h-[320px] lg:min-h-[480px]"} aria-label="Synthetic product illustration">
+        <div className={"product-image product-" + listing.art + " min-h-[320px] lg:min-h-[480px]"} role="img" aria-label="Synthetic product illustration">
           <span className="product-art-symbol" aria-hidden="true">{listing.symbol}</span>
           <span className="product-image-label">SYNTHETIC TEST ITEM</span>
         </div>
