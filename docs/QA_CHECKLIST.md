@@ -70,3 +70,13 @@ Mandatory self-review procedure: follow [SELF_REVIEW_PROTOCOL.md](./SELF_REVIEW_
 - [ ] Color contrast and semantic headings reviewed in browser.
 - [ ] Loading, empty, error and success states exist.
 - [ ] Mobile and desktop layouts reviewed.
+
+## UX-1 homepage and header acceptance
+- [x] Homepage visibly presents categories, featured products, shop discovery and brand discovery using clearly synthetic demo data.
+- [x] Homepage and header search submit to the implemented `/products` route.
+- [x] Category/shop/brand tiles pass the appropriate URL filters.
+- [x] Header navigation no longer advertises dead login/cart/seller routes or redundant Discover/Products/Shops top-level pages.
+- [x] Homepage discloses that seller onboarding and complete shop profiles are not live.
+- [ ] CI install, lint, typecheck and build for UX-1 commits.
+- [ ] Owner-side desktop/mobile browser review of homepage layout and search/navigation behavior.
+- [ ] Complete searchable shop directory/profile and business directory are still required future work.
