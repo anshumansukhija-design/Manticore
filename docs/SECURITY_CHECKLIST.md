@@ -218,3 +218,12 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [ ] Initial AccessGrant, exactly one readiness-approved OAuth method activation and immutable audit event commit in one MongoDB transaction; a singleton revision compare-and-set serializes concurrent attempts.
 - [ ] No public bootstrap route, client-supplied email/user/role, OTP activation, credential logging or repeatable admin-grant path is introduced.
 - [ ] Owner-run command requires explicit provider selection and must not print secrets; production database transaction topology and provider console/callback setup remain deployment-owner gates.
+
+## First-admin OAuth bootstrap — implementation status (2026-11-30)
+- [x] Owner identity comes only from server-side MANTICORE_BOOTSTRAP_ADMIN_EMAIL; active canonical account, verified email and persisted selected provider identity are required.
+- [x] Existing active platform-admin state blocks bootstrap; provider readiness and credential presence are checked server-side without returning secret values.
+- [x] First admin grant, exactly one OAuth method enablement and audit event are atomic in MongoDB; singleton revision CAS serializes concurrent attempts.
+- [x] Audit failure aborts the transaction; replay and concurrent invocation tests prevent duplicate active grants.
+- [x] No public bootstrap endpoint, arbitrary user ID, client-supplied role, OTP enablement or secret logging is introduced; CLI requires an explicit confirmation flag.
+- [ ] Owner must configure private secrets and complete verified provider sign-in before manually invoking the CLI.
+- [ ] Production database topology, database-level least-privilege audit permissions, owner browser acceptance, route protection and recovery remain release gates.
