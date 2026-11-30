@@ -2363,3 +2363,9 @@ Purpose: show approved-seller active public shops in the homepage shop discovery
 ### Boundaries
 - Read-only homepage discovery; reuse existing public shop service and route. No new model/schema/dependency, seller write/auth, moderation, inventory, checkout, production seed/import or market activation.
 - Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## HOME-PUBLIC-SHOPS-1 — implementation record; CI pending (2026-11-30)
+- Homepage DB mode now loads up to four active shops linked to approved SellerProfiles and renders public shop/seller names using existing shop profile links. No ratings, address, count or availability is claimed. No DB URI retains synthetic demo shop cards.
+- Product and shop query failures are handled independently: a shop-query failure does not hide successful public products, and a product-query failure does not hide successful public shops. Import failure gives both sections their own unavailable state.
+- Final code head: `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19`. Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889) is running; do not mark verified until it passes. Owner browser/accessibility acceptance remains pending.
