@@ -1613,3 +1613,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 
 ## DOC-RECON-BATCHLOG-1 — batch log update (2026-11-30)
 - Added these append-only records to make the two completed documentation batches auditable. This update is documentation-only and does not certify CI, production readiness or owner browser acceptance.
+
+
+## AUTH-METHOD-ADMIN-API-1 — implementation and verification record (2026-11-30)
+
+- Implemented read-only snapshot support with revision-1 disabled defaults and strict complete-catalogue validation; implemented admin GET/PATCH handlers with canonical active-admin authorization, strict request/response validation, safe readiness and errors, and delegation to the existing transactional update service.
+- Added route tests for authorization, full response shape, malformed/strict inputs, duplicate methods, service delegation, conflicts, safe failure handling, default snapshots, persisted snapshots and corrupt/extra-field snapshots. Registered the route test in `package.json` (Batch B); no dependency or package-lock change.
+- Source commits: snapshot service `60f2bae9e0e0d226c93f41acfa616aa9b30ac912`; route `11e2ba3fc1c11dec84008503b7a2d5c2fb16b598`; route tests `13ed68edcb949fe3d053608014b8cb4f9ab489a3`; package registration `d09816220ff36dad2b2243801180ad5d0eddeb97`; response hardening `8513c6932dca0dcb1a55f0975f4754c49b0d3054`; added snapshot/readiness tests `7155c239e5abf69f5fc5e0e68b2ddb789c7034cf`.
+- Contract documented in `docs/API_CONTRACTS.md`; manifest path/status updated. Account B files, new providers, database schema, dependencies, package lock, provider activation and first-admin bootstrap were not changed.
+- CI on code head `8513c6932dca0dcb1a55f0975f4754c49b0d3054` passed run [46408719729](https://github.com/anshumansukhija-design/Manticore/actions/runs/46408719729). Additional test commit `7155c239e5abf69f5fc5e0e68b2ddb789c7034cf` has run [46408900324](https://github.com/anshumansukhija-design/Manticore/actions/runs/46408900324); docs/API contract commit `a92cf1c8818e78d256e4bf16fadea63976e2b6c9` has run [46408966293](https://github.com/anshumansukhija-design/Manticore/actions/runs/46408966293). Both were still in progress when this log entry was authored. Verify exact final branch head before marking the batch verified.
+- No owner-side browser/provider/bootstrap or production deployment acceptance is claimed.
