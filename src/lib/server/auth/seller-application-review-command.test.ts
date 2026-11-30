@@ -14,7 +14,7 @@ const adminGrant: TrustedAccessGrant = {
   scopeId: null,
 };
 
-function baseInput(overrides: Record<string, unknown> = {}) {
+function baseInput(overrides: Partial<Parameters<typeof buildSellerApplicationReviewCommand>[0]> = {}) {
   return {
     accountStatus: "active",
     reviewerUserId: reviewerId,
