@@ -19,6 +19,12 @@ const sellerProfileSchema = new Schema(
       match: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
       maxlength: 160,
     },
+    // Null preserves legacy public seller profiles until an approved account link exists.
+    ownerUserId: {
+      type: Schema.Types.ObjectId,
+      ref: "UserAccount",
+      default: null,
+    },
     status: {
       type: String,
       enum: ["draft", "pendingReview", "approved", "suspended", "closed"],
@@ -33,6 +39,13 @@ const sellerProfileSchema = new Schema(
 );
 
 sellerProfileSchema.index({ slug: 1 }, { unique: true });
+sellerProfileSchema.index(
+  { ownerUserId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { ownerUserId: { $type: "objectId" } },
+  },
+);
 sellerProfileSchema.index({ status: 1, createdAt: -1 });
 
 const shopSchema = new Schema(

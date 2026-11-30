@@ -22,12 +22,30 @@ function shopInput() {
   };
 }
 
-test("SellerProfile defaults to draft and normalizes slug", async () => {
+test("SellerProfile defaults to draft and preserves legacy unbound identity", async () => {
   const seller = new SellerProfile(sellerInput());
   await seller.validate();
 
   assert.equal(seller.status, "draft");
   assert.equal(seller.slug, "example-seller");
+  assert.equal(seller.ownerUserId, null);
+});
+
+test("SellerProfile accepts a valid account owner and rejects malformed owner IDs", async () => {
+  const ownedSeller = new SellerProfile({
+    ...sellerInput(),
+    ownerUserId: new Types.ObjectId(),
+  });
+  await ownedSeller.validate();
+  assert.equal(ownedSeller.ownerUserId instanceof Types.ObjectId, true);
+
+  const malformedOwner = new SellerProfile({
+    ...sellerInput(),
+    ownerUserId: "not-an-object-id",
+  });
+  await assert.rejects(malformedOwner.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "ownerUserId"),
+  );
 });
 
 test("SellerProfile requires display name and rejects malformed slug", async () => {
@@ -93,6 +111,13 @@ test("seller profile and shop declare unique public slugs", () => {
   assert.ok(sellerIndexes.some(([keys, options]) =>
     keys.slug === 1 && options.unique === true,
   ));
+  const uniqueOwnerIndex = sellerIndexes.find(([keys, options]) =>
+    keys.ownerUserId === 1 && options.unique === true,
+  );
+  assert.ok(uniqueOwnerIndex);
+  assert.deepEqual(uniqueOwnerIndex?.[1].partialFilterExpression, {
+    ownerUserId: { $type: "objectId" },
+  });
   assert.ok(shopIndexes.some(([keys, options]) =>
     keys.slug === 1 && options.unique === true,
   ));
