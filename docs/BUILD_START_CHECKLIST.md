@@ -9,9 +9,9 @@ Last verified: 2026-11-30
 - Current application: Next.js App Router synthetic storefront; no production commerce or backend services.
 - Current routes: `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`.
 - The category browser and unlimited-depth taxonomy requirements are present in current `main`.
-- No open pull requests or open issues were found during the build-start audit.
-- PR #1 (category browser) and documentation PRs #5/#6 are closed unmerged; their relevant category/navigation or requirements content has been incorporated directly into current `main`. They are not pending merge work. Do not reopen or merge stale branches without comparing their exact diff first.
-- Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 1–66.
+- Current review state: backend PR #9 and frontend PR #10 are open, draft and unmerged. PR #9 must be owner-reviewed first; do not merge either PR without explicit owner approval.
+- PR #1 (category browser) and documentation PRs #5/#6 are historical/closed; compare exact diffs before any revival.
+- Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 1–72.
 - Exact-path authority: `docs/PROJECT_MANIFEST.md`.
 - Current implementation/evidence: `docs/MASTER_STATE.md`, `PROJECT_STATUS.md`, and `docs/REQUIREMENTS_TRACEABILITY.md`.
 
@@ -125,7 +125,7 @@ This dated snapshot supersedes conflicting earlier route, PR, and requirement-ra
 
 ### Current repository/PR state
 - Account A work is on `feature/account-a-platform`, tracking `origin/feature/account-a-platform`; do not commit directly to `main`.
-- PR #9 is an open draft documentation PR. Its prior exact-head CI run [46406628239](https://github.com/anshumansukhija-design/Manticore/actions/runs/46406628239) passed on head `bed033f3a784e504f9f57f19c137787df7036c17`. Subsequent documentation commits change the head; verify CI against the latest PR head before calling the PR verified.
+- PR #9 is the backend auth-method settings API and atomic first-admin OAuth callback bootstrap PR, not a documentation-only PR. Its current pre-doc-correction head `8dc45e49f00b8f27065b5fbf9a91801d14716ed1` had exact-head CI [46426718072](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426718072) pass. Any subsequent documentation commit changes the head; verify CI on the new exact head.
 - Current public route surface on the audited source includes `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`, `/brands`, `/brands/[slug]`, `/wishlist`, `/admin`, Auth.js `/api/auth/*`, and `/api/search/suggest`. Demo catalogue/shop content is synthetic. The admin route is a protected landing shell, not a complete admin portal.
 - Production catalogue, full customer/seller/admin workflows, OTP, cart/checkout/orders, inventory reservation, payment/refund/settlement, shipping/returns/support, production AI search and production deployment remain incomplete.
 
@@ -149,3 +149,16 @@ Next.js may rewrite `next-env.d.ts` during development, and package-manager scri
 
 ### First-admin owner gate
 The first-admin service/CLI is implemented and CI-tested, but provider setup, verified owner OAuth sign-in and explicit owner execution remain pending. Never run `npm run bootstrap:first-admin` automatically or ask the owner to paste credentials into chat.
+
+
+## PR #9 owner-review preparation — authoritative current status (2026-11-30)
+
+This section supersedes the stale PR #9 description above and older snapshots that label it documentation-only or cite a previous head. Historical records remain for audit purposes only.
+
+- Backend PR #9: `feature/account-a-platform` → `main`; open, draft, unmerged. Current head before this documentation cleanup: `8dc45e49f00b8f27065b5fbf9a91801d14716ed1`.
+- Scope verified against `docs/PROJECT_MANIFEST.md`: 19 changed paths comprising 7 docs/control files, `package.json`, and 11 backend implementation/test files. Approved implementation areas are the admin auth-method settings API and atomic first-admin OAuth callback bootstrap; this is not documentation-only.
+- Exact-head CI [46426718072](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426718072) passed on the above head. It does not cover this docs correction; wait for CI on the resulting new head.
+- No unresolved inline review threads were found. The existing owner discussion requested the first-admin grant bootstrap; the implementation and tests are now present. PR remains draft pending final owner review.
+- Security boundaries: no secrets inspected/changed; no auth method enabled by this review; no bootstrap CLI run; no merge or main change. The transaction retains verified configured-owner checks, active-admin and permanent audit-marker replay denial, CAS serialization, atomic grant/audit and fail-closed behavior.
+- Owner next action: review the final diff and exact-head CI result, then explicitly approve/merge PR #9. PR #10 remains dependent on #9 being merged first.
+
