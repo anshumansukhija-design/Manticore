@@ -1009,3 +1009,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: only Google/Apple; configured valid email must match provider-verified email; trusted admin state must be exactly absent; unknown state fails closed; no role grant occurs.
 - Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`.
 - Not implemented: callback integration, admin-state database query, initial admin grant/bootstrap command, settings enablement, route/UI.
+
+
+## First-admin OAuth callback exception — verification update (2026-11-30)
+- Evidence: `src/lib/server/auth/first-admin-oauth-bootstrap-policy.ts`, `src/lib/server/services/oauth-account.ts`, `src/lib/server/auth/auth-config.ts`, and their tests.
+- Verified: callback passes provider-verified email to the canonical resolver; resolver checks active platform-admin state from persisted grants and active canonical accounts; the narrow exception allows only configured verified Google/Apple owner identity while no active admin exists; no role grant or method enablement occurs in the callback.
+- Exact-head CI [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970) passed on `3ea02f55ba14c0aaae3b92d82968f368f361194b`.
+- Not implemented: initial AccessGrant, atomic owner bootstrap + auth-method activation + audit, owner-run CLI, login UI, private route guards or owner-side provider credentials.
