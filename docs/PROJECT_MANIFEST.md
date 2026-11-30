@@ -2951,7 +2951,7 @@ Purpose: make the owner-requested single-node MongoDB replica set start securely
 
 | Exact path | Purpose | Acceptance |
 |---|---|---|
-| `.env.example` | Document ignored local keyfile path | No key material committed |
+| `.env.example` | Document local replica-set connection string and local-only database settings | No key material committed; internal key is held in a named Docker volume |
 | `.gitignore` | Ignore generated local MongoDB replica keyfile | Generated secret cannot be staged accidentally |
 | `compose.yaml` | Mount local keyfile read-only and pass it to mongod; retain health and one-shot replica initialization | Compose validates; MongoDB healthy and rs0 primary in CI |
 | `.github/workflows/ci.yml` | Generate ephemeral CI keyfile with restrictive permissions before starting MongoDB | CI initializes replica set, then runs full suite |
@@ -2968,3 +2968,10 @@ Purpose: make the owner-requested single-node MongoDB replica set start securely
 - CI prepares the keyfile, starts MongoDB, waits for health with diagnostics, and runs the idempotent rs0 initialization service.
 - Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36`: Compose, install, keyfile generation, MongoDB startup/health/replica initiation, lint, model tests, integration tests, type-check and production build.
 - Local setup requires the documented one-time `mongo-keyfile-init` command before starting MongoDB. Do not delete or reset volumes.
+
+
+## LOCAL-MONGO-REPLSET-KEYFILE-1 — exact-head verification (2026-11-30)
+- Internal keyfile generation now runs in a one-shot Mongo image container into named volume `mongo_keyfile_data`, with MongoDB user ownership and mode 0400. The main database mounts that volume read-only. No host secret file or production credential is used.
+- Fixed Compose shell argument handling after CI diagnostics showed the init container executed only the shell builtin instead of the full script. MongoDB now starts, passes health, and rs0 initialization elects a primary.
+- Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36` through full pipeline.
+- Local setup commands are recorded in README and BUILD_START_CHECKLIST. No volume reset is required.
