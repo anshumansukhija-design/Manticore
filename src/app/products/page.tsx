@@ -27,6 +27,8 @@ function boundedPrice(value: string): number | undefined {
 }
 
 const sortOptions = ["featured", "price-low", "price-high", "name", "newest"] as const;
+const databaseSortOptions = ["newest", "price-low", "price-high"] as const;
+type DatabaseCatalogueSort = (typeof databaseSortOptions)[number];
 const stockOptions = ["in-stock", "out-of-stock", "low-stock"] as const;
 const conditionOptions = ["new", "refurbished"] as const;
 
@@ -60,12 +62,17 @@ export default async function ProductsPage({
   const hasPriceFilter = Boolean(minPrice || maxPrice);
   const brandSlug = valueOf(params, "brand").trim().toLowerCase().slice(0, 160);
   const hasBrandFilter = Boolean(brandSlug);
+  const rawDatabaseSort = valueOf(params, "sort");
+  const databaseSort: DatabaseCatalogueSort = databaseSortOptions.includes(rawDatabaseSort as DatabaseCatalogueSort)
+    ? rawDatabaseSort as DatabaseCatalogueSort
+    : "newest";
+  const hasSortFilter = databaseSort !== "newest";
   let databaseBrands: PublicBrandOption[] = [];
   let databaseCatalogueUnavailable = false;
   let databaseCatalogueEmpty = false;
 
   if (process.env.MONGODB_URI) {
-    if (cursor && !/^[a-fA-F0-9]{24}$/.test(cursor)) {
+    if (cursor && (cursor.length > 512 || !/^[A-Za-z0-9_-]+$/.test(cursor))) {
       return (
         <main className="section container">
           <nav aria-label="Breadcrumb" className="section-description">
@@ -92,18 +99,20 @@ export default async function ProductsPage({
         minPrice: minPrice || undefined,
         maxPrice: maxPrice || undefined,
         brandSlug: brandSlug || undefined,
+        sort: databaseSort,
       });
     } catch {
       databaseCatalogueUnavailable = true;
     }
 
-    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug || searchQuery || hasPriceFilter || hasBrandFilter)) {
+    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug || searchQuery || hasPriceFilter || hasBrandFilter || hasSortFilter)) {
       const databaseFilterParams = new URLSearchParams();
       if (categorySlug) databaseFilterParams.set("category", categorySlug);
       if (searchQuery) databaseFilterParams.set("q", searchQuery);
       if (minPrice) databaseFilterParams.set("minPrice", minPrice);
       if (maxPrice) databaseFilterParams.set("maxPrice", maxPrice);
       if (brandSlug) databaseFilterParams.set("brand", brandSlug);
+      if (databaseSort !== "newest") databaseFilterParams.set("sort", databaseSort);
       const firstPageHref = databaseFilterParams.toString() ? "/products?" + databaseFilterParams.toString() : "/products";
       const nextPageParams = new URLSearchParams(databaseFilterParams);
       if (databasePage.nextCursor) nextPageParams.set("after", databasePage.nextCursor);
@@ -126,6 +135,14 @@ export default async function ProductsPage({
             {categorySlug && <input type="hidden" name="category" value={categorySlug} />}
             {searchQuery && <input type="hidden" name="q" value={searchQuery} />}
             <label className="flex flex-col gap-1 text-sm">
+              <span>Sort by</span>
+              <select className="min-w-48 rounded-md border border-gray-300 px-3 py-2" name="sort" defaultValue={databaseSort}>
+                <option value="newest">Newest</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
               <span>Brand</span>
               <select className="min-w-48 rounded-md border border-gray-300 px-3 py-2" name="brand" defaultValue={brandSlug}>
                 <option value="">All brands</option>
@@ -146,10 +163,10 @@ export default async function ProductsPage({
               <input className="w-36 rounded-md border border-gray-300 px-3 py-2" name="maxPrice" type="number" min="0" step="0.01" defaultValue={maxPrice} />
             </label>
             <button className="rounded-md bg-[#315b45] px-4 py-2 text-sm font-medium text-white" type="submit">Apply filters</button>
-            {(hasPriceFilter || hasBrandFilter) && <Link className="px-2 py-2 text-sm underline underline-offset-4" href="/products">Clear filters</Link>}
+            {(hasPriceFilter || hasBrandFilter || hasSortFilter) && <Link className="px-2 py-2 text-sm underline underline-offset-4" href="/products">Clear filters</Link>}
           </form>
           <aside className="mb-8 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
-            Database catalogue mode: synthetic products are not mixed into these results. {searchQuery ? "Search: " + searchQuery + ". Basic text search matches approved product names and descriptions; AI search is not enabled. " : ""}{categorySlug ? "Category filter: " + categorySlug + ". " : ""}{hasPriceFilter ? "Price range (₹): " + (minPrice || "0") + "–" + (maxPrice || "Any") + ". " : ""}{hasBrandFilter ? "Brand filter: " + brandSlug + ". " : ""}Brand selector shows up to 100 approved brands, not a complete directory. Sorting, stock indicators and total listing counts are not yet available for database listings.
+            Database catalogue mode: synthetic products are not mixed into these results. {searchQuery ? "Search: " + searchQuery + ". Basic text search matches approved product names and descriptions; AI search is not enabled. " : ""}{categorySlug ? "Category filter: " + categorySlug + ". " : ""}{hasPriceFilter ? "Price range (₹): " + (minPrice || "0") + "–" + (maxPrice || "Any") + ". " : ""}{hasBrandFilter ? "Brand filter: " + brandSlug + ". " : ""}{hasSortFilter ? "Sort: " + databaseSort + ". " : ""}Brand selector shows up to 100 approved brands, not a complete directory. Stock indicators and total listing counts are not yet available for database listings.
           </aside>
           <PublicListingGrid
             items={databasePage.items}
@@ -164,7 +181,7 @@ export default async function ProductsPage({
 
     if (databasePage) databaseCatalogueEmpty = databasePage.items.length === 0;
   }
-  if (databaseCatalogueUnavailable && (categorySlug || searchQuery || hasPriceFilter || hasBrandFilter)) {
+  if (databaseCatalogueUnavailable && (categorySlug || searchQuery || hasPriceFilter || hasBrandFilter || hasSortFilter)) {
     return (
       <main className="section container">
         <nav aria-label="Breadcrumb" className="section-description">
