@@ -9,7 +9,7 @@ Last verified: 2026-11-30
 - Current application: Next.js App Router synthetic storefront; no production commerce or backend services.
 - Current routes: `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`.
 - The category browser and unlimited-depth taxonomy requirements are present in current `main`.
-- Current review state: backend PR #9 and frontend PR #10 are open, draft and unmerged. PR #9 must be owner-reviewed first; do not merge either PR without explicit owner approval.
+- Current review state: backend PR #9 and Account A full-stack PR #11 are open, draft and unmerged. PR #10 is closed without merge. PR #9 must be owner-reviewed first; do not merge either open PR without explicit owner approval.
 - PR #1 (category browser) and documentation PRs #5/#6 are historical/closed; compare exact diffs before any revival.
 - Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 1–72.
 - Exact-path authority: `docs/PROJECT_MANIFEST.md`.
@@ -160,5 +160,12 @@ This section supersedes the stale PR #9 description above and older snapshots th
 - Exact-head CI [46426718072](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426718072) passed on the above head. It does not cover this docs correction; wait for CI on the resulting new head.
 - No unresolved inline review threads were found. The existing owner discussion requested the first-admin grant bootstrap; the implementation and tests are now present. PR remains draft pending final owner review.
 - Security boundaries: no secrets inspected/changed; no auth method enabled by this review; no bootstrap CLI run; no merge or main change. The transaction retains verified configured-owner checks, active-admin and permanent audit-marker replay denial, CAS serialization, atomic grant/audit and fail-closed behavior.
-- Owner next action: review the final diff and exact-head CI result, then explicitly approve/merge PR #9. PR #10 remains dependent on #9 being merged first.
+- Owner next action: review the final diff and exact-head CI result, then explicitly approve/merge PR #9. PR #11 remains dependent on #9 being merged first.
 
+
+
+## Account A-only workflow — current correction (2026-11-30)
+- Use Account A only for all Manticore development.
+- PR #10 is closed without merge; its approved UI implementation is preserved in Account A PR #11.
+- Current full-stack branch is `feature/account-a-fullstack`; PR #11 targets backend PR #9. Both remain draft/unmerged and owner-controlled.
+- The obsolete remote branch still needs owner deletion in GitHub's Branches page; this connection cannot delete remote branches.
