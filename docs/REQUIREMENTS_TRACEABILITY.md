@@ -712,3 +712,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46356805977.
 - Persisted public listings support newest, price ascending and descending with stable compound keyset pagination, deterministic listing-ID tie-breaks and fail-closed malformed/mismatched cursors. Existing shop-profile ObjectId pagination remains unchanged.
 - This does not implement AI relevance, total counts, stock indicators, seller write/auth, inventory, checkout or production index deployment. Owner browser acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-SHOP-FILTER-1 — partial public discovery evidence (2026-11-30)
+- `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46357272286.
+- Public catalogue shop slug resolves to an active Shop with an approved seller; bounded selector exposes only public shop/seller display names. Shop filter combines with existing public catalogue filters and cursor.
+- This does not implement seller shop management, verification, seller auth, private business data, inventory, checkout or market activation. Owner browser acceptance remains pending.
