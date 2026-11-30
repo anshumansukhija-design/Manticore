@@ -3158,3 +3158,20 @@ Sections 1–72 are the current canonical requirement range. Sections 71 (30 con
 
 ### Documentation conflicts to resolve in follow-up batches
 This file contains historical entries that contradict later evidence (for example, category route absent/present snapshots and multiple requirement ranges). The current status above supersedes them; do not delete history. Follow-up approved documentation batches should reconcile `BUILD_START_CHECKLIST.md`, `API_CONTRACTS.md`, `DEPENDENCY_MAP.md` and `BATCH_LOG.md` separately.
+
+
+## DOC-RECON-SUPPORT-1 — supporting control-document reconciliation (owner continuation 2026-11-30)
+
+Exact-path authorization for a documentation-only follow-up on `feature/account-a-platform`. This batch reconciles current branch/PR workflow and implementation evidence to canonical `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–72; it does not modify that canonical requirements file or application code.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `docs/BUILD_START_CHECKLIST.md` | Correct stale route/PR/requirements snapshots and safe branch-aware Codespaces instructions; preserve local changes and existing dev server | Clearly distinguish local working tree, feature branch and PR; no destructive/reset commands; report owner-only bootstrap as pending | approved |
+| `docs/API_CONTRACTS.md` | Reconcile implemented Auth.js/search-suggest surface with future contract families | State only evidenced endpoints are implemented; list current API surface and security boundaries; future paths remain unauthorized until manifest approval | approved |
+| `docs/DEPENDENCY_MAP.md` | Supersede stale next-step notes with current verified backend and safe next dependencies | Align with current-account/RBAC, auth settings, bootstrap and catalogue foundations; keep provider activation, production and commerce gates explicit | approved |
+
+### DOC-RECON-SUPPORT-1 boundaries
+- Documentation only; no dependencies, schema, application routes, credentials, OAuth activation or first-admin bootstrap.
+- Preserve historical notes and supersede them with dated current snapshots rather than deleting audit history.
+- Review exact changed paths/diffs and run the repository's documentation-compatible CI checks on the exact PR head. Do not claim owner browser or production acceptance.
+- The existing PR #9 remains draft and unmerged; this follow-up may be added to the same review branch. Merge remains owner-controlled.
