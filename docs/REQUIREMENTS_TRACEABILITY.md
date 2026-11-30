@@ -888,3 +888,8 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - `needsInformation → submitted` is policy-allowed but not implemented as a database mutation. A future trusted resubmission operation must clear old reviewer/time/decision-note metadata and apply version/timestamp/concurrency rules before the transition is enabled.
 - Seller application remains a foundation only; no authenticated endpoint, session binding, route guard, review UI, seller profile creation or seller grant workflow is live.
 - Strict applicant input validation exact-head CI [46372970464](https://github.com/anshumansukhija-design/Manticore/actions/runs/46372970464) passed through production build on `a724dc75e17d8d0feabd8cacd057506a96e78868`.
+
+## Seller application submission foundation — 2026-11-30
+- **Verified foundation:** strict applicant input parser, pure transition policy, and pure submission-command builder. Exact-head CI [46374383376](https://github.com/anshumansukhija-design/Manticore/actions/runs/46374383376) passed on `183b70024145d757df3fd6fe49f418003337d594`.
+- The command builder creates only the safe update shape and expectedStatus compare-and-set value; it does not perform a mutation or authorize an actor.
+- **Not implemented:** Auth.js identity-to-UserAccount resolution for a selected verified login method, authenticated application API, ownership-aware atomic update service, admin review endpoint/UI, SellerProfile creation/binding, grant issuance, KYC document handling or seller portal. Keep SEL-01 and SEL-10 not implemented until those acceptance tests exist.
