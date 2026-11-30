@@ -2473,3 +2473,14 @@ Purpose: establish the Auth.js App Router framework boundary only, after the own
 - No user model, registration, password storage, email delivery, OAuth provider, social login, seller onboarding, role assignment, dashboard, user migration or production activation.
 - Customer-only registration, approved seller access and controlled admin assignment remain mandatory in later batches.
 - Batch size: three code files maximum. Acceptance: exact diff review, lint, model tests, integration tests, type-check and production build on final head.
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — testability correction approved (2026-11-30)
+The first local verification exposed that importing `src/auth.ts` in the Node test runner loads Next.js runtime modules under the `react-server` condition, causing a React `createContext` runtime failure; the test also narrowed the config type too aggressively. Keep the Auth.js runtime entrypoint separate from its pure typed configuration.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/auth-config.ts` | Export the provider-free `NextAuthConfig` as a pure module | No NextAuth runtime initialization, no provider, callbacks, adapter or events configured; type permits optional config properties |
+| `src/auth.ts` | Import and pass the pure configuration to `NextAuth` | Preserve server-only runtime and standard Auth.js exports |
+| `src/lib/server/auth/auth-config.test.ts` | Import the pure config without loading Next.js/Auth.js runtime | Test provider-free config and no callbacks/adapter/events; test runs under current Node/tsx command |
+
+No account, provider, role, dashboard, or production auth behavior is added.
