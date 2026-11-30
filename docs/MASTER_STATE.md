@@ -1108,3 +1108,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Distinguishes credentials/configuration present from integration available; `canEnable` remains false for all methods while Auth.js provider/account mapping and OTP delivery/verification adapters are absent.
 - Exact-head CI [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120) passed on `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`: lint, model tests, MongoDB integration, type-check and production build.
 - Next authentication work requires provider wiring and trusted account mapping; phone/email additionally require delivery provider selection and abuse/security controls. No method is active.
+
+
+## AUTH-METHOD-SETTINGS-COMMAND-1 — exact-head CI verified (2026-11-30)
+- Added a pure admin settings command builder with trusted active-admin grant checks, strict method catalogue and readiness validation, optimistic revision match, unique order positions, bounded reason and narrow update payload.
+- Tests cover active/suspended account, admin/support/revoked/wrong-user grants, stale/invalid revision, duplicate/missing/unsupported/extra method data, invalid reason and readiness contradictions.
+- Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`: lint, model/command tests, MongoDB integration, type-check and production build.
+- This is a pure command, not an endpoint or persistence layer. Auth.js session-to-UserAccount resolution, settings compare-and-set service, atomic audit coupling, admin UI and provider integration remain pending. All methods remain disabled/not enableable.

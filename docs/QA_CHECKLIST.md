@@ -665,3 +665,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Integration verifies successful append, allowed-field readback, rejected access-token injection and rejected missing user actor.
 - [x] Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`.
 - [ ] Trusted auth/admin caller, atomic privileged-action audit, database least-privilege role and owner/browser acceptance remain pending.
+
+
+## Auth method settings command — 2026-11-30
+- [x] Active account + exact active platform-admin grant required by pure command policy.
+- [x] Complete strict method catalogue, revision conflict, unique order, reason and readiness checks covered by tests.
+- [x] Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`.
+- [ ] Trusted session mapping, DB compare-and-set service, atomic audit, admin route/UI, provider integration and owner browser acceptance remain pending.

@@ -939,3 +939,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: owner-approved catalogue order; Google/Apple environment-name diagnostics; generic phone/email delivery configuration; no credential/URL value leakage; all methods remain not enableable until integration is available.
 - Exact-head CI [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120) passed on `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`.
 - Not implemented: OAuth providers, verified account linking, OTP sender/provider, OTP challenge/recovery, admin method settings or login UI.
+
+
+## Admin-controlled auth method settings command — verification record (2026-11-30)
+- Evidence: `src/lib/server/auth/auth-method-settings-command.ts`, its test and `package.json` `test:models` registration.
+- Verified: trusted active admin grant policy; active account; exact revision match; strict complete owner-approved catalogue; unique bounded positions; reason validation; readiness catalogue consistency; enabling requires credentials, integration and no missing environment values.
+- Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`.
+- Not implemented: trusted Auth.js identity loader, database compare-and-set mutation, audit/state transaction, route/UI, provider activation or browser acceptance.

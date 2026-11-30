@@ -2797,3 +2797,10 @@ Purpose: define a narrow, testable admin command for the owner-controlled sign-i
 - This builder does not persist settings, write audit events, authenticate/authorize a route by itself, or make settings/audit atomic. A future service must implement compare-and-set by singleton key + expected revision, check matched/modified result, and couple mutation with audit evidence using a supported transaction or fail-closed strategy before a route/UI is enabled.
 - All four methods currently remain not enableable. No provider, login UI, admin route or production activation is included.
 - Acceptance: inspect exact diff; model/command tests, lint, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUTH-METHOD-SETTINGS-COMMAND-1 — exact-head verification (2026-11-30)
+- Added a pure command builder that requires an active account and matching active platform-admin grant, exact current/expected revision, strict complete catalogue, unique bounded positions, and a reason. It returns a narrow `$set` plus expected revision only.
+- Self-review caught an initial test expecting malformed readiness to reject while the command only checked readiness when enabling. Corrected the command to validate the entire readiness catalogue for exact keys, all four unique method IDs and internally consistent fail-closed readiness before building any update; added duplicate/inconsistent readiness tests.
+- Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`: Compose, install, lint, model/command tests, MongoDB integration, type-check and production build.
+- No persistence service, Auth.js identity resolver, audit coupling, route or UI. Current readiness still reports every method not enableable; no sign-in method is active.
