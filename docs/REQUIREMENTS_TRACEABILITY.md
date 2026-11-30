@@ -781,3 +781,8 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - Public listing/product wishlist controls and source-neutral disclosure: implemented as browser-local snapshots, not account persistence or reservation.
 - DB predictive brand suggestions: implementation committed at `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; exact-head CI run [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) was pending at this ledger update. Keep status pending until CI passes.
 - UI acceptance remains owner-pending for responsive/mobile, keyboard and screen-reader review. This trace does not mark seller/admin/auth, inventory, cart, checkout, payment or market activation as implemented.
+
+
+## PUBLIC-DB-BRAND-SUGGESTIONS-1 — final verification correction
+
+The pending note above is superseded. Exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed on `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Database-mode predictive search now includes approved public brand suggestions using the existing public brand directory query and brand-filter destination. Owner browser/accessibility acceptance remains pending.
