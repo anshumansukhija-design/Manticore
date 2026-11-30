@@ -2663,3 +2663,18 @@ Approved documentation paths for this decision:
 
 ### Implementation boundary
 No authentication provider package, secret, email/SMS vendor, account-linking behavior, admin setting route/UI or production login is authorized by this documentation batch. Before coding, inspect the current tree and Auth.js scaffold; approve exact paths and tests in a separate 1–3-file batch. Admin policy must be persisted server-side and enforced at the auth boundary, not merely hidden in UI.
+
+## AUTH-METHOD-SETTINGS-MODEL-1 — admin-managed method policy model (2026-11-30)
+Owner direction in Section 72 authorizes a provider-independent persisted policy foundation. This batch does not activate any provider or expose settings to users.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/auth-method-settings.ts` | Strict Mongoose singleton-style configuration model for the admin-controlled authentication method catalogue | Allowlisted method IDs only; enabled flags default false; stable order; unique method IDs; revision and trusted admin actor metadata; no provider secrets, tokens, OTPs or client role fields; strict schema |
+| `src/lib/server/models/auth-method-settings.test.ts` | Validate policy schema defaults, method allowlist, duplicates, bounds, metadata and secret/privilege rejection | Verify no method is enabled by default; unsupported methods and credential fields rejected; model is configuration storage only and does not itself authorize writes or activate Auth.js providers |
+| `package.json` | Include the model test in `test:models` | No new dependency or lockfile change |
+
+### Boundaries and acceptance
+- Model only: no admin API/page, service, Auth.js provider, session callback, account linking, credential storage, email/SMS vendor, migration, production activation or user-visible login changes.
+- Future mutation service must authenticate the actor, load active unscoped platform-admin grant from trusted storage, validate readiness per method, require a reason, use optimistic concurrency on revision, and write an immutable audit event. Do not trust client-submitted role/grant/readiness values.
+- The runtime provider list must fail closed until that service, provider adapters, readiness checks, tests and admin RBAC are implemented.
+- Review exact diff; run dedicated/model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
