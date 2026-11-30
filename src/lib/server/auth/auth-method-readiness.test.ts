@@ -51,8 +51,11 @@ test("configured OAuth credentials do not make methods enableable before integra
 test("OTP methods remain blocked until delivery adapters are implemented", () => {
   const result = getAuthMethodReadiness({
     AUTH_SECRET: "dummy-secret",
+    AUTH_EMAIL_PROVIDER: "example",
+    AUTH_EMAIL_API_KEY: "dummy-email-api-key",
     AUTH_EMAIL_FROM: "noreply@example.test",
     AUTH_SMS_PROVIDER: "example",
+    AUTH_SMS_API_KEY: "dummy-sms-api-key",
     AUTH_SMS_FROM: "sender",
   });
   const phone = result.find((item) => item.methodId === "phone-otp");
