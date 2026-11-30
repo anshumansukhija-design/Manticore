@@ -1,6 +1,5 @@
 import {
   canTransitionSellerApplication,
-  type SellerApplicationStatus,
 } from "./seller-application-policy";
 import type { AccountStatus, TrustedAccessGrant } from "./authorization-policy";
 
@@ -21,7 +20,7 @@ export type SellerApplicationReviewCommand = {
 };
 
 function isObjectId(value: unknown): value is string {
-  return typeof value === "string" && /^[a-f\\d]{24}$/i.test(value.trim());
+  return typeof value === "string" && /^[a-f0-9]{24}$/i.test(value.trim());
 }
 
 /**
