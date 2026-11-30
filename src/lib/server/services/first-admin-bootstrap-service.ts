@@ -37,6 +37,7 @@ export interface FirstAdminBootstrapRepository {
   connect(): Promise<void>;
   runTransaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T>;
   hasActivePlatformAdmin(session: ClientSession): Promise<boolean>;
+  hasPriorBootstrapAudit(session: ClientSession): Promise<boolean>;
   findVerifiedOwner(email: string, session: ClientSession): Promise<OwnerAccount | null>;
   hasProviderIdentity(userId: string, provider: "google" | "apple", session: ClientSession): Promise<boolean>;
   ensureSettings(session: ClientSession): Promise<SettingsSnapshot>;
@@ -113,7 +114,8 @@ export async function bootstrapFirstAdmin(
   try {
     await repository.connect();
     return await repository.runTransaction(async (session) => {
-      if (await repository.hasActivePlatformAdmin(session)) {
+      if (await repository.hasActivePlatformAdmin(session) ||
+          await repository.hasPriorBootstrapAudit(session)) {
         return { ok: false, code: "admin_exists" };
       }
 
@@ -195,6 +197,10 @@ export function createFirstAdminBootstrapRepository(): FirstAdminBootstrapReposi
         _id: { $in: activeGrants.map((grant) => grant.userId) },
         status: "active",
       }).session(session)) !== null;
+    },
+
+    async hasPriorBootstrapAudit(session) {
+      return (await AuditEvent.exists({ action: "auth.first_admin.bootstrapped" }).session(session)) !== null;
     },
 
     async findVerifiedOwner(email, session) {
