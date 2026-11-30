@@ -3115,3 +3115,17 @@ Purpose: expose the already-verified bootstrap service as a deliberately guarded
 - Implemented the guarded owner CLI and package script; added argument tests. Explicit provider and `--confirm-first-admin-bootstrap` are required; it is never called by app startup, build, CI or request handling.
 - Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on `6d6894de26282cf53ad9ed9098a2d6dc7677670d`: Compose/rs0, lint, all model/unit tests, MongoDB integration, type-check and production build.
 - Owner environment setup, verified OAuth sign-in and manual CLI execution are pending. The assistant did not execute bootstrap or access credentials.
+
+
+## ADMIN-ROUTE-FOUNDATION-1 — approved implementation batch (2026-11-30)
+Purpose: establish the first protected Admin Control Center route without exposing any unfinished administrative action.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/admin/page.tsx` | Server-rendered admin landing page using the canonical current-account platform-role guard | Call `getCurrentPlatformAccount("admin")` on the server; redirect unauthenticated/non-admin/inactive/invalid-grant/database-failure cases to Auth.js sign-in with a fixed local callback; display only a truthful non-interactive module roadmap and the current account email after authorization; no client/session role trust, data mutation, admin API or unimplemented links |
+
+### Boundaries
+- Reuse the verified current-account/grant loader; do not add role fields to Auth.js session, client state or request parameters.
+- No admin actions, grant management, auth-method settings UI, seller moderation, financial operation or data export is implemented by this shell.
+- No dependency, schema, route handler or provider changes.
+- Acceptance: exact diff review, lint, model/unit tests, type-check and production build on exact head; owner browser verification requires the owner-run first-admin bootstrap and valid provider environment.
