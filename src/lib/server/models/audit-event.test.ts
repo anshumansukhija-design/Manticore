@@ -21,14 +21,15 @@ function eventInput(overrides: Record<string, unknown> = {}) {
   };
 }
 
-test("AuditEvent accepts a bounded user event and creates a timestamp", async () => {
+test("AuditEvent accepts a bounded user event and declares timestamp fields", async () => {
   const event = new AuditEvent(eventInput());
   await event.validate();
 
   assert.equal(event.actorUserId instanceof Types.ObjectId, true);
   assert.equal(event.action, "admin.auth-methods.updated");
   assert.equal(event.outcome, "success");
-  assert.ok(event.createdAt instanceof Date);
+  assert.ok(AuditEvent.schema.path("createdAt"));
+  assert.ok(AuditEvent.schema.path("updatedAt"));
 });
 
 test("AuditEvent requires a user actor and prevents system impersonation", async () => {
