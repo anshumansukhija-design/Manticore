@@ -8,10 +8,7 @@ import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
 import { getRelatedDemoListings } from "@/lib/related-demo-listings";
 import { shopProfileService } from "@/lib/server/services/shop-profile-data";
 import { PublicProductOffers } from "@/components/public-product-offers";
-import {
-  getPublicOffersByProductSlug,
-  type PublicProductOffers as PublicProductOffersData,
-} from "@/lib/server/services/public-catalogue";
+import type { PublicProductOffers as PublicProductOffersData } from "@/lib/server/services/public-catalogue";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +23,7 @@ export default async function DemoProductDetail({
 
   if (process.env.MONGODB_URI) {
     try {
+      const { getPublicOffersByProductSlug } = await import("@/lib/server/services/public-catalogue");
       databaseOffers = await getPublicOffersByProductSlug(slug);
     } catch {
       databaseCatalogueUnavailable = true;
