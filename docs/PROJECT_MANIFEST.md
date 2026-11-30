@@ -2248,3 +2248,17 @@ Purpose: include approved persisted brand identities in database-mode predictive
 - Added bounded approved-brand search suggestions to `src/lib/server/services/public-search-suggestions.ts`, linking to the existing persisted `/products?brand=<slug>` filter with public identity only and `isSynthetic: false`.
 - Added MongoDB integration assertions in `src/lib/server/services/public-catalogue.integration.test.ts` for approved brand suggestion, correct filter link, and draft/suspended exclusion.
 - Code head: `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/accessibility acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — approved (2026-11-30)
+Purpose: connect the existing category browser to eligible database-backed public listings when the active category tree comes from the local database, instead of showing synthetic product-type tiles as category results.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/categories/page.tsx` | Add database-mode public listing results using `listPublicListings` and the existing active category tree | Selected category filters active descendants; bounded query/sort/cursor; preserves category/query/sort on load-more; retains subcategory navigation; DB mode removes synthetic product-type results and does not mix demo listings; unknown/inactive category and DB errors fail closed; no total counts/stock/reviews/checkout claims |
+
+### Boundaries
+- Category browser only. Existing demo behavior remains when category data source is synthetic/demo. Homepage category navigation and database brand directory remain unchanged by this batch.
+- No seller write/auth, product creation, category moderation, inventory, checkout, production index deployment or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
