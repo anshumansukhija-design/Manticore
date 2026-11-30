@@ -2226,3 +2226,25 @@ Purpose: include approved persisted brand identities in database-mode predictive
 - Read-only predictive discovery only; no brand verification/authenticity claim, CRUD/moderation, seller write/auth, product count, inventory, checkout, index deployment or market activation.
 - Reuse existing public brand directory filtering/projection; no new model, schema or dependency.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-WISHLIST-CONTROLS-1 — implementation verified (2026-11-30)
+- Existing public listing cards use the shared accessible browser-local heart toggle with `source: "public"`; public product detail uses the same store near the product heading. The toggle is independent from product navigation and saves product/shop snapshot fields only.
+- No server/account sync, stock or price refresh, reservation, or checkout behavior was added.
+- The implementation is present in the live source and included in exact-head full CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612), which passed lint, model tests, MongoDB integration, type-check and production build on `3e9945caff24a53745516f0de3c95e3f80b3bca8`.
+- Owner browser/mobile/keyboard review remains pending.
+
+## PUBLIC-WISHLIST-DISCLOSURE-1 — implementation verified (2026-11-30)
+- `src/app/wishlist/page.tsx` accurately states saved public and synthetic entries are browser-local snapshots and makes no reserve/price/availability/cart claim.
+- `src/components/site-header.tsx` exposes a source-neutral saved-item count label; count remains based on validated local storage and same-tab/cross-tab events.
+- Included in exact-head full CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612), passed. Owner browser acceptance remains pending.
+
+## HOME-BRAND-DISCOVERY-DATABASE-1 — implementation verified (2026-11-30)
+- `src/app/page.tsx` now uses active database category entries for brand discovery in database mode, links to the persisted brand directory, and labels approved brand identities separately from synthetic featured products/shops/prices.
+- Synthetic mode retains its synthetic brand counts/disclosure. No product counts or authenticity claim is made.
+- Included in exact-head full CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612), passed on `3e9945caff24a53745516f0de3c95e3f80b3bca8`.
+
+## PUBLIC-DB-BRAND-SUGGESTIONS-1 — implementation record; CI pending (2026-11-30)
+- Added bounded approved-brand search suggestions to `src/lib/server/services/public-search-suggestions.ts`, linking to the existing persisted `/products?brand=<slug>` filter with public identity only and `isSynthetic: false`.
+- Added MongoDB integration assertions in `src/lib/server/services/public-catalogue.integration.test.ts` for approved brand suggestion, correct filter link, and draft/suspended exclusion.
+- Code head: `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Exact-head CI run [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) is in progress; do not mark verified until it completes successfully. Owner browser/accessibility acceptance remains pending.
