@@ -3048,3 +3048,17 @@ Purpose: define the narrow policy for the initial owner-configured administrator
 - Tests cover valid Google/Apple match, unverified/mismatched email, absent/invalid configuration, unsupported provider and present/unknown admin state.
 - Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`: Compose/rs0, lint, model/policy tests, MongoDB integration, type-check and production build.
 - Policy only; it is not yet called by Auth.js or the OAuth account resolver. No bootstrap account/grant, route, UI or method activation.
+
+
+## FIRST-ADMIN-OAUTH-RESOLVER-INTEGRATION-1 — approved implementation batch (2026-11-30)
+Purpose: connect the verified first-admin policy to OAuth account resolution so a configured owner can complete the first sign-in while normal methods remain disabled.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/oauth-account.ts` | Add trusted active-platform-admin lookup and apply the bootstrap exception only when the selected OAuth method is not already enabled | Admin state comes only from MongoDB active platform grants + active canonical accounts; configured email comes from server environment; policy receives provider-verified callback email; all errors deny; no request role/email/config is trusted; normal sign-in behavior remains unchanged |
+| `src/lib/server/services/oauth-account.test.ts` | Add deterministic resolver tests | Test bootstrap success for exact configured verified owner with no active admin; reject mismatch, unverified email and existing admin; assert no role grant is created; preserve existing resolver race/cleanup tests |
+
+### Boundaries
+- No admin grant, settings mutation, public bootstrap endpoint, login page, method activation or credential changes. Resolver only returns/creates a normal canonical UserAccount + AuthIdentity.
+- A subsequent owner-run one-time bootstrap must verify the canonical account/provider identity and atomically grant the first admin, enable one readiness-approved OAuth method and audit; no public route.
+- Acceptance: inspect exact diff; model/service tests, lint, MongoDB integration, type-check and production build on exact head.
