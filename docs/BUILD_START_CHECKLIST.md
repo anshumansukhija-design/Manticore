@@ -125,7 +125,7 @@ This dated snapshot supersedes conflicting earlier route, PR, and requirement-ra
 
 ### Current repository/PR state
 - Account A work is on `feature/account-a-platform`, tracking `origin/feature/account-a-platform`; do not commit directly to `main`.
-- PR #9 is the backend auth-method settings API and atomic first-admin OAuth callback bootstrap PR, not a documentation-only PR. Its current pre-doc-correction head `8dc45e49f00b8f27065b5fbf9a91801d14716ed1` had exact-head CI [46426718072](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426718072) pass. Any subsequent documentation commit changes the head; verify CI on the new exact head.
+- PR #9 is the backend auth-method settings API and atomic first-admin OAuth callback bootstrap PR, not a documentation-only PR. Backend implementation head `8dc45e49f00b8f27065b5fbf9a91801d14716ed1` passed exact-head CI [46426718072](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426718072). The owner-review doc corrections trigger new CI; use PR #9's live head/checks for the latest exact commit.
 - Current public route surface on the audited source includes `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`, `/brands`, `/brands/[slug]`, `/wishlist`, `/admin`, Auth.js `/api/auth/*`, and `/api/search/suggest`. Demo catalogue/shop content is synthetic. The admin route is a protected landing shell, not a complete admin portal.
 - Production catalogue, full customer/seller/admin workflows, OTP, cart/checkout/orders, inventory reservation, payment/refund/settlement, shipping/returns/support, production AI search and production deployment remain incomplete.
 
