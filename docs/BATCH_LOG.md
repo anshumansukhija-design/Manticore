@@ -1606,3 +1606,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Draft PR [#10](https://github.com/anshumansukhija-design/Manticore/pull/10) remains open and unmerged. PR diff is limited to `docs/API_CONTRACTS.md`, `docs/PROJECT_MANIFEST.md`, the three approved new UI/test paths and the navigation-only change to `src/app/admin/page.tsx`.
 - Component tests mock fetch and verify API paths, request headers/body, revision, readiness, reason validation and error statuses. Existing CI does not execute this standalone test because package/workflow paths were not authorized; owner-side direct test execution and browser/visual acceptance remain pending. No backend changes or dependency changes.
 
+## AUTH-METHOD-ADMIN-UI-1 — code-head CI and final self-review (2026-11-30)
+- Final application/test code head `81997d894680f3ab7b5f3e9f0814f2d6b9dc4b87` passed CI [46411628202](https://github.com/anshumansukhija-design/Manticore/actions/runs/46411628202): install, lint, existing model/unit tests, MongoDB integration, type-check and production build.
+- Reviewed exact application scope: new protected settings page, settings component, mocked-fetch test file, and navigation-link-only change in the existing admin landing page. No Account A/backend file changed.
+- The component test file now covers mocked GET/PATCH request/response contract, preserved enabled state, readiness validation, strict payload/revision/reason, API error statuses, initial loading markup, blocked toggle behavior and 409 refresh via GET.
+- Important test limitation: the CI workflow does not invoke this standalone test file; TypeScript includes it in type-check. It has not been executed directly in the assistant environment. Run in the Codespace: `node --conditions=react-server --import=tsx --test src/components/admin/auth-method-settings.test.tsx`. No `package.json` or workflow change was made because it was outside the exact approved paths.
+- Earlier CI lint failures were fixed by scheduling the initial settings load after mount; subsequent exact-head runs passed. Browser/visual acceptance and first-admin/provider-dependent testing remain owner-side.
+- Draft PR [#10](https://github.com/anshumansukhija-design/Manticore/pull/10) remains open, draft and unmerged.
+
