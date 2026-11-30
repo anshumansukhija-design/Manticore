@@ -726,3 +726,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - This does not implement category administration/activation, seller forms, attribute inheritance, taxonomy migration, inventory, checkout or production index deployment. Owner browser acceptance remains pending.
 
 - Final verification for `PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1`: exact-head CI 46358810168 on `dfeb6de6b1067cb90e41640cb235fc1a01050fb0` passed full CI. Parent/child/inactive category behavior and cursor pagination are covered by MongoDB integration tests.
+
+
+## PUBLIC-CATALOGUE-CONDITION-FILTER-1 — read-only condition filtering evidence (2026-11-30)
+- **Evidence:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, and `src/app/products/page.tsx`; exact-head CI [46359329210](https://github.com/anshumansukhija-design/Manticore/actions/runs/46359329210) on code head `3888b7a79c365395b862b77d790832f9069def61`.
+- Persisted public listing queries filter `new`, `refurbished`, or `used` condition values through direct Listing and Product/Listing aggregation; combined filters and cursor continuation are covered by MongoDB integration. Unsupported demo `used` requests show an unavailable state rather than unrelated fixture data.
+- **Status:** implemented at read-only public-discovery scope; seller listing write/edit, auth/RBAC, inventory, checkout, migration/index deployment, production assortment and owner browser acceptance remain incomplete.
