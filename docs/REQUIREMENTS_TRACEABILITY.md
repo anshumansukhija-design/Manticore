@@ -756,3 +756,13 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - **Evidence:** `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`; exact-head CI [46361932078](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361932078) on `0960008700c55d11d7d112b669f2b1d021028923`.
 - Resolver returns sanitized name/slug/description only for approved normalized brand slugs; draft, suspended, unknown and malformed slugs return null.
 - **Status:** implemented at read-only identity scope; no authenticity verification, CRUD/moderation, product counts, seller write/auth, inventory, checkout or market activation.
+
+
+## PUBLIC-BRAND-PROFILE-UI-1 — database brand profile evidence (2026-11-30)
+- **Evidence:** `src/app/brands/[slug]/page.tsx` with approved brand resolver and public listing service; exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) on `11aac2913b1b8af1ac2bb4ecb73638727817d2da`.
+- Database mode displays only approved brand identity and eligible public listings, preserves supported filters/cursor, and does not fall back to synthetic products on DB errors. No database URI retains synthetic demo route.
+- **Status:** implemented at public read-only discovery scope. Owner browser/mobile/accessibility acceptance and brand authenticity, inventory, review, seller writes/auth, wishlist sync and checkout remain incomplete.
+
+## CI-INTEGRATION-ENV-FILE-1 — integration environment evidence (2026-11-30)
+- **Evidence:** `.github/workflows/ci.yml`; exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) on `11aac2913b1b8af1ac2bb4ecb73638727817d2da`.
+- Workflow copies `.env.example` to ignored `.env` before the test command that uses Node `--env-file=.env`; the explicit CI MongoDB URI remains authoritative. Integration, type-check and production build passed.
