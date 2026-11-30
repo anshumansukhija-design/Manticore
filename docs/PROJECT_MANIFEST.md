@@ -2929,3 +2929,18 @@ Purpose: enable local/CI MongoDB transactions so future high-impact admin settin
 - Single-node replica set is development/CI transaction support, not production HA or backup configuration.
 - Existing local MongoDB data may require container restart; do not delete volumes or data. If replica set cannot initialize against existing data, stop and report a safe recovery path; never automatically reset the volume.
 - Acceptance: Compose config validation; exact-head CI Compose/service startup, model/integration tests, lint, type-check and build. Transaction behavior must be tested in a later approved service batch.
+
+
+## AUTH-CURRENT-ACCOUNT-1 — approved implementation batch (2026-11-30)
+Purpose: add a trusted server-side loader for the canonical account and current access grants from the Auth.js session, as the dependency for protected customer/seller/admin routes.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/current-account.ts` | Server-only current-account loader and platform-role guard using injected repository for testability | Accept only a validated canonical ObjectId from trusted Auth.js session; load account by ID; require active account; load only active grants belonging to that account; deny malformed/missing/suspended/closed/error cases; never read role from session/request or grant admin/seller roles |
+| `src/lib/server/auth/current-account.test.ts` | Unit tests for account and role access results | Test malformed ID, missing/inactive account, cross-user/revoked grants, admin/support role matching, no client-role input and repository failure; no DB/network |
+| `package.json` | Register current-account tests in `test:models` | No dependency or lockfile change |
+
+### Boundaries
+- This batch does not expose a route or page, bootstrap the first administrator, mutate grants, enable auth methods, or make seller/customer/admin workflows live.
+- Auth.js session must already have been verified by the framework; loader still rechecks canonical UserAccount status and database grants on every call.
+- Acceptance: inspect exact diff; tests, lint, model tests, isolated MongoDB integration, type-check and production build on exact head.
