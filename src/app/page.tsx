@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { PublicListingGrid } from "@/components/public-listing-grid";
+import type { PublicListingPage } from "@/lib/server/services/public-catalogue";
 import { RecentlyViewedProducts } from "@/components/recently-viewed-products";
 import { DemoWishlistProducts } from "@/components/demo-wishlist";
 import { demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
@@ -7,6 +9,16 @@ import { getCategoryPageData } from "@/lib/server/services/category-page-data";
 
 export default async function HomePage() {
   const categoryData = await getCategoryPageData();
+  let publicHomePage: PublicListingPage | null = null;
+  let databaseCatalogueUnavailable = false;
+  if (process.env.MONGODB_URI) {
+    try {
+      const { listPublicListings } = await import("@/lib/server/services/public-catalogue");
+      publicHomePage = await listPublicListings({ limit: 12, sort: "newest" });
+    } catch {
+      databaseCatalogueUnavailable = true;
+    }
+  }
   const visibleCategories = categoryData.tree.slice(0, 10);
   const brandCountsByCategory = new Map<string, Set<string>>();
   for (const listing of publishedDemoListings) {
@@ -35,7 +47,7 @@ export default async function HomePage() {
         </div>
         <aside className="home-demo-note" role="note" aria-label="Demo storefront notice">
           <strong>Demo storefront</strong>
-          <span>{categoryData.source === "local-database" ? "Featured products, shops and prices are synthetic. Brand discovery links to approved database identities." : "Products, shops, brands and prices are synthetic test data—not live offers."}</span>
+          <span>{process.env.MONGODB_URI ? "Public product listings are shown separately from synthetic shop highlights. Stock and checkout are not confirmed." : "Products, shops, brands and prices are synthetic test data—not live offers."}</span>
         </aside>
       </section>
 
@@ -44,7 +56,7 @@ export default async function HomePage() {
           <div>
             <span className="home-section-kicker">PRODUCT DISCOVERY</span>
             <h2 id="home-products-title">Products to explore</h2>
-            <p>Sample listings from the demo catalogue.</p>
+            <p>{process.env.MONGODB_URI ? "Eligible public listings from the persisted catalogue." : "Sample listings from the demo catalogue."}</p>
           </div>
           <Link href="/products">Browse catalogue <span aria-hidden="true">→</span></Link>
         </div>
