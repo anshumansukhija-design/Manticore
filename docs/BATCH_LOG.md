@@ -1463,3 +1463,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review: confirmed no request-provided identity/role/status reaches the update, invalid state/input/time returns null, and applicationVersion is not changed. No DB write, session, owner check, transition-policy call or route exists; future service must enforce these and check matchedCount.
 - Exact-head CI [46374383376](https://github.com/anshumansukhija-design/Manticore/actions/runs/46374383376) passed on `183b70024145d757df3fd6fe49f418003337d594`: Compose, install, lint, model/policy/command tests, isolated MongoDB integration, type-check and production build.
 - Owner browser acceptance remains pending. Seller application is still not a live workflow.
+
+## SELLER-APPLICATION-REVIEW-COMMAND-1 — exact-head CI verified (2026-11-30)
+- Added `src/lib/server/auth/seller-application-review-command.ts` and its test; included the test in `test:models`. Manifest exact paths were approved in the review-command batch.
+- Self-review inspected the command and test boundaries: trusted reviewer/applicant IDs and grant/profile context are inputs; applicant/profile owner must match; only active platform-admin grant may review; support/revoked/missing grants fail closed; required reason rules and status precondition are enforced; update is narrow and returns expectedStatus. No DB, session, API or UI behavior is claimed.
+- Initial CI found a missing `SellerApplicationStatus` import after an attempted correction. Restored the import and reran exact-head CI.
+- Exact-head run [46376421667](https://github.com/anshumansukhija-design/Manticore/actions/runs/46376421667), commit `9a14a670445de0fb7e069f3ad1f62d601be4232e`, passed Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- Remaining: owner/provider sign-in decision, trusted session-to-account mapping, database-backed review service with atomic update/matchedCount, admin UI, SellerProfile creation/binding, seller grant issuance, KYC and seller portal.
