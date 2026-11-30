@@ -90,8 +90,8 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     );
     const settings = await AuthMethodSettings.findOne({ key: "primary" }).lean();
     assert.equal(settings?.revision, 2);
-    assert.equal(settings?.methods.find((entry) => entry.methodId === "google")?.enabled, true);
-    assert.equal(settings?.methods.filter((entry) => entry.enabled).length, 1);
+    assert.equal(settings?.methods.find((entry: { methodId: string; enabled: boolean }) => entry.methodId === "google")?.enabled, true);
+    assert.equal(settings?.methods.filter((entry: { methodId: string; enabled: boolean }) => entry.enabled).length, 1);
     const audit = await AuditEvent.findOne({
       action: "auth.first_admin.bootstrapped",
       targetId: firstOwnerId.toHexString(),
