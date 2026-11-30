@@ -184,6 +184,23 @@ test("returns only eligible public listing details and fails closed for invalid 
       status: "active",
     });
     ids.listings.push(secondOffer._id);
+    const tieShop = await Shop.create({
+      sellerId: offerSeller._id,
+      name: "Same-price tie test shop",
+      slug: testSlug("same-price-tie-test-shop"),
+      status: "active",
+    });
+    ids.shops.push(tieShop._id);
+    const samePriceOffer = await Listing.create({
+      productId: product._id,
+      sellerId: offerSeller._id,
+      shopId: tieShop._id,
+      sellerSku: "SAME-PRICE-" + suffix.toUpperCase(),
+      priceMinor: 39900,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(samePriceOffer._id);
     const thirdOffer = await Listing.create({
       productId: product._id,
       sellerId: seller._id,
@@ -319,7 +336,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.equal(offers.product?.slug, product.slug);
     assert.deepEqual(
       offers.offers.map((offer) => offer.listing.priceMinor),
-      [39900, 45900, 49900],
+      [39900, 39900, 45900, 49900],
     );
     assert.equal(offers.hasMoreCandidates, false);
     assert.deepEqual(
@@ -449,7 +466,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     assert.deepEqual(
       exactPricePage.items.map((item) => item.listing.id),
-      [secondOffer._id.toString()],
+      new Set([secondOffer._id.toString(), samePriceOffer._id.toString()]),
     );
     const categoryPricePageOne = await listPublicListings({
       limit: 1,
@@ -500,16 +517,20 @@ test("returns only eligible public listing details and fails closed for invalid 
       categorySlug: category.slug,
       sort: "price-low",
     });
-    assert.equal(lowPriceFirst.items[0]?.listing.id, secondOffer._id.toString());
+    assert.equal(lowPriceFirst.items[0]?.listing.priceMinor, 39900);
     assert.ok(lowPriceFirst.nextCursor);
-    assert.notEqual(lowPriceFirst.nextCursor, secondOffer._id.toString());
+    assert.notEqual(lowPriceFirst.nextCursor, lowPriceFirst.items[0]?.listing.id);
     const lowPriceSecond = await listPublicListings({
       limit: 1,
       categorySlug: category.slug,
       sort: "price-low",
       after: lowPriceFirst.nextCursor,
     });
-    assert.equal(lowPriceSecond.items[0]?.listing.id, thirdOffer._id.toString());
+    assert.equal(lowPriceSecond.items[0]?.listing.priceMinor, 39900);
+    assert.deepEqual(
+      [lowPriceFirst.items[0]!.listing.id, lowPriceSecond.items[0]!.listing.id],
+      [secondOffer._id.toString(), samePriceOffer._id.toString()].sort(),
+    );
     assert.notEqual(lowPriceFirst.items[0]?.listing.id, lowPriceSecond.items[0]?.listing.id);
 
     const highPriceFirst = await listPublicListings({
@@ -581,7 +602,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       categorySlug: category.slug,
       brandSlug: brand.slug,
     });
-    assert.equal(brandCategoryPage.items.length, 3);
+    assert.equal(brandCategoryPage.items.length, 4);
     assert.ok(brandCategoryPage.items.every((item) => item.product.brandId === brand._id.toString()));
     const queryBrandPage = await listPublicListings({
       query: "public detail",
