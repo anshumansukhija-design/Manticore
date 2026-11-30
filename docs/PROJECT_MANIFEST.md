@@ -2269,3 +2269,17 @@ Purpose: connect the existing category browser to eligible database-backed publi
 - Updated only the homepage demo notice to distinguish synthetic featured products/shops/prices from approved database brand identities. Featured product, shop and wishlist behavior was not changed.
 - Exact code-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed on `8c8fb15d798e3f1dd108218adec40625d42ff6d1` (env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and production build).
 - No brand counts/authenticity claims or product/stock/checkout changes were added.
+
+
+## HOME-PUBLIC-LISTINGS-1 — approved (2026-11-30)
+Purpose: show eligible persisted public listings in the homepage product discovery section when database mode is configured, while preserving the explicitly synthetic demo homepage when no database URI is configured.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/page.tsx` | Load a bounded newest-first public listing page and render it with the existing `PublicListingGrid` in database mode | Uses `listPublicListings({ limit: 12, sort: "newest" })`; shows only eligibility-checked public listing snapshots; preserves newest sort in the continuation link; no synthetic featured products in DB mode; database error shows a distinct unavailable state and no demo fallback; no total count, stock, review or checkout claim; no DB URI preserves existing demo product cards |
+
+### Dependencies and boundaries
+- Depends on verified public listing query, public listing grid and `PUBLIC-CATALOGUE-SORT-1` stable newest cursor.
+- Read-only homepage discovery only; no new service/model/schema/dependency, production seed/import, seller write/auth, inventory, cart, checkout, index deployment or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
