@@ -2589,3 +2589,18 @@ Purpose: define the allowed seller application state transitions before any auth
 
 ### SELLER-APPLICATION-TRANSITIONS-1 — ownership strengthening
 - Approval transition must receive the SellerProfile owner ID from a trusted database lookup and require it to match the applicant account. A profile ID alone is insufficient; client-supplied profile ownership is never accepted.
+
+
+## SELLER-APPLICATION-INPUT-1 — approved implementation batch (2026-11-30)
+Purpose: define and test the strict allowlist for applicant-controlled seller application fields before authenticated endpoints are enabled.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/seller-application-input.ts` | Zod schema and safe parser for businessName and sellerType only | Trim businessName; enforce 2–160 characters; allow individual/business only; reject all unknown fields |
+| `src/lib/server/auth/seller-application-input.test.ts` | Unit tests for normalization, bounds, invalid values and privilege/identity field injection | Verify unknown userId/status/reviewer/profile/role/grant/owner fields are rejected; parser returns only validated applicant fields |
+| `package.json` | Include the validator tests in `test:models` | No dependency or lockfile changes; CI runs the tests |
+
+### Boundaries
+- Pure validation only; no database write, session, route/API, application status mutation, file upload, KYC, email or review action.
+- Server endpoint must derive userId from trusted session and set status/timestamps internally; this parser must never accept those fields.
+- Acceptance: review exact diff; run dedicated test, lint, model tests, MongoDB integration, type-check and production build on exact head.
