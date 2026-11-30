@@ -116,6 +116,39 @@ auditEventSchema.pre("validate", function () {
   }
 });
 
+
+const appendOnlyError = "Audit events are append-only and cannot be modified or deleted.";
+
+auditEventSchema.pre("save", function () {
+  if (!this.isNew) {
+    throw new Error(appendOnlyError);
+  }
+});
+
+auditEventSchema.pre(
+  [
+    "updateOne",
+    "updateMany",
+    "findOneAndUpdate",
+    "replaceOne",
+    "findOneAndReplace",
+    "deleteOne",
+    "deleteMany",
+    "findOneAndDelete",
+  ],
+  function () {
+    throw new Error(appendOnlyError);
+  },
+);
+
+auditEventSchema.pre("deleteOne", { document: true, query: false }, function () {
+  throw new Error(appendOnlyError);
+});
+
+auditEventSchema.pre("bulkWrite", function () {
+  throw new Error(appendOnlyError);
+});
+
 auditEventSchema.index({ actorUserId: 1, createdAt: -1 });
 auditEventSchema.index({ targetType: 1, targetId: 1, createdAt: -1 });
 auditEventSchema.index({ action: 1, createdAt: -1 });
