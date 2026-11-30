@@ -18,7 +18,6 @@ import {
 import { getAuthMethodReadiness } from "../auth/auth-method-readiness";
 import type { AuthMethodReadiness } from "../auth/auth-method-readiness";
 import type { TrustedAccessGrant } from "../auth/authorization-policy";
-import { connectToDatabase } from "../db";
 
 const objectIdPattern = /^[a-f0-9]{24}$/i;
 const requestIdPattern = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -144,6 +143,7 @@ async function resolveAuthSessionUserId(): Promise<unknown> {
 function createRepository(): AuthMethodSettingsServiceRepository {
   return {
     async connect() {
+      const { connectToDatabase } = await import("../db");
       await connectToDatabase();
     },
 

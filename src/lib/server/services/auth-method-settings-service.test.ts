@@ -104,7 +104,7 @@ function dependencies(repository: AuthMethodSettingsServiceRepository, overrides
   readiness?: AuthMethodReadiness[];
 } = {}) {
   return {
-    resolveSessionUserId: async () => overrides.userId ?? adminId,
+    resolveSessionUserId: async () => ("userId" in overrides ? overrides.userId : adminId),
     repository,
     getReadiness: () => overrides.readiness ?? readiness,
   };
