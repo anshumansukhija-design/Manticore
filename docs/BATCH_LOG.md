@@ -1091,3 +1091,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Suspended seller excluded; invalid cursor fails closed; no seller ID/private fields or listing count; integration fixture cleanup preserved.
 - **Verification:** Code head `85a3917707c226c9841c90885cf33051a483c6e0`; exact-head CI [46348727016](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348727016) passed full CI.
 - **Next approval:** `PUBLIC-SHOP-DIRECTORY-UI-1` exact two route/component paths approved in manifest.
+
+
+## PUBLIC-SHOP-DIRECTORY-UI-1 — persisted shop directory (2026-11-30)
+- **Approval:** Exact two paths recorded in manifest; approval CI [46348967965](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348967965) passed.
+- **Changed paths:** `src/app/shops/page.tsx`, `src/components/public-shop-directory.tsx`.
+- **Implementation:** DB-first public shop directory, sanitized cards, cursor continuation, no demo address/search/count claims in DB mode.
+- **Self-review:** no demo/DB mixing; invalid cursor fails closed; synthetic fallback disclosed; no private seller fields.
+- **Verification:** code head `424142c0b680384e48013abdfb95eeb8a6e02a8e`; exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed full CI.
+- **Next approval:** `WISHLIST-SOURCE-METADATA-1` exact two wishlist model/component paths approved in manifest.

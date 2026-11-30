@@ -642,3 +642,12 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Integration verifies distinct paginated shops, invalid cursor and suspended seller exclusion.
 - [x] Exact-head CI [46348727016](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348727016) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] Directory route/UI, owner browser acceptance, search/facets, listing counts, production data or market activation not included.
+
+
+## PUBLIC-SHOP-DIRECTORY-UI-1 QA evidence — 2026-11-30
+- [x] DB directory calls only the approved read-only shop service when configured.
+- [x] Public shop/seller identity only; no addresses, phone, hours, listing counts, ratings or verification claims.
+- [x] Cursor validation and continuation; no synthetic records mixed into DB pages.
+- [x] DB search/address search explicitly unavailable; empty/error fallback disclosed.
+- [x] Exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] Owner browser/mobile/responsive, keyboard/touch and screen-reader acceptance pending; no production data or market activation.

@@ -328,7 +328,7 @@ The existing product detail route now consumes the verified read-only public off
 
 Completed: `/products` now consumes `listPublicListings` with cursor pagination and a separately disclosed synthetic fallback (exact-head CI 46346971880 passed). Owner browser acceptance is still required.
 
-Completed: added `getPublicShopBySlug` for active Shop + approved SellerProfile; exact-head CI 46347605614 passed. Completed: `/shops/[slug]` now uses `getPublicShopBySlug` and shop-scoped `listPublicListings({ shopId })`; exact-head CI 46348253866 passed. Completed: `listPublicShops` now returns active Shops linked to approved SellerProfiles with bounded ObjectId cursor pagination; exact-head CI 46348727016 passed. Next approved step: connect `/shops` to this service with explicit synthetic fallback and no demo address/search claims in DB mode. Seller editing, auth/RBAC, inventory, cart and checkout remain blocked.
+Completed: added `getPublicShopBySlug` for active Shop + approved SellerProfile; exact-head CI 46347605614 passed. Completed: `/shops/[slug]` now uses `getPublicShopBySlug` and shop-scoped `listPublicListings({ shopId })`; exact-head CI 46348253866 passed. Completed: `listPublicShops` now returns active Shops linked to approved SellerProfiles with bounded ObjectId cursor pagination; exact-head CI 46348727016 passed. Completed: `/shops` now uses `listPublicShops` with sanitized public cards and cursor pagination; exact-head CI 46349184537 passed. Next: add backward-compatible browser wishlist source metadata so public listing snapshots can be saved and accurately labeled. Account sync, seller auth/write, inventory and checkout remain blocked.
 
 
 ## PUBLIC-CATALOGUE-UI-1 dependency closure (2026-11-30)
@@ -352,3 +352,7 @@ Persisted public shop profile route is implemented and exact-head CI [4634825386
 
 ## PUBLIC-SHOP-DIRECTORY-READ-1 dependency closure (2026-11-30)
 The bounded public shop directory service is implemented and exact-head CI [46348727016](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348727016) passed. Next route/UI batch `PUBLIC-SHOP-DIRECTORY-UI-1` is approved in the manifest.
+
+
+## PUBLIC-SHOP-DIRECTORY-UI-1 dependency closure (2026-11-30)
+Persisted public shop directory route is implemented and exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed. The next approved dependency is wishlist source metadata (`WISHLIST-SOURCE-METADATA-1`) before attaching wishlist controls to DB listing cards.

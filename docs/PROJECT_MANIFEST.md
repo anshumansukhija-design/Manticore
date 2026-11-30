@@ -1762,3 +1762,24 @@ Purpose: connect `/shops` to the verified public shop directory service with cur
 ### Boundaries
 - No DB search/facets, listing counts, seller write/auth, private data, address/phone/hours, production seed/import, migration/index deployment or market activation.
 - Acceptance: exact-path diff review, lint, model tests, MongoDB integration, type-check and build; no local browser acceptance claimed.
+
+
+## PUBLIC-SHOP-DIRECTORY-UI-1 — implementation completion (2026-11-30)
+- Implemented the approved 2-file batch: `src/app/shops/page.tsx` and `src/components/public-shop-directory.tsx`.
+- The directory uses the verified public shop service when configured, shows sanitized shop/seller identity cards and cursor continuation, and does not show demo addresses, listing counts, ratings or category-focus claims in DB mode.
+- DB search/address search are clearly unavailable in persisted mode. Empty initial DB directory and lookup failure disclose the separate synthetic fallback; cursor pages do not fall back to demo records.
+- Exact code head `424142c0b680384e48013abdfb95eeb8a6e02a8e`; exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- No production shop data, seller write/auth, private fields, migration/index deployment, market activation or local browser acceptance.
+
+## WISHLIST-SOURCE-METADATA-1 — support public and synthetic saved snapshots (next exact code batch)
+Purpose: extend the browser-only wishlist record so it can accurately distinguish synthetic demo items from persisted public product snapshots, without account sync.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/demo-wishlist.ts` | Add backward-compatible source metadata to stored wishlist items | Existing v1 records parse as `demo`; `public` source round-trips; retain 50-item cap, validation, slug uniqueness and storage key; no remote persistence |
+| `src/components/demo-wishlist.tsx` | Update toggle accessible copy and wishlist display labels | Accurate demo/public snapshot labels; browser-only disclosure; preserve cross-tab events, storage failure states, removal/clear behavior and existing demo card usage |
+
+### Boundaries
+- This batch only updates local wishlist metadata and labels. It does not add public listing heart buttons or change product-detail controls; those are a later exact-path batch after this CI passes.
+- No account sync, server persistence, checkout, stock refresh or real-time availability claim. Acceptance: lint, tests, type-check and build; no local browser acceptance claimed.

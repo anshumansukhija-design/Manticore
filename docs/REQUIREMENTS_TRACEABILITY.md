@@ -691,3 +691,12 @@ DB listing query uses the resolved Shop ID, never an arbitrary URL-supplied ID. 
 | PUBLIC-SHOP-DIRECTORY-READ-01 | Bounded cursor query of active Shops with approved linked SellerProfiles and sanitized public DTO | `src/lib/server/services/public-catalogue.ts`, integration test; exact-head CI 46348727016 | implemented read-only; directory route/UI remains synthetic |
 
 Integration verifies page cursor progression, unique shop IDs, invalid cursor fail-closed and suspended seller exclusion. No listing counts/search or migration/index deployment.
+
+
+## PUBLIC-SHOP-DIRECTORY-UI-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PUBLIC-SHOP-DIRECTORY-UI-01 | Public `/shops` route consumes approved-seller directory service, renders public cards and cursor navigation with synthetic fallback disclosure | `src/app/shops/page.tsx`, `src/components/public-shop-directory.tsx`; exact-head CI 46349184537 | implemented read-only; DB search/address search unavailable |
+
+DB mode excludes synthetic addresses, listing counts and demo category focus. No public/private shop data is mixed.

@@ -768,3 +768,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added bounded ObjectId cursor query for active Shops whose linked SellerProfile is approved. Public DTO excludes seller IDs/private fields and no listing counts are calculated.
 - Integration covers cursor progression, distinct pages, invalid cursor and seller suspension filtering.
 - Next: connect the public `/shops` directory route to this service; search/address matching remains synthetic-only.
+
+
+## PUBLIC-SHOP-DIRECTORY-UI-1 — persisted shop directory (2026-11-30)
+- Final code head `424142c0b680384e48013abdfb95eeb8a6e02a8e`; exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed full CI.
+- `/shops` now displays persisted public shops when available, using approved-seller-filtered cursor results. Database mode hides synthetic address search and listing-count/category-focus data.
+- Empty/error fallback is separately disclosed; no DB/demo mixing or private seller fields.
+- Owner browser acceptance pending. Next: make browser wishlist records source-aware so persisted public listings can be saved without being mislabeled as synthetic demo items.
