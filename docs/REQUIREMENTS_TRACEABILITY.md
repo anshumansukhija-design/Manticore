@@ -786,3 +786,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 ## PUBLIC-DB-BRAND-SUGGESTIONS-1 — final verification correction
 
 The pending note above is superseded. Exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed on `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Database-mode predictive search now includes approved public brand suggestions using the existing public brand directory query and brand-filter destination. Owner browser/accessibility acceptance remains pending.
+
+
+## HOME-BRAND-DISCOVERY-DATABASE-1 — homepage brand links evidence (2026-11-30)
+- **Evidence:** `src/app/page.tsx`; CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) on code head `8c8fb15d798e3f1dd108218adec40625d42ff6d1`.
+- Database-backed category names supply brand discovery links without synthetic brand counts; synthetic mode retains labeled demo counts. Featured product/shop/wishlist behavior unchanged.
+- **Status:** implemented at homepage brand discovery scope; browser/accessibility acceptance remains pending.
