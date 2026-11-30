@@ -419,6 +419,60 @@ export async function listPublicBrandOptions(options: { limit?: number } = {}): 
   return brands.map((brand) => ({ name: brand.name, slug: brand.slug }));
 }
 
+export interface PublicBrandDirectoryPage {
+  items: Array<{
+    name: string;
+    slug: string;
+    description: string;
+  }>;
+  nextCursor: string | null;
+  hasMoreCandidates: boolean;
+}
+
+export async function listPublicBrands(options: {
+  limit?: number;
+  after?: string | null;
+} = {}): Promise<PublicBrandDirectoryPage> {
+  const requestedLimit = options.limit ?? 24;
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(24, Math.max(1, requestedLimit))
+    : 24;
+  const after = options.after ?? null;
+  const emptyPage = (): PublicBrandDirectoryPage => ({
+    items: [],
+    nextCursor: null,
+    hasMoreCandidates: false,
+  });
+
+  if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
+
+  await connectToDatabase();
+  const filter: Record<string, unknown> = { status: "approved" };
+  if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
+
+  const brands = await Brand.find(filter)
+    .sort({ _id: 1 })
+    .limit(limit + 1)
+    .select("_id name slug description")
+    .lean();
+
+  const hasMoreCandidates = brands.length > limit;
+  const page = brands.slice(0, limit);
+  const nextCursor = hasMoreCandidates
+    ? page.at(-1)?._id.toString() ?? null
+    : null;
+
+  return {
+    items: page.map((brand) => ({
+      name: brand.name,
+      slug: brand.slug,
+      description: brand.description ?? "",
+    })),
+    nextCursor,
+    hasMoreCandidates,
+  };
+}
+
 export async function listPublicListings(options: {
   limit?: number;
   after?: string | null;

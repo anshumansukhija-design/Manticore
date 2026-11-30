@@ -14,6 +14,7 @@ import {
   getPublicOffersByProductSlug,
   listPublicListings,
   listPublicBrandOptions,
+  listPublicBrands,
   listPublicShopOptions,
 } from "./public-catalogue";
 
@@ -112,6 +113,24 @@ test("returns only eligible public listing details and fails closed for invalid 
       status: "suspended",
     });
     ids.brands.push(suspendedBrand._id);
+    const draftBrand = await Brand.create({
+      name: "Draft public test brand",
+      slug: testSlug("draft-public-test-brand"),
+      categoryIds: [category._id],
+      status: "draft",
+    });
+    ids.brands.push(draftBrand._id);
+
+    const directoryBrands = await Brand.insertMany(
+      Array.from({ length: 25 }, (_, index) => ({
+        name: "Public directory brand " + String(index + 1).padStart(2, "0"),
+        slug: testSlug("public-directory-brand-" + (index + 1)),
+        description: "Public directory description " + (index + 1),
+        categoryIds: [category._id],
+        status: "approved" as const,
+      })),
+    );
+    ids.brands.push(...directoryBrands.map((directoryBrand) => directoryBrand._id));
 
     const attributeSet = await CategoryAttributeSet.create({
       categoryId: category._id,
@@ -639,6 +658,33 @@ test("returns only eligible public listing details and fails closed for invalid 
     const publicBrandOptions = await listPublicBrandOptions({ limit: 100 });
     assert.ok(publicBrandOptions.some((option) => option.slug === brand.slug && option.name === brand.name));
     assert.ok(!publicBrandOptions.some((option) => option.slug === suspendedBrand.slug));
+
+    const directoryBrandSlugs = new Set(directoryBrands.map((directoryBrand) => directoryBrand.slug));
+    const brandDirectoryFirst = await listPublicBrands({
+      limit: 24,
+      after: brand._id.toString(),
+    });
+    assert.equal(brandDirectoryFirst.items.length, 24);
+    assert.ok(brandDirectoryFirst.nextCursor);
+    assert.equal(brandDirectoryFirst.hasMoreCandidates, true);
+    assert.ok(brandDirectoryFirst.items.every((item) => directoryBrandSlugs.has(item.slug)));
+    assert.ok(brandDirectoryFirst.items.every((item) => !("id" in item) && !("status" in item)));
+    assert.ok(!brandDirectoryFirst.items.some((item) => item.slug === suspendedBrand.slug));
+    assert.ok(!brandDirectoryFirst.items.some((item) => item.slug === draftBrand.slug));
+
+    const brandDirectorySecond = await listPublicBrands({
+      limit: 24,
+      after: brandDirectoryFirst.nextCursor,
+    });
+    assert.ok(brandDirectorySecond.items.length > 0);
+    const firstPageSlugs = new Set(brandDirectoryFirst.items.map((item) => item.slug));
+    assert.ok(brandDirectorySecond.items.every((item) => !firstPageSlugs.has(item.slug)));
+    assert.ok(!brandDirectorySecond.items.some((item) => item.slug === suspendedBrand.slug));
+    assert.ok(!brandDirectorySecond.items.some((item) => item.slug === draftBrand.slug));
+
+    const invalidBrandDirectory = await listPublicBrands({ after: "invalid-cursor" });
+    assert.deepEqual(invalidBrandDirectory.items, []);
+    assert.equal(invalidBrandDirectory.nextCursor, null);
 
     const brandPageOne = await listPublicListings({ limit: 1, brandSlug: brand.slug });
     assert.equal(brandPageOne.items.length, 1);
