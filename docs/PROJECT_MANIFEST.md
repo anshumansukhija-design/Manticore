@@ -2640,3 +2640,10 @@ Purpose: build a pure admin-review update command that reuses the existing deny-
 - Caller must invoke the command after authenticated session-to-UserAccount resolution and use an atomic filter including application ID, trusted current status and expectedStatus; require matched update and handle stale/duplicate decisions.
 - No route/API, reviewer UI, SellerProfile creation, seller grant issuance, KYC, migration or private seller workflow is included.
 - Acceptance: review exact diff; dedicated tests; lint, model tests, isolated MongoDB integration, type-check and production build on exact head.
+
+## SELLER-APPLICATION-REVIEW-COMMAND-1 — verification evidence (2026-11-30)
+- Exact-head commit `9a14a670445de0fb7e069f3ad1f62d601be4232e` passed CI run [46376421667](https://github.com/anshumansukhija-design/Manticore/actions/runs/46376421667): Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- The approved review command and test paths are complete and CI-verified. It is a pure builder, not an endpoint or database mutation. Auth/session mapping, trusted storage reads, atomic write/matchedCount, admin UI and seller workflow remain blocked/incomplete.
+
+## Next implementation gate
+- Authenticated seller application submission/review cannot be safely enabled until a sign-in method/provider is selected and verified identity is mapped to `UserAccount`. Provider decision is owner-gated in ADR-006. Continue only provider-independent work in exact manifest-approved batches; do not infer that prior command builders authorize routes or private workflows.
