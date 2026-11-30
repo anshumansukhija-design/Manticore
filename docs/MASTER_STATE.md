@@ -907,7 +907,7 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Current main includes database-backed public product catalogue, public shop directory/profile, public brand directory/profile, brand/category/shop/price/condition filters, stable sorting/cursors, and DB-backed predictive search for categories/products/shops. Brand suggestion integration and homepage public listing discovery are CI-verified.
 - Public brand directory/profile pages use approved persisted Brand identity and eligible listings in DB mode. Homepage brand discovery uses active public categories and clearly distinguishes approved brand identities from synthetic featured products/shops/prices.
 - Public listing cards and product detail include browser-local wishlist hearts; public and synthetic snapshots are source-tagged in the validated local store. Wishlist is not account-synced and does not reserve stock, refresh price/availability or enable checkout.
-- Latest fully verified code head: `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19`; full CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Latest fully verified code head: `6344b8335a66b671726681adc7d03e8746cd5641`; full CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - User-run local verification on the prior head: 100 model tests passed, 2 MongoDB integration tests passed with isolated `manticore_test` URI, typecheck and production build passed; lint had two non-blocking unused-variable/import warnings.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No seller write/auth, moderation, inventory, cart, checkout, payment, production seed/import or market activation is implemented by these discovery batches.
 
@@ -953,3 +953,8 @@ Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/
 - ADR-006 and the project specification explicitly leave authentication provider selection to the owner. The next roadmap stage depends on a provider decision before account/session models, sign-in routes, RBAC and seller onboarding can be implemented safely.
 - Recommended default: Auth.js for this Next.js project. No auth provider has been installed or selected.
 - Await owner confirmation before continuing into authentication or private seller/customer workflows.
+
+
+## HOME-PUBLIC-BRANDS-1 — verified status (2026-11-30)
+
+Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972) passed on `6344b8335a66b671726681adc7d03e8746cd5641`. Homepage database mode displays a bounded set of approved public brand identities linking to brand profiles, with no product counts or authenticity claims. Owner browser acceptance remains pending.
