@@ -42,7 +42,7 @@ AI Search is a typed intent parser over deterministic search. The database and e
 Status: PR #2 merged to main. Final-head CI run 46261452354 passed install, lint, typecheck and production build. Main now contains /categories. Browser/visual review remains pending.
 
 ## Production implementation gaps
-No production DB/schema/migrations, authentication/session/RBAC/tenant isolation, real catalogue/shop/seller records, seller onboarding/portal, customer account, Admin Control Center, production AI search, inventory reservation, cart/checkout/orders/payments, shipping/returns/refunds/settlements/payouts, wallet, ads, integrations, analytics, tax/legal workflows or international market activation exist. The full owner requirements are recorded but not implemented.
+No production managed DB deployment/migrations. Local MongoDB/Mongoose, domain models/services and authenticated replica-set CI tests exist. Google/Apple OAuth callbacks, canonical account mapping, current-account/grant loading, auth-method settings/audit services and one-time first-admin bootstrap exist; public login UI, protected routes, recovery/session revocation, full RBAC management, seller/customer ownership and tenant isolation remain incomplete. Real seller/shop workflows, Admin Control Center, production AI search, inventory reservation, cart/checkout/orders/payments, shipping/returns/refunds/settlements/payouts, wallet, ads, integrations, analytics, tax/legal workflows and international market activation remain unimplemented or gated. The full owner requirements are recorded but not implemented.
 
 ## Required development sequence (historical; current build-start checklist below)
 1. Reconcile current branch/manifest/control docs and verify focused UI branch.
