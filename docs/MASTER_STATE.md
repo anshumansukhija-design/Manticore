@@ -788,3 +788,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code head `1ee3b123e93348d5b46f5cc27995c4d07fa60faf`; exact-head CI [46352866422](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352866422) passed full CI.
 - Public listing-card shop names and persisted seller-offer shop headings link to the existing public shop profile route using public slugs. No new route or seller write capability was added.
 - Next approved batch: `PUBLIC-PRODUCT-TEXT-INDEX-1` declares and tests a Product name/description text index as preparation for deterministic public catalogue search; production index deployment remains gated.
+
+
+## PUBLIC-PRODUCT-TEXT-INDEX-1 — verified (2026-11-30)
+- Code head `3143c0c4f83ca0a6c154baed22f7311c4902c5b2`; exact-head CI [46353294555](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353294555) passed full CI.
+- Product name/description text index declaration is covered by a model test. Production index deployment remains gated.
+- Next approved batch: `PUBLIC-CATALOGUE-TEXT-SEARCH-1` connects the existing search query to deterministic public Product text search, combined with category filters and eligible listing checks. This is not AI search.

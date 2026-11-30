@@ -1120,3 +1120,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46352866422](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352866422) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `1ee3b123e93348d5b46f5cc27995c4d07fa60faf`.
 - **Not done:** Owner browser/mobile/keyboard acceptance or seller write capability.
 - **Next approval:** `PUBLIC-PRODUCT-TEXT-INDEX-1` exact two model/test paths approved in manifest.
+
+
+## PUBLIC-PRODUCT-TEXT-INDEX-1 — product text index declaration (2026-11-30)
+- **Approval:** Exact two model/test paths recorded in `docs/PROJECT_MANIFEST.md`; approval documentation CI [46353093829](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353093829) passed.
+- **Changed paths:** `src/lib/server/models/catalogue.ts`, `src/lib/server/models/catalogue.test.ts`.
+- **Implementation:** Added the single Product text index on `name` and `description`; test asserts exact keys/index name and that no second Product text index is declared.
+- **Self-review:** Existing canonical indexes and model fields preserved; no production index deployment, migration or search route was added.
+- **Verification:** Exact-head CI [46353294555](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353294555) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `3143c0c4f83ca0a6c154baed22f7311c4902c5b2`.
+- **Next approval:** `PUBLIC-CATALOGUE-TEXT-SEARCH-1` exact three service/test/page paths approved in manifest.

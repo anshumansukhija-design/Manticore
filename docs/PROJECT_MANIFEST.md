@@ -1861,3 +1861,25 @@ Purpose: add the database text index needed for a later bounded, deterministic s
 | `src/lib/server/models/catalogue.test.ts` | Assert the Product text index is declared with the expected fields | Model test detects missing or unintended text-index keys; no database integration or production index deployment is claimed |
 
 Boundaries: schema/model declaration and unit test only. CI's isolated model tests may build the index in its ephemeral MongoDB service; production index deployment/migration remains separately gated. No search endpoint/UI behavior is added in this batch.
+
+
+## PUBLIC-PRODUCT-TEXT-INDEX-1 — completion and verification (2026-11-30)
+- Implemented the approved two-file model batch: `src/lib/server/models/catalogue.ts` and `src/lib/server/models/catalogue.test.ts`.
+- Product now declares one text index over `name` and `description`; a model test asserts the exact keys and index name, while preserving existing canonical product/listing/variant indexes.
+- Exact-head CI [46353294555](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353294555) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `3143c0c4f83ca0a6c154baed22f7311c4902c5b2`.
+- This is a schema declaration only. The CI MongoDB service built the index ephemerally; no production index deployment/migration was performed.
+
+## PUBLIC-CATALOGUE-TEXT-SEARCH-1 — deterministic search over public products (approved 2026-11-30)
+Purpose: connect the existing storefront search query to the Product text index and return only eligible public listings.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add validated `query` support to `listPublicListings` | Search approved Product name/description via the declared text index; normalize plain Unicode letter/number terms and cap input at 100 characters; combine with active category and shop scope; re-run full public listing eligibility; keep stable listing-ID cursor and bounded returned page |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify public text search | Name and description matches; category+query combination; stable continuation/no duplicate listing; unknown/no-token/overlong query fails closed; hidden or ineligible product/listing never appears; test database cleanup remains isolated |
+| `src/app/products/page.tsx` | Pass `q` into DB catalogue and preserve it with category on pagination | Existing search form works in DB mode; empty/error filtered DB requests do not fall back to synthetic results; clearly disclose basic deterministic text search and that AI search, total counts, price filters and sorting are not available |
+
+### Boundaries
+- This is conventional MongoDB text search, not AI/semantic search; no suggestion-provider changes, AI model, live ranking, total count, price/sort filters or production index deployment.
+- No new dependency, schema field, route, seller write/auth, inventory, cart, checkout or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard acceptance remains pending.
