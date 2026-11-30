@@ -180,8 +180,12 @@ function createOAuthAccountRepository(): OAuthAccountRepository {
       const settings = await AuthMethodSettings.findOne({ key: "primary" })
         .select({ methods: 1 })
         .lean();
-      return settings?.methods.some(
-        (entry) => entry.methodId === methodId && entry.enabled === true,
+      const methods = settings?.methods as unknown as
+        | Array<{ methodId: string; enabled: boolean }>
+        | undefined;
+      return methods?.some(
+        (entry: { methodId: string; enabled: boolean }) =>
+          entry.methodId === methodId && entry.enabled === true,
       ) === true;
     },
 
