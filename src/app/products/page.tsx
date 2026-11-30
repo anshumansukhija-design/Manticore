@@ -55,6 +55,9 @@ export default async function ProductsPage({
   const cursor = valueOf(params, "after");
   const categorySlug = valueOf(params, "category").trim().toLowerCase();
   const searchQuery = valueOf(params, "q").trim().slice(0, 100);
+  const minPrice = valueOf(params, "minPrice").trim().slice(0, 20);
+  const maxPrice = valueOf(params, "maxPrice").trim().slice(0, 20);
+  const hasPriceFilter = Boolean(minPrice || maxPrice);
   let databaseCatalogueUnavailable = false;
   let databaseCatalogueEmpty = false;
 
@@ -77,15 +80,17 @@ export default async function ProductsPage({
     let databasePage: PublicListingPage | null = null;
     try {
       const { listPublicListings } = await import("@/lib/server/services/public-catalogue");
-      databasePage = await listPublicListings({ limit: 24, after: cursor || null, categorySlug: categorySlug || undefined, query: searchQuery || undefined });
+      databasePage = await listPublicListings({ limit: 24, after: cursor || null, categorySlug: categorySlug || undefined, query: searchQuery || undefined, minPrice: minPrice || undefined, maxPrice: maxPrice || undefined });
     } catch {
       databaseCatalogueUnavailable = true;
     }
 
-    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug || searchQuery)) {
+    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug || searchQuery || hasPriceFilter)) {
       const databaseFilterParams = new URLSearchParams();
       if (categorySlug) databaseFilterParams.set("category", categorySlug);
       if (searchQuery) databaseFilterParams.set("q", searchQuery);
+      if (minPrice) databaseFilterParams.set("minPrice", minPrice);
+      if (maxPrice) databaseFilterParams.set("maxPrice", maxPrice);
       const firstPageHref = databaseFilterParams.toString() ? "/products?" + databaseFilterParams.toString() : "/products";
       const nextPageParams = new URLSearchParams(databaseFilterParams);
       if (databasePage.nextCursor) nextPageParams.set("after", databasePage.nextCursor);
@@ -104,8 +109,22 @@ export default async function ProductsPage({
               </p>
             </div>
           </header>
+          <form action="/products" method="GET" className="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 p-4">
+            {categorySlug && <input type="hidden" name="category" value={categorySlug} />}
+            {searchQuery && <input type="hidden" name="q" value={searchQuery} />}
+            <label className="flex flex-col gap-1 text-sm">
+              <span>Minimum price (₹)</span>
+              <input className="w-36 rounded-md border border-gray-300 px-3 py-2" name="minPrice" type="number" min="0" step="0.01" defaultValue={minPrice} />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              <span>Maximum price (₹)</span>
+              <input className="w-36 rounded-md border border-gray-300 px-3 py-2" name="maxPrice" type="number" min="0" step="0.01" defaultValue={maxPrice} />
+            </label>
+            <button className="rounded-md bg-[#315b45] px-4 py-2 text-sm font-medium text-white" type="submit">Apply price range</button>
+            {hasPriceFilter && <Link className="px-2 py-2 text-sm underline underline-offset-4" href="/products">Clear filters</Link>}
+          </form>
           <aside className="mb-8 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
-            Database catalogue mode: synthetic products are not mixed into these results. {searchQuery ? "Search: " + searchQuery + ". Basic text search matches approved product names and descriptions; AI search is not enabled. " : ""}{categorySlug ? "Category filter: " + categorySlug + ". " : ""}Price filters, sorting, stock indicators and total listing counts are not yet available for database listings.
+            Database catalogue mode: synthetic products are not mixed into these results. {searchQuery ? "Search: " + searchQuery + ". Basic text search matches approved product names and descriptions; AI search is not enabled. " : ""}{categorySlug ? "Category filter: " + categorySlug + ". " : ""}{hasPriceFilter ? "Price range (₹): " + (minPrice || "0") + "–" + (maxPrice || "Any") + ". " : ""}Sorting, stock indicators and total listing counts are not yet available for database listings.
           </aside>
           <PublicListingGrid
             items={databasePage.items}
@@ -120,7 +139,7 @@ export default async function ProductsPage({
 
     if (databasePage) databaseCatalogueEmpty = databasePage.items.length === 0;
   }
-  if (databaseCatalogueUnavailable && (categorySlug || searchQuery)) {
+  if (databaseCatalogueUnavailable && (categorySlug || searchQuery || hasPriceFilter)) {
     return (
       <main className="section container">
         <nav aria-label="Breadcrumb" className="section-description">

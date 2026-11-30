@@ -435,6 +435,58 @@ test("returns only eligible public listing details and fails closed for invalid 
     const hiddenSuggestions = await publicSearchSuggestionService.suggest("hidden");
     assert.ok(!hiddenSuggestions.some((item) => item.type === "product" && item.label === "Hidden product"));
 
+    const exactPricePage = await listPublicListings({
+      minPrice: "399.00",
+      maxPrice: "399.00",
+    });
+    assert.deepEqual(
+      exactPricePage.items.map((item) => item.listing.id),
+      [secondOffer._id.toString()],
+    );
+    const categoryPricePageOne = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      minPrice: "450.00",
+      maxPrice: "499.00",
+    });
+    assert.equal(categoryPricePageOne.items.length, 1);
+    assert.ok(categoryPricePageOne.nextCursor);
+    assert.ok(categoryPricePageOne.items[0]!.listing.priceMinor >= 45000);
+    assert.ok(categoryPricePageOne.items[0]!.listing.priceMinor <= 49900);
+    const categoryPricePageTwo = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      minPrice: "450.00",
+      maxPrice: "499.00",
+      after: categoryPricePageOne.nextCursor,
+    });
+    assert.equal(categoryPricePageTwo.items.length, 1);
+    assert.equal(categoryPricePageTwo.nextCursor, null);
+    assert.notEqual(
+      categoryPricePageOne.items[0]?.listing.id,
+      categoryPricePageTwo.items[0]?.listing.id,
+    );
+    const categoryPriceIds = new Set([
+      categoryPricePageOne.items[0]?.listing.id,
+      categoryPricePageTwo.items[0]?.listing.id,
+    ]);
+    assert.deepEqual(categoryPriceIds, new Set([listing._id.toString(), thirdOffer._id.toString()]));
+    const queryPricePage = await listPublicListings({
+      query: "public detail",
+      minPrice: "450",
+      maxPrice: "499",
+    });
+    assert.deepEqual(
+      new Set(queryPricePage.items.map((item) => item.listing.id)),
+      new Set([listing._id.toString(), thirdOffer._id.toString()]),
+    );
+    const malformedPricePage = await listPublicListings({ minPrice: "₹500" });
+    assert.deepEqual(malformedPricePage.items, []);
+    const overlargePricePage = await listPublicListings({ maxPrice: "1000000000" });
+    assert.deepEqual(overlargePricePage.items, []);
+    const invertedPricePage = await listPublicListings({ minPrice: "600", maxPrice: "500" });
+    assert.deepEqual(invertedPricePage.items, []);
+
     const invalidCursorPage = await listPublicListings({ after: "not-an-object-id" });
     assert.deepEqual(invalidCursorPage.items, []);
     assert.equal(invalidCursorPage.nextCursor, null);

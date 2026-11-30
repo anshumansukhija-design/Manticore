@@ -252,6 +252,25 @@ export interface PublicListingPage {
   hasMoreCandidates: boolean;
 }
 
+type ParsedRupeePrice = { valid: boolean; minor: number | null };
+
+function parseRupeePrice(raw: string | null | undefined): ParsedRupeePrice {
+  if (raw === null || raw === undefined || raw.trim() === "") {
+    return { valid: true, minor: null };
+  }
+
+  const value = raw.trim();
+  if (!/^(?:0|[1-9]\\d{0,8})(?:\\.\\d{1,2})?$/.test(value)) {
+    return { valid: false, minor: null };
+  }
+
+  const [whole, fraction = ""] = value.split(".");
+  const minor = Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
+  return Number.isSafeInteger(minor)
+    ? { valid: true, minor }
+    : { valid: false, minor: null };
+}
+
 function findCategoryInPublicTree(roots: CategoryTreeNode[], slug: string): CategoryTreeNode | null {
   const pending = [...roots].reverse();
   const visited = new Set<string>();
@@ -274,6 +293,8 @@ export async function listPublicListings(options: {
   shopId?: string;
   categorySlug?: string;
   query?: string;
+  minPrice?: string | null;
+  maxPrice?: string | null;
 } = {}): Promise<PublicListingPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
@@ -285,6 +306,8 @@ export async function listPublicListings(options: {
   const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
   const trimmedQuery = options.query?.trim() ?? "";
   const query = trimmedQuery.length > 0 ? trimmedQuery : null;
+  const minPrice = parseRupeePrice(options.minPrice);
+  const maxPrice = parseRupeePrice(options.maxPrice);
   const emptyPage = (): PublicListingPage => ({ items: [], nextCursor: null, hasMoreCandidates: false });
 
   if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
@@ -294,6 +317,17 @@ export async function listPublicListings(options: {
     return emptyPage();
   }
   if (query !== null && query.length > 100) return emptyPage();
+  if (!minPrice.valid || !maxPrice.valid) return emptyPage();
+  if (
+    minPrice.minor !== null &&
+    maxPrice.minor !== null &&
+    minPrice.minor > maxPrice.minor
+  ) {
+    return emptyPage();
+  }
+  const priceMinorFilter: Record<string, number> = {};
+  if (minPrice.minor !== null) priceMinorFilter.$gte = minPrice.minor;
+  if (maxPrice.minor !== null) priceMinorFilter.$lte = maxPrice.minor;
 
   const searchText = query?.match(/[\p{L}\p{N}]+/gu)?.join(" ") ?? null;
   if (query !== null && !searchText) return emptyPage();
@@ -310,6 +344,7 @@ export async function listPublicListings(options: {
   const filter: Record<string, unknown> = { status: "active" };
   if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
   if (shopId !== null) filter.shopId = new Types.ObjectId(shopId);
+  if (Object.keys(priceMinorFilter).length > 0) filter.priceMinor = priceMinorFilter;
 
   const scanLimit = 100;
   let candidates: Array<{ _id: Types.ObjectId }> = [];
@@ -321,6 +356,7 @@ export async function listPublicListings(options: {
     const listingFilter: Record<string, unknown> = { "matchedListings.status": "active" };
     if (after !== null) listingFilter["matchedListings._id"] = { $gt: new Types.ObjectId(after) };
     if (shopId !== null) listingFilter["matchedListings.shopId"] = new Types.ObjectId(shopId);
+    if (Object.keys(priceMinorFilter).length > 0) listingFilter["matchedListings.priceMinor"] = priceMinorFilter;
 
     const pipeline: PipelineStage[] = [
       { $match: productFilter as PipelineStage.Match["$match"] },
