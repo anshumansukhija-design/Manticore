@@ -2678,3 +2678,9 @@ Owner direction in Section 72 authorizes a provider-independent persisted policy
 - Future mutation service must authenticate the actor, load active unscoped platform-admin grant from trusted storage, validate readiness per method, require a reason, use optimistic concurrency on revision, and write an immutable audit event. Do not trust client-submitted role/grant/readiness values.
 - The runtime provider list must fail closed until that service, provider adapters, readiness checks, tests and admin RBAC are implemented.
 - Review exact diff; run dedicated/model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUTH-METHOD-CATALOGUE-UPDATE-1 — owner change (2026-11-30)
+- Owner requested removal of email magic link, email/password, passkeys, Microsoft and Facebook; keep the remaining methods.
+- Exact approved model paths remain `src/lib/server/models/auth-method-settings.ts` and `src/lib/server/models/auth-method-settings.test.ts`; `package.json` test script is unchanged.
+- Current allowlist is Google, phone/SMS OTP, email OTP and Apple. All methods default disabled. This change does not activate providers or authorize an admin settings endpoint.
