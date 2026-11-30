@@ -2893,3 +2893,17 @@ Purpose: wire Google and Apple OAuth providers into Auth.js with canonical UserA
 - Tests verify no providers with empty/incomplete env, both providers with complete dummy env, canonical mapping, unsupported/resolver denial, and JWT/session ID behavior. No real credential/network used.
 - Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`: Compose, install, lint, model/auth tests, MongoDB integration, type-check and production build.
 - Important: `getAuthMethodReadiness` still marks OAuth integration unavailable, so the account service denies sign-in even if env credentials exist. Admin settings are disabled by default. No operational login yet.
+
+
+## AUTH-OAUTH-READINESS-1 — approved implementation batch (2026-11-30)
+Purpose: align the secret-safe readiness diagnostic with the now-tested Google/Apple provider callback and canonical account mapping, while leaving methods disabled until admin action.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/auth-method-readiness.ts` | Mark Google/Apple integration available after provider wiring; continue checking AUTH_SECRET, AUTH_URL and provider ID/secret | `canEnable` is true only when all required OAuth environment values are present; no values returned; phone/email OTP remain integration-unavailable and not enableable |
+| `src/lib/server/auth/auth-method-readiness.test.ts` | Update readiness tests for verified OAuth integration, complete/missing env and OTP blockers | Test injected environment only; assert no secret/URL leakage and that methods remain disabled by settings unless an admin later enables them |
+
+### Boundaries
+- This only means OAuth code path is integrated; it does not configure credentials, set DB auth-method enabled flags, create an admin, or expose login UI.
+- Email/phone OTP delivery and verification remain unimplemented and blocked.
+- Acceptance: exact diff review; readiness/auth tests, lint, model tests, isolated MongoDB integration, type-check and production build on exact head.
