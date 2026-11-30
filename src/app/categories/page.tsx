@@ -178,7 +178,7 @@ export default async function CategoriesPage({
 
           <section className="category-browser-content" aria-labelledby="selected-category-title">
             <nav className="category-browser-breadcrumb" aria-label="Category breadcrumb">
-              <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/categories">Categories</Link>{selectedPath.map((category, index) => <span className="category-breadcrumb-segment" key={category.slug}><span aria-hidden="true">/</span>{index === selectedPath.length - 1 ? <span aria-current="page">{category.name}</span> : <Link href={publicCategoryListingHref(category.slug, query, sort)}>{category.name}</Link>}</span>}
+              <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/categories">Categories</Link>{selectedPath.map((category, index) => <span className="category-breadcrumb-segment" key={category.slug}><span aria-hidden="true">/</span>{index === selectedPath.length - 1 ? <span aria-current="page">{category.name}</span> : <Link href={publicCategoryListingHref(category.slug, query, sort)}>{category.name}</Link>}</span>)}
             </nav>
             <header className="category-browser-heading">
               <div><span className="section-kicker">PUBLIC CATALOGUE</span><h1 id="selected-category-title">{selectedCategory.name}</h1><p>Browse eligible public listings in this active category and its active subcategories.</p></div>
