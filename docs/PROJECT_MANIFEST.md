@@ -3175,3 +3175,14 @@ Exact-path authorization for a documentation-only follow-up on `feature/account-
 - Preserve historical notes and supersede them with dated current snapshots rather than deleting audit history.
 - Review exact changed paths/diffs and run the repository's documentation-compatible CI checks on the exact PR head. Do not claim owner browser or production acceptance.
 - The existing PR #9 remains draft and unmerged; this follow-up may be added to the same review branch. Merge remains owner-controlled.
+
+
+## DOC-RECON-BATCHLOG-1 — record completed documentation batches (2026-11-30)
+
+Exact-path authorization for one documentation-only batch on `feature/account-a-platform`.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `docs/BATCH_LOG.md` | Append auditable records for DOC-RECON-72-1 and DOC-RECON-SUPPORT-1, including exact files, commit/CI status and scope boundaries | Records match repository history; distinguish previous successful CI from latest pending exact-head CI; no claim of merge or production readiness | approved |
+
+Boundaries: append-only historical log update; do not alter application code, canonical requirements, provider settings, bootstrap state, or merge PR #9. Preserve prior entries.
