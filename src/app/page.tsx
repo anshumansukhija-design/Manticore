@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { PublicListingGrid } from "@/components/public-listing-grid";
-import type { PublicListingPage, PublicShopDirectoryPage } from "@/lib/server/services/public-catalogue";
+import type { PublicBrandDirectoryPage, PublicListingPage, PublicShopDirectoryPage } from "@/lib/server/services/public-catalogue";
 import { RecentlyViewedProducts } from "@/components/recently-viewed-products";
 import { DemoWishlistProducts } from "@/components/demo-wishlist";
 import { demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
@@ -13,6 +13,8 @@ export default async function HomePage() {
   let databaseCatalogueUnavailable = false;
   let publicHomeShops: PublicShopDirectoryPage | null = null;
   let databaseShopsUnavailable = false;
+  let publicHomeBrands: PublicBrandDirectoryPage | null = null;
+  let databaseBrandsUnavailable = false;
   if (process.env.MONGODB_URI) {
     let publicCatalogueService: typeof import("@/lib/server/services/public-catalogue") | null = null;
     try {
@@ -20,6 +22,7 @@ export default async function HomePage() {
     } catch {
       databaseCatalogueUnavailable = true;
       databaseShopsUnavailable = true;
+      databaseBrandsUnavailable = true;
     }
     if (publicCatalogueService) {
       try {
@@ -31,6 +34,11 @@ export default async function HomePage() {
         publicHomeShops = await publicCatalogueService.listPublicShops({ limit: 4 });
       } catch {
         databaseShopsUnavailable = true;
+      }
+      try {
+        publicHomeBrands = await publicCatalogueService.listPublicBrands({ limit: 8 });
+      } catch {
+        databaseBrandsUnavailable = true;
       }
     }
   }
@@ -181,8 +189,39 @@ export default async function HomePage() {
           ))}
         </nav>
         <p className="home-data-note">
-          {categoryData.source === "local-database" ? "Choose an active category to browse approved brand identities. Product totals are not available in this directory." : "Choose a category to open its brand catalogue. Select a brand to open its own product catalogue. All brand and product records shown here are synthetic demo data."}
+          {categoryData.source === "local-database"
+            ? "Choose an active category to browse approved brand identities. Product totals are not available in this directory."
+            : process.env.MONGODB_URI
+              ? "Category shortcuts and demo brand counts above are synthetic. Approved public brand identities are listed separately below; product totals are not shown."
+              : "Choose a category to open its brand catalogue. Select a brand to open its own product catalogue. All brand and product records shown here are synthetic demo data."}
         </p>
+        {process.env.MONGODB_URI && (
+          <section className="mt-7" aria-labelledby="home-approved-brands-title">
+            <div className="home-section-heading">
+              <h3 id="home-approved-brands-title" className="text-lg font-medium">Approved public brands</h3>
+              <Link href="/brands">All brands <span aria-hidden="true">→</span></Link>
+            </div>
+            {databaseBrandsUnavailable || !publicHomeBrands ? (
+              <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+                Approved brand identities are unavailable right now. Synthetic brand cards are not shown in database mode.
+              </p>
+            ) : publicHomeBrands.items.length === 0 ? (
+              <p className="rounded-lg border border-dashed border-gray-300 p-6 text-sm text-gray-600" role="status">
+                No approved public brand identities are currently listed.
+              </p>
+            ) : (
+              <nav className="home-brand-category-links" aria-label="Approved public brand shortcuts">
+                {publicHomeBrands.items.map((brand) => (
+                  <Link href={"/brands/" + encodeURIComponent(brand.slug)} key={brand.slug}>
+                    <span>{brand.name}</span>
+                    <small>Public brand</small>
+                  </Link>
+                ))}
+              </nav>
+            )}
+            <p className="home-data-note">These are approved brand identities, not authenticity badges or product totals.</p>
+          </section>
+        )}
       </section>
     </main>
   );
