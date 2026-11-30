@@ -3077,6 +3077,8 @@ Purpose: provide the transaction-safe server service that an eventual owner-run 
 | `src/lib/server/services/first-admin-bootstrap-service.integration.test.ts` | Real MongoDB rs0 integration test | Restrict to loopback `manticore_test`; verify successful grant + selected OAuth method + one audit event commit together; verify audit failure rollback, second invocation denial, and concurrent/serialization safety; restore singleton and clean only test-owned records |
 
 ### Boundaries and dependencies
+
+| `package.json` | Register first-admin bootstrap unit and MongoDB integration tests; serialize integration suite against shared test database | Existing Node test runner; no new dependency | approved |
 - Reuse existing `UserAccount`, `AuthIdentity`, `AccessGrant`, `AuthMethodSettings`, `AuditEvent`, and `getAuthMethodReadiness`; no new dependency, schema, migration, public endpoint or UI.
 - Owner email comes only from `MANTICORE_BOOTSTRAP_ADMIN_EMAIL`; provider credentials remain server environment values. The selected provider is an explicit CLI/service argument, never a request-supplied privilege.
 - The service may grant admin only to the already-existing active canonical account whose verified email exactly matches the configured owner and which has the selected Google/Apple identity.
