@@ -898,3 +898,8 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Pure review-command builder and unit tests are implemented at manifest-approved paths; exact-head CI [46376421667](https://github.com/anshumansukhija-design/Manticore/actions/runs/46376421667) passed on `9a14a670445de0fb7e069f3ad1f62d601be4232e`.
 - Verified scope: admin-only policy decision from trusted inputs, owner-matched SellerProfile for approval, server-provided reviewer/time, decision-reason rules, narrow update and expected-status compare-and-set contract.
 - Not implemented: authenticated route, session-to-UserAccount mapping, DB reads/writes, atomic mutation/matchedCount handling, admin review UI, seller profile creation/grant issuance, KYC or seller portal. Treat seller onboarding/admin review as not live.
+
+## AUTH-METHODS-ADMIN-POLICY-1 — owner decision (2026-11-30)
+- Requirement: admin-only control of enabled/offered authentication methods; provider catalogue includes Google, phone/mobile OTP and other common methods, with readiness-aware activation and secure provider adapter boundaries.
+- Evidence: canonical `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Section 72 and `docs/ARCHITECTURE_DECISIONS.md` ADR-006.
+- Status: specified / not implemented. Auth.js scaffold is provider-free; no active provider, method settings service/UI, account linking or secure admin enforcement exists. SEL/customer/admin workflows remain blocked until authentication and RBAC acceptance evidence is complete.
