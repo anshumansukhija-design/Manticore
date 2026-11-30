@@ -1323,3 +1323,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Corrected the category breadcrumb JSX and the synthetic-only category branch's unreachable database-source comparisons. Existing database category catalogue branch returns before the synthetic branch; URLs and visible synthetic behavior are preserved.
 - Final full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed lint, model tests, MongoDB integration, type-check and production build on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. ESLint reported no warnings; upstream Node/npm deprecation notices remain.
 - The prior cleanup runs failed due the category page's parser/type issues and were superseded by this final successful run. Owner browser acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — final verification (2026-11-30)
+
+- Category page database mode now shows eligible persisted listings for an active category and descendants, with query/sort/cursor continuity and no synthetic product-type or listing fallback. Synthetic category tiles remain in the synthetic source branch.
+- Self-review caught and corrected a malformed breadcrumb JSX expression and unreachable `local-database` comparisons in the synthetic-only branch; brand page and test unused declarations were also removed in the separate corrective batch.
+- Final full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`, including lint (no ESLint warnings), model tests, MongoDB integration, type-check and build. Owner browser/responsive/accessibility acceptance remains pending.
