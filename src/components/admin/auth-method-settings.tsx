@@ -183,12 +183,17 @@ export async function patchAuthMethodSettings(
   return payload.data;
 }
 
+export function isAuthMethodEditingDisabled(refreshing: boolean, saving: boolean): boolean {
+  return refreshing || saving;
+}
+
 export function isAuthMethodToggleDisabled(
   enabled: boolean,
   canEnable: boolean,
   saving: boolean,
+  refreshing = false,
 ): boolean {
-  return saving || (!enabled && !canEnable);
+  return isAuthMethodEditingDisabled(refreshing, saving) || (!enabled && !canEnable);
 }
 
 export async function saveAndRefreshAuthMethodSettings(
@@ -254,6 +259,7 @@ export function AuthMethodSettings() {
     [settings, originalSnapshot],
   );
   const reasonValid = isValidChangeReason(changeReason);
+  const editingDisabled = isAuthMethodEditingDisabled(loading, saving);
 
   function updateMethod(methodId: AuthMethodId, update: Partial<Pick<AuthMethodEntry, "enabled">>) {
     setSettings((current) => current
@@ -335,7 +341,7 @@ export function AuthMethodSettings() {
   const orderedMethods = [...settings.methods].sort((left, right) => left.position - right.position);
 
   return (
-    <section aria-labelledby="auth-settings-title" className="space-y-6">
+    <section aria-labelledby="auth-settings-title" aria-busy={loading || undefined} className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 id="auth-settings-title" className="text-xl font-semibold text-[var(--ink)]">Sign-in methods</h2>
@@ -346,6 +352,7 @@ export function AuthMethodSettings() {
         </button>
       </div>
 
+      {loading && <p className="text-sm text-[var(--muted)]" role="status" aria-live="polite">Refreshing current authentication settings. Editing is temporarily unavailable.</p>}
       {error && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</p>}
       {notice && <p className="rounded-lg border border-[var(--line)] bg-[var(--sage)] p-3 text-sm text-[var(--green)]" role="status" aria-live="polite">{notice}</p>}
 
@@ -354,7 +361,7 @@ export function AuthMethodSettings() {
           const details = METHOD_DETAILS[method.methodId];
           const blocked = !method.readiness.canEnable;
           const unavailable = !method.readiness.integrationAvailable;
-          const toggleDisabled = isAuthMethodToggleDisabled(method.enabled, method.readiness.canEnable, saving);
+          const toggleDisabled = isAuthMethodToggleDisabled(method.enabled, method.readiness.canEnable, saving, loading);
           return (
             <article key={method.methodId} className="rounded-xl border border-[var(--line)] bg-white p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -408,8 +415,8 @@ export function AuthMethodSettings() {
               <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-3">
                 <span className="text-xs font-medium text-[var(--muted)]">Display order: {index + 1}</span>
                 <div className="flex gap-2">
-                  <button type="button" aria-label={`Move ${details.title} up`} disabled={saving || index === 0} onClick={() => moveMethod(method.methodId, -1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move up</button>
-                  <button type="button" aria-label={`Move ${details.title} down`} disabled={saving || index === orderedMethods.length - 1} onClick={() => moveMethod(method.methodId, 1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move down</button>
+                  <button type="button" aria-label={`Move ${details.title} up`} disabled={editingDisabled || index === 0} onClick={() => moveMethod(method.methodId, -1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move up</button>
+                  <button type="button" aria-label={`Move ${details.title} down`} disabled={editingDisabled || index === orderedMethods.length - 1} onClick={() => moveMethod(method.methodId, 1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move down</button>
                 </div>
               </div>
             </article>
@@ -429,7 +436,7 @@ export function AuthMethodSettings() {
           rows={3}
           onChange={(event) => setChangeReason(event.target.value)}
           placeholder="Explain why these authentication settings are changing"
-          disabled={saving}
+          disabled={editingDisabled}
           aria-describedby="auth-change-reason-help"
           className="mt-3 w-full rounded-md border border-[var(--line)] bg-white p-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--green)] focus:ring-2 focus:ring-[var(--sage)] disabled:opacity-60"
         />
@@ -440,7 +447,7 @@ export function AuthMethodSettings() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-[var(--muted)]">{isDirty ? "Unsaved changes" : "No unsaved changes"}</p>
           <div className="flex gap-2">
-            <button type="button" disabled={!isDirty || saving} onClick={() => {
+            <button type="button" disabled={!isDirty || editingDisabled} onClick={() => {
               setSettings(JSON.parse(originalSnapshot) as SettingsData);
               setChangeReason("");
               setError("");
@@ -448,7 +455,7 @@ export function AuthMethodSettings() {
             }} className="min-h-11 rounded-md border border-[var(--line)] px-4 text-sm font-semibold text-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
               Cancel
             </button>
-            <button type="button" disabled={!isDirty || !reasonValid || saving} onClick={() => void saveSettings()} className="min-h-11 rounded-md bg-[var(--green)] px-5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
+            <button type="button" disabled={!isDirty || !reasonValid || editingDisabled} onClick={() => void saveSettings()} className="min-h-11 rounded-md bg-[var(--green)] px-5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
               {saving ? "Saving…" : "Save changes"}
             </button>
           </div>

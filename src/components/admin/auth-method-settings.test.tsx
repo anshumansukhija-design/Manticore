@@ -9,6 +9,7 @@ import {
   AuthMethodSettings,
   getAuthMethodSettings,
   isAuthMethodToggleDisabled,
+  isAuthMethodEditingDisabled,
   isValidChangeReason,
   patchAuthMethodSettings,
   saveAndRefreshAuthMethodSettings,
@@ -170,6 +171,20 @@ test("blocked methods cannot be newly enabled but an enabled blocked method can 
   assert.equal(isAuthMethodToggleDisabled(false, true, false), false);
   assert.equal(isAuthMethodToggleDisabled(true, false, false), false);
   assert.equal(isAuthMethodToggleDisabled(true, true, true), true);
+});
+
+test("manual refresh locks every settings edit until the GET settles", () => {
+  // The component uses this shared lock for method toggles, ordering,
+  // the change-reason field, Cancel and Save. A pending GET therefore
+  // cannot replace a newer edit because no edit can be made in flight.
+  assert.equal(isAuthMethodEditingDisabled(true, false), true);
+  assert.equal(isAuthMethodEditingDisabled(true, true), true);
+  assert.equal(isAuthMethodEditingDisabled(false, false), false);
+
+  assert.equal(isAuthMethodToggleDisabled(true, true, false, true), true);
+  assert.equal(isAuthMethodToggleDisabled(false, true, false, true), true);
+  assert.equal(isAuthMethodToggleDisabled(false, false, false, false), true);
+  assert.equal(isAuthMethodToggleDisabled(true, false, false, false), false);
 });
 
 test("409 PATCH refreshes settings with a follow-up GET and marks conflict", async () => {
