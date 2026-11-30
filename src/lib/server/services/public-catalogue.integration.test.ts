@@ -411,7 +411,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       otherCategorySearch.items.map((item) => item.listing.id),
       [otherCategoryListing._id.toString()],
     );
-    const hiddenProductSearch = await listPublicListings({ query: "hidden product" });
+    const hiddenProductSearch = await listPublicListings({ query: "hidden" });
     assert.deepEqual(hiddenProductSearch.items, []);
     const noTokenSearch = await listPublicListings({ query: "!!!" });
     assert.deepEqual(noTokenSearch.items, []);
