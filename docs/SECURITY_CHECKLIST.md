@@ -210,3 +210,11 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [ ] IP claims, counterfeit/brand rights, counter-notice/appeal, repeat-infringer and recall/lot workflows protect evidence and affected parties.
 - [ ] Payment unknown-outcome handling reconciles provider references before retry; idempotency and audit prevent duplicate capture/refund/payout.
 - [ ] Migration/backfill uses least privilege, protected backups, sanitized staging, checkpoints and documented forward recovery.
+
+
+## First-admin OAuth bootstrap — 2026-11-30
+- [ ] Owner identity is selected only from server-side `MANTICORE_BOOTSTRAP_ADMIN_EMAIL` and must match an active canonical account with verified email and an existing Google/Apple AuthIdentity.
+- [ ] Bootstrap must fail closed if any active platform-admin grant exists, if admin state is unknown, if provider readiness/credentials are incomplete, or if transaction/audit persistence fails.
+- [ ] Initial AccessGrant, exactly one readiness-approved OAuth method activation and immutable audit event commit in one MongoDB transaction; a singleton revision compare-and-set serializes concurrent attempts.
+- [ ] No public bootstrap route, client-supplied email/user/role, OTP activation, credential logging or repeatable admin-grant path is introduced.
+- [ ] Owner-run command requires explicit provider selection and must not print secrets; production database transaction topology and provider console/callback setup remain deployment-owner gates.
