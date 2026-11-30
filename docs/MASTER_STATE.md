@@ -904,10 +904,14 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 
 ## Current implementation snapshot — 2026-11-30
 
-- Current main includes database-backed public product catalogue, public shop directory/profile, public brand directory/profile, brand/category/shop/price/condition filters, stable sorting/cursors, and DB-backed predictive search for categories/products/shops. Brand suggestion integration is the newest code batch and remains CI-pending until its exact-head run completes.
+- Current main includes database-backed public product catalogue, public shop directory/profile, public brand directory/profile, brand/category/shop/price/condition filters, stable sorting/cursors, and DB-backed predictive search for categories/products/shops. Brand suggestion integration is the newest code batch and exact-head CI passed.
 - Public brand directory/profile pages use approved persisted Brand identity and eligible listings in DB mode. Homepage brand discovery uses active public categories and clearly distinguishes approved brand identities from synthetic featured products/shops/prices.
 - Public listing cards and product detail include browser-local wishlist hearts; public and synthetic snapshots are source-tagged in the validated local store. Wishlist is not account-synced and does not reserve stock, refresh price/availability or enable checkout.
-- Latest fully verified feature head before brand suggestions: `3e9945caff24a53745516f0de3c95e3f80b3bca8`, CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
-- Current brand suggestion code head: `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) was in progress when this snapshot was written. Update only after observing the result.
+- Latest fully verified feature head: `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - User-run local verification on the prior head: 100 model tests passed, 2 MongoDB integration tests passed with isolated `manticore_test` URI, typecheck and production build passed; lint had two non-blocking unused-variable/import warnings.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No seller write/auth, moderation, inventory, cart, checkout, payment, production seed/import or market activation is implemented by these discovery batches.
+
+
+## PUBLIC-DB-BRAND-SUGGESTIONS-1 — final status correction
+
+The provisional pending status above is superseded: exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) completed successfully on `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Public brand predictive suggestions are implemented and CI-verified; owner browser/accessibility acceptance remains pending.
