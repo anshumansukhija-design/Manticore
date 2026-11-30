@@ -3094,6 +3094,7 @@ Purpose: expose the already-verified bootstrap service as a deliberately guarded
 | Exact path | Purpose | Acceptance |
 |---|---|---|
 | `src/lib/server/scripts/bootstrap-first-admin.ts` | Owner-invoked CLI requiring an explicit provider and confirmation flag; calls only `bootstrapFirstAdmin`; prints non-secret result and exits nonzero on denial | Reject missing/extra/unsupported arguments; no secret output; no automatic execution; no database operation without explicit confirmation |
+| `src/lib/server/scripts/bootstrap-first-admin.test.ts` | CLI argument guard tests | Missing confirmation, invalid provider, missing/extra arguments return usage failure without connecting to MongoDB |
 | `package.json` | Add `bootstrap:first-admin` npm script | Runs the CLI with Node env-file support and React server condition; no new dependency |
 
 ### Boundaries
