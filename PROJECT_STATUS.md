@@ -38,8 +38,8 @@ Status: PR #2 merged to main. Final-head CI run 46261452354 passed npm ci, lint,
 Sections 1–70 are the canonical owner requirements. Section 47 separates Phase 1 Core Marketplace Pilot from gated Phase 2 and enterprise/international target; it adds customs/DDP and reverse logistics, regional payment/address validation, financial close, IP/recall, scoped support/WAF, seller location/carrier/tax/staff, customer documents/returns/preferences and conditional fleet operations. All are requirements, not implemented features. See `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` and `docs/REQUIREMENTS_TRACEABILITY.md`.
 
 ## Not implemented / launch blockers
-- Production database, migrations and repository/service layer.
-- Authentication, sessions, server RBAC, seller/customer ownership and tenant isolation.
+- Production managed database deployment, migrations and production topology. Local MongoDB/Mongoose connection and domain services exist.
+- Google/Apple OAuth callback and canonical account mapping, current-account/grant loader, auth-method settings service, audit writer and one-time first-admin bootstrap service/CLI exist. Public login UI, protected routes, recovery/session revocation, seller/customer ownership workflows and full tenant isolation remain incomplete.
 - Persistent taxonomy/catalogue, canonical product/variant/seller-offer/shop models and secure media.
 - Seller onboarding/verification, seller portal and shop profiles.
 - Production deterministic search over live database records and AI intent parser/provider controls.
@@ -59,9 +59,9 @@ No browser test has been performed by the assistant in the owner's Codespace. Bu
 
 ## Next focused sequence
 1. Pull main and complete the local setup in `docs/BUILD_START_CHECKLIST.md` (Node 24 + local MongoDB Compose).
-2. Start the approved DB-1 server foundation batch from `docs/PROJECT_MANIFEST.md`; continue in 1–3 file batches with CI and self-review.
-3. Perform the owner-side browser/visual review of the existing demo routes when convenient; this remains a UI acceptance item but does not block database foundation.
-4. Keep wallet, ads, integrations, B2B, production provider selection and market activation behind legal/provider/accounting gates.
+2. Configure private local database/Auth.js environment and the selected OAuth provider callback; complete the first verified owner sign-in, then explicitly run the one-time command documented in docs/BUILD_START_CHECKLIST.md.
+3. Continue with a public sign-in experience and protected account/admin routes, followed by seller/customer ownership and tenant-isolation workflows in 1–3 file batches with CI and self-review.
+4. Perform owner-side browser/visual review of the demo routes and auth flow. Keep wallet, ads, integrations, B2B, production provider selection and market activation behind legal/provider/accounting gates.
 
 
 ## Owner scope update — Section 47 (2026-11-29)
@@ -167,3 +167,9 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Secret-safe readiness diagnostic and tests are implemented and exact-head CI verified (run [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120), commit `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`).
 - It reports configuration presence and blockers without exposing values. No method can currently be enabled: Google/Apple provider/account mapping and phone/email delivery/verification integrations are not implemented.
 - This does not activate sign-in or admin controls. Provider credentials belong in secure environment configuration, never in chat or repository files.
+
+
+## Current authentication and bootstrap state — 2026-11-30
+- Current main head includes the verified first-admin OAuth bootstrap service and owner-run CLI. Full exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d.
+- The service atomically grants the first admin, enables one readiness-approved Google/Apple method and writes an audit event; MongoDB integration covers rollback, replay and concurrent calls.
+- The assistant has not run the CLI. Owner must configure private values, finish a verified provider sign-in and run the explicit confirmation command. No public sign-in UI, protected admin/customer/seller pages or production deployment is claimed.
