@@ -271,6 +271,98 @@ function parseRupeePrice(raw: string | null | undefined): ParsedRupeePrice {
     : { valid: false, minor: null };
 }
 
+type PublicListingSort = "id" | "newest" | "price-low" | "price-high";
+
+type ParsedPublicListingCursor = {
+  sort: PublicListingSort;
+  id: Types.ObjectId;
+  priceMinor?: number;
+  createdAt?: Date;
+};
+
+function parsePublicListingCursor(
+  raw: string,
+  sort: PublicListingSort,
+): ParsedPublicListingCursor | null {
+  if (sort === "id") {
+    return Types.ObjectId.isValid(raw)
+      ? { sort, id: new Types.ObjectId(raw) }
+      : null;
+  }
+  if (raw.length > 256 || !/^[A-Za-z0-9_-]+$/.test(raw)) return null;
+
+  try {
+    const payload = JSON.parse(Buffer.from(raw, "base64url").toString("utf8")) as Record<string, unknown>;
+    if (payload.v !== 1 || payload.sort !== sort ||
+      typeof payload.id !== "string" || !Types.ObjectId.isValid(payload.id)) {
+      return null;
+    }
+    if (sort === "newest") {
+      if (typeof payload.createdAt !== "string") return null;
+      const createdAt = new Date(payload.createdAt);
+      if (!Number.isFinite(createdAt.getTime())) return null;
+      return { sort, id: new Types.ObjectId(payload.id), createdAt };
+    }
+    if (
+      (sort === "price-low" || sort === "price-high") &&
+      typeof payload.priceMinor === "number" &&
+      Number.isSafeInteger(payload.priceMinor) &&
+      payload.priceMinor >= 0
+    ) {
+      return { sort, id: new Types.ObjectId(payload.id), priceMinor: payload.priceMinor };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function encodePublicListingCursor(
+  value: { id: string; priceMinor: number; createdAt: Date },
+  sort: PublicListingSort,
+): string | null {
+  if (sort === "id") return value.id;
+  const payload = sort === "newest"
+    ? { v: 1, sort, id: value.id, createdAt: value.createdAt.toISOString() }
+    : { v: 1, sort, id: value.id, priceMinor: value.priceMinor };
+  return Buffer.from(JSON.stringify(payload)).toString("base64url");
+}
+
+function publicListingCursorCondition(
+  cursor: ParsedPublicListingCursor,
+  sort: PublicListingSort,
+  prefix = "",
+): Record<string, unknown> {
+  const idField = prefix + "_id";
+  if (sort === "newest" && cursor.createdAt) {
+    const dateField = prefix + "createdAt";
+    return {
+      $or: [
+        { [dateField]: { $lt: cursor.createdAt } },
+        { [dateField]: cursor.createdAt, [idField]: { $lt: cursor.id } },
+      ],
+    };
+  }
+  if ((sort === "price-low" || sort === "price-high") && cursor.priceMinor !== undefined) {
+    const priceField = prefix + "priceMinor";
+    const comparison = sort === "price-low" ? "$gt" : "$lt";
+    return {
+      $or: [
+        { [priceField]: { [comparison]: cursor.priceMinor } },
+        { [priceField]: cursor.priceMinor, [idField]: { $gt: cursor.id } },
+      ],
+    };
+  }
+  return { [idField]: { $gt: cursor.id } };
+}
+
+function listingSortFor(sort: PublicListingSort): Record<string, 1 | -1> {
+  if (sort === "newest") return { createdAt: -1, _id: -1 };
+  if (sort === "price-low") return { priceMinor: 1, _id: 1 };
+  if (sort === "price-high") return { priceMinor: -1, _id: 1 };
+  return { _id: 1 };
+}
+
 function findCategoryInPublicTree(roots: CategoryTreeNode[], slug: string): CategoryTreeNode | null {
   const pending = [...roots].reverse();
   const visited = new Set<string>();
@@ -317,12 +409,20 @@ export async function listPublicListings(options: {
   minPrice?: string | null;
   maxPrice?: string | null;
   brandSlug?: string;
+  sort?: PublicListingSort;
 } = {}): Promise<PublicListingPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
     ? Math.min(24, Math.max(1, requestedLimit))
     : 24;
   const after = options.after ?? null;
+  const rawSort = options.sort ?? "id";
+  const allowedSorts: readonly string[] = ["id", "newest", "price-low", "price-high"];
+  if (!allowedSorts.includes(rawSort)) {
+    return { items: [], nextCursor: null, hasMoreCandidates: false };
+  }
+  const sort = rawSort as PublicListingSort;
+  const parsedCursor = after === null ? null : parsePublicListingCursor(after, sort);
   const shopId = options.shopId ?? null;
   const rawCategorySlug = options.categorySlug ?? null;
   const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
@@ -334,7 +434,7 @@ export async function listPublicListings(options: {
   const maxPrice = parseRupeePrice(options.maxPrice);
   const emptyPage = (): PublicListingPage => ({ items: [], nextCursor: null, hasMoreCandidates: false });
 
-  if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
+  if (after !== null && !parsedCursor) return emptyPage();
   if (shopId !== null && !Types.ObjectId.isValid(shopId)) return emptyPage();
   if (categorySlug !== null &&
     (categorySlug.length > 180 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(categorySlug))) {
@@ -377,12 +477,15 @@ export async function listPublicListings(options: {
   }
 
   const filter: Record<string, unknown> = { status: "active" };
-  if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
+  if (parsedCursor) {
+    if (sort === "id") filter._id = { $gt: parsedCursor.id };
+    else Object.assign(filter, publicListingCursorCondition(parsedCursor, sort));
+  }
   if (shopId !== null) filter.shopId = new Types.ObjectId(shopId);
   if (Object.keys(priceMinorFilter).length > 0) filter.priceMinor = priceMinorFilter;
 
   const scanLimit = 100;
-  let candidates: Array<{ _id: Types.ObjectId }> = [];
+  let candidates: Array<{ _id: Types.ObjectId; priceMinor?: number; createdAt?: Date }> = [];
   if (categoryId !== null || searchText !== null || brandId !== null) {
     const productFilter: Record<string, unknown> = { status: "approved" };
     if (categoryId !== null) productFilter.categoryId = categoryId;
@@ -390,7 +493,10 @@ export async function listPublicListings(options: {
     if (searchText !== null) productFilter.$text = { $search: searchText };
 
     const listingFilter: Record<string, unknown> = { "matchedListings.status": "active" };
-    if (after !== null) listingFilter["matchedListings._id"] = { $gt: new Types.ObjectId(after) };
+    if (parsedCursor) {
+      if (sort === "id") listingFilter["matchedListings._id"] = { $gt: parsedCursor.id };
+      else Object.assign(listingFilter, publicListingCursorCondition(parsedCursor, sort, "matchedListings."));
+    }
     if (shopId !== null) listingFilter["matchedListings.shopId"] = new Types.ObjectId(shopId);
     if (Object.keys(priceMinorFilter).length > 0) listingFilter["matchedListings.priceMinor"] = priceMinorFilter;
 
@@ -407,16 +513,20 @@ export async function listPublicListings(options: {
       },
       { $unwind: "$matchedListings" },
       { $match: listingFilter as PipelineStage.Match["$match"] },
-      { $sort: { "matchedListings._id": 1 } },
+      { $sort: Object.fromEntries(Object.entries(listingSortFor(sort)).map(([field, direction]) => ["matchedListings." + field, direction])) as PipelineStage.Sort["$sort"] },
       { $limit: scanLimit + 1 },
-      { $project: { _id: "$matchedListings._id" } },
+      { $project: {
+        _id: "$matchedListings._id",
+        priceMinor: "$matchedListings.priceMinor",
+        createdAt: "$matchedListings.createdAt",
+      } },
     ];
     candidates = await Product.aggregate<{ _id: Types.ObjectId }>(pipeline).exec();
   } else {
     candidates = await Listing.find(filter)
-      .sort({ _id: 1 })
+      .sort(listingSortFor(sort))
       .limit(scanLimit + 1)
-      .select("_id")
+      .select("_id priceMinor createdAt")
       .lean();
   }
 
@@ -438,9 +548,23 @@ export async function listPublicListings(options: {
   const items = eligibleListings.slice(0, limit);
   let nextCursor: string | null = null;
   if (eligibleListings.length > limit) {
-    nextCursor = items.at(-1)?.listing.id ?? null;
+    const lastItem = items.at(-1);
+    nextCursor = lastItem
+      ? encodePublicListingCursor({
+          id: lastItem.listing.id,
+          priceMinor: lastItem.listing.priceMinor,
+          createdAt: lastItem.listing.createdAt,
+        }, sort)
+      : null;
   } else if (hasMoreCandidateRecords) {
-    nextCursor = candidateIds.at(-1)?._id.toString() ?? null;
+    const lastCandidate = candidateIds.at(-1);
+    nextCursor = lastCandidate && lastCandidate.priceMinor !== undefined && lastCandidate.createdAt
+      ? encodePublicListingCursor({
+          id: lastCandidate._id.toString(),
+          priceMinor: lastCandidate.priceMinor,
+          createdAt: lastCandidate.createdAt,
+        }, sort)
+      : lastCandidate?._id.toString() ?? null;
   }
   return { items, nextCursor, hasMoreCandidates };
 }
