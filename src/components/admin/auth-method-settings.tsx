@@ -71,7 +71,7 @@ export function getAuthMethodErrorMessage(status: number, serverMessage?: string
   if (status === 401) return "Your session has expired. Sign in again to continue.";
   if (status === 403) return "Your account no longer has permission to manage authentication settings.";
   if (status === 409) return "These settings changed elsewhere. The latest settings have been reloaded; review them before saving again.";
-  if (status === 503) return "Authentication settings are temporarily unavailable. No changes were saved.";
+  if (status === 503) return "The server could not confirm the result. Refresh authentication settings to verify the current state before trying again.";
   if (status === 400) return serverMessage || "The settings were not accepted. Review your changes and try again.";
   return "The request could not be completed. No changes were confirmed.";
 }
