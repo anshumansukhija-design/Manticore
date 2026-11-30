@@ -2500,3 +2500,7 @@ Purpose: establish the minimum persisted account identity and lifecycle model ne
 - Customer is the default marketplace capability; seller access must come from a separately approved SellerProfile/Shop ownership workflow, and staff/admin permissions must be separately assigned and server-enforced. No role or privilege is accepted from public account input.
 - No migration, production index deployment, adapter, API, registration/sign-in route, password handling, provider credential, private dashboard or seller onboarding is included.
 - Acceptance: inspect exact diff; run model tests, lint, typecheck and production build; record CI evidence on the final code head.
+
+## ACCOUNT-IDENTITY-MODEL-1 — test-runner integration approved (2026-11-30)
+- Exact additional approved path: `package.json`.
+- Add `src/lib/server/models/user-account.test.ts` to the explicit `test:models` command so CI actually executes the new account-model tests. No dependency or lockfile change is required.
