@@ -2309,3 +2309,18 @@ Purpose: remove two existing non-functional unused declarations without changing
 ## LINT-UNUSED-DECLARATIONS-1 — implementation record; CI pending (2026-11-30)
 - Removed the unused `walletAccess` declaration from `src/lib/navigation/registry.ts` and unused `Types` import from `src/lib/server/models/category-attributes.ts`. No navigation entries, feature gates, schema definitions or indexes changed.
 - Final code head: `e82989a05b5a1ca34e10541e9f8b1ed4d94e97c8`. Exact-head CI [46363949135](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363949135) is in progress; do not mark verified until it passes.
+
+
+## CI-LINT-CORRECTION-1 — approved (2026-11-30)
+Purpose: correct one JSX parser failure in the approved category catalogue page and remove two unused declarations/imports exposed by CI.
+
+### Exact approved code paths
+| Exact path | Change | Acceptance |
+|---|---|---|
+| `src/app/categories/page.tsx` | Reformat the selected-category breadcrumb `selectedPath.map` callback into a multiline explicit-return JSX expression | Equivalent breadcrumb order, current-page marker, links and keys; parser/lint passes; no category route behavior change |
+| `src/app/brands/page.tsx` | Remove unused `firstPageHref` local only | Search/category/cursor URLs and all links remain unchanged |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Remove redundant static `publicSearchSuggestionService` import because the test already uses a scoped dynamic import | Brand suggestion assertions remain executed; no test coverage removed |
+
+### Boundaries
+- Corrective lint-only batch; no service, query, route, schema, dependency or UX behavior changes.
+- Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head.
