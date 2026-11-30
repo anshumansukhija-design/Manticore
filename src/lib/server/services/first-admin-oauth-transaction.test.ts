@@ -33,13 +33,14 @@ function fakeRepository(options: {
   failAudit?: boolean;
   failTransaction?: boolean;
   settingsConflict?: boolean;
+  alreadyEnabledProvider?: string | null;
 } = {}) {
   const state: State = {
     admin: options.admin ?? false,
     accounts: new Map(),
     identities: new Map(),
     settingsRevision: 1,
-    enabledProvider: null,
+    enabledProvider: options.alreadyEnabledProvider ?? null,
     grants: [],
     audits: [],
   };
@@ -87,7 +88,7 @@ function fakeRepository(options: {
       state.identities.set(provider + ":" + providerSubject, userId);
     },
     enableProviderWithSerializationGuard: async (provider) => {
-      if (options.settingsConflict || state.enabledProvider || state.settingsRevision !== 1) return null;
+      if (options.settingsConflict || (state.enabledProvider && state.enabledProvider !== provider) || state.settingsRevision !== 1) return null;
       state.enabledProvider = provider;
       return ++state.settingsRevision;
     },
@@ -132,6 +133,15 @@ test("verified configured owner account, identity, admin grant and audit bootstr
   assert.deepEqual(fake.state.grants, [ownerId]);
   assert.deepEqual(fake.state.audits, [ownerId]);
   assert.equal(fake.state.enabledProvider, "google");
+});
+
+test("selected OAuth method may already be enabled before first-admin bootstrap", async () => {
+  const fake = fakeRepository({ alreadyEnabledProvider: "google" });
+  const result = await bootstrapFirstAdminOAuth(input(), deps(fake.repository));
+  assert.equal(result.ok, true);
+  assert.equal(fake.state.enabledProvider, "google");
+  assert.deepEqual(fake.state.grants, [ownerId]);
+  assert.deepEqual(fake.state.audits, [ownerId]);
 });
 
 test("upgrades a previously created canonical owner identity exactly once", async () => {
