@@ -1,8 +1,23 @@
 services:
+  mongo-keyfile-init:
+    image: mongo:8.0
+    user: "0:0"
+    restart: "no"
+    volumes:
+      - mongo_keyfile_data:/run/mongo-key
+    entrypoint: ["/bin/bash", "-c"]
+    command: |
+      set -eu
+      if [ ! -s /run/mongo-key/keyfile ]; then
+        openssl rand -base64 756 > /run/mongo-key/keyfile
+        chown mongodb:mongodb /run/mongo-key/keyfile
+        chmod 400 /run/mongo-key/keyfile
+      fi
+
   mongodb:
     image: mongo:8.0
     restart: unless-stopped
-    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--keyFile", "/run/secrets/mongo-keyfile/keyfile"]
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-manticore}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-manticore_local_only_change_me}
@@ -11,18 +26,16 @@ services:
       - "127.0.0.1:${MONGO_PORT:-27017}:27017"
     volumes:
       - manticore_mongodb_data:/data/db
+      - mongo_keyfile_data:/run/secrets/mongo-keyfile:ro
     healthcheck:
       test:
         - CMD-SHELL
         - >-
-          mongosh --quiet
-          --username "$$MONGO_INITDB_ROOT_USERNAME"
-          --password "$$MONGO_INITDB_ROOT_PASSWORD"
-          --authenticationDatabase admin
-          --eval 'db.adminCommand({ ping: 1 }).ok'
-      interval: 10s
+          mongosh --quiet --host 127.0.0.1:27017
+          --eval 'quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)'
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 30
       start_period: 20s
 
   mongo-init:
@@ -34,21 +47,22 @@ services:
     environment:
       MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-manticore}
       MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-manticore_local_only_change_me}
-    entrypoint: ["/bin/sh", "-c"]
+    entrypoint: ["/bin/bash", "-c"]
     command: |
       set -eu
       mongosh --quiet --host mongodb --port 27017 \
         --username "$$MONGO_ROOT_USERNAME" \
         --password "$$MONGO_ROOT_PASSWORD" \
         --authenticationDatabase admin \
-        --eval 'try { rs.status(); } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]}); }'
+        --eval 'try { rs.status(); print("Replica set already initialized"); } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]}); }'
       until mongosh --quiet --host mongodb --port 27017 \
         --username "$$MONGO_ROOT_USERNAME" \
         --password "$$MONGO_ROOT_PASSWORD" \
         --authenticationDatabase admin \
-        --eval 'rs.status().members.some(member => member.stateStr === "PRIMARY")' | grep -q true; do
+        --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'; do
         sleep 2
       done
 
 volumes:
   manticore_mongodb_data:
+  mongo_keyfile_data:
