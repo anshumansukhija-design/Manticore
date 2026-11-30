@@ -1367,3 +1367,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head `b60368aba146000e501f60215d130156041e2220` passed exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Database category pages show up to eight approved brands associated with the selected active category/subtree, with profile links. Brand lookup runs concurrently with listings and has an independent error state; it does not hide eligible listings.
 - No synthetic brand mix, product counts or authenticity claims. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## AUTH-PROVIDER-DECISION-1 — owner approval recorded (2026-11-30)
+- Owner replied “continue” to the proposed Auth.js default. The manifest and ADR-014 now record Auth.js / NextAuth.js as the selected framework.
+- This is a decision/documentation batch only. No dependency, lockfile, auth route, user schema, login provider, secrets or private workflow was changed.
+- Self-review: preserves the distinction between selecting Auth.js and selecting an actual sign-in method/provider. Least-privilege role assignment and security requirements are explicitly recorded.
+- Next: install via npm in the project workspace and commit its real lockfile; continue with tested auth foundation only after exact files are approved and generated package metadata is available.
