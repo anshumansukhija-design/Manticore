@@ -290,3 +290,13 @@ Pure cross-model listing eligibility validator is implemented and exact-head CI 
 3. Resolve auth/session before any seller write service or seller portal; eligibility is not permission.
 4. Add routes/UI only after query service, pagination/filter contract and database/index/migration plan are tested.
 5. No real public DB catalogue, data seed or schema index deployment is active yet.
+
+
+## PUBLIC-LISTING-READ-1 dependency closure (2026-11-30)
+
+Read-only listing detail service and MongoDB integration test are implemented; exact-head CI passed. Next dependency sequence:
+1. Add a read-only public product/listing collection query with bounded pagination and deterministic sort, reusing the same eligibility validator and excluding incomplete related graphs.
+2. Define product-detail offer aggregation (multiple seller listings) and canonical product slug routing only after pagination/offer ordering rules are tested.
+3. Resolve auth/session before seller write service; this read service is not seller authorization.
+4. Add route/UI integration only after public query and database/index migration plan are reviewed; no routes are added by this batch.
+5. Keep production database empty until approved migration, data import and moderation gates are complete.

@@ -257,3 +257,12 @@ Product may store an attribute snapshot in `src/lib/server/models/catalogue.ts`:
 - When linked, requires approved Brand/category compatibility, approved CategoryAttributeSet matching Product ID/category/version, and approved ProductVariant belonging to the Product.
 - Returns `{ eligible, reasons }`; stable reason codes support caller logging and tests.
 - Caller must load exact related records. This is not auth/RBAC, database access, seller write service, public query, publication or route implementation.
+
+
+## PUBLIC-LISTING-READ-1 — implemented service slice (2026-11-30)
+
+`src/lib/server/services/public-catalogue.ts` exports `getPublicListingById(listingId)`:
+- Rejects malformed IDs; reads only active Listing and loads Product, SellerProfile, Shop, Category and optional Brand, CategoryAttributeSet and ProductVariant by their stored references.
+- Calls `evaluateListingEligibility`; missing or mismatched related records fail closed (null).
+- Returns a typed public DTO with listing price/currency/condition and safe product/category/seller/shop/brand/variant fields. Seller SKU, internal sellerId and inventory/payment data are not returned.
+- No route, public listing collection/search, pagination, seller write service, auth/RBAC, migration/index deployment or public-market activation is implemented.

@@ -1020,3 +1020,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Removed unused type, tightened test reason typing, verified exact-path diff. Function performs no database access, auth, mutation, publication or seller permission; caller must provide exact loaded snapshots.
 - **Verification:** Code commit `8594ed4f3de8c886ca65b1e1d5739e2f8502d987`; exact-head GitHub Actions run [46325827594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325827594) passed Compose, install, lint, server/model tests, MongoDB integration, type-check and build.
 - **Limitations:** No local DB/browser acceptance or live catalogue records. Public query, seller auth/write service, API/routes, migration/index deployment and storefront integration remain unimplemented.
+
+
+## PUBLIC-LISTING-READ-1 — public listing detail query (2026-11-30)
+- **Approval:** Exact three paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; approval CI [46326205694](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326205694) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `package.json`.
+- **Implementation:** Read-only listing-by-ID query, exact reference loading, eligibility enforcement and sanitized public DTO; registered integration test. Test database guard is loopback-only and database-specific.
+- **Self-review/CI fixes:** First exact code CI failed type-check for implicit-any projection callbacks; explicit callback types added. Integration then failed because fixture slugs were unique but assertions expected fixed slugs; assertions now use the same suffix helper. The first integration test used fixed slugs; final fixtures are per-run unique. No private seller SKU/ID in public DTO.
+- **Verification:** Final commit `b4a9570607e02290c7f60f64a53e124580528579`; exact-head GitHub Actions run [46326714635](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326714635) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Limitations:** No route/UI, list/search/pagination, seller write service, auth/RBAC, migration/index deployment, production records or local browser acceptance.

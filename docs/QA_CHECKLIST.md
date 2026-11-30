@@ -564,3 +564,14 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Unit tests cover simple and variant eligible cases plus missing/inactive/mismatched records.
 - [x] Exact-head CI [46325827594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46325827594) passed Compose, install, lint, server/model tests, MongoDB category integration, type-check and production build.
 - [ ] No DB loader, public catalogue query, auth/RBAC, seller write route, migration/index deployment, seed or local DB/browser test was performed.
+
+
+## PUBLIC-LISTING-READ-1 QA evidence — 2026-11-30
+- [x] Malformed listing ID returns null.
+- [x] Active listing is returned only when Product/Category/Seller/Shop and optional related graph passes eligibility.
+- [x] Draft Product, shop/seller mismatch, missing Brand and variant/Product mismatch return null.
+- [x] Public DTO excludes seller SKU and sellerId.
+- [x] Integration test restricts writes to loopback `manticore_test`, uses unique fixture slugs/SKUs and cleans test records.
+- [x] Final exact-head CI [46326714635](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326714635) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] No route/UI, collection pagination/search, auth/RBAC, production migration/index deployment, seed or local browser acceptance was performed.
+- [x] CI defects were recorded and corrected: projection callback typing and dynamic fixture slug assertions.

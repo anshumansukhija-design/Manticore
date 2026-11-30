@@ -710,3 +710,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added pure, fail-closed eligibility evaluator with stable reason codes for listing/product/category/seller/shop statuses and identity, Shop-to-Seller ownership, optional Brand category/status, CategoryAttributeSet version/category/status and ProductVariant/product/status consistency.
 - Unit tests cover eligible simple/variant records, missing snapshots, inactive/unapproved records and mismatched references. No dependencies added.
 - It does not query DB, authenticate, authorize seller actions, publish records or expose a route. No local DB/browser acceptance; storefront remains synthetic.
+
+
+## PUBLIC-LISTING-READ-1 — verified database-backed detail service (2026-11-30)
+- Final exact code head `b4a9570607e02290c7f60f64a53e124580528579`; exact-head CI [46326714635](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326714635) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Added read-only listing-by-ID service using exact related records and cross-model eligibility. Ineligible or incomplete graph returns null. DTO is sanitized and excludes seller SKU/private seller fields.
+- Integration covers valid linked graph, hidden draft Product, shop/seller mismatch, missing Brand, wrong ProductVariant and invalid ID; fixture slugs/SKUs are unique per run and cleaned.
+- CI initially exposed two defects (implicit-any projection callbacks and static expected fixture slugs); both were corrected, and the final exact-head run passed. No route/UI or local browser acceptance; current storefront remains synthetic.

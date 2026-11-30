@@ -1573,3 +1573,12 @@ Purpose: add a read-only service that returns one listing detail only when its c
 - Integration tests must restrict writes to loopback MongoDB and database `manticore_test`; test-created indexes/data remain confined to that test database.
 - No route/API, storefront wiring, pagination/search, seller write service, auth/RBAC, migration/index deployment, seed or public market activation is approved. No local DB/browser acceptance is claimed.
 - Acceptance requires exact-path diff review, MongoDB integration, model tests, lint, type-check and production build in GitHub Actions.
+
+
+### PUBLIC-LISTING-READ-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths: `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `package.json` (3-file code batch).
+- Added read-only `getPublicListingById`: validates ObjectId input, queries active Listing, loads exact related records, runs the eligibility validator and returns null for ineligible/missing graph. Returned DTO includes public price/currency/condition and safe Product/Category/Seller/Shop/Brand/Variant details; seller SKU and sellerId are excluded.
+- Integration test is restricted to loopback MongoDB `manticore_test`, uses per-run unique slugs/SKUs and cleans created records. `test:integration` now runs both category and public listing integration tests.
+- CI corrections: initial code run [46326409362](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326409362) failed type-check (implicit-any projection callbacks); type annotations were added. Subsequent run [46326561735](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326561735) failed integration assertions because fixture slugs were made unique but expected values remained static. Assertions were corrected to use the per-run slug helper.
+- Final exact code head `b4a9570607e02290c7f60f64a53e124580528579` passed GitHub Actions [46326714635](https://github.com/anshumija-design/Manticore/actions/runs/46326714635): Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
+- No public route/UI, list/search/pagination, seller write service, auth/RBAC, migration/index deployment, seed or local browser/DB acceptance was performed.

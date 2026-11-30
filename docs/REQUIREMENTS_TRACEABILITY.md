@@ -619,3 +619,12 @@ This row does not complete product editing, attribute-set lookup/approval valida
 | LISTING-ELIGIBILITY-01 | Pure fail-closed cross-model lifecycle/reference validator for Listing, Product, Category, SellerProfile, Shop and optional Brand/AttributeSet/Variant | `src/lib/server/services/listing-eligibility.ts`, unit tests; exact-head CI 46325827594 | implemented as pure validation; no DB loader, auth or public query |
 
 This row does not complete seller RBAC, listing write service, database-backed public catalogue, pagination/search, migrations/index deployment or public product publication.
+
+
+## PUBLIC-LISTING-READ-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PUBLIC-LISTING-READ-01 | Read active Listing by ID; load exact related graph; apply eligibility; return sanitized public DTO or null | `src/lib/server/services/public-catalogue.ts`, MongoDB integration test; exact-head CI 46326714635 | implemented for one listing detail; no collection query or route |
+
+Integration coverage includes a valid linked graph, draft Product, Shop/Seller mismatch, missing Brand, wrong ProductVariant and invalid ID. No production records or index deployment are included.
