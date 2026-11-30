@@ -1016,3 +1016,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: callback passes provider-verified email to the canonical resolver; resolver checks active platform-admin state from persisted grants and active canonical accounts; the narrow exception allows only configured verified Google/Apple owner identity while no active admin exists; no role grant or method enablement occurs in the callback.
 - Exact-head CI [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970) passed on `3ea02f55ba14c0aaae3b92d82968f368f361194b`.
 - Not implemented: initial AccessGrant, atomic owner bootstrap + auth-method activation + audit, owner-run CLI, login UI, private route guards or owner-side provider credentials.
+
+## First platform administrator bootstrap — implementation verification (2026-11-30)
+- Evidence: src/lib/server/services/first-admin-bootstrap-service.ts, its unit and MongoDB integration tests, src/lib/server/scripts/bootstrap-first-admin.ts, CLI argument test, and package scripts.
+- Verified: server-configured owner email only; active canonical account with verified email and persisted Google/Apple identity; active-admin absence; provider readiness/credentials; default-disabled settings validation; singleton revision CAS; one transaction for selected method enablement, first unscoped admin grant and immutable audit.
+- MongoDB integration verifies success, audit-failure rollback, repeat-call denial and concurrent double invocation resulting in exactly one grant and one audit event. CLI tests reject missing confirmation, invalid provider and extra arguments without DB access.
+- Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d.
+- Not verified/implemented: owner-side provider credentials and callback-console setup, actual first OAuth sign-in, execution of the owner CLI, public login UI, recovery/OTP, protected admin/customer/seller routes, production DB transaction topology and production least-privilege audit database permissions.
