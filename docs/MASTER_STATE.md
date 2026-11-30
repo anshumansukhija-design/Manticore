@@ -963,3 +963,10 @@ Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/
 ## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — verified status (2026-11-30)
 
 Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804) passed on `b60368aba146000e501f60215d130156041e2220`. Database category pages now show approved brands associated with the active category subtree, with independent brand-query errors and no synthetic brand fallback. Owner browser acceptance remains pending.
+
+
+## Auth framework decision — 2026-11-30
+- Owner's “continue” response accepted the proposed Auth.js / NextAuth.js framework choice; see manifest `AUTH-PROVIDER-DECISION-1` and ADR-014.
+- Auth.js framework decision is now recorded. No auth package, lockfile, route, user model, sign-in method, secrets or private account workflow has been implemented yet.
+- Next implementation must install the official Next.js package with npm and commit the generated lockfile (never manually synthesize it), then proceed in small reviewed batches. Login method, verification/recovery and provider secrets must be configured safely before any real account flow is enabled.
+- Latest public shop directory search UI head `91b14f61cc32bd7c80606d311681c294de46a00d` is awaiting its exact-head CI run [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976); do not mark it verified until complete.
