@@ -199,6 +199,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       sellerSku: "SAME-PRICE-" + suffix.toUpperCase(),
       priceMinor: 39900,
       currency: "INR",
+      condition: "refurbished",
       status: "active",
     });
     ids.listings.push(samePriceOffer._id);
@@ -209,6 +210,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       sellerSku: "THIRD-OFFER-" + suffix.toUpperCase(),
       priceMinor: 45900,
       currency: "INR",
+      condition: "refurbished",
       status: "active",
     });
     ids.listings.push(thirdOffer._id);
@@ -252,6 +254,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       sellerSku: "CHILD-CATEGORY-" + suffix.toUpperCase(),
       priceMinor: 52000,
       currency: "INR",
+      condition: "used",
       status: "active",
     });
     ids.listings.push(childListing._id);
@@ -680,6 +683,41 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.equal(publicShop?.seller.displayName, seller.displayName);
     assert.equal("sellerId" in (publicShop?.shop ?? {}), false);
     assert.equal(await getPublicShopBySlug("missing-" + suffix), null);
+
+    const refurbishedPageOne = await listPublicListings({
+      limit: 1,
+      condition: "refurbished",
+      sort: "price-low",
+    });
+    assert.equal(refurbishedPageOne.items[0]?.listing.id, samePriceOffer._id.toString());
+    assert.ok(refurbishedPageOne.nextCursor);
+    const refurbishedPageTwo = await listPublicListings({
+      limit: 1,
+      condition: "refurbished",
+      sort: "price-low",
+      after: refurbishedPageOne.nextCursor,
+    });
+    assert.equal(refurbishedPageTwo.items[0]?.listing.id, thirdOffer._id.toString());
+    assert.equal(refurbishedPageTwo.nextCursor, null);
+    assert.notEqual(refurbishedPageOne.items[0]?.listing.id, refurbishedPageTwo.items[0]?.listing.id);
+    const refurbishedShopBrandPricePage = await listPublicListings({
+      shopSlug: tieShop.slug,
+      brandSlug: brand.slug,
+      condition: "refurbished",
+      minPrice: "399",
+      maxPrice: "399",
+    });
+    assert.deepEqual(
+      refurbishedShopBrandPricePage.items.map((item) => item.listing.id),
+      [samePriceOffer._id.toString()],
+    );
+    const usedChildPage = await listPublicListings({
+      categorySlug: category.slug,
+      condition: "used",
+    });
+    assert.deepEqual(usedChildPage.items.map((item) => item.listing.id), [childListing._id.toString()]);
+    const invalidConditionPage = await listPublicListings({ condition: "brand-new" });
+    assert.deepEqual(invalidConditionPage.items, []);
 
     const publicShopOptions = await listPublicShopOptions({ limit: 100 });
     const publicShopOption = publicShopOptions.find((option) => option.slug === shop.slug);
