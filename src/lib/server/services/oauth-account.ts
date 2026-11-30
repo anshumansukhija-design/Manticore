@@ -1,6 +1,5 @@
 import "server-only";
 
-import { connectToDatabase } from "../db";
 import { AuthIdentity } from "../models/auth-identity";
 import { AuthMethodSettings } from "../models/auth-method-settings";
 import { UserAccount } from "../models/user-account";
@@ -166,7 +165,10 @@ export async function resolveOAuthAccount(
 
 function createOAuthAccountRepository(): OAuthAccountRepository {
   return {
-    connect: connectToDatabase,
+    async connect() {
+      const { connectToDatabase } = await import("../db");
+      await connectToDatabase();
+    },
 
     async isMethodEnabled(provider) {
       const methodId = provider === "google" ? "google" : "apple";
