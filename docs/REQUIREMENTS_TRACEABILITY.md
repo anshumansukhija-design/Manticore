@@ -792,3 +792,8 @@ The pending note above is superseded. Exact-head CI [46363278765](https://github
 - **Evidence:** `src/app/page.tsx`; CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) on code head `8c8fb15d798e3f1dd108218adec40625d42ff6d1`.
 - Database-backed category names supply brand discovery links without synthetic brand counts; synthetic mode retains labeled demo counts. Featured product/shop/wishlist behavior unchanged.
 - **Status:** implemented at homepage brand discovery scope; browser/accessibility acceptance remains pending.
+
+
+## HOME-PUBLIC-LISTINGS-1 — final verification correction
+
+Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392) passed on `3f3b5fe42072e40868b788c37719f2b29468d953`. Homepage database mode renders bounded newest-first eligible public listings and preserves cursor navigation; database errors do not mix synthetic product cards. Owner browser/responsive/accessibility acceptance remains pending.
