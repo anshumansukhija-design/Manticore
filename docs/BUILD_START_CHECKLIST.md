@@ -84,3 +84,15 @@ Repository setup and CI are ready for the first backend foundation batch. This i
 6. Leave the forwarded port **Private** and sign in to GitHub on the phone to open the preview URL.
 
 Next.js hot reload reflects code edits while the server runs. Restart the server after a pull if needed. The preview is available only while the Codespace and dev server are running; this procedure does not create a public deployment. The current storefront contains synthetic demo data only.
+
+
+## Local MongoDB replica set initialization (2026-11-30)
+The local database uses authenticated single-node replica set `rs0` for transaction tests. After `cp .env.example .env`, run this safely when preparing a fresh environment:
+
+```bash
+docker compose run --rm --no-deps mongo-keyfile-init
+docker compose up -d --wait mongodb
+docker compose run --rm mongo-init
+```
+
+The internal keyfile is generated inside a named Docker volume and never committed. Then install dependencies and start the app as usual. Do not use `docker compose down -v` to troubleshoot; it deletes the database and keyfile volumes.

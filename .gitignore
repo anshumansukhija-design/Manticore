@@ -155,3 +155,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Optional host-file fallback for local MongoDB replica key material
+.mongo-keyfile

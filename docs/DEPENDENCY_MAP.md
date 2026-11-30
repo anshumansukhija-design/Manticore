@@ -424,3 +424,9 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 ## OAuth readiness gate — verified (2026-11-30)
 - Google/Apple provider wiring, canonical identity resolution and readiness diagnostic are CI-verified ([46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941), [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942)). OAuth can become eligible only with credentials; method setting remains disabled by default.
 - Next blocking dependency: secure initial admin bootstrap + audited, revision-checked method settings persistence; then admin UI can enable a configured provider. Phone/email require separate delivery provider selection and OTP verification/security implementation. No live login/private route yet.
+
+
+## Local MongoDB transaction environment — verified (2026-11-30)
+- Local/CI MongoDB uses authenticated single-node rs0 with internal keyfile generated in a named Docker volume. Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed full checks on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36`.
+- Transaction-backed service batches can use MongoDB session transactions in CI. Production transaction/replica topology still requires deployment validation.
+- This supersedes older references to the local database being a standalone MongoDB instance.

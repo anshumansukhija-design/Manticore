@@ -99,3 +99,15 @@ This is a private development preview from your own GitHub Codespace, not a publ
 6. Leave the server terminal running. Open the forwarded preview URL on your phone while signed in to GitHub. Keep port visibility **Private**.
 
 The preview updates automatically when you edit files in the Codespace (Next.js hot reload). After pulling new commits, restart the dev server if the page does not update. A stopped/suspended Codespace or stopped server means the preview URL will not be live. The current site is still a synthetic demo; this does not deploy or activate real marketplace services.
+
+
+## Local MongoDB replica set setup
+The local database is an authenticated single-node replica set so transaction behavior can be tested. After copying `.env.example`, run:
+
+```bash
+docker compose run --rm --no-deps mongo-keyfile-init
+docker compose up -d --wait mongodb
+docker compose run --rm mongo-init
+```
+
+The generated MongoDB member key is kept in a named Docker volume, not in the repository. Do not reuse it in production. Existing database volumes are preserved.
