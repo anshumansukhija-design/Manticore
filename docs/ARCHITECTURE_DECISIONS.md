@@ -133,3 +133,13 @@ The requirements audit does not select providers, legal roles, market contacts, 
 - Customer accounts start with the least-privileged customer role. Seller and administrator privileges are granted only by controlled server-side workflows; never accept role values from client registration or session input.
 - Sessions, password/email verification, recovery, rate limiting, account lockout, CSRF, audit events and seller/admin access are separate acceptance requirements. Do not expose private dashboards until authorization is enforced server-side and tested.
 - Existing Mongoose models remain the source of business data. Avoid introducing a second database abstraction or duplicating MongoDB connection pools without an explicit architecture review.
+
+## ADR-006 — Authentication and external providers (owner decision update, 2026-11-30)
+- Status: authentication framework and multi-method direction accepted; individual provider integrations remain staged.
+- Auth framework: Auth.js / NextAuth.js (see ADR-014).
+- Owner decision: support Google, phone/mobile OTP and other common methods through provider adapters; only authorized administrators control which methods are enabled/offered. Customers choose only from the admin-enabled list.
+- Candidate catalogue: Google OAuth; SMS phone OTP; email magic link/email OTP; verified email/password; passkeys/WebAuthn; optional Apple/Microsoft/Facebook OAuth; WhatsApp OTP only after provider, consent and compliance review.
+- Admin method controls must be server-RBAC protected, audited, validated, readiness-aware and rollbackable. Admins cannot enter raw provider secrets into ordinary settings. Credentials belong in deployment secrets/secure provider configuration.
+- A provider is not available merely because it appears in the catalogue. Require verified callback/domain, credentials, email/SMS delivery, verification/recovery, rate limits, abuse monitoring, outage behavior and tests before enabling it.
+- Canonical UserAccount linking must use stable provider subject and verified contact rules; never silently merge on unverified email/phone. Authentication does not grant seller/admin roles.
+- This decision authorizes documentation and architecture planning only. Provider packages, integrations, credentials, admin UI, account linking endpoints and production activation require exact manifest paths and independent test evidence.
