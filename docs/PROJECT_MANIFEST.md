@@ -2211,3 +2211,18 @@ Purpose: remove synthetic brand counts/category labels from the homepage brand-d
 
 ## HOME-BRAND-DISCOVERY-DATABASE-1 — scope clarification (2026-11-30)
 - Within the same approved `src/app/page.tsx` path, the homepage demo notice may be adjusted only to distinguish synthetic featured product/shop/price data from approved persisted brand identities used by the database-backed brand directory. Do not change featured product, shop or wishlist behavior.
+
+
+## PUBLIC-DB-BRAND-SUGGESTIONS-1 — approved (2026-11-30)
+Purpose: include approved persisted brand identities in database-mode predictive search, now that the public brand directory and product brand filter are implemented.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-search-suggestions.ts` | Add public brand suggestions from the approved-brand directory query | Use bounded `listPublicBrands({ limit: 24, query })`; suggestions use type `brand`, public brand name/slug only, `isSynthetic: false`, and link to the existing `/products?brand=<slug>` filter; no draft/suspended brand and no demo mixing in DB mode |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify public brand suggestions against MongoDB fixtures | Approved fixture brand is suggested for a matching query and links to the persisted brand filter; draft/suspended fixture brands are not suggested; fixture cleanup and loopback test-database guard remain intact |
+
+### Boundaries
+- Read-only predictive discovery only; no brand verification/authenticity claim, CRUD/moderation, seller write/auth, product count, inventory, checkout, index deployment or market activation.
+- Reuse existing public brand directory filtering/projection; no new model, schema or dependency.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
