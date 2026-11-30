@@ -1580,5 +1580,22 @@ Purpose: add a read-only service that returns one listing detail only when its c
 - Added read-only `getPublicListingById`: validates ObjectId input, queries active Listing, loads exact related records, runs the eligibility validator and returns null for ineligible/missing graph. Returned DTO includes public price/currency/condition and safe Product/Category/Seller/Shop/Brand/Variant details; seller SKU and sellerId are excluded.
 - Integration test is restricted to loopback MongoDB `manticore_test`, uses per-run unique slugs/SKUs and cleans created records. `test:integration` now runs both category and public listing integration tests.
 - CI corrections: initial code run [46326409362](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326409362) failed type-check (implicit-any projection callbacks); type annotations were added. Subsequent run [46326561735](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326561735) failed integration assertions because fixture slugs were made unique but expected values remained static. Assertions were corrected to use the per-run slug helper.
-- Final exact code head `b4a9570607e02290c7f60f64a53e124580528579` passed GitHub Actions [46326714635](https://github.com/anshumija-design/Manticore/actions/runs/46326714635): Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
+- Final exact code head `b4a9570607e02290c7f60f64a53e124580528579` passed GitHub Actions [46326714635](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326714635): Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
 - No public route/UI, list/search/pagination, seller write service, auth/RBAC, migration/index deployment, seed or local browser/DB acceptance was performed.
+
+
+## PUBLIC-PRODUCT-OFFERS-1 — eligible offers for a canonical product (owner continuation 2026-11-30)
+
+Purpose: support a product detail view that shows eligible seller offers for a canonical Product slug, using the verified public listing detail service and eligibility validator.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add `getPublicOffersByProductSlug` | Query only approved canonical Product and active candidate Listings; load each through the public detail service; filter ineligible graphs; deterministic price-minor-unit then listing-ID sort; bounded candidate scan and limit |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Extend existing public catalogue integration test | Multiple eligible offers return in deterministic order; unapproved/mismatched seller/shop/variant offers are excluded; invalid or unknown slug returns empty result; test records remain isolated/cleaned |
+
+### Domain and safety boundaries
+- Offers are read-only and may be incomplete when the bounded candidate scan limit is reached; response must explicitly expose whether more active candidates may exist.
+- Product slug does not authorize seller data; DTO remains sanitized and excludes seller SKU, sellerId, inventory, payment and private account fields.
+- No product route/UI, seller write service, auth/RBAC, checkout, migration/index deployment, seed or market activation is approved. No local DB/browser acceptance is claimed.
+- Acceptance requires exact-path diff review, MongoDB integration, model tests, lint, type-check and production build in GitHub Actions.
