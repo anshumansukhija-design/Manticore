@@ -860,3 +860,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added `listPublicBrands` for approved Brand records with sanitized name/slug/description DTO and bounded ObjectId cursor pagination (24 per page). Draft and suspended records are excluded; IDs/status are not exposed in returned items.
 - The existing `/brands` and `/brands/[slug]` routes remain synthetic at this point; directory query does not claim products, counts or brand authenticity.
 - Next approved batch: `PUBLIC-BRAND-DIRECTORY-FILTERS-1` extends the query with safe name search and active category subtree filters; exact service/test paths are recorded in the manifest.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — implementation committed; CI evidence pending (2026-11-30)
+- Current feature code is on main; final corrective code head: 20ab79f6b3d16c05a09d9227394a542c67ac1b0e; latest integration-test assertion correction: 2c102c5a44ed360c9b949bb4208e04e4f5952b8c.
+- listPublicBrands now accepts bounded query and categorySlug. Search is case-insensitive and literal-safe; category scope resolves active public category descendants; invalid/inactive categories and malformed/overlong input fail closed. Approved-only filtering, safe DTO projection and ObjectId cursor order are preserved.
+- Integration tests cover literal metacharacters, case-insensitive matching, active child and inactive category behavior, and filtered pagination.
+- The service/test diff was self-reviewed and a malformed escaping line found during review was replaced with explicit character-by-character escaping. Exact-head CI has not been observed in the current connected tool view; do not mark verified until evidence is available.
+- Next: confirm CI on final code head (or run lint, model tests, MongoDB integration, type-check and build in Codespaces). After CI, the brand directory route/UI is a separate manifest-authorized batch. No browser acceptance, brand moderation/authenticity, product counts, seller write/auth, inventory, checkout or market activation is claimed.
