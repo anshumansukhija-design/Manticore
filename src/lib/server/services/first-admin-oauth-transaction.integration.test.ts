@@ -63,6 +63,17 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
     assert.equal(await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: ownerId.toHexString() }), 0);
 
+    // The selected Google method may already be enabled from the user's
+    // earlier setup; bootstrap must still create the missing first admin.
+    await AuthMethodSettings.collection.insertOne({
+      key: "primary",
+      revision: 1,
+      methods: AUTH_METHOD_IDS.map((methodId, position) => ({
+        methodId, enabled: methodId === "google", position,
+      })),
+      updatedBy: null,
+      changeReason: null,
+    });
     const input = { provider: "google", providerAccountId: subject, providerEmail: email, providerEmailVerified: true };
     const results = await Promise.all([
       bootstrapFirstAdminOAuth(input, { repository, configuredOwnerEmail: email, getReadiness: () => ready }),
