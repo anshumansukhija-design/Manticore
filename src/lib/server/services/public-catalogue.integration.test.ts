@@ -504,7 +504,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     const parentWithoutInactiveChild = await listPublicListings({ categorySlug: category.slug });
     assert.ok(!parentWithoutInactiveChild.items.some((item) => item.listing.id === childListing._id.toString()));
     assert.deepEqual((await listPublicListings({ categorySlug: childCategory.slug })).items, []);
-    const parentBrandsWithoutInactiveChild = await listPublicBrands({ categorySlug: category.slug });
+    const parentBrandsWithoutInactiveChild = await listPublicBrands({ categorySlug: category.slug, query: "Brand assigned to child category" });
     assert.ok(!parentBrandsWithoutInactiveChild.items.some((item) => item.slug === childAssociatedBrand.slug));
     assert.deepEqual((await listPublicBrands({ categorySlug: childCategory.slug })).items, []);
     await Category.updateOne({ _id: childCategory._id }, { $set: { isActive: true } });
@@ -734,7 +734,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.deepEqual((await listPublicBrands({ query: "[" })).items, []);
     assert.deepEqual((await listPublicBrands({ query: "x".repeat(81) })).items, []);
 
-    const parentCategoryBrands = await listPublicBrands({ categorySlug: category.slug });
+    const parentCategoryBrands = await listPublicBrands({ categorySlug: category.slug, query: "Brand assigned to child category" });
     assert.ok(parentCategoryBrands.items.some((item) => item.slug === childAssociatedBrand.slug));
     const childCategoryBrands = await listPublicBrands({ categorySlug: childCategory.slug });
     assert.ok(childCategoryBrands.items.some((item) => item.slug === childAssociatedBrand.slug));
