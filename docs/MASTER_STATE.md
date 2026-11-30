@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-30
 
-Current requirements snapshot: canonical Sections 1–70; current QA/security suite 17 gates. Dated entries below preserve historical snapshots and may mention earlier section ranges; they are not current scope. Section 70 is requirements-only. For current implementation, inspect the live branch/commit, actual files, MASTER_STATE snapshot and CI/test evidence under Section 39.
+Current requirements snapshot: canonical Sections 1–72; dated entries below preserve historical snapshots and may mention earlier ranges/statuses. Use the latest dated current-state and PR #9 owner-review entries below for present status. Sections 71–72 are requirements/controls, not a claim that every feature is implemented. Exact implementation and CI evidence must be tied to the live branch/head.
 
 ## Repository identity and current snapshot
 - Repository: https://github.com/anshumansukhija-design/Manticore
@@ -1204,12 +1204,12 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 
 ## Current verified state — supersedes earlier snapshot (2026-11-30)
 
-Canonical owner requirements are Sections 1–72 in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`. Earlier route/requirement status notes in this file are historical; use this block as the current snapshot and retain prior records for audit history.
+Canonical owner requirements are Sections 1–72 in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`. Earlier route/requirement status notes in this file are historical; use this block and the latest PR #9 owner-review record below as current status, retaining prior records for audit history.
 
 ### Repository and CI
 - Main baseline from the latest repository audit: `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; latest main CI run [46400821233](https://github.com/anshumansukhija-design/Manticore/actions/runs/46400821233) passed.
-- Account A branch is being used for documentation reconciliation; do not commit directly to main. Account B branch was absent at the audit.
-- PR #8 remains open/draft; not merged without owner approval.
+- Account A backend branch: `feature/account-a-platform`; Account B frontend branch: `feature/account-b-experience`. Do not commit directly to `main`.
+- PR #9 (backend) and PR #10 (frontend auth-method settings UI) are both open, draft and unmerged. PR #9 must be reviewed/merged before PR #10; owner approval is required.
 - Local Codespace changes to `package.json` and `next-env.d.ts` are uncommitted and are not included in this remote branch.
 
 ### Backend foundations
@@ -1232,16 +1232,20 @@ The public storefront still includes synthetic demo fixtures. Production databas
 8. Keep wallet/live funds, international market activation, ads billing, B2B credit, fleet and other phase-gated features disabled until required legal/provider/owner gates pass.
 
 
-## PR #9 documentation reconciliation — latest snapshot (2026-11-30)
+## PR #9 backend owner-review preparation — current snapshot (2026-11-30)
 
-This entry supersedes the earlier “Next dependency sequence” item that called for supporting-doc reconciliation; that documentation batch has now been completed and logged in `docs/BATCH_LOG.md`.
+This entry supersedes the earlier PR #9 snapshot that called the PR documentation-only and cited older heads. Preserve that earlier entry as historical evidence; it does not describe the current PR contents.
 
-- PR #9 remains open/draft and unmerged: [docs reconciliation](https://github.com/anshumansukhija-design/Manticore/pull/9).
-- Current PR scope is 7 documentation files only: `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, `REQUIREMENTS_TRACEABILITY.md`, `BUILD_START_CHECKLIST.md`, `API_CONTRACTS.md`, `DEPENDENCY_MAP.md` and `BATCH_LOG.md`.
-- Latest observed branch head when this entry was authored: `5286922b47b804c20136590a8ae558dc128e8985`. A later commit changes the head and requires its own CI evidence.
-- Previous exact-head CI runs passed on earlier commits only; do not report latest PR CI as passed until the current head's run completes.
-- Owner's local uncommitted `package.json` and `next-env.d.ts` remain outside the PR. Do not overwrite, stage or commit them automatically.
-- No code, dependency, canonical requirements, OAuth activation or first-admin bootstrap changed. Merge remains owner-controlled.
+- PR #9 title: backend auth-method settings API and atomic first-admin OAuth callback bootstrap. Branch `feature/account-a-platform` → `main`; open, draft, unmerged.
+- Current implementation head before this documentation correction: `8dc45e49f00b8f27065b5fbf9a91801d14716ed1`.
+- Exact-head CI [46426718072](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426718072) passed on that head: lint, model/unit tests, MongoDB integration, type-check and production build. This CI run does not verify the documentation commit(s) being made now; verify CI again against the resulting exact head.
+- Current PR file list: 19 paths — 7 documentation/control files (`API_CONTRACTS.md`, `BATCH_LOG.md`, `BUILD_START_CHECKLIST.md`, `DEPENDENCY_MAP.md`, `MASTER_STATE.md`, `PROJECT_MANIFEST.md`, `REQUIREMENTS_TRACEABILITY.md`), `package.json`, and 11 backend source/test files. This is not a documentation-only PR.
+- Current manifest authority: `docs/PROJECT_MANIFEST.md` entries `AUTH-METHOD-ADMIN-API-1` and `FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1`, with approved supporting-document reconciliation paths. Complete diff and changed paths were rechecked against these entries.
+- Review timeline: no unresolved inline review threads were returned. The PR has an owner discussion comment describing the OAuth admin redirect loop and the requested first-admin grant; the implementation now addresses that request. Draft status means final owner review/approval is still outstanding.
+- Security boundary remains: canonical active-admin authorization; strict four-method API and server-derived readiness; no secrets in API responses; revision CAS and audit atomicity; callback bootstrap requires verified configured owner email, no active admin and no prior immutable bootstrap audit; transaction protects account/identity/settings/admin grant/audit; fail-closed and one-time behavior.
+- No provider secrets were inspected or changed. No auth method was enabled by this review, no bootstrap CLI was run, and no PR was merged. Owner live-provider/browser acceptance remains pending.
+- Owner action: review the complete final diff and exact-head CI after the documentation corrections; then explicitly approve/merge PR #9. Do not merge PR #10 first.
+
 
 
 ## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — callback bootstrap implemented (2026-11-30)
