@@ -117,3 +117,10 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Integration tests cover ordering, equal-price tie breaks, cursor continuation and malformed/mismatched cursor rejection.
 - Current read-only DB catalogue filters: category, deterministic query, inclusive price range, approved brand; sort options newest/price ascending/descending. No stock indicators or total counts.
 - Next approved improvement is database-backed shop filtering. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## Database catalogue shop filtering — 2026-11-30
+- DB catalogue supports shop slug filtering against active shops with approved sellers. Public shop selector is bounded to 100 and discloses that it is not a complete directory.
+- Shop filter combines with brand, category, text query, price range and sort while preserving cursor. Existing shop-profile ID-based pagination remains compatible.
+- Exact-head CI [46357272286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357272286) passed full CI on `322425c1c10294c016a64398400b83ff8eaf5a47`.
+- Next approved improvement: parent category filters include eligible active descendants. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
