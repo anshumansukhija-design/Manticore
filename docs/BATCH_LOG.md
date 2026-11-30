@@ -1293,3 +1293,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added bounded approved-brand suggestions to the DB predictive search using the existing `listPublicBrands` service. Suggestions use public name/slug, `isSynthetic: false`, and the existing brand filter URL.
 - MongoDB integration coverage verifies approved brand result and excludes draft/suspended identities.
 - Current code head `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) is pending at time of log entry. Do not claim full verification until it passes.
+
+
+## PUBLIC-DB-BRAND-SUGGESTIONS-1 — final verification (2026-11-30)
+
+- Final code head `8c8fb15d798e3f1dd108218adec40625d42ff6d1` passed exact-head GitHub Actions [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Integration verifies approved brand suggestion identity and destination, `isSynthetic: false`, and excludes draft/suspended brands.
+- Earlier provisional run/fixture-query correction was superseded by this final successful run. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
