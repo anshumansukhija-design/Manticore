@@ -122,7 +122,14 @@ export async function getPublicListingById(
       description: product.description,
       brandId: product.brandId ? product.brandId.toString() : null,
       attributeSetVersion: product.attributeSetVersion ?? null,
-      attributes: (product.attributes ?? []).map((attribute) => ({
+      attributes: (product.attributes ?? []).map((attribute: {
+        key: string;
+        type: string;
+        textValue?: string;
+        numberValue?: number;
+        booleanValue?: boolean;
+        enumValue?: string;
+      }) => ({
         key: attribute.key,
         type: attribute.type,
         ...(attribute.textValue !== undefined ? { textValue: attribute.textValue } : {}),
@@ -160,7 +167,7 @@ export async function getPublicListingById(
           id: variant._id.toString(),
           label: variant.label,
           variantKey: variant.variantKey,
-          attributes: variant.attributes.map((attribute) => ({
+          attributes: variant.attributes.map((attribute: { key: string; value: string }) => ({
             key: attribute.key,
             value: attribute.value,
           })),
