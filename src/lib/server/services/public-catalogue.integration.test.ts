@@ -385,16 +385,23 @@ test("returns only eligible public listing details and fails closed for invalid 
       limit: 1, categorySlug: category.slug, after: categoryPageTwo.nextCursor,
     });
     assert.equal(categoryPageThree.items.length, 1);
-    assert.equal(categoryPageThree.nextCursor, null);
+    assert.ok(categoryPageThree.nextCursor);
     assert.equal(categoryPageThree.items[0]?.product.slug, product.slug);
+    const categoryPageFour = await listPublicListings({
+      limit: 1, categorySlug: category.slug, after: categoryPageThree.nextCursor,
+    });
+    assert.equal(categoryPageFour.items.length, 1);
+    assert.equal(categoryPageFour.nextCursor, null);
+    assert.equal(categoryPageFour.items[0]?.product.slug, product.slug);
     const categoryPageIds = [
       categoryPageOne.items[0]?.listing.id,
       categoryPageTwo.items[0]?.listing.id,
       categoryPageThree.items[0]?.listing.id,
+      categoryPageFour.items[0]?.listing.id,
     ];
-    assert.equal(new Set(categoryPageIds).size, 3);
+    assert.equal(new Set(categoryPageIds).size, 4);
     assert.deepEqual(new Set(categoryPageIds), new Set([
-      listing._id.toString(), secondOffer._id.toString(), thirdOffer._id.toString(),
+      listing._id.toString(), secondOffer._id.toString(), samePriceOffer._id.toString(), thirdOffer._id.toString(),
     ]));
     assert.ok(!categoryPageIds.includes(otherCategoryListing._id.toString()));
     const unknownCategoryPage = await listPublicListings({
