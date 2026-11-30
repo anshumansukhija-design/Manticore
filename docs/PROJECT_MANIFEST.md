@@ -2369,3 +2369,17 @@ Purpose: show approved-seller active public shops in the homepage shop discovery
 - Homepage DB mode now loads up to four active shops linked to approved SellerProfiles and renders public shop/seller names using existing shop profile links. No ratings, address, count or availability is claimed. No DB URI retains synthetic demo shop cards.
 - Product and shop query failures are handled independently: a shop-query failure does not hide successful public products, and a product-query failure does not hide successful public shops. Import failure gives both sections their own unavailable state.
 - Final code head: `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19`. Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/accessibility acceptance remains pending.
+
+
+## HOME-PUBLIC-BRANDS-1 — approved (2026-11-30)
+Purpose: add a bounded row of approved persisted brand identities to homepage brand discovery when database mode is configured, without implying product counts or brand authenticity.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/page.tsx` | Load up to eight approved public brand identities using `listPublicBrands({ limit: 8 })` and link them to existing brand profile routes | Public name/slug/description only; `/brands/<slug>` links; no draft/suspended identities, fake product counts, authenticity/official badges or synthetic fallback; DB error/empty state distinct; no DB URI preserves existing demo brand-category behavior |
+
+### Boundaries
+- Read-only homepage brand discovery only; reuse existing approved brand directory service/profile route. No brand CRUD/moderation, verification evidence, product count, schema/dependency, seller write/auth, inventory or checkout.
+- Keep synthetic category shortcuts/counts clearly labeled if local category DB reads are disabled even when MongoDB is configured.
+- Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
