@@ -46,6 +46,21 @@ test("AccessGrant requires account and grantor references", async () => {
   );
 });
 
+
+test("AccessGrant rejects malformed account and grantor IDs", async () => {
+  const malformedUser = new AccessGrant(grantInput({ userId: "not-an-object-id" }));
+  await assert.rejects(malformedUser.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "userId"),
+  );
+
+  const malformedGrantor = new AccessGrant(
+    grantInput({ grantedBy: "not-an-object-id" }),
+  );
+  await assert.rejects(malformedGrantor.validate(), (error: unknown) =>
+    hasValidationErrorAt(error, "grantedBy"),
+  );
+});
+
 test("AccessGrant restricts role and status", async () => {
   const invalidRole = new AccessGrant(grantInput({ role: "owner" }));
   await assert.rejects(invalidRole.validate(), (error: unknown) =>
