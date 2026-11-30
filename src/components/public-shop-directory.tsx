@@ -13,9 +13,9 @@ export function PublicShopDirectory({
   if (items.length === 0) {
     return (
       <div className="empty-state" role="status">
-        <h2>No public shops on this page</h2>
-        <p>There may be no more eligible persisted shops after this cursor.</p>
-        <Link className="text-link" href="/shops">Return to first page <span aria-hidden="true">→</span></Link>
+        <h2>{query ? "No public shops matched" : "No public shops on this page"}</h2>
+        <p>{query ? "No eligible persisted shop or seller matched “" + query + "”. Try a different name." : "There are no eligible persisted shops on this page."}</p>
+        <Link className="text-link" href="/shops">Clear search <span aria-hidden="true">→</span></Link>
       </div>
     );
   }
@@ -45,7 +45,7 @@ export function PublicShopDirectory({
       </div>
       {hasMoreCandidates && nextCursor && (
         <nav className="mt-8 flex items-center justify-center" aria-label="Persisted shop directory pagination">
-          <Link className="button button-light" href={"/shops?after=" + encodeURIComponent(nextCursor)}>
+          <Link className="button button-light" href={"/shops" + (query ? "?q=" + encodeURIComponent(query) + "&" : "?") + "after=" + encodeURIComponent(nextCursor)}>
             Load more shops <span aria-hidden="true">→</span>
           </Link>
         </nav>
