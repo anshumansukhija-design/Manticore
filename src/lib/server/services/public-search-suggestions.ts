@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { SearchSuggestion } from "./search-suggestion-data";
 import { getPublicCategoryTree } from "./category-service";
 import type { CategoryTreeNode } from "./category-tree";
-import { listPublicListings, listPublicShops } from "./public-catalogue";
+import { listPublicBrands, listPublicListings, listPublicShops } from "./public-catalogue";
 
 const querySchema = z.string().trim().min(1).max(100);
 
@@ -62,10 +62,11 @@ export const publicSearchSuggestionService = {
     if (!parsedQuery.success) throw parsedQuery.error;
 
     const query = parsedQuery.data.toLowerCase();
-    const [categoryTree, productPage, shopPage] = await Promise.all([
+    const [categoryTree, productPage, shopPage, brandPage] = await Promise.all([
       getPublicCategoryTree({ maxNodes: 1000 }),
       listPublicListings({ limit: 24, query: parsedQuery.data }),
       listPublicShops({ limit: 24 }),
+      listPublicBrands({ limit: 24, query: parsedQuery.data }),
     ]);
 
     const categories: SuggestionCandidate[] = flattenPublicCategories(categoryTree).map((category) => ({
@@ -115,10 +116,23 @@ export const publicSearchSuggestionService = {
       searchable: (shop.name + " " + shop.slug + " " + shop.description + " " + seller.displayName).toLowerCase(),
     }));
 
+    const brands: SuggestionCandidate[] = brandPage.items.map((brand) => ({
+      suggestion: {
+        id: "brand-" + brand.slug,
+        type: "brand",
+        label: brand.name,
+        detail: "Public brand",
+        href: "/products?brand=" + encodeURIComponent(brand.slug),
+        isSynthetic: false,
+      },
+      searchable: (brand.name + " " + brand.slug).toLowerCase(),
+    }));
+
     return [
       ...rankCandidates(query, categories),
       ...rankCandidates(query, products),
       ...rankCandidates(query, shops),
+      ...rankCandidates(query, brands),
     ];
   },
 };
