@@ -231,6 +231,21 @@ export default async function ProductsPage({
     );
   }
 
+  if (!process.env.MONGODB_URI && databaseCondition && !["new", "refurbished"].includes(databaseCondition)) {
+    return (
+      <main className="section container">
+        <nav aria-label="Breadcrumb" className="section-description">
+          <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/products">Catalogue</Link>
+        </nav>
+        <section className="mt-8 rounded-lg border border-gray-200 p-5 text-sm leading-6" role="status">
+          <h1 className="font-serif text-2xl">Condition unavailable in demo catalogue</h1>
+          <p className="mt-2">The synthetic demo catalogue contains only new and refurbished listings. No unrelated demo listings are shown for this condition.</p>
+          <Link href="/products" className="mt-4 inline-flex font-medium underline underline-offset-4">Clear condition filter</Link>
+        </section>
+      </main>
+    );
+  }
+
   const rawCategory = valueOf(params, "category");
   const rawShop = valueOf(params, "shop");
   const rawBrand = valueOf(params, "brand");
