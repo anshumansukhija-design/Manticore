@@ -2537,3 +2537,18 @@ Purpose: establish a pure, deny-by-default policy layer before connecting persis
 - Callers must supply trusted identity and grants loaded by server-side code; client-submitted roles/grants are never trusted.
 - Seller scope is a Shop ID, not a SellerProfile ID. No implicit role inheritance is added.
 - Acceptance: exact diff review; dedicated unit tests; full CI on final commit; later session/route integration must separately verify resource ownership and fail closed.
+
+
+## SELLER-ACCOUNT-LINK-1 — approved implementation batch (2026-11-30)
+Purpose: connect a SellerProfile to its trusted marketplace account without breaking legacy public seller identities or enabling seller writes.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/seller-shop.ts` | Add nullable `ownerUserId` ObjectId reference to UserAccount on SellerProfile and a partial unique index for bound owners | Existing unbound public seller profiles remain valid with null owner; valid account references validate; malformed references fail; one account cannot own duplicate SellerProfiles; strict unrelated fields remain rejected |
+| `src/lib/server/models/seller-shop.test.ts` | Test optional legacy ownership, valid/malformed owner IDs and the unique partial owner index | Preserve existing SellerProfile/Shop validations and public slug indexes; assert ownerAccountId or other unknown field rejected |
+
+### Boundaries
+- Owner binding is trusted server-side data only; seller/client input must never choose or change `ownerUserId`.
+- Existing public seller/shop records are not migrated or assigned to accounts by this batch. Null-owner profiles cannot be treated as authenticated seller accounts.
+- No application/KYC/document collection, seller grant mutation, shop ownership API, route guard, seller portal or production migration is included.
+- Acceptance: exact diff review; model tests; lint, isolated MongoDB integration, type-check and production build on final head.
