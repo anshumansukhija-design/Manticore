@@ -1110,3 +1110,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Final code head `5d5dd5d274826ae554426b37db7eaef9358a9c11`; exact-head CI [46352459677](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352459677) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - **Not done:** Local browser acceptance, production index deployment, seller auth/write, inventory, cart, checkout or market activation.
 - **Next approval:** `PUBLIC-OFFER-SHOP-LINKS-1` exact two UI paths approved in manifest.
+
+
+## PUBLIC-OFFER-SHOP-LINKS-1 — public shop profile navigation (2026-11-30)
+- **Approval:** Exact two component paths recorded in `docs/PROJECT_MANIFEST.md`; approval documentation CI [46352689911](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352689911) passed.
+- **Changed paths:** `src/components/public-listing-grid.tsx`, `src/components/public-product-offers.tsx`.
+- **Implementation:** Public shop names on catalogue cards and persisted product offer headings link to `/shops/[slug]` using encoded public slugs and Next Link. Product navigation and wishlist heart controls remain separate.
+- **Self-review:** no seller private fields, no new route/API/dependency, and no purchase/selected-offer claim. Internal links use existing public shop profile route.
+- **Verification:** Exact-head CI [46352866422](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352866422) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `1ee3b123e93348d5b46f5cc27995c4d07fa60faf`.
+- **Not done:** Owner browser/mobile/keyboard acceptance or seller write capability.
+- **Next approval:** `PUBLIC-PRODUCT-TEXT-INDEX-1` exact two model/test paths approved in manifest.

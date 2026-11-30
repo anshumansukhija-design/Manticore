@@ -1844,3 +1844,20 @@ Purpose: connect the existing read-only public catalogue and offer cards to the 
 | `src/components/public-product-offers.tsx` | Make each seller/shop heading in public offers link to the matching public shop profile | Link only by validated public shop slug; no seller private fields; no implication of selected offer or purchase |
 
 Boundaries: UI navigation only; no new route, data model, API, dependency or seller write capability. Acceptance: exact diff review, lint, type-check and production build; owner browser/keyboard acceptance remains pending.
+
+
+## PUBLIC-OFFER-SHOP-LINKS-1 — completion and verification (2026-11-30)
+- Implemented the exact approved two-file UI batch: `src/components/public-listing-grid.tsx` and `src/components/public-product-offers.tsx`.
+- Public listing card shop names and each persisted seller-offer shop heading now link to the corresponding existing `/shops/[slug]` profile using encoded public slugs and internal Next links. Wishlist controls and product links remain separate.
+- Exact-head CI [46352866422](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352866422) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `1ee3b123e93348d5b46f5cc27995c4d07fa60faf`.
+- Owner browser/mobile/keyboard acceptance remains pending; no new route, API, data model or seller write capability was added.
+
+## PUBLIC-PRODUCT-TEXT-INDEX-1 — prepare deterministic public product search (approved 2026-11-30)
+Purpose: add the database text index needed for a later bounded, deterministic search over approved public product names and descriptions. The next service/UI batch will consume this index; this batch only declares and tests the model index.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/catalogue.ts` | Declare one compound text index on Product name and description | Index is on Product only; existing product/listing/variant schema and indexes remain unchanged; no new field or dependency |
+| `src/lib/server/models/catalogue.test.ts` | Assert the Product text index is declared with the expected fields | Model test detects missing or unintended text-index keys; no database integration or production index deployment is claimed |
+
+Boundaries: schema/model declaration and unit test only. CI's isolated model tests may build the index in its ephemeral MongoDB service; production index deployment/migration remains separately gated. No search endpoint/UI behavior is added in this batch.

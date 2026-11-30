@@ -782,3 +782,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Public database catalogue category filtering is now supported through `/products?category=<slug>`, with active-tree validation, product-category join, eligibility recheck and category-preserving cursor continuation. Category-filtered DB errors/empty results remain DB-only and do not mix synthetic listings.
 - Next approved UI batch: `PUBLIC-OFFER-SHOP-LINKS-1` links public listing and seller-offer shop names to the persisted public shop profile route.
 - Local browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-OFFER-SHOP-LINKS-1 — verified (2026-11-30)
+- Code head `1ee3b123e93348d5b46f5cc27995c4d07fa60faf`; exact-head CI [46352866422](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352866422) passed full CI.
+- Public listing-card shop names and persisted seller-offer shop headings link to the existing public shop profile route using public slugs. No new route or seller write capability was added.
+- Next approved batch: `PUBLIC-PRODUCT-TEXT-INDEX-1` declares and tests a Product name/description text index as preparation for deterministic public catalogue search; production index deployment remains gated.
