@@ -907,7 +907,7 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Current main includes database-backed public product catalogue, public shop directory/profile, public brand directory/profile, brand/category/shop/price/condition filters, stable sorting/cursors, and DB-backed predictive search for categories/products/shops. Brand suggestion integration and homepage public listing discovery are CI-verified.
 - Public brand directory/profile pages use approved persisted Brand identity and eligible listings in DB mode. Homepage brand discovery uses active public categories and clearly distinguishes approved brand identities from synthetic featured products/shops/prices.
 - Public listing cards and product detail include browser-local wishlist hearts; public and synthetic snapshots are source-tagged in the validated local store. Wishlist is not account-synced and does not reserve stock, refresh price/availability or enable checkout.
-- Latest fully verified code head: `b60368aba146000e501f60215d130156041e2220`; full CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Latest fully verified code head: `91b14f61cc32bd7c80606d311681c294de46a00d`; full CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - User-run local verification on the prior head: 100 model tests passed, 2 MongoDB integration tests passed with isolated `manticore_test` URI, typecheck and production build passed; lint had two non-blocking unused-variable/import warnings.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No seller write/auth, moderation, inventory, cart, checkout, payment, production seed/import or market activation is implemented by these discovery batches.
 
@@ -970,3 +970,8 @@ Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/
 - Auth.js framework decision is now recorded. No auth package, lockfile, route, user model, sign-in method, secrets or private account workflow has been implemented yet.
 - Next implementation must install the official Next.js package with npm and commit the generated lockfile (never manually synthesize it), then proceed in small reviewed batches. Login method, verification/recovery and provider secrets must be configured safely before any real account flow is enabled.
 - Latest public shop directory search UI head `91b14f61cc32bd7c80606d311681c294de46a00d` is awaiting its exact-head CI run [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976); do not mark it verified until complete.
+
+
+## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — verified status (2026-11-30)
+
+Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976) passed on `91b14f61cc32bd7c80606d311681c294de46a00d`. Persisted shop search now matches public shop/seller names and descriptions, preserves query cursors, and does not fall back to synthetic shops in database mode. Owner browser acceptance remains pending.
