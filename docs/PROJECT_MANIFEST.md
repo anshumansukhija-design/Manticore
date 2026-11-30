@@ -2804,3 +2804,18 @@ Purpose: define a narrow, testable admin command for the owner-controlled sign-i
 - Self-review caught an initial test expecting malformed readiness to reject while the command only checked readiness when enabling. Corrected the command to validate the entire readiness catalogue for exact keys, all four unique method IDs and internally consistent fail-closed readiness before building any update; added duplicate/inconsistent readiness tests.
 - Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`: Compose, install, lint, model/command tests, MongoDB integration, type-check and production build.
 - No persistence service, Auth.js identity resolver, audit coupling, route or UI. Current readiness still reports every method not enableable; no sign-in method is active.
+
+
+## AUTH-IDENTITY-MODEL-1 — approved implementation batch (2026-11-30)
+Purpose: store the minimum stable OAuth provider identity mapping to canonical UserAccount before provider callbacks or sign-in are wired.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/auth-identity.ts` | Strict server-only AuthIdentity model for Google/Apple provider subject → UserAccount | Store only provider, opaque provider account subject and canonical user ObjectId; timestamps; strict unknown-field rejection; unique provider+subject and unique user+provider indexes; no email, access/refresh/id tokens, scopes, roles or credentials |
+| `src/lib/server/models/auth-identity.test.ts` | Model validation and index tests | Accept stable case-sensitive provider subjects and valid user IDs; reject unsupported provider, missing/blank subject, invalid/missing user ID and token/email/privilege extras; assert both uniqueness indexes |
+| `package.json` | Register AuthIdentity tests in `test:models` | No dependency or lockfile change |
+
+### Boundaries
+- Mapping must be created only after a provider callback has cryptographically validated the provider subject and the approved account-linking policy; never link or merge accounts solely by an email string, even if it appears in a callback.
+- This batch adds no provider, callback, session resolver, account creation, link/unlink endpoint, migration/index rollout, login UI, admin route or production activation.
+- Acceptance: inspect exact diff; model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
