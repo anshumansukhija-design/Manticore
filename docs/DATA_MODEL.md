@@ -275,3 +275,13 @@ Product may store an attribute snapshot in `src/lib/server/models/catalogue.ts`:
 - Queries active Listing candidates in ascending priceMinor then ID order, bounded to at most 100 candidates; loads public detail in batches of 12 and reuses the cross-model eligibility validator.
 - Returns sanitized public offers and `hasMoreCandidates` when the bounded scan may not include all candidates. Offer DTO does not expose seller SKU, sellerId, inventory or payment fields.
 - No public route, product page, checkout, search/pagination across the marketplace, seller write service or production activation is implemented.
+
+
+## PUBLIC-LISTING-PAGE-1 — implemented paginated listing slice (2026-11-30)
+
+`src/lib/server/services/public-catalogue.ts` exports `listPublicListings({ limit, after, shopId })`:
+- Uses active Listing records sorted by stable ObjectId; optional shop scope.
+- Rejects malformed cursor/shop IDs with an empty page.
+- Scans at most 100 candidates and loads details in batches of 12, reusing `getPublicListingById` and cross-model eligibility.
+- Returns eligible items, nextCursor and hasMoreCandidates; cursor advances over filtered candidates when needed.
+- No route, browse UI, total count, marketplace search, filters, auth/RBAC, seller write service or production activation is implemented.

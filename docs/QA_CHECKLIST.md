@@ -585,3 +585,13 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Candidate scan is bounded to 100 and detail loading concurrency to 12; possible incomplete scan is reported.
 - [x] Exact-head CI [46327363243](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327363243) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] No route/UI, marketplace pagination, seller write/auth, checkout, migration/index deployment, seed or local browser acceptance was performed.
+
+
+## PUBLIC-LISTING-PAGE-1 QA evidence — 2026-11-30
+- [x] Active candidates sorted by ObjectId and optional shop scope applied.
+- [x] Invalid cursor/shop ID returns empty page.
+- [x] Ineligible draft/variant mismatch records are skipped by the eligibility validator.
+- [x] Two eligible listings traverse successive pages without duplicate IDs; terminal page has no cursor.
+- [x] Candidate scan bounded to 100; detail concurrency bounded to 12; nextCursor/hasMoreCandidates reflect continuation.
+- [x] Exact-head CI [46327862583](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327862583) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] No route/UI, total count, search facets, auth/RBAC, migration/index deployment, seed or local browser acceptance was performed.

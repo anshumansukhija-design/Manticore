@@ -310,3 +310,13 @@ Eligible product-offer aggregation is implemented and exact-head CI passed. Next
 3. Resolve auth/session before seller write service, inventory changes, cart or checkout.
 4. Add route/UI integration only after public query pagination, API boundaries, index/migration plan and responsive/accessibility acceptance.
 5. No production seed/import, public market activation or DB index deployment is included.
+
+
+## PUBLIC-LISTING-PAGE-1 dependency closure (2026-11-30)
+
+Bounded cursor listing service and integration coverage are implemented; exact-head CI passed. Next:
+1. Wire the public product/detail and shop pages to the verified query services with explicit demo fallback/disclosure until real database records exist.
+2. Perform owner browser acceptance for route behavior, responsive layout, keyboard/touch, screen-reader labels and empty/error states.
+3. Resolve auth/session before seller edit, listing creation, inventory, cart or checkout.
+4. Plan database index preflight/migrations and controlled import/moderation before any real assortment is activated.
+5. Do not claim a complete production assortment or public market from model/service foundations alone.

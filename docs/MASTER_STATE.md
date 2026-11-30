@@ -724,3 +724,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added product-slug offer aggregation: approved Product only, active Listing candidates, reused eligibility validator, deterministic price/ID ordering, bounded candidate scan and 12-at-a-time detail loading.
 - Integration confirms eligible offers sorted by minor-unit price and invalid/mismatched offers excluded. `hasMoreCandidates` warns when candidate scan may be incomplete.
 - Read-only service only; no product route/UI, checkout, seller write service, auth/RBAC, production data, migration/index deployment or local browser acceptance.
+
+
+## PUBLIC-LISTING-PAGE-1 — verified bounded cursor pagination (2026-11-30)
+- Exact code head `375f81f8eeced4a6e175d02dc7a42a3e204f7962`; exact-head CI [46327862583](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327862583) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Added stable ObjectId cursor listing query, optional shop scope, active candidate scan, reused eligibility validator, bounded scan and 12-concurrent detail batches.
+- Integration verifies two eligible shop listings across pages, ineligible records skipped, cursor progression, no duplicate IDs and invalid input fail-closed.
+- Service-only; no route/UI, search/facets, total count, seller authorization, production migration/index deployment or local browser acceptance.

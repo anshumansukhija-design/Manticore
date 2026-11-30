@@ -1624,3 +1624,11 @@ Purpose: add a read-only paginated listing query for storefront browse/shop page
 - Candidate scanning is bounded and may require another page when ineligible records consume scan capacity; this must be explicit through `hasMoreCandidates` and nextCursor.
 - No route/UI, search facets, total count, seller write service, auth/RBAC, migration/index deployment, seed or public market activation is approved. No local DB/browser acceptance is claimed.
 - Acceptance requires exact-path diff review, MongoDB integration, model tests, lint, type-check and production build in GitHub Actions.
+
+
+### PUBLIC-LISTING-PAGE-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths: `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts` (2-file code batch).
+- Added `listPublicListings` with ObjectId cursor, optional shop filter, active Listing candidates sorted by ID, bounded 100-candidate scan, eligibility filtering and 12-at-a-time public detail loads. Returns `items`, `nextCursor` and `hasMoreCandidates`; invalid cursor/shop ID fails closed.
+- Integration covers shop-scoped two-page traversal of two eligible listings, skipping draft/variant mismatch, no duplicate IDs, terminal cursor and invalid inputs.
+- Exact code commit `375f81f8eeced4a6e175d02dc7a42a3e204f7962` passed GitHub Actions [46327862583](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327862583): Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
+- No route/UI, total count, search facets, seller write service, auth/RBAC, migration/index deployment, seed or local browser/DB acceptance was performed.

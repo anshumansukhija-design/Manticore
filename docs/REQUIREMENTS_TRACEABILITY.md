@@ -637,3 +637,12 @@ Integration coverage includes a valid linked graph, draft Product, Shop/Seller m
 | PUBLIC-PRODUCT-OFFERS-01 | Return eligible active seller offers for an approved Product slug, deterministically sorted and bounded | `src/lib/server/services/public-catalogue.ts`, MongoDB integration; exact-head CI 46327363243 | implemented as read-only offer service; no route or marketplace pagination |
 
 Integration verifies two eligible offers sorted by price, plus exclusion of mismatched Shop/Seller and ProductVariant/Product graph. Bounded candidate scan may be incomplete and is surfaced through `hasMoreCandidates`.
+
+
+## PUBLIC-LISTING-PAGE-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PUBLIC-LISTING-PAGE-01 | Cursor-paginated active listing query with optional shop filter, eligibility enforcement and bounded scan | `src/lib/server/services/public-catalogue.ts`, MongoDB integration; exact-head CI 46327862583 | implemented as read-only query service; no route/UI |
+
+Integration verifies two eligible shop listings across successive pages, excludes draft/variant mismatch, preserves unique IDs and fails closed on invalid cursor/shop ID. No total count or production migration is included.

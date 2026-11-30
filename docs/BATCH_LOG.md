@@ -1038,3 +1038,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Added bounded fan-out after review; integration tests use unique slugs/SKUs and loopback-only `manticore_test`. No seller SKU/private fields in DTO; no route, UI, API, seed or migration.
 - **Verification:** Code commit `c15ba92d327a02afdc7b57c6d732004c45a748d1`; exact-head GitHub Actions run [46327363243](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327363243) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Limitations:** No public route/UI, marketplace-wide pagination, auth/RBAC, checkout, production data or local browser acceptance.
+
+
+## PUBLIC-LISTING-PAGE-1 — bounded public listing cursor (2026-11-30)
+- **Approval:** Exact two paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; approval CI [46327639761](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327639761) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** ObjectId cursor, optional shop filter, active listing scan, eligibility reuse, 100-candidate scan cap, 12-detail concurrency and nextCursor/hasMoreCandidates.
+- **Self-review:** Confirmed cursor advances through filtered candidates, returned items are not duplicated, invalid IDs fail closed and integration fixtures are isolated/cleaned. No UI/API route or database migration.
+- **Verification:** Code commit `375f81f8eeced4a6e175d02dc7a42a3e204f7962`; exact-head GitHub Actions run [46327862583](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327862583) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Limitations:** No local browser acceptance, public route, total count, marketplace search, seller auth/write service, production records or market activation.
