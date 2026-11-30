@@ -806,3 +806,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code head `d5dc9d1e3b129d8c44a89be55bee55324c8f1b1d`; exact-head CI [46354849286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46354849286) passed full CI.
 - Header predictive suggestions use persisted public categories, eligible/deduplicated products and public shops in database mode; synthetic suggestions remain demo-only. DB brand suggestions are omitted until brand filtering is persisted.
 - Next approved batch: `PUBLIC-CATALOGUE-PRICE-FILTER-1` connects inclusive minimum/maximum price range to active persisted listing prices, preserving query/category/cursor.
+
+
+## PUBLIC-CATALOGUE-BRAND-FILTER-1 — verified (2026-11-30)
+- Final code head `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head CI [46355900490](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355900490) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Database `/products?brand=<slug>` filters only through approved persisted Brand identity and eligible active listings. Brand selector is bounded to 100 approved options; selected brand is preserved across category, query, price and cursor navigation.
+- No synthetic/database mixing for filtered brand requests; unknown/unapproved brand fails closed. No brand editing/moderation, seller write/auth, inventory, cart, checkout or production index deployment.
+- Previous price filter final head `3b829b0d198d25e6c3e3f6d1b8b64695c9dee706`; exact-head CI [46355385963](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355385963) passed.
+- Next approved batch: `PUBLIC-CATALOGUE-SORT-1` adds newest and price ascending/descending with stable compound cursors; exact paths and boundaries are in the manifest.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
