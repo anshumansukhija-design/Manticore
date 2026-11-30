@@ -105,7 +105,7 @@ export function PublicProductOffers({
             <li key={offer.listing.id} className="min-w-0 rounded-xl border border-gray-200 bg-white p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-medium">{offer.shop.name}</h3>
+                  <h3 className="font-medium"><Link className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={"/shops/" + encodeURIComponent(offer.shop.slug)}>{offer.shop.name}</Link></h3>
                   <p className="mt-1 text-sm text-gray-600">Seller: {offer.seller.displayName}</p>
                 </div>
                 <p className="text-xl font-semibold tabular-nums">

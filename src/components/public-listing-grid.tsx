@@ -75,7 +75,7 @@ export function PublicListingGrid({
               </div>
               <div className="product-info">
                 <Link className="product-title" href={href}>{item.product.name}</Link>
-                <p className="product-shop">{item.shop.name}</p>
+                <p className="product-shop"><Link className="underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={"/shops/" + encodeURIComponent(item.shop.slug)}>{item.shop.name}</Link></p>
                 <p className="mt-1 text-xs text-gray-500">{item.category.name}</p>
                 {item.brand && <p className="mt-1 text-xs text-gray-500">Brand: {item.brand.name}</p>}
                 {item.variant && <p className="mt-1 text-xs text-gray-500">Variant: {item.variant.label}</p>}
