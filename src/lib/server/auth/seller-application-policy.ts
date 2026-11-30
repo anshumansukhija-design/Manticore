@@ -31,6 +31,8 @@ export function canTransitionSellerApplication(input: {
   grants?: readonly TrustedAccessGrant[] | null;
   decisionNote?: string | null;
   sellerProfileId?: string | null;
+  /** Owner ID loaded from the referenced SellerProfile in trusted storage. */
+  sellerProfileOwnerUserId?: string | null;
 }): boolean {
   if (!isActiveAccount(input.accountStatus)) return false;
 
@@ -68,7 +70,13 @@ export function canTransitionSellerApplication(input: {
   }
 
   if (input.nextStatus === "approved") {
-    return Boolean(input.sellerProfileId?.trim()) && !input.decisionNote?.trim();
+    return Boolean(input.sellerProfileId?.trim()) &&
+      canAccessOwnedResource({
+        accountStatus: input.accountStatus,
+        userId: input.applicantUserId,
+        ownerId: input.sellerProfileOwnerUserId,
+      }) &&
+      !input.decisionNote?.trim();
   }
 
   return false;

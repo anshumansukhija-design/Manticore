@@ -90,7 +90,12 @@ test("review decision requires a reason or linked seller profile", () => {
   })), false);
   assert.equal(canTransitionSellerApplication(input({
     ...admin, currentStatus: "underReview", nextStatus: "approved", sellerProfileId: PROFILE,
+    sellerProfileOwnerUserId: USER,
   })), true);
+  assert.equal(canTransitionSellerApplication(input({
+    ...admin, currentStatus: "underReview", nextStatus: "approved", sellerProfileId: PROFILE,
+    sellerProfileOwnerUserId: OTHER,
+  })), false);
   assert.equal(canTransitionSellerApplication(input({
     ...admin, currentStatus: "underReview", nextStatus: "approved", sellerProfileId: PROFILE,
     decisionNote: "No note allowed on approval",
