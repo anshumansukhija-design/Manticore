@@ -853,3 +853,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Persisted catalogue condition filtering supports `new`, `refurbished`, and `used` across direct and aggregate listing queries and combines with existing filters/sorting/cursors. Demo mode explicitly refuses unsupported `used` condition instead of showing unrelated demo listings.
 - No seller write/auth, inventory, checkout, production index deployment or market activation. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
 - Next approved batch: `PUBLIC-BRAND-DIRECTORY-READ-1` adds bounded cursor pagination over approved public Brand identities in the existing catalogue service and integration test; exact paths and boundaries are recorded in the manifest. It will not claim brand verification or product counts.
+
+
+## PUBLIC-BRAND-DIRECTORY-READ-1 — verified (2026-11-30)
+- Code head `308299fcb54f6543c490fc8f0664ba5a12ae26c3`; exact-head CI [46360706765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46360706765) passed full CI including MongoDB integration and production build.
+- Added `listPublicBrands` for approved Brand records with sanitized name/slug/description DTO and bounded ObjectId cursor pagination (24 per page). Draft and suspended records are excluded; IDs/status are not exposed in returned items.
+- The existing `/brands` and `/brands/[slug]` routes remain synthetic at this point; directory query does not claim products, counts or brand authenticity.
+- Next approved batch: `PUBLIC-BRAND-DIRECTORY-FILTERS-1` extends the query with safe name search and active category subtree filters; exact service/test paths are recorded in the manifest.
