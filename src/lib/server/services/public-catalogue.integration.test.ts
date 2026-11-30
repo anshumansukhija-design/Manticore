@@ -14,6 +14,7 @@ import {
   getPublicOffersByProductSlug,
   listPublicListings,
   listPublicBrandOptions,
+  listPublicShopOptions,
 } from "./public-catalogue";
 
 function assertSafeTestDatabase(uri: string): void {
@@ -638,11 +639,54 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.equal("sellerId" in (publicShop?.shop ?? {}), false);
     assert.equal(await getPublicShopBySlug("missing-" + suffix), null);
 
+    const publicShopOptions = await listPublicShopOptions({ limit: 100 });
+    const publicShopOption = publicShopOptions.find((option) => option.slug === shop.slug);
+    assert.ok(publicShopOption);
+    assert.equal(publicShopOption.name, shop.name);
+    assert.equal(publicShopOption.sellerDisplayName, seller.displayName);
+    assert.equal("id" in publicShopOption, false);
+
+    const shopSlugPage = await listPublicListings({ shopSlug: shop.slug });
+    assert.equal(shopSlugPage.items.length, 2);
+    assert.ok(shopSlugPage.items.every((item) => item.shop.slug === shop.slug));
+    const shopSlugBrandPage = await listPublicListings({
+      shopSlug: shop.slug,
+      brandSlug: brand.slug,
+    });
+    assert.equal(shopSlugBrandPage.items.length, 2);
+    const shopSlugQueryPricePage = await listPublicListings({
+      shopSlug: shop.slug,
+      query: "public detail",
+      minPrice: "450",
+      maxPrice: "499",
+    });
+    assert.deepEqual(
+      new Set(shopSlugQueryPricePage.items.map((item) => item.listing.id)),
+      new Set([listing._id.toString(), thirdOffer._id.toString()]),
+    );
+    const shopSlugPageOne = await listPublicListings({ limit: 1, shopSlug: shop.slug });
+    assert.ok(shopSlugPageOne.nextCursor);
+    const shopSlugPageTwo = await listPublicListings({
+      limit: 1,
+      shopSlug: shop.slug,
+      after: shopSlugPageOne.nextCursor,
+    });
+    assert.equal(shopSlugPageTwo.items.length, 1);
+    assert.notEqual(shopSlugPageOne.items[0]?.listing.id, shopSlugPageTwo.items[0]?.listing.id);
+    assert.deepEqual(
+      new Set([shopSlugPageOne.items[0]?.listing.id, shopSlugPageTwo.items[0]?.listing.id]),
+      new Set([listing._id.toString(), thirdOffer._id.toString()]),
+    );
+    assert.deepEqual((await listPublicListings({ shopSlug: testSlug("missing-shop") })).items, []);
+    assert.deepEqual((await listPublicListings({ shopSlug: "bad shop slug" })).items, []);
+
     const invalidShopPage = await listPublicListings({ shopId: "invalid-shop-id" });
     assert.deepEqual(invalidShopPage.items, []);
 
     await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "suspended" } });
     assert.equal(await getPublicShopBySlug(shop.slug), null);
+    assert.deepEqual((await listPublicListings({ shopSlug: shop.slug })).items, []);
+    assert.ok(!(await listPublicShopOptions({ limit: 100 })).some((option) => option.slug === shop.slug));
     await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "approved" } });
 
     const firstShopPage = await listPublicShops({ limit: 1 });
