@@ -875,3 +875,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - `listPublicBrands` supports bounded case-insensitive literal-safe name search (80 characters maximum) and active category subtree filtering. Inactive/unknown categories and malformed/overlong inputs fail closed; filters preserve approved-only status and ObjectId cursor pagination.
 - Next approved batch: `PUBLIC-BRAND-PROFILE-READ-1` adds a read-only approved-brand slug resolver and integration coverage; exact paths and privacy projection are recorded in the manifest.
 - Brand directory/profile UI remains synthetic until its separate approved route batches; no brand authenticity, product-count or live-availability claim is made.
+
+
+## PUBLIC-BRAND-PROFILE-READ-1 — verified (2026-11-30)
+- Code head `0960008700c55d11d7d112b669f2b1d021028923`; exact-head CI [46361932078](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361932078) passed full CI including MongoDB integration and production build.
+- Added approved-brand slug resolver with normalized/validated slug and sanitized name/slug/description DTO. Draft, suspended, unknown and malformed brand slugs resolve to null.
+- Next approved batch: `PUBLIC-BRAND-PROFILE-UI-1` connects `/brands/[slug]` to the verified resolver and eligible public listing query; exact page path and no-demo-mixing boundaries are in the manifest.
