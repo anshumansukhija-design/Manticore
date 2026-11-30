@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { PublicListingGrid } from "@/components/public-listing-grid";
+import type { PublicListingPage } from "@/lib/server/services/public-catalogue";
 import {
   demoBrands,
   demoCategories,
@@ -71,41 +72,42 @@ export default async function ProductsPage({
       );
     }
 
+    let databasePage: PublicListingPage | null = null;
     try {
       const { listPublicListings } = await import("@/lib/server/services/public-catalogue");
-      const databasePage = await listPublicListings({ limit: 24, after: cursor || null });
-
-      if (databasePage.items.length > 0 || cursor) {
-        return (
-          <main className="section container">
-            <nav aria-label="Breadcrumb" className="section-description">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span> Catalogue
-            </nav>
-            <header className="section-heading mt-5">
-              <div>
-                <span className="section-kicker">PUBLIC MARKETPLACE CATALOGUE</span>
-                <h1 className="mt-2 font-serif text-4xl font-normal tracking-tight sm:text-5xl">Explore public listings</h1>
-                <p className="section-description max-w-3xl">
-                  Public listings loaded from the Manticore database. Only listings that pass the public eligibility checks are shown.
-                </p>
-              </div>
-            </header>
-            <aside className="mb-8 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
-              Database catalogue mode: synthetic products are not mixed into these results. Search, price filters, sorting, stock indicators and total listing counts are not yet available for database listings.
-            </aside>
-            <PublicListingGrid
-              items={databasePage.items}
-              nextCursor={databasePage.nextCursor}
-              hasMoreCandidates={databasePage.hasMoreCandidates}
-            />
-          </main>
-        );
-      }
-
-      databaseCatalogueEmpty = databasePage.items.length === 0;
+      databasePage = await listPublicListings({ limit: 24, after: cursor || null });
     } catch {
       databaseCatalogueUnavailable = true;
     }
+
+    if (databasePage && (databasePage.items.length > 0 || cursor)) {
+      return (
+        <main className="section container">
+          <nav aria-label="Breadcrumb" className="section-description">
+            <Link href="/">Home</Link> <span aria-hidden="true">/</span> Catalogue
+          </nav>
+          <header className="section-heading mt-5">
+            <div>
+              <span className="section-kicker">PUBLIC MARKETPLACE CATALOGUE</span>
+              <h1 className="mt-2 font-serif text-4xl font-normal tracking-tight sm:text-5xl">Explore public listings</h1>
+              <p className="section-description max-w-3xl">
+                Public listings loaded from the Manticore database. Only listings that pass the public eligibility checks are shown.
+              </p>
+            </div>
+          </header>
+          <aside className="mb-8 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
+            Database catalogue mode: synthetic products are not mixed into these results. Search, price filters, sorting, stock indicators and total listing counts are not yet available for database listings.
+          </aside>
+          <PublicListingGrid
+            items={databasePage.items}
+            nextCursor={databasePage.nextCursor}
+            hasMoreCandidates={databasePage.hasMoreCandidates}
+          />
+        </main>
+      );
+    }
+
+    if (databasePage) databaseCatalogueEmpty = databasePage.items.length === 0;
   }
   const rawCategory = valueOf(params, "category");
   const rawShop = valueOf(params, "shop");
