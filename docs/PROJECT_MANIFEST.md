@@ -2914,3 +2914,18 @@ Purpose: align the secret-safe readiness diagnostic with the now-tested Google/A
 - Complete dummy OAuth env makes Google/Apple `canEnable` true (eligible for admin enablement), while missing env keeps it false. Phone/email OTP remain integration-unavailable and not enableable.
 - Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`: Compose, install, lint, model/auth tests, MongoDB integration, type-check and production build.
 - No auth method is enabled in the singleton settings by default; no admin settings persistence/UI, credentials or production login are configured.
+
+
+## MONGODB-REPLICA-SET-DEV-1 — approved implementation batch (2026-11-30)
+Purpose: enable local/CI MongoDB transactions so future high-impact admin settings and audit writes can be atomic and integration-tested.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `compose.yaml` | Run local MongoDB 8.0 as single-node replica set `rs0` with authenticated healthcheck initialization | Bound to loopback; keep existing persistent volume; healthcheck waits for PRIMARY; no production host or credential added |
+| `.env.example` | Add `replicaSet=rs0` to local MONGODB_URI and explain transaction requirement | Only existing local placeholder credentials; no secret values |
+| `.github/workflows/ci.yml` | Start CI MongoDB service with `--replSet rs0`, initialize replica set in healthcheck and use replica-set test URI | CI healthcheck verifies PRIMARY; integration tests still connect only to loopback `manticore_test`; no external DB |
+
+### Boundaries
+- Single-node replica set is development/CI transaction support, not production HA or backup configuration.
+- Existing local MongoDB data may require container restart; do not delete volumes or data. If replica set cannot initialize against existing data, stop and report a safe recovery path; never automatically reset the volume.
+- Acceptance: Compose config validation; exact-head CI Compose/service startup, model/integration tests, lint, type-check and build. Transaction behavior must be tested in a later approved service batch.
