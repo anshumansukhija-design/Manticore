@@ -2411,3 +2411,9 @@ Purpose: show approved public brands associated with the selected active categor
 ### Boundaries
 - Read-only category discovery only; reuse verified public brand directory query and brand profile route. No brand CRUD/moderation, product counts, seller write/auth, schema/dependency, inventory or checkout.
 - Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — implementation record; CI pending (2026-11-30)
+- Database category pages now request up to eight approved brands associated with the selected active category/subtree and link them to existing brand profiles. The brand query runs alongside public listings with independent failure handling; a brand lookup failure does not hide eligible category listings.
+- Empty/error states do not show synthetic brands; no product totals or authenticity claims are made. No DB mode retains the existing synthetic category page.
+- Final code head: `b60368aba146000e501f60215d130156041e2220`. Exact-head CI is running; do not mark verified until it passes. Owner browser/accessibility acceptance remains pending.
