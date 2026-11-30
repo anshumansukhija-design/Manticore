@@ -7,6 +7,7 @@ import { Category } from "../models/category";
 import { CategoryAttributeSet } from "../models/category-attributes";
 import { Listing, Product, ProductVariant } from "../models/catalogue";
 import { SellerProfile, Shop } from "../models/seller-shop";
+import { publicSearchSuggestionService } from "./public-search-suggestions";
 import {
   getPublicListingById,
   getPublicBrandBySlug,
@@ -708,6 +709,16 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.equal(await getPublicBrandBySlug(draftBrand.slug), null);
     assert.equal(await getPublicBrandBySlug(testSlug("missing-public-brand")), null);
     assert.equal(await getPublicBrandBySlug("bad brand slug"), null);
+
+    const brandSuggestions = await publicSearchSuggestionService.suggest("public test brand");
+    const approvedBrandSuggestion = brandSuggestions.find((suggestion) => suggestion.href === "/products?brand=" + brand.slug);
+    assert.ok(approvedBrandSuggestion);
+    assert.equal(approvedBrandSuggestion.type, "brand");
+    assert.equal(approvedBrandSuggestion.label, brand.name);
+    assert.equal(approvedBrandSuggestion.isSynthetic, false);
+    assert.equal(approvedBrandSuggestion.detail, "Public brand");
+    assert.ok(!brandSuggestions.some((suggestion) => suggestion.href.includes(suspendedBrand.slug)));
+    assert.ok(!brandSuggestions.some((suggestion) => suggestion.href.includes(draftBrand.slug));
 
     const publicBrandOptions = await listPublicBrandOptions({ limit: 100 });
     assert.ok(publicBrandOptions.some((option) => option.slug === brand.slug && option.name === brand.name));
