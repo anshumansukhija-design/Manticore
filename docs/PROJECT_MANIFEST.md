@@ -2335,3 +2335,10 @@ Purpose: correct one JSX parser failure in the approved category catalogue page 
 - Rewrote the category breadcrumb callback as a multiline explicit-return JSX expression, removed the unused brand directory `firstPageHref`, and removed the redundant static search-suggestion import from the integration test.
 - A further TypeScript narrowing correction in the approved category UI path removed unreachable database-source comparisons from the synthetic-only branch while preserving the earlier DB return path and synthetic behavior.
 - Exact final code correction: `9a0a9a2c7112709201b34aa690b81f06ebf08f50`; full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`: lint, model tests, MongoDB integration, type-check and production build. Lint has no ESLint warnings. Owner browser acceptance remains pending for category UI.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — completion and verification (2026-11-30)
+- Database category browser renders eligible persisted listings for the selected active category and active descendants, with bounded query, newest/price sorting and cursor continuation. The selected category/query/sort are preserved in navigation; invalid/inactive category and DB errors fail closed without synthetic listing mix.
+- Synthetic category navigation/product-type fixtures remain in the no-local-category-database branch. A type-narrowing correction removed impossible database-source checks from that synthetic branch; the approved DB branch remains unchanged.
+- Final exact-head CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed lint, model tests, MongoDB integration, type-check and production build on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. ESLint reported no warnings.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no category moderation, product creation, seller write/auth, inventory or checkout was added.
