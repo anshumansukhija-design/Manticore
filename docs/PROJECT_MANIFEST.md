@@ -2848,3 +2848,19 @@ Purpose: define a pure, fail-closed decision for verified Google/Apple sign-in u
 - Existing email account matches are denied for a separate authenticated linking flow; no auto-linking by email. Missing identity/email-conflict lookup and malformed provider subject fail closed.
 - Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`: Compose, install, lint, model/policy tests, MongoDB integration, type-check and production build.
 - Policy only. No callback, user/identity persistence, session resolver, provider configuration or login is live.
+
+
+## AUTH-OAUTH-ACCOUNT-SERVICE-1 — approved implementation batch (2026-11-30)
+Purpose: safely resolve an Auth.js-validated Google/Apple callback to a canonical UserAccount, including idempotent first-account creation and duplicate-key races.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/oauth-account.ts` | Server-only OAuth account resolution and persistence service using AuthMethodSettings, AuthIdentity, UserAccount and the pure identity policy | Read enabled method and readiness from trusted server config/DB; resolve existing identity to active account; create new account only for verified email with no existing account; create identity mapping; never auto-link email; fail closed on disabled method/DB errors; recover duplicate provider-subject race; clean only a newly created unlinked account on identity-write failure |
+| `src/lib/server/services/oauth-account.test.ts` | Dependency-injected service tests with fake repository | Verify disabled/not-ready method, existing active/inactive identity, safe new account, email conflict, duplicate identity race and cleanup; no network or real DB |
+| `package.json` | Register OAuth account service tests in `test:models` | No dependency or lockfile change |
+
+### Boundaries
+- Input is a trusted provider callback payload after Auth.js validation; no request body, client-supplied provider subject/email verification or roles.
+- Service returns only canonical user ID or null. It does not create a session, wire providers/callbacks, expose a route/UI, create admin/seller grants, deploy indexes or activate sign-in.
+- DB unique indexes must be deployed before production OAuth use. Provider account creation/linking and session/RBAC still require full callback, audit, abuse, recovery and browser acceptance.
+- Acceptance: inspect exact diff; unit/model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
