@@ -3,6 +3,7 @@ import { after, test } from "node:test";
 import mongoose, { Types } from "mongoose";
 import { connectToDatabase } from "../db";
 import { AuditEvent } from "./audit-event";
+import { writeAuditEvent } from "../services/audit-event";
 
 function assertSafeTestDatabase(uri: string): void {
   let parsed: URL;
@@ -74,6 +75,70 @@ test("AuditEvent permits insert but rejects normal Mongoose mutation and deletio
     const persisted = await AuditEvent.findById(eventId).lean();
     assert.equal(persisted?.outcome, "success");
     assert.equal(persisted?.reason, reason);
+  } finally {
+    if (eventId) {
+      await AuditEvent.collection.deleteOne({ _id: eventId });
+    }
+    if (mongoose.connection.readyState !== 0) {
+      await mongoose.disconnect();
+    }
+  }
+});
+
+
+test("audit append service validates strict input and persists only allowed fields", async () => {
+  const uri = process.env.MONGODB_URI;
+  assert.ok(uri, "MONGODB_URI must be set for the integration test");
+  assertSafeTestDatabase(uri);
+
+  const suffix = new Types.ObjectId().toHexString();
+  let eventId: Types.ObjectId | undefined;
+
+  try {
+    const id = await writeAuditEvent({
+      actorType: "system",
+      actorUserId: null,
+      action: "test.audit-writer.created",
+      targetType: "audit_event",
+      targetId: suffix,
+      outcome: "success",
+      reason: "Integration test for audit append service",
+      requestId: "audit-writer-" + suffix,
+      changedFields: ["status"],
+    });
+    eventId = new Types.ObjectId(id);
+
+    const persisted = await AuditEvent.findById(eventId).lean();
+    assert.ok(persisted);
+    assert.equal(persisted.action, "test.audit-writer.created");
+    assert.equal(persisted.actorType, "system");
+    assert.equal(persisted.actorUserId, null);
+    assert.equal(persisted.targetId, suffix);
+    assert.equal(persisted.outcome, "success");
+    assert.deepEqual(persisted.changedFields, ["status"]);
+    assert.equal("accessToken" in persisted, false);
+
+    await assert.rejects(
+      writeAuditEvent({
+        actorType: "system",
+        actorUserId: null,
+        action: "test.audit-writer.invalid",
+        targetType: "audit_event",
+        outcome: "success",
+        accessToken: "must-not-be-stored",
+      }),
+      /accessToken|Unrecognized key/,
+    );
+    await assert.rejects(
+      writeAuditEvent({
+        actorType: "user",
+        actorUserId: null,
+        action: "test.audit-writer.invalid",
+        targetType: "audit_event",
+        outcome: "success",
+      }),
+      /actorUserId/,
+    );
   } finally {
     if (eventId) {
       await AuditEvent.collection.deleteOne({ _id: eventId });
