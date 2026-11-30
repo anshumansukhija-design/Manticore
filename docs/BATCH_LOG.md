@@ -1233,3 +1233,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head: 20ab79f6b3d16c05a09d9227394a542c67ac1b0e; latest test commit 2c102c5a44ed360c9b949bb4208e04e4f5952b8c.
 - Verification: CI/status checks are not exposed by the current connected workflow-run/status view for this push commit; lint/model/integration/typecheck/build are therefore pending evidence, not passed. Owner browser/mobile/accessibility acceptance remains pending.
 - Next: verify exact head; then approve/implement separate brand directory route/UI. No brand creation/moderation, authenticity verification, product counts, seller write/auth, inventory, checkout or market activation.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — final verification (2026-11-30)
+- **Approval:** Exact service and MongoDB integration-test paths approved in `docs/PROJECT_MANIFEST.md`.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** Added bounded case-insensitive literal-safe brand name search and active public category subtree filtering. Approved-only records, sanitized DTOs and ObjectId cursor continuation are preserved.
+- **Self-review corrections:** Initial scripted insertion was malformed and caught before completion; the service function was rewritten, regex escaping changed to explicit character handling, duplicate test identifiers were renamed, and child-brand assertions were targeted beyond the first page. An existing brand with literal special characters is asserted as a match.
+- **Verification:** Final exact-head CI [46361644353](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361644353) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `bc508e37cbfb4da276a35e2f232114c7e17cfab5`. Earlier intermediate commits failed; this final result supersedes them.
+- **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no brand CRUD/authenticity, product counts, seller write/auth, inventory, checkout or market activation.
+- **Next approved batch:** `PUBLIC-BRAND-PROFILE-READ-1` adds the approved-brand slug resolver in the existing service and integration test.
