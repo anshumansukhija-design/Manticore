@@ -1784,3 +1784,18 @@ Purpose: extend the browser-only wishlist record so it can accurately distinguis
 ### Boundaries
 - This batch only updates local wishlist metadata and labels. It does not add public listing heart buttons or change product-detail controls; those are a later exact-path batch after this CI passes.
 - No account sync, server persistence, checkout, stock refresh or real-time availability claim. Acceptance: lint, tests, type-check and build; no local browser acceptance claimed.
+
+
+## PUBLIC-WISHLIST-CONTROLS-1 — save persisted public catalogue products (approved 2026-11-30)
+Owner's continuing instruction to build Manticore authorizes this next small, dependency-ready UI batch. The source-metadata batch is already complete and passed CI.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/components/public-listing-grid.tsx` | Add the existing accessible browser wishlist heart to persisted public listing cards | Uses source=`public`; no new storage format or dependency; toggle is independent from product navigation; product slug/name and originating shop are snapshot-only; no price/stock/checkout assertion |
+| `src/components/public-product-offers.tsx` | Add a wishlist heart to persisted public product detail | Saves a public product snapshot; near product heading; when multiple offers exist, does not imply one seller is selected; no price/stock refresh or account sync |
+
+### Boundaries and verification
+- Reuse the validated `demo-wishlist` store and existing heart control; do not add server persistence or wishlist API.
+- Keep saved public products labeled as snapshots; product links return to the public product detail and its eligible offers.
+- Acceptance: exact diff review, lint, registered model tests, type-check and production build in exact-head CI. Owner browser/mobile/keyboard review remains pending until performed.
