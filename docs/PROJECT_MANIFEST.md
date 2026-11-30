@@ -2285,8 +2285,8 @@ Purpose: show eligible persisted public listings in the homepage product discove
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
 
 
-## HOME-PUBLIC-LISTINGS-1 — implementation record; CI pending (2026-11-30)
+## HOME-PUBLIC-LISTINGS-1 — implementation verified (2026-11-30)
 - Implemented the approved homepage path `src/app/page.tsx`: database mode requests 12 newest eligible public listings and renders the existing `PublicListingGrid`; the continuation link preserves newest sort and cursor.
 - Database errors show an unavailable state and do not display synthetic products. No database URI preserves the synthetic product-card section. Homepage notice distinguishes public listing data from synthetic shop highlights and does not imply stock/checkout.
 - Self-review caught an initial scripted edit that had updated copy/imports but left the demo grid in place; corrected the conditional render before final verification. Final code head: `3f3b5fe42072e40868b788c37719f2b29468d953`.
-- Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392) is running; do not mark verified until it passes. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+- Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
