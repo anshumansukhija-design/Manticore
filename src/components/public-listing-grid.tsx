@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoWishlistCardToggle } from "@/components/demo-wishlist";
 import type { PublicListingDetail } from "@/lib/server/services/public-catalogue";
 
 function formatPublicPrice(priceMinor: number, currency: string): string {
@@ -63,6 +64,14 @@ export function PublicListingGrid({
                   <span className="product-art-symbol" aria-hidden="true">◇</span>
                   <span className="product-image-label">Public listing</span>
                 </Link>
+                <DemoWishlistCardToggle product={{
+                  slug: item.product.slug,
+                  name: item.product.name,
+                  shop: item.shop.name,
+                  art: "ceramic",
+                  symbol: "◇",
+                  source: "public",
+                }} />
               </div>
               <div className="product-info">
                 <Link className="product-title" href={href}>{item.product.name}</Link>
