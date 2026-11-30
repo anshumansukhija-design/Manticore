@@ -19,11 +19,36 @@ services:
           --username "$$MONGO_INITDB_ROOT_USERNAME"
           --password "$$MONGO_INITDB_ROOT_PASSWORD"
           --authenticationDatabase admin
-          --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]}) && 1 }'
-      interval: 5s
-      timeout: 10s
-      retries: 30
+          --eval 'db.adminCommand({ ping: 1 }).ok'
+      interval: 10s
+      timeout: 5s
+      retries: 5
       start_period: 20s
+
+  mongo-init:
+    image: mongo:8.0
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: "no"
+    environment:
+      MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-manticore}
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-manticore_local_only_change_me}
+    entrypoint: ["/bin/sh", "-c"]
+    command: |
+      set -eu
+      mongosh --quiet --host mongodb --port 27017 \
+        --username "$$MONGO_ROOT_USERNAME" \
+        --password "$$MONGO_ROOT_PASSWORD" \
+        --authenticationDatabase admin \
+        --eval 'try { rs.status(); } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]}); }'
+      until mongosh --quiet --host mongodb --port 27017 \
+        --username "$$MONGO_ROOT_USERNAME" \
+        --password "$$MONGO_ROOT_PASSWORD" \
+        --authenticationDatabase admin \
+        --eval 'rs.status().members.some(member => member.stateStr === "PRIMARY")' | grep -q true; do
+        sleep 2
+      done
 
 volumes:
   manticore_mongodb_data:

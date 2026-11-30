@@ -36,6 +36,9 @@ jobs:
       - name: Start local MongoDB replica set
         run: docker compose --env-file .env.example up -d --wait mongodb
 
+      - name: Initialize MongoDB replica set
+        run: docker compose --env-file .env.example run --rm mongo-init
+
       - name: Lint
         run: npm run lint
 
