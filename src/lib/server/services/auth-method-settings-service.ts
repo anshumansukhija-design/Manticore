@@ -85,7 +85,7 @@ export async function updateAuthMethodSettings(
     return { ok: false, code: "unauthenticated" };
   }
   const actorId = sessionUserId.trim().toLowerCase();
-  const repository = dependencies.repository ?? createRepository();
+  const repository = dependencies.repository ?? createAuthMethodSettingsServiceRepository();
   const readiness = dependencies.getReadiness?.() ?? getAuthMethodReadiness();
 
   try {
@@ -140,7 +140,7 @@ async function resolveAuthSessionUserId(): Promise<unknown> {
   return (session?.user as { id?: unknown } | undefined)?.id;
 }
 
-function createRepository(): AuthMethodSettingsServiceRepository {
+export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsServiceRepository {
   return {
     async connect() {
       const { connectToDatabase } = await import("../db");
