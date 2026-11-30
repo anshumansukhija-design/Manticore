@@ -131,3 +131,9 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Exact-head CI [46358255116](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358255116) passed full CI on `f5f87ea5a3cde87fb8780ee4395c882c418b8e5b`.
 - DB catalogue filters currently include category subtree, deterministic text, price range, approved brand, approved shop and newest/price sorting.
 - Next approved improvement: persisted listing condition filter. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## Category subtree final verification — 2026-11-30
+- Parent category includes active descendant listings; inactive descendant is excluded. Test fixture corrections are complete.
+- Exact-head CI [46358810168](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358810168) passed full CI on `dfeb6de6b1067cb90e41640cb235fc1a01050fb0`.
+- Next approved DB catalogue filter: persisted Listing condition (new/refurbished/used).
