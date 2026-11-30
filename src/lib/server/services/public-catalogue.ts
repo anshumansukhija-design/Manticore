@@ -242,3 +242,71 @@ export async function getPublicOffersByProductSlug(
     hasMoreCandidates: hasMoreCandidates || eligibleOffers.length > limit,
   };
 }
+
+
+export interface PublicListingPage {
+  items: PublicListingDetail[];
+  nextCursor: string | null;
+  hasMoreCandidates: boolean;
+}
+
+export async function listPublicListings(options: {
+  limit?: number;
+  after?: string | null;
+  shopId?: string;
+} = {}): Promise<PublicListingPage> {
+  const requestedLimit = options.limit ?? 24;
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(24, Math.max(1, requestedLimit))
+    : 24;
+  const after = options.after ?? null;
+  const shopId = options.shopId ?? null;
+
+  if (after !== null && !Types.ObjectId.isValid(after)) {
+    return { items: [], nextCursor: null, hasMoreCandidates: false };
+  }
+  if (shopId !== null && !Types.ObjectId.isValid(shopId)) {
+    return { items: [], nextCursor: null, hasMoreCandidates: false };
+  }
+
+  await connectToDatabase();
+  const filter: Record<string, unknown> = { status: "active" };
+  if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
+  if (shopId !== null) filter.shopId = new Types.ObjectId(shopId);
+
+  const scanLimit = 100;
+  const candidates = await Listing.find(filter)
+    .sort({ _id: 1 })
+    .limit(scanLimit + 1)
+    .select("_id")
+    .lean();
+  const hasMoreCandidateRecords = candidates.length > scanLimit;
+  const candidateIds = candidates.slice(0, scanLimit);
+  const loadedListings: Array<PublicListingDetail | null> = [];
+  const loadBatchSize = 12;
+
+  for (let offset = 0; offset < candidateIds.length; offset += loadBatchSize) {
+    const batch = candidateIds.slice(offset, offset + loadBatchSize);
+    loadedListings.push(
+      ...(await Promise.all(
+        batch.map((candidate) => getPublicListingById(candidate._id.toString())),
+      )),
+    );
+  }
+
+  const eligibleListings = loadedListings.filter(
+    (listing): listing is PublicListingDetail => listing !== null,
+  );
+  const hasMoreCandidates =
+    hasMoreCandidateRecords || eligibleListings.length > limit;
+  const items = eligibleListings.slice(0, limit);
+  let nextCursor: string | null = null;
+
+  if (eligibleListings.length > limit) {
+    nextCursor = items.at(-1)?.listing.id ?? null;
+  } else if (hasMoreCandidateRecords) {
+    nextCursor = candidateIds.at(-1)?._id.toString() ?? null;
+  }
+
+  return { items, nextCursor, hasMoreCandidates };
+}

@@ -10,6 +10,7 @@ import { SellerProfile, Shop } from "../models/seller-shop";
 import {
   getPublicListingById,
   getPublicOffersByProductSlug,
+  listPublicListings,
 } from "./public-catalogue";
 
 function assertSafeTestDatabase(uri: string): void {
@@ -167,6 +168,16 @@ test("returns only eligible public listing details and fails closed for invalid 
       status: "active",
     });
     ids.listings.push(secondOffer._id);
+    const thirdOffer = await Listing.create({
+      productId: product._id,
+      sellerId: seller._id,
+      shopId: shop._id,
+      sellerSku: "THIRD-OFFER-" + suffix.toUpperCase(),
+      priceMinor: 45900,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(thirdOffer._id);
 
     const publicDetail = await getPublicListingById(listing._id.toString());
     assert.ok(publicDetail);
@@ -275,7 +286,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.equal(offers.product?.slug, product.slug);
     assert.deepEqual(
       offers.offers.map((offer) => offer.listing.priceMinor),
-      [39900, 49900],
+      [39900, 45900, 49900],
     );
     assert.equal(offers.hasMoreCandidates, false);
     assert.deepEqual(
@@ -286,6 +297,34 @@ test("returns only eligible public listing details and fails closed for invalid 
       (await getPublicOffersByProductSlug(draftProduct.slug)).offers,
       [],
     );
+
+    const firstPage = await listPublicListings({
+      limit: 1,
+      shopId: shop._id.toString(),
+    });
+    assert.equal(firstPage.items.length, 1);
+    assert.ok(firstPage.nextCursor);
+    assert.equal(firstPage.hasMoreCandidates, true);
+
+    const secondPage = await listPublicListings({
+      limit: 1,
+      shopId: shop._id.toString(),
+      after: firstPage.nextCursor,
+    });
+    assert.equal(secondPage.items.length, 1);
+    assert.equal(secondPage.nextCursor, null);
+    assert.equal(secondPage.hasMoreCandidates, false);
+    assert.notEqual(firstPage.items[0]?.listing.id, secondPage.items[0]?.listing.id);
+    assert.deepEqual(
+      new Set([firstPage.items[0]?.listing.id, secondPage.items[0]?.listing.id]),
+      new Set([listing._id.toString(), thirdOffer._id.toString()]),
+    );
+
+    const invalidCursorPage = await listPublicListings({ after: "not-an-object-id" });
+    assert.deepEqual(invalidCursorPage.items, []);
+    assert.equal(invalidCursorPage.nextCursor, null);
+    const invalidShopPage = await listPublicListings({ shopId: "invalid-shop-id" });
+    assert.deepEqual(invalidShopPage.items, []);
   } finally {
     await Promise.all([
       Listing.deleteMany({ _id: { $in: ids.listings } }),
