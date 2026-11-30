@@ -1100,3 +1100,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** no demo/DB mixing; invalid cursor fails closed; synthetic fallback disclosed; no private seller fields.
 - **Verification:** code head `424142c0b680384e48013abdfb95eeb8a6e02a8e`; exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed full CI.
 - **Next approval:** `WISHLIST-SOURCE-METADATA-1` exact two wishlist model/component paths approved in manifest.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-FILTER-1 — category-filter persisted public listings (2026-11-30)
+- **Approval:** Exact three code paths recorded in `docs/PROJECT_MANIFEST.md`; approval documentation CI [46351890302](https://github.com/anshumansukhija-design/Manticore/actions/runs/46351890302) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** Category slug is normalized/validated and resolved only within the bounded active public category tree. A MongoDB aggregation joins active listing records to approved products in the selected category; each candidate still passes the existing complete public eligibility service. Cursor links retain category scope and category-filtered failures/empty results never mix demo items.
+- **Self-review corrections:** Initial CI caught missing route block brace; fixed. Integration exposed that a test-only other-category listing changed the existing shop pagination fixture; isolated it to the second test shop. Final diff contains only the approved three paths.
+- **Verification:** Final code head `5d5dd5d274826ae554426b37db7eaef9358a9c11`; exact-head CI [46352459677](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352459677) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- **Not done:** Local browser acceptance, production index deployment, seller auth/write, inventory, cart, checkout or market activation.
+- **Next approval:** `PUBLIC-OFFER-SHOP-LINKS-1` exact two UI paths approved in manifest.

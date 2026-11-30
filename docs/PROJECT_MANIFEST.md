@@ -1826,3 +1826,21 @@ The owner’s instruction to continue building authorizes this bounded read-only
 - Read-only public catalogue only; no new model, schema, dependency, index deployment, seller write/auth, inventory, cart, checkout or market activation.
 - Validate active category ancestry using the bounded public category tree; query candidate listings through a product-category join, then re-run the existing listing eligibility service.
 - Exact-path review, lint, model tests, MongoDB integration, type-check and production build must pass on the final code head. Local browser acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-FILTER-1 — completion and verification (2026-11-30)
+- Implemented the exact approved three-file batch: `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, and `src/app/products/page.tsx`.
+- Database `/products?category=<slug>` now resolves only a category present in the bounded active public tree, joins listing records to approved products in that category, then re-checks the existing full public listing eligibility graph.
+- Cursor navigation retains the category. Unknown/inactive categories return an empty database result; category-filtered database errors do not fall back to synthetic listings. Unfiltered database and synthetic catalogue behavior remains separate.
+- Self-review/CI corrections: first lint caught a missing conditional block brace; fixed. Integration then exposed that the new other-category fixture unintentionally changed an existing shop-pagination test; moved the fixture to the second test shop. Final exact-head CI [46352459677](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352459677) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `5d5dd5d274826ae554426b37db7eaef9358a9c11`.
+- No local browser/responsive/keyboard acceptance, production index deployment, seller write/auth, inventory, cart, checkout or market activation was performed.
+
+## PUBLIC-OFFER-SHOP-LINKS-1 — link public offers to shop profiles (approved 2026-11-30)
+Purpose: connect the existing read-only public catalogue and offer cards to the already implemented persisted public shop profile route.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/components/public-listing-grid.tsx` | Make the public listing card's shop name link to its public shop profile | Uses the persisted public shop slug; internal Next Link; wishlist heart and product navigation remain independently usable |
+| `src/components/public-product-offers.tsx` | Make each seller/shop heading in public offers link to the matching public shop profile | Link only by validated public shop slug; no seller private fields; no implication of selected offer or purchase |
+
+Boundaries: UI navigation only; no new route, data model, API, dependency or seller write capability. Acceptance: exact diff review, lint, type-check and production build; owner browser/keyboard acceptance remains pending.

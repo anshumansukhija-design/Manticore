@@ -775,3 +775,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - `/shops` now displays persisted public shops when available, using approved-seller-filtered cursor results. Database mode hides synthetic address search and listing-count/category-focus data.
 - Empty/error fallback is separately disclosed; no DB/demo mixing or private seller fields.
 - Owner browser acceptance pending. Next: make browser wishlist records source-aware so persisted public listings can be saved without being mislabeled as synthetic demo items.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-FILTER-1 — verified (2026-11-30)
+- Code head `5d5dd5d274826ae554426b37db7eaef9358a9c11`; exact-head CI [46352459677](https://github.com/anshumansukhija-design/Manticore/actions/runs/46352459677) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Public database catalogue category filtering is now supported through `/products?category=<slug>`, with active-tree validation, product-category join, eligibility recheck and category-preserving cursor continuation. Category-filtered DB errors/empty results remain DB-only and do not mix synthetic listings.
+- Next approved UI batch: `PUBLIC-OFFER-SHOP-LINKS-1` links public listing and seller-offer shop names to the persisted public shop profile route.
+- Local browser/mobile/keyboard/screen-reader acceptance remains pending.
