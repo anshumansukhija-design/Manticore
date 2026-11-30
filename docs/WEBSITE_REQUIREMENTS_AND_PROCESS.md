@@ -3327,3 +3327,33 @@ This section records the owner's 30-feature dynamic storefront inventory. All 30
 - Personalization, analytics, advertising, weather and social integrations follow consent, purpose limitation, retention and vendor controls in Sections 48, 67 and 70.8. Provide a default non-personalized experience when consent/signals are absent.
 - Acceptance includes independent feature toggles; role-protected versioned config; correct scheduling/expiry; safe stale-source fallback; server-enforced audience/market boundaries; authoritative products/prices/stock; customer isolation; accessibility/privacy/security; deduplicated/auditable events; no deceptive urgency or fabricated social proof; and safe kill switches for in-flight obligations.
 - Feature inventory: 30/30 requirements recorded. Each remains not implemented unless separately evidenced in manifest, traceability, tests and current-state snapshot. Section 71 selects no vendors, approves no market/legal activation, adds no dependencies or application paths, and authorizes no code.
+
+## 72. Admin-governed authentication methods (owner decision — 2026-11-30)
+
+Manticore shall support a provider-adapter approach for multiple authentication methods. The platform owner has directed that Google sign-in, mobile/phone sign-in and other commonly used methods be supported as compatible options, while **only authorized administrators decide which methods are enabled and offered to customers**. A customer may select among the methods currently enabled by the administrator; a customer, seller or unprivileged staff member cannot enable a provider or change authentication policy.
+
+### 72.1 Authentication method catalogue
+
+Plan for provider-independent support of:
+- Google OAuth sign-in.
+- Phone/mobile number with SMS one-time code; add WhatsApp OTP only if a verified provider and consent/compliance requirements are approved.
+- Email magic link or email one-time code.
+- Email + password with verified email, secure password hashing, recovery and breach/abuse protections.
+- Passkeys/WebAuthn where compatible with the selected Auth.js adapter and supported browser/device set.
+- Additional OAuth/social providers (for example Apple, Microsoft and Facebook) through separately reviewed adapters when justified and technically supported.
+
+The list is a capability target, not a statement that every provider is installed, configured or operational. Do not add unsupported/unsafe methods merely to claim “all methods.”
+
+### 72.2 Admin-only method policy
+
+Admin authentication settings must be permissioned and server-enforced. An authorized admin can enable/disable a method, control its customer-facing availability and ordering, and see readiness/status. Changes require re-authentication or step-up for sensitive security settings, validation, audit actor/time/reason, safe preview and rollback. No client-side role or hidden UI is authorization.
+
+A method can be offered only when its provider credentials, callback/domain configuration, sender/OTP service, verification/recovery flow, rate limits, abuse protections, monitoring and required market/legal review are configured and tested. “Enabled” without readiness must fail closed and display a non-secret configuration status. Secret values must be stored in deployment secret management or a dedicated secure credential facility, never in ordinary admin settings, source control, browser storage, logs or chat.
+
+### 72.3 Identity and privilege invariants
+
+All methods resolve to one canonical UserAccount through verified provider subject/email/phone linking rules. Do not silently merge accounts based only on an unverified matching email or phone. Phone and email must be verified before being used for account recovery or sensitive notifications. Registration defaults to customer access. Seller access requires approved seller onboarding; administrator access requires controlled out-of-band grant/assignment. Authentication method selection never grants role, shop ownership or market permissions.
+
+### 72.4 Security and rollout gates
+
+Before any method is activated: define unique provider identity keys; CSRF/state/nonce and callback validation; session rotation/revocation; OTP/password attempt limits and progressive backoff; account enumeration resistance; recovery and factor-change alerts; audit and incident response; privacy/consent/retention; provider outage and fallback behavior; automated tests for linking, takeover and privilege escalation; and owner browser/mobile accessibility acceptance. Deploy initially disabled, test in non-production, then enable only through admin policy after all readiness gates pass. This section records product direction; exact code paths, providers, credentials and production activation require separate manifest approval and evidence.
