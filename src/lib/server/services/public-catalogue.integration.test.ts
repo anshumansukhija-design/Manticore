@@ -230,6 +230,32 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     ids.listings.push(otherCategoryListing._id);
 
+    const childCategory = await Category.create({
+      name: "Nested public child category",
+      slug: testSlug("nested-public-child-category"),
+      parentId: category._id,
+      isActive: true,
+    });
+    ids.categories.push(childCategory._id);
+    const childProduct = await Product.create({
+      name: "Nested child category product",
+      slug: testSlug("nested-child-category-product"),
+      description: "Nested category-only product",
+      categoryId: childCategory._id,
+      status: "approved",
+    });
+    ids.products.push(childProduct._id);
+    const childListing = await Listing.create({
+      productId: childProduct._id,
+      sellerId: offerSeller._id,
+      shopId: tieShop._id,
+      sellerSku: "CHILD-CATEGORY-" + suffix.toUpperCase(),
+      priceMinor: 52000,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(childListing._id);
+
     const publicDetail = await getPublicListingById(listing._id.toString());
     assert.ok(publicDetail);
     assert.equal(publicDetail.listing.priceMinor, 49900);
@@ -392,18 +418,34 @@ test("returns only eligible public listing details and fails closed for invalid 
       limit: 1, categorySlug: category.slug, after: categoryPageThree.nextCursor,
     });
     assert.equal(categoryPageFour.items.length, 1);
-    assert.equal(categoryPageFour.nextCursor, null);
-    assert.equal(categoryPageFour.items[0]?.product.slug, product.slug);
+    assert.ok(categoryPageFour.nextCursor);
+    const categoryPageFive = await listPublicListings({
+      limit: 1, categorySlug: category.slug, after: categoryPageFour.nextCursor,
+    });
+    assert.equal(categoryPageFive.items.length, 1);
+    assert.equal(categoryPageFive.nextCursor, null);
     const categoryPageIds = [
       categoryPageOne.items[0]?.listing.id,
       categoryPageTwo.items[0]?.listing.id,
       categoryPageThree.items[0]?.listing.id,
       categoryPageFour.items[0]?.listing.id,
+      categoryPageFive.items[0]?.listing.id,
     ];
-    assert.equal(new Set(categoryPageIds).size, 4);
+    assert.equal(new Set(categoryPageIds).size, 5);
     assert.deepEqual(new Set(categoryPageIds), new Set([
-      listing._id.toString(), secondOffer._id.toString(), samePriceOffer._id.toString(), thirdOffer._id.toString(),
+      listing._id.toString(), secondOffer._id.toString(), samePriceOffer._id.toString(),
+      thirdOffer._id.toString(), childListing._id.toString(),
     ]));
+    const childCategoryPage = await listPublicListings({ categorySlug: childCategory.slug });
+    assert.deepEqual(
+      childCategoryPage.items.map((item) => item.listing.id),
+      [childListing._id.toString()],
+    );
+    await Category.updateOne({ _id: childCategory._id }, { $set: { isActive: false } });
+    const parentWithoutInactiveChild = await listPublicListings({ categorySlug: category.slug });
+    assert.ok(!parentWithoutInactiveChild.items.some((item) => item.listing.id === childListing._id.toString()));
+    assert.deepEqual((await listPublicListings({ categorySlug: childCategory.slug })).items, []);
+    await Category.updateOne({ _id: childCategory._id }, { $set: { isActive: true } });
     assert.ok(!categoryPageIds.includes(otherCategoryListing._id.toString()));
     const unknownCategoryPage = await listPublicListings({
       categorySlug: testSlug("missing-public-category"),
