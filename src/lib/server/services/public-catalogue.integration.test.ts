@@ -731,7 +731,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       matchingBrandSearch.items.map((item) => item.slug),
       [directoryBrands[0]!.slug],
     );
-    assert.deepEqual((await listPublicBrands({ query: "[" })).items, []);
+    assert.deepEqual((await listPublicBrands({ query: "[" })).items.map((item) => item.slug), [specialNameBrand.slug]);
     assert.deepEqual((await listPublicBrands({ query: "x".repeat(81) })).items, []);
 
     const parentCategoryBrands = await listPublicBrands({ categorySlug: category.slug, query: "Brand assigned to child category" });
