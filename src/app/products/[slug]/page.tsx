@@ -7,6 +7,10 @@ import { notFound } from "next/navigation";
 import { getPublishedDemoListingBySlug } from "@/lib/sample-products";
 import { getRelatedDemoListings } from "@/lib/related-demo-listings";
 import { shopProfileService } from "@/lib/server/services/shop-profile-data";
+import { PublicProductOffers } from "@/components/public-product-offers";
+import { getPublicOffersByProductSlug } from "@/lib/server/services/public-catalogue";
+
+export const dynamic = "force-dynamic";
 
 export default async function DemoProductDetail({
   params,
@@ -14,9 +18,34 @@ export default async function DemoProductDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const listing = getPublishedDemoListingBySlug(slug);
+  let databaseOffers = null;
+  let databaseCatalogueUnavailable = false;
 
+  if (process.env.MONGODB_URI) {
+    try {
+      databaseOffers = await getPublicOffersByProductSlug(slug);
+    } catch {
+      databaseCatalogueUnavailable = true;
+    }
+  }
+
+  if (databaseOffers?.product && databaseOffers.offers.length > 0) {
+    return (
+      <PublicProductOffers
+        product={databaseOffers.product}
+        offers={databaseOffers.offers}
+        hasMoreCandidates={databaseOffers.hasMoreCandidates}
+      />
+    );
+  }
+
+  const listing = getPublishedDemoListingBySlug(slug);
   if (!listing) notFound();
+
+  const noEligibleDatabaseOffers =
+    databaseOffers?.product !== null &&
+    databaseOffers?.product !== undefined &&
+    databaseOffers.offers.length === 0;
   const shopProfile = shopProfileService.getPublicProfile(listing.shopSlug);
   const relatedListings = getRelatedDemoListings(listing);
 
@@ -34,6 +63,16 @@ export default async function DemoProductDetail({
         <Link href="/products">Catalogue</Link> <span aria-hidden="true">/</span> {listing.name}
       </nav>
 
+      {databaseCatalogueUnavailable && (
+        <aside className="my-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+          The database-backed catalogue could not be reached. This page is showing a separate synthetic demo listing, not a live offer.
+        </aside>
+      )}
+      {noEligibleDatabaseOffers && (
+        <aside className="my-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note">
+          No eligible database-backed offers were found for this product slug. The demo item below is synthetic and is not the database product or a real offer.
+        </aside>
+      )}
       <aside className="my-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note">
         <strong>Synthetic test listing.</strong> This generated product, shop, brand, price, SKU, attributes and stock count exist only to test the Manticore demo catalogue. This is not a real offer and cannot be purchased.
       </aside>
