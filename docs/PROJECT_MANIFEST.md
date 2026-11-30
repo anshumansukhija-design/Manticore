@@ -2907,3 +2907,10 @@ Purpose: align the secret-safe readiness diagnostic with the now-tested Google/A
 - This only means OAuth code path is integrated; it does not configure credentials, set DB auth-method enabled flags, create an admin, or expose login UI.
 - Email/phone OTP delivery and verification remain unimplemented and blocked.
 - Acceptance: exact diff review; readiness/auth tests, lint, model tests, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUTH-OAUTH-READINESS-1 — exact-head verification (2026-11-30)
+- Readiness now marks Google/Apple integration available because conditional Auth.js provider wiring and canonical identity mapping are implemented and CI-tested. It still requires AUTH_SECRET, AUTH_URL and provider ID/secret; values are never returned.
+- Complete dummy OAuth env makes Google/Apple `canEnable` true (eligible for admin enablement), while missing env keeps it false. Phone/email OTP remain integration-unavailable and not enableable.
+- Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`: Compose, install, lint, model/auth tests, MongoDB integration, type-check and production build.
+- No auth method is enabled in the singleton settings by default; no admin settings persistence/UI, credentials or production login are configured.

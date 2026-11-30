@@ -419,3 +419,8 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 ## Google/Apple Auth.js provider wiring — verified but gated (2026-11-30)
 - Conditional providers and canonical callback/JWT/session mapping are CI-verified [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941).
 - Current readiness remains deliberately false for OAuth, so callback service denies sign-in. Next: update readiness integration status after provider/account mapping tests, then build the admin-controlled settings persistence + audit service under trusted RBAC. Provider credentials and initial admin bootstrap remain environment/owner gates; no private route is live.
+
+
+## OAuth readiness gate — verified (2026-11-30)
+- Google/Apple provider wiring, canonical identity resolution and readiness diagnostic are CI-verified ([46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941), [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942)). OAuth can become eligible only with credentials; method setting remains disabled by default.
+- Next blocking dependency: secure initial admin bootstrap + audited, revision-checked method settings persistence; then admin UI can enable a configured provider. Phone/email require separate delivery provider selection and OTP verification/security implementation. No live login/private route yet.

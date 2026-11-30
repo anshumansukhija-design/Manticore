@@ -702,3 +702,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Callback resolves canonical account, denies unsupported/failed resolver, and carries canonical ID to JWT/session.
 - [x] Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
 - [ ] Readiness gate update, admin-enabled method setting, real credentials/callback domain, account recovery/rate limiting and browser sign-in remain pending.
+
+
+## OAuth readiness gate — 2026-11-30
+- [x] Google/Apple provider integration and canonical account mapping are wired; readiness checks required env names without leaking values.
+- [x] Complete OAuth credentials make methods eligible for admin enablement; absent credentials block; phone/email OTP remain unavailable.
+- [x] Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`.
+- [ ] Persisted admin enablement, initial admin bootstrap, provider credentials/callback domain, login UI, recovery/rate limiting and private-route acceptance remain pending.

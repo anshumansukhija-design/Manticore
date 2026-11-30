@@ -974,3 +974,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: provider conditional on server credentials; only approved providers accepted; canonical account resolver used; provider email verification claim forwarded; canonical account ID assigned to user/JWT/session; resolver denial fails sign-in; no dangerous email linking.
 - Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
 - Not enabled: readiness gate, admin method setting, actual provider secrets, login UI, OTP, recovery/abuse controls, session revocation and private route guards.
+
+
+## OAuth readiness and admin enablement gate — verification record (2026-11-30)
+- Evidence: `src/lib/server/auth/auth-method-readiness.ts` and `.test.ts`.
+- Verified: Google/Apple integration available only with provider wiring in place; required server env names checked; no secret values returned; complete credentials make OAuth eligible for admin enablement; OTP remains blocked.
+- Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`.
+- Not implemented: admin settings persistence/route, initial admin bootstrap, configured provider credentials, OTP adapters, actual method activation or browser login.

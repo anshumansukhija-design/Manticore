@@ -1539,3 +1539,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review fixed a malformed test type annotation and nullable JWT callback result; exact-head lint, tests, type-check and build passed.
 - Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
 - OAuth readiness remains false until the next gated update; no provider credential or operational login added.
+
+
+## AUTH-OAUTH-READINESS-1 — implementation and exact-head verification (2026-11-30)
+- Updated OAuth readiness to integration-available after provider wiring and account resolver were verified. Credential presence remains separate from integration status; OTP methods remain blocked.
+- Updated tests for missing/complete OAuth env and secret/URL non-disclosure; self-review removed duplicate assertions.
+- Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`: Compose, install, lint, model/auth tests, isolated MongoDB integration, type-check and build.

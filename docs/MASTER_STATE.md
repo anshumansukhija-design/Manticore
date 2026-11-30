@@ -1143,3 +1143,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Auth.js signIn callback routes only Google/Apple through `resolveOAuthAccount`; callback sets canonical UserAccount ID, JWT sub and session user ID. Dangerous email linking is not enabled.
 - Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
 - Still not operational: readiness intentionally reports OAuth integration unavailable until its separate verification update; methods disabled by default; no admin method mutation route, login page, OTP adapter, account recovery/rate limit or private route.
+
+
+## AUTH-OAUTH-READINESS-1 — exact-head CI verified (2026-11-30)
+- Google/Apple readiness reflects implemented provider wiring and canonical account resolution; complete environment values are required before an admin may enable them. Diagnostic never returns secrets/URLs.
+- Phone/email OTP remain blocked because delivery/verification adapters and abuse controls are not implemented.
+- Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`.
+- Methods remain disabled in stored settings. Admin settings mutation/route, bootstrap admin, real credentials, login UI, recovery/rate limits and private-route RBAC are not live.
