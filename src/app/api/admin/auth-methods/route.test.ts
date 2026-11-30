@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { AUTH_METHOD_IDS } from "@/lib/server/models/auth-method-settings";
 import type { CurrentAccount } from "@/lib/server/auth/current-account";
 import type { AuthMethodReadiness } from "@/lib/server/auth/auth-method-readiness";
-import type { AuthMethodSettingsSnapshotResult, AuthMethodSettingsUpdateResult } from "@/lib/server/services/auth-method-settings-service";
+import { getAuthMethodSettingsSnapshot, type AuthMethodSettingsSnapshotRepository, type AuthMethodSettingsSnapshotResult, type AuthMethodSettingsUpdateResult } from "@/lib/server/services/auth-method-settings-service";
 import { createAuthMethodSettingsHandlers } from "./route";
 
 const adminId = "aaaaaaaaaaaaaaaaaaaaaaaa";
@@ -174,4 +174,79 @@ test("PATCH maps revision conflicts and never bypasses the settings service", as
     update: { ok: false, code: "forbidden" },
   }).PATCH(patchRequest(patchBody()));
   assert.equal(forbidden.status, 403);
+});
+
+
+test("snapshot service returns non-persisting all-disabled revision-1 defaults", async () => {
+  let reads = 0;
+  const repository: AuthMethodSettingsSnapshotRepository = {
+    connect: async () => undefined,
+    findSettings: async () => { reads += 1; return null; },
+  };
+  const result = await getAuthMethodSettingsSnapshot({ repository });
+  assert.equal(result.ok, true);
+  if (!result.ok) return;
+  assert.equal(result.snapshot.revision, 1);
+  assert.deepEqual(result.snapshot.methods, methods);
+  assert.equal(reads, 1);
+});
+
+test("snapshot service returns persisted settings and fails closed on corrupt or extra fields", async () => {
+  const validRepository: AuthMethodSettingsSnapshotRepository = {
+    connect: async () => undefined,
+    findSettings: async () => ({ revision: 4, methods: methods.map((entry) => ({ ...entry, enabled: entry.methodId === "google" })) }),
+  };
+  const valid = await getAuthMethodSettingsSnapshot({ repository: validRepository });
+  assert.equal(valid.ok, true);
+  if (valid.ok) {
+    assert.equal(valid.snapshot.revision, 4);
+    assert.equal(valid.snapshot.methods[0].enabled, true);
+  }
+
+  const corruptRepository: AuthMethodSettingsSnapshotRepository = {
+    connect: async () => undefined,
+    findSettings: async () => ({ revision: 4, methods: methods.slice(0, 3) }),
+  };
+  assert.deepEqual(await getAuthMethodSettingsSnapshot({ repository: corruptRepository }), {
+    ok: false,
+    code: "unavailable",
+  });
+
+  const unexpectedFieldRepository: AuthMethodSettingsSnapshotRepository = {
+    connect: async () => undefined,
+    findSettings: async () => ({ revision: 4, methods, clientSecret: "must-not-escape" }),
+  };
+  const rejected = await getAuthMethodSettingsSnapshot({ repository: unexpectedFieldRepository });
+  assert.deepEqual(rejected, { ok: false, code: "unavailable" });
+  assert.equal(JSON.stringify(rejected).includes("must-not-escape"), false);
+});
+
+test("GET validates readiness catalogue and exposes only contract fields", async () => {
+  const invalidReadiness = readiness.map((entry, index) =>
+    index === 0 ? { ...entry, secretValue: "never-return-this" } : entry,
+  ) as unknown as AuthMethodReadiness[];
+  const response = await handlers({ readiness: invalidReadiness }).GET();
+  assert.equal(response.status, 503);
+
+  const validResponse = await handlers().GET();
+  const payload = await validResponse.json() as { data: { revision: number; methods: Array<Record<string, unknown>> } };
+  assert.deepEqual(Object.keys(payload), ["data"]);
+  assert.deepEqual(Object.keys(payload.data).sort(), ["methods", "revision"]);
+  for (const method of payload.data.methods) {
+    assert.deepEqual(Object.keys(method).sort(), ["enabled", "methodId", "position", "readiness"]);
+  }
+  assert.equal(JSON.stringify(payload).includes("secretValue"), false);
+});
+
+test("PATCH rejects unauthenticated requests and maps service unavailability safely", async () => {
+  const unauthenticated = await handlers({ account: null }).PATCH(patchRequest(patchBody()));
+  assert.equal(unauthenticated.status, 401);
+
+  const unavailable = await handlers({
+    update: { ok: false, code: "unavailable" },
+  }).PATCH(patchRequest(patchBody()));
+  assert.equal(unavailable.status, 503);
+  const payload = await unavailable.json() as { error: string };
+  assert.deepEqual(Object.keys(payload), ["error"]);
+  assert.equal(payload.error.includes("database"), false);
 });
