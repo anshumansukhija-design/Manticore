@@ -3272,3 +3272,17 @@ Purpose: fix the verified first-owner OAuth callback so it creates/resolves the 
 - Existing owner CLI remains guarded and is not invoked by the assistant. Do not run first-admin bootstrap manually.
 - No merge; PR #9 remains draft and owner-controlled.
 - Acceptance: focused tests, full model/unit suite, loopback MongoDB integration, lint, typecheck and production build on exact PR head; inspect changed paths/diff and latest exact-head CI before reporting.
+
+
+## ACCOUNT-A-FULLSTACK-TAKEOVER-1 — frontend ownership consolidation (2026-11-30)
+
+Owner direction: use Account A as the sole development account for the complete Manticore website. Account B is no longer assigned implementation or review work. This consolidation ports the already owner-approved authentication settings UI from the former Account B implementation into an Account A branch; it does not expand feature scope.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/admin/page.tsx` | Preserve the existing protected admin page and approved authentication settings link | Existing server-side platform-admin guard remains intact |
+| `src/app/admin/settings/authentication/page.tsx` | Port the approved authentication settings page | Independent server-side admin guard; uses the documented GET/PATCH API |
+| `src/components/admin/auth-method-settings.tsx` | Port the approved settings UI and API contract validation | Server readiness remains authoritative; no secrets/provider activation; preserve revision, reason, conflict and error handling |
+| `src/components/admin/auth-method-settings.test.tsx` | Port the approved mocked-fetch/component regression tests | No real credentials or network; direct test execution and exact-head CI required |
+
+Source: existing owner-approved `AUTH-METHOD-ADMIN-UI-1` scope in `feature/account-b-experience`. This batch changes implementation ownership only; no merge, provider activation, bootstrap or production action is authorized. Existing Account B PR and branch are preserved as historical source until owner decides otherwise.
