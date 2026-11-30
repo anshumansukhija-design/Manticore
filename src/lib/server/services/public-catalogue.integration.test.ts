@@ -710,7 +710,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.equal(await getPublicBrandBySlug(testSlug("missing-public-brand")), null);
     assert.equal(await getPublicBrandBySlug("bad brand slug"), null);
 
-    const brandSuggestions = await publicSearchSuggestionService.suggest("public test brand");
+    const brandSuggestions = await publicSearchSuggestionService.suggest("test brand");
     const approvedBrandSuggestion = brandSuggestions.find((suggestion) => suggestion.href === "/products?brand=" + brand.slug);
     assert.ok(approvedBrandSuggestion);
     assert.equal(approvedBrandSuggestion.type, "brand");
