@@ -3243,3 +3243,29 @@ No other path is authorized by this proposal.
 - Additional test hardening and snapshot-service coverage: `7155c239e5abf69f5fc5e0e68b2ddb789c7034cf`.
 - Contract published in `docs/API_CONTRACTS.md` at `a92cf1c8818e78d256e4bf16fadea63976e2b6c9`.
 - Source review confirms only the four approved implementation files changed across code batches. Exact-head GitHub Actions run [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) succeeded on `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`: install, lint, model/unit tests (including `route.test.ts`), serialized MongoDB integration tests, TypeScript type-check and production build. The final documentation update is still subject to its own exact-head CI.
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — owner-approved callback bootstrap (2026-11-30)
+
+Purpose: fix the verified first-owner OAuth callback so it creates/resolves the canonical account and provider identity and grants the first active platform-admin role in one MongoDB transaction. This supersedes the earlier resolver boundary that deliberately returned a normal account only. The owner explicitly requested this callback behavior; no PR merge or production activation is authorized.
+
+### Exact paths and batches
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/first-admin-oauth-transaction.ts` | New transaction-backed callback bootstrap repository/service | Require provider-verified email exactly matching normalized `MANTICORE_BOOTSTRAP_ADMIN_EMAIL`; recheck no active platform admin inside transaction; create or resolve only the canonical owner account and provider identity; atomically create active platform-wide admin AccessGrant and immutable audit event; serialize concurrent callbacks through a shared transactional singleton/CAS; deny replay and all unknown/error states; enable only the selected readiness-approved OAuth method so future sign-ins work |
+| `src/lib/server/services/first-admin-oauth-transaction.test.ts` | Unit tests for transaction service with injected repository | Success; configured-email mismatch; unverified email; existing active admin; replay; readiness/settings conflict; audit/transaction failure; two simultaneous attempts yield exactly one admin and audit |
+| `src/lib/server/services/first-admin-oauth-transaction.integration.test.ts` | Real MongoDB rs0 integration tests | Loopback-only `manticore_test`; prove account/identity/grant/settings/audit commit together; rollback on injected failure; concurrent callbacks yield exactly one active admin/audit; replay denied; clean only test-owned records and restore singleton |
+| `src/lib/server/services/oauth-account.ts` | Route eligible first-owner callback through the atomic service, including existing canonical owner identity created by an earlier callback | Never grant based on session/request data; retain normal OAuth policy and active-account checks; return canonical owner ID only after transaction success; all failures return null/fail closed |
+| `src/lib/server/services/oauth-account.test.ts` | Resolver integration tests | Verify callback bootstrap grants admin atomically through service; mismatch/unverified/existing-admin fail; existing owner identity is upgraded safely; ordinary enabled-method login/race behavior remains unchanged |
+| `package.json` | Register focused unit and integration tests in existing scripts | No new dependencies; no package-lock change |
+| `docs/PROJECT_MANIFEST.md` | Record this explicit owner-approved scope | Exact paths, acceptance and boundaries preserved |
+| `docs/BATCH_LOG.md` | Append implementation/verification evidence after completion | Record exact commits, paths, test/CI status and limitations; do not claim local commands were run unless actually executed |
+| `docs/MASTER_STATE.md` | Update first-admin status after exact-head verification | Distinguish callback bootstrap implementation/CI from owner live-provider/browser acceptance |
+
+### Boundaries
+- Code batches remain 1–3 files; review full diff after each batch.
+- No Account B/frontend changes, new public endpoint, new dependencies, schema migration, arbitrary role/user input, provider credential changes, or enabling any other method.
+- Preserve canonical AccessGrant authorization and all existing OAuth checks. Audit and privilege mutation must share the transaction.
+- Existing owner CLI remains guarded and is not invoked by the assistant. Do not run first-admin bootstrap manually.
+- No merge; PR #9 remains draft and owner-controlled.
+- Acceptance: focused tests, full model/unit suite, loopback MongoDB integration, lint, typecheck and production build on exact PR head; inspect changed paths/diff and latest exact-head CI before reporting.
