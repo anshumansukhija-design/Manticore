@@ -1,6 +1,6 @@
 # Manticore — Build Start Checklist
 
-Last verified: 2026-11-29
+Last verified: 2026-11-30
 
 ## Current repository state
 
@@ -57,22 +57,43 @@ Do not use `docker compose down -v` unless you intentionally want to delete the 
 - Provider-specific authentication, email, media, payment and shipping integrations stay behind adapters and are not selected by this bootstrap.
 - AI remains a validated typed-query parser; the database and deterministic services supply marketplace facts. No OCR or text-to-speech.
 
-## Next approved implementation batches
+## Current implementation status and next sequence
 
-See the exact path list and acceptance criteria in `docs/PROJECT_MANIFEST.md`.
+- DB-1/DB-2: server environment validation and Mongoose connection lifecycle are implemented.
+- Database-backed marketplace foundations: category/catalogue/shop discovery and selected seller application services exist; these are not complete seller or customer workflows.
+- Authentication: Google/Apple Auth.js callbacks, canonical account resolution, current-account/grant loader, auth-method settings service and audit writer are implemented. Sign-in methods default disabled.
+- First administrator: a one-time transactional service and guarded CLI are implemented and CI-verified. The owner must complete the first verified OAuth sign-in and explicitly run the CLI before admin-only workflows can be used.
+- Next engineering sequence: public sign-in UI and protected account/admin routes; then seller/customer ownership and tenant isolation; then remaining seller/catalogue workflows. Follow the exact-path manifest and 1–3 code-file batch limit.
 
-1. **DB-1:** `package.json`, `package-lock.json`, `src/lib/server/env.ts` — install Mongoose/Zod, maintain the lockfile with npm, and implement server-only environment validation.
-2. **DB-2:** `src/lib/server/db.ts` — implement a safe Mongoose connection lifecycle and test against local Compose.
-3. Then proceed through persistent taxonomy/catalogue, seller/shop identity and ownership, authentication/RBAC, listing/inventory and deterministic search in the dependency map. Do not start checkout/live payment before the inventory, order, ledger, idempotency and market decisions are implemented and tested.
+## First owner sign-in and one-time admin bootstrap
 
-## Decisions that do not block DB-1
+Do not send credentials or secret values in chat or commit them. Configure these privately in the local .env file or deployment secret manager:
 
-Production managed database provider/region/cost, authentication provider, object storage, email/SMS provider, payment rails, shipping provider and legal/market activation remain explicit owner decisions. They do not block local database foundation or domain-independent implementation. Never create production credentials or activate live services without approval.
+- Always: MONGODB_URI, AUTH_SECRET, AUTH_URL, MANTICORE_BOOTSTRAP_ADMIN_EMAIL.
+- For Google: AUTH_GOOGLE_ID, AUTH_GOOGLE_SECRET.
+- For Apple: AUTH_APPLE_ID, AUTH_APPLE_SECRET.
+
+For local development, AUTH_URL should match the actual local origin (for example http://localhost:3000). Register the matching OAuth callback URI with the selected provider: /api/auth/callback/google or /api/auth/callback/apple on that same origin. A Codespaces forwarded URL requires its own exact callback registration.
+
+1. Start the local app and open /api/auth/signin in the browser.
+2. Sign in using the same provider and email configured in MANTICORE_BOOTSTRAP_ADMIN_EMAIL. The provider must assert that the email is verified.
+3. After sign-in completes, run the command from the repository root in a terminal:
+
+   npm run bootstrap:first-admin -- google --confirm-first-admin-bootstrap
+
+   Use apple instead of google if Apple was the provider used for the first sign-in.
+4. The command is one-time. It refuses if an active platform admin already exists, owner identity/provider readiness is incomplete, or auth settings are not in their expected default state. It never prints credentials.
+5. Do not run this command against a production database until production transaction topology, backups, secrets, provider callback and recovery procedures have been reviewed and approved.
+
+The assistant does not execute this command or need to see the credentials. The service and CLI are exact-head CI-verified; owner environment setup, provider-console configuration, browser sign-in and the manual command remain to be completed.
+
+## Decisions still requiring owner/provider approval
+
+Production managed database provider/region/cost/backup, OAuth provider account and callback setup, object storage, email/SMS provider, payment rails, shipping provider and legal/market activation remain explicit owner decisions. Never create production credentials or activate live services without approval.
 
 ## Definition of build-start readiness
 
-Repository setup and CI are ready for the first backend foundation batch. This is **not** a claim that Manticore is production-ready: real accounts, database-backed marketplace records, seller/customer/admin workflows, inventory, checkout, payments, grievance/privacy operations and market compliance are still unimplemented.
-
+Repository setup, local MongoDB replica-set testing and the current authentication/bootstrap foundation are ready for owner configuration. This is not a claim that Manticore is production-ready: public login UI, protected customer/seller/admin workflows, inventory, checkout, payments, grievance/privacy operations and market compliance remain incomplete.
 
 ## View the running Manticore preview on your phone
 
