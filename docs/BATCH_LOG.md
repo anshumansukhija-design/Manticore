@@ -1637,3 +1637,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Reviewed the canonical loader `src/lib/server/auth/current-account.ts`: it reloads active account and persisted grants; session ID is an identity pointer only; database/loader errors deny access.
 - Exact-head CI [46409531148](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409531148) passed on `e227a0b0236822cc466913777f86f15f2a1cede0` (lint, model/unit tests, MongoDB integration, type-check and production build).
 - No route code change was needed. No admin action, auth-method settings UI, role/grant management, seller moderation or financial operation was added. Owner browser acceptance and first-admin bootstrap remain pending.
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — implementation and verification (2026-11-30)
+- Owner-approved manifest entry: `docs/PROJECT_MANIFEST.md` (commit `b7fb9ea7a1c278213e48e158d967a5907a940bec`).
+- Implemented atomic first-admin callback service and unit/integration coverage in `src/lib/server/services/first-admin-oauth-transaction.ts`, `src/lib/server/services/first-admin-oauth-transaction.test.ts`, and `src/lib/server/services/first-admin-oauth-transaction.integration.test.ts`.
+- Integrated the verified first-owner exception in `src/lib/server/services/oauth-account.ts`; updated `src/lib/server/services/oauth-account.test.ts`; registered suites in `package.json`. No dependency or lockfile change.
+- Self-review added transaction-abort handling for settings CAS conflict and explicit denial of dangling provider identities. Account/identity/grant/settings/audit writes share one MongoDB transaction; provider readiness and exact configured verified email are server-checked.
+- Exact code-head CI [46425237222](https://github.com/anshumansukhija-design/Manticore/actions/runs/46425237222) passed on `cb154001c3d11c8f6b60d229ca19bf7a401cc6ef`: lint, model/unit tests, loopback MongoDB integration, TypeScript type-check and production build.
+- No local command was executed by the assistant. No bootstrap CLI, provider credential setup, PR merge or live browser acceptance was performed.
