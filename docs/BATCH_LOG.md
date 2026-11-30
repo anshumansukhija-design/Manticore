@@ -1654,3 +1654,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Test-suite corrections were made after failed intermediate CI attempts: fake repositories now implement the audit-marker query; MongoDB CLI integration tests exercise audit failure before the first successful bootstrap and then test concurrent one-time attempts. The exact final code-head CI passed.
 - Final test cleanup removes the audit record using the actual canonical account ID returned by the database, not a separately generated test fixture ID.
 - No local Codespace commands were run by the assistant. No CLI bootstrap, credential changes, PR merge or owner browser acceptance occurred.
+
+
+## ACCOUNT-A-FULLSTACK-TAKEOVER-1 — frontend port to Account A (2026-11-30)
+- Created `feature/account-a-fullstack` from the latest Account A backend PR #9 head `d3e03290ff9f2e7b8aa580c192a84ee05e39b64e`.
+- Ported the four previously approved authentication settings UI paths from the former Account B branch: protected admin navigation, nested settings page, component and mocked-fetch tests.
+- No backend/provider/security behavior or production configuration changed. PR #9 and PR #10 remain untouched; no merge to `main` occurred.
+- Next: inspect exact diff against `feature/account-a-platform`, run/trigger exact-head checks, and submit a draft Account A-owned frontend PR for review.
