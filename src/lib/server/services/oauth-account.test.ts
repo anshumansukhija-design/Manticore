@@ -105,18 +105,45 @@ test("disabled methods fail closed without creating an account", async () => {
   assert.equal(repository.createdUsers.length, 0);
 });
 
-test("first-admin bootstrap resolves only the configured verified owner before any admin exists", async () => {
+test("first-admin callback delegates to the atomic bootstrap and returns its canonical owner ID", async () => {
   const repository = new FakeRepository();
   repository.enabled = false;
+  let received: unknown;
+  const bootstrapper = async (input: unknown) => {
+    received = input;
+    repository.activePlatformAdmin = true;
+    return { ok: true as const, userId: newUserId, provider: "google" as const, settingsRevision: 2 };
+  };
 
   assert.equal(
-    await resolveOAuthAccount(baseInput(), repository, "CUSTOMER@example.com"),
+    await resolveOAuthAccount(baseInput(), repository, "CUSTOMER@example.com", bootstrapper),
     newUserId,
   );
-  assert.equal(repository.createdUsers.length, 1);
-  assert.equal(repository.createdIdentities.length, 1);
-  // The resolver creates a normal account only; it does not grant admin.
-  assert.equal(repository.activePlatformAdmin, false);
+  assert.deepEqual(received, {
+    provider: "google",
+    providerAccountId: providerSubject,
+    providerEmail: "Customer@example.com",
+    providerEmailVerified: true,
+  });
+  assert.equal(repository.createdUsers.length, 0);
+  assert.equal(repository.createdIdentities.length, 0);
+  assert.equal(repository.activePlatformAdmin, true);
+});
+
+test("previously created canonical owner identity is upgraded through atomic bootstrap", async () => {
+  const repository = new FakeRepository();
+  repository.enabled = false;
+  repository.identities.set("google:" + providerSubject, activeUserId);
+  repository.accounts.set(activeUserId, "active");
+  let called = false;
+  const bootstrapper = async () => {
+    called = true;
+    return { ok: true as const, userId: activeUserId, provider: "google" as const, settingsRevision: 2 };
+  };
+
+  assert.equal(await resolveOAuthAccount(baseInput(), repository, "customer@example.com", bootstrapper), activeUserId);
+  assert.equal(called, true);
+  assert.equal(repository.createdUsers.length, 0);
 });
 
 test("first-admin bootstrap rejects mismatched/unverified email and an existing active admin", async () => {
