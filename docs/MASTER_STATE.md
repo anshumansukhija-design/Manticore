@@ -996,3 +996,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Dedicated auth test initially failed because it imported the Auth.js runtime entrypoint, which loads Next.js modules incompatible with the Node test runner's `react-server` condition. Typecheck and production build also exposed config-type inference errors for optional properties.
 - Integration tests correctly refused the configured MongoDB URI because it was not loopback + `manticore_test`; do not weaken the safety guard or run integration tests against a remote/production database.
 - Corrective commits split pure typed config into `src/lib/server/auth/auth-config.ts`, made the runtime import it, and made the test import the pure module. Manifest updated with the exact new path. Exact-head CI/rerun remains pending; scaffold is not marked verified until then.
+
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — final verification (2026-11-30)
+- Exact-head GitHub Actions CI run [46367807910](https://github.com/anshumansukhija-design/Manticore/actions/runs/46367807910) passed on `38eaae8a75ba7b04bc463019a4da6bb146230670`: dependency install, lint, model tests, isolated MongoDB integration tests, type-check and production build.
+- Owner ran `node --conditions=react-server --import=tsx --test src/lib/server/auth/auth-config.test.ts`; result: 1 test passed, 0 failed.
+- The provider-free Auth.js framework scaffold is verified. This does not enable sign-in: provider/login method, account model, registration, roles/RBAC, route protection and private customer/seller/admin workflows remain unimplemented.
+- Next work: reconcile stale status summaries, then proceed through the manifest-approved identity/authentication and seller workflow dependencies. Do not implement private account features before authentication method and authorization design are approved.
