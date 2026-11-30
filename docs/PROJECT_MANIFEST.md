@@ -2290,3 +2290,17 @@ Purpose: show eligible persisted public listings in the homepage product discove
 - Database errors show an unavailable state and do not display synthetic products. No database URI preserves the synthetic product-card section. Homepage notice distinguishes public listing data from synthetic shop highlights and does not imply stock/checkout.
 - Self-review caught an initial scripted edit that had updated copy/imports but left the demo grid in place; corrected the conditional render before final verification. Final code head: `3f3b5fe42072e40868b788c37719f2b29468d953`.
 - Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## LINT-UNUSED-DECLARATIONS-1 — approved (2026-11-30)
+Purpose: remove two existing non-functional unused declarations without changing navigation or model behavior.
+
+### Exact approved code paths
+| Exact path | Change | Acceptance |
+|---|---|---|
+| `src/lib/navigation/registry.ts` | Remove the unused `walletAccess` constant; do not change the wallet feature gate or any navigation entries | Navigation registry tests remain unchanged and pass; no wallet destination is exposed or behavior altered |
+| `src/lib/server/models/category-attributes.ts` | Remove the unused `Types` named import while retaining `Schema.Types.ObjectId` | Category attribute model tests pass; schema shape/indexes unchanged |
+
+### Boundaries
+- No behavior, route, schema, dependency or permission change.
+- Acceptance: exact diff review, lint (zero warnings), model tests, type-check and production build. MongoDB integration is also run by full CI. Owner browser acceptance not required for this cleanup.
