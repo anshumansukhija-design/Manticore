@@ -2304,3 +2304,8 @@ Purpose: remove two existing non-functional unused declarations without changing
 ### Boundaries
 - No behavior, route, schema, dependency or permission change.
 - Acceptance: exact diff review, lint (zero warnings), model tests, type-check and production build. MongoDB integration is also run by full CI. Owner browser acceptance not required for this cleanup.
+
+
+## LINT-UNUSED-DECLARATIONS-1 — implementation record; CI pending (2026-11-30)
+- Removed the unused `walletAccess` declaration from `src/lib/navigation/registry.ts` and unused `Types` import from `src/lib/server/models/category-attributes.ts`. No navigation entries, feature gates, schema definitions or indexes changed.
+- Final code head: `e82989a05b5a1ca34e10541e9f8b1ed4d94e97c8`. Exact-head CI [46363949135](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363949135) is in progress; do not mark verified until it passes.
