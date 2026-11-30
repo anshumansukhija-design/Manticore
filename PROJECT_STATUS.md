@@ -143,3 +143,9 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - The persisted auth-method settings model and tests are implemented and exact-head CI verified (run [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863), commit `fc957d04abf86056546053cbe0d42c13ea69f06d`).
 - Planned methods are Google, phone/SMS OTP, email OTP and Apple; all default disabled. Removed methods remain excluded.
 - This is not an operational sign-in system. Provider credentials/adapters, admin RBAC/settings service, method readiness, account linking and login UI remain incomplete.
+
+
+## Audit-event model foundation — 2026-11-30
+- Strict audit-event model and tests are implemented and CI-verified (run [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203), commit `71b2e7028742ea19438557e5d2380eb0b58bfcee`).
+- Model stores bounded actor/action/target/scope/outcome/reason/correlation/changed-field metadata and rejects arbitrary sensitive payload fields.
+- This is not yet a complete append-only audit system or admin capability. Mutation guards, writer service, database permissions and admin RBAC remain required.

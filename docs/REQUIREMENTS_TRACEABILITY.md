@@ -911,3 +911,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Current allowlist: Google OAuth, phone/SMS OTP, email OTP, Apple OAuth. Email magic link, email/password, passkeys, Microsoft and Facebook remain removed per owner decision. All methods default disabled.
 - Exact-head CI [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d` including model tests, MongoDB integration, lint, type-check and production build.
 - Coverage is only policy-model storage and validation. Admin-only mutation, readiness checks, immutable audit write, runtime provider wiring, account linking and sign-in acceptance remain not implemented.
+
+
+## Audit-event model — verification record (2026-11-30)
+- Evidence: `src/lib/server/models/audit-event.ts` and `src/lib/server/models/audit-event.test.ts`; included in `test:models`.
+- Tested: actor type/account consistency; bounded action, target and request identifiers; scope type/ID pairing; outcomes; reason and changed-field limits; strict rejection of secret, PII and privilege payload fields; immutable core field declarations and lookup indexes.
+- Exact-head CI [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203) passed on `71b2e7028742ea19438557e5d2380eb0b58bfcee`.
+- Not covered/implemented: append-only mutation guard, audit writer, database write-only permissions, atomic privileged-action audit, admin RBAC or admin UI.

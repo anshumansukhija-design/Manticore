@@ -2707,3 +2707,24 @@ Purpose: create the provider-independent audit-record data foundation required b
 - This model alone does **not** guarantee append-only storage. Before privileged writes are enabled, implement a write-only audit service/collection permission strategy, deny update/delete paths, and test that every privileged mutation records its audit event atomically or safely fails closed.
 - Store only necessary audit metadata; do not persist secrets or unrestricted before/after snapshots. Actor, reason, action and target values must come from trusted server-side context, not client privilege fields.
 - Acceptance: review exact diff; run dedicated/model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUDIT-EVENT-MODEL-1 — exact-head verification (2026-11-30)
+- Added the strict audit-event model and model tests for user/system actor consistency, bounded action/target/correlation fields, scope pairing, reason/changed-field limits, indexes and rejection of secret/PII/privilege payload fields.
+- Core event fields are marked immutable in Mongoose. This is a data-model foundation only; Mongoose immutable fields do not by themselves provide append-only collection guarantees.
+- The initial test incorrectly expected Mongoose timestamps on an unsaved document. It was corrected to assert the timestamp schema paths.
+- Exact-head CI [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203) passed on `71b2e7028742ea19438557e5d2380eb0b58bfcee`: Compose, install, lint, model tests (158 passing), MongoDB integration, type-check and production build.
+
+## AUDIT-EVENT-MUTATION-GUARD-1 — approved implementation batch (2026-11-30)
+Purpose: prevent accidental audit-event modification/deletion through ordinary Mongoose APIs before any privileged mutation service is introduced.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/audit-event.ts` | Add Mongoose middleware to reject existing-document save, update/replace/delete query operations and bulkWrite; allow first-time insert | All normal Mongoose mutation/deletion APIs fail closed with a clear append-only error; inserts remain valid; no unrelated model behavior changes |
+| `src/lib/server/models/audit-event.integration.test.ts` | Loopback `manticore_test` integration tests for create and prohibited update/delete operations | Test document save, query update/delete and bulkWrite rejection; cleanup only test-owned IDs using scoped native collection cleanup; refuse non-loopback or non-test DB |
+| `package.json` | Include the audit-event integration test in `test:integration` | No dependency or lockfile change |
+
+### Boundaries
+- Mongoose middleware is not a substitute for MongoDB collection permissions: direct native collection writes, database-owner access and external tools can bypass it. Privileged production audit writes remain blocked until a least-privilege write-only database role/strategy and an audited append service are implemented.
+- No admin UI, auth route, grant mutation, migration or production activation is included.
+- Acceptance: exact diff review; model/integration tests, lint, type-check and production build on exact head.

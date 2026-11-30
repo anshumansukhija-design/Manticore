@@ -1079,3 +1079,11 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - A strict-TypeScript test typing defect was corrected by explicitly narrowing the Mongoose methods array in the test only.
 - Exact-head CI [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d`: Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - No provider integration, operational login, admin method-setting service/UI, verified identity linking or secure admin enforcement is live. All methods remain disabled; this is not a login-ready site.
+
+
+## AUDIT-EVENT-MODEL-1 — exact-head CI verified (2026-11-30)
+- Added a strict audit-event Mongoose model and tests for trusted user/system actor shape, normalized bounded action/target identifiers, scope pairing, outcome, reason, request correlation and changed-field names. No arbitrary before/after payload, credential, OTP, document content, raw IP/user-agent or client privilege fields are accepted.
+- Core fields are marked immutable in Mongoose; this is not yet append-only storage or an audit writer.
+- Corrected the timestamp test to check schema paths because automatic timestamps are applied on save, not construction.
+- Exact-head CI [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203) passed on `71b2e7028742ea19438557e5d2380eb0b58bfcee`: lint, 158 model tests, MongoDB integration, type-check and production build.
+- No audit writer, mutation/deletion guard, admin workflow or database permission strategy exists yet; next approved batch is Mongoose mutation guard + integration tests.

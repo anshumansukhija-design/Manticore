@@ -1476,3 +1476,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review found three implicit-any callback parameters in `src/lib/server/models/auth-method-settings.test.ts`; fixed by narrowing the model's methods array to its test shape. No runtime code or TypeScript configuration changed.
 - CI run [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d`: Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
 - The preceding attempt failed only at type-check; its logs identified the exact test typing issue. The retry after correction passed all checks. Do not treat the failed intermediate run as current verification evidence.
+
+
+## AUDIT-EVENT-MODEL-1 — implementation and exact-head verification (2026-11-30)
+- Added `src/lib/server/models/audit-event.ts`, strict model tests, and registered the test in `test:models`.
+- Self-review found the first test expected automatic timestamps before save. Corrected it to assert the timestamp schema paths; no runtime model change was needed for that correction.
+- Exact-head CI [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203) passed on `71b2e7028742ea19438557e5d2380eb0b58bfcee`: Compose, install, lint, model tests (158 pass), isolated MongoDB integration, type-check and production build.
+- Scope remains a model only. Mongoose immutability is not a complete append-only guarantee; ordinary update/delete guard, writer service and database least-privilege policy are still required.
