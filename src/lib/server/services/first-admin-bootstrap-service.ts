@@ -163,7 +163,7 @@ export async function bootstrapFirstAdmin(
   }
 }
 
-function createFirstAdminBootstrapRepository(): FirstAdminBootstrapRepository {
+export function createFirstAdminBootstrapRepository(): FirstAdminBootstrapRepository {
   return {
     async connect() {
       const { connectToDatabase } = await import("../db");
