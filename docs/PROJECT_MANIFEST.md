@@ -2522,3 +2522,18 @@ Purpose: represent server-controlled capability grants separately from customer-
 ## ACCESS-GRANT-MODEL-1 — test-runner integration approved (2026-11-30)
 - Exact additional approved path: `package.json`.
 - Include `src/lib/server/models/access-grant.test.ts` in the `test:models` script so CI runs the privilege-boundary and schema tests.
+
+
+## AUTHORIZATION-POLICY-1 — approved implementation batch (2026-11-30)
+Purpose: establish a pure, deny-by-default policy layer before connecting persisted grants to Auth.js sessions or private routes.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/authorization-policy.ts` | Pure policy functions for active-account checks, owned-resource access, seller shop scope and platform support/admin access | Require active account; require matching authenticated account ID; seller access requires an active seller grant scoped to the exact shop; support/admin requires an active matching platform-wide grant; no role inferred from public input or session-only claims; deny on missing/invalid input |
+| `src/lib/server/auth/authorization-policy.test.ts` | Unit tests for policy allow/deny boundaries | Test account suspension/closure, absent/revoked/mismatched grants, seller cross-shop denial, seller-vs-platform separation, support/admin scope rules, ownership equality and normalization |
+
+### Boundaries
+- This is a pure policy module only; it does not load sessions or database records, issue grants, protect routes, or make any private workflow live.
+- Callers must supply trusted identity and grants loaded by server-side code; client-submitted roles/grants are never trusted.
+- Seller scope is a Shop ID, not a SellerProfile ID. No implicit role inheritance is added.
+- Acceptance: exact diff review; dedicated unit tests; full CI on final commit; later session/route integration must separately verify resource ownership and fail closed.
