@@ -2022,3 +2022,25 @@ Purpose: make public category filtering include eligible listings in active desc
 - Read-only category discovery only; no category editing, migration, schema/dependency, taxonomy activation, seller write/auth, inventory, checkout or market activation.
 - Public category tree remains bounded by the existing service safeguards.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — completion and verification (2026-11-30)
+- Public category filtering now resolves the selected active category and collects its active descendants from the bounded public tree using iterative cycle-safe traversal. Product category matching uses the selected subtree IDs.
+- Parent category queries include eligible listings in active child categories; child selection remains scoped to that child. Inactive child nodes are pruned from the public tree and do not contribute listings.
+- UI disclosure now explicitly says category filtering includes active subcategories.
+- Self-review/CI corrections: added a child-category fixture exposed text-search tests using broad/stop-word terms and sorting tests that assumed no child listing. Test search now uses a unique term, and price-high assertions account for the descendant listing. Final exact-head CI [46358255116](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358255116) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `f5f87ea5a3cde87fb8780ee4395c882c418b8e5b`.
+- No category CRUD, taxonomy activation, schema/dependency, seller write/auth, inventory, checkout, production index deployment or market activation.
+
+## PUBLIC-CATALOGUE-CONDITION-FILTER-1 — listing condition filter (approved 2026-11-30)
+Purpose: connect the existing condition filter to persisted active Listing condition values.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add allowlisted `new`, `refurbished`, `used` condition filter | Condition applies to direct Listing and Product/Listing aggregation; combines with shop/brand/category/query/price/sort; invalid condition fails closed; cursor behavior and public eligibility remain unchanged |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify persisted condition filtering | New/refurbished/used values filter accurately; combined condition+shop/brand/price; invalid value empty; condition-filtered cursor pages have no duplicates; existing unfiltered sort/category/shop tests remain |
+| `src/app/products/page.tsx` | Add DB condition selector and preserve condition across filters/cursors | All conditions plus new/refurbished/used options; condition retained in first/next-page URLs; no synthetic fallback for condition-filtered empty/error requests; disclosure identifies the filter |
+
+### Boundaries
+- Read-only public listing filter only; no listing condition edits, seller write/auth, inventory, schema/dependency, production index deployment, cart, checkout or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
