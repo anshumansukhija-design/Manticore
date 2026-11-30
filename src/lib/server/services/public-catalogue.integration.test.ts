@@ -144,8 +144,8 @@ test("returns only eligible public listing details and fails closed for invalid 
     const publicDetail = await getPublicListingById(listing._id.toString());
     assert.ok(publicDetail);
     assert.equal(publicDetail.listing.priceMinor, 49900);
-    assert.equal(publicDetail.product.slug, "public-detail-test-product");
-    assert.equal(publicDetail.brand?.slug, "public-detail-test-brand");
+    assert.equal(publicDetail.product.slug, testSlug("public-detail-test-product"));
+    assert.equal(publicDetail.brand?.slug, testSlug("public-detail-test-brand"));
     assert.equal(publicDetail.variant?.variantKey, "color-blue");
     assert.equal(publicDetail.product.attributes[0]?.enumValue, "Blue");
     assert.equal("sellerSku" in publicDetail.listing, false);
