@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { PublicListingGrid } from "@/components/public-listing-grid";
-import type { PublicListingPage } from "@/lib/server/services/public-catalogue";
+import type { PublicListingPage, PublicShopDirectoryPage } from "@/lib/server/services/public-catalogue";
 import { RecentlyViewedProducts } from "@/components/recently-viewed-products";
 import { DemoWishlistProducts } from "@/components/demo-wishlist";
 import { demoCategories, demoShops, publishedDemoListings } from "@/lib/sample-products";
@@ -11,10 +11,14 @@ export default async function HomePage() {
   const categoryData = await getCategoryPageData();
   let publicHomePage: PublicListingPage | null = null;
   let databaseCatalogueUnavailable = false;
+  let publicHomeShops: PublicShopDirectoryPage | null = null;
+  let databaseShopsUnavailable = false;
   if (process.env.MONGODB_URI) {
     try {
       const { listPublicListings } = await import("@/lib/server/services/public-catalogue");
       publicHomePage = await listPublicListings({ limit: 12, sort: "newest" });
+      const { listPublicShops } = await import("@/lib/server/services/public-catalogue");
+      publicHomeShops = await listPublicShops({ limit: 4 });
     } catch {
       databaseCatalogueUnavailable = true;
     }
@@ -47,7 +51,7 @@ export default async function HomePage() {
         </div>
         <aside className="home-demo-note" role="note" aria-label="Demo storefront notice">
           <strong>Demo storefront</strong>
-          <span>{process.env.MONGODB_URI ? "Public product listings are shown separately from synthetic shop highlights. Stock and checkout are not confirmed." : "Products, shops, brands and prices are synthetic test data—not live offers."}</span>
+          <span>{process.env.MONGODB_URI ? "Public product and shop discovery use eligible database records; synthetic sections remain separate. Stock and checkout are not confirmed." : "Products, shops, brands and prices are synthetic test data—not live offers."}</span>
         </aside>
       </section>
 
@@ -105,22 +109,47 @@ export default async function HomePage() {
           <div>
             <span className="home-section-kicker">SHOP DISCOVERY</span>
             <h2 id="home-shops-title">Explore shops</h2>
-            <p>Open a demo storefront and view its catalogue.</p>
+            <p>{process.env.MONGODB_URI ? "Active public shops linked to approved seller profiles." : "Open a demo storefront and view its catalogue."}</p>
           </div>
           <Link href="/shops">All shops <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="home-shop-grid">
-          {visibleShops.map((shop) => (
-            <Link className="home-shop-card" href={"/shops/" + shop.slug} key={shop.id}>
-              <span className="home-shop-mark" aria-hidden="true">{shop.name.slice(-2)}</span>
-              <span className="home-shop-card-copy">
-                <strong>{shop.name}</strong>
-                <small>Demo storefront</small>
-              </span>
-              <span className="home-shop-arrow" aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
+        {process.env.MONGODB_URI ? (
+          databaseShopsUnavailable || !publicHomeShops ? (
+            <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+              The public shop directory is unavailable right now. Synthetic shop highlights are not shown in database mode.
+            </p>
+          ) : publicHomeShops.items.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-gray-300 p-6 text-sm text-gray-600" role="status">
+              No eligible public shops are currently listed. Synthetic shop highlights are not shown in database mode.
+            </p>
+          ) : (
+            <div className="home-shop-grid">
+              {publicHomeShops.items.map(({ shop, seller }) => (
+                <Link className="home-shop-card" href={"/shops/" + encodeURIComponent(shop.slug)} key={shop.slug}>
+                  <span className="home-shop-mark" aria-hidden="true">{shop.name.slice(-2)}</span>
+                  <span className="home-shop-card-copy">
+                    <strong>{shop.name}</strong>
+                    <small>Seller: {seller.displayName}</small>
+                  </span>
+                  <span className="home-shop-arrow" aria-hidden="true">↗</span>
+                </Link>
+              ))}
+            </div>
+          )
+        ) : (
+          <div className="home-shop-grid">
+            {visibleShops.map((shop) => (
+              <Link className="home-shop-card" href={"/shops/" + shop.slug} key={shop.id}>
+                <span className="home-shop-mark" aria-hidden="true">{shop.name.slice(-2)}</span>
+                <span className="home-shop-card-copy">
+                  <strong>{shop.name}</strong>
+                  <small>Demo storefront</small>
+                </span>
+                <span className="home-shop-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="home-brands-section container" aria-labelledby="home-brands-title">
