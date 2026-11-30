@@ -3129,3 +3129,28 @@ Purpose: establish the first protected Admin Control Center route without exposi
 - No admin actions, grant management, auth-method settings UI, seller moderation, financial operation or data export is implemented by this shell.
 - No dependency, schema, route handler or provider changes.
 - Acceptance: exact diff review, lint, model/unit tests, type-check and production build on exact head; owner browser verification requires the owner-run first-admin bootstrap and valid provider environment.
+
+## AUTH-METHOD-ADMIN-UI-1 — approved Account B authentication-method settings UI (2026-11-30)
+
+**Status: approved by owner for the exact paths below.** Account A's backend API is implemented and verified; Account B must consume the contract copied into `docs/API_CONTRACTS.md` on this branch. Do not modify backend files or extend this scope.
+
+### Exact approved paths
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/admin/settings/authentication/page.tsx` | Admin authentication settings page; compose the authorized settings component | Server route/page access follows the existing protected admin route; do not rely on client-only role checks |
+| `src/components/admin/auth-method-settings.tsx` | Client UI to load, display and update the complete auth-method settings catalogue through the actual GET/PATCH API | GET `/api/admin/auth-methods`; PATCH only `/api/admin/auth-methods`; use exact request/response contract; send complete four-method catalogue, current `expectedRevision` and mandatory `changeReason`; show readiness/blockers; disable unavailable methods; handle loading, validation, 401/403, 409 refresh/conflict, and safe 503 errors; no direct database/service imports or credential entry/display |
+| `src/components/admin/auth-method-settings.test.tsx` | Component tests with mocked fetch/API responses | Cover loading, GET success, all four methods, readiness/blocked OTP, edit/save request shape, mandatory reason, PATCH success, API errors and revision conflict refresh; no real credentials/network |
+| `src/app/admin/page.tsx` | Add a navigation link to authentication settings only | Existing server-side admin guard and roadmap preserved; link points to `/admin/settings/authentication`; no other landing-page feature or action changes |
+
+### Dependencies and source contract
+- Depends on implemented `GET` and `PATCH /api/admin/auth-methods` in Account A branch `feature/account-a-platform`.
+- The exact API contract, including strict schemas, readiness fields, errors and revision behavior, is available in `docs/API_CONTRACTS.md` on this Account B branch.
+- Only Google OAuth, Phone/SMS OTP, Email OTP and Apple OAuth may be shown. Preserve all persisted enabled states; do not silently reset settings. All safe defaults are disabled. Phone/email OTP must remain disabled and non-enableable until backend readiness says otherwise.
+- No OAuth provider setup, callbacks, API/backend changes, database changes, dependencies, package scripts, additional admin features or other files are authorized.
+
+### Acceptance and verification
+- Inspect complete diff and confirm changed paths are exactly these four application files plus this manifest/API-contract documentation.
+- Run component tests, relevant existing tests, lint, TypeScript type-check and production build on exact head; record CI.
+- Account B owns implementation and visual/browser acceptance. This manifest entry authorizes the UI batch only; it does not authorize Account A backend changes or merge to `main`.
+
