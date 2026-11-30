@@ -1779,6 +1779,7 @@ Purpose: extend the browser-only wishlist record so it can accurately distinguis
 |---|---|---|
 | `src/lib/demo-wishlist.ts` | Add backward-compatible source metadata to stored wishlist items | Existing v1 records parse as `demo`; `public` source round-trips; retain 50-item cap, validation, slug uniqueness and storage key; no remote persistence |
 | `src/components/demo-wishlist.tsx` | Update toggle accessible copy and wishlist display labels | Accurate demo/public snapshot labels; browser-only disclosure; preserve cross-tab events, storage failure states, removal/clear behavior and existing demo card usage |
+| `src/lib/demo-wishlist.test.ts` | Extend unit coverage for metadata compatibility | Legacy source-less items normalize to `demo`; `public` metadata round-trips; unknown source is rejected; existing cap/deduplication behavior remains |
 
 ### Boundaries
 - This batch only updates local wishlist metadata and labels. It does not add public listing heart buttons or change product-detail controls; those are a later exact-path batch after this CI passes.
