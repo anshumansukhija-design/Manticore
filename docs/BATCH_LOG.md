@@ -1308,3 +1308,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Implementation:** Database-backed category tree supplies brand discovery links; synthetic brand counts are omitted in database mode. Demo mode retains synthetic brand category counts. Homepage notice now distinguishes synthetic featured products/shops/prices from approved database brand identities.
 - **Self-review:** Verified only brand discovery and its data notice changed; featured product, shop and wishlist sections remain unchanged.
 - **Verification:** CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and build on `8c8fb15d798e3f1dd108218adec40625d42ff6d1`.
+
+
+## HOME-PUBLIC-LISTINGS-1 — final verification (2026-11-30)
+
+- Final code head `3f3b5fe42072e40868b788c37719f2b29468d953` passed exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Homepage DB mode renders 12 newest eligible persisted public listings through the existing public listing grid; newest cursor is retained. Database errors and empty results do not fall back to synthetic products. No DB URI retains the synthetic product cards.
+- Self-review caught an incomplete initial grid replacement; the final diff was corrected and reviewed before the successful exact-head run. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
