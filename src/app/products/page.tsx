@@ -53,6 +53,7 @@ export default async function ProductsPage({
 }) {
   const params = (await searchParams) ?? {};
   const cursor = valueOf(params, "after");
+  const categorySlug = valueOf(params, "category").trim().toLowerCase();
   let databaseCatalogueUnavailable = false;
   let databaseCatalogueEmpty = false;
 
@@ -75,12 +76,12 @@ export default async function ProductsPage({
     let databasePage: PublicListingPage | null = null;
     try {
       const { listPublicListings } = await import("@/lib/server/services/public-catalogue");
-      databasePage = await listPublicListings({ limit: 24, after: cursor || null });
+      databasePage = await listPublicListings({ limit: 24, after: cursor || null, categorySlug: categorySlug || undefined });
     } catch {
       databaseCatalogueUnavailable = true;
     }
 
-    if (databasePage && (databasePage.items.length > 0 || cursor)) {
+    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug))
       return (
         <main className="section container">
           <nav aria-label="Breadcrumb" className="section-description">
@@ -96,12 +97,14 @@ export default async function ProductsPage({
             </div>
           </header>
           <aside className="mb-8 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
-            Database catalogue mode: synthetic products are not mixed into these results. Search, price filters, sorting, stock indicators and total listing counts are not yet available for database listings.
+            Database catalogue mode: synthetic products are not mixed into these results. {categorySlug ? "Category filter: " + categorySlug + ". " : ""}Search, price filters, sorting, stock indicators and total listing counts are not yet available for database listings.
           </aside>
           <PublicListingGrid
             items={databasePage.items}
             nextCursor={databasePage.nextCursor}
             hasMoreCandidates={databasePage.hasMoreCandidates}
+            nextPageHref={databasePage.nextCursor ? "/products?" + new URLSearchParams({ ...(categorySlug ? { category: categorySlug } : {}), after: databasePage.nextCursor }).toString() : null}
+            emptyHref={categorySlug ? "/products?category=" + encodeURIComponent(categorySlug) : "/products"}
           />
         </main>
       );
@@ -109,6 +112,21 @@ export default async function ProductsPage({
 
     if (databasePage) databaseCatalogueEmpty = databasePage.items.length === 0;
   }
+  if (databaseCatalogueUnavailable && categorySlug) {
+    return (
+      <main className="section container">
+        <nav aria-label="Breadcrumb" className="section-description">
+          <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/products">Catalogue</Link>
+        </nav>
+        <section className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
+          <h1 className="font-serif text-2xl">Public category results unavailable</h1>
+          <p className="mt-2">Manticore could not load the database-backed category results. Synthetic listings are not shown for this category-filtered request.</p>
+          <Link href="/categories" className="mt-4 inline-flex font-medium underline underline-offset-4">Browse categories</Link>
+        </section>
+      </main>
+    );
+  }
+
   const rawCategory = valueOf(params, "category");
   const rawShop = valueOf(params, "shop");
   const rawBrand = valueOf(params, "brand");

@@ -73,6 +73,12 @@ test("returns only eligible public listing details and fails closed for invalid 
       isActive: true,
     });
     ids.categories.push(category._id);
+    const otherCategory = await Category.create({
+      name: "Other public category",
+      slug: testSlug("public-detail-other-category"),
+      isActive: true,
+    });
+    ids.categories.push(otherCategory._id);
 
     const seller = await SellerProfile.create({
       displayName: "Public detail test seller",
@@ -180,6 +186,23 @@ test("returns only eligible public listing details and fails closed for invalid 
       status: "active",
     });
     ids.listings.push(thirdOffer._id);
+    const otherCategoryProduct = await Product.create({
+      name: "Other category product",
+      slug: testSlug("public-detail-other-category-product"),
+      categoryId: otherCategory._id,
+      status: "approved",
+    });
+    ids.products.push(otherCategoryProduct._id);
+    const otherCategoryListing = await Listing.create({
+      productId: otherCategoryProduct._id,
+      sellerId: seller._id,
+      shopId: shop._id,
+      sellerSku: "OTHER-CATEGORY-" + suffix.toUpperCase(),
+      priceMinor: 25000,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(otherCategoryListing._id);
 
     const publicDetail = await getPublicListingById(listing._id.toString());
     assert.ok(publicDetail);
@@ -321,6 +344,44 @@ test("returns only eligible public listing details and fails closed for invalid 
       new Set([firstPage.items[0]?.listing.id, secondPage.items[0]?.listing.id]),
       new Set([listing._id.toString(), thirdOffer._id.toString()]),
     );
+
+    const categoryPageOne = await listPublicListings({ limit: 1, categorySlug: category.slug });
+    assert.equal(categoryPageOne.items.length, 1);
+    assert.ok(categoryPageOne.nextCursor);
+    assert.equal(categoryPageOne.items[0]?.product.slug, product.slug);
+    const categoryPageTwo = await listPublicListings({
+      limit: 1, categorySlug: category.slug, after: categoryPageOne.nextCursor,
+    });
+    assert.equal(categoryPageTwo.items.length, 1);
+    assert.ok(categoryPageTwo.nextCursor);
+    assert.equal(categoryPageTwo.items[0]?.product.slug, product.slug);
+    assert.notEqual(categoryPageOne.items[0]?.listing.id, categoryPageTwo.items[0]?.listing.id);
+    const categoryPageThree = await listPublicListings({
+      limit: 1, categorySlug: category.slug, after: categoryPageTwo.nextCursor,
+    });
+    assert.equal(categoryPageThree.items.length, 1);
+    assert.equal(categoryPageThree.nextCursor, null);
+    assert.equal(categoryPageThree.items[0]?.product.slug, product.slug);
+    const categoryPageIds = [
+      categoryPageOne.items[0]?.listing.id,
+      categoryPageTwo.items[0]?.listing.id,
+      categoryPageThree.items[0]?.listing.id,
+    ];
+    assert.equal(new Set(categoryPageIds).size, 3);
+    assert.deepEqual(new Set(categoryPageIds), new Set([
+      listing._id.toString(), secondOffer._id.toString(), thirdOffer._id.toString(),
+    ]));
+    assert.ok(!categoryPageIds.includes(otherCategoryListing._id.toString()));
+    const unknownCategoryPage = await listPublicListings({
+      categorySlug: testSlug("missing-public-category"),
+    });
+    assert.deepEqual(unknownCategoryPage.items, []);
+    const malformedCategoryPage = await listPublicListings({ categorySlug: "bad category slug" });
+    assert.deepEqual(malformedCategoryPage.items, []);
+    await Category.updateOne({ _id: category._id }, { $set: { isActive: false } });
+    const inactiveCategoryPage = await listPublicListings({ categorySlug: category.slug });
+    assert.deepEqual(inactiveCategoryPage.items, []);
+    await Category.updateOne({ _id: category._id }, { $set: { isActive: true } });
 
     const invalidCursorPage = await listPublicListings({ after: "not-an-object-id" });
     assert.deepEqual(invalidCursorPage.items, []);

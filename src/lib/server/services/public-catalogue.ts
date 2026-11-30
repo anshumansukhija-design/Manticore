@@ -1,6 +1,6 @@
 import "server-only";
 
-import { Types } from "mongoose";
+import { Types, type PipelineStage } from "mongoose";
 import { connectToDatabase } from "../db";
 import { Brand } from "../models/brand";
 import { Category } from "../models/category";
@@ -8,6 +8,8 @@ import { CategoryAttributeSet } from "../models/category-attributes";
 import { Listing, Product, ProductVariant } from "../models/catalogue";
 import { SellerProfile, Shop } from "../models/seller-shop";
 import { evaluateListingEligibility } from "./listing-eligibility";
+import { getPublicCategoryTree } from "./category-service";
+import type { CategoryTreeNode } from "./category-tree";
 
 export interface PublicListingDetail {
   listing: {
@@ -250,10 +252,27 @@ export interface PublicListingPage {
   hasMoreCandidates: boolean;
 }
 
+function findCategoryInPublicTree(roots: CategoryTreeNode[], slug: string): CategoryTreeNode | null {
+  const pending = [...roots].reverse();
+  const visited = new Set<string>();
+  while (pending.length > 0) {
+    const node = pending.pop();
+    if (!node || visited.has(node.id)) continue;
+    visited.add(node.id);
+    if (node.slug === slug) return node;
+    for (let index = node.children.length - 1; index >= 0; index -= 1) {
+      const child = node.children[index];
+      if (child) pending.push(child);
+    }
+  }
+  return null;
+}
+
 export async function listPublicListings(options: {
   limit?: number;
   after?: string | null;
   shopId?: string;
+  categorySlug?: string;
 } = {}): Promise<PublicListingPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
@@ -261,53 +280,80 @@ export async function listPublicListings(options: {
     : 24;
   const after = options.after ?? null;
   const shopId = options.shopId ?? null;
+  const rawCategorySlug = options.categorySlug ?? null;
+  const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
+  const emptyPage = (): PublicListingPage => ({ items: [], nextCursor: null, hasMoreCandidates: false });
 
-  if (after !== null && !Types.ObjectId.isValid(after)) {
-    return { items: [], nextCursor: null, hasMoreCandidates: false };
-  }
-  if (shopId !== null && !Types.ObjectId.isValid(shopId)) {
-    return { items: [], nextCursor: null, hasMoreCandidates: false };
+  if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
+  if (shopId !== null && !Types.ObjectId.isValid(shopId)) return emptyPage();
+  if (categorySlug !== null &&
+    (categorySlug.length > 180 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(categorySlug))) {
+    return emptyPage();
   }
 
   await connectToDatabase();
+  let categoryId: Types.ObjectId | null = null;
+  if (categorySlug !== null) {
+    const publicTree = await getPublicCategoryTree({ maxNodes: 1000 });
+    const category = findCategoryInPublicTree(publicTree, categorySlug);
+    if (!category) return emptyPage();
+    categoryId = new Types.ObjectId(category.id);
+  }
+
   const filter: Record<string, unknown> = { status: "active" };
   if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
   if (shopId !== null) filter.shopId = new Types.ObjectId(shopId);
 
   const scanLimit = 100;
-  const candidates = await Listing.find(filter)
-    .sort({ _id: 1 })
-    .limit(scanLimit + 1)
-    .select("_id")
-    .lean();
+  let candidates: Array<{ _id: Types.ObjectId }> = [];
+  if (categoryId !== null) {
+    const pipeline: PipelineStage[] = [
+      { $match: filter as PipelineStage.Match["$match"] },
+      {
+        $lookup: {
+          from: Product.collection.name,
+          localField: "productId",
+          foreignField: "_id",
+          as: "matchedProduct",
+        },
+      },
+      { $unwind: "$matchedProduct" },
+      { $match: { "matchedProduct.categoryId": categoryId, "matchedProduct.status": "approved" } },
+      { $sort: { _id: 1 } },
+      { $limit: scanLimit + 1 },
+      { $project: { _id: 1 } },
+    ];
+    candidates = await Listing.aggregate<{ _id: Types.ObjectId }>(pipeline).exec();
+  } else {
+    candidates = await Listing.find(filter)
+      .sort({ _id: 1 })
+      .limit(scanLimit + 1)
+      .select("_id")
+      .lean();
+  }
+
   const hasMoreCandidateRecords = candidates.length > scanLimit;
   const candidateIds = candidates.slice(0, scanLimit);
   const loadedListings: Array<PublicListingDetail | null> = [];
   const loadBatchSize = 12;
-
   for (let offset = 0; offset < candidateIds.length; offset += loadBatchSize) {
     const batch = candidateIds.slice(offset, offset + loadBatchSize);
-    loadedListings.push(
-      ...(await Promise.all(
-        batch.map((candidate) => getPublicListingById(candidate._id.toString())),
-      )),
-    );
+    loadedListings.push(...(await Promise.all(
+      batch.map((candidate) => getPublicListingById(candidate._id.toString())),
+    )));
   }
 
   const eligibleListings = loadedListings.filter(
     (listing): listing is PublicListingDetail => listing !== null,
   );
-  const hasMoreCandidates =
-    hasMoreCandidateRecords || eligibleListings.length > limit;
+  const hasMoreCandidates = hasMoreCandidateRecords || eligibleListings.length > limit;
   const items = eligibleListings.slice(0, limit);
   let nextCursor: string | null = null;
-
   if (eligibleListings.length > limit) {
     nextCursor = items.at(-1)?.listing.id ?? null;
   } else if (hasMoreCandidateRecords) {
     nextCursor = candidateIds.at(-1)?._id.toString() ?? null;
   }
-
   return { items, nextCursor, hasMoreCandidates };
 }
 
