@@ -1253,3 +1253,19 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46361932078](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361932078) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `0960008700c55d11d7d112b669f2b1d021028923`.
 - **Not done:** Brand profile UI, authenticity verification, product counts, brand CRUD/moderation, seller write/auth, inventory, checkout or market activation.
 - **Next approved batch:** `PUBLIC-BRAND-PROFILE-UI-1` modifies only `src/app/brands/[slug]/page.tsx` to render persisted brand identity and eligible public listing cards in DB mode.
+
+
+## PUBLIC-BRAND-PROFILE-UI-1 — database-backed brand profile (2026-11-30)
+- **Approval:** Exact route path `src/app/brands/[slug]/page.tsx` approved in the manifest.
+- **Changed path:** `src/app/brands/[slug]/page.tsx`.
+- **Implementation:** Database mode resolves only approved brand profiles, shows eligible public listing cards, and supports query/category/sort/cursor. Category and query/sort state is preserved in navigation. Unknown/unapproved slug returns notFound; database error is distinct and never falls back to synthetic products. Synthetic behavior remains when no database URI is configured.
+- **Self-review:** Checked no-demo-mixing in DB mode, no count/stock/authenticity claims, bounded cursor handling, category-tree flattening and safe public listing grid use.
+- **Verification:** Exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `11aac2913b1b8af1ac2bb4ecb73638727817d2da`.
+- **Not done:** Owner browser/mobile/keyboard/screen-reader acceptance; no brand authenticity, product counts, inventory, reviews, wishlist sync or checkout claims.
+
+## CI-INTEGRATION-ENV-FILE-1 — workflow environment fix (2026-11-30)
+- **Approval:** Exact workflow path `.github/workflows/ci.yml` approved in the manifest.
+- **Changed path:** `.github/workflows/ci.yml`.
+- **Implementation:** Added a deterministic copy of `.env.example` to ignored `.env` before test execution. The integration step explicitly supplies `MONGODB_URI`, which overrides template values.
+- **Self-review:** Verified no secret or production configuration was committed; the previous failure was the missing file required by Node's `--env-file=.env` option.
+- **Verification:** Exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) passed, including MongoDB integration, type-check and build.
