@@ -1968,3 +1968,27 @@ Purpose: add deterministic sorting to persisted public listings without breaking
 ### Boundaries
 - Read-only public listing sort only; no ranking/AI relevance, price history, inventory claims, new schema/dependency, production index deployment, seller write/auth, cart, checkout or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-SORT-1 — completion and verification (2026-11-30)
+- Implemented allowlisted `newest`, `price-low` and `price-high` sort modes for the persisted public catalogue. Existing shop-profile callers retain the default listing-ID order unless they explicitly request a sort.
+- Sorted pagination uses versioned base64url compound cursors (sort key + listing ID); cursor sort mismatch or malformed cursor fails closed. Both direct Listing queries and Product/Listing aggregation apply the same stable order and cursor conditions.
+- Database catalogue UI now offers newest and price ascending/descending and preserves sort with brand/category/query/price/cursor parameters.
+- Self-review/CI corrections: an added same-price fixture exposed an outdated exact-price assertion and a category-pagination test that assumed three listings; both test expectations were corrected to account for the fourth fixture and deterministic tie-break ordering.
+- Final exact-head CI [46356805977](https://github.com/anshumansukhija-design/Manticore/actions/runs/46356805977) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `1f786102b81655e5884f91f6b2d6afbce8970d80`.
+- No ranking/AI relevance, stock indicators, total counts, seller write/auth, inventory, checkout, production index deployment or market activation.
+
+## PUBLIC-CATALOGUE-SHOP-FILTER-1 — persisted public shop filter (approved 2026-11-30)
+Purpose: connect the existing catalogue shop filter to active persisted shops with approved sellers and eligible listings.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add bounded public shop options and validated `shopSlug` filtering | Options derive from active Shop + approved SellerProfile; slug resolves to public Shop ID; combine with brand/category/query/price/sort; existing `shopId` shop-profile callers remain compatible; cursor order and eligibility recheck preserved; unknown/suspended shop fails closed |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify shop selector and shop-scoped public catalogue | Public option projection excludes private IDs; suspended seller/shop excluded; shop-only, shop+brand/query/price filters; cursor continuation without duplicates; invalid slug fails closed; existing shop-profile ID pagination remains unchanged |
+| `src/app/products/page.tsx` | Add database-mode shop selector and preserve shop with all filters/cursors | Select uses bounded public options and truthful completeness disclosure; `shop` retained in first/next-page URLs; filtered empty/error DB results never fall back to synthetic listings |
+
+### Boundaries
+- Read-only public discovery only; no seller shop creation/edit/verification, seller auth, private business data, inventory, new schema/dependency, production index deployment, cart, checkout or market activation.
+- Shop options are bounded to 100 and do not claim a complete shop directory.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
