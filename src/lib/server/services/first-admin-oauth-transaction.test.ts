@@ -32,6 +32,7 @@ function fakeRepository(options: {
   existingIdentity?: string | null;
   failAudit?: boolean;
   failTransaction?: boolean;
+  settingsConflict?: boolean;
 } = {}) {
   const state: State = {
     admin: options.admin ?? false,
@@ -86,7 +87,7 @@ function fakeRepository(options: {
       state.identities.set(provider + ":" + providerSubject, userId);
     },
     enableProviderWithSerializationGuard: async (provider) => {
-      if (state.enabledProvider || state.settingsRevision !== 1) return null;
+      if (options.settingsConflict || state.enabledProvider || state.settingsRevision !== 1) return null;
       state.enabledProvider = provider;
       return ++state.settingsRevision;
     },
@@ -208,6 +209,19 @@ test("readiness and provider settings fail closed", async () => {
     { ok: false, code: "not_ready" },
   );
   assert.equal(fake.state.grants.length, 0);
+});
+
+test("settings conflict aborts all account and identity writes", async () => {
+  const fake = fakeRepository({ settingsConflict: true });
+  assert.deepEqual(
+    await bootstrapFirstAdminOAuth(input(), deps(fake.repository)),
+    { ok: false, code: "not_ready" },
+  );
+  assert.equal(fake.state.accounts.size, 0);
+  assert.equal(fake.state.identities.size, 0);
+  assert.equal(fake.state.grants.length, 0);
+  assert.equal(fake.state.audits.length, 0);
+  assert.equal(fake.state.enabledProvider, null);
 });
 
 test("audit and transaction failures roll back account, identity, grant and settings", async () => {
