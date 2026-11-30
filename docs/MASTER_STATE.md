@@ -989,3 +989,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Added the manifest-approved `src/auth.ts`, `src/app/api/auth/[...nextauth]/route.ts` and `src/lib/server/auth/auth-config.test.ts`. Configuration uses an empty provider list; no callbacks, adapter or account/role claims are configured. The route only exports Auth.js GET/POST handlers.
 - `AUTH_SECRET` remains an environment-only value; no secret was generated, shared or committed. No registration, login method, account model, seller/admin access or private route protection is enabled.
 - This status is implementation submitted, not verified. Check exact-head CI and run the dedicated auth test with the repository's Node/tsx test conventions. Browser acceptance of the disabled-provider endpoint is not yet claimed.
+
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — local verification findings (2026-11-30)
+- Owner ran lint successfully and reported 100/100 model tests passing.
+- Dedicated auth test initially failed because it imported the Auth.js runtime entrypoint, which loads Next.js modules incompatible with the Node test runner's `react-server` condition. Typecheck and production build also exposed config-type inference errors for optional properties.
+- Integration tests correctly refused the configured MongoDB URI because it was not loopback + `manticore_test`; do not weaken the safety guard or run integration tests against a remote/production database.
+- Corrective commits split pure typed config into `src/lib/server/auth/auth-config.ts`, made the runtime import it, and made the test import the pure module. Manifest updated with the exact new path. Exact-head CI/rerun remains pending; scaffold is not marked verified until then.
