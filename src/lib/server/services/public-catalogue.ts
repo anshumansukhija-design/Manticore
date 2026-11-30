@@ -409,6 +409,7 @@ export async function listPublicListings(options: {
   minPrice?: string | null;
   maxPrice?: string | null;
   brandSlug?: string;
+  shopSlug?: string;
   sort?: PublicListingSort;
 } = {}): Promise<PublicListingPage> {
   const requestedLimit = options.limit ?? 24;
@@ -424,6 +425,8 @@ export async function listPublicListings(options: {
   const sort = rawSort as PublicListingSort;
   const parsedCursor = after === null ? null : parsePublicListingCursor(after, sort);
   const shopId = options.shopId ?? null;
+  const rawShopSlug = options.shopSlug ?? null;
+  const shopSlug = rawShopSlug === null ? null : rawShopSlug.trim().toLowerCase();
   const rawCategorySlug = options.categorySlug ?? null;
   const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
   const rawBrandSlug = options.brandSlug ?? null;
@@ -436,6 +439,10 @@ export async function listPublicListings(options: {
 
   if (after !== null && !parsedCursor) return emptyPage();
   if (shopId !== null && !Types.ObjectId.isValid(shopId)) return emptyPage();
+  if (shopSlug !== null &&
+    (shopSlug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(shopSlug))) {
+    return emptyPage();
+  }
   if (categorySlug !== null &&
     (categorySlug.length > 180 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(categorySlug))) {
     return emptyPage();
@@ -476,12 +483,25 @@ export async function listPublicListings(options: {
     brandId = brand._id;
   }
 
+  let effectiveShopId = shopId ? new Types.ObjectId(shopId) : null;
+  if (shopSlug !== null) {
+    const shop = await Shop.findOne({ slug: shopSlug, status: "active" }).select("_id sellerId").lean();
+    if (!shop) return emptyPage();
+    const approvedSeller = await SellerProfile.findOne({
+      _id: shop.sellerId,
+      status: "approved",
+    }).select("_id").lean();
+    if (!approvedSeller) return emptyPage();
+    if (effectiveShopId && !effectiveShopId.equals(shop._id)) return emptyPage();
+    effectiveShopId = shop._id;
+  }
+
   const filter: Record<string, unknown> = { status: "active" };
   if (parsedCursor) {
     if (sort === "id") filter._id = { $gt: parsedCursor.id };
     else Object.assign(filter, publicListingCursorCondition(parsedCursor, sort));
   }
-  if (shopId !== null) filter.shopId = new Types.ObjectId(shopId);
+  if (effectiveShopId !== null) filter.shopId = effectiveShopId;
   if (Object.keys(priceMinorFilter).length > 0) filter.priceMinor = priceMinorFilter;
 
   const scanLimit = 100;
@@ -497,7 +517,7 @@ export async function listPublicListings(options: {
       if (sort === "id") listingFilter["matchedListings._id"] = { $gt: parsedCursor.id };
       else Object.assign(listingFilter, publicListingCursorCondition(parsedCursor, sort, "matchedListings."));
     }
-    if (shopId !== null) listingFilter["matchedListings.shopId"] = new Types.ObjectId(shopId);
+    if (effectiveShopId !== null) listingFilter["matchedListings.shopId"] = effectiveShopId;
     if (Object.keys(priceMinorFilter).length > 0) listingFilter["matchedListings.priceMinor"] = priceMinorFilter;
 
     const pipeline: PipelineStage[] = [
@@ -622,8 +642,8 @@ export async function listPublicShops(options: {
 } = {}): Promise<PublicShopDirectoryPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
-    ? Math.min(24, Math.max(1, requestedLimit))
-    : 24;
+    ? Math.min(100, Math.max(1, requestedLimit))
+    : 100;
   const after = options.after ?? null;
 
   if (after !== null && !Types.ObjectId.isValid(after)) {
@@ -683,4 +703,23 @@ export async function listPublicShops(options: {
   }
 
   return { items, nextCursor, hasMoreCandidates };
+}
+
+export interface PublicShopOption {
+  name: string;
+  slug: string;
+  sellerDisplayName: string;
+}
+
+export async function listPublicShopOptions(options: { limit?: number } = {}): Promise<PublicShopOption[]> {
+  const requestedLimit = options.limit ?? 100;
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(100, Math.max(1, requestedLimit))
+    : 100;
+  const page = await listPublicShops({ limit });
+  return page.items.map(({ shop, seller }) => ({
+    name: shop.name,
+    slug: shop.slug,
+    sellerDisplayName: seller.displayName,
+  }));
 }
