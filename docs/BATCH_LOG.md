@@ -1222,3 +1222,14 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46360706765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46360706765) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `308299fcb54f6543c490fc8f0664ba5a12ae26c3`.
 - **Not done:** Brand authenticity verification, brand route/UI DB integration, product counts/availability, moderation writes, seller auth/write, inventory, checkout or market activation.
 - **Next approved batch:** `PUBLIC-BRAND-DIRECTORY-FILTERS-1` adds safe name search and active category subtree filtering to the existing service and integration test.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — approved service filter batch (2026-11-30)
+- Approval: Exact two code paths approved in docs/PROJECT_MANIFEST.md.
+- Changed paths: src/lib/server/services/public-catalogue.ts, src/lib/server/services/public-catalogue.integration.test.ts.
+- Implementation: Added trimmed/case-insensitive literal-safe brand-name search (80-character cap) and active category-subtree filtering. Invalid/inactive category and malformed/overlong inputs fail closed; approved-only status, public DTO projection and stable ObjectId cursor pagination remain in force.
+- Test additions: case-insensitive matching; regex-special query literal; query length cap; invalid/inactive category; active child brand inclusion; inactive-category brand exclusion; combined query/category cursor pages without duplicates.
+- Self-review correction: A malformed escape expression introduced by scripted editing was detected in diff review and replaced by explicit character-by-character regex escaping before final head. A category fixture assertion was also corrected to check the second page because the child brand falls beyond the first 24 results.
+- Final code head: 20ab79f6b3d16c05a09d9227394a542c67ac1b0e; latest test commit 2c102c5a44ed360c9b949bb4208e04e4f5952b8c.
+- Verification: CI/status checks are not exposed by the current connected workflow-run/status view for this push commit; lint/model/integration/typecheck/build are therefore pending evidence, not passed. Owner browser/mobile/accessibility acceptance remains pending.
+- Next: verify exact head; then approve/implement separate brand directory route/UI. No brand creation/moderation, authenticity verification, product counts, seller write/auth, inventory, checkout or market activation.
