@@ -2484,3 +2484,19 @@ The first local verification exposed that importing `src/auth.ts` in the Node te
 | `src/lib/server/auth/auth-config.test.ts` | Import the pure config without loading Next.js/Auth.js runtime | Test provider-free config and no callbacks/adapter/events; test runs under current Node/tsx command |
 
 No account, provider, role, dashboard, or production auth behavior is added.
+
+## ACCOUNT-IDENTITY-MODEL-1 — approved by owner request (2026-11-30)
+Purpose: establish the minimum persisted account identity and lifecycle model needed before authentication, customer account, seller ownership and private workflows. This batch is framework/provider-neutral and does not enable sign-in.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/user-account.ts` | Add a strict Mongoose User account model compatible with standard Auth.js user identity fields plus a safe account lifecycle | Normalized unique email; optional display name and image; nullable email verification timestamp; account status defaults active and is limited to active/suspended/closed; timestamps; no self-selected seller/admin privilege, password field, secret or KYC data |
+| `src/lib/server/models/user-account.test.ts` | Unit-test account validation, normalization, defaults, strict-field rejection and declared indexes | Valid account validates; malformed/missing email fails; email trims/lowercases; status default and enum enforced; privileged role/password/KYC fields rejected; unique normalized email index is declared |
+
+### Boundaries and dependency gates
+- Owner instruction on 2026-11-30 authorizes implementation of missing important website requirements in dependency-safe batches; this exact two-file batch is approved.
+- Auth.js framework is selected, but login method/provider, email delivery, account recovery and production session strategy remain owner/provider gates. This model does not activate authentication.
+- Customer is the default marketplace capability; seller access must come from a separately approved SellerProfile/Shop ownership workflow, and staff/admin permissions must be separately assigned and server-enforced. No role or privilege is accepted from public account input.
+- No migration, production index deployment, adapter, API, registration/sign-in route, password handling, provider credential, private dashboard or seller onboarding is included.
+- Acceptance: inspect exact diff; run model tests, lint, typecheck and production build; record CI evidence on the final code head.
