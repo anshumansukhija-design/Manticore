@@ -1360,3 +1360,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head `6344b8335a66b671726681adc7d03e8746cd5641` passed exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Database mode shows up to eight approved public brand identities linking to existing brand profiles. Empty/error states do not mix synthetic brand cards; disclosure distinguishes synthetic category shortcuts/counts when local category reads are disabled.
 - No product totals, authenticity badge, brand CRUD or seller/commerce behavior. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — final verification (2026-11-30)
+
+- Final code head `b60368aba146000e501f60215d130156041e2220` passed exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Database category pages show up to eight approved brands associated with the selected active category/subtree, with profile links. Brand lookup runs concurrently with listings and has an independent error state; it does not hide eligible listings.
+- No synthetic brand mix, product counts or authenticity claims. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
