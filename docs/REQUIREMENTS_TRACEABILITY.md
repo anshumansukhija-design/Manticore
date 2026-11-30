@@ -646,3 +646,12 @@ Integration verifies two eligible offers sorted by price, plus exclusion of mism
 | PUBLIC-LISTING-PAGE-01 | Cursor-paginated active listing query with optional shop filter, eligibility enforcement and bounded scan | `src/lib/server/services/public-catalogue.ts`, MongoDB integration; exact-head CI 46327862583 | implemented as read-only query service; no route/UI |
 
 Integration verifies two eligible shop listings across successive pages, excludes draft/variant mismatch, preserves unique IDs and fails closed on invalid cursor/shop ID. No total count or production migration is included.
+
+
+## PUBLIC-PRODUCT-DETAIL-UI-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PUBLIC-PRODUCT-DETAIL-UI-01 | Prefer eligible database-backed offers on product detail; safely disclose synthetic fallback | `src/app/products/[slug]/page.tsx`, `src/components/public-product-offers.tsx`; exact-head CI 46328757042 | implemented read-only; no seller write/checkout |
+
+The component uses sanitized public DTO fields and labels offer condition, shop/seller profile names, price/currency and optional variant. It does not show stock, seller SKU or checkout affordance.

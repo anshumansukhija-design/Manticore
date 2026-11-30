@@ -595,3 +595,13 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Candidate scan bounded to 100; detail concurrency bounded to 12; nextCursor/hasMoreCandidates reflect continuation.
 - [x] Exact-head CI [46327862583](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327862583) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] No route/UI, total count, search facets, auth/RBAC, migration/index deployment, seed or local browser acceptance was performed.
+
+
+## PUBLIC-PRODUCT-DETAIL-UI-1 QA evidence — 2026-11-30
+- [x] Database offer service is called only when `MONGODB_URI` is configured and is lazily imported at runtime.
+- [x] Eligible database offers render separately from synthetic data.
+- [x] Empty eligible result and DB lookup failure show distinct honest notices before synthetic fallback.
+- [x] Public component renders sanitized product/offer fields; no stock, SKU, cart or checkout claims.
+- [x] Internal navigation uses framework links; responsive grid and semantic sections/labels included.
+- [x] Exact-head CI [46328757042](https://github.com/anshumansukhija-design/Manticore/actions/runs/46328757042) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] Owner browser, mobile layout, keyboard/touch and screen-reader acceptance pending; no production seed/migration or market activation.

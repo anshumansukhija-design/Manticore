@@ -1047,3 +1047,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Confirmed cursor advances through filtered candidates, returned items are not duplicated, invalid IDs fail closed and integration fixtures are isolated/cleaned. No UI/API route or database migration.
 - **Verification:** Code commit `375f81f8eeced4a6e175d02dc7a42a3e204f7962`; exact-head GitHub Actions run [46327862583](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327862583) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Limitations:** No local browser acceptance, public route, total count, marketplace search, seller auth/write service, production records or market activation.
+
+
+## PUBLIC-PRODUCT-DETAIL-UI-1 — implementation and self-review (2026-11-30)
+- **Approval:** exact two paths approved in `docs/PROJECT_MANIFEST.md` before coding.
+- **Changed paths:** `src/app/products/[slug]/page.tsx`, `src/components/public-product-offers.tsx`.
+- **Self-review:** typed public DTO; DB lookup gated by `MONGODB_URI` and lazily imported; real offers never mixed with synthetic items; empty result vs connection failure distinguished; private seller data and seller SKU excluded; no stock or checkout assertion; internal navigation uses Next Link.
+- **Verification:** code head `1a31f7d6b88764b1255ed5a0ab134108d931b8eb`; exact-head CI [46328757042](https://github.com/anshumansukhija-design/Manticore/actions/runs/46328757042) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Not done:** local browser acceptance, production data/import, seller auth/write flow, inventory, cart, checkout or market activation.

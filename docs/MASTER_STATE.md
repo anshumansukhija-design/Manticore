@@ -731,3 +731,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added stable ObjectId cursor listing query, optional shop scope, active candidate scan, reused eligibility validator, bounded scan and 12-concurrent detail batches.
 - Integration verifies two eligible shop listings across pages, ineligible records skipped, cursor progression, no duplicate IDs and invalid input fail-closed.
 - Service-only; no route/UI, search/facets, total count, seller authorization, production migration/index deployment or local browser acceptance.
+
+
+## PUBLIC-PRODUCT-DETAIL-UI-1 — completed (2026-11-30)
+- Exact code head `1a31f7d6b88764b1255ed5a0ab134108d931b8eb`; exact-head CI [46328757042](https://github.com/anshumansukhija-design/Manticore/actions/runs/46328757042) passed Compose, install, lint, server model tests, MongoDB integration, type-check and production build.
+- Product detail now prefers eligible DB-backed public offers when configured; empty/error states remain clearly separated from the labeled synthetic fallback.
+- Read-only offer component displays only sanitized public product/offer fields; no stock or checkout is asserted.
+- Owner browser/responsive/keyboard/screen-reader acceptance remains pending; no production records or seller write flow added.

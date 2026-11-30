@@ -320,3 +320,10 @@ Bounded cursor listing service and integration coverage are implemented; exact-h
 3. Resolve auth/session before seller edit, listing creation, inventory, cart or checkout.
 4. Plan database index preflight/migrations and controlled import/moderation before any real assortment is activated.
 5. Do not claim a complete production assortment or public market from model/service foundations alone.
+
+
+## PUBLIC-PRODUCT-DETAIL-UI-1 dependency update (2026-11-30)
+
+The existing product detail route now consumes the verified read-only public offer service when `MONGODB_URI` is present. Eligible DB offers render in a dedicated responsive component. If no eligible offer is returned, the synthetic fallback is separately labeled; database errors have a distinct fallback notice.
+
+Next: connect the public catalogue/browse route to `listPublicListings` with cursor pagination and explicit synthetic demo fallback. Owner browser acceptance is still required. Seller write actions, auth, inventory, cart and checkout remain blocked.

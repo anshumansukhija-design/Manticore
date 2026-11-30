@@ -1649,3 +1649,12 @@ Purpose: let an existing product-detail route display real persisted eligible of
 - Synthetic fallback remains visibly labeled and is never mixed into real database offers. If DB lookup fails, show an honest fallback notice.
 - No new API route, seller/admin write route, checkout, inventory reservation, migration/index deployment, seed or market activation is approved. No local browser acceptance is claimed.
 - Acceptance requires exact-path diff review, lint, type-check and production build in GitHub Actions; owner browser/responsive/keyboard/screen-reader review remains pending.
+
+
+## PUBLIC-PRODUCT-DETAIL-UI-1 — completion evidence (2026-11-30)
+
+The approved 2-file batch is implemented:
+- `src/app/products/[slug]/page.tsx`: when `MONGODB_URI` is configured, lazily loads the read-only public offer service; eligible persisted offers take precedence. If no eligible DB offer exists or lookup fails, the page clearly labels the synthetic demo fallback and distinguishes lookup failure from an empty eligible result.
+- `src/components/public-product-offers.tsx`: responsive read-only product/offer section with sanitized product attributes, seller/shop public names, price/currency, condition and optional variant; no seller SKU, stock or checkout claim. Internal navigation uses Next Link.
+- Exact implementation head `1a31f7d6b88764b1255ed5a0ab134108d931b8eb`; exact-head CI [46328757042](https://github.com/anshumansukhija-design/Manticore/actions/runs/46328757042) passed Compose validation, dependency install, lint, server model tests, MongoDB integration, type-check and production build.
+- No database seed, route for seller writes, migration/index deployment, cart/checkout, inventory reservation, market activation or local browser acceptance.
