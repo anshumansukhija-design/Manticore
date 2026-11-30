@@ -2774,3 +2774,10 @@ Purpose: provide a server-side, secret-safe readiness diagnostic before any auth
 - Diagnostic only: no Auth.js provider wiring, method settings mutation, admin route/UI, login UI, account linking or activation.
 - Phone/email OTP remain blocked until an OTP delivery provider/adapter and abuse/security controls are implemented. Google/Apple credentials being present does not mean OAuth integration is operational.
 - Acceptance: exact diff review; tests, lint, type-check and production build on exact head.
+
+
+## AUTH-METHOD-READINESS-1 — exact-head verification (2026-11-30)
+- Added a pure readiness diagnostic covering the owner-approved four methods in catalogue order. It reports required environment variable names, credential-presence state, integration availability, enablement gate and non-secret blockers; it never returns environment values.
+- Google/Apple required environment names are checked separately from provider/account integration. Phone/email check generic delivery configuration names, but remain blocked because the delivery adapters/providers and verification flows are not implemented.
+- Exact-head CI [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120) passed on `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`: Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Diagnostic only: no provider wiring, method activation, admin settings route, login UI or account linking is live.

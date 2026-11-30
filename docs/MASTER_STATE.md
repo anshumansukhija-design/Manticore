@@ -1101,3 +1101,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Integration verifies persisted allowed fields, rejects injected `accessToken` and missing user actor, and removes only its test-owned record.
 - Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`: lint, model tests, MongoDB integration, type-check and production build.
 - No auth/admin caller exists. The helper does not authenticate, authorize or make a separate privileged mutation atomic with the audit event. Production database least-privilege controls remain pending.
+
+
+## AUTH-METHOD-READINESS-1 — exact-head CI verified (2026-11-30)
+- Added a secret-safe readiness diagnostic for Google, phone/SMS OTP, email OTP and Apple. It returns only missing environment variable names and non-secret blockers, never values.
+- Distinguishes credentials/configuration present from integration available; `canEnable` remains false for all methods while Auth.js provider/account mapping and OTP delivery/verification adapters are absent.
+- Exact-head CI [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120) passed on `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`: lint, model tests, MongoDB integration, type-check and production build.
+- Next authentication work requires provider wiring and trusted account mapping; phone/email additionally require delivery provider selection and abuse/security controls. No method is active.

@@ -1497,3 +1497,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - The service accepts unknown input at its boundary, rejects unknown keys and invalid actor/scope metadata before DB connection, normalizes trusted user ID to ObjectId, inserts only, and returns the event ID.
 - Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`: Compose, install, lint, model tests, isolated MongoDB integration, type-check and build.
 - No route, auth, admin grant or privileged business mutation was added; callers must be trusted and handle audit/state atomicity.
+
+
+## AUTH-METHOD-READINESS-1 — implementation and exact-head verification (2026-11-30)
+- Added `src/lib/server/auth/auth-method-readiness.ts` and tests; registered the test in `test:models`.
+- Readiness checks use injected environment values for deterministic tests, return missing variable names only, and never include credentials/URLs in output. OTP readiness includes generic sender/provider/API-key configuration while still reporting the adapter as unimplemented.
+- Exact-head CI [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120) passed on `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`: Compose, install, lint, model tests, isolated MongoDB integration, type-check and build.
+- No provider or OTP delivery implementation, admin settings mutation or sign-in behavior was added.

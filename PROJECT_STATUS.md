@@ -161,3 +161,9 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Strict server-only audit append helper and isolated MongoDB integration are implemented and CI-verified (run [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607), commit `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`).
 - The service validates an allowlisted event shape, rejects unknown/sensitive fields, appends via the guarded model and returns only an event ID.
 - No route or trusted admin/auth caller is live; privileged actions are not yet coupled atomically to audit events. Production write-only DB permissions remain pending.
+
+
+## Auth method readiness diagnostic — 2026-11-30
+- Secret-safe readiness diagnostic and tests are implemented and exact-head CI verified (run [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120), commit `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`).
+- It reports configuration presence and blockers without exposing values. No method can currently be enabled: Google/Apple provider/account mapping and phone/email delivery/verification integrations are not implemented.
+- This does not activate sign-in or admin controls. Provider credentials belong in secure environment configuration, never in chat or repository files.

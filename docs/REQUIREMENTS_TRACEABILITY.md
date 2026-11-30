@@ -932,3 +932,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: strict Zod allowlist; unknown credential field rejection; user/system actor consistency; scope pair validation; append-only model insert; returned ID and readback of only approved fields.
 - Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`.
 - Not implemented: auth/admin caller, role enforcement, transactional coupling to privileged mutations, production write-only DB role or admin UI.
+
+
+## Auth method readiness — verification record (2026-11-30)
+- Evidence: `src/lib/server/auth/auth-method-readiness.ts` and `.test.ts`; included in `test:models`.
+- Verified: owner-approved catalogue order; Google/Apple environment-name diagnostics; generic phone/email delivery configuration; no credential/URL value leakage; all methods remain not enableable until integration is available.
+- Exact-head CI [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120) passed on `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`.
+- Not implemented: OAuth providers, verified account linking, OTP sender/provider, OTP challenge/recovery, admin method settings or login UI.
