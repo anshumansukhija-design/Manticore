@@ -228,7 +228,7 @@ export function createFirstAdminBootstrapRepository(): FirstAdminBootstrapReposi
       const current = await AuthMethodSettings.findOne({ key: "primary", revision: input.expectedRevision })
         .session(session).lean();
       if (!current || !validSettingsMethods(current.methods)) return null;
-      const methods = current.methods.map((entry) => ({
+      const methods = current.methods.map((entry: { methodId: AuthMethodId; enabled: boolean; position: number }) => ({
         methodId: entry.methodId,
         enabled: entry.methodId === input.provider,
         position: entry.position,
