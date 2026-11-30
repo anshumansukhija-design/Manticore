@@ -2244,7 +2244,7 @@ Purpose: include approved persisted brand identities in database-mode predictive
 - Synthetic mode retains its synthetic brand counts/disclosure. No product counts or authenticity claim is made.
 - Included in exact-head full CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612), passed on `3e9945caff24a53745516f0de3c95e3f80b3bca8`.
 
-## PUBLIC-DB-BRAND-SUGGESTIONS-1 — implementation record; CI pending (2026-11-30)
+## PUBLIC-DB-BRAND-SUGGESTIONS-1 — implementation verified (2026-11-30)
 - Added bounded approved-brand search suggestions to `src/lib/server/services/public-search-suggestions.ts`, linking to the existing persisted `/products?brand=<slug>` filter with public identity only and `isSynthetic: false`.
 - Added MongoDB integration assertions in `src/lib/server/services/public-catalogue.integration.test.ts` for approved brand suggestion, correct filter link, and draft/suspended exclusion.
-- Code head: `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Exact-head CI run [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) is in progress; do not mark verified until it completes successfully. Owner browser/accessibility acceptance remains pending.
+- Code head: `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/accessibility acceptance remains pending.
