@@ -144,3 +144,16 @@ test("rejects invalid reason, malformed readiness and enablement without full re
     ),
   })), null);
 });
+
+test("rejects duplicate or internally inconsistent readiness entries", () => {
+  assert.equal(buildAuthMethodSettingsCommand(baseInput({
+    readiness: [...allReady.slice(0, 3), allReady[0]!],
+  })), null);
+  assert.equal(buildAuthMethodSettingsCommand(baseInput({
+    readiness: allReady.map((item) =>
+      item.methodId === "google"
+        ? { ...item, canEnable: true, integrationAvailable: false }
+        : item,
+    ),
+  })), null);
+});

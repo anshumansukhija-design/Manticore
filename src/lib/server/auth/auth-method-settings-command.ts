@@ -55,6 +55,62 @@ function hasStrictEntryShape(value: unknown): value is AuthMethodSettingsEntry {
   );
 }
 
+
+function isValidReadinessCatalogue(
+  readiness: readonly AuthMethodReadiness[] | null | undefined,
+): readiness is readonly AuthMethodReadiness[] {
+  if (!Array.isArray(readiness) || readiness.length !== AUTH_METHOD_IDS.length) {
+    return false;
+  }
+
+  const seen = new Set<string>();
+  const expectedKeys = new Set([
+    "methodId",
+    "credentialsPresent",
+    "missingEnvironment",
+    "integrationAvailable",
+    "canEnable",
+    "blockers",
+  ]);
+
+  for (const item of readiness) {
+    if (!isRecord(item)) return false;
+    const keys = Object.keys(item);
+    if (
+      keys.length !== expectedKeys.size ||
+      !keys.every((key) => expectedKeys.has(key)) ||
+      typeof item.methodId !== "string" ||
+      !allowedMethodIds.has(item.methodId) ||
+      seen.has(item.methodId) ||
+      typeof item.credentialsPresent !== "boolean" ||
+      typeof item.integrationAvailable !== "boolean" ||
+      typeof item.canEnable !== "boolean" ||
+      !Array.isArray(item.missingEnvironment) ||
+      !item.missingEnvironment.every((name) => typeof name === "string") ||
+      !Array.isArray(item.blockers) ||
+      !item.blockers.every((blocker) => typeof blocker === "string"
+      )
+    ) {
+      return false;
+    }
+
+    if (
+      item.canEnable === true &&
+      (
+        item.credentialsPresent !== true ||
+        item.integrationAvailable !== true ||
+        item.missingEnvironment.length !== 0
+      )
+    ) {
+      return false;
+    }
+
+    seen.add(item.methodId);
+  }
+
+  return AUTH_METHOD_IDS.every((methodId) => seen.has(methodId));
+}
+
 function readinessAllowsEnable(
   methodId: AuthMethodId,
   readiness: readonly AuthMethodReadiness[] | null | undefined,
@@ -109,6 +165,8 @@ export function buildAuthMethodSettingsCommand(input: {
     ? input.changeReason.trim()
     : "";
   if (reason.length < 8 || reason.length > 500) return null;
+
+  if (!isValidReadinessCatalogue(input.readiness)) return null;
 
   if (!Array.isArray(input.methods) || input.methods.length !== AUTH_METHOD_IDS.length) {
     return null;
