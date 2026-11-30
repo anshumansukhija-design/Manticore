@@ -1577,3 +1577,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added pure policy and unit tests; registered tests in `test:models`.
 - Self-review confirms this helper does not create accounts, bypass Auth.js itself, issue grants or trust request-supplied admin state. Caller must supply trusted admin-state result.
 - Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`: lint, tests, MongoDB integration, type-check and production build.
+
+
+## FIRST-ADMIN-OAUTH-RESOLVER-INTEGRATION-1 — implementation and exact-head verification (2026-11-30)
+- Updated `src/lib/server/services/oauth-account.ts` and its tests to query active platform-admin state from trusted MongoDB AccessGrant + active UserAccount records and apply the already-tested configured verified-email policy only when the selected OAuth method is disabled.
+- The exception is limited to Google/Apple, exact normalized configured/provider-verified email match, and explicitly absent active-admin state. It returns/creates only a normal canonical account and provider identity; it does not create grants or enable methods.
+- Exact-head CI [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970) passed on `3ea02f55ba14c0aaae3b92d82968f368f361194b`: Compose/rs0, install, lint, model/service tests, MongoDB integration, type-check and production build.
+- Next: approved `FIRST-ADMIN-BOOTSTRAP-SERVICE-1` service + deterministic tests + loopback MongoDB transaction integration. The owner-run CLI is a later separate batch.
