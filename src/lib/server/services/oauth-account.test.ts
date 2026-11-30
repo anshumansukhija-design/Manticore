@@ -105,9 +105,9 @@ test("disabled methods fail closed without creating an account", async () => {
   assert.equal(repository.createdUsers.length, 0);
 });
 
-test("first-admin callback delegates to the atomic bootstrap and returns its canonical owner ID", async () => {
+test("first-admin callback delegates to the atomic bootstrap even when OAuth is enabled", async () => {
   const repository = new FakeRepository();
-  repository.enabled = false;
+  repository.enabled = true;
   let received: unknown;
   const bootstrapper = async (input: unknown) => {
     received = input;
