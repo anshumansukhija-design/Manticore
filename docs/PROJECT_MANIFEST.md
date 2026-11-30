@@ -1992,3 +1992,33 @@ Purpose: connect the existing catalogue shop filter to active persisted shops wi
 - Read-only public discovery only; no seller shop creation/edit/verification, seller auth, private business data, inventory, new schema/dependency, production index deployment, cart, checkout or market activation.
 - Shop options are bounded to 100 and do not claim a complete shop directory.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-SORT-1 — final test correction and verification
+- Final test fixture was extended for an equal-price offer. The first test attempt exposed an exact-price assertion type mismatch; the next exposed an outdated category-page count. Both were corrected without changing service behavior.
+- Final exact-head CI [46356805977](https://github.com/anshumansukhija-design/Manticore/actions/runs/46356805977) passed all checks on `1f786102b81655e5884f91f6b2d6afbce8970d80`.
+- Equal-price ordering is now explicitly tested across cursor pages; the category cursor fixture includes all four eligible listings.
+
+## PUBLIC-CATALOGUE-SHOP-FILTER-1 — completion and verification (2026-11-30)
+- Implemented the exact approved three-file batch: `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, and `src/app/products/page.tsx`.
+- Public shop options derive from the existing active-shop/approved-seller directory query and are bounded to 100. The DTO exposes shop name/slug and seller display name only.
+- Public catalogue resolves a normalized shop slug to an active Shop whose SellerProfile is approved, then applies the Shop ID to direct Listing or Product/Listing aggregation. Existing `shopId` callers and ID cursor behavior remain compatible.
+- The database catalogue now has a shop selector and preserves shop with brand/category/query/price/sort/cursor. Unknown shops and shops with suspended sellers fail closed; filtered DB results never fall back to synthetic listings.
+- Integration covers shop-only, shop+brand/query/price, cursor continuation, public option projection, unknown slug and suspended seller exclusion.
+- Exact-head CI [46357272286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357272286) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `322425c1c10294c016a64398400b83ff8eaf5a47`.
+- No seller shop creation/edit/verification, seller auth, private business data, inventory, checkout, production index deployment or market activation.
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — parent category includes descendants (approved 2026-11-30)
+Purpose: make public category filtering include eligible listings in active descendant categories, matching hierarchical category browsing.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Resolve selected active category and collect active descendant category IDs from the public tree | Cycle-safe traversal; selected parent and active descendants are included; inactive/missing nodes excluded; category scope combines with brand/shop/query/price/sort; cursor and eligibility recheck preserved |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify parent/child category filtering | Parent filter returns direct and child-category listings; child filter returns child only; inactive child and unknown category fail closed; pagination has no duplicates; fixture cleanup remains isolated |
+| `src/app/products/page.tsx` | Clarify DB category filter behavior | Category filter disclosure says active subcategories are included; preserve existing category slug in all query/cursor URLs |
+
+### Boundaries
+- Read-only category discovery only; no category editing, migration, schema/dependency, taxonomy activation, seller write/auth, inventory, checkout or market activation.
+- Public category tree remains bounded by the existing service safeguards.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
