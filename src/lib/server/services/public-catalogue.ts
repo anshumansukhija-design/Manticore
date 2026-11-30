@@ -432,12 +432,17 @@ export interface PublicBrandDirectoryPage {
 export async function listPublicBrands(options: {
   limit?: number;
   after?: string | null;
+  query?: string;
+  categorySlug?: string;
 } = {}): Promise<PublicBrandDirectoryPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
     ? Math.min(24, Math.max(1, requestedLimit))
     : 24;
   const after = options.after ?? null;
+  const query = options.query?.trim() ?? "";
+  const rawCategorySlug = options.categorySlug ?? null;
+  const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
   const emptyPage = (): PublicBrandDirectoryPage => ({
     items: [],
     nextCursor: null,
@@ -445,10 +450,33 @@ export async function listPublicBrands(options: {
   });
 
   if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
+  if (query.length > 80) return emptyPage();
+  if (categorySlug !== null &&
+    (categorySlug.length > 180 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(categorySlug))) {
+    return emptyPage();
+  }
 
   await connectToDatabase();
   const filter: Record<string, unknown> = { status: "approved" };
   if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
+  if (query) {
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\  if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
+
+  await connectToDatabase();
+  const filter: Record<string, unknown> = { status: "approved" };
+  if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
+
+  const brands = await Brand.find(filter)");
+    filter.name = { $regex: escapedQuery, $options: "i" };
+  }
+  if (categorySlug !== null) {
+    const publicTree = await getPublicCategoryTree({ maxNodes: 1000 });
+    const category = findCategoryInPublicTree(publicTree, categorySlug);
+    if (!category) return emptyPage();
+    const categoryIds = collectCategorySubtreeIds(category);
+    if (categoryIds.length === 0) return emptyPage();
+    filter.categoryIds = { $in: categoryIds };
+  }
 
   const brands = await Brand.find(filter)
     .sort({ _id: 1 })

@@ -258,6 +258,13 @@ test("returns only eligible public listing details and fails closed for invalid 
       isActive: true,
     });
     ids.categories.push(childCategory._id);
+    const childAssociatedBrand = await Brand.create({
+      name: "Brand assigned to child category",
+      slug: testSlug("brand-assigned-to-child-category"),
+      categoryIds: [childCategory._id],
+      status: "approved",
+    });
+    ids.brands.push(childAssociatedBrand._id);
     const childProduct = await Product.create({
       name: "Nested child category product",
       slug: testSlug("nested-child-category-product"),
@@ -467,6 +474,9 @@ test("returns only eligible public listing details and fails closed for invalid 
     const parentWithoutInactiveChild = await listPublicListings({ categorySlug: category.slug });
     assert.ok(!parentWithoutInactiveChild.items.some((item) => item.listing.id === childListing._id.toString()));
     assert.deepEqual((await listPublicListings({ categorySlug: childCategory.slug })).items, []);
+    const parentBrandsWithoutInactiveChild = await listPublicBrands({ categorySlug: category.slug });
+    assert.ok(!parentBrandsWithoutInactiveChild.items.some((item) => item.slug === childAssociatedBrand.slug));
+    assert.deepEqual((await listPublicBrands({ categorySlug: childCategory.slug })).items, []);
     await Category.updateOne({ _id: childCategory._id }, { $set: { isActive: true } });
     assert.ok(!categoryPageIds.includes(otherCategoryListing._id.toString()));
     const unknownCategoryPage = await listPublicListings({
@@ -685,6 +695,34 @@ test("returns only eligible public listing details and fails closed for invalid 
     const invalidBrandDirectory = await listPublicBrands({ after: "invalid-cursor" });
     assert.deepEqual(invalidBrandDirectory.items, []);
     assert.equal(invalidBrandDirectory.nextCursor, null);
+
+    const matchingBrandSearch = await listPublicBrands({ query: "PUBLIC DIRECTORY BRAND 01" });
+    assert.deepEqual(
+      matchingBrandSearch.items.map((item) => item.slug),
+      [directoryBrands[0]!.slug],
+    );
+    assert.deepEqual((await listPublicBrands({ query: "[" })).items, []);
+    assert.deepEqual((await listPublicBrands({ query: "x".repeat(81) })).items, []);
+
+    const parentCategoryBrands = await listPublicBrands({ categorySlug: category.slug });
+    assert.ok(parentCategoryBrands.items.some((item) => item.slug === childAssociatedBrand.slug));
+    const childCategoryBrands = await listPublicBrands({ categorySlug: childCategory.slug });
+    assert.ok(childCategoryBrands.items.some((item) => item.slug === childAssociatedBrand.slug));
+    const filteredBrandPageOne = await listPublicBrands({
+      limit: 24,
+      query: "public directory brand",
+      categorySlug: category.slug,
+    });
+    assert.equal(filteredBrandPageOne.items.length, 24);
+    assert.ok(filteredBrandPageOne.nextCursor);
+    const filteredBrandPageTwo = await listPublicBrands({
+      limit: 24,
+      query: "public directory brand",
+      categorySlug: category.slug,
+      after: filteredBrandPageOne.nextCursor,
+    });
+    assert.equal(filteredBrandPageTwo.items.length, 1);
+    assert.ok(!filteredBrandPageOne.items.some((item) => filteredBrandPageTwo.items.some((next) => next.slug === item.slug)));
 
     const brandPageOne = await listPublicListings({ limit: 1, brandSlug: brand.slug });
     assert.equal(brandPageOne.items.length, 1);
