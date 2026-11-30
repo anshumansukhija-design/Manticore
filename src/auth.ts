@@ -1,15 +1,7 @@
 import "server-only";
 
-import NextAuth, { type NextAuthConfig } from "next-auth";
+import NextAuth from "next-auth";
+import { authConfig } from "./lib/server/auth/auth-config";
 
-/**
- * Framework-only configuration.
- *
- * No provider is enabled until the owner approves a sign-in method and its
- * verification, recovery, abuse-prevention, and operational controls.
- */
-export const authConfig = {
-  providers: [],
-} satisfies NextAuthConfig;
-
+export { authConfig };
 export const { handlers, auth, signIn, signOut } = NextAuth(authConfig);
