@@ -2174,3 +2174,15 @@ Purpose: make the existing integration-test command's required `.env` file avail
 ### Boundaries
 - CI/test-environment-only change; no runtime behavior, dependencies, database schema, production secrets, or deployment changes.
 - Acceptance: workflow syntax, integration test step, lint/model/integration/typecheck/build on final head.
+
+
+## PUBLIC-BRAND-PROFILE-UI-1 — completion and verification (2026-11-30)
+- Implemented the approved route path `src/app/brands/[slug]/page.tsx` in database mode using `getPublicBrandBySlug`, active public category tree and `listPublicListings`.
+- Approved brand profiles show eligible public listing cards with bounded query, category subtree filter, supported price sort and cursor continuation; filter state is preserved in links. Unknown/unapproved brands return notFound. Database errors show a distinct error state and never fall back to synthetic brand/products. Synthetic route remains only when no `MONGODB_URI` is configured.
+- Exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) passed on `11aac2913b1b8af1ac2bb4ecb73638727817d2da` (workflow env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and production build).
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No authenticity, product count, inventory/stock, review, wishlist sync or checkout claim.
+
+## CI-INTEGRATION-ENV-FILE-1 — completion and verification (2026-11-30)
+- Implemented the approved workflow path `.github/workflows/ci.yml` with a deterministic `cp .env.example .env` step before dependency/test execution. `.env` remains ignored; workflow's explicit `MONGODB_URI` overrides template values.
+- Exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) passed on `11aac2913b1b8af1ac2bb4ecb73638727817d2da`, including the integration step that previously stopped with `node: .env: not found`.
+- No secrets or production configuration were added.
