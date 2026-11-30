@@ -52,6 +52,7 @@ function fakeRepository(options: {
       }
     },
     hasActivePlatformAdmin: async () => state.adminExists,
+    hasPriorBootstrapAudit: async () => state.audits.length > 0,
     findVerifiedOwner: async () => options.owner === undefined
       ? { id: ownerId, status: "active", emailVerified: new Date("2026-01-01T00:00:00.000Z") }
       : options.owner,
@@ -159,6 +160,16 @@ test("refuses an existing administrator and incomplete provider readiness", asyn
     await bootstrapFirstAdmin({ provider: "google" }, deps(fake.repository, { getReadiness: () => unready })),
     { ok: false, code: "owner_not_ready" },
   );
+});
+
+test("immutable bootstrap audit prevents CLI bootstrap reuse after grant revocation", async () => {
+  const fake = fakeRepository();
+  fake.state.audits.push("historical-bootstrap");
+  assert.deepEqual(
+    await bootstrapFirstAdmin({ provider: "google" }, deps(fake.repository)),
+    { ok: false, code: "admin_exists" },
+  );
+  assert.equal(fake.state.grants.length, 0);
 });
 
 test("settings conflict and audit failure do not leave a partial bootstrap", async () => {
