@@ -257,7 +257,7 @@ export default async function CategoriesPage({
             })}
           </nav>
           <p className="category-browser-sidebar-note">
-            {pageData.source === "local-database" ? "Local database categories" : "Demo taxonomy"}
+            Demo taxonomy
             {" · "}{pageData.categories.length} categories
           </p>
         </aside>
@@ -285,13 +285,11 @@ export default async function CategoriesPage({
               <p>
                 {childCategories.length > 0
                   ? "Choose a subcategory to continue browsing this category."
-                  : pageData.source === "local-database"
-                    ? "Category names are loaded from your local database. Product types and catalogue results remain synthetic."
-                    : "Browse product types in this category and open matching synthetic catalogue results."}
+                  : "Browse product types in this category and open matching synthetic catalogue results."}
               </p>
             </div>
             <span className="category-browser-demo-tag">
-              {pageData.source === "local-database" ? "LOCAL DATABASE DEMO" : "SYNTHETIC DEMO"}
+              SYNTHETIC DEMO
             </span>
           </header>
 
@@ -379,10 +377,8 @@ export default async function CategoriesPage({
           )}
 
           <div className="category-browser-footer-note">
-            <strong>{pageData.source === "local-database" ? "Local database demo." : "Demo catalogue."}</strong>
-            {pageData.source === "local-database"
-              ? " Category hierarchy and names come from your local MongoDB database. Product-type tiles and product listings remain synthetic test data, not live offers."
-              : " Category names and product types come from Manticore’s synthetic test dataset. Product tiles open filtered demo listings; they are not live offers."}
+            <strong>Demo catalogue.</strong>
+            {" Category names and product types come from Manticore’s synthetic test dataset. Product tiles open filtered demo listings; they are not live offers."}
           </div>
         </section>
       </div>
