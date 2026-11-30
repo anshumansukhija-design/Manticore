@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
+import { PublicListingGrid } from "@/components/public-listing-grid";
 import {
   demoBrands,
   demoCategories,
@@ -50,6 +51,62 @@ export default async function ProductsPage({
   searchParams?: Promise<SearchParams>;
 }) {
   const params = (await searchParams) ?? {};
+  const cursor = valueOf(params, "after");
+  let databaseCatalogueUnavailable = false;
+  let databaseCatalogueEmpty = false;
+
+  if (process.env.MONGODB_URI) {
+    if (cursor && !/^[a-fA-F0-9]{24}$/.test(cursor)) {
+      return (
+        <main className="section container">
+          <nav aria-label="Breadcrumb" className="section-description">
+            <Link href="/">Home</Link> <span aria-hidden="true">/</span> Catalogue
+          </nav>
+          <section className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
+            <h1 className="font-serif text-2xl">Invalid catalogue page link</h1>
+            <p className="mt-2">The database catalogue cursor is not valid. Start again from the first page.</p>
+            <Link href="/products" className="mt-4 inline-flex font-medium underline underline-offset-4">Open catalogue</Link>
+          </section>
+        </main>
+      );
+    }
+
+    try {
+      const { listPublicListings } = await import("@/lib/server/services/public-catalogue");
+      const databasePage = await listPublicListings({ limit: 24, after: cursor || null });
+
+      if (databasePage.items.length > 0 || cursor) {
+        return (
+          <main className="section container">
+            <nav aria-label="Breadcrumb" className="section-description">
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> Catalogue
+            </nav>
+            <header className="section-heading mt-5">
+              <div>
+                <span className="section-kicker">PUBLIC MARKETPLACE CATALOGUE</span>
+                <h1 className="mt-2 font-serif text-4xl font-normal tracking-tight sm:text-5xl">Explore public listings</h1>
+                <p className="section-description max-w-3xl">
+                  Public listings loaded from the Manticore database. Only listings that pass the public eligibility checks are shown.
+                </p>
+              </div>
+            </header>
+            <aside className="mb-8 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
+              Database catalogue mode: synthetic products are not mixed into these results. Search, price filters, sorting, stock indicators and total listing counts are not yet available for database listings.
+            </aside>
+            <PublicListingGrid
+              items={databasePage.items}
+              nextCursor={databasePage.nextCursor}
+              hasMoreCandidates={databasePage.hasMoreCandidates}
+            />
+          </main>
+        );
+      }
+
+      databaseCatalogueEmpty = databasePage.items.length === 0;
+    } catch {
+      databaseCatalogueUnavailable = true;
+    }
+  }
   const rawCategory = valueOf(params, "category");
   const rawShop = valueOf(params, "shop");
   const rawBrand = valueOf(params, "brand");
@@ -117,6 +174,16 @@ export default async function ProductsPage({
         </div>
       </header>
 
+      {databaseCatalogueUnavailable && (
+        <aside className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+          The database catalogue could not be loaded. This page is showing a separate synthetic demo catalogue; these are not real offers.
+        </aside>
+      )}
+      {databaseCatalogueEmpty && (
+        <aside className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+          No eligible database listings were found yet. This page is showing the separate synthetic demo catalogue for exploration; it is not live inventory.
+        </aside>
+      )}
       <aside className="mb-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note" aria-label="Synthetic catalogue notice">
         <strong>Test data only.</strong> Every product, seller, shop, brand, price, SKU and stock value here is generated. Nothing is for sale, and no real ratings or reviews are supplied. The fixture also contains {demoListingStats.draft} draft and {demoListingStats.suspended} suspended listings; these are deliberately excluded from this public catalogue.
       </aside>
