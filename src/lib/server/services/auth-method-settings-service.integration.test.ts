@@ -85,14 +85,22 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     });
 
     const baseRepository = createAuthMethodSettingsServiceRepository();
-    let transactionFailure: unknown = null;
+    let repositoryFailure: unknown = null;
     const repository = {
       ...baseRepository,
+      connect: async (): Promise<void> => {
+        try {
+          await baseRepository.connect();
+        } catch (error) {
+          repositoryFailure = error;
+          throw error;
+        }
+      },
       runTransaction: async <T>(work: (session: import("mongoose").ClientSession) => Promise<T>): Promise<T> => {
         try {
           return await baseRepository.runTransaction(work);
         } catch (error) {
-          transactionFailure = error;
+          repositoryFailure = error;
           throw error;
         }
       },
@@ -125,7 +133,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
 
     // The previous transaction intentionally failed during audit insertion.
     // Clear that expected error so this assertion reports the success-path failure.
-    transactionFailure = null;
+    repositoryFailure = null;
     const succeeded = await updateAuthMethodSettings(
       input,
       { ...dependencies, repository },
@@ -133,8 +141,8 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(
       succeeded.ok,
       true,
-      transactionFailure instanceof Error
-        ? "Auth settings transaction failed: " + transactionFailure.message
+      repositoryFailure instanceof Error
+        ? "Auth settings transaction failed: " + repositoryFailure.message
         : "Auth settings returned unavailable without a captured transaction error",
     );
     assert.deepEqual(succeeded, {
