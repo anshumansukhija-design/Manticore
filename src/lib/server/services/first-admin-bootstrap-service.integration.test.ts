@@ -112,6 +112,14 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     );
 
     await AccessGrant.collection.deleteOne({ userId: firstOwnerId, role: "admin", status: "active" });
+    assert.deepEqual(
+      await bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+      ),
+      { ok: false, code: "admin_exists" },
+      "immutable bootstrap audit prevents re-use after grant revocation",
+    );
     await AuthMethodSettings.collection.deleteOne({ key: "primary" });
 
     const failingRepository = {
