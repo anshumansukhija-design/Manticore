@@ -1629,3 +1629,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Exact-head GitHub Actions run [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) succeeded on `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`.
 - Observed successful stages: install; lint; server-side model/unit suite including the admin auth-method route tests; serialized MongoDB integration suite including auth-method settings transaction/audit tests; TypeScript type-check; production build.
 - This supersedes the earlier entry noting that the run was still in progress when that entry was written. The current manifest records the verified code and API contract evidence; a final docs-only commit's own CI is checked separately.
+
+
+## ADMIN-ROUTE-FOUNDATION-1 — existing route audited and verified (2026-11-30)
+
+- The approved `src/app/admin/page.tsx` already existed on the branch and matches the manifest: server-side `getCurrentPlatformAccount("admin")`, fixed local sign-in callback on denied/unknown access, authorized account email only, and a non-interactive planned-module roadmap.
+- Reviewed the canonical loader `src/lib/server/auth/current-account.ts`: it reloads active account and persisted grants; session ID is an identity pointer only; database/loader errors deny access.
+- Exact-head CI [46409531148](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409531148) passed on `e227a0b0236822cc466913777f86f15f2a1cede0` (lint, model/unit tests, MongoDB integration, type-check and production build).
+- No route code change was needed. No admin action, auth-method settings UI, role/grant management, seller moderation or financial operation was added. Owner browser acceptance and first-admin bootstrap remain pending.
