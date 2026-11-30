@@ -30,10 +30,12 @@ This log records decisions and open choices. Update it when a decision changes; 
 - Decision: use Zod for runtime validation of environment configuration, route/API inputs and AI parser output.
 - Reason: typed validation at trust boundaries; validation must run server-side before domain services.
 
-## ADR-006 — Authentication and external providers
-- Status: undecided
-- Do not choose or configure auth, image storage, email, payments or shipping provider until region, requirements, pricing and owner access are reviewed.
-- Use adapter boundaries so provider decisions do not leak into business logic.
+## ADR-006 — Authentication methods and external providers
+- Status: partially accepted; method catalogue owner-approved 2026-11-30, provider integrations staged.
+- Decision: use Auth.js (ADR-014) with planned methods limited to Google OAuth, phone/SMS OTP, email OTP and Apple OAuth. Only authorized administrators decide which methods are enabled and offered.
+- Explicitly excluded by owner instruction: email magic link, email/password, passkeys, Microsoft and Facebook. Do not restore without a new owner decision.
+- Provider credentials, callbacks, verification/recovery, readiness, admin RBAC, audit and security tests remain required before activation.
+- Use provider adapter boundaries so provider decisions do not leak into business logic.
 
 ## ADR-007 — Small verified batches
 - Status: accepted
