@@ -24,55 +24,77 @@ export default async function ShopsPage({
   searchParams?: Promise<SearchParams>;
 }) {
   const params = (await searchParams) ?? {};
-  const query = firstValue(params, "q").trim().slice(0, 100);
+  const rawQuery = firstValue(params, "q").trim();
+  const query = rawQuery.slice(0, 100);
   const cursor = firstValue(params, "after");
-  let databaseDirectoryUnavailable = false;
-  let databaseDirectoryEmpty = false;
-
   if (process.env.MONGODB_URI) {
+    if (rawQuery.length > 80) {
+      return (
+        <main className="section container shop-directory-page">
+          <section className="mt-8 rounded-lg border border-gray-200 p-5 text-sm leading-6" role="status">
+            <h1 className="font-serif text-2xl">Search is too long</h1>
+            <p className="mt-2">Search public shop and seller names using up to 80 characters.</p>
+            <Link href="/shops" className="mt-4 inline-flex font-medium underline underline-offset-4">Clear search</Link>
+          </section>
+        </main>
+      );
+    }
     if (cursor && !/^[a-fA-F0-9]{24}$/.test(cursor)) {
       return (
         <main className="section container shop-directory-page">
           <section className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
             <h1 className="font-serif text-2xl">Invalid shop directory link</h1>
             <p className="mt-2">The persisted shop directory cursor is invalid. Start from the first page.</p>
-            <Link href="/shops" className="mt-4 inline-flex font-medium underline underline-offset-4">Open shop directory</Link>
+            <Link href={query ? "/shops?q=" + encodeURIComponent(query) : "/shops"} className="mt-4 inline-flex font-medium underline underline-offset-4">Open first page</Link>
           </section>
         </main>
       );
     }
 
     let databasePage: PublicShopDirectoryPage | null = null;
+    let databaseDirectoryUnavailable = false;
     try {
       const { listPublicShops } = await import("@/lib/server/services/public-catalogue");
-      databasePage = await listPublicShops({ limit: 24, after: cursor || null });
+      databasePage = await listPublicShops({ limit: 24, after: cursor || null, query: query || undefined });
     } catch {
       databaseDirectoryUnavailable = true;
     }
 
-    if (databasePage && (databasePage.items.length > 0 || cursor)) {
-      return (
-        <section className="section container shop-directory-page">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">SHOP DIRECTORY</span>
-              <h1>Explore public shops</h1>
-              <p className="section-description">Persisted shops with an active shop record and an approved seller profile.</p>
-            </div>
+    return (
+      <section className="section container shop-directory-page">
+        <div className="section-heading">
+          <div>
+            <span className="section-kicker">SHOP DIRECTORY</span>
+            <h1>Explore public shops</h1>
+            <p className="section-description">Active shops connected to approved seller profiles.</p>
           </div>
-          <aside className="mb-6 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
-            Database directory mode: shop search, address search, listing counts, ratings and category-focus filters are not available here yet. {query ? "The search term in this URL was not applied." : ""}
-          </aside>
+        </div>
+        <form className="mb-6 rounded-lg border border-[#e8e6df] bg-white p-4" action="/shops" role="search">
+          <label className="mb-2 block text-sm font-semibold text-[#20251f]" htmlFor="public-shop-query">Search public shop or seller</label>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <input className="min-w-0 flex-1 rounded border border-[#e8e6df] px-3 py-3 text-sm" id="public-shop-query" name="q" maxLength={80} defaultValue={query} placeholder="Try a shop or seller name" />
+            <button className="rounded bg-[#315b45] px-5 py-3 text-sm font-semibold text-white" type="submit">Search shops</button>
+          </div>
+        </form>
+        <aside className="mb-6 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
+          Search matches public shop names, seller names and shop descriptions. Address/location search, ratings and total shop counts are not available in database mode.
+        </aside>
+        {databaseDirectoryUnavailable || !databasePage ? (
+          <div className="rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
+            <h2 className="font-serif text-2xl">Public shop directory unavailable</h2>
+            <p className="mt-2">The persisted shop directory could not be loaded. Synthetic shops are not shown in database mode.</p>
+            <Link href={query ? "/shops?q=" + encodeURIComponent(query) : "/shops"} className="mt-4 inline-flex font-medium underline underline-offset-4">Try again</Link>
+          </div>
+        ) : (
           <PublicShopDirectory
             items={databasePage.items}
             nextCursor={databasePage.nextCursor}
             hasMoreCandidates={databasePage.hasMoreCandidates}
+            query={query}
           />
-        </section>
-      );
-    }
-
-    databaseDirectoryEmpty = databasePage?.items.length === 0;
+        )}
+      </section>
+    );
   }
   const parsedPage = Number(firstValue(params, "page"));
   const requestedPage = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
@@ -97,16 +119,6 @@ export default async function ShopsPage({
         <span className="demo-status">{demoShops.length} FICTIONAL SHOPS</span>
       </div>
 
-      {databaseDirectoryUnavailable && (
-        <aside className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
-          The persisted shop directory could not be loaded. This is a separate synthetic demo directory, not a list of real shops.
-        </aside>
-      )}
-      {databaseDirectoryEmpty && (
-        <aside className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
-          No eligible persisted shops were found yet. The directory below is a separate synthetic demo directory.
-        </aside>
-      )}
       <form className="mb-6 rounded-lg border border-[#e8e6df] bg-white p-4" action="/shops" role="search">
         <label className="mb-2 block text-sm font-semibold text-[#20251f]" htmlFor="shop-directory-query">Search shop, seller or location</label>
         <div className="flex flex-col gap-3 sm:flex-row">
