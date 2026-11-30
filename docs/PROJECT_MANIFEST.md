@@ -3186,3 +3186,45 @@ Exact-path authorization for one documentation-only batch on `feature/account-a-
 | `docs/BATCH_LOG.md` | Append auditable records for DOC-RECON-72-1 and DOC-RECON-SUPPORT-1, including exact files, commit/CI status and scope boundaries | Records match repository history; distinguish previous successful CI from latest pending exact-head CI; no claim of merge or production readiness | approved |
 
 Boundaries: append-only historical log update; do not alter application code, canonical requirements, provider settings, bootstrap state, or merge PR #9. Preserve prior entries.
+
+
+## AUTH-METHOD-ADMIN-API-1 — Admin auth-method settings API (owner approval required)
+
+Status: **proposed**. This entry authorizes planning only; no route or implementation is approved until the owner changes this entry to approved or explicitly approves the exact batch.
+
+### Verified prerequisites
+- Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 72.2–72.4 (four owner-approved methods, readiness, identity/privilege and rollout gates).
+- Existing foundations: `src/lib/server/services/auth-method-settings-service.ts` (transactional PATCH, active-admin recheck, revision CAS and audit); `src/lib/server/auth/auth-method-readiness.ts`; `src/lib/server/auth/auth-method-settings-command.ts`; `src/lib/server/auth/current-account.ts`; `src/lib/server/models/auth-method-settings.ts`; and the existing `/admin` protected landing page.
+- Latest inspected remote main is `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; Account A branch is ahead 10 commits and 0 behind at the time of proposal. Existing exact-head docs CI passed at `d1ac8e2e912e71544b846b5b9ed24fed401fbc22`; this is not code acceptance evidence.
+- The route directory `src/app/api/admin/auth-methods/` and proposed route files were not found on the inspected branch. No newer manifest entry reserves these paths.
+
+### Exact proposed paths and batch limit
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | proposed |
+| `src/app/api/admin/auth-methods/route.ts` | Implement GET and PATCH handlers with strict input/output schemas and HTTP error mapping | Server-side canonical account/admin check; GET read-only; PATCH calls existing transaction-backed update service only | proposed |
+| `src/app/api/admin/auth-methods/route.test.ts` | Route-level tests using controlled dependencies/fakes; no production credentials or owner bootstrap | Cover auth, schema, four-method response, readiness redaction, revision conflict and service delegation | proposed |
+| `package.json` | Register route tests in existing test script only; no dependencies | Test command includes route test and existing suites; package lock unchanged unless a dependency change is separately approved (none expected) | proposed |
+
+Keep the implementation within 1–3 files per code batch:
+- **Batch A (3 files):** settings service read-only snapshot, route handler and route tests. Run the route test directly during this batch if not yet registered.
+- **Batch B (1 file):** `package.json` test registration only; rerun the full test script and CI.
+No other path is authorized by this proposal.
+
+### Proposed API contract
+- `GET /api/admin/auth-methods`: 200 success envelope with `data.revision` and all four `data.methods` entries (`methodId`, `enabled`, `position`, `readiness`); readiness contains only booleans, missing environment-variable names and safe blocker strings, never values.
+- `PATCH /api/admin/auth-methods`: strict JSON body `{ expectedRevision, methods, changeReason }`. Each method entry allows exactly `methodId`, `enabled`, `position`; IDs are exactly `google`, `phone-otp`, `email-otp`, `apple`. Server generates the audit request ID and computes readiness.
+- 200 returns the updated revision and complete four-method response. Map unauthenticated to 401, authenticated non-admin to 403, invalid input to 400, revision/CAS conflict to 409, and storage/transaction failure to 503. Use the existing project error envelope and strict response validation; no stack/database details.
+
+### Security boundaries
+- Never accept client roles, user IDs, grant data, readiness or credential state as authoritative.
+- Resolve identity through Auth.js and canonical active account/AccessGrant records. PATCH must retain the settings service's in-transaction admin check, compare-and-set revision, and same-transaction audit write; route authorization is an additional boundary, not a replacement.
+- GET must not create/update the settings singleton or audit a mutation. PATCH audit failure must roll back settings.
+- Do not expose OAuth/SMS/email secret values, provider URLs, environment values, raw database documents or stack traces. Missing variable *names* and safe readiness flags/blockers may be returned.
+- All four methods remain disabled by default. Phone/email OTP stay unenableable while their adapters/verification flows are unavailable. This API does not activate providers, configure credentials, grant roles or perform first-admin bootstrap.
+- No frontend, Account B files, new methods, dependencies, production activation or live-money behavior.
+
+### Acceptance and verification
+- Route tests: unauthenticated 401; non-admin 403; admin GET returns current revision and all four IDs; strict extra/missing/duplicate/invalid entries rejected; response contains no secret values; readiness is server-derived; PATCH delegates only validated settings to the existing service; stale revision returns 409; unavailable service maps safely.
+- Existing service unit and loopback-only MongoDB integration tests continue to verify transaction/audit atomicity, CAS conflict and rollback.
+- Exact-head CI must run model/unit tests, MongoDB integration, lint, typecheck and production build. Inspect full diff and changed-path list; record exact commit/CI and limitations. Owner browser acceptance requires separately completed owner OAuth/bootstrap and is not claimed here.
