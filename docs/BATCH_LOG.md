@@ -1374,3 +1374,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - This is a decision/documentation batch only. No dependency, lockfile, auth route, user schema, login provider, secrets or private workflow was changed.
 - Self-review: preserves the distinction between selecting Auth.js and selecting an actual sign-in method/provider. Least-privilege role assignment and security requirements are explicitly recorded.
 - Next: install via npm in the project workspace and commit its real lockfile; continue with tested auth foundation only after exact files are approved and generated package metadata is available.
+
+
+## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — UI final verification (2026-11-30)
+
+- Final UI code head `91b14f61cc32bd7c80606d311681c294de46a00d` passed exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Persisted `/shops` search now applies the bounded shop/seller query and preserves it through cursor pagination. DB mode always returns persisted results or an explicit empty/error state; it never falls through to demo shops. Synthetic directory remains only without `MONGODB_URI`.
+- Search UI does not promise address/location search. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
