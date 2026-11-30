@@ -41,8 +41,8 @@ sellerApplicationSchema.pre("validate", function () {
   if ((this.status === "needsInformation" || this.status === "rejected") && !this.decisionNote) {
     this.invalidate("decisionNote", "A review reason is required for this decision.");
   }
-  if (this.status === "draft" && this.decisionNote) {
-    this.invalidate("decisionNote", "Draft applications cannot have a decision note.");
+  if (!reviewed.includes(this.status) && this.decisionNote) {
+    this.invalidate("decisionNote", "Only reviewed decision states may carry an internal decision note.");
   }
   if (this.status === "approved" && !this.sellerProfileId) {
     this.invalidate("sellerProfileId", "Approved applications must reference a SellerProfile.");

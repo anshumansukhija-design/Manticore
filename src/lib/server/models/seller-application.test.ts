@@ -47,6 +47,13 @@ test("review decisions require trusted reviewer/time and required reason", async
   })).validate();
 });
 
+test("unreviewed states cannot accept internal reviewer decision notes", async () => {
+  for (const status of ["submitted", "underReview", "withdrawn"]) {
+    const app = new SellerApplication(input({ status, submittedAt, decisionNote: "Untrusted note" }));
+    await assert.rejects(app.validate(), (e: unknown) => hasError(e, "decisionNote"));
+  }
+});
+
 test("approved application must reference SellerProfile", async () => {
   const missing = new SellerApplication(input({
     status: "approved", submittedAt, reviewedBy: reviewer, reviewedAt,
