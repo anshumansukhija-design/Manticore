@@ -1388,3 +1388,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added exact manifest paths for a provider-free Auth.js configuration, App Router handler and configuration test. No provider or account flow is selected or activated.
 - Dependency remains owner-side: install next-auth@beta with npm and commit the generated package-lock.json. No lockfile was manually edited and no code/test/build verification is claimed for this documentation batch.
 - Next implementation is blocked until the package and generated lockfile are pushed from the Codespace.
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — implementation submitted; verification pending (2026-11-30)
+- Dependency commit `994d1858f09ad375403c26e5cc1ff134dd923f00` added `next-auth@beta` and the npm-generated lockfile.
+- Implemented the three exact manifest-approved paths: provider-free Auth.js configuration, standard App Router GET/POST handler, and a configuration test asserting no provider, adapter, callbacks or events.
+- No AUTH_SECRET value, provider credentials, user model, registration, roles, seller/admin privileges or private dashboards were added.
+- Review boundary: this creates the Auth.js API scaffold only; it does not protect routes or enable a sign-in method. CI and the dedicated test command must be checked on the final code head before marking verified.

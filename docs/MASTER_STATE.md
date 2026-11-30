@@ -983,3 +983,9 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Manifest now approves only a provider-free Auth.js scaffold: src/auth.ts, src/app/api/auth/[...nextauth]/route.ts and src/lib/server/auth/auth-config.test.ts.
 - Blocked until the owner generates package.json and package-lock.json through npm install next-auth@beta in the Codespace and pushes the result. The assistant cannot execute npm inside that Codespace.
 - No authentication, registration, user model, role claims, private dashboard or production login is enabled by this framework scaffold. AUTH_SECRET stays in the user's environment and must not be shared in chat.
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — implementation submitted; verification pending (2026-11-30)
+- Auth.js dependency and npm lockfile were pushed at `994d1858f09ad375403c26e5cc1ff134dd923f00`.
+- Added the manifest-approved `src/auth.ts`, `src/app/api/auth/[...nextauth]/route.ts` and `src/lib/server/auth/auth-config.test.ts`. Configuration uses an empty provider list; no callbacks, adapter or account/role claims are configured. The route only exports Auth.js GET/POST handlers.
+- `AUTH_SECRET` remains an environment-only value; no secret was generated, shared or committed. No registration, login method, account model, seller/admin access or private route protection is enabled.
+- This status is implementation submitted, not verified. Check exact-head CI and run the dedicated auth test with the repository's Node/tsx test conventions. Browser acceptance of the disabled-provider endpoint is not yet claimed.
