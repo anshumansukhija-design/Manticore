@@ -1623,3 +1623,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Contract documented in `docs/API_CONTRACTS.md`; manifest path/status updated. Account B files, new providers, database schema, dependencies, package lock, provider activation and first-admin bootstrap were not changed.
 - CI on code head `8513c6932dca0dcb1a55f0975f4754c49b0d3054` passed run [46408719729](https://github.com/anshumansukhija-design/Manticore/actions/runs/46408719729). Additional test commit `7155c239e5abf69f5fc5e0e68b2ddb789c7034cf` has run [46408900324](https://github.com/anshumansukhija-design/Manticore/actions/runs/46408900324); docs/API contract commit `a92cf1c8818e78d256e4bf16fadea63976e2b6c9` has run [46408966293](https://github.com/anshumansukhija-design/Manticore/actions/runs/46408966293). Both were still in progress when this log entry was authored. Verify exact final branch head before marking the batch verified.
 - No owner-side browser/provider/bootstrap or production deployment acceptance is claimed.
+
+
+### AUTH-METHOD-ADMIN-API-1 — exact-head CI completed
+- Exact-head GitHub Actions run [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) succeeded on `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`.
+- Observed successful stages: install; lint; server-side model/unit suite including the admin auth-method route tests; serialized MongoDB integration suite including auth-method settings transaction/audit tests; TypeScript type-check; production build.
+- This supersedes the earlier entry noting that the run was still in progress when that entry was written. The current manifest records the verified code and API contract evidence; a final docs-only commit's own CI is checked separately.
