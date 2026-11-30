@@ -1339,3 +1339,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review/corrections:** CI first caught a breadcrumb JSX parser error and then unreachable `pageData.source` comparisons in the synthetic branch after DB-mode early return. Corrected the breadcrumb expression and narrowed the synthetic-only copy. Lint correction also removed approved unused declarations/imports without changing behavior.
 - **Verification:** Final review CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed env preparation, Compose, install, lint with zero warnings, model tests, MongoDB integration, type-check and build on `9a76486c13e543e86f6117bced3217fc52b349b7`.
 - **Not done:** Owner browser/responsive/accessibility acceptance; no seller write/auth, inventory, cart, checkout, payment, production index deployment or market activation.
+
+
+## HOME-PUBLIC-SHOPS-1 — final verification (2026-11-30)
+
+- Final code head `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19` passed exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Database mode shows up to four active shops linked to approved sellers, using public shop-profile links. Empty/error states do not mix in demo shops. Product and shop queries have independent error states.
+- No seller rating/address/count/availability or checkout claim. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
