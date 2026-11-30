@@ -84,7 +84,27 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
       grantedBy: userId,
     });
 
-    const repository = createAuthMethodSettingsServiceRepository();
+    const baseRepository = createAuthMethodSettingsServiceRepository();
+    let repositoryFailure: unknown = null;
+    const repository = {
+      ...baseRepository,
+      connect: async (): Promise<void> => {
+        try {
+          await baseRepository.connect();
+        } catch (error) {
+          repositoryFailure = error;
+          throw error;
+        }
+      },
+      runTransaction: async <T>(work: (session: import("mongoose").ClientSession) => Promise<T>): Promise<T> => {
+        try {
+          return await baseRepository.runTransaction(work);
+        } catch (error) {
+          repositoryFailure = error;
+          throw error;
+        }
+      },
+    };
     const input = {
       expectedRevision: 1,
       methods: enabledGoogleMethods,
@@ -111,9 +131,18 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
     assert.equal(await AuditEvent.findOne({ requestId: failedRequestId }).lean(), null);
 
+    // Ignore the intentionally injected audit failure from the rollback case.
+    repositoryFailure = null;
     const succeeded = await updateAuthMethodSettings(
       input,
       { ...dependencies, repository },
+    );
+    assert.equal(
+      succeeded.ok,
+      true,
+      repositoryFailure instanceof Error
+        ? "Auth settings repository failed: " + repositoryFailure.message
+        : "Auth settings returned unavailable without a captured repository error",
     );
     assert.deepEqual(succeeded, {
       ok: true,
