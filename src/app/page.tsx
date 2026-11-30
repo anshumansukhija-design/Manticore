@@ -14,9 +14,11 @@ export default async function HomePage() {
     brands.add(listing.brandSlug);
     brandCountsByCategory.set(listing.categorySlug, brands);
   }
-  const visibleBrandCategories = demoCategories
-    .filter((category) => (brandCountsByCategory.get(category.slug)?.size ?? 0) > 0)
-    .slice(0, 8);
+  const visibleBrandCategories = categoryData.source === "local-database"
+    ? visibleCategories.slice(0, 8)
+    : demoCategories
+        .filter((category) => (brandCountsByCategory.get(category.slug)?.size ?? 0) > 0)
+        .slice(0, 8);
   const visibleProducts = demoCategories
     .map((category) => publishedDemoListings.find((listing) => listing.categorySlug === category.slug && listing.stock > 0))
     .filter((listing): listing is (typeof publishedDemoListings)[number] => Boolean(listing))
@@ -33,7 +35,7 @@ export default async function HomePage() {
         </div>
         <aside className="home-demo-note" role="note" aria-label="Demo storefront notice">
           <strong>Demo storefront</strong>
-          <span>Products, shops, brands and prices are synthetic test data—not live offers.</span>
+          <span>{categoryData.source === "local-database" ? "Featured products, shops and prices are synthetic. Brand discovery links to approved database identities." : "Products, shops, brands and prices are synthetic test data—not live offers."}</span>
         </aside>
       </section>
 
@@ -106,12 +108,12 @@ export default async function HomePage() {
           {visibleBrandCategories.map((category) => (
             <Link href={"/brands?category=" + encodeURIComponent(category.slug)} key={category.slug}>
               <span>{category.name}</span>
-              <small>{brandCountsByCategory.get(category.slug)?.size ?? 0} brands</small>
+              {categoryData.source === "local-database" ? <small>Browse approved brands</small> : <small>{brandCountsByCategory.get(category.slug)?.size ?? 0} demo brands</small>}
             </Link>
           ))}
         </nav>
         <p className="home-data-note">
-          Choose a category to open its brand catalogue. Select a brand to open its own product catalogue. All brand and product records shown here are synthetic demo data.
+          {categoryData.source === "local-database" ? "Choose an active category to browse approved brand identities. Product totals are not available in this directory." : "Choose a category to open its brand catalogue. Select a brand to open its own product catalogue. All brand and product records shown here are synthetic demo data."}
         </p>
       </section>
     </main>
