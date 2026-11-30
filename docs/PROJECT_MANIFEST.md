@@ -3190,15 +3190,15 @@ Boundaries: append-only historical log update; do not alter application code, ca
 
 ## AUTH-METHOD-ADMIN-API-1 — Admin auth-method settings API (approved implementation)
 
-Status: **approved and implemented on 2026-11-30**. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries below; no additional scope is approved.
+Status: **approved and implemented on 2026-11-30**. This current implementation record supersedes the initial proposed-status table below. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries; no additional scope is approved.
 
 ### Verified prerequisites
 - Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 72.2–72.4 (four owner-approved methods, readiness, identity/privilege and rollout gates).
 - Existing foundations: `src/lib/server/services/auth-method-settings-service.ts` (transactional PATCH, active-admin recheck, revision CAS and audit); `src/lib/server/auth/auth-method-readiness.ts`; `src/lib/server/auth/auth-method-settings-command.ts`; `src/lib/server/auth/current-account.ts`; `src/lib/server/models/auth-method-settings.ts`; and the existing `/admin` protected landing page.
 - Latest inspected remote main is `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; Account A branch is ahead 10 commits and 0 behind at the time of proposal. Existing exact-head docs CI passed at `d1ac8e2e912e71544b846b5b9ed24fed401fbc22`; this is not code acceptance evidence.
-- The route directory `src/app/api/admin/auth-methods/` and proposed route files were not found on the inspected branch. No newer manifest entry reserves these paths.
+- Historical proposal note: the route directory was absent during the initial pre-approval inspection. The owner subsequently approved these exact paths and the implementation is now present on this branch.
 
-### Exact proposed paths and batch limit
+### Exact approved paths and batch limit
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
 | `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | complete |
@@ -3211,7 +3211,7 @@ Keep the implementation within 1–3 files per code batch:
 - **Batch B (1 file):** `package.json` test registration only; rerun the full test script and CI.
 No other path is authorized by this proposal.
 
-### Proposed API contract
+### Implemented API contract (see `docs/API_CONTRACTS.md`)
 - `GET /api/admin/auth-methods`: 200 success envelope with `data.revision` and all four `data.methods` entries (`methodId`, `enabled`, `position`, `readiness`); readiness contains only booleans, missing environment-variable names and safe blocker strings, never values.
 - `PATCH /api/admin/auth-methods`: strict JSON body `{ expectedRevision, methods, changeReason }`. Each method entry allows exactly `methodId`, `enabled`, `position`; IDs are exactly `google`, `phone-otp`, `email-otp`, `apple`. Server generates the audit request ID and computes readiness.
 - 200 returns the updated revision and complete four-method response. Map unauthenticated to 401, authenticated non-admin to 403, invalid input to 400, revision/CAS conflict to 409, and storage/transaction failure to 503. Use the existing project error envelope and strict response validation; no stack/database details.
