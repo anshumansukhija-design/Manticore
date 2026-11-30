@@ -2161,3 +2161,16 @@ Purpose: connect the existing `/brands` discovery page to the approved persisted
 - Brand cards may link to the existing `/brands/[slug]` route, which is separately approved for database-backed profile UI.
 - No brand creation/moderation, authenticity verification, product counts, seller write/auth, inventory, checkout, production index deployment or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## CI-INTEGRATION-ENV-FILE-1 — approved (2026-11-30)
+Purpose: make the existing integration-test command's required `.env` file available in GitHub Actions from the checked-in safe template.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `.github/workflows/ci.yml` | Copy `.env.example` to ignored `.env` before running integration tests | Template copy is deterministic; CI-provided `MONGODB_URI` overrides local template URI; no secrets are committed; integration test step reaches tests instead of failing with `node: .env: not found` |
+
+### Boundaries
+- CI/test-environment-only change; no runtime behavior, dependencies, database schema, production secrets, or deployment changes.
+- Acceptance: workflow syntax, integration test step, lint/model/integration/typecheck/build on final head.
