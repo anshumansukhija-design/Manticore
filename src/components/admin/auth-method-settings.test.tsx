@@ -1,12 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   AuthMethodRequestError,
   buildAuthMethodPatchPayload,
   getAuthMethodErrorMessage,
+  AuthMethodSettings,
   getAuthMethodSettings,
+  isAuthMethodToggleDisabled,
   isValidChangeReason,
   patchAuthMethodSettings,
+  saveAndRefreshAuthMethodSettings,
 } from "./auth-method-settings";
 
 const methodIds = ["google", "phone-otp", "email-otp", "apple"] as const;
@@ -151,6 +156,46 @@ test("401, 403, 409 and 503 retain status for UI-specific handling", async () =>
         error.message === getAuthMethodErrorMessage(status, "Settings unavailable."),
     );
   }
+});
+
+
+test("initial component render exposes an accessible loading state", () => {
+  const markup = renderToStaticMarkup(createElement(AuthMethodSettings));
+  assert.match(markup, /role="status"/);
+  assert.match(markup, /Loading current authentication settings/);
+});
+
+test("blocked methods cannot be newly enabled but an enabled blocked method can be turned off", () => {
+  assert.equal(isAuthMethodToggleDisabled(false, false, false), true);
+  assert.equal(isAuthMethodToggleDisabled(false, true, false), false);
+  assert.equal(isAuthMethodToggleDisabled(true, false, false), false);
+  assert.equal(isAuthMethodToggleDisabled(true, true, true), true);
+});
+
+test("409 PATCH refreshes settings with a follow-up GET and marks conflict", async () => {
+  const latest = settingsFixture();
+  latest.revision = 10;
+  latest.methods[0].enabled = false;
+  let calls = 0;
+  const fetcher = mockedFetch([
+    jsonResponse({ error: "Settings revision is stale." }, 409),
+    jsonResponse({ data: latest }),
+  ], (_url, init) => {
+    calls += 1;
+    if (calls === 1) assert.equal(init?.method, "PATCH");
+    if (calls === 2) assert.equal(init?.method, "GET");
+  });
+
+  const result = await saveAndRefreshAuthMethodSettings(
+    9,
+    settingsFixture().methods,
+    "Approved security settings review",
+    fetcher,
+  );
+  assert.equal(calls, 2);
+  assert.equal(result.conflict, true);
+  assert.equal(result.settings.revision, 10);
+  assert.equal(result.settings.methods[0].enabled, false);
 });
 
 test("HTTP errors map to safe, actionable messages", () => {
