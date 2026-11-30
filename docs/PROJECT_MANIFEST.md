@@ -3020,3 +3020,10 @@ Purpose: exercise the auth-method settings mutation against the actual local/CI 
 - Test-only admin grant and account are synthetic, random and cleaned up; no production database allowed.
 - Use the configured authenticated rs0; do not bypass transactions or write audit outside the transaction.
 - Acceptance: exact diff review; full CI on exact head, including real MongoDB transaction test, lint, model tests, type-check and build.
+
+
+## AUTH-METHOD-SETTINGS-TRANSACTION-TEST-1 — exact-head verification (2026-11-30)
+- The approved real-MongoDB integration test now exercises the settings service against authenticated local/CI rs0, restricted to loopback `manticore_test`.
+- It injects an audit insert failure and verifies transaction rollback (no singleton or audit record), then verifies successful revision-2 settings + audit commit and stale revision conflict without duplicate audit.
+- Self-review found and fixed strict TypeScript inference in the integration test; prior run [46391969689](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391969689) failed only at type-check. Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`: Compose/keyfile/rs0, lint, model tests, all MongoDB integration tests, type-check and production build.
+- This verifies the service transaction in local/CI only. Production MongoDB topology, first-admin bootstrap, route/UI and method activation remain pending.

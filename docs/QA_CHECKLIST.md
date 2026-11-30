@@ -723,3 +723,11 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Cross-user, revoked, invalid-scope and malformed grants are excluded; role helper fails closed.
 - [x] Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a`.
 - [ ] Initial admin bootstrap, grant mutation, route guards and browser auth remain pending.
+
+
+## Auth method settings transaction/audit integration — 2026-11-30
+- [x] Real local/CI MongoDB transaction test proves audit failure aborts settings mutation.
+- [x] Success writes settings revision and exactly one audit record; stale revision fails without duplicate audit.
+- [x] Integration test restricts to loopback `manticore_test` and cleans/restores fixtures.
+- [x] Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`.
+- [ ] First-admin bootstrap, settings route/UI, provider credentials, enabled method and production transaction topology remain pending.

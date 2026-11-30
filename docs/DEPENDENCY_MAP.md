@@ -435,3 +435,9 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 ## Current account and server RBAC foundation — verified (2026-11-30)
 - Current-account loader exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed. It resolves Auth.js session ID to active canonical UserAccount and trusted active AccessGrant records; role claims are not accepted from session/request.
 - Next dependency: transaction-backed, revision-checked admin auth-method settings persistence with audit; then controlled initial-admin bootstrap and admin UI. No protected marketplace workflow is live.
+
+
+## Auth method settings transaction test — verified (2026-11-30)
+- Real local/CI rs0 integration verifies transactional settings + audit rollback/commit and stale-revision handling. Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`.
+- This closes the local/CI transaction-test dependency for the settings service. Production MongoDB transaction topology must still be validated before deployment.
+- Next auth blocker is a safe owner-controlled initial-admin bootstrap, followed by protected admin settings route/UI and explicit provider credential configuration. Do not expose public admin controls before bootstrap and RBAC are complete.

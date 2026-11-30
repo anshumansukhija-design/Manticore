@@ -1171,3 +1171,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Unit tests passed for stale/conflicting updates, non-admin/unauthenticated denial, readiness/input validation and rollback on audit failure. Strict TypeScript review fixed Mongoose lean-result inference; DB connection import is lazy so tests do not require database env.
 - Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`.
 - Pending: DB-backed transaction/audit integration test, initial admin bootstrap, API route/UI and browser acceptance. All auth methods remain disabled.
+
+
+## AUTH-METHOD-SETTINGS-TRANSACTION-TEST-1 — exact-head CI verified (2026-11-30)
+- Real MongoDB integration test now proves auth-method settings and append-only audit commit/abort together on authenticated local/CI rs0. It verifies injected audit failure rollback, successful update/audit and stale revision conflict.
+- Fixed a strict TypeScript test-result inference issue after an initial CI type-check failure.
+- Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754` through Compose/keyfile/rs0, lint, model tests, MongoDB integration, type-check and build.
+- No admin bootstrap, route/UI, provider credentials or enabled sign-in method is live. Production database transaction topology remains a deployment gate.

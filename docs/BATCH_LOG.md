@@ -1565,3 +1565,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review corrected eager database env import, null-session test injection and strict Mongoose result typing.
 - Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`.
 - Integration against actual MongoDB transaction and audit collection is the next test batch; no route or method activation.
+
+
+## AUTH-METHOD-SETTINGS-TRANSACTION-TEST-1 — implementation and exact-head verification (2026-11-30)
+- Added MongoDB integration test for settings mutation and audit atomicity using the real repository and authenticated rs0; test is restricted to loopback `manticore_test`.
+- Verified audit failure rollback, success commit with revision/audit, and stale revision conflict. Restores singleton and cleans test account/grant/audit rows.
+- A prior CI run failed at type-check due to inferred lean result type; corrected with explicit typed projection. Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754` through lint, model tests, all integration tests, type-check and build.

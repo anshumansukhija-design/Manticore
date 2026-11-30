@@ -995,3 +995,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: strict input; session-derived actor; active admin recheck; revision compare-and-set; trusted readiness; audit appended in transaction; fake-repository rollback when audit fails; no credential data accepted/returned.
 - Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`.
 - Database transaction integration, bootstrap, route/UI and actual admin enablement remain unverified/pending.
+
+
+## Auth-method settings transaction/audit integration — verification record (2026-11-30)
+- Evidence: `src/lib/server/services/auth-method-settings-service.integration.test.ts` and the service repository factory.
+- Verified against actual local/CI MongoDB rs0: audit failure rolls back settings; successful revision update commits exactly one audit event; stale revision returns conflict and does not duplicate audit. Test restricts database to loopback `manticore_test` and restores/cleans records.
+- Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`.
+- Production transaction topology, first-admin bootstrap, settings route/UI and method activation remain pending.
