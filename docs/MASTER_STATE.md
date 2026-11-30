@@ -887,3 +887,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - The CI workflow now copies the checked-in `.env.example` to the ignored `.env` required by the integration-test Node command. The integration step's explicit `MONGODB_URI` remains authoritative over template values.
 - Exact workflow path: `.github/workflows/ci.yml`; implementation commit `f35c37e4c1e4f057f33eeb5a48237e74ffcb7085`.
 - The brand profile UI commit `abcfb800ce84a6bd23d96aaba3cd7dfcc2a2bc37` did not reach integration tests because the old workflow lacked the env-file preparation. Final-head verification must run after the workflow fix; do not mark the UI batch complete until that run passes.
+
+
+## PUBLIC-BRAND-PROFILE-UI-1 — verified (2026-11-30)
+- Final verification head `11aac2913b1b8af1ac2bb4ecb73638727817d2da`; exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) passed full CI including MongoDB integration and production build.
+- `/brands/[slug]` now uses approved persisted brand identity and eligible public listings in DB mode; supports category subtree, query, supported sort and cursor. Unknown/unapproved brands return notFound; DB errors do not show synthetic products. No DB URI retains explicitly synthetic demo route.
+- CI integration environment fixed: workflow copies `.env.example` to ignored `.env`; CI-provided database URI remains authoritative. Exact-head CI confirms integration tests run successfully.
+- Next approved batch: `PUBLIC-BRAND-DIRECTORY-UI-1` connects `/brands` to the paginated approved-brand service and active category tree; exact page path and no-demo-mixing requirements are in the manifest.
