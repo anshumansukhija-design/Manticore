@@ -1315,3 +1315,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head `3f3b5fe42072e40868b788c37719f2b29468d953` passed exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Homepage DB mode renders 12 newest eligible persisted public listings through the existing public listing grid; newest cursor is retained. Database errors and empty results do not fall back to synthetic products. No DB URI retains the synthetic product cards.
 - Self-review caught an incomplete initial grid replacement; the final diff was corrected and reviewed before the successful exact-head run. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## LINT-UNUSED-DECLARATIONS-1 / CI-LINT-CORRECTION-1 — final verification (2026-11-30)
+
+- Removed unused `walletAccess` and unused Mongoose `Types` import; removed the unused brand directory local and redundant integration-test import.
+- Corrected the category breadcrumb JSX and the synthetic-only category branch's unreachable database-source comparisons. Existing database category catalogue branch returns before the synthetic branch; URLs and visible synthetic behavior are preserved.
+- Final full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed lint, model tests, MongoDB integration, type-check and production build on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. ESLint reported no warnings; upstream Node/npm deprecation notices remain.
+- The prior cleanup runs failed due the category page's parser/type issues and were superseded by this final successful run. Owner browser acceptance remains pending.
