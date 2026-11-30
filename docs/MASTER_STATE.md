@@ -1230,3 +1230,15 @@ The public storefront still includes synthetic demo fixtures. Production databas
 6. Add webhook reconciliation, refunds/ledger/settlement, shipping/returns/support/notifications and operational admin controls.
 7. Demonstrate security, accessibility, performance, backup/restore, monitoring, rollback and limited-pilot evidence.
 8. Keep wallet/live funds, international market activation, ads billing, B2B credit, fleet and other phase-gated features disabled until required legal/provider/owner gates pass.
+
+
+## PR #9 documentation reconciliation — latest snapshot (2026-11-30)
+
+This entry supersedes the earlier “Next dependency sequence” item that called for supporting-doc reconciliation; that documentation batch has now been completed and logged in `docs/BATCH_LOG.md`.
+
+- PR #9 remains open/draft and unmerged: [docs reconciliation](https://github.com/anshumansukhija-design/Manticore/pull/9).
+- Current PR scope is 7 documentation files only: `PROJECT_MANIFEST.md`, `MASTER_STATE.md`, `REQUIREMENTS_TRACEABILITY.md`, `BUILD_START_CHECKLIST.md`, `API_CONTRACTS.md`, `DEPENDENCY_MAP.md` and `BATCH_LOG.md`.
+- Latest observed branch head when this entry was authored: `5286922b47b804c20136590a8ae558dc128e8985`. A later commit changes the head and requires its own CI evidence.
+- Previous exact-head CI runs passed on earlier commits only; do not report latest PR CI as passed until the current head's run completes.
+- Owner's local uncommitted `package.json` and `next-env.d.ts` remain outside the PR. Do not overwrite, stage or commit them automatically.
+- No code, dependency, canonical requirements, OAuth activation or first-admin bootstrap changed. Merge remains owner-controlled.
