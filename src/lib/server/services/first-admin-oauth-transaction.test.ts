@@ -201,6 +201,17 @@ test("existing identity must belong to the active verified configured owner", as
   );
 });
 
+test("dangling provider identity is denied without creating a replacement account", async () => {
+  const fake = fakeRepository({ existingIdentity: "bbbbbbbbbbbbbbbbbbbbbbbb" });
+  assert.deepEqual(
+    await bootstrapFirstAdminOAuth(input(), deps(fake.repository)),
+    { ok: false, code: "not_ready" },
+  );
+  assert.equal(fake.state.accounts.size, 0);
+  assert.equal(fake.state.identities.size, 1);
+  assert.equal(fake.state.grants.length, 0);
+});
+
 test("readiness and provider settings fail closed", async () => {
   const fake = fakeRepository();
   const blocked = ready.map((item) => item.methodId === "google" ? { ...item, canEnable: false } : item);
