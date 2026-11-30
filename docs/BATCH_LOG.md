@@ -1243,3 +1243,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Final exact-head CI [46361644353](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361644353) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `bc508e37cbfb4da276a35e2f232114c7e17cfab5`. Earlier intermediate commits failed; this final result supersedes them.
 - **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no brand CRUD/authenticity, product counts, seller write/auth, inventory, checkout or market activation.
 - **Next approved batch:** `PUBLIC-BRAND-PROFILE-READ-1` adds the approved-brand slug resolver in the existing service and integration test.
+
+
+## PUBLIC-BRAND-PROFILE-READ-1 — approved brand resolver (2026-11-30)
+- **Approval:** Exact service and MongoDB integration-test paths approved in the manifest.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** Added normalized, validated `getPublicBrandBySlug` for approved Brand identities. DTO exposes only name, slug and description; internal ID/status/category associations are excluded.
+- **Self-review:** Checked uppercase normalization, slug bounds/syntax, approved-only query, null handling for draft/suspended/unknown/malformed inputs and public-field projection.
+- **Verification:** Exact-head CI [46361932078](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361932078) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `0960008700c55d11d7d112b669f2b1d021028923`.
+- **Not done:** Brand profile UI, authenticity verification, product counts, brand CRUD/moderation, seller write/auth, inventory, checkout or market activation.
+- **Next approved batch:** `PUBLIC-BRAND-PROFILE-UI-1` modifies only `src/app/brands/[slug]/page.tsx` to render persisted brand identity and eligible public listing cards in DB mode.
