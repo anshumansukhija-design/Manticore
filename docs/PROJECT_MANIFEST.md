@@ -2262,3 +2262,10 @@ Purpose: connect the existing category browser to eligible database-backed publi
 - Category browser only. Existing demo behavior remains when category data source is synthetic/demo. Homepage category navigation and database brand directory remain unchanged by this batch.
 - No seller write/auth, product creation, category moderation, inventory, checkout, production index deployment or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## HOME-BRAND-DISCOVERY-DATABASE-1 — completion and verification (2026-11-30)
+- Implemented the approved homepage path `src/app/page.tsx`: when category data is from the local database, the brand-discovery section links to active public categories and shows no synthetic brand counts. Demo mode retains synthetic brand categories/counts.
+- Updated only the homepage demo notice to distinguish synthetic featured products/shops/prices from approved database brand identities. Featured product, shop and wishlist behavior was not changed.
+- Exact code-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed on `8c8fb15d798e3f1dd108218adec40625d42ff6d1` (env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and production build).
+- No brand counts/authenticity claims or product/stock/checkout changes were added.
