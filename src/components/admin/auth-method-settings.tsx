@@ -122,6 +122,63 @@ async function readApiError(response: Response): Promise<string | undefined> {
   }
 }
 
+export class AuthMethodRequestError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message);
+    this.name = "AuthMethodRequestError";
+  }
+}
+
+export async function getAuthMethodSettings(fetcher: typeof fetch = fetch): Promise<SettingsData> {
+  const response = await fetcher("/api/admin/auth-methods", {
+    method: "GET",
+    cache: "no-store",
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) {
+    throw new AuthMethodRequestError(
+      response.status,
+      getAuthMethodErrorMessage(response.status, await readApiError(response)),
+    );
+  }
+  const payload = (await response.json()) as ApiSuccess;
+  if (!isSettingsData(payload.data)) {
+    throw new Error("The server returned an unexpected settings response.");
+  }
+  return payload.data;
+}
+
+export async function patchAuthMethodSettings(
+  revision: number,
+  methods: AuthMethodEntry[],
+  changeReason: string,
+  fetcher: typeof fetch = fetch,
+): Promise<SettingsData> {
+  if (!isValidChangeReason(changeReason)) {
+    throw new Error("Enter a change reason between 8 and 500 characters.");
+  }
+  const response = await fetcher("/api/admin/auth-methods", {
+    method: "PATCH",
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(buildAuthMethodPatchPayload(revision, methods, changeReason)),
+  });
+  if (!response.ok) {
+    throw new AuthMethodRequestError(
+      response.status,
+      getAuthMethodErrorMessage(response.status, await readApiError(response)),
+    );
+  }
+  const payload = (await response.json()) as ApiSuccess;
+  if (!isSettingsData(payload.data)) {
+    throw new Error("The server returned an unexpected settings response.");
+  }
+  return payload.data;
+}
+
 export function AuthMethodSettings() {
   const [settings, setSettings] = useState<SettingsData | null>(null);
   const [originalSnapshot, setOriginalSnapshot] = useState("");
@@ -135,30 +192,19 @@ export function AuthMethodSettings() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/admin/auth-methods", {
-        method: "GET",
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) {
-        setError(getAuthMethodErrorMessage(response.status, await readApiError(response)));
-        return;
-      }
-      const payload = (await response.json()) as ApiSuccess;
-      if (!isSettingsData(payload.data)) {
-        setError("The server returned an unexpected settings response. No changes can be made.");
-        return;
-      }
-      setSettings(payload.data);
-      setOriginalSnapshot(JSON.stringify(payload.data));
+      const data = await getAuthMethodSettings();
+      setSettings(data);
+      setOriginalSnapshot(JSON.stringify(data));
       setChangeReason("");
       if (conflict) {
         setNotice("Latest settings loaded. Review the current values and make your changes again.");
       } else {
         setNotice("");
       }
-    } catch {
-      setError("Could not load authentication settings. Check your connection and retry.");
+    } catch (caught) {
+      setError(caught instanceof AuthMethodRequestError
+        ? caught.message
+        : "Could not load authentication settings. Check your connection and retry.");
     } finally {
       setLoading(false);
     }
@@ -208,34 +254,20 @@ export function AuthMethodSettings() {
     setError("");
     setNotice("");
     try {
-      const response = await fetch("/api/admin/auth-methods", {
-        method: "PATCH",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(buildAuthMethodPatchPayload(settings.revision, settings.methods, changeReason)),
-      });
-      if (response.status === 409) {
-        setNotice("A newer settings revision was detected. Loading the latest values…");
-        await loadSettings(true);
-        return;
-      }
-      if (!response.ok) {
-        setError(getAuthMethodErrorMessage(response.status, await readApiError(response)));
-        return;
-      }
-      const payload = (await response.json()) as ApiSuccess;
-      if (!isSettingsData(payload.data)) {
-        setError("The server response could not be verified. Reload settings before making another change.");
-        return;
-      }
-      setSettings(payload.data);
-      setOriginalSnapshot(JSON.stringify(payload.data));
+      const updated = await patchAuthMethodSettings(settings.revision, settings.methods, changeReason);
+      setSettings(updated);
+      setOriginalSnapshot(JSON.stringify(updated));
       setChangeReason("");
       setNotice("Authentication settings saved. The server confirmed the new revision.");
-    } catch {
-      setError("The save could not be confirmed. Reload settings before trying again.");
+    } catch (caught) {
+      if (caught instanceof AuthMethodRequestError && caught.status === 409) {
+        setNotice("A newer settings revision was detected. Loading the latest values…");
+        await loadSettings(true);
+      } else {
+        setError(caught instanceof AuthMethodRequestError
+          ? caught.message
+          : "The save could not be confirmed. Reload settings before trying again.");
+      }
     } finally {
       setSaving(false);
     }
