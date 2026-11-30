@@ -18,6 +18,18 @@ test("auth method settings provide the full reviewed catalogue disabled by defau
   assert.ok(settings.methods.every((entry) => Number.isInteger(entry.position)));
 });
 
+test("auth method settings exclude owner-removed methods", () => {
+  for (const methodId of [
+    "email-magic-link",
+    "email-password",
+    "passkey",
+    "microsoft",
+    "facebook",
+  ]) {
+    assert.ok(!AUTH_METHOD_IDS.includes(methodId as (typeof AUTH_METHOD_IDS)[number]));
+  }
+});
+
 test("auth method settings reject unsupported method IDs", () => {
   const settings = new AuthMethodSettings({
     methods: [{ methodId: "unknown-provider", enabled: true, position: 0 }],
