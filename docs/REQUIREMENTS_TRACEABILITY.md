@@ -1023,3 +1023,42 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - MongoDB integration verifies success, audit-failure rollback, repeat-call denial and concurrent double invocation resulting in exactly one grant and one audit event. CLI tests reject missing confirmation, invalid provider and extra arguments without DB access.
 - Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d.
 - Not verified/implemented: owner-side provider credentials and callback-console setup, actual first OAuth sign-in, execution of the owner CLI, public login UI, recovery/OTP, protected admin/customer/seller routes, production DB transaction topology and production least-privilege audit database permissions.
+
+
+## Sections 1–72 reconciliation — current snapshot (2026-11-30)
+
+Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 1–72. Older entries in this traceability file that cite Sections 1–40, 1–66, 1–68 or 1–70 are historical snapshots, not the current range. This update does not alter the canonical requirements file or promote a requirement to implemented.
+
+### Status rule
+A requirement is implemented only when exact source paths and acceptance evidence support it. CI verifies only the checks included in the named run/commit. A passing build does not establish production deployment, browser acceptance, legal readiness, provider activation or real marketplace operation. The current implementation is a synthetic demo storefront plus partial server/backend foundations.
+
+### Sections 1–72 high-level map
+- §§1–5: architecture, platform scope, governance and operating principles.
+- §§6–8: seller/shop/business, brand, product/variant/offer and taxonomy foundations.
+- §§9–15: admin/CMS/integrations/ads, finance and market operations.
+- §§16–20: dependencies, security, QA and source/change governance.
+- §§21–30: customer, seller, admin, search and commerce journeys.
+- §§31–38: API/event/data contracts, accessibility, reliability, internationalization and acceptance.
+- §§39–49: current-state provenance, domain/state contracts, finance/wallet boundaries, capability inventory, phase and operational assurance.
+- §§50–58: SEO, recursive taxonomy, configuration, notification providers, CMS/merchandising, dashboards and supporting operations.
+- §§59–63: payment governance, ledger/reconciliation and normalization/requirements corrections.
+- §§64–66: future candidates, consumer protection/India market readiness, closure and activation gates.
+- §§67–70: international operating requirements, documentation reconciliation, pilot readiness and identity/bulk/pricing/B2B/support/feature governance.
+- §71: 30 dynamic storefront features backed by versioned/auditable configuration; requirement recorded, not complete.
+- §72: admin-governed authentication methods and readiness/privilege rules; policy/backend foundations exist, but owner provider setup and activation are pending.
+
+### Evidence-backed current areas
+- Auth identity/current-account/RBAC and OAuth resolver: source and tests documented in the corresponding exact-head records; CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) and [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970).
+- Auth-method settings transaction/audit: CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389).
+- First-admin bootstrap service and owner CLI: CI [46399771365](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399771365) and [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213); owner activation remains pending.
+- Admin route: protected landing shell only; no full admin operations.
+- Public routes/catalogue/shop/brand/category: synthetic/demo content; no production inventory or checkout.
+
+### Not implemented / not production-verified
+Customer and seller operational account flows; complete admin modules; SMS/email OTP; seller tenant isolation and customer own-record privacy across all domains; live inventory/reservation; cart/checkout/order; payment/webhook/refund/settlement/payout; shipping/returns/support/grievance; production AI search; dynamic storefront feature settings; international activation; wallet/live money; ad billing; B2B credit; fleet operations; production migrations/deployment/restore and complete security/accessibility/performance/pilot evidence.
+
+### Phase and market gates
+Section 47.9 governs phase boundaries; Section 65.8 governs the market-readiness register. Resolve owner/legal/provider/operational decisions only when they block the next batch, record deferred features with triggers, and do not silently treat deferred scope as approved. Phase 1 launch requires a defined market/entity/marketplace role, secure identity/authorization/tenant boundaries, real seller/catalogue moderation, inventory and reservation integrity, deterministic search, customer/cart/checkout/order/payment reconciliation, support/compliance processes and operational/security/recovery/release evidence.
+
+### Documentation follow-up
+The next documentation batches should reconcile `docs/BUILD_START_CHECKLIST.md`, `docs/API_CONTRACTS.md`, `docs/DEPENDENCY_MAP.md`, then `docs/BATCH_LOG.md` and QA/release docs. The first Account B contract should describe only existing Auth.js and search-suggest behavior until a public auth-method endpoint or customer-account API is separately approved, implemented and tested. Do not invent endpoints or expose roles in client/session claims.
