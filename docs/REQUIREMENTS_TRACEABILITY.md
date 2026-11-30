@@ -834,3 +834,8 @@ Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/
 ## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — verified (2026-11-30)
 
 Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804) passed on `b60368aba146000e501f60215d130156041e2220`. Category pages in DB mode show approved brands associated with the active category subtree and link to existing brand profiles; brand lookup failure does not hide listings or mix demo brands. Owner browser/accessibility acceptance remains pending.
+
+
+## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — verified (2026-11-30)
+
+Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976) passed on `91b14f61cc32bd7c80606d311681c294de46a00d`. Database shop directory search applies bounded literal-safe shop/seller query, preserves it through cursor pagination, and remains DB-only for empty/error results. Owner browser/accessibility acceptance remains pending.
