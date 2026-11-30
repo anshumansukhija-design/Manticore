@@ -404,3 +404,8 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 - `AuthIdentity` model maps provider + stable opaque subject to canonical UserAccount and declares unique provider-subject and account-provider indexes; exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed.
 - Identity mapping must be created only after a validated Google/Apple callback. Existing email matches are not auto-linked; explicit authenticated linking policy is required.
 - Next dependency: pure trusted provider identity resolution/linking policy and tests, then an isolated DB service with unique-index race handling and audit. Provider callbacks and private routes remain disabled until full session/RBAC/security acceptance.
+
+
+## OAuth identity decision policy — verified (2026-11-30)
+- Pure policy is CI-verified [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892): active identity resolution; verified-email new account gate; explicit email conflict denial; method-enabled and lookup fail-closed behavior.
+- Next: implement provider callback boundary and race-safe canonical UserAccount/AuthIdentity persistence with duplicate-key recovery and scoped cleanup; never auto-link by email. Then integrate Auth.js JWT/session canonical account ID and server RBAC. Provider secrets and OTP delivery provider remain environment/provider setup gates; no auth is active.

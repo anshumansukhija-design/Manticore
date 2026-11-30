@@ -679,3 +679,11 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Unique provider-subject and account-provider indexes declared and tested; strict model validation tests passed.
 - [x] Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`.
 - [ ] Verified provider callback, safe account-linking policy/service, session resolver, database index rollout, auth UI and owner browser acceptance remain pending.
+
+
+## OAuth identity policy — 2026-11-30
+- [x] Disabled methods and missing trusted lookups fail closed.
+- [x] Existing provider identity requires active canonical account; new account requires verified email and no existing account conflict.
+- [x] Existing email account is not auto-linked; tests cover conflict and unverified email.
+- [x] Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`.
+- [ ] Provider callback, atomic/race-safe account + identity persistence, audit, session and browser sign-in remain pending.

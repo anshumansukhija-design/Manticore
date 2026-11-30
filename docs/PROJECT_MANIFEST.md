@@ -2841,3 +2841,10 @@ Purpose: define a pure, fail-closed decision for verified Google/Apple sign-in u
 - Policy inputs (method enabled, provider claims verified by Auth.js, existing identity/account and email conflict) must be loaded/validated by trusted callback/service code, never copied from request payloads.
 - No OAuth provider configuration, callback, account creation/linking write, session strategy, admin route, migration/index rollout, login UI or production activation.
 - Acceptance: exact diff review; tests, lint, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUTH-OAUTH-IDENTITY-POLICY-1 — exact-head verification (2026-11-30)
+- Added a pure policy for owner-approved Google/Apple sign-in: disabled method denies; existing provider identity resolves only to an active canonical account; new account decision requires verified valid email and an explicit no-existing-email-account check.
+- Existing email account matches are denied for a separate authenticated linking flow; no auto-linking by email. Missing identity/email-conflict lookup and malformed provider subject fail closed.
+- Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`: Compose, install, lint, model/policy tests, MongoDB integration, type-check and production build.
+- Policy only. No callback, user/identity persistence, session resolver, provider configuration or login is live.

@@ -1122,3 +1122,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Tests cover model validation, strict-field rejection and unique provider-subject/account-provider indexes.
 - Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`: lint, model tests, isolated MongoDB integration, type-check and build.
 - No callback, account creation/linking service, auth session resolver, index rollout, provider integration or login is live. Never auto-link an existing account solely by email.
+
+
+## AUTH-OAUTH-IDENTITY-POLICY-1 — exact-head CI verified (2026-11-30)
+- Added pure OAuth identity decision policy. Existing identity requires active UserAccount; new account requires verified provider email, normalized valid email and no existing email account; existing email matches are never auto-linked.
+- Tests cover disabled methods, malformed subjects, missing/inactive identity account, unverified/invalid email, email conflict and missing conflict lookup.
+- Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`.
+- No DB writes/callbacks/session/provider/login. Next is a race-safe persistence service plus trusted callback/account lifecycle, with explicit audit and index-deployment design.

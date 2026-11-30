@@ -953,3 +953,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: Google/Apple provider allowlist; case-sensitive opaque provider subject; canonical UserAccount ObjectId; strict rejection of email, tokens, scopes and privilege fields; unique provider+subject and account+provider indexes.
 - Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`.
 - Not implemented: trusted callback validation, account creation/linking, identity resolution, session strategy, index deployment or operational login.
+
+
+## OAuth account resolution/linking policy — verification record (2026-11-30)
+- Evidence: `src/lib/server/auth/oauth-identity-policy.ts` and `.test.ts`; registered in `test:models`.
+- Verified: admin-enabled method input gate; active canonical account for known identity; new account only with provider-verified email and confirmed email non-conflict; no email-based auto-link; fail-closed missing lookups and invalid subject.
+- Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`.
+- Not implemented: trusted provider callback, DB identity/account writes, race handling, session resolution, linking/unlinking UI or provider activation.
