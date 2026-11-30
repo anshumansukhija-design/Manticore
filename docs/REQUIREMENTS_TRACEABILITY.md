@@ -724,3 +724,5 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46358255116.
 - Public parent category filter includes active descendants from the public category tree; child and inactive category behavior is tested. Traversal is iterative and cycle-safe under existing tree bounds.
 - This does not implement category administration/activation, seller forms, attribute inheritance, taxonomy migration, inventory, checkout or production index deployment. Owner browser acceptance remains pending.
+
+- Final verification for `PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1`: exact-head CI 46358810168 on `dfeb6de6b1067cb90e41640cb235fc1a01050fb0` passed full CI. Parent/child/inactive category behavior and cursor pagination are covered by MongoDB integration tests.
