@@ -89,7 +89,7 @@ test("PATCH payload is ordered and contains only the strict API request fields",
 
 test("PATCH payload preserves enabled flags and the current order", () => {
   const changed = methods.map((entry) => entry.methodId === "google"
-    ? { ...entry, enabled: true, position: 2 }
+    ? { ...entry, enabled: true, position: 3 }
     : entry.methodId === "apple"
       ? { ...entry, position: 0 }
       : entry);
@@ -98,8 +98,8 @@ test("PATCH payload preserves enabled flags and the current order", () => {
   assert.deepEqual(payload.methods.map((entry) => [entry.methodId, entry.enabled, entry.position]), [
     ["apple", false, 0],
     ["phone-otp", false, 1],
-    ["google", true, 2],
     ["email-otp", false, 2],
+    ["google", true, 3],
   ]);
 });
 
