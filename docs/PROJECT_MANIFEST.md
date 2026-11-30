@@ -2569,3 +2569,19 @@ Purpose: model a seller's application and review lifecycle before implementing a
 - Application owner is the UserAccount reference; the server must derive it from the authenticated session, never request input.
 - Approval workflow must create/bind SellerProfile and controlled shop grant in a later audited server transaction/workflow; model status alone grants no permission.
 - Acceptance: exact diff review; model tests; lint, isolated MongoDB integration, type-check and production build on final head.
+
+
+## SELLER-APPLICATION-TRANSITIONS-1 — approved implementation batch (2026-11-30)
+Purpose: define the allowed seller application state transitions before any authenticated mutation endpoint is built.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/seller-application-policy.ts` | Pure deny-by-default transition policy for applicant submission/withdrawal and admin review decisions | Active applicant may submit draft/needs-information and withdraw submitted application only; active platform admin with trusted active admin grant may move submitted→underReview and underReview→needsInformation/approved/rejected; support cannot approve/reject; reasons required for rejection/needs-information; approval requires an existing SellerProfile reference |
+| `src/lib/server/auth/seller-application-policy.test.ts` | Test identity, account state, role/grant, transition and decision-field boundaries | Test valid and invalid transitions, cross-account applicant, inactive account, missing/revoked/wrong-scope admin grant, support denial, required reason and profile link |
+| `package.json` | Add transition-policy tests to `test:models` | CI executes tests; no dependency/lockfile change |
+
+### Boundaries
+- Policy only: no DB read/write, session parsing, API, route, status mutation, reviewer assignment, email, document storage, appeal or seller grant creation.
+- Caller must derive actor identity from a trusted Auth.js session and load active grants server-side; request body cannot choose actor role/grants.
+- Seller application review is admin-only in this initial policy; any later support-review capability requires a separate approved permission.
+- Acceptance: exact diff review; dedicated tests; full CI on final head.
