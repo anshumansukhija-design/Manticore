@@ -351,3 +351,78 @@ export async function getPublicShopBySlug(rawSlug: string): Promise<PublicShopPr
     },
   };
 }
+
+export interface PublicShopDirectoryPage {
+  items: PublicShopProfile[];
+  nextCursor: string | null;
+  hasMoreCandidates: boolean;
+}
+
+export async function listPublicShops(options: {
+  limit?: number;
+  after?: string | null;
+} = {}): Promise<PublicShopDirectoryPage> {
+  const requestedLimit = options.limit ?? 24;
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(24, Math.max(1, requestedLimit))
+    : 24;
+  const after = options.after ?? null;
+
+  if (after !== null && !Types.ObjectId.isValid(after)) {
+    return { items: [], nextCursor: null, hasMoreCandidates: false };
+  }
+
+  await connectToDatabase();
+  const filter: Record<string, unknown> = { status: "active" };
+  if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
+
+  const scanLimit = 100;
+  const candidates = await Shop.find(filter)
+    .sort({ _id: 1 })
+    .limit(scanLimit + 1)
+    .select("_id sellerId name slug description")
+    .lean();
+  const hasMoreCandidateRecords = candidates.length > scanLimit;
+  const candidateShops = candidates.slice(0, scanLimit);
+  const sellerIds = candidateShops.map((shop) => shop.sellerId);
+  const approvedSellers = await SellerProfile.find({
+    _id: { $in: sellerIds },
+    status: "approved",
+  })
+    .select("_id displayName slug")
+    .lean();
+  const sellersById = new Map(
+    approvedSellers.map((seller) => [seller._id.toString(), seller]),
+  );
+
+  const eligibleShops: PublicShopProfile[] = [];
+  for (const shop of candidateShops) {
+    const seller = sellersById.get(shop.sellerId.toString());
+    if (!seller) continue;
+    eligibleShops.push({
+      shop: {
+        id: shop._id.toString(),
+        name: shop.name,
+        slug: shop.slug,
+        description: shop.description ?? "",
+      },
+      seller: {
+        displayName: seller.displayName,
+        slug: seller.slug,
+      },
+    });
+  }
+
+  const hasMoreCandidates =
+    hasMoreCandidateRecords || eligibleShops.length > limit;
+  const items = eligibleShops.slice(0, limit);
+  let nextCursor: string | null = null;
+
+  if (eligibleShops.length > limit) {
+    nextCursor = items.at(-1)?.shop.id ?? null;
+  } else if (hasMoreCandidateRecords) {
+    nextCursor = candidateShops.at(-1)?._id.toString() ?? null;
+  }
+
+  return { items, nextCursor, hasMoreCandidates };
+}

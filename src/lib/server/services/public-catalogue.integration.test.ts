@@ -10,6 +10,7 @@ import { SellerProfile, Shop } from "../models/seller-shop";
 import {
   getPublicListingById,
   getPublicShopBySlug,
+  listPublicShops,
   getPublicOffersByProductSlug,
   listPublicListings,
 } from "./public-catalogue";
@@ -336,6 +337,30 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "suspended" } });
     assert.equal(await getPublicShopBySlug(shop.slug), null);
+    await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "approved" } });
+
+    const firstShopPage = await listPublicShops({ limit: 1 });
+    assert.equal(firstShopPage.items.length, 1);
+    assert.ok(firstShopPage.nextCursor);
+    assert.equal(firstShopPage.hasMoreCandidates, true);
+    assert.ok(firstShopPage.items[0]?.shop.id);
+    assert.ok(firstShopPage.items[0]?.seller.displayName);
+    assert.equal("sellerId" in firstShopPage.items[0]!.shop, false);
+
+    const secondShopPage = await listPublicShops({
+      limit: 1,
+      after: firstShopPage.nextCursor,
+    });
+    assert.equal(secondShopPage.items.length, 1);
+    assert.notEqual(firstShopPage.items[0]?.shop.id, secondShopPage.items[0]?.shop.id);
+
+    const invalidShopDirectory = await listPublicShops({ after: "invalid-cursor" });
+    assert.deepEqual(invalidShopDirectory.items, []);
+    assert.equal(invalidShopDirectory.nextCursor, null);
+
+    await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "suspended" } });
+    const shopsWithoutSuspendedSeller = await listPublicShops({ limit: 24 });
+    assert.ok(!shopsWithoutSuspendedSeller.items.some((item) => item.shop.id === shop._id.toString()));
     await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "approved" } });
   } finally {
     await Promise.all([
