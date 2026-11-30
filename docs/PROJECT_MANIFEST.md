@@ -2781,3 +2781,19 @@ Purpose: provide a server-side, secret-safe readiness diagnostic before any auth
 - Google/Apple required environment names are checked separately from provider/account integration. Phone/email check generic delivery configuration names, but remain blocked because the delivery adapters/providers and verification flows are not implemented.
 - Exact-head CI [46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120) passed on `51d458ea1bc5c37f01bdd4a2d409b4106d6a3743`: Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Diagnostic only: no provider wiring, method activation, admin settings route, login UI or account linking is live.
+
+
+## AUTH-METHOD-SETTINGS-COMMAND-1 — approved implementation batch (2026-11-30)
+Purpose: define a narrow, testable admin command for the owner-controlled sign-in method catalogue without activating providers or exposing a route.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/auth-method-settings-command.ts` | Pure fail-closed builder for a revision-checked auth-method settings update | Require active account + trusted active platform admin grant; exact expected/current revision match; complete unique owner-approved catalogue; strict entry shape; unique bounded positions; trimmed bounded reason; reject enabling any method whose trusted readiness result is not `canEnable`; return only a narrow `$set` command and expected revision |
+| `src/lib/server/auth/auth-method-settings-command.test.ts` | Unit tests for valid disable/reorder command, admin/account denial, stale revision, malformed/duplicate/missing methods, unsupported fields, bad reason/order and readiness blocking | Pure tests; no DB, Auth.js session, provider, credentials or network |
+| `package.json` | Register the command tests in `test:models` | No dependency or lockfile change |
+
+### Boundaries
+- Caller contract: authenticated session must already resolve to a canonical UserAccount; account/grants and readiness must be loaded/computed by trusted server code. Never pass request-body roles, grants or readiness values.
+- This builder does not persist settings, write audit events, authenticate/authorize a route by itself, or make settings/audit atomic. A future service must implement compare-and-set by singleton key + expected revision, check matched/modified result, and couple mutation with audit evidence using a supported transaction or fail-closed strategy before a route/UI is enabled.
+- All four methods currently remain not enableable. No provider, login UI, admin route or production activation is included.
+- Acceptance: inspect exact diff; model/command tests, lint, isolated MongoDB integration, type-check and production build on exact head.
