@@ -797,3 +797,8 @@ The pending note above is superseded. Exact-head CI [46363278765](https://github
 ## HOME-PUBLIC-LISTINGS-1 — final verification correction
 
 Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392) passed on `3f3b5fe42072e40868b788c37719f2b29468d953`. Homepage database mode renders bounded newest-first eligible public listings and preserves cursor navigation; database errors do not mix synthetic product cards. Owner browser/responsive/accessibility acceptance remains pending.
+
+
+## LINT-UNUSED-DECLARATIONS-1 / CI-LINT-CORRECTION-1 — verified (2026-11-30)
+
+Full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. Removed unused declarations/imports, fixed category breadcrumb JSX and source-union narrowing, and confirmed lint/model/integration/typecheck/build pass. ESLint emitted no warnings. Category UI browser/accessibility acceptance remains owner-pending.
