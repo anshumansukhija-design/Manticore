@@ -881,3 +881,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code head `0960008700c55d11d7d112b669f2b1d021028923`; exact-head CI [46361932078](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361932078) passed full CI including MongoDB integration and production build.
 - Added approved-brand slug resolver with normalized/validated slug and sanitized name/slug/description DTO. Draft, suspended, unknown and malformed brand slugs resolve to null.
 - Next approved batch: `PUBLIC-BRAND-PROFILE-UI-1` connects `/brands/[slug]` to the verified resolver and eligible public listing query; exact page path and no-demo-mixing boundaries are in the manifest.
+
+
+## CI-INTEGRATION-ENV-FILE-1 — implemented; final-head verification pending (2026-11-30)
+- The CI workflow now copies the checked-in `.env.example` to the ignored `.env` required by the integration-test Node command. The integration step's explicit `MONGODB_URI` remains authoritative over template values.
+- Exact workflow path: `.github/workflows/ci.yml`; implementation commit `f35c37e4c1e4f057f33eeb5a48237e74ffcb7085`.
+- The brand profile UI commit `abcfb800ce84a6bd23d96aaba3cd7dfcc2a2bc37` did not reach integration tests because the old workflow lacked the env-file preparation. Final-head verification must run after the workflow fix; do not mark the UI batch complete until that run passes.
