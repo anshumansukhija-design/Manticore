@@ -1251,3 +1251,11 @@ This entry supersedes the earlier “Next dependency sequence” item that calle
 - Added unit and loopback-only MongoDB integration tests for success, email mismatch, unverified provider email, existing admin/replay, existing/dangling identity, readiness/settings conflicts, transaction/audit rollback and concurrent attempts.
 - Exact-head CI run [46425237222](https://github.com/anshumansukhija-design/Manticore/actions/runs/46425237222) passed on code head `cb154001c3d11c8f6b60d229ca19bf7a401cc6ef`: lint, model/unit tests, MongoDB integration, type-check and production build.
 - This is remote CI evidence; no local Codespace commands were executed by the assistant. PR #9 remains draft/unmerged. No provider secret was inspected, no CLI bootstrap was run, and owner live-browser acceptance remains pending.
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — final security review (2026-11-30)
+- Callback bootstrap now also accepts the selected Google/Apple method if it was already enabled, while refusing any other enabled method. This addresses the existing owner flow where OAuth could be working before an admin grant existed.
+- Both the OAuth callback bootstrap service and the existing guarded owner CLI check the immutable `auth.first_admin.bootstrapped` audit marker in their transactions. A historical bootstrap remains one-time even if the active admin grant is later revoked.
+- MongoDB integration coverage was aligned with this permanent marker: injected audit failure runs before the successful one-time bootstrap; concurrent attempts for the first owner yield exactly one success; grant revocation does not permit replay.
+- Exact-head CI [46426392267](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426392267) passed on `64699d289ded5525283e04b6b3ba24f63a57eaa7`: lint, model/unit tests, MongoDB integration, type-check and production build.
+- PR #9 remains draft/unmerged. No first-admin CLI command was run, no secrets were inspected, and live provider/browser acceptance remains owner-side.
