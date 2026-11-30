@@ -3103,3 +3103,15 @@ Purpose: expose the already-verified bootstrap service as a deliberately guarded
 - The command does not create an account, request credentials, set arbitrary user IDs, or expose a public endpoint. It only bootstraps the configured owner identity already persisted by the verified callback.
 - The command is not run by the assistant. Owner explicitly runs it once after reviewing the environment and selected provider.
 - Acceptance: CLI guard tests or safe argument-path checks, lint, full model and MongoDB integration suites, type-check and production build on exact head.
+
+
+## FIRST-ADMIN-BOOTSTRAP-SERVICE-1 — exact-head verification (2026-11-30)
+- Implemented the approved service, unit tests and loopback MongoDB integration test. The service grants only the server-configured owner with an active canonical account, verified email and persisted selected provider identity.
+- One transaction enables exactly one readiness-approved OAuth method, creates the first unscoped admin grant and appends the immutable audit event. Existing admin, invalid settings/readiness, replay and transaction failures fail closed.
+- MongoDB integration verified successful commit, audit failure rollback, replay denial and concurrent invocation safety (exactly one grant/audit).
+- Exact-head CI [46399771365](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399771365) passed on `1a9551af094335dd02a97e11f42c983af19a4e86`.
+
+## FIRST-ADMIN-BOOTSTRAP-CLI-1 — exact-head verification (2026-11-30)
+- Implemented the guarded owner CLI and package script; added argument tests. Explicit provider and `--confirm-first-admin-bootstrap` are required; it is never called by app startup, build, CI or request handling.
+- Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on `6d6894de26282cf53ad9ed9098a2d6dc7677670d`: Compose/rs0, lint, all model/unit tests, MongoDB integration, type-check and production build.
+- Owner environment setup, verified OAuth sign-in and manual CLI execution are pending. The assistant did not execute bootstrap or access credentials.
