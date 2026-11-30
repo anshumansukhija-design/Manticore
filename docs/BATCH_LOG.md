@@ -1394,3 +1394,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Implemented the three exact manifest-approved paths: provider-free Auth.js configuration, standard App Router GET/POST handler, and a configuration test asserting no provider, adapter, callbacks or events.
 - No AUTH_SECRET value, provider credentials, user model, registration, roles, seller/admin privileges or private dashboards were added.
 - Review boundary: this creates the Auth.js API scaffold only; it does not protect routes or enable a sign-in method. CI and the dedicated test command must be checked on the final code head before marking verified.
+
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — verification failure and test-isolation correction (2026-11-30)
+- Owner Codespace output: ESLint passed; all 100 model tests passed. The dedicated auth test initially failed at runtime because importing `src/auth.ts` loaded Next.js navigation modules under Node's `react-server` condition (`React.createContext is not a function`). Typecheck/build also caught an inferred narrow config type that did not expose optional `callbacks`, `adapter`, and `events` properties.
+- MongoDB integration tests were blocked by the existing safety guard because the active `MONGODB_URI` was not a loopback host using database `manticore_test`. This is an environment configuration failure; the guard was not weakened.
+- Approved a pure config module in the manifest, moved the typed provider-free config to `src/lib/server/auth/auth-config.ts`, and changed the runtime entrypoint and test to use it. Correction commits: `a086b0c` (manifest), `388f222` (pure config), `3a27297` (runtime import), `2610de6` (test import).
+- Verification after correction: pending exact-head CI and owner rerun. No auth method, account model, role or production login was enabled.
