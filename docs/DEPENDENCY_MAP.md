@@ -441,3 +441,8 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 - Real local/CI rs0 integration verifies transactional settings + audit rollback/commit and stale-revision handling. Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`.
 - This closes the local/CI transaction-test dependency for the settings service. Production MongoDB transaction topology must still be validated before deployment.
 - Next auth blocker is a safe owner-controlled initial-admin bootstrap, followed by protected admin settings route/UI and explicit provider credential configuration. Do not expose public admin controls before bootstrap and RBAC are complete.
+
+
+## First-admin bootstrap policy — verified foundation (2026-11-30)
+- Pure policy and tests are exact-head CI verified [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746). It only allows configured, provider-verified Google/Apple email before any active platform admin; no role is granted.
+- Next: integrate this exception into the OAuth account resolver using a trusted active-admin query; then add a one-time owner-run bootstrap command that verifies the linked canonical account and atomically grants the first admin, enables one readiness-approved OAuth method, and audits the action. No public bootstrap endpoint.

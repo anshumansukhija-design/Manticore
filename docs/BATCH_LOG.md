@@ -1571,3 +1571,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added MongoDB integration test for settings mutation and audit atomicity using the real repository and authenticated rs0; test is restricted to loopback `manticore_test`.
 - Verified audit failure rollback, success commit with revision/audit, and stale revision conflict. Restores singleton and cleans test account/grant/audit rows.
 - A prior CI run failed at type-check due to inferred lean result type; corrected with explicit typed projection. Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754` through lint, model tests, all integration tests, type-check and build.
+
+
+## FIRST-ADMIN-OAUTH-BOOTSTRAP-POLICY-1 — implementation and exact-head verification (2026-11-30)
+- Added pure policy and unit tests; registered tests in `test:models`.
+- Self-review confirms this helper does not create accounts, bypass Auth.js itself, issue grants or trust request-supplied admin state. Caller must supply trusted admin-state result.
+- Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`: lint, tests, MongoDB integration, type-check and production build.

@@ -731,3 +731,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Integration test restricts to loopback `manticore_test` and cleans/restores fixtures.
 - [x] Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`.
 - [ ] First-admin bootstrap, settings route/UI, provider credentials, enabled method and production transaction topology remain pending.
+
+
+## First-admin OAuth bootstrap policy — 2026-11-30
+- [x] Valid configured owner email + verified provider email exact match required.
+- [x] Only Google/Apple allowed; admin state must be trusted and explicitly absent; unknown/present denied.
+- [x] Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`.
+- [ ] OAuth callback integration, transaction-safe first-admin grant, initial method enablement, route/UI and owner acceptance remain pending.

@@ -1178,3 +1178,9 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Fixed a strict TypeScript test-result inference issue after an initial CI type-check failure.
 - Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754` through Compose/keyfile/rs0, lint, model tests, MongoDB integration, type-check and build.
 - No admin bootstrap, route/UI, provider credentials or enabled sign-in method is live. Production database transaction topology remains a deployment gate.
+
+
+## FIRST-ADMIN-OAUTH-BOOTSTRAP-POLICY-1 — exact-head CI verified (2026-11-30)
+- Added and tested the pure first-admin OAuth bootstrap predicate. It permits only configured verified Google/Apple email when trusted admin state is absent; present/unknown admin state denies.
+- Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf` through lint, tests, MongoDB integration, type-check and build.
+- The predicate is not integrated into callback/account resolution. No initial admin grant or sign-in method is activated; bootstrap remains incomplete.

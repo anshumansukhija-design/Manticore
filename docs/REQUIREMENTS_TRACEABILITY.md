@@ -1002,3 +1002,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified against actual local/CI MongoDB rs0: audit failure rolls back settings; successful revision update commits exactly one audit event; stale revision returns conflict and does not duplicate audit. Test restricts database to loopback `manticore_test` and restores/cleans records.
 - Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`.
 - Production transaction topology, first-admin bootstrap, settings route/UI and method activation remain pending.
+
+
+## First-admin OAuth bootstrap policy — verification record (2026-11-30)
+- Evidence: `src/lib/server/auth/first-admin-oauth-bootstrap-policy.ts` and `.test.ts`.
+- Verified: only Google/Apple; configured valid email must match provider-verified email; trusted admin state must be exactly absent; unknown state fails closed; no role grant occurs.
+- Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`.
+- Not implemented: callback integration, admin-state database query, initial admin grant/bootstrap command, settings enablement, route/UI.

@@ -3041,3 +3041,10 @@ Purpose: define the narrow policy for the initial owner-configured administrator
 - Policy only; no Auth.js callback change, account creation, AccessGrant mutation, command/script, API route, UI, method activation or credentials.
 - The eventual integration must recheck no-admin state in a transaction and must not trust client input; a separate one-time owner-run bootstrap must create the initial admin grant and audit atomically.
 - Acceptance: inspect exact diff; unit tests, lint, model/integration tests, type-check and production build on exact head.
+
+
+## FIRST-ADMIN-OAUTH-BOOTSTRAP-POLICY-1 — exact-head verification (2026-11-30)
+- Added a pure policy requiring Google/Apple, a valid configured bootstrap email, exact normalized match to a provider-verified email, and trusted evidence that no active platform admin exists. Unknown admin state fails closed; policy does not grant roles.
+- Tests cover valid Google/Apple match, unverified/mismatched email, absent/invalid configuration, unsupported provider and present/unknown admin state.
+- Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`: Compose/rs0, lint, model/policy tests, MongoDB integration, type-check and production build.
+- Policy only; it is not yet called by Auth.js or the OAuth account resolver. No bootstrap account/grant, route, UI or method activation.
