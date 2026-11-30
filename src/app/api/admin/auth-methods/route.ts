@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import {
   AUTH_METHOD_IDS,
-  type AuthMethodId,
 } from "@/lib/server/models/auth-method-settings";
 import {
   getAuthMethodSettingsSnapshot,
@@ -52,15 +51,40 @@ const readinessSchema = z.object({
   blockers: z.array(z.string()),
 }).strict();
 
+const readinessCatalogueSchema = z.array(readinessSchema)
+  .length(AUTH_METHOD_IDS.length)
+  .superRefine((items, context) => {
+    const ids = items.map((item) => item.methodId);
+    if (new Set(ids).size !== AUTH_METHOD_IDS.length ||
+        !AUTH_METHOD_IDS.every((id) => ids.includes(id))) {
+      context.addIssue({ code: "custom", message: "Invalid readiness catalogue" });
+    }
+  });
+
+const responseMethodsSchema = z.array(z.object({
+  methodId: z.enum(AUTH_METHOD_IDS),
+  enabled: z.boolean(),
+  position: z.number().int().min(0).max(100),
+  readiness: readinessSchema,
+}).strict()).length(AUTH_METHOD_IDS.length).superRefine((items, context) => {
+  const ids = items.map((item) => item.methodId);
+  const positions = items.map((item) => item.position);
+  if (new Set(ids).size !== AUTH_METHOD_IDS.length ||
+      !AUTH_METHOD_IDS.every((id) => ids.includes(id))) {
+    context.addIssue({ code: "custom", message: "Invalid method response catalogue" });
+  }
+  if (new Set(positions).size !== AUTH_METHOD_IDS.length) {
+    context.addIssue({ code: "custom", message: "Invalid method response positions" });
+  }
+  if (items.some((item) => item.readiness.methodId !== item.methodId)) {
+    context.addIssue({ code: "custom", message: "Readiness method ID mismatch" });
+  }
+});
+
 const responseSchema = z.object({
   data: z.object({
     revision: z.number().int().min(1),
-    methods: z.array(z.object({
-      methodId: z.enum(AUTH_METHOD_IDS),
-      enabled: z.boolean(),
-      position: z.number().int().min(0).max(100),
-      readiness: readinessSchema,
-    }).strict()).length(AUTH_METHOD_IDS.length),
+    methods: responseMethodsSchema,
   }).strict(),
 }).strict();
 
@@ -95,7 +119,9 @@ export function createAuthMethodSettingsHandlers(dependencies: {
   }
 
   function responseFrom(snapshot: Snapshot, readiness: AuthMethodReadiness[]) {
-    const byId = new Map(readiness.map((item) => [item.methodId, item]));
+    const parsedReadiness = readinessCatalogueSchema.safeParse(readiness);
+    if (!parsedReadiness.success) throw new Error("Invalid auth readiness catalogue");
+    const byId = new Map(parsedReadiness.data.map((item) => [item.methodId, item]));
     const payload = {
       data: {
         revision: snapshot.revision,
@@ -118,7 +144,15 @@ export function createAuthMethodSettingsHandlers(dependencies: {
     const authorization = await authorize();
     if ("response" in authorization) return authorization.response;
 
-    const result = await getSnapshot();
+    let result: AuthMethodSettingsSnapshotResult;
+    try {
+      result = await getSnapshot();
+    } catch {
+      return NextResponse.json(
+        { error: "Authentication settings are temporarily unavailable." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
     if (!result.ok) {
       return NextResponse.json(
         { error: "Authentication settings are temporarily unavailable." },
@@ -158,10 +192,18 @@ export function createAuthMethodSettingsHandlers(dependencies: {
       );
     }
 
-    const result = await updateSettings({
-      ...parsed.data,
-      requestId: randomUUID(),
-    });
+    let result: AuthMethodSettingsUpdateResult;
+    try {
+      result = await updateSettings({
+        ...parsed.data,
+        requestId: randomUUID(),
+      });
+    } catch {
+      return NextResponse.json(
+        { error: "Authentication settings are temporarily unavailable." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
 
     if (!result.ok) {
       const status = result.code === "unauthenticated" ? 401
