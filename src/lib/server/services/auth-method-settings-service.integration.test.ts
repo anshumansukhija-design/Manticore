@@ -88,7 +88,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     let transactionFailure: unknown = null;
     const repository = {
       ...baseRepository,
-      runTransaction: async (work: Parameters<typeof baseRepository.runTransaction>[0]) => {
+      runTransaction: async <T>(work: (session: import("mongoose").ClientSession) => Promise<T>): Promise<T> => {
         try {
           return await baseRepository.runTransaction(work);
         } catch (error) {
