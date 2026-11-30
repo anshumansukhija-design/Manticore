@@ -1721,3 +1721,25 @@ Purpose: connect public shop profile route to persisted public shop identity and
 - Reuse `getPublicShopBySlug` and `listPublicListings({ shopId })`; never query listings from a URL-supplied shop ID.
 - No shop directory DB conversion, seller edit/write, auth/RBAC, inventory, cart/checkout, address/phone/hours, production seed/import, migration/index deployment or market activation.
 - Acceptance: exact-path diff review, lint, model tests, MongoDB integration, type-check and build. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-SHOP-UI-1 — completion evidence (2026-11-30)
+- Implemented the approved 3-file batch: `src/app/shops/[slug]/page.tsx`, `src/components/public-shop-profile.tsx`, and `src/components/public-listing-grid.tsx` (route-aware pagination/empty-state links).
+- Shop profile route resolves persisted shop by public slug, then uses the resolved database Shop ID for eligible listing pagination. Cursor links remain on the same shop route.
+- Persisted shop pages show only public shop/seller names and description plus sanitized listing fields; no address, phone, hours, private seller details or verification claims.
+- If a persisted shop resolves but listings fail, the page shows an error and does not mix synthetic listings. If no persisted shop exists or DB profile lookup fails, the separate synthetic profile is disclosed.
+- First exact-head CI caught an unescaped apostrophe in the cursor error copy; corrected. Final code head `2556f1ed8dc5643b3613d3edaf4d12e5421482ab`; exact-head CI [46348253866](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348253866) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- No seller write/auth, inventory, checkout, production seed/import, migration/index deployment, market activation or local browser acceptance.
+
+## PUBLIC-SHOP-DIRECTORY-READ-1 — public shop directory query (next exact code batch)
+Purpose: provide a bounded, cursor-paginated read-only directory of active persisted Shops whose linked SellerProfile is approved.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add `listPublicShops` with cursor and bounded candidate scan | Active shops only; approved linked sellers only; public identity DTO; deterministic ObjectId cursor; bounded candidate scan; no listing count/rating/verification claims |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify shop directory filtering and pagination | Loopback `manticore_test`; test approved and suspended seller records, pages without duplicates, cursor continuation and invalid cursor; cleanup fixture records |
+
+### Boundaries
+- No directory route/UI, search, facets, listing counts, seller write/auth, private seller data, address/phone/hours, production seed/import, migration/index deployment or market activation in this service batch.
+- Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and build; no local browser acceptance claimed.

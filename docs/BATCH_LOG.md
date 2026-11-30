@@ -1073,3 +1073,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Unknown slug and suspended seller fail closed; no seller ID/private fields returned; integration fixture cleanup remains isolated.
 - **Verification:** Code head `0519d1ac439f37cfc2e8890f1680266a96ed16f6`; exact-head CI [46347605614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347605614) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Next approval:** `PUBLIC-SHOP-UI-1` exact three paths approved in manifest; no code started until this documentation commit passes CI.
+
+
+## PUBLIC-SHOP-UI-1 — persisted shop profile (2026-11-30)
+- **Approval:** Exact three paths recorded in manifest; approval CI [46347866945](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347866945) passed.
+- **Changed paths:** `src/app/shops/[slug]/page.tsx`, `src/components/public-shop-profile.tsx`, `src/components/public-listing-grid.tsx`.
+- **Implementation:** persisted shop profile, resolved Shop ID scoping, cursor-preserving shop navigation and disclosed synthetic fallback.
+- **Self-review:** no arbitrary shop ID accepted, no demo/DB listing mix, public-only shop/seller details, route-aware empty/continuation links. Initial lint caught unescaped apostrophe; corrected.
+- **Verification:** final code head `2556f1ed8dc5643b3613d3edaf4d12e5421482ab`; exact-head CI [46348253866](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348253866) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Next approval:** `PUBLIC-SHOP-DIRECTORY-READ-1` exact two service/test paths approved in manifest.

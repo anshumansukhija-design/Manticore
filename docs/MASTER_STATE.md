@@ -753,3 +753,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added slug-based resolver for active Shop + approved SellerProfile. DTO exposes public shop name/slug/description and seller display name/slug only.
 - Integration proves case-normalized lookup, unknown shop and suspended seller fail closed.
 - Next approved batch: database-backed public shop profile page with shop-scoped cursor listings; seller write/auth/inventory/checkout remain blocked.
+
+
+## PUBLIC-SHOP-UI-1 — persisted shop profile (2026-11-30)
+- Final code head `2556f1ed8dc5643b3613d3edaf4d12e5421482ab`; exact-head CI [46348253866](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348253866) passed full CI.
+- `/shops/[slug]` resolves persisted public shop identity and loads listings only through the resolved Shop ID; cursor continuation preserves shop scope.
+- DB shop pages never mix synthetic listings; if no persisted shop is found, the synthetic profile fallback is explicitly disclosed. Listing errors for a persisted shop show a separate error state.
+- Owner browser/responsive/keyboard/screen-reader acceptance remains pending. No seller write/auth, inventory, checkout, production seed/import, migration/index deployment or market activation.
+- Next: build the read-only persisted public shop directory service; directory UI follows after service verification.

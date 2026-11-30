@@ -624,3 +624,12 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Integration covers uppercase slug and suspended seller; loopback test DB and fixture cleanup preserved.
 - [x] Exact-head CI [46347605614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347605614) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] Shop route/UI, owner browser acceptance, seller auth/write, production seed/import, migration/index deployment or market activation not included.
+
+
+## PUBLIC-SHOP-UI-1 QA evidence — 2026-11-30
+- [x] Persisted shop resolved by public slug and approved seller; listing query receives only the resolved database Shop ID.
+- [x] Cursor validated and continuation URL stays within the shop profile route.
+- [x] Public profile omits address, phone, hours, seller-private data and unverified trust claims.
+- [x] Persisted shop listing failure does not mix synthetic items; missing DB shop fallback is disclosed.
+- [x] Exact-head CI [46348253866](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348253866) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] Owner browser/mobile/responsive, keyboard/touch and screen-reader acceptance pending; no production data or market activation.

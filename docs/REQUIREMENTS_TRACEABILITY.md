@@ -673,3 +673,12 @@ Database mode does not mix synthetic listings, displays only public DTO fields a
 | PUBLIC-SHOP-READ-01 | Resolve active Shop by normalized public slug only when its linked SellerProfile is approved; return sanitized public identity DTO | `src/lib/server/services/public-catalogue.ts`, integration test; exact-head CI 46347605614 | implemented read-only; no shop route/UI yet |
 
 Integration covers uppercase slug normalization, unknown slug, seller suspension and omission of sellerId/private fields.
+
+
+## PUBLIC-SHOP-UI-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PUBLIC-SHOP-UI-01 | Public shop profile route resolves persisted shop identity and renders only its eligible cursor-paginated listings | `src/app/shops/[slug]/page.tsx`, `src/components/public-shop-profile.tsx`, shared listing grid; exact-head CI 46348253866 | implemented read-only; directory UI remains synthetic |
+
+DB listing query uses the resolved Shop ID, never an arbitrary URL-supplied ID. Persisted shop listing failure does not mix demo records; missing DB shop has disclosed synthetic fallback.
