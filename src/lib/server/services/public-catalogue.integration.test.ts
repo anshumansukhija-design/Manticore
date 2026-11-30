@@ -213,7 +213,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     ids.listings.push(thirdOffer._id);
     const otherCategoryProduct = await Product.create({
-      name: "Other category product",
+      name: "Distinctive taxonomy specimen",
       slug: testSlug("public-detail-other-category-product"),
       categoryId: otherCategory._id,
       status: "approved",
@@ -481,7 +481,7 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const descriptionSearch = await listPublicListings({ query: "public description" });
     assert.ok(descriptionSearch.items.some((item) => item.product.slug === product.slug));
-    const otherCategorySearch = await listPublicListings({ query: "OTHER" });
+    const otherCategorySearch = await listPublicListings({ query: "DISTINCTIVE" });
     assert.deepEqual(
       otherCategorySearch.items.map((item) => item.listing.id),
       [otherCategoryListing._id.toString()],
