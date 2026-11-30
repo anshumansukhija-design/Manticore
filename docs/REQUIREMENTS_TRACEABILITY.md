@@ -766,3 +766,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 ## CI-INTEGRATION-ENV-FILE-1 — integration environment evidence (2026-11-30)
 - **Evidence:** `.github/workflows/ci.yml`; exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) on `11aac2913b1b8af1ac2bb4ecb73638727817d2da`.
 - Workflow copies `.env.example` to ignored `.env` before the test command that uses Node `--env-file=.env`; the explicit CI MongoDB URI remains authoritative. Integration, type-check and production build passed.
+
+
+## PUBLIC-BRAND-DIRECTORY-UI-1 — public brand directory evidence (2026-11-30)
+- **Evidence:** `src/app/brands/page.tsx` with `listPublicBrands` and active public category tree; exact-head CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) on `3e9945caff24a53745516f0de3c95e3f80b3bca8`.
+- DB mode displays approved brand identities with bounded search/category/cursor; brand cards link to DB-backed profiles. No synthetic brand mixing or counts in DB mode.
+- **Status:** implemented at public read-only discovery scope. Owner browser/accessibility acceptance, authenticity verification, product counts, seller write/auth, inventory, checkout and market activation remain incomplete.
