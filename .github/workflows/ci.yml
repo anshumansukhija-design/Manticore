@@ -36,8 +36,34 @@ jobs:
       - name: Prepare MongoDB replica keyfile
         run: docker compose --env-file .env.example run --rm --no-deps mongo-keyfile-init
 
-      - name: Start MongoDB replica set
-        run: docker compose --env-file .env.example up -d --wait mongodb
+      - name: Start MongoDB
+        run: docker compose --env-file .env.example up -d mongodb
+
+      - name: Wait for MongoDB health (with diagnostics)
+        shell: bash
+        run: |
+          container_id="$(docker compose --env-file .env.example ps -q mongodb)"
+          for attempt in $(seq 1 60); do
+            state="$(docker inspect --format='{{.State.Status}}' "$container_id")"
+            health="$(docker inspect --format='{{if .State.Health}}{{.State.Health.Status}}{{end}}' "$container_id")"
+            if [ "$state" != "running" ]; then
+              docker compose --env-file .env.example logs --no-color mongodb
+              exit 1
+            fi
+            if [ "$health" = "healthy" ]; then
+              exit 0
+            fi
+            if [ "$health" = "unhealthy" ]; then
+              docker inspect --format='{{json .State.Health.Log}}' "$container_id"
+              docker compose --env-file .env.example logs --no-color mongodb
+              docker compose --env-file .env.example exec -T -u root mongodb ls -l /run/secrets/mongo-keyfile || true
+              exit 1
+            fi
+            sleep 2
+          done
+          docker inspect --format='{{json .State.Health.Log}}' "$container_id"
+          docker compose --env-file .env.example logs --no-color mongodb
+          exit 1
 
       - name: Initialize MongoDB replica set
         run: docker compose --env-file .env.example run --rm mongo-init
