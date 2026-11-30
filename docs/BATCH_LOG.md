@@ -1330,3 +1330,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Category page database mode now shows eligible persisted listings for an active category and descendants, with query/sort/cursor continuity and no synthetic product-type or listing fallback. Synthetic category tiles remain in the synthetic source branch.
 - Self-review caught and corrected a malformed breadcrumb JSX expression and unreachable `local-database` comparisons in the synthetic-only branch; brand page and test unused declarations were also removed in the separate corrective batch.
 - Final full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`, including lint (no ESLint warnings), model tests, MongoDB integration, type-check and build. Owner browser/responsive/accessibility acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — database category listings (2026-11-30)
+- **Approval:** Exact path `src/app/categories/page.tsx` approved in the manifest.
+- **Changed path:** `src/app/categories/page.tsx`.
+- **Implementation:** DB category pages query eligible public listing snapshots for selected active category/subtree and render `PublicListingGrid`. Supports query, newest/price sort, cursor continuation and subcategory pagination. DB mode has no synthetic product-type or demo listing fallback.
+- **Self-review/corrections:** CI first caught a breadcrumb JSX parser error and then unreachable `pageData.source` comparisons in the synthetic branch after DB-mode early return. Corrected the breadcrumb expression and narrowed the synthetic-only copy. Lint correction also removed approved unused declarations/imports without changing behavior.
+- **Verification:** Final review CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed env preparation, Compose, install, lint with zero warnings, model tests, MongoDB integration, type-check and build on `9a76486c13e543e86f6117bced3217fc52b349b7`.
+- **Not done:** Owner browser/responsive/accessibility acceptance; no seller write/auth, inventory, cart, checkout, payment, production index deployment or market activation.
