@@ -718,3 +718,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46357272286.
 - Public catalogue shop slug resolves to an active Shop with an approved seller; bounded selector exposes only public shop/seller display names. Shop filter combines with existing public catalogue filters and cursor.
 - This does not implement seller shop management, verification, seller auth, private business data, inventory, checkout or market activation. Owner browser acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — partial hierarchical discovery evidence (2026-11-30)
+- `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46358255116.
+- Public parent category filter includes active descendants from the public category tree; child and inactive category behavior is tested. Traversal is iterative and cycle-safe under existing tree bounds.
+- This does not implement category administration/activation, seller forms, attribute inheritance, taxonomy migration, inventory, checkout or production index deployment. Owner browser acceptance remains pending.
