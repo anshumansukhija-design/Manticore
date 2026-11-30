@@ -213,9 +213,14 @@ function createRepository(): AuthMethodSettingsServiceRepository {
         { new: true, runValidators: true, session },
       ).lean();
       if (!settings || !Array.isArray(settings.methods)) return null;
+      const methodEntries = settings.methods as Array<{
+        methodId: string;
+        enabled: boolean;
+        position: number;
+      }>;
       return {
         revision: settings.revision,
-        methods: settings.methods.map((entry) => ({
+        methods: methodEntries.map((entry) => ({
           methodId: entry.methodId as AuthMethodId,
           enabled: entry.enabled,
           position: entry.position,
