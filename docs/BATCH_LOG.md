@@ -1149,3 +1149,20 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46354849286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46354849286) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `d5dc9d1e3b129d8c44a89be55bee55324c8f1b1d`.
 - **Boundaries:** No AI/semantic search, personalized/trending analytics, DB brand suggestions, full shop-search completeness or production index deployment.
 - **Next approval:** `PUBLIC-CATALOGUE-PRICE-FILTER-1` exact three service/test/page paths approved in manifest.
+
+
+## PUBLIC-CATALOGUE-PRICE-FILTER-1 — persisted listing price range (2026-11-30)
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** Inclusive rupee min/max values validate up to two decimal places and convert to integer paise; filters combine with category/text/shop scope before bounded pagination and eligibility recheck.
+- **Self-review correction:** CI caught an over-escaped decimal validation pattern; corrected in `3b829b0d198d25e6c3e3f6d1b8b64695c9dee706`.
+- **Verification:** Exact-head CI [46355385963](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355385963) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Limitations:** No price sorting at that batch; no production index deployment, seller write/auth, inventory or checkout.
+
+## PUBLIC-CATALOGUE-BRAND-FILTER-1 — persisted public brand filter (2026-11-30)
+- **Approval:** Exact three code paths approved in `docs/PROJECT_MANIFEST.md`; approval CI [46355640990](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355640990) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** Approved brand options capped at 100; validated brand slug resolves to approved Brand ID; category, text, shop and price scopes combine with brand; database UI selector preserves brand through pagination and never falls back to synthetic data for filtered DB results.
+- **Self-review:** Reviewed service aggregation, cursor key, option projection, filter form/hidden parameters, unavailable-brand behavior and integration cleanup. Only public name/slug are returned.
+- **Verification:** Exact-head CI [46355900490](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355900490) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`.
+- **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no production brand moderation, seller write/auth, inventory, checkout or market activation.
+- **Next approval:** `PUBLIC-CATALOGUE-SORT-1` exact service/test/page paths approved in manifest.
