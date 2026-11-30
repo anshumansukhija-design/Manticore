@@ -1058,3 +1058,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Exact-head CI [46374383376](https://github.com/anshumansukhija-design/Manticore/actions/runs/46374383376) passed on `183b70024145d757df3fd6fe49f418003337d594`: Compose validation, install, lint, model/policy/command tests, isolated MongoDB integration, type-check and production build.
 - This is a command builder only: no database mutation, authentication, owner lookup, session mapping, API/route or reviewer workflow. The future caller must filter atomically by application ID, trusted userId and expectedStatus and verify the matched update.
 - Next: provider-independent session/account mapping design is blocked until a real sign-in method supplies a verified stable identity; no private seller application endpoint is enabled.
+
+## SELLER-APPLICATION-REVIEW-COMMAND-1 — exact-head CI verified (2026-11-30)
+- Added a pure admin-review command builder and tests. It validates the trusted review context through the existing transition policy and returns a narrow compare-and-set update for applications currently underReview.
+- Exact-head CI [46376421667](https://github.com/anshumansukhija-design/Manticore/actions/runs/46376421667) passed on `9a14a670445de0fb7e069f3ad1f62d601be4232e`: Compose validation, install, lint, model/policy/command tests, isolated MongoDB integration, type-check and production build.
+- Self-review correction: a missing `SellerApplicationStatus` type import caused two intermediate CI failures; it was restored, and the corrected exact head passed all checks. The builder remains pure; it does not load authenticated sessions, application/grant/profile records, mutate MongoDB or expose a route.
+- Caller contract: resolve verified Auth.js identity to UserAccount, load active admin grant/application/profile from trusted storage, validate profile ownership, atomically filter application ID + trusted applicant + expected `underReview` status, and verify matchedCount. No seller application/review workflow is live.
+- Next blocking owner decision remains the sign-in method/provider and secure credential setup; do not paste credentials into chat.
