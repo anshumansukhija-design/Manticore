@@ -1269,3 +1269,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Implementation:** Added a deterministic copy of `.env.example` to ignored `.env` before test execution. The integration step explicitly supplies `MONGODB_URI`, which overrides template values.
 - **Self-review:** Verified no secret or production configuration was committed; the previous failure was the missing file required by Node's `--env-file=.env` option.
 - **Verification:** Exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) passed, including MongoDB integration, type-check and build.
+
+
+## PUBLIC-BRAND-DIRECTORY-UI-1 — database-backed brand directory (2026-11-30)
+- **Approval:** Exact route path `src/app/brands/page.tsx` approved in the manifest.
+- **Changed path:** `src/app/brands/page.tsx`.
+- **Implementation:** Database mode uses approved-brand pagination and active category tree; supports bounded name search, category subtree filtering and cursor continuation. Brand cards link to database-backed brand profiles. No counts or authenticity claims; DB errors/empty results do not mix synthetic records.
+- **Self-review:** Checked query/cursor bounds, invalid category fail-closed behavior, filter preservation, category tree traversal, DB-mode fallback boundary and no synthetic brand counts.
+- **Verification:** Exact-head CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and build on `3e9945caff24a53745516f0de3c95e3f80b3bca8`.
+- **Not done:** Owner browser/mobile/keyboard/screen-reader acceptance; no authenticity, product count, inventory, checkout or market activation claims.
+- **Next approved batch:** `HOME-BRAND-DISCOVERY-DATABASE-1` modifies only the homepage brand-discovery section to use public category names in DB mode without synthetic brand counts.
