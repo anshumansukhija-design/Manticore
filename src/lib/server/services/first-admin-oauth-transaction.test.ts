@@ -34,6 +34,7 @@ function fakeRepository(options: {
   failTransaction?: boolean;
   settingsConflict?: boolean;
   alreadyEnabledProvider?: string | null;
+  priorBootstrapAudit?: boolean;
 } = {}) {
   const state: State = {
     admin: options.admin ?? false,
@@ -46,6 +47,7 @@ function fakeRepository(options: {
   };
   if (options.existingAccount) state.accounts.set(options.existingAccount.id, options.existingAccount);
   if (options.existingIdentity) state.identities.set("google:" + subject, options.existingIdentity);
+  if (options.priorBootstrapAudit) state.audits.push("historical-bootstrap");
 
   let tail: Promise<void> = Promise.resolve();
   const repository: FirstAdminOAuthTransactionRepository = {
@@ -74,6 +76,7 @@ function fakeRepository(options: {
       }
     },
     hasActivePlatformAdmin: async () => state.admin,
+    hasPriorBootstrapAudit: async () => state.audits.length > 0,
     findIdentity: async (provider, providerSubject) => {
       const userId = state.identities.get(provider + ":" + providerSubject);
       return userId ? { userId } : null;
@@ -185,6 +188,15 @@ test("rejects existing active admin and refuses replay", async () => {
     { ok: false, code: "admin_exists" },
   );
   assert.equal(once.state.grants.length, 1);
+});
+
+test("immutable prior bootstrap audit prevents reuse after the grant is revoked", async () => {
+  const fake = fakeRepository({ priorBootstrapAudit: true });
+  assert.deepEqual(
+    await bootstrapFirstAdminOAuth(input(), deps(fake.repository)),
+    { ok: false, code: "admin_exists" },
+  );
+  assert.equal(fake.state.grants.length, 0);
 });
 
 test("existing identity must belong to the active verified configured owner", async () => {
