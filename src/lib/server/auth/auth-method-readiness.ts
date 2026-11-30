@@ -28,14 +28,14 @@ const methodRequirements: Record<
     ],
   },
   "phone-otp": {
-    environment: ["AUTH_SECRET"],
+    environment: ["AUTH_SECRET", "AUTH_SMS_PROVIDER", "AUTH_SMS_API_KEY", "AUTH_SMS_FROM"],
     integrationAvailable: false,
     blockers: [
       "Phone OTP delivery provider/adapter has not been selected or implemented.",
     ],
   },
   "email-otp": {
-    environment: ["AUTH_SECRET", "AUTH_EMAIL_FROM"],
+    environment: ["AUTH_SECRET", "AUTH_EMAIL_PROVIDER", "AUTH_EMAIL_API_KEY", "AUTH_EMAIL_FROM"],
     integrationAvailable: false,
     blockers: [
       "Email OTP delivery provider/adapter and verification flow are not implemented.",
