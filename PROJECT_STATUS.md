@@ -149,3 +149,9 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Strict audit-event model and tests are implemented and CI-verified (run [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203), commit `71b2e7028742ea19438557e5d2380eb0b58bfcee`).
 - Model stores bounded actor/action/target/scope/outcome/reason/correlation/changed-field metadata and rejects arbitrary sensitive payload fields.
 - This is not yet a complete append-only audit system or admin capability. Mutation guards, writer service, database permissions and admin RBAC remain required.
+
+
+## Audit-event mutation guard — 2026-11-30
+- AuditEvent model, strict tests and ordinary Mongoose append-only mutation guard are implemented and exact-head CI verified (run [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594), commit `f1b4287854f39c81d0fa29039abcac5b78c3ce02`).
+- Integration confirms inserts work and ordinary Mongoose updates/deletes/saves/bulkWrite are rejected without changing the stored event.
+- Not production append-only: direct native collection/database-owner access can bypass Mongoose middleware. A write-only database role, append service and secure admin RBAC are still required.

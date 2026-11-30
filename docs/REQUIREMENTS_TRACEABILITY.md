@@ -918,3 +918,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Tested: actor type/account consistency; bounded action, target and request identifiers; scope type/ID pairing; outcomes; reason and changed-field limits; strict rejection of secret, PII and privilege payload fields; immutable core field declarations and lookup indexes.
 - Exact-head CI [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203) passed on `71b2e7028742ea19438557e5d2380eb0b58bfcee`.
 - Not covered/implemented: append-only mutation guard, audit writer, database write-only permissions, atomic privileged-action audit, admin RBAC or admin UI.
+
+
+## Audit-event mutation guard — verification record (2026-11-30)
+- Evidence: `src/lib/server/models/audit-event.ts`, `src/lib/server/models/audit-event.integration.test.ts`, and `package.json` integration script.
+- Verified with isolated MongoDB: insert succeeds; Mongoose update, query delete, bulkWrite, existing-document save and document delete reject; persisted event remains unchanged.
+- Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`.
+- Still required: native/database permission enforcement, append service, atomic audit recording for privileged mutations, admin RBAC and admin workflow tests.

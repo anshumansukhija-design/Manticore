@@ -1087,3 +1087,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Corrected the timestamp test to check schema paths because automatic timestamps are applied on save, not construction.
 - Exact-head CI [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203) passed on `71b2e7028742ea19438557e5d2380eb0b58bfcee`: lint, 158 model tests, MongoDB integration, type-check and production build.
 - No audit writer, mutation/deletion guard, admin workflow or database permission strategy exists yet; next approved batch is Mongoose mutation guard + integration tests.
+
+
+## AUDIT-EVENT-MUTATION-GUARD-1 — exact-head CI verified (2026-11-30)
+- AuditEvent now rejects ordinary Mongoose document saves after insert, update/replace/delete query methods and bulkWrite. Insert and read remain allowed.
+- Isolated MongoDB integration confirms attempted update/delete/save/bulkWrite are rejected and the stored event remains unchanged. Cleanup deletes only the test-owned record using native collection access in the test's finally block.
+- Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`: lint, model tests, MongoDB integration, type-check and production build.
+- Limitation: Mongoose middleware can be bypassed through native collection access or privileged database credentials. No production write-only database role, audit append service, admin RBAC or privileged workflow is live.

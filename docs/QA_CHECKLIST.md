@@ -651,3 +651,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] DB search/address search explicitly unavailable; empty/error fallback disclosed.
 - [x] Exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] Owner browser/mobile/responsive, keyboard/touch and screen-reader acceptance pending; no production data or market activation.
+
+
+## Audit-event model and Mongoose mutation guard — 2026-11-30
+- [x] Strict actor/action/target/scope/outcome/reason/correlation metadata and secret/PII/privilege field rejection covered by model tests.
+- [x] Audit event insert and ordinary Mongoose update/replace/delete/save/bulkWrite rejection verified against isolated loopback `manticore_test`.
+- [x] Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`.
+- [ ] Native collection/database-owner bypass protection, write-only production database role, append service, atomic privileged-action audit and admin RBAC remain pending. These checkboxes are not production acceptance.

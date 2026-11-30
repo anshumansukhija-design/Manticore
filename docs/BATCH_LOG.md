@@ -1483,3 +1483,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review found the first test expected automatic timestamps before save. Corrected it to assert the timestamp schema paths; no runtime model change was needed for that correction.
 - Exact-head CI [46380759203](https://github.com/anshumansukhija-design/Manticore/actions/runs/46380759203) passed on `71b2e7028742ea19438557e5d2380eb0b58bfcee`: Compose, install, lint, model tests (158 pass), isolated MongoDB integration, type-check and production build.
 - Scope remains a model only. Mongoose immutability is not a complete append-only guarantee; ordinary update/delete guard, writer service and database least-privilege policy are still required.
+
+
+## AUDIT-EVENT-MUTATION-GUARD-1 — implementation and exact-head verification (2026-11-30)
+- Added model middleware and `src/lib/server/models/audit-event.integration.test.ts`; registered the integration test in `test:integration`.
+- First integration attempt failed because a test mutated an immutable field and Mongoose validation rejected it before the `save` guard. Self-review removed that mutation so the test exercises the existing-document save middleware directly. The event's persisted outcome/reason are then checked unchanged.
+- Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`: Compose, install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- Ordinary Mongoose mutation APIs are guarded. Native collection/database-owner bypass remains; no production append-only/least-privilege guarantee is claimed.

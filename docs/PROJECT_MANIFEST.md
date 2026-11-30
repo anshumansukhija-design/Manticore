@@ -2728,3 +2728,11 @@ Purpose: prevent accidental audit-event modification/deletion through ordinary M
 - Mongoose middleware is not a substitute for MongoDB collection permissions: direct native collection writes, database-owner access and external tools can bypass it. Privileged production audit writes remain blocked until a least-privilege write-only database role/strategy and an audited append service are implemented.
 - No admin UI, auth route, grant mutation, migration or production activation is included.
 - Acceptance: exact diff review; model/integration tests, lint, type-check and production build on exact head.
+
+
+## AUDIT-EVENT-MUTATION-GUARD-1 — exact-head verification (2026-11-30)
+- Added Mongoose middleware rejecting updates, replacements, query/document deletes, bulkWrite and saves of existing audit-event documents. Inserts remain allowed.
+- Added loopback `manticore_test` integration coverage for create, update/delete rejection and persisted-event integrity; integration cleanup is scoped to the test-owned ObjectId and uses the native collection API only inside test cleanup.
+- The first integration attempt changed an immutable field, causing Mongoose validation to reject before the append-only save hook. The test was corrected to save an existing unchanged event, then assert the hook rejects it.
+- Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`: Compose, install, lint, model tests, MongoDB integration (including audit guard), type-check and production build.
+- Mongoose-level guards verified. Direct native collection/database-owner writes can bypass them; production append-only guarantees still require a least-privilege write-only database role and a trusted append service before privileged actions are enabled.
