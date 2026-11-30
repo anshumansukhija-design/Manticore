@@ -142,7 +142,7 @@ test("PATCH sends complete strict API fields, revision and trimmed reason", asyn
 
 test("PATCH rejects an invalid reason before making a request", async () => {
   await assert.rejects(
-    patchAuthMethodSettings(9, settingsFixture().methods, "too short", mockedFetch([])),
+    patchAuthMethodSettings(9, settingsFixture().methods, "1234567", mockedFetch([])),
     /8 and 500/i,
   );
 });
