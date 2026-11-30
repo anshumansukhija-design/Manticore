@@ -2585,3 +2585,7 @@ Purpose: define the allowed seller application state transitions before any auth
 - Caller must derive actor identity from a trusted Auth.js session and load active grants server-side; request body cannot choose actor role/grants.
 - Seller application review is admin-only in this initial policy; any later support-review capability requires a separate approved permission.
 - Acceptance: exact diff review; dedicated tests; full CI on final head.
+
+
+### SELLER-APPLICATION-TRANSITIONS-1 — ownership strengthening
+- Approval transition must receive the SellerProfile owner ID from a trusted database lookup and require it to match the applicant account. A profile ID alone is insufficient; client-supplied profile ownership is never accepted.
