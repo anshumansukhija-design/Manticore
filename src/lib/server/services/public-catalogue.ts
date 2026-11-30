@@ -398,6 +398,29 @@ function findCategoryInPublicTree(roots: CategoryTreeNode[], slug: string): Cate
   return null;
 }
 
+export interface PublicBrandIdentity {
+  name: string;
+  slug: string;
+  description: string;
+}
+
+export async function getPublicBrandBySlug(rawSlug: string): Promise<PublicBrandIdentity | null> {
+  const slug = rawSlug.trim().toLowerCase();
+  if (slug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+
+  await connectToDatabase();
+  const brand = await Brand.findOne({ slug, status: "approved" })
+    .select("name slug description")
+    .lean();
+  if (!brand) return null;
+
+  return {
+    name: brand.name,
+    slug: brand.slug,
+    description: brand.description ?? "",
+  };
+}
+
 export interface PublicBrandOption {
   name: string;
   slug: string;

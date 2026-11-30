@@ -9,6 +9,7 @@ import { Listing, Product, ProductVariant } from "../models/catalogue";
 import { SellerProfile, Shop } from "../models/seller-shop";
 import {
   getPublicListingById,
+  getPublicBrandBySlug,
   getPublicShopBySlug,
   listPublicShops,
   getPublicOffersByProductSlug,
@@ -694,6 +695,19 @@ test("returns only eligible public listing details and fails closed for invalid 
       after: "not-a-valid-cursor",
     });
     assert.deepEqual(malformedSortCursor.items, []);
+
+    const publicBrandProfile = await getPublicBrandBySlug(brand.slug.toUpperCase());
+    assert.ok(publicBrandProfile);
+    assert.equal(publicBrandProfile.name, brand.name);
+    assert.equal(publicBrandProfile.slug, brand.slug);
+    assert.equal(publicBrandProfile.description, brand.description ?? "");
+    assert.equal("id" in publicBrandProfile, false);
+    assert.equal("status" in publicBrandProfile, false);
+    assert.equal("categoryIds" in publicBrandProfile, false);
+    assert.equal(await getPublicBrandBySlug(suspendedBrand.slug), null);
+    assert.equal(await getPublicBrandBySlug(draftBrand.slug), null);
+    assert.equal(await getPublicBrandBySlug(testSlug("missing-public-brand")), null);
+    assert.equal(await getPublicBrandBySlug("bad brand slug"), null);
 
     const publicBrandOptions = await listPublicBrandOptions({ limit: 100 });
     assert.ok(publicBrandOptions.some((option) => option.slug === brand.slug && option.name === brand.name));
