@@ -78,10 +78,41 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     ]);
 
     const repository = createFirstAdminBootstrapRepository();
-    const first = await bootstrapFirstAdmin(
-      { provider: "google" },
-      { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+    const failingRepository = {
+      ...repository,
+      appendAudit: async () => {
+        throw new Error("Injected audit failure");
+      },
+    };
+    const failed = await bootstrapFirstAdmin(
+      { provider: "apple" },
+      { repository: failingRepository, configuredOwnerEmail: secondEmail, getReadiness: () => readyCatalogue },
     );
+    assert.deepEqual(failed, { ok: false, code: "unavailable" });
+    assert.equal(
+      await AccessGrant.countDocuments({ userId: secondOwnerId, role: "admin", status: "active" }),
+      0,
+    );
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(
+      await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: secondOwnerId.toHexString() }),
+      0,
+    );
+
+    const firstAttempts = await Promise.all([
+      bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+      ),
+      bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+      ),
+    ]);
+    assert.equal(firstAttempts.filter((result) => result.ok).length, 1);
+    assert.equal(firstAttempts.filter((result) => !result.ok).length, 1);
+    const first = firstAttempts.find((result) => result.ok);
+    if (!first || !first.ok) throw new Error("Concurrent first-admin bootstrap had no winner");
     assert.deepEqual(first, {
       ok: true,
       userId: firstOwnerId.toHexString(),
@@ -122,51 +153,6 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     );
     await AuthMethodSettings.collection.deleteOne({ key: "primary" });
 
-    const failingRepository = {
-      ...repository,
-      appendAudit: async () => {
-        throw new Error("Injected audit failure");
-      },
-    };
-    const failed = await bootstrapFirstAdmin(
-      { provider: "apple" },
-      { repository: failingRepository, configuredOwnerEmail: secondEmail, getReadiness: () => readyCatalogue },
-    );
-    assert.deepEqual(failed, { ok: false, code: "unavailable" });
-    assert.equal(
-      await AccessGrant.countDocuments({ userId: secondOwnerId, role: "admin", status: "active" }),
-      0,
-    );
-    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
-    assert.equal(
-      await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: secondOwnerId.toHexString() }),
-      0,
-    );
-
-    await AuthMethodSettings.collection.deleteOne({ key: "primary" });
-    const concurrentResults = await Promise.all([
-      bootstrapFirstAdmin(
-        { provider: "google" },
-        { repository, configuredOwnerEmail: raceEmail, getReadiness: () => readyCatalogue },
-      ),
-      bootstrapFirstAdmin(
-        { provider: "google" },
-        { repository, configuredOwnerEmail: raceEmail, getReadiness: () => readyCatalogue },
-      ),
-    ]);
-    assert.equal(concurrentResults.filter((result) => result.ok).length, 1);
-    assert.equal(
-      concurrentResults.filter((result) => !result.ok).length,
-      1,
-    );
-    assert.equal(
-      await AccessGrant.countDocuments({ userId: raceOwnerId, role: "admin", status: "active", scopeId: null }),
-      1,
-    );
-    assert.equal(
-      await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: raceOwnerId.toHexString() }),
-      1,
-    );
   } finally {
     await AccessGrant.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
     await AuthIdentity.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
