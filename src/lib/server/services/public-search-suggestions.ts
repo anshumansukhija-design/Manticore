@@ -2,7 +2,8 @@ import "server-only";
 
 import { z } from "zod";
 import type { SearchSuggestion } from "./search-suggestion-data";
-import { getPublicCategoryTree, type CategoryTreeNode } from "./category-service";
+import { getPublicCategoryTree } from "./category-service";
+import type { CategoryTreeNode } from "./category-tree";
 import { listPublicListings, listPublicShops } from "./public-catalogue";
 
 const querySchema = z.string().trim().min(1).max(100);
