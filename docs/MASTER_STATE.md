@@ -1068,6 +1068,7 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 
 ## AUTH-METHODS-ADMIN-POLICY-1 — owner direction recorded (2026-11-30)
 - Owner directed that Manticore support Google, mobile/phone and other common sign-in methods, while only authorized admins decide which methods are enabled/offered. Customers can choose only from the admin-enabled methods.
-- Canonical requirements Section 72 and ADR-006 now record the method catalogue, provider readiness gates, secure secret handling, canonical account linking and privilege separation.
-- Current implementation remains Auth.js framework scaffold/provider-free configuration only. No Google/phone/email/passkey provider is operational; no admin authentication settings UI/service, account-linking workflow or active sign-in route is verified.
+- Section 72 and ADR-006 record admin-only method governance and provider readiness/security gates.
+- Owner-approved planned catalogue: Google OAuth, phone/SMS OTP, email OTP and Apple OAuth. Removed by owner: email magic link, email/password, passkeys, Microsoft and Facebook.
+- Auth.js remains provider-free; the disabled-by-default method settings model is storage only. No provider is operational; admin mutation service/UI, readiness checks, audit writer, account linking and active login remain unimplemented.
 - This is a product/architecture decision, not app-code authorization. Exact provider integrations, method policy model/service, admin UI, callback/session configuration and security tests must be separately manifest-approved. Do not activate methods before verified delivery/credential setup, abuse controls and server-side admin RBAC.
