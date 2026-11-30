@@ -824,3 +824,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Sorting is read-only and does not provide AI relevance, stock indicators, total counts or production index deployment.
 - Next approved batch: `PUBLIC-CATALOGUE-SHOP-FILTER-1` adds bounded public shop options and shop-slug filtering; see manifest.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-SHOP-FILTER-1 — verified (2026-11-30)
+- Final code head `322425c1c10294c016a64398400b83ff8eaf5a47`; exact-head CI [46357272286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357272286) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- DB catalogue shop slug filtering resolves active Shop + approved SellerProfile and applies the resolved ID. Public shop selector is bounded to 100 and returns only shop name/slug plus seller display name.
+- Shop filter combines with brand/category/query/price/sort and preserves cursor. Unknown or suspended shops fail closed; no DB/demo mixing for filtered results.
+- Next approved batch: `PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1` includes active descendants when filtering a parent category; exact paths and tests are in the manifest.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
