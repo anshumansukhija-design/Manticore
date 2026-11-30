@@ -1196,3 +1196,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46358255116](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358255116) passed full CI on `f5f87ea5a3cde87fb8780ee4395c882c418b8e5b`.
 - **Not done:** Category management/activation, browser/mobile/keyboard/screen-reader acceptance, seller write/auth, inventory, checkout or market activation.
 - **Next approval:** `PUBLIC-CATALOGUE-CONDITION-FILTER-1` exact service/test/page paths approved in manifest.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — final test correction
+- CI exposed two fixture issues after adding the child category: a broad text query matched the child product, and price-high expected the parent-only highest price. Replaced the search term with unique `DISTINCTIVE` and updated the price-high expected order to include the child listing.
+- Final exact-head CI [46358810168](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358810168) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- Category subtree service behavior remained unchanged during these test-only corrections.
