@@ -700,3 +700,9 @@ Integration verifies page cursor progression, unique shop IDs, invalid cursor fa
 | PUBLIC-SHOP-DIRECTORY-UI-01 | Public `/shops` route consumes approved-seller directory service, renders public cards and cursor navigation with synthetic fallback disclosure | `src/app/shops/page.tsx`, `src/components/public-shop-directory.tsx`; exact-head CI 46349184537 | implemented read-only; DB search/address search unavailable |
 
 DB mode excludes synthetic addresses, listing counts and demo category focus. No public/private shop data is mixed.
+
+
+## PUBLIC-CATALOGUE-PRICE-FILTER-1 and PUBLIC-CATALOGUE-BRAND-FILTER-1 — partial read-only discovery evidence (2026-11-30)
+- **Price filter:** `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46355385963. Inclusive price range is persisted-listing based and combines with existing query/category/shop filters; no price sort in that batch.
+- **Brand filter:** `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46355900490. Approved Brand ID filtering and a bounded (max 100) approved brand selector are implemented read-only.
+- These are public-discovery service/UI capabilities only. They do not complete brand moderation, full brand directory, seller listing write, inventory, stock accuracy guarantees, sorting, checkout, migration/index deployment or production market activation. Owner browser acceptance remains pending.
