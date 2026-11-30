@@ -1490,3 +1490,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - First integration attempt failed because a test mutated an immutable field and Mongoose validation rejected it before the `save` guard. Self-review removed that mutation so the test exercises the existing-document save middleware directly. The event's persisted outcome/reason are then checked unchanged.
 - Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`: Compose, install, lint, model tests, isolated MongoDB integration, type-check and production build.
 - Ordinary Mongoose mutation APIs are guarded. Native collection/database-owner bypass remains; no production append-only/least-privilege guarantee is claimed.
+
+
+## AUDIT-EVENT-WRITER-1 — implementation and exact-head verification (2026-11-30)
+- Added `src/lib/server/services/audit-event.ts` with strict Zod validation and server-only append; extended `src/lib/server/models/audit-event.integration.test.ts` to exercise the writer.
+- The service accepts unknown input at its boundary, rejects unknown keys and invalid actor/scope metadata before DB connection, normalizes trusted user ID to ObjectId, inserts only, and returns the event ID.
+- Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`: Compose, install, lint, model tests, isolated MongoDB integration, type-check and build.
+- No route, auth, admin grant or privileged business mutation was added; callers must be trusted and handle audit/state atomicity.

@@ -2752,3 +2752,10 @@ Purpose: provide a server-only, strict append operation so future trusted admin/
 - No admin route/UI, seller/customer workflow, grant mutation, database role provisioning or production activation is included.
 - A single audit append is not automatically atomic with another privileged state change. Future privileged services must use a transaction or explicit fail-closed ordering/compensation and must not expose a mutation without its audit evidence.
 - Acceptance: exact diff review; unit/model/integration tests, lint, type-check and production build on exact head.
+
+
+## AUDIT-EVENT-WRITER-1 — exact-head verification (2026-11-30)
+- Added server-only `writeAuditEvent(input: unknown)` with a strict Zod allowlist, actor/scope consistency checks, ObjectId normalization, DB connection and append-only `AuditEvent.create` call. It returns only the created event ID.
+- Extended isolated integration coverage to verify successful append/readback, strict rejection of an extra credential field, and rejection of a user actor without an account ID. Test cleanup is scoped to its own event ID.
+- Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`: Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- The helper is not authorization: callers must pass trusted server context, and privileged state changes still need transaction/fail-closed ordering plus a production write-only database role. No caller or admin workflow is live.

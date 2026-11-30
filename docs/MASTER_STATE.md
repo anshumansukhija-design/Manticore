@@ -1094,3 +1094,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Isolated MongoDB integration confirms attempted update/delete/save/bulkWrite are rejected and the stored event remains unchanged. Cleanup deletes only the test-owned record using native collection access in the test's finally block.
 - Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`: lint, model tests, MongoDB integration, type-check and production build.
 - Limitation: Mongoose middleware can be bypassed through native collection access or privileged database credentials. No production write-only database role, audit append service, admin RBAC or privileged workflow is live.
+
+
+## AUDIT-EVENT-WRITER-1 — exact-head CI verified (2026-11-30)
+- Added a server-only strict audit append helper using Zod; it rejects unknown/sensitive fields and inconsistent user/system actor or scope data before connecting to MongoDB. It appends through the guarded AuditEvent model and returns only the event ID.
+- Integration verifies persisted allowed fields, rejects injected `accessToken` and missing user actor, and removes only its test-owned record.
+- Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`: lint, model tests, MongoDB integration, type-check and production build.
+- No auth/admin caller exists. The helper does not authenticate, authorize or make a separate privileged mutation atomic with the audit event. Production database least-privilege controls remain pending.

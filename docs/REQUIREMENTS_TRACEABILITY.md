@@ -925,3 +925,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified with isolated MongoDB: insert succeeds; Mongoose update, query delete, bulkWrite, existing-document save and document delete reject; persisted event remains unchanged.
 - Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`.
 - Still required: native/database permission enforcement, append service, atomic audit recording for privileged mutations, admin RBAC and admin workflow tests.
+
+
+## Audit append service — verification record (2026-11-30)
+- Evidence: `src/lib/server/services/audit-event.ts` and the extended `src/lib/server/models/audit-event.integration.test.ts`.
+- Verified: strict Zod allowlist; unknown credential field rejection; user/system actor consistency; scope pair validation; append-only model insert; returned ID and readback of only approved fields.
+- Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`.
+- Not implemented: auth/admin caller, role enforcement, transactional coupling to privileged mutations, production write-only DB role or admin UI.

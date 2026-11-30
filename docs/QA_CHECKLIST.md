@@ -658,3 +658,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Audit event insert and ordinary Mongoose update/replace/delete/save/bulkWrite rejection verified against isolated loopback `manticore_test`.
 - [x] Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`.
 - [ ] Native collection/database-owner bypass protection, write-only production database role, append service, atomic privileged-action audit and admin RBAC remain pending. These checkboxes are not production acceptance.
+
+
+## Audit append service — 2026-11-30
+- [x] Server-only strict input rejects unknown credential/privilege fields and invalid actor/scope combinations before database connection.
+- [x] Integration verifies successful append, allowed-field readback, rejected access-token injection and rejected missing user actor.
+- [x] Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`.
+- [ ] Trusted auth/admin caller, atomic privileged-action audit, database least-privilege role and owner/browser acceptance remain pending.
