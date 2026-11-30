@@ -1700,3 +1700,24 @@ Purpose: add a read-only resolver for an active persisted Shop public slug and i
 - No shop route/UI, shop listing pagination, seller edit/write, authentication/RBAC, private/legal/KYC data, address/phone/hours, inventory, checkout, production records, migration/index deployment or market activation is approved in this batch.
 - The next route must resolve shop by slug server-side and use the returned database Shop ID for `listPublicListings({ shopId })`; never accept an arbitrary user-provided Shop ID as the public identity.
 - Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build; no local browser acceptance claimed.
+
+
+## PUBLIC-SHOP-READ-1 — implementation completion (2026-11-30)
+- Added `getPublicShopBySlug` to the read-only public catalogue service. It validates/normalizes a public slug, requires an active Shop and approved SellerProfile, and returns only public shop identity/description and seller display name/slug.
+- Integration verifies uppercase slug normalization, public DTO fields, unknown slug and rejection when the linked seller is suspended.
+- Exact code head `0519d1ac439f37cfc2e8890f1680266a96ed16f6`; exact-head CI [46347605614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347605614) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+
+## PUBLIC-SHOP-UI-1 — database-backed public shop profile (next exact code batch)
+Purpose: connect public shop profile route to persisted public shop identity and shop-scoped listing pages, retaining synthetic shop profile fallback when no persisted shop exists.
+
+### Exact approved code paths — one code batch (3 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/shops/[slug]/page.tsx` | Resolve DB shop by slug and load listings by resolved Shop ID | Lazy DB service calls only when `MONGODB_URI` exists; validate cursor; never accept arbitrary Shop ID; if persisted shop exists but listings fail, show error without mixing synthetic listings; disclose synthetic fallback when DB shop is absent |
+| `src/components/public-shop-profile.tsx` | Render public shop profile and scoped listing section | Public shop/seller name/description only; no address, phone, hours, private seller details or verification claims; accessible responsive profile and empty/error states |
+| `src/components/public-listing-grid.tsx` | Support route-aware continuation URL | Add optional `nextPageHref` while retaining catalogue default; shop continuation stays within the same shop slug/cursor; no other behavior changes |
+
+### Boundaries
+- Reuse `getPublicShopBySlug` and `listPublicListings({ shopId })`; never query listings from a URL-supplied shop ID.
+- No shop directory DB conversion, seller edit/write, auth/RBAC, inventory, cart/checkout, address/phone/hours, production seed/import, migration/index deployment or market activation.
+- Acceptance: exact-path diff review, lint, model tests, MongoDB integration, type-check and build. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.

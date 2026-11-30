@@ -746,3 +746,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - DB results are never mixed with demo records. Invalid cursors are rejected; empty DB results and DB failures disclose the synthetic fallback. Search/filter/sort and total count remain demo-only/unavailable in DB mode.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No production records, seller write/auth flow, inventory, checkout, migration/index deployment or market activation.
 - Next safe storefront step: connect public shop profiles to persisted shop identity and eligible shop-scoped listings, with explicit demo fallback; do not add seller editing before auth/RBAC.
+
+
+## PUBLIC-SHOP-READ-1 — public shop identity service (2026-11-30)
+- Exact code head `0519d1ac439f37cfc2e8890f1680266a96ed16f6`; exact-head CI [46347605614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347605614) passed full CI including MongoDB integration.
+- Added slug-based resolver for active Shop + approved SellerProfile. DTO exposes public shop name/slug/description and seller display name/slug only.
+- Integration proves case-normalized lookup, unknown shop and suspended seller fail closed.
+- Next approved batch: database-backed public shop profile page with shop-scoped cursor listings; seller write/auth/inventory/checkout remain blocked.

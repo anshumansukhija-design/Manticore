@@ -1064,3 +1064,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Confirmed no DB/demo mixing, no seller-private SKU or stock, no fake ratings/checkout, invalid cursor handling and internal Next Link navigation. Initial CI lint rejected JSX inside try/catch; moved JSX outside catch and reran exact-head checks.
 - **Verification:** Final code head `ee734c5dc6d3ecb547604f86d18a08fc309f5491`; exact-head CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Not done:** local browser acceptance, production seed/import, migration/index deployment, seller auth/write, inventory, cart, checkout or market activation.
+
+
+## PUBLIC-SHOP-READ-1 — public shop identity resolver (2026-11-30)
+- **Approval:** Exact two paths recorded in `docs/PROJECT_MANIFEST.md`; approval CI [46347383965](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347383965) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** slug normalization/validation, active Shop lookup, approved linked SellerProfile, sanitized public identity DTO.
+- **Self-review:** Unknown slug and suspended seller fail closed; no seller ID/private fields returned; integration fixture cleanup remains isolated.
+- **Verification:** Code head `0519d1ac439f37cfc2e8890f1680266a96ed16f6`; exact-head CI [46347605614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347605614) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Next approval:** `PUBLIC-SHOP-UI-1` exact three paths approved in manifest; no code started until this documentation commit passes CI.

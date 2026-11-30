@@ -615,3 +615,12 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Empty DB first page and DB lookup failure disclose separate synthetic fallback; invalid cursor offers a restart.
 - [x] Exact-head CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] Owner browser/mobile/responsive, keyboard/touch and screen-reader acceptance pending; no production seed/import, migration/index deployment or market activation.
+
+
+## PUBLIC-SHOP-READ-1 QA evidence — 2026-11-30
+- [x] Invalid/unknown shop slug returns null; slug is normalized and bounded.
+- [x] Only active Shop with approved linked SellerProfile resolves.
+- [x] DTO exposes only public shop and seller display fields; no seller ID/private data.
+- [x] Integration covers uppercase slug and suspended seller; loopback test DB and fixture cleanup preserved.
+- [x] Exact-head CI [46347605614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347605614) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] Shop route/UI, owner browser acceptance, seller auth/write, production seed/import, migration/index deployment or market activation not included.

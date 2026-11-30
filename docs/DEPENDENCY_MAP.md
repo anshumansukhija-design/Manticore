@@ -328,7 +328,7 @@ The existing product detail route now consumes the verified read-only public off
 
 Completed: `/products` now consumes `listPublicListings` with cursor pagination and a separately disclosed synthetic fallback (exact-head CI 46346971880 passed). Owner browser acceptance is still required.
 
-Next: connect public shop profile pages to persisted Shop/Seller identity and shop-scoped eligible listings, using the existing read-only service and explicit demo fallback. Resolve auth/session before any seller editing, listing creation, inventory, cart or checkout.
+Completed: added `getPublicShopBySlug` for active Shop + approved SellerProfile; exact-head CI 46347605614 passed. Next approved step: connect `/shops/[slug]` to this resolver and `listPublicListings({ shopId })` with cursor-preserving shop navigation and separately disclosed demo fallback. Resolve auth/session before any seller editing, listing creation, inventory, cart or checkout.
 
 
 ## PUBLIC-CATALOGUE-UI-1 dependency closure (2026-11-30)
@@ -340,3 +340,7 @@ Next dependency sequence:
 3. Keep synthetic shop fixtures separately labeled when no DB shop exists or lookup fails.
 4. Owner browser acceptance for catalogue/shop navigation, pagination, responsive behavior, keyboard/touch and screen-reader status.
 5. Seller edit/write, auth/RBAC, inventory, checkout, production seed/import and migration/index deployment remain blocked.
+
+
+## PUBLIC-SHOP-READ-1 dependency closure (2026-11-30)
+Public shop identity resolver is implemented and exact-head CI [46347605614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46347605614) passed. Next route/UI batch is approved in `docs/PROJECT_MANIFEST.md` as `PUBLIC-SHOP-UI-1`.
