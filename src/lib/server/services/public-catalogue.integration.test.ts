@@ -195,8 +195,8 @@ test("returns only eligible public listing details and fails closed for invalid 
     ids.products.push(otherCategoryProduct._id);
     const otherCategoryListing = await Listing.create({
       productId: otherCategoryProduct._id,
-      sellerId: seller._id,
-      shopId: shop._id,
+      sellerId: offerSeller._id,
+      shopId: offerShop._id,
       sellerSku: "OTHER-CATEGORY-" + suffix.toUpperCase(),
       priceMinor: 25000,
       currency: "INR",
