@@ -2207,3 +2207,7 @@ Purpose: remove synthetic brand counts/category labels from the homepage brand-d
 - Homepage brand-discovery section only; shop discovery and other homepage demo sections remain clearly synthetic and are not changed by this batch.
 - No brand CRUD/moderation/authenticity, product counts, seller write/auth, inventory, checkout, schema/dependency, production index deployment or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## HOME-BRAND-DISCOVERY-DATABASE-1 — scope clarification (2026-11-30)
+- Within the same approved `src/app/page.tsx` path, the homepage demo notice may be adjusted only to distinguish synthetic featured product/shop/price data from approved persisted brand identities used by the database-backed brand directory. Do not change featured product, shop or wishlist behavior.
