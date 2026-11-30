@@ -868,7 +868,7 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 
 
 ## SELLER-APPLICATION-MODEL-1 — exact-head CI verified (2026-11-30)
-- Added a strict SellerApplication model linked to UserAccount with versioned application history, one-active-application index, business display identity, submission/review lifecycle and optional SellerProfile linkage only after approval.
+- Added a strict SellerApplication model linked to UserAccount with applicationVersion field (not immutable revision history), one-active-application index, business display identity, submission/review lifecycle and optional SellerProfile linkage only after approval.
 - Lifecycle validation requires submission timestamps, trusted reviewer/timestamp for reviewed decisions, internal reasons for rejection/needs-information, and a SellerProfile reference for approved status. Internal decision notes are rejected in unreviewed states; raw KYC/document payloads and client role/grant fields are rejected.
 - Model test is included in `test:models`. Exact-head CI [46371184619](https://github.com/anshumansukhija-design/Manticore/actions/runs/46371184619) passed on `c1a6e61e3528d4f1262a1fb81817c1cf4be17182`: Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
 - Status: seller application data model verified only. No authenticated application API, state-transition service, KYC/document storage, review UI, appeal, seller grant creation, migration or private seller portal exists.
@@ -881,3 +881,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Exact-head CI [46371655644](https://github.com/anshumansukhija-design/Manticore/actions/runs/46371655644) passed on `d396c9485e2e0093f4252c5c93814d0d31962642`: Compose validation, install, lint, all model/policy tests, isolated MongoDB integration, type-check and production build.
 - Status: identity/access-grant models, pure authorization policy, SellerProfile account binding, SellerApplication model and transition policy are CI-verified foundations. Live authentication/session-to-account mapping, route guards, application API/review workflow, KYC storage, seller onboarding and owner browser acceptance remain incomplete.
 - Owner input is now required before enabling a real sign-in flow: select a sign-in method/provider and supply its credentials securely in the Codespace/secret settings; do not paste secrets into chat. Recommended options are Google OAuth, email magic link, or email/password with verification/recovery. Auth.js framework alone does not enable login.
+
+
+## SELLER-APPLICATION-LIFECYCLE-AUDIT-1 — corrected status (2026-11-30)
+- `applicationVersion` is not an immutable revision-history system; it is a numeric field on each application record. No revision/archive model or history service exists.
+- `needsInformation → submitted` is policy-allowed but not implemented as a database mutation. A future trusted resubmission operation must clear old reviewer/time/decision-note metadata and apply version/timestamp/concurrency rules before the transition is enabled.
+- Seller application remains a foundation only; no authenticated endpoint, session binding, route guard, review UI, seller profile creation or seller grant workflow is live.
+- Strict applicant input validation exact-head CI [46372970464](https://github.com/anshumansukhija-design/Manticore/actions/runs/46372970464) passed through production build on `a724dc75e17d8d0feabd8cacd057506a96e78868`.

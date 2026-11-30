@@ -2559,7 +2559,7 @@ Purpose: model a seller's application and review lifecycle before implementing a
 
 | Exact path | Purpose | Acceptance |
 |---|---|---|
-| `src/lib/server/models/seller-application.ts` | Strict SellerApplication record linked to UserAccount, with business display name/type, versioned application history, submission/review lifecycle and optional approved SellerProfile reference | Enumerated states only; submitted/review states require submission timestamp; terminal review states require trusted reviewer and timestamp; rejection/needs-information require internal reason; approved state requires a SellerProfile reference; one active application per account; no client-controlled role/grant or raw KYC/document content |
+| `src/lib/server/models/seller-application.ts` | Strict SellerApplication record linked to UserAccount, with business display name/type, applicationVersion field (not immutable revision history), submission/review lifecycle and optional approved SellerProfile reference | Enumerated states only; submitted/review states require submission timestamp; terminal review states require trusted reviewer and timestamp; rejection/needs-information require internal reason; approved state requires a SellerProfile reference; one active application per account; no client-controlled role/grant or raw KYC/document content |
 | `src/lib/server/models/seller-application.test.ts` | Validate lifecycle invariants, IDs, enum boundaries, strict fields and active-application/history indexes | Test draft/submitted/under-review/needs-information/rejected/approved/withdrawn rules, malformed refs, no self-assigned reviewer/profile, and indexes |
 | `package.json` | Add the seller application model test to the explicit `test:models` CI command | CI runs the new test; do not hand-edit lockfile or change dependencies |
 
@@ -2604,3 +2604,8 @@ Purpose: define and test the strict allowlist for applicant-controlled seller ap
 - Pure validation only; no database write, session, route/API, application status mutation, file upload, KYC, email or review action.
 - Server endpoint must derive userId from trusted session and set status/timestamps internally; this parser must never accept those fields.
 - Acceptance: review exact diff; run dedicated test, lint, model tests, MongoDB integration, type-check and production build on exact head.
+
+
+## SELLER-APPLICATION-LIFECYCLE-AUDIT-1 — approved documentation correction (2026-11-30)
+- Correct terminology: applicationVersion is a per-record numeric version field, not immutable revision history. No revision archive or history service is implemented.
+- Before any seller application mutation endpoint is approved, implement and test safe resubmission from needsInformation: clear stale reviewer metadata and decisionNote, define version and submission timestamp behavior, enforce applicant ownership, and use concurrency-safe database mutation. Authentication/session mapping and server-side grant lookup remain prerequisites.
