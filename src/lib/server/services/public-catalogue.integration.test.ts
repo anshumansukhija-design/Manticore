@@ -7,7 +7,6 @@ import { Category } from "../models/category";
 import { CategoryAttributeSet } from "../models/category-attributes";
 import { Listing, Product, ProductVariant } from "../models/catalogue";
 import { SellerProfile, Shop } from "../models/seller-shop";
-import { publicSearchSuggestionService } from "./public-search-suggestions";
 import {
   getPublicListingById,
   getPublicBrandBySlug,
