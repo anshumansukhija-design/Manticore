@@ -1300,3 +1300,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head `8c8fb15d798e3f1dd108218adec40625d42ff6d1` passed exact-head GitHub Actions [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Integration verifies approved brand suggestion identity and destination, `isSynthetic: false`, and excludes draft/suspended brands.
 - Earlier provisional run/fixture-query correction was superseded by this final successful run. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## HOME-BRAND-DISCOVERY-DATABASE-1 — database homepage brand links (2026-11-30)
+- **Approval:** Exact homepage path `src/app/page.tsx` approved in the manifest, including the demo-notice clarification.
+- **Changed path:** `src/app/page.tsx`.
+- **Implementation:** Database-backed category tree supplies brand discovery links; synthetic brand counts are omitted in database mode. Demo mode retains synthetic brand category counts. Homepage notice now distinguishes synthetic featured products/shops/prices from approved database brand identities.
+- **Self-review:** Verified only brand discovery and its data notice changed; featured product, shop and wishlist sections remain unchanged.
+- **Verification:** CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and build on `8c8fb15d798e3f1dd108218adec40625d42ff6d1`.
