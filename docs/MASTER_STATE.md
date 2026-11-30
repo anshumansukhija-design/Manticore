@@ -815,3 +815,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Previous price filter final head `3b829b0d198d25e6c3e3f6d1b8b64695c9dee706`; exact-head CI [46355385963](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355385963) passed.
 - Next approved batch: `PUBLIC-CATALOGUE-SORT-1` adds newest and price ascending/descending with stable compound cursors; exact paths and boundaries are in the manifest.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-SORT-1 — verified (2026-11-30)
+- Final code head `1f786102b81655e5884f91f6b2d6afbce8970d80`; exact-head CI [46356805977](https://github.com/anshumansukhija-design/Manticore/actions/runs/46356805977) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- DB catalogue supports newest, price low-to-high and price high-to-low. Stable compound cursors encode the active sort key and listing ID; malformed or sort-mismatched cursors fail closed. Existing shop-profile callers retain ID cursors.
+- Tests cover price ordering, equal-price tie-breaking, newest order, continuation without duplicates and unchanged shop-profile cursor behavior.
+- Sorting is read-only and does not provide AI relevance, stock indicators, total counts or production index deployment.
+- Next approved batch: `PUBLIC-CATALOGUE-SHOP-FILTER-1` adds bounded public shop options and shop-slug filtering; see manifest.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
