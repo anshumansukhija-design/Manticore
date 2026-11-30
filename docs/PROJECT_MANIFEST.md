@@ -1923,3 +1923,25 @@ Purpose: connect the existing price-range controls to database-backed public lis
 | `src/app/products/page.tsx` | Add a database-mode price-range form and preserve values across pagination | Uses GET `minPrice`/`maxPrice` parameters in rupees; hidden category and q are retained; empty/error filtered DB results remain DB-only; disclose price filtering is available while sorting/total counts remain unavailable |
 
 Boundaries: price filter only; no price sorting, inventory/stock claims, discounts, seller write/auth, cart, checkout, schema, dependency, production index deployment or market activation. Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build; owner browser/mobile/keyboard acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-PRICE-FILTER-1 — completion and verification (2026-11-30)
+- The inclusive persisted-listing price filter is implemented in the approved service, integration-test and catalogue-page paths.
+- Price inputs are validated as rupee values with up to two decimals, converted to paise, and applied before bounded pagination. Category, text query and shop scope remain combined; public listing eligibility is rechecked.
+- Self-review corrected the decimal regex in commit `3b829b0d198d25e6c3e3f6d1b8b64695c9dee706`.
+- Exact-head CI [46355385963](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355385963) passed on the final head. No production index deployment or live inventory/checkout was performed.
+
+## PUBLIC-CATALOGUE-BRAND-FILTER-1 — persisted public brand filter (approved 2026-11-30)
+Purpose: connect the existing brand filter to approved persisted brands and active public listings, keeping all other database catalogue filters and cursor behavior.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add bounded public brand options and validated `brandSlug` support to `listPublicListings` | Brand options include only approved records and expose only name/slug; filter resolves exact normalized slug to approved Brand ID; product aggregation supports brand-only requests and combines brand with category/text/shop/price; listing eligibility remains authoritative; invalid/unapproved brand fails closed; stable listing-ID cursor remains |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify brand filter and public options | Approved brand match; unapproved/unknown brand excluded; brand-only and category+brand/query+brand combinations; price+brand combination; cursor continuation has no duplicate; fixture cleanup remains isolated |
+| `src/app/products/page.tsx` | Add database-mode brand selector and preserve brand across filtered pagination | Select options are loaded from bounded public brand options; `brand` is retained with q/category/minPrice/maxPrice/cursor; DB empty/error filtered results never fall back to synthetic products; disclose bounded options and no brand-completeness claim |
+
+### Boundaries
+- Read-only public discovery only; no brand creation/edit/approval, schema or dependency changes, production index deployment, seller write/auth, inventory, cart, checkout, AI search or market activation.
+- Public brand options are capped at 100 and sorted by name; the UI must not claim this is a complete brand directory.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
