@@ -28,8 +28,24 @@ test("Google and Apple report missing environment names without exposing values"
   assert.equal(JSON.stringify(result).includes("https://example.test"), false);
 });
 
-test("configured OAuth credentials do not make methods enableable before integration", () => {
-  const result = getAuthMethodReadiness({
+test("OAuth integration is ready but credentials gate admin enablement", () => {
+  const missing = getAuthMethodReadiness({});
+  const missingGoogle = missing.find((item) => item.methodId === "google");
+  const missingApple = missing.find((item) => item.methodId === "apple");
+
+  assert.equal(missingGoogle?.integrationAvailable, true);
+  assert.equal(missingGoogle?.credentialsPresent, false);
+  assert.equal(missingGoogle?.canEnable, false);
+  assert.deepEqual(missingGoogle?.missingEnvironment, [
+    "AUTH_SECRET",
+    "AUTH_URL",
+    "AUTH_GOOGLE_ID",
+    "AUTH_GOOGLE_SECRET",
+  ]);
+  assert.equal(missingApple?.integrationAvailable, true);
+  assert.equal(missingApple?.canEnable, false);
+
+  const configured = getAuthMethodReadiness({
     AUTH_SECRET: "dummy-secret",
     AUTH_URL: "https://example.test",
     AUTH_GOOGLE_ID: "dummy-google-id",
@@ -37,15 +53,15 @@ test("configured OAuth credentials do not make methods enableable before integra
     AUTH_APPLE_ID: "dummy-apple-id",
     AUTH_APPLE_SECRET: "dummy-apple-secret",
   });
-  const google = result.find((item) => item.methodId === "google");
-  const apple = result.find((item) => item.methodId === "apple");
+  const google = configured.find((item) => item.methodId === "google");
+  const apple = configured.find((item) => item.methodId === "apple");
 
   assert.equal(google?.credentialsPresent, true);
-  assert.deepEqual(google?.missingEnvironment, []);
-  assert.equal(google?.integrationAvailable, false);
-  assert.equal(google?.canEnable, false);
+  assert.equal(google?.canEnable, true);
   assert.equal(apple?.credentialsPresent, true);
-  assert.equal(apple?.canEnable, false);
+  assert.equal(apple?.canEnable, true);
+  assert.equal(JSON.stringify(configured).includes("dummy-secret"), false);
+  assert.equal(JSON.stringify(configured).includes("https://example.test"), false);
 });
 
 test("OTP methods remain blocked until delivery adapters are implemented", () => {
@@ -64,10 +80,12 @@ test("OTP methods remain blocked until delivery adapters are implemented", () =>
   assert.equal(phone?.credentialsPresent, true);
   assert.equal(phone?.integrationAvailable, false);
   assert.equal(phone?.canEnable, false);
+  assert.equal(phone?.integrationAvailable, false);
   assert.match(phone?.blockers.join(" "), /delivery provider\/adapter/);
   assert.equal(email?.credentialsPresent, true);
   assert.equal(email?.integrationAvailable, false);
   assert.equal(email?.canEnable, false);
+  assert.equal(email?.integrationAvailable, false);
   assert.match(email?.blockers.join(" "), /delivery provider\/adapter/);
 });
 

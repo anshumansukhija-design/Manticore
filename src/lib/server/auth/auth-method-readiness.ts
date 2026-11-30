@@ -22,10 +22,8 @@ const methodRequirements: Record<
       "AUTH_GOOGLE_ID",
       "AUTH_GOOGLE_SECRET",
     ],
-    integrationAvailable: false,
-    blockers: [
-      "Google OAuth provider wiring and trusted account mapping are not implemented.",
-    ],
+    integrationAvailable: true,
+    blockers: [],
   },
   "phone-otp": {
     environment: ["AUTH_SECRET", "AUTH_SMS_PROVIDER", "AUTH_SMS_API_KEY", "AUTH_SMS_FROM"],
@@ -48,10 +46,8 @@ const methodRequirements: Record<
       "AUTH_APPLE_ID",
       "AUTH_APPLE_SECRET",
     ],
-    integrationAvailable: false,
-    blockers: [
-      "Apple OAuth provider wiring and trusted account mapping are not implemented.",
-    ],
+    integrationAvailable: true,
+    blockers: [],
   },
 };
 
