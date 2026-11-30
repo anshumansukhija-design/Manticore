@@ -2324,3 +2324,8 @@ Purpose: correct one JSX parser failure in the approved category catalogue page 
 ### Boundaries
 - Corrective lint-only batch; no service, query, route, schema, dependency or UX behavior changes.
 - Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — type-narrowing correction (2026-11-30)
+- Within the already approved `src/app/categories/page.tsx`, the database branch returns before the synthetic branch. Remove redundant `pageData.source === "local-database"` comparisons in the synthetic branch and use its synthetic-only copy to satisfy TypeScript's narrowed source union.
+- Preserve the database branch, demo category/product-type behavior, URLs and disclosures. This is a correctness-only extension of the approved category UI path, not a new route or feature.
