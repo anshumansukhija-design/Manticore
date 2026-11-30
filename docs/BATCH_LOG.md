@@ -1279,3 +1279,17 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and build on `3e9945caff24a53745516f0de3c95e3f80b3bca8`.
 - **Not done:** Owner browser/mobile/keyboard/screen-reader acceptance; no authenticity, product count, inventory, checkout or market activation claims.
 - **Next approved batch:** `HOME-BRAND-DISCOVERY-DATABASE-1` modifies only the homepage brand-discovery section to use public category names in DB mode without synthetic brand counts.
+
+
+## Public brand discovery and wishlist state — 2026-11-30
+
+- Brand directory UI `src/app/brands/page.tsx` and brand profile UI `src/app/brands/[slug]/page.tsx` are database-backed when `MONGODB_URI` is configured; only approved brand identities and eligible public listings are shown. DB errors do not mix in synthetic fallback data.
+- Homepage brand discovery uses active database categories and clearly distinguishes approved brand identities from synthetic featured products, shops and prices.
+- Public listing cards and public product detail already use the shared browser-local wishlist heart with `source: "public"`; the wishlist page and header count use source-neutral snapshot wording. No account sync, current stock/price, reservation or checkout is implied.
+- Exact-head full CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed on `3e9945caff24a53745516f0de3c95e3f80b3bca8`: Compose, install, lint, 100 model tests, MongoDB integration, type-check and production build. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+## PUBLIC-DB-BRAND-SUGGESTIONS-1 — implementation; CI pending (2026-11-30)
+
+- Added bounded approved-brand suggestions to the DB predictive search using the existing `listPublicBrands` service. Suggestions use public name/slug, `isSynthetic: false`, and the existing brand filter URL.
+- MongoDB integration coverage verifies approved brand result and excludes draft/suspended identities.
+- Current code head `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) is pending at time of log entry. Do not claim full verification until it passes.
