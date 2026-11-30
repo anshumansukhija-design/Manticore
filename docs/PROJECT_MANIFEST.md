@@ -2826,3 +2826,18 @@ Purpose: store the minimum stable OAuth provider identity mapping to canonical U
 - Added unique provider+subject and unique account+provider indexes and tests for valid IDs, invalid/blank subject, unsupported provider, missing/invalid account ID, strict rejection of email/token/role extras and index declarations.
 - Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`: Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Model only. No provider callback, account creation/linking service, session resolver, migration/index deployment, login UI or sign-in activation. Identity records may only be created after verified provider callback and approved link policy.
+
+
+## AUTH-OAUTH-IDENTITY-POLICY-1 — approved implementation batch (2026-11-30)
+Purpose: define a pure, fail-closed decision for verified Google/Apple sign-in using the stable AuthIdentity model without implementing callbacks or account writes.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/oauth-identity-policy.ts` | Pure policy resolving an already-known provider identity or deciding whether a new canonical account may be created | Require trusted method-enabled state; validate provider/opaque subject; existing identity requires active canonical account; new identity requires verified provider email and no existing canonical email account; existing email match must require explicit authenticated linking, never auto-link; reject suspended/closed/missing account and malformed claims |
+| `src/lib/server/auth/oauth-identity-policy.test.ts` | Unit tests for existing identity, disabled method, missing/malformed identity, unverified email, email conflict, inactive account and safe new-account decision | No DB, Auth.js runtime, provider credentials or network |
+| `package.json` | Register policy tests in `test:models` | No dependency or lockfile change |
+
+### Boundaries
+- Policy inputs (method enabled, provider claims verified by Auth.js, existing identity/account and email conflict) must be loaded/validated by trusted callback/service code, never copied from request payloads.
+- No OAuth provider configuration, callback, account creation/linking write, session strategy, admin route, migration/index rollout, login UI or production activation.
+- Acceptance: exact diff review; tests, lint, isolated MongoDB integration, type-check and production build on exact head.
