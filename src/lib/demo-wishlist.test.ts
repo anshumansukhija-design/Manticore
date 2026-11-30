@@ -14,6 +14,7 @@ function item(index: number): DemoWishlistItem {
     shop: "Demo shop",
     art: "ceramic",
     symbol: "◇",
+    source: "demo",
   };
 }
 
@@ -38,6 +39,18 @@ test("deduplicates by slug and preserves first valid saved snapshot", () => {
     "Demo product 1",
     "Demo product 2",
   ]);
+});
+
+test("preserves public source and defaults legacy records to demo", () => {
+  const publicSnapshot = { ...item(7), source: "public" as const };
+  assert.deepEqual(parseDemoWishlist(JSON.stringify([publicSnapshot])), [publicSnapshot]);
+
+  const legacySnapshot = { ...item(8) } as Partial<DemoWishlistItem>;
+  delete legacySnapshot.source;
+  assert.equal(parseDemoWishlist(JSON.stringify([legacySnapshot]))[0]?.source, "demo");
+
+  const unknownSource = { ...item(9), source: "remote" };
+  assert.deepEqual(parseDemoWishlist(JSON.stringify([unknownSource])), []);
 });
 
 test("bounds parsed list to fifty valid items", () => {

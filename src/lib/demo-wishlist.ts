@@ -1,4 +1,5 @@
 export type DemoWishlistArt = "ceramic" | "textile" | "desk" | "care";
+export type WishlistItemSource = "demo" | "public";
 
 export type DemoWishlistItem = {
   slug: string;
@@ -6,6 +7,7 @@ export type DemoWishlistItem = {
   shop: string;
   art: DemoWishlistArt;
   symbol: string;
+  source?: WishlistItemSource;
 };
 
 export const DEMO_WISHLIST_STORAGE_KEY = "manticore:demo-wishlist:v1";
@@ -31,7 +33,8 @@ export function isDemoWishlistItem(value: unknown): value is DemoWishlistItem {
     VALID_ART.includes(item.art as DemoWishlistArt) &&
     typeof item.symbol === "string" &&
     item.symbol.length > 0 &&
-    item.symbol.length <= 8;
+    item.symbol.length <= 8 &&
+    (item.source === undefined || item.source === "demo" || item.source === "public");
 }
 
 export function parseDemoWishlist(raw: string | null): DemoWishlistItem[] {
@@ -50,6 +53,7 @@ export function parseDemoWishlist(raw: string | null): DemoWishlistItem[] {
         shop: candidate.shop.trim(),
         art: candidate.art,
         symbol: candidate.symbol,
+        source: candidate.source === "public" ? "public" : "demo",
       });
       if (unique.size === DEMO_WISHLIST_MAX_ITEMS) break;
     }
@@ -74,6 +78,7 @@ export function toggleDemoWishlistItem(
     shop: item.shop.trim(),
     art: item.art,
     symbol: item.symbol,
+    source: item.source === "public" ? "public" : "demo",
   };
   return [normalized, ...existing.filter((saved) => saved.slug !== item.slug)]
     .slice(0, DEMO_WISHLIST_MAX_ITEMS);

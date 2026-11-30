@@ -90,7 +90,7 @@ export function DemoWishlistToggle({ product }: { product: DemoWishlistItem }) {
       <button
         type="button"
         disabled={!loaded}
-        aria-label={saved ? "Remove from demo wishlist" : "Save to demo wishlist"}
+        aria-label={saved ? "Remove from browser wishlist" : "Save to browser wishlist"}
         aria-pressed={saved}
         title={saved ? "Remove from wishlist" : "Save to wishlist"}
         onClick={toggle}
@@ -126,7 +126,7 @@ export function DemoWishlistCardToggle({ product }: { product: DemoWishlistItem 
       type="button"
       disabled={!loaded}
       aria-pressed={saved}
-      aria-label={saved ? "Remove " + product.name + " from demo wishlist" : "Save " + product.name + " to demo wishlist"}
+      aria-label={saved ? "Remove " + product.name + " from browser wishlist" : "Save " + product.name + " to browser wishlist"}
       onClick={toggle}
       title={saved ? "Remove from wishlist" : "Save to wishlist"}
       className="wishlist-card-toggle"
@@ -189,12 +189,12 @@ export function DemoWishlistProducts({ standalone = false }: { standalone?: bool
           <div>
             <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
             <h2 id="demo-wishlist-title">{standalone ? "Your wishlist is empty" : "Your demo wishlist"}</h2>
-            <p>{standalone ? "Save a demo listing using the heart button on a product card or product page." : "Keep synthetic test listings handy while exploring."}</p>
+            <p>{standalone ? "Save a listing using the heart button on a product card or product page." : "Keep saved product snapshots handy while exploring."}</p>
           </div>
         </div>
         <p className="mt-4 text-sm text-gray-600" role="status">{storageNotice}</p>
         <Link className="mt-4 inline-flex min-h-11 items-center font-medium text-[#315b45] underline underline-offset-4" href="/products">
-          Explore demo catalogue <span aria-hidden="true" className="ml-2">→</span>
+          Explore catalogue <span aria-hidden="true" className="ml-2">→</span>
         </Link>
       </section>
     );
@@ -206,7 +206,7 @@ export function DemoWishlistProducts({ standalone = false }: { standalone?: bool
         <div>
           <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
           <h2 id="demo-wishlist-title">{standalone ? "Your wishlist" : "Your demo wishlist"}</h2>
-          <p>{standalone ? "Saved synthetic test listings from this browser." : "Keep synthetic test listings handy while exploring."}</p>
+          <p>{standalone ? "Saved product snapshots from this browser." : "Keep saved product snapshots handy while exploring."}</p>
         </div>
         <button className="min-h-11 text-sm font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" type="button" onClick={clearWishlist}>
           Clear wishlist
@@ -217,12 +217,12 @@ export function DemoWishlistProducts({ standalone = false }: { standalone?: bool
           <article className="product-card" key={item.slug}>
             <Link className={"product-image product-" + item.art} href={"/products/" + item.slug} aria-label={"View " + item.name}>
               <span className="product-art-symbol" aria-hidden="true">{item.symbol}</span>
-              <span className="product-image-label">Demo product</span>
+              <span className="product-image-label">{item.source === "public" ? "Public listing snapshot" : "Demo product"}</span>
             </Link>
             <div className="product-info">
               <Link className="product-title" href={"/products/" + item.slug}>{item.name}</Link>
               <p className="product-shop">{item.shop}</p>
-              <p className="mt-2 text-xs text-gray-500">Synthetic saved item · not a live offer</p>
+              <p className="mt-2 text-xs text-gray-500">{item.source === "public" ? "Public listing snapshot · price and availability may change" : "Synthetic demo item · not a live offer"}</p>
               <button
                 type="button"
                 className="mt-3 min-h-11 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 hover:border-[#315b45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
