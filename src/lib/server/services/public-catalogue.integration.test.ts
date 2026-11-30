@@ -100,6 +100,17 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     ids.shops.push(shop._id);
 
+    const searchFixtureShops = await Shop.insertMany(
+      Array.from({ length: 3 }, (_, index) => ({
+        sellerId: seller._id,
+        name: "Search Fixture Shop " + String(index + 1).padStart(2, "0"),
+        slug: testSlug("search-fixture-shop-" + (index + 1)),
+        description: "Search fixture description",
+        status: "active" as const,
+      })),
+    );
+    ids.shops.push(...searchFixtureShops.map((searchShop) => searchShop._id));
+
     const brand = await Brand.create({
       name: "Public detail test brand",
       slug: testSlug("public-detail-test-brand"),
@@ -966,6 +977,25 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     assert.equal(secondShopPage.items.length, 1);
     assert.notEqual(firstShopPage.items[0]?.shop.id, secondShopPage.items[0]?.shop.id);
+
+    const searchPageOne = await listPublicShops({ limit: 1, query: "Search Fixture Shop" });
+    assert.equal(searchPageOne.items[0]?.shop.name, "Search Fixture Shop 01");
+    assert.ok(searchPageOne.nextCursor);
+    const searchPageTwo = await listPublicShops({
+      limit: 1,
+      after: searchPageOne.nextCursor,
+      query: "Search Fixture Shop",
+    });
+    assert.equal(searchPageTwo.items[0]?.shop.name, "Search Fixture Shop 02");
+    assert.notEqual(searchPageOne.items[0]?.shop.id, searchPageTwo.items[0]?.shop.id);
+
+    const sellerSearch = await listPublicShops({ limit: 24, query: seller.displayName });
+    assert.ok(sellerSearch.items.some((item) => item.shop.id === shop._id.toString()));
+    assert.ok(searchFixtureShops.every((searchShop) =>
+      sellerSearch.items.some((item) => item.shop.id === searchShop._id.toString()),
+    ));
+    assert.deepEqual((await listPublicShops({ query: "[" })).items, []);
+    assert.deepEqual((await listPublicShops({ query: "x".repeat(81) })).items, []);
 
     const invalidShopDirectory = await listPublicShops({ after: "invalid-cursor" });
     assert.deepEqual(invalidShopDirectory.items, []);
