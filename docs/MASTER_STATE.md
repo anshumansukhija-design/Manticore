@@ -800,3 +800,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code head `2ff1f65e334b6c6c6ecaabff03e535091156f5ab`; exact-head CI [46353939711](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353939711) passed full CI.
 - Database `/products?q=...` now uses Product name/description text index, combines with category filtering and stable listing-ID cursor, and re-checks public listing eligibility. Filtered empty/error results remain database-only. This is conventional text search, not AI.
 - Next approved batch: `PUBLIC-DB-SEARCH-SUGGESTIONS-1` connects header predictive suggestions to active public categories, eligible persisted products and public shops when database mode is configured; synthetic suggestions remain demo-only.
+
+
+## PUBLIC-DB-SEARCH-SUGGESTIONS-1 — verified (2026-11-30)
+- Code head `d5dc9d1e3b129d8c44a89be55bee55324c8f1b1d`; exact-head CI [46354849286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46354849286) passed full CI.
+- Header predictive suggestions use persisted public categories, eligible/deduplicated products and public shops in database mode; synthetic suggestions remain demo-only. DB brand suggestions are omitted until brand filtering is persisted.
+- Next approved batch: `PUBLIC-CATALOGUE-PRICE-FILTER-1` connects inclusive minimum/maximum price range to active persisted listing prices, preserving query/category/cursor.

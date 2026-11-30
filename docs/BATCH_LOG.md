@@ -1139,3 +1139,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Final code head `2ff1f65e334b6c6c6ecaabff03e535091156f5ab`; exact-head CI [46353939711](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353939711) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - **Boundaries:** No AI/semantic search, suggestions, production index deployment, price/sort/stock/count features, seller write/auth, inventory, cart or checkout.
 - **Next approval:** `PUBLIC-DB-SEARCH-SUGGESTIONS-1` exact service/route/integration-test paths approved in manifest.
+
+
+## PUBLIC-DB-SEARCH-SUGGESTIONS-1 — persisted predictive suggestions (2026-11-30)
+- **Approval:** Exact service/route/integration paths recorded in `docs/PROJECT_MANIFEST.md`; approval documentation CI [46354268996](https://github.com/anshumansukhija-design/Manticore/actions/runs/46354268996) passed.
+- **Changed paths:** `src/lib/server/services/public-search-suggestions.ts`, `src/app/api/search/suggest/route.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** DB mode returns active public categories, eligible public product suggestions deduplicated by slug, and public shops from the bounded shop directory page. DB suggestions are marked non-synthetic and link to existing public routes. Demo suggestions are used only when `MONGODB_URI` is absent; DB errors do not fall back to demo.
+- **Self-review corrections:** Fixed a type-only category tree import. Build then exposed eager DB module import during static route collection without `MONGODB_URI`; moved DB service import into the runtime configured branch.
+- **Verification:** Exact-head CI [46354849286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46354849286) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `d5dc9d1e3b129d8c44a89be55bee55324c8f1b1d`.
+- **Boundaries:** No AI/semantic search, personalized/trending analytics, DB brand suggestions, full shop-search completeness or production index deployment.
+- **Next approval:** `PUBLIC-CATALOGUE-PRICE-FILTER-1` exact three service/test/page paths approved in manifest.

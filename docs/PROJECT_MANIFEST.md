@@ -1903,3 +1903,23 @@ Purpose: make the existing header's predictive suggestion endpoint use persisted
 | `src/lib/server/services/public-catalogue.integration.test.ts` | Verify persisted suggestion sources and disclosure | Product/category/shop suggestions use public records, product dedupe works, inactive/draft/uneligible records are not exposed, suggestion URLs use public routes, and existing integration cleanup remains intact |
 
 Boundaries: basic deterministic suggestions only; no AI/semantic search, personalization, trending query analytics, brand suggestions (DB brand filter route is not yet supported), new route/API, dependency, schema, production index deployment or seller write/auth. Shop suggestions are based on the existing bounded public directory page; no completeness/total-count claim. Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build; owner browser/mobile/keyboard acceptance remains pending.
+
+
+## PUBLIC-DB-SEARCH-SUGGESTIONS-1 — completion and verification (2026-11-30)
+- Implemented the exact approved three-file batch: `src/lib/server/services/public-search-suggestions.ts`, `src/app/api/search/suggest/route.ts`, and `src/lib/server/services/public-catalogue.integration.test.ts`.
+- With `MONGODB_URI` configured, header suggestions use only active public categories, eligible persisted products (deduplicated by product slug), and eligible public shops. Suggestions carry `isSynthetic:false` and link to existing public category/product/shop routes. In demo mode, the existing synthetic suggestion service remains.
+- DB suggestion errors return the existing 503 response and do not silently fall back to demo suggestions. Existing 1–100 character validation and no-store headers remain.
+- Self-review/CI corrections: initial type-check found `CategoryTreeNode` imported from a non-exporting module; fixed to import from `category-tree`. Initial build then found eager import of database services triggered server-environment validation when `MONGODB_URI` was absent during static build; route now lazy-loads the DB service only inside the configured DB branch. This preserves build-time demo mode and fail-closed runtime DB behavior.
+- Final exact-head CI [46354849286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46354849286) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `d5dc9d1e3b129d8c44a89be55bee55324c8f1b1d`.
+- DB shop suggestions use the existing bounded first page of the public shop directory; no complete shop-search or total-count claim. DB brand suggestions are intentionally omitted until the brand filter route is database-backed.
+
+## PUBLIC-CATALOGUE-PRICE-FILTER-1 — persisted public listing price range (approved 2026-11-30)
+Purpose: connect the existing price-range controls to database-backed public listings using listing price in minor currency units.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add validated inclusive minimum/maximum price filters to `listPublicListings` | Accept rupee query values with at most two decimals; convert safely to paise; reject malformed, overlarge or inverted ranges; apply to active listings before bounded result pagination; combine with category/text/shop scope; retain stable listing-ID cursor and eligibility recheck |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify price boundaries and combined filters | Exact lower/upper boundary, range exclusion, category+price and query+price combinations, invalid/overlarge/inverted values return empty, cursor pages remain stable, and no synthetic records are introduced |
+| `src/app/products/page.tsx` | Add a database-mode price-range form and preserve values across pagination | Uses GET `minPrice`/`maxPrice` parameters in rupees; hidden category and q are retained; empty/error filtered DB results remain DB-only; disclose price filtering is available while sorting/total counts remain unavailable |
+
+Boundaries: price filter only; no price sorting, inventory/stock claims, discounts, seller write/auth, cart, checkout, schema, dependency, production index deployment or market activation. Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build; owner browser/mobile/keyboard acceptance remains pending.
