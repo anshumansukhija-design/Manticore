@@ -813,3 +813,8 @@ Final full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/
 - **Evidence:** `src/app/categories/page.tsx` and `listPublicListings`; exact-head CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) on review head `9a76486c13e543e86f6117bced3217fc52b349b7`.
 - DB mode shows eligible persisted public listings for active category subtrees with query/sort/cursor and subcategory navigation; synthetic product types/demo listings are not mixed. Invalid filters and DB failures fail closed.
 - **Status:** implemented at public read-only catalogue scope. Owner browser/accessibility acceptance, seller write/auth, inventory, cart, checkout, payment and market activation remain incomplete.
+
+
+## HOME-PUBLIC-SHOPS-1 — verified (2026-11-30)
+
+Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889) passed on `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19`. Homepage database mode shows a bounded set of active public shops linked to approved SellerProfiles; failures/empty results do not mix synthetic shop cards. Owner browser/accessibility acceptance remains pending.
