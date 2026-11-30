@@ -738,21 +738,21 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.ok(parentCategoryBrands.items.some((item) => item.slug === childAssociatedBrand.slug));
     const childCategoryBrands = await listPublicBrands({ categorySlug: childCategory.slug });
     assert.ok(childCategoryBrands.items.some((item) => item.slug === childAssociatedBrand.slug));
-    const filteredBrandPageOne = await listPublicBrands({
+    const directoryFilteredBrandPageOne = await listPublicBrands({
       limit: 24,
       query: "public directory brand",
       categorySlug: category.slug,
     });
-    assert.equal(filteredBrandPageOne.items.length, 24);
-    assert.ok(filteredBrandPageOne.nextCursor);
-    const filteredBrandPageTwo = await listPublicBrands({
+    assert.equal(directoryFilteredBrandPageOne.items.length, 24);
+    assert.ok(directoryFilteredBrandPageOne.nextCursor);
+    const directoryFilteredBrandPageTwo = await listPublicBrands({
       limit: 24,
       query: "public directory brand",
       categorySlug: category.slug,
-      after: filteredBrandPageOne.nextCursor,
+      after: directoryFilteredBrandPageOne.nextCursor,
     });
-    assert.equal(filteredBrandPageTwo.items.length, 1);
-    assert.ok(!filteredBrandPageOne.items.some((item) => filteredBrandPageTwo.items.some((next) => next.slug === item.slug)));
+    assert.equal(directoryFilteredBrandPageTwo.items.length, 1);
+    assert.ok(!directoryFilteredBrandPageOne.items.some((item) => directoryFilteredBrandPageTwo.items.some((next) => next.slug === item.slug)));
 
     const caseInsensitiveBrandSearch = await listPublicBrands({ query: "PUBLIC DIRECTORY BRAND 01" });
     assert.deepEqual(
