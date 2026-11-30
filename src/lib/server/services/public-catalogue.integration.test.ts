@@ -35,6 +35,9 @@ test("returns only eligible public listing details and fails closed for invalid 
   assertSafeTestDatabase(uri);
   await connectToDatabase();
 
+  const suffix = new Types.ObjectId().toHexString();
+  const testSlug = (base: string) => base + "-" + suffix;
+
   const ids = {
     categories: [] as Types.ObjectId[],
     sellers: [] as Types.ObjectId[],
@@ -60,14 +63,14 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const category = await Category.create({
       name: "Public detail test category",
-      slug: "public-detail-test-category",
+      slug: testSlug("public-detail-test-category"),
       isActive: true,
     });
     ids.categories.push(category._id);
 
     const seller = await SellerProfile.create({
       displayName: "Public detail test seller",
-      slug: "public-detail-test-seller",
+      slug: testSlug("public-detail-test-seller"),
       status: "approved",
     });
     ids.sellers.push(seller._id);
@@ -75,7 +78,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     const shop = await Shop.create({
       sellerId: seller._id,
       name: "Public detail test shop",
-      slug: "public-detail-test-shop",
+      slug: testSlug("public-detail-test-shop"),
       description: "Public shop description",
       status: "active",
     });
@@ -83,7 +86,7 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const brand = await Brand.create({
       name: "Public detail test brand",
-      slug: "public-detail-test-brand",
+      slug: testSlug("public-detail-test-brand"),
       categoryIds: [category._id],
       status: "approved",
     });
@@ -106,7 +109,7 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const product = await Product.create({
       name: "Public detail test product",
-      slug: "public-detail-test-product",
+      slug: testSlug("public-detail-test-product"),
       description: "Public product description",
       categoryId: category._id,
       brandId: brand._id,
@@ -131,7 +134,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       variantId: variant._id,
       sellerId: seller._id,
       shopId: shop._id,
-      sellerSku: "PRIVATE-SKU-DO-NOT-RETURN",
+      sellerSku: "PRIVATE-" + suffix.toUpperCase() + "-SKU-DO-NOT-RETURN",
       priceMinor: 49900,
       currency: "INR",
       status: "active",
@@ -151,7 +154,7 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const draftProduct = await Product.create({
       name: "Hidden product",
-      slug: "public-detail-hidden-product",
+      slug: testSlug("public-detail-hidden-product"),
       categoryId: category._id,
       status: "draft",
     });
@@ -160,7 +163,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       productId: draftProduct._id,
       sellerId: seller._id,
       shopId: shop._id,
-      sellerSku: "HIDDEN-SKU",
+      sellerSku: "HIDDEN-" + suffix.toUpperCase() + "-SKU",
       priceMinor: 1000,
       currency: "INR",
       status: "active",
@@ -170,14 +173,14 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const otherSeller = await SellerProfile.create({
       displayName: "Other seller",
-      slug: "public-detail-other-seller",
+      slug: testSlug("public-detail-other-seller"),
       status: "approved",
     });
     ids.sellers.push(otherSeller._id);
     const mismatchedShop = await Shop.create({
       sellerId: otherSeller._id,
       name: "Other seller shop",
-      slug: "public-detail-other-shop",
+      slug: testSlug("public-detail-other-shop"),
       status: "active",
     });
     ids.shops.push(mismatchedShop._id);
@@ -185,7 +188,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       productId: product._id,
       sellerId: seller._id,
       shopId: mismatchedShop._id,
-      sellerSku: "MISMATCH-SKU",
+      sellerSku: "MISMATCH-" + suffix.toUpperCase() + "-SKU",
       priceMinor: 2000,
       currency: "INR",
       status: "active",
@@ -195,7 +198,7 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const missingBrandProduct = await Product.create({
       name: "Missing brand product",
-      slug: "public-detail-missing-brand",
+      slug: testSlug("public-detail-missing-brand"),
       categoryId: category._id,
       brandId: new Types.ObjectId(),
       status: "approved",
@@ -205,7 +208,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       productId: missingBrandProduct._id,
       sellerId: seller._id,
       shopId: shop._id,
-      sellerSku: "MISSING-BRAND-SKU",
+      sellerSku: "MISSING-BRAND-" + suffix.toUpperCase() + "-SKU",
       priceMinor: 3000,
       currency: "INR",
       status: "active",
@@ -215,7 +218,7 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const otherProduct = await Product.create({
       name: "Variant mismatch product",
-      slug: "public-detail-variant-mismatch",
+      slug: testSlug("public-detail-variant-mismatch"),
       categoryId: category._id,
       status: "approved",
     });
@@ -233,7 +236,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       variantId: wrongVariant._id,
       sellerId: seller._id,
       shopId: shop._id,
-      sellerSku: "VARIANT-MISMATCH-SKU",
+      sellerSku: "VARIANT-MISMATCH-" + suffix.toUpperCase() + "-SKU",
       priceMinor: 4000,
       currency: "INR",
       status: "active",
