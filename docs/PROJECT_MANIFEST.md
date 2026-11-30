@@ -2383,3 +2383,12 @@ Purpose: add a bounded row of approved persisted brand identities to homepage br
 - Read-only homepage brand discovery only; reuse existing approved brand directory service/profile route. No brand CRUD/moderation, verification evidence, product count, schema/dependency, seller write/auth, inventory or checkout.
 - Keep synthetic category shortcuts/counts clearly labeled if local category DB reads are disabled even when MongoDB is configured.
 - Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## AUTH-PROVIDER-DECISION-1 — owner input required (2026-11-30)
+The public discovery/catalogue batches are complete at read-only scope. The next roadmap stage introduces customer/seller/admin accounts, private dashboards, RBAC and seller onboarding. ADR-006 and the project specification explicitly leave authentication provider selection to the owner.
+
+- **Recommended default:** Auth.js for this Next.js application, subject to owner approval.
+- **Alternatives:** Clerk (managed identity) or another provider selected by the owner.
+- **Blocked until decision:** auth dependency/configuration, account/session models, sign-in/sign-up routes, role/permission matrix, seller onboarding and private dashboard code.
+- **No exact code paths are approved for authentication yet.** Do not infer provider choice from the roadmap's recommendation or install a provider without owner confirmation.
