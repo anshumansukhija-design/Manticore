@@ -2342,3 +2342,11 @@ Purpose: correct one JSX parser failure in the approved category catalogue page 
 - Synthetic category navigation/product-type fixtures remain in the no-local-category-database branch. A type-narrowing correction removed impossible database-source checks from that synthetic branch; the approved DB branch remains unchanged.
 - Final exact-head CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed lint, model tests, MongoDB integration, type-check and production build on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. ESLint reported no warnings.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending; no category moderation, product creation, seller write/auth, inventory or checkout was added.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — completion and verification (2026-11-30)
+- Implemented the approved path `src/app/categories/page.tsx`: when the category tree is database-backed, the page queries `listPublicListings` for the selected active category and its active descendants and renders the existing public listing grid.
+- Database mode supports bounded text query, newest/price sorting and cursor continuation; category, query, sort and subcategory page state are preserved in navigation. It retains active subcategory navigation and does not show synthetic product-type tiles or demo listings. Invalid category/query/cursor and DB errors fail closed.
+- The synthetic category/product-type page remains only when category data is synthetic. No total product counts, stock, review, checkout or market-activation claims.
+- Exact final review CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on `9a76486c13e543e86f6117bced3217fc52b349b7` (env preparation, Compose, install, lint with no ESLint warnings, model tests, MongoDB integration, type-check and production build).
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
