@@ -33,8 +33,30 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Start local MongoDB replica set
-        run: docker compose --env-file .env.example up -d --wait mongodb
+      - name: Start local MongoDB and diagnose health
+        run: |
+          docker compose --env-file .env.example up -d mongodb
+          container_id="$(docker compose --env-file .env.example ps -q mongodb)"
+          for attempt in $(seq 1 40); do
+            status="$(docker inspect --format='{{.State.Status}}' "$container_id")"
+            health="$(docker inspect --format='{{if .State.Health}}{{.State.Health.Status}}{{end}}' "$container_id")"
+            if [ "$status" != "running" ]; then
+              docker compose --env-file .env.example logs --no-color mongodb
+              exit 1
+            fi
+            if [ "$health" = "healthy" ]; then
+              exit 0
+            fi
+            if [ "$health" = "unhealthy" ]; then
+              docker inspect --format='{{json .State.Health.Log}}' "$container_id"
+              docker compose --env-file .env.example logs --no-color mongodb
+              exit 1
+            fi
+            sleep 2
+          done
+          docker inspect --format='{{json .State.Health.Log}}' "$container_id"
+          docker compose --env-file .env.example logs --no-color mongodb
+          exit 1
 
       - name: Initialize MongoDB replica set
         run: docker compose --env-file .env.example run --rm mongo-init
