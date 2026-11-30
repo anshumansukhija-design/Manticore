@@ -1186,3 +1186,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46357272286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357272286) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `322425c1c10294c016a64398400b83ff8eaf5a47`.
 - **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no shop editing/verification, seller auth, inventory, checkout or market activation.
 - **Next approval:** `PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1` exact service/test/page paths approved in manifest.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — active descendant category filtering (2026-11-30)
+- **Approval:** Exact service/test/page paths recorded in manifest; approval CI [46357509741](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357509741) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** Parent category filter now uses IDs from its active public subtree; iterative traversal is cycle-safe and respects the existing public tree node budget. Category UI discloses inclusion of active subcategories.
+- **Self-review corrections:** CI caught test assumptions after adding descendant listings; corrected broad text-search term and updated price-high/category pagination expectations. No production logic bypassed.
+- **Verification:** Exact-head CI [46358255116](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358255116) passed full CI on `f5f87ea5a3cde87fb8780ee4395c882c418b8e5b`.
+- **Not done:** Category management/activation, browser/mobile/keyboard/screen-reader acceptance, seller write/auth, inventory, checkout or market activation.
+- **Next approval:** `PUBLIC-CATALOGUE-CONDITION-FILTER-1` exact service/test/page paths approved in manifest.
