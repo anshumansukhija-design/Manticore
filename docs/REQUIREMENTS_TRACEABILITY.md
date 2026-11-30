@@ -750,3 +750,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - **Evidence:** `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`; exact-head CI [46361644353](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361644353) on `bc508e37cbfb4da276a35e2f232114c7e17cfab5`.
 - Approved Brand directory query supports case-insensitive literal-safe name matching, active category subtree filtering and stable cursor continuation; inactive/unknown category and invalid/overlong input fail closed.
 - **Status:** implemented at read-only discovery scope. Brand UI, moderation/authenticity, product counts/availability, seller write/auth, inventory, checkout and market activation remain incomplete.
+
+
+## PUBLIC-BRAND-PROFILE-READ-1 — approved brand identity resolver evidence (2026-11-30)
+- **Evidence:** `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`; exact-head CI [46361932078](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361932078) on `0960008700c55d11d7d112b669f2b1d021028923`.
+- Resolver returns sanitized name/slug/description only for approved normalized brand slugs; draft, suspended, unknown and malformed slugs return null.
+- **Status:** implemented at read-only identity scope; no authenticity verification, CRUD/moderation, product counts, seller write/auth, inventory, checkout or market activation.
