@@ -1184,3 +1184,11 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Added and tested the pure first-admin OAuth bootstrap predicate. It permits only configured verified Google/Apple email when trusted admin state is absent; present/unknown admin state denies.
 - Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf` through lint, tests, MongoDB integration, type-check and build.
 - The predicate is not integrated into callback/account resolution. No initial admin grant or sign-in method is activated; bootstrap remains incomplete.
+
+
+## FIRST-ADMIN-OAUTH-RESOLVER-INTEGRATION-1 — exact-head CI verified (2026-11-30)
+- The Auth.js Google/Apple callback now invokes the canonical OAuth account resolver. The resolver permits the narrow first-owner exception only when no active platform admin exists and the verified provider email exactly matches the server-configured bootstrap email.
+- Active platform-admin state is queried from MongoDB grants joined to active canonical accounts; normal methods remain gated by persisted settings/readiness. The exception creates/resolves only a normal UserAccount + AuthIdentity and never grants a role.
+- Exact-head CI [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970) passed on `3ea02f55ba14c0aaae3b92d82968f368f361194b`: Compose/keyfile/rs0, install, lint, server/model tests, MongoDB integration, type-check and production build.
+- Still not implemented: first-admin AccessGrant, owner-run bootstrap command, method activation, login UI, route protection and owner-side provider credentials/configuration. No admin exists by virtue of this callback.
+- Next approved batch is the transaction-safe first-admin bootstrap service and unit/MongoDB integration tests, as listed in the manifest.
