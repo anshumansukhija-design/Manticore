@@ -175,3 +175,114 @@ This current snapshot supplements the future contract families above. Canonical 
 
 ### Verification rule
 Before marking an API implemented, record its exact route path, methods, request/response/error schemas, authorization and ownership rules, idempotency/replay behavior, relevant tests and exact-head CI evidence in the manifest and traceability ledger. This note adds no route or endpoint authorization.
+
+
+## AUTH-METHOD-ADMIN-API-1 — implemented admin authentication-method settings API (2026-11-30)
+
+Implementation evidence is on `feature/account-a-platform`; exact current commit and CI are recorded in the manifest/batch log after exact-head verification. This is an administrative configuration API, not provider activation or an OTP delivery endpoint.
+
+### Routes and authorization
+
+- `GET /api/admin/auth-methods`
+- `PATCH /api/admin/auth-methods`
+- Both require an Auth.js session resolving to a fresh canonical active account with an active platform `admin` grant. Missing/invalid session returns `401`; authenticated account without the grant returns `403`.
+- Responses set `Cache-Control: no-store`. Unsupported methods are not part of this contract.
+
+### GET success schema
+
+```json
+{
+  "data": {
+    "revision": 1,
+    "methods": [
+      {
+        "methodId": "google",
+        "enabled": false,
+        "position": 0,
+        "readiness": {
+          "methodId": "google",
+          "credentialsPresent": false,
+          "missingEnvironment": ["AUTH_SECRET", "AUTH_URL", "AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET"],
+          "integrationAvailable": true,
+          "canEnable": false,
+          "blockers": []
+        }
+      },
+      {
+        "methodId": "phone-otp",
+        "enabled": false,
+        "position": 1,
+        "readiness": {
+          "methodId": "phone-otp",
+          "credentialsPresent": false,
+          "missingEnvironment": ["AUTH_SECRET", "AUTH_SMS_PROVIDER", "AUTH_SMS_API_KEY", "AUTH_SMS_FROM"],
+          "integrationAvailable": false,
+          "canEnable": false,
+          "blockers": ["Phone OTP delivery provider/adapter has not been selected or implemented."]
+        }
+      },
+      {
+        "methodId": "email-otp",
+        "enabled": false,
+        "position": 2,
+        "readiness": {
+          "methodId": "email-otp",
+          "credentialsPresent": false,
+          "missingEnvironment": ["AUTH_SECRET", "AUTH_EMAIL_PROVIDER", "AUTH_EMAIL_API_KEY", "AUTH_EMAIL_FROM"],
+          "integrationAvailable": false,
+          "canEnable": false,
+          "blockers": ["Email OTP delivery provider/adapter and verification flow are not implemented."]
+        }
+      },
+      {
+        "methodId": "apple",
+        "enabled": false,
+        "position": 3,
+        "readiness": {
+          "methodId": "apple",
+          "credentialsPresent": false,
+          "missingEnvironment": ["AUTH_SECRET", "AUTH_URL", "AUTH_APPLE_ID", "AUTH_APPLE_SECRET"],
+          "integrationAvailable": true,
+          "canEnable": false,
+          "blockers": []
+        }
+      }
+    ]
+  }
+}
+```
+
+The example is the safe revision-1 default with no configured environment values. In a configured deployment, the `missingEnvironment` arrays and `credentialsPresent` may differ. Readiness fields mean: `credentialsPresent` reports whether required environment names are populated; `missingEnvironment` lists names only; `integrationAvailable` reports whether the supported provider/delivery integration exists; `canEnable` is server-computed readiness, not a client-controlled permission; `blockers` contains safe explanatory strings. OAuth credential values and all internal model fields are excluded. Persisted settings are strictly validated as the complete four-method catalogue; malformed data or unavailable storage returns a safe `503`.
+
+### PATCH request schema
+
+```json
+{
+  "expectedRevision": 1,
+  "methods": [
+    { "methodId": "google", "enabled": false, "position": 0 },
+    { "methodId": "phone-otp", "enabled": false, "position": 1 },
+    { "methodId": "email-otp", "enabled": false, "position": 2 },
+    { "methodId": "apple", "enabled": false, "position": 3 }
+  ],
+  "changeReason": "Keep all sign-in methods disabled"
+}
+```
+
+The JSON object and method entries are strict: unknown keys are rejected. `expectedRevision` must be an integer >= 1; `changeReason` is required and trimmed length is 8–500 characters. The array must contain each of `google`, `phone-otp`, `email-otp`, and `apple` exactly once, with unique integer positions 0–100. Client role, user ID, readiness, integration state or credential fields are not accepted. The handler creates a request ID and delegates the write to `updateAuthMethodSettings`; it does not write to the database directly.
+
+### PATCH success and errors
+
+A successful mutation returns `200` with the same `{ "data": { "revision": number, "methods": [...] } }` schema as GET and the new revision.
+
+All errors use a safe `{ "error": "message" }` envelope:
+
+| HTTP | Meaning |
+|---|---|
+| 400 | Malformed JSON or strict request validation failed |
+| 401 | No valid authenticated session |
+| 403 | Active canonical account lacks platform admin grant |
+| 409 | `expectedRevision` is stale or transaction compare-and-set loses a race; refresh settings and resubmit |
+| 503 | Settings/readiness unavailable, persisted catalogue corrupt, or safe response validation fails |
+
+The existing transactional service rechecks active-admin authorization inside the transaction, performs revision compare-and-set, derives readiness server-side and appends the immutable audit event in the same transaction. Audit failure aborts the mutation. Phone/SMS OTP and email OTP remain unenableable until real delivery and verification integrations are implemented. This API does not bootstrap the first admin, add providers, or enable sign-in automatically.
