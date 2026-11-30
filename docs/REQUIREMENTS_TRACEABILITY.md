@@ -802,3 +802,8 @@ Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/
 ## LINT-UNUSED-DECLARATIONS-1 / CI-LINT-CORRECTION-1 — verified (2026-11-30)
 
 Full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. Removed unused declarations/imports, fixed category breadcrumb JSX and source-union narrowing, and confirmed lint/model/integration/typecheck/build pass. ESLint emitted no warnings. Category UI browser/accessibility acceptance remains owner-pending.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — verified (2026-11-30)
+
+Final full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. DB category pages render eligible public listings with active descendant filtering and cursor continuity; no synthetic listing mix in DB mode. Owner browser/accessibility acceptance remains pending.
