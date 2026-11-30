@@ -2871,3 +2871,18 @@ Purpose: safely resolve an Auth.js-validated Google/Apple callback to a canonica
 - Existing email is never auto-linked. Duplicate provider-subject races re-resolve the winning identity; newly created accounts are cleaned only when no identity is linked. Self-review fixed a test import that eagerly loaded server env, a strict TypeScript `lean()` inference issue, and the email-candidate regex; tests now cover post-write error handling and no cleanup of a linked account.
 - Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`: Compose, install, lint, model/service tests, MongoDB integration, type-check and production build.
 - No Auth.js callback/session, provider wiring, account-linking UI, admin route, index deployment or production sign-in. Readiness remains false for all methods.
+
+
+## AUTH-OAUTH-PROVIDER-WIRING-1 — approved implementation batch (2026-11-30)
+Purpose: wire Google and Apple OAuth providers into Auth.js with canonical UserAccount resolution while keeping methods disabled until readiness and admin settings permit them.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/auth-config.ts` | Conditional Google/Apple provider configuration and Auth.js callbacks | Add provider only when AUTH_SECRET + that provider's ID/secret exist; use JWT sessions; signIn callback calls trusted `resolveOAuthAccount` with provider subject and provider-verified email claim; deny unsupported providers; canonical UserAccount ID becomes JWT/session user ID; never enable dangerous email account linking |
+| `src/lib/server/auth/auth-config.test.ts` | Configuration and callback tests with injected env/resolver | No credentials/network; default config has no providers; incomplete secrets omit provider; configured providers are listed; callback maps canonical ID and denies resolver failure |
+
+### Boundaries
+- Provider secrets remain deployment/Codespace environment variables and must never be committed or pasted into chat.
+- Auth method readiness remains false until this wiring and account mapping are accepted; method settings default disabled and callback service independently checks DB-enabled state + readiness.
+- No login page, admin settings route, provider credential setup, phone/email OTP, session revocation/recovery, rate limiting or production activation.
+- Acceptance: exact diff review; auth config tests, lint, model tests, isolated MongoDB integration, type-check and production build on exact head.
