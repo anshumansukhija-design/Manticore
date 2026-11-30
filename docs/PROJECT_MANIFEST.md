@@ -2518,3 +2518,7 @@ Purpose: represent server-controlled capability grants separately from customer-
 - This batch does not implement authorization decisions, API/route guards, session claims, grant mutation endpoints, staff UI, seller onboarding or any self-service role request.
 - No role grant is effective until a later server-only authorization layer validates active account, grant status, scope and resource ownership; every privilege mutation must be audited.
 - Acceptance: diff review, model test, lint, typecheck, build and exact-head CI.
+
+## ACCESS-GRANT-MODEL-1 — test-runner integration approved (2026-11-30)
+- Exact additional approved path: `package.json`.
+- Include `src/lib/server/models/access-grant.test.ts` in the `test:models` script so CI runs the privilege-boundary and schema tests.
