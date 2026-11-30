@@ -907,7 +907,7 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Current main includes database-backed public product catalogue, public shop directory/profile, public brand directory/profile, brand/category/shop/price/condition filters, stable sorting/cursors, and DB-backed predictive search for categories/products/shops. Brand suggestion integration and homepage public listing discovery are CI-verified.
 - Public brand directory/profile pages use approved persisted Brand identity and eligible listings in DB mode. Homepage brand discovery uses active public categories and clearly distinguishes approved brand identities from synthetic featured products/shops/prices.
 - Public listing cards and product detail include browser-local wishlist hearts; public and synthetic snapshots are source-tagged in the validated local store. Wishlist is not account-synced and does not reserve stock, refresh price/availability or enable checkout.
-- Latest fully verified feature head: `3f3b5fe42072e40868b788c37719f2b29468d953`; exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Latest fully verified code head: `9a0a9a2c7112709201b34aa690b81f06ebf08f50`; full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed lint, model tests, MongoDB integration, type-check and production build.
 - User-run local verification on the prior head: 100 model tests passed, 2 MongoDB integration tests passed with isolated `manticore_test` URI, typecheck and production build passed; lint had two non-blocking unused-variable/import warnings.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No seller write/auth, moderation, inventory, cart, checkout, payment, production seed/import or market activation is implemented by these discovery batches.
 
@@ -926,3 +926,8 @@ The provisional pending status above is superseded: exact-head CI [46363278765](
 ## HOME-PUBLIC-LISTINGS-1 — verified status correction
 
 Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363680392) passed on `3f3b5fe42072e40868b788c37719f2b29468d953`. Database mode now renders persisted eligible homepage listings; synthetic product cards remain only in no-database demo mode. Owner browser acceptance remains pending.
+
+
+## LINT / category page correction — verified status (2026-11-30)
+
+Full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. The two previously reported unused declarations/imports, the unused brand page local, and the redundant test import are removed. Category breadcrumb JSX and TypeScript source narrowing are corrected. ESLint has no warnings; owner browser/responsive/accessibility acceptance remains pending.
