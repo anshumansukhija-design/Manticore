@@ -100,3 +100,12 @@ MongoDB + Mongoose and Zod are accepted as initial technical defaults under ADR-
 
 ## Current requirements snapshot — Section 70
 The current target specification extends through Section 70. The owner revision adds canonical product merge/split, safe bulk spreadsheet/file handling, effective-dated price rules, gated B2B procurement/credit, support SLA clocks, server-enforced feature/API lifecycle, event taxonomy and consent-aware analytics, and signed pilot evidence. These are requirements only. The 17 QA/security gates remain evidence-based and pending where tests have not run. Phase 1/2 and unresolved owner decisions remain governed by §§47.9–47.12.
+
+
+## Database catalogue discovery progress — 2026-11-30
+Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub Actions [46355900490](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355900490) passed full CI (Compose, install, lint, model tests, MongoDB integration, type-check, build).
+- Persisted public catalogue now supports category, deterministic text query, inclusive price range and approved-brand filtering, combined with public eligibility checks and stable listing-ID cursor pagination.
+- Header predictive suggestions use public DB categories/products/shops when configured; DB mode does not silently mix synthetic results.
+- Public brand selector is bounded to 100 approved brands, not a complete brand directory.
+- Public database sorting remains the next approved batch; stock indicators and total counts remain unavailable. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+- Manticore is still a read-only marketplace foundation/demo. Seller write/auth, inventory, cart, checkout, payment, fulfillment, admin and market activation remain unimplemented/gated.
