@@ -2105,3 +2105,22 @@ Purpose: make the read-only approved-brand directory support its existing catego
 - Integration coverage added for case-insensitive search, literal regex metacharacters, invalid/overlong inputs, active descendant associations, inactive category exclusion and filtered cursor continuity.
 - Verification status: exact-head CI result is not available through the current connected GitHub status/run view; do not mark this batch verified until the push CI run is observed or the owner runs the documented checks. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
 - Route/UI remains a separate exact-path batch; no brand creation/moderation, product counts, authenticity claims, seller writes/auth, inventory, checkout or market activation.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — final verification correction (2026-11-30)
+- The earlier implementation record above was provisional and its CI status is superseded by this final evidence.
+- Final code head `bc508e37cbfb4da276a35e2f232114c7e17cfab5`; exact-head CI [46361644353](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361644353) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Self-review/CI corrections included replacing malformed scripted escaping with explicit literal-character escaping, renaming colliding test variables, asserting parent-category results beyond the first page, and matching the existing literal-special brand fixture. Final integration verifies literal regex characters, active descendant category associations, inactive category exclusion, and filtered cursor continuation.
+
+## PUBLIC-BRAND-PROFILE-READ-1 — approved (2026-11-30)
+Purpose: resolve an approved persisted Brand by normalized public slug for the existing brand-profile route.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add `getPublicBrandBySlug(rawSlug)` returning a sanitized public brand identity or null | Trim/lowercase slug; validate length and slug syntax; only `status: approved`; return name/slug/description only; unknown, draft, suspended, archived or malformed slug returns null; no private IDs/status/category associations |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify public brand identity resolver | Uppercase slug resolves; approved public fields match; ID/status/categoryIds are absent; draft/suspended/unknown/malformed slugs return null; test fixture cleanup remains isolated |
+
+### Boundaries
+- Read-only brand identity only; no authenticity/verification claim, product count, brand CRUD/moderation, seller write/auth, schema/dependency, production index deployment, inventory, checkout or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Brand profile UI is a separate batch; owner browser/mobile/keyboard/screen-reader acceptance remains pending.
