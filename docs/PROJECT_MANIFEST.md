@@ -2139,3 +2139,25 @@ Purpose: connect the existing brand profile route to approved persisted brand id
 - No brand CRUD/moderation/authenticity verification, seller write/auth, inventory, cart, checkout, production index deployment or market activation.
 - No database/demo mixing in database mode. No synthetic fallback when an approved DB brand exists but its listing query fails.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-BRAND-PROFILE-READ-1 — completion and verification (2026-11-30)
+- Implemented the approved two-file batch: `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`.
+- Added `getPublicBrandBySlug`: trims/lowercases and validates the slug, resolves only approved Brand records, and returns name/slug/description without internal ID, status or category associations.
+- Integration verifies uppercase slug resolution, sanitized projection, and null for draft, suspended, unknown and malformed slugs.
+- Exact-head CI [46361932078](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361932078) passed on `0960008700c55d11d7d112b669f2b1d021028923` (Compose, install, lint, model tests, MongoDB integration, type-check and production build).
+- No authenticity/verification claim, product count, brand CRUD/moderation, seller write/auth, inventory, checkout, production index deployment or market activation.
+
+## PUBLIC-BRAND-DIRECTORY-UI-1 — approved (2026-11-30)
+Purpose: connect the existing `/brands` discovery page to the approved persisted brand directory in database mode while retaining synthetic behavior only when no database is configured.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/brands/page.tsx` | Add database mode using `listPublicBrands` and active public category tree | Supports bounded name search, active category subtree filter and cursor pagination; preserves query/category in next-page link; shows only approved public brand identity; no fake listing counts or authenticity badges; invalid category/cursor fails closed; when `MONGODB_URI` is set, no synthetic brands are mixed or shown as fallback |
+
+### Dependencies and boundaries
+- Depends on verified `PUBLIC-BRAND-DIRECTORY-READ-1`, `PUBLIC-BRAND-DIRECTORY-FILTERS-1`, and `PUBLIC-BRAND-PROFILE-READ-1`.
+- Brand cards may link to the existing `/brands/[slug]` route, which is separately approved for database-backed profile UI.
+- No brand creation/moderation, authenticity verification, product counts, seller write/auth, inventory, checkout, production index deployment or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
