@@ -50,6 +50,8 @@ export function canAccessSellerShop(input: {
   if (!userId || !shopId) return false;
 
   return input.grants.some((grant) =>
+    grant !== null &&
+    typeof grant === "object" &&
     grant.status === "active" &&
     grant.role === "seller" &&
     normalizedId(grant.userId) === userId &&
@@ -71,6 +73,8 @@ export function canAccessPlatformRole(input: {
   if (!userId) return false;
 
   return input.grants.some((grant) =>
+    grant !== null &&
+    typeof grant === "object" &&
     grant.status === "active" &&
     grant.role === input.requiredRole &&
     normalizedId(grant.userId) === userId &&

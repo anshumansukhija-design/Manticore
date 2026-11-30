@@ -73,6 +73,10 @@ test("seller access denies missing, revoked and platform-only grants", () => {
     false,
   );
   assert.equal(canAccessSellerShop({ ...base, grants: undefined }), false);
+  assert.equal(
+    canAccessSellerShop({ ...base, grants: [null] as unknown as TrustedAccessGrant[] }),
+    false,
+  );
 });
 
 test("platform roles require matching active unscoped grant and do not inherit", () => {
@@ -101,6 +105,13 @@ test("platform roles require matching active unscoped grant and do not inherit",
     false,
   );
   assert.equal(canAccessPlatformRole({ ...input, accountStatus: "suspended" }), false);
+  assert.equal(
+    canAccessPlatformRole({
+      ...input,
+      grants: [null] as unknown as TrustedAccessGrant[],
+    }),
+    false,
+  );
 });
 
 test("identity comparisons trim and normalize case", () => {
