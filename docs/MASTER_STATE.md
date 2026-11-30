@@ -894,3 +894,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - `/brands/[slug]` now uses approved persisted brand identity and eligible public listings in DB mode; supports category subtree, query, supported sort and cursor. Unknown/unapproved brands return notFound; DB errors do not show synthetic products. No DB URI retains explicitly synthetic demo route.
 - CI integration environment fixed: workflow copies `.env.example` to ignored `.env`; CI-provided database URI remains authoritative. Exact-head CI confirms integration tests run successfully.
 - Next approved batch: `PUBLIC-BRAND-DIRECTORY-UI-1` connects `/brands` to the paginated approved-brand service and active category tree; exact page path and no-demo-mixing requirements are in the manifest.
+
+
+## PUBLIC-BRAND-DIRECTORY-UI-1 — verified (2026-11-30)
+- Final code head `3e9945caff24a53745516f0de3c95e3f80b3bca8`; exact-head CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed full CI including MongoDB integration and production build.
+- `/brands` now reads approved persisted brand identities with search, active category subtree filtering and cursor pagination in DB mode; cards link to the DB-backed brand profile. DB errors/empty results do not show synthetic brands. No DB URI retains the labeled synthetic directory.
+- Next approved batch: `HOME-BRAND-DISCOVERY-DATABASE-1` changes only `src/app/page.tsx` so homepage brand category links use the active public category tree without synthetic brand counts in DB mode.
