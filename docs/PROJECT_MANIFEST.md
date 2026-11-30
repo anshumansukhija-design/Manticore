@@ -1810,3 +1810,19 @@ Self-review of PUBLIC-WISHLIST-CONTROLS-1 found two existing descriptions still 
 | `src/components/site-header.tsx` | Make the wishlist count's accessible label source-neutral | Count remains derived from validated local storage and same-tab/cross-tab events; visible link and count behavior unchanged |
 
 This is a corrective disclosure-only batch. No data model, storage, navigation or dependency changes.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-FILTER-1 — category-filter persisted public listings (approved 2026-11-30)
+The owner’s instruction to continue building authorizes this bounded read-only catalogue batch. The public category tree and public listing eligibility service already exist; this batch connects the selected category to database catalogue results.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add validated `categorySlug` support to `listPublicListings` | Only listings whose approved product belongs to the requested active category and whose full public eligibility graph passes are returned; bounded cursor scans remain stable; unknown/inactive/unreachable category returns empty; existing shop scope and unfiltered listing behavior remain intact |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify category filtering and cursor continuation | Seed a separate category/product/listing fixture; prove results exclude other categories, category cursor pages do not duplicate/skip matching listings, invalid/missing category returns no items, and existing cleanup/loopback safety is preserved |
+| `src/app/products/page.tsx` | Pass the URL category filter to the database catalogue and preserve it across Load more | `/products?category=<slug>` filters persisted public listings; category filter is retained in continuation; database mode never mixes synthetic results; no unsupported search, sort, price or total-count claims |
+
+### Boundaries and acceptance
+- Read-only public catalogue only; no new model, schema, dependency, index deployment, seller write/auth, inventory, cart, checkout or market activation.
+- Validate active category ancestry using the bounded public category tree; query candidate listings through a product-category join, then re-run the existing listing eligibility service.
+- Exact-path review, lint, model tests, MongoDB integration, type-check and production build must pass on the final code head. Local browser acceptance remains pending.
