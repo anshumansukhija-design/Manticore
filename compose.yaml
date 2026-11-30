@@ -6,13 +6,14 @@ services:
     volumes:
       - mongo_keyfile_data:/run/mongo-key
     entrypoint: ["/bin/bash", "-c"]
-    command: |
-      set -eu
-      if [ ! -s /run/mongo-key/keyfile ]; then
-        openssl rand -base64 756 > /run/mongo-key/keyfile
-        chown mongodb:mongodb /run/mongo-key/keyfile
-        chmod 400 /run/mongo-key/keyfile
-      fi
+    command:
+      - |
+        set -eu
+        if [ ! -s /run/mongo-key/keyfile ]; then
+          openssl rand -base64 756 > /run/mongo-key/keyfile
+          chown mongodb:mongodb /run/mongo-key/keyfile
+          chmod 400 /run/mongo-key/keyfile
+        fi
 
   mongodb:
     image: mongo:8.0
@@ -48,20 +49,21 @@ services:
       MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-manticore}
       MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-manticore_local_only_change_me}
     entrypoint: ["/bin/bash", "-c"]
-    command: |
-      set -eu
-      mongosh --quiet --host mongodb --port 27017 \
-        --username "$$MONGO_ROOT_USERNAME" \
-        --password "$$MONGO_ROOT_PASSWORD" \
-        --authenticationDatabase admin \
-        --eval 'try { rs.status(); print("Replica set already initialized"); } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]}); }'
-      until mongosh --quiet --host mongodb --port 27017 \
-        --username "$$MONGO_ROOT_USERNAME" \
-        --password "$$MONGO_ROOT_PASSWORD" \
-        --authenticationDatabase admin \
-        --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'; do
-        sleep 2
-      done
+    command:
+      - |
+        set -eu
+        mongosh --quiet --host mongodb --port 27017 \
+          --username "$$MONGO_ROOT_USERNAME" \
+          --password "$$MONGO_ROOT_PASSWORD" \
+          --authenticationDatabase admin \
+          --eval 'try { rs.status(); print("Replica set already initialized"); } catch (e) { rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]}); }'
+        until mongosh --quiet --host mongodb --port 27017 \
+          --username "$$MONGO_ROOT_USERNAME" \
+          --password "$$MONGO_ROOT_PASSWORD" \
+          --authenticationDatabase admin \
+          --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'; do
+          sleep 2
+        done
 
 volumes:
   manticore_mongodb_data:
