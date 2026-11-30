@@ -287,6 +287,27 @@ function findCategoryInPublicTree(roots: CategoryTreeNode[], slug: string): Cate
   return null;
 }
 
+export interface PublicBrandOption {
+  name: string;
+  slug: string;
+}
+
+export async function listPublicBrandOptions(options: { limit?: number } = {}): Promise<PublicBrandOption[]> {
+  const requestedLimit = options.limit ?? 100;
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(100, Math.max(1, requestedLimit))
+    : 100;
+
+  await connectToDatabase();
+  const brands = await Brand.find({ status: "approved" })
+    .sort({ name: 1, _id: 1 })
+    .limit(limit)
+    .select("name slug")
+    .lean();
+
+  return brands.map((brand) => ({ name: brand.name, slug: brand.slug }));
+}
+
 export async function listPublicListings(options: {
   limit?: number;
   after?: string | null;
@@ -295,6 +316,7 @@ export async function listPublicListings(options: {
   query?: string;
   minPrice?: string | null;
   maxPrice?: string | null;
+  brandSlug?: string;
 } = {}): Promise<PublicListingPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
@@ -304,6 +326,8 @@ export async function listPublicListings(options: {
   const shopId = options.shopId ?? null;
   const rawCategorySlug = options.categorySlug ?? null;
   const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
+  const rawBrandSlug = options.brandSlug ?? null;
+  const brandSlug = rawBrandSlug === null ? null : rawBrandSlug.trim().toLowerCase();
   const trimmedQuery = options.query?.trim() ?? "";
   const query = trimmedQuery.length > 0 ? trimmedQuery : null;
   const minPrice = parseRupeePrice(options.minPrice);
@@ -317,6 +341,10 @@ export async function listPublicListings(options: {
     return emptyPage();
   }
   if (query !== null && query.length > 100) return emptyPage();
+  if (brandSlug !== null &&
+    (brandSlug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brandSlug))) {
+    return emptyPage();
+  }
   if (!minPrice.valid || !maxPrice.valid) return emptyPage();
   if (
     minPrice.minor !== null &&
@@ -341,6 +369,13 @@ export async function listPublicListings(options: {
     categoryId = new Types.ObjectId(category.id);
   }
 
+  let brandId: Types.ObjectId | null = null;
+  if (brandSlug !== null) {
+    const brand = await Brand.findOne({ slug: brandSlug, status: "approved" }).select("_id").lean();
+    if (!brand) return emptyPage();
+    brandId = brand._id;
+  }
+
   const filter: Record<string, unknown> = { status: "active" };
   if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
   if (shopId !== null) filter.shopId = new Types.ObjectId(shopId);
@@ -348,9 +383,10 @@ export async function listPublicListings(options: {
 
   const scanLimit = 100;
   let candidates: Array<{ _id: Types.ObjectId }> = [];
-  if (categoryId !== null || searchText !== null) {
+  if (categoryId !== null || searchText !== null || brandId !== null) {
     const productFilter: Record<string, unknown> = { status: "approved" };
     if (categoryId !== null) productFilter.categoryId = categoryId;
+    if (brandId !== null) productFilter.brandId = brandId;
     if (searchText !== null) productFilter.$text = { $search: searchText };
 
     const listingFilter: Record<string, unknown> = { "matchedListings.status": "active" };
