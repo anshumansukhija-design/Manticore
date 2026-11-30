@@ -1945,3 +1945,26 @@ Purpose: connect the existing brand filter to approved persisted brands and acti
 - Read-only public discovery only; no brand creation/edit/approval, schema or dependency changes, production index deployment, seller write/auth, inventory, cart, checkout, AI search or market activation.
 - Public brand options are capped at 100 and sorted by name; the UI must not claim this is a complete brand directory.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-BRAND-FILTER-1 — completion and verification (2026-11-30)
+- Implemented the exact approved three-file batch: `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, and `src/app/products/page.tsx`.
+- Public brand options are bounded to 100 approved Brand records and expose only name/slug. Public catalogue requests resolve the selected slug to an approved Brand ID and combine it with category, text query, shop and price filters through the existing eligible-listing pipeline.
+- The database catalogue page now has a brand selector, preserves the selected brand across cursor pagination and fails closed for unknown/unapproved brands without synthetic fallback.
+- Integration coverage includes approved/unapproved options, brand-only/category/query+price combinations, invalid brand slugs and cursor continuation.
+- Exact-head CI [46355900490](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355900490) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`.
+- Boundaries remain read-only: no brand moderation/write, production index deployment, seller auth, inventory, cart, checkout or market activation.
+
+## PUBLIC-CATALOGUE-SORT-1 — stable database catalogue sorting (approved 2026-11-30)
+Purpose: add deterministic sorting to persisted public listings without breaking cursor pagination or mixing demo results.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add allowlisted `newest`, `price-low`, and `price-high` sort modes to `listPublicListings` | Default remains ID order for existing shop-profile callers unless sort is explicitly supplied; sorted catalogue uses stable compound keyset cursors (sort key + listing ID); cursor encodes and validates sort mode and key; filters apply before pagination; both direct Listing and Product/Listing aggregation use the same ordering; eligibility is rechecked |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify sorted ordering and cursor continuity | Ascending/descending price, newest order, tie-break determinism, two or more pages without duplicates, filter+sort combinations, malformed/mismatched cursor fail closed, existing shop-profile ObjectId pagination remains unchanged |
+| `src/app/products/page.tsx` | Add database-mode sort selector and preserve sort with filters/cursors | Only allowlisted values accepted; default newest for public catalogue UI; selected sort persists with brand/category/query/price; no synthetic fallback for sorted empty/error requests; disclose stock and total counts remain unavailable |
+
+### Boundaries
+- Read-only public listing sort only; no ranking/AI relevance, price history, inventory claims, new schema/dependency, production index deployment, seller write/auth, cart, checkout or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
