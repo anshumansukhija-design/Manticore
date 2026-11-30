@@ -732,3 +732,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - **Evidence:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, and `src/app/products/page.tsx`; exact-head CI [46359329210](https://github.com/anshumansukhija-design/Manticore/actions/runs/46359329210) on code head `3888b7a79c365395b862b77d790832f9069def61`.
 - Persisted public listing queries filter `new`, `refurbished`, or `used` condition values through direct Listing and Product/Listing aggregation; combined filters and cursor continuation are covered by MongoDB integration. Unsupported demo `used` requests show an unavailable state rather than unrelated fixture data.
 - **Status:** implemented at read-only public-discovery scope; seller listing write/edit, auth/RBAC, inventory, checkout, migration/index deployment, production assortment and owner browser acceptance remain incomplete.
+
+
+## PUBLIC-BRAND-DIRECTORY-READ-1 — approved brand identity pagination evidence (2026-11-30)
+- **Evidence:** `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`; exact-head CI [46360706765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46360706765) on `308299fcb54f6543c490fc8f0664ba5a12ae26c3`.
+- The read-only directory returns approved Brand name/slug/description with bounded ObjectId cursor pagination; draft/suspended records are excluded and internal ID/status are omitted from DTOs.
+- **Status:** implemented as a public identity directory query only. It does not prove brand authenticity or current eligible product availability; brand route/UI, moderation, seller writes/auth, inventory, checkout and production index deployment remain incomplete.
