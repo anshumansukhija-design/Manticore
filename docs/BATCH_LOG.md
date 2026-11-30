@@ -1551,3 +1551,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Owner's replica-set change initially failed because authenticated replica sets require a keyFile. CI diagnostics exposed a shell-command argument issue and missing keyfile mount; corrected by generating the keyfile in a named Docker volume with MongoDB ownership/mode.
 - Compose now has separate keyfile preparation and idempotent replica initialization services; CI waits for healthy MongoDB and records diagnostics on failure.
 - Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36` through lint, model/integration tests, type-check and production build.
+
+
+## AUTH-CURRENT-ACCOUNT-1 — implementation and exact-head verification (2026-11-30)
+- Added `src/lib/server/auth/current-account.ts` and tests; registered tests in `test:models`.
+- Self-review: only Auth.js session ID is used as account pointer; account status and grants are reloaded from DB; foreign, revoked, malformed and invalid-scope grants are filtered; all DB failures return null.
+- Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a` through lint, model tests, MongoDB integration, type-check and production build.

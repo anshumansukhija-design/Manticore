@@ -1157,3 +1157,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - CI prepares keyfile, starts MongoDB, verifies health, initializes rs0 and runs full verification.
 - Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36`, including MongoDB integration, lint, model tests, type-check and build.
 - Local Codespace setup instructions include initialization commands; existing named data volumes are preserved.
+
+
+## AUTH-CURRENT-ACCOUNT-1 — exact-head CI verified (2026-11-30)
+- Added `loadCurrentAccount`, `getCurrentAccount`, `getCurrentPlatformAccount` and `hasCurrentPlatformRole`. Each session-backed lookup rechecks canonical UserAccount status and trusted active AccessGrant records; roles are never accepted from request/session claims.
+- Tests cover malformed ID, missing/mismatched/inactive account, foreign/revoked/invalid grants, role mismatch and database failures.
+- Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a` including authenticated MongoDB integration and build.
+- Admin bootstrap, settings persistence/UI and route protection remain next dependencies.

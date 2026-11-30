@@ -2975,3 +2975,10 @@ Purpose: make the owner-requested single-node MongoDB replica set start securely
 - Fixed Compose shell argument handling after CI diagnostics showed the init container executed only the shell builtin instead of the full script. MongoDB now starts, passes health, and rs0 initialization elects a primary.
 - Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36` through full pipeline.
 - Local setup commands are recorded in README and BUILD_START_CHECKLIST. No volume reset is required.
+
+
+## AUTH-CURRENT-ACCOUNT-1 — exact-head verification (2026-11-30)
+- Added server-only current-account loader from verified Auth.js session ID; rechecks canonical active UserAccount and reads active AccessGrant records from MongoDB. Client/session role claims are never used.
+- Filters grants to the same canonical user, active status and valid scope/role combinations. Platform role helper and session-backed platform-account lookup fail closed.
+- Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a`: lint, model tests, MongoDB integration, type-check and production build. CI also exercised authenticated rs0 startup and initialization.
+- No admin bootstrap, grant mutation, protected route, login page or workflow activation added.

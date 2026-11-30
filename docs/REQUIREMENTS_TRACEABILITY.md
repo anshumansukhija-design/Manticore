@@ -981,3 +981,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: Google/Apple integration available only with provider wiring in place; required server env names checked; no secret values returned; complete credentials make OAuth eligible for admin enablement; OTP remains blocked.
 - Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`.
 - Not implemented: admin settings persistence/route, initial admin bootstrap, configured provider credentials, OTP adapters, actual method activation or browser login.
+
+
+## Canonical current-account/RBAC loader — verification record (2026-11-30)
+- Evidence: `src/lib/server/auth/current-account.ts`, `.test.ts`, and `package.json` model-test registration.
+- Verified: validated Auth.js account ID pointer, active canonical UserAccount recheck, trusted active AccessGrant query, account/scope filtering, platform role helper and fail-closed DB errors. No request/session role is trusted.
+- Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a`.
+- Not implemented: first-admin bootstrap, grant mutation, protected routes or browser account/admin flows.
