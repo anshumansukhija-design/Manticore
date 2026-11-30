@@ -1607,3 +1607,20 @@ Purpose: support a product detail view that shows eligible seller offers for a c
 - Candidate scan is bounded (at most 100 active listings) and detail loads are batched at 12 concurrent requests to avoid unbounded DB fan-out.
 - Exact final code commit `c15ba92d327a02afdc7b57c6d732004c45a748d1` passed GitHub Actions [46327363243](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327363243): Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
 - Integration covers two eligible offers sorted by price and exclusion of shop/seller and variant/Product mismatches; invalid/draft product slug returns no offers. No route/UI, migration/index deployment, seed or local DB/browser acceptance was performed.
+
+
+## PUBLIC-LISTING-PAGE-1 — bounded cursor pagination for eligible listings (owner continuation 2026-11-30)
+
+Purpose: add a read-only paginated listing query for storefront browse/shop pages, reusing public detail eligibility and deterministic cursor semantics.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add `listPublicListings` with optional shop filter | Active listings sorted by stable ObjectId cursor; bounded candidate scan; validate cursor/shop ID; load public details in bounded batches; exclude ineligible records; return items, nextCursor and hasMoreCandidates |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Extend MongoDB integration coverage | Shop-filtered two-page traversal returns eligible fixture listings once, skips draft/mismatched records, cursor progresses across filtered candidates, terminal page has no cursor; invalid cursor/shop ID fails closed |
+
+### Domain and safety boundaries
+- Cursor is an ObjectId-based stable continuation over Listing IDs; caller must preserve returned cursor and not infer total counts.
+- Candidate scanning is bounded and may require another page when ineligible records consume scan capacity; this must be explicit through `hasMoreCandidates` and nextCursor.
+- No route/UI, search facets, total count, seller write service, auth/RBAC, migration/index deployment, seed or public market activation is approved. No local DB/browser acceptance is claimed.
+- Acceptance requires exact-path diff review, MongoDB integration, model tests, lint, type-check and production build in GitHub Actions.
