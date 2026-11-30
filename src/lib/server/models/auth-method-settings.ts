@@ -5,13 +5,8 @@ import { model, models, Schema } from "mongoose";
 export const AUTH_METHOD_IDS = [
   "google",
   "phone-otp",
-  "email-magic-link",
   "email-otp",
-  "email-password",
-  "passkey",
   "apple",
-  "microsoft",
-  "facebook",
 ] as const;
 
 export type AuthMethodId = (typeof AUTH_METHOD_IDS)[number];
@@ -55,6 +50,11 @@ const authMethodSettingsSchema = new Schema(
           position,
         })),
       required: true,
+      validate: {
+        validator: (entries: Array<{ methodId: string }>) =>
+          new Set(entries.map((entry) => entry.methodId)).size === entries.length,
+        message: "Authentication method IDs must be unique.",
+      },
     },
     revision: {
       type: Number,
@@ -87,12 +87,6 @@ const authMethodSettingsSchema = new Schema(
 
 authMethodSettingsSchema.index({ key: 1 }, { unique: true });
 
-authMethodSettingsSchema.pre("validate", function () {
-  const methodIds = this.methods.map((method) => method.methodId);
-  if (new Set(methodIds).size !== methodIds.length) {
-    this.invalidate("methods", "Authentication method IDs must be unique.");
-  }
-});
 
 export const AuthMethodSettings =
   models.AuthMethodSettings ??
