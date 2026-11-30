@@ -1658,3 +1658,20 @@ The approved 2-file batch is implemented:
 - `src/components/public-product-offers.tsx`: responsive read-only product/offer section with sanitized product attributes, seller/shop public names, price/currency, condition and optional variant; no seller SKU, stock or checkout claim. Internal navigation uses Next Link.
 - Exact implementation head `1a31f7d6b88764b1255ed5a0ab134108d931b8eb`; exact-head CI [46328757042](https://github.com/anshumansukhija-design/Manticore/actions/runs/46328757042) passed Compose validation, dependency install, lint, server model tests, MongoDB integration, type-check and production build.
 - No database seed, route for seller writes, migration/index deployment, cart/checkout, inventory reservation, market activation or local browser acceptance.
+
+
+## PUBLIC-CATALOGUE-UI-1 — database-backed public catalogue (owner continuation 2026-11-30)
+
+Purpose: connect the existing public `/products` route to the verified read-only `listPublicListings` service when database configuration is present, while preserving the synthetic catalogue as an explicitly labeled fallback.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/products/page.tsx` | Add database catalogue branch with cursor pagination | Call service only when `MONGODB_URI` is configured; lazy import; valid eligible listing DTOs only; distinguish empty results and DB failure from synthetic fallback; do not render demo filters/sort/stock controls in DB mode |
+| `src/components/public-listing-grid.tsx` | Render sanitized public listing cards and continuation | Next Link product detail navigation; public product/category/shop/brand/price/condition only; no seller SKU, stock, ratings, checkout or wishlist persistence claims; accessible responsive grid and cursor link |
+
+### Domain and safety boundaries
+- Database results must never be mixed with synthetic demo records. If no eligible DB listing exists, or DB lookup fails, the page must clearly state why it is showing the synthetic demo catalogue.
+- Use the existing bounded cursor service and its `nextCursor`/`hasMoreCandidates`; do not claim total counts, facets, DB search, or sorting/filtering that the service does not implement.
+- No seller/admin write route, auth/RBAC, inventory, cart/checkout, migration/index deployment, seed, production data import or market activation is approved. No local browser acceptance is claimed.
+- Acceptance requires exact-path diff review, lint, model tests, MongoDB integration, type-check and production build in GitHub Actions; owner browser/responsive/keyboard/screen-reader review remains pending.
