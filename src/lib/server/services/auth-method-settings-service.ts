@@ -61,6 +61,95 @@ export interface AuthMethodSettingsServiceRepository {
   appendAudit(session: ClientSession, input: AuditInput): Promise<void>;
 }
 
+const settingsEntrySchema = z.object({
+  methodId: z.enum(AUTH_METHOD_IDS),
+  enabled: z.boolean(),
+  position: z.number().int().min(0).max(100),
+}).strict();
+
+const settingsSnapshotSchema = z.object({
+  revision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
+  methods: z.array(settingsEntrySchema).length(AUTH_METHOD_IDS.length),
+}).strict().superRefine((snapshot, context) => {
+  const ids = snapshot.methods.map((entry) => entry.methodId);
+  const positions = snapshot.methods.map((entry) => entry.position);
+  if (new Set(ids).size !== AUTH_METHOD_IDS.length) {
+    context.addIssue({ code: "custom", message: "Invalid auth method catalogue" });
+  }
+  if (new Set(positions).size !== AUTH_METHOD_IDS.length) {
+    context.addIssue({ code: "custom", message: "Invalid auth method positions" });
+  }
+  if (!AUTH_METHOD_IDS.every((id) => ids.includes(id))) {
+    context.addIssue({ code: "custom", message: "Incomplete auth method catalogue" });
+  }
+});
+
+export type AuthMethodSettingsSnapshot = {
+  revision: number;
+  methods: AuthMethodSettingsEntry[];
+};
+
+export type AuthMethodSettingsSnapshotResult =
+  | { ok: true; snapshot: AuthMethodSettingsSnapshot }
+  | { ok: false; code: "unavailable" };
+
+export interface AuthMethodSettingsSnapshotRepository {
+  connect(): Promise<void>;
+  findSettings(): Promise<unknown | null>;
+}
+
+/**
+ * Read settings without creating or mutating the singleton.
+ * Missing settings return the model's safe, all-disabled revision-1 defaults.
+ */
+export async function getAuthMethodSettingsSnapshot(
+  dependencies: {
+    repository?: AuthMethodSettingsSnapshotRepository;
+  } = {},
+): Promise<AuthMethodSettingsSnapshotResult> {
+  const repository = dependencies.repository ?? createAuthMethodSettingsSnapshotRepository();
+  try {
+    await repository.connect();
+    const stored = await repository.findSettings();
+    const candidate = stored === null
+      ? {
+          revision: 1,
+          methods: AUTH_METHOD_IDS.map((methodId, position) => ({
+            methodId,
+            enabled: false,
+            position,
+          })),
+        }
+      : stored;
+    const parsed = settingsSnapshotSchema.safeParse(candidate);
+    if (!parsed.success) return { ok: false, code: "unavailable" };
+    return {
+      ok: true,
+      snapshot: {
+        revision: parsed.data.revision,
+        methods: parsed.data.methods.map((entry) => ({ ...entry })),
+      },
+    };
+  } catch {
+    return { ok: false, code: "unavailable" };
+  }
+}
+
+function createAuthMethodSettingsSnapshotRepository(): AuthMethodSettingsSnapshotRepository {
+  return {
+    async connect() {
+      const { connectToDatabase } = await import("../db");
+      await connectToDatabase();
+    },
+    async findSettings() {
+      const settings = await AuthMethodSettings.findOne({ key: "primary" })
+        .select({ _id: 0, revision: 1, methods: 1 })
+        .lean();
+      return settings ?? null;
+    },
+  };
+}
+
 export async function updateAuthMethodSettings(
   input: unknown,
   dependencies: {
