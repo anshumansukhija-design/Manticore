@@ -14,13 +14,24 @@ export default async function HomePage() {
   let publicHomeShops: PublicShopDirectoryPage | null = null;
   let databaseShopsUnavailable = false;
   if (process.env.MONGODB_URI) {
+    let publicCatalogueService: typeof import("@/lib/server/services/public-catalogue") | null = null;
     try {
-      const { listPublicListings } = await import("@/lib/server/services/public-catalogue");
-      publicHomePage = await listPublicListings({ limit: 12, sort: "newest" });
-      const { listPublicShops } = await import("@/lib/server/services/public-catalogue");
-      publicHomeShops = await listPublicShops({ limit: 4 });
+      publicCatalogueService = await import("@/lib/server/services/public-catalogue");
     } catch {
       databaseCatalogueUnavailable = true;
+      databaseShopsUnavailable = true;
+    }
+    if (publicCatalogueService) {
+      try {
+        publicHomePage = await publicCatalogueService.listPublicListings({ limit: 12, sort: "newest" });
+      } catch {
+        databaseCatalogueUnavailable = true;
+      }
+      try {
+        publicHomeShops = await publicCatalogueService.listPublicShops({ limit: 4 });
+      } catch {
+        databaseShopsUnavailable = true;
+      }
     }
   }
   const visibleCategories = categoryData.tree.slice(0, 10);
