@@ -2124,3 +2124,18 @@ Purpose: resolve an approved persisted Brand by normalized public slug for the e
 ### Boundaries
 - Read-only brand identity only; no authenticity/verification claim, product count, brand CRUD/moderation, seller write/auth, schema/dependency, production index deployment, inventory, checkout or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Brand profile UI is a separate batch; owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-BRAND-PROFILE-UI-1 — approved (2026-11-30)
+Purpose: connect the existing brand profile route to approved persisted brand identity and eligible public listings when database mode is configured, while retaining the explicitly synthetic demo route when no database is configured.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/brands/[slug]/page.tsx` | Add database-mode brand profile using `getPublicBrandBySlug` and `listPublicListings({ brandSlug })` | Approved brand slug only; show sanitized brand identity and eligible listing cards; support bounded query/category/sort and cursor continuation where supported; preserve filters in URLs; unknown/unapproved brand uses notFound; DB error shows a distinct error state and never synthetic brand/products; no stock/review/checkout claims |
+
+### Dependencies and boundaries
+- Depends on verified `PUBLIC-BRAND-PROFILE-READ-1` service and integration test.
+- No brand CRUD/moderation/authenticity verification, seller write/auth, inventory, cart, checkout, production index deployment or market activation.
+- No database/demo mixing in database mode. No synthetic fallback when an approved DB brand exists but its listing query fails.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
