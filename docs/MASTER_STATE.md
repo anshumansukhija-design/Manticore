@@ -931,3 +931,9 @@ Exact-head CI [46363680392](https://github.com/anshumansukhija-design/Manticore/
 ## LINT / category page correction — verified status (2026-11-30)
 
 Full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`. The two previously reported unused declarations/imports, the unused brand page local, and the redundant test import are removed. Category breadcrumb JSX and TypeScript source narrowing are corrected. ESLint has no warnings; owner browser/responsive/accessibility acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-CATALOGUE-UI-1 — verified (2026-11-30)
+- Final review head `9a76486c13e543e86f6117bced3217fc52b349b7`; exact-head CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed lint (zero ESLint warnings), model tests, MongoDB integration, type-check and production build.
+- Category browser now renders eligible persisted public listings for active category subtrees in database mode; supports bounded search, newest/price sort, cursor continuation and subcategory navigation. No synthetic product-type tiles/demo listings in DB mode; errors and invalid filters fail closed.
+- Synthetic category browser remains when category data source is demo. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
