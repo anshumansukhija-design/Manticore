@@ -706,3 +706,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - **Price filter:** `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46355385963. Inclusive price range is persisted-listing based and combines with existing query/category/shop filters; no price sort in that batch.
 - **Brand filter:** `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46355900490. Approved Brand ID filtering and a bounded (max 100) approved brand selector are implemented read-only.
 - These are public-discovery service/UI capabilities only. They do not complete brand moderation, full brand directory, seller listing write, inventory, stock accuracy guarantees, sorting, checkout, migration/index deployment or production market activation. Owner browser acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-SORT-1 — partial read-only sorting evidence (2026-11-30)
+- `src/lib/server/services/public-catalogue.ts`, integration tests and `src/app/products/page.tsx`; exact-head CI 46356805977.
+- Persisted public listings support newest, price ascending and descending with stable compound keyset pagination, deterministic listing-ID tie-breaks and fail-closed malformed/mismatched cursors. Existing shop-profile ObjectId pagination remains unchanged.
+- This does not implement AI relevance, total counts, stock indicators, seller write/auth, inventory, checkout or production index deployment. Owner browser acceptance remains pending.
