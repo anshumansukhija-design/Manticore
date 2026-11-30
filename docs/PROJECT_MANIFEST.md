@@ -2413,7 +2413,7 @@ Purpose: show approved public brands associated with the selected active categor
 - Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
 
 
-## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — implementation record; CI pending (2026-11-30)
+## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — implementation verified (2026-11-30)
 - Database category pages now request up to eight approved brands associated with the selected active category/subtree and link them to existing brand profiles. The brand query runs alongside public listings with independent failure handling; a brand lookup failure does not hide eligible category listings.
 - Empty/error states do not show synthetic brands; no product totals or authenticity claims are made. No DB mode retains the existing synthetic category page.
-- Final code head: `b60368aba146000e501f60215d130156041e2220`. Exact-head CI is running; do not mark verified until it passes. Owner browser/accessibility acceptance remains pending.
+- Final code head: `b60368aba146000e501f60215d130156041e2220`. Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/accessibility acceptance remains pending.
