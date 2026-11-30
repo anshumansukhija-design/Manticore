@@ -1,0 +1,63 @@
+import "server-only";
+import { model, models, Schema } from "mongoose";
+
+const sellerApplicationSchema = new Schema({
+  userId: { type: Schema.Types.ObjectId, ref: "UserAccount", required: true },
+  businessName: { type: String, required: true, trim: true, minlength: 2, maxlength: 160 },
+  sellerType: { type: String, enum: ["individual", "business"], required: true },
+  applicationVersion: {
+    type: Number, min: 1, default: 1, required: true,
+    validate: { validator: Number.isSafeInteger, message: "Application version must be a positive integer." },
+  },
+  status: {
+    type: String,
+    enum: ["draft", "submitted", "underReview", "needsInformation", "approved", "rejected", "withdrawn"],
+    default: "draft",
+    required: true,
+  },
+  submittedAt: { type: Date, default: null },
+  reviewedBy: { type: Schema.Types.ObjectId, ref: "UserAccount", default: null },
+  reviewedAt: { type: Date, default: null },
+  // Internal review reason only; never expose through public seller DTOs.
+  decisionNote: { type: String, trim: true, maxlength: 1000, default: null },
+  sellerProfileId: { type: Schema.Types.ObjectId, ref: "SellerProfile", default: null },
+}, { timestamps: true, strict: "throw" });
+
+sellerApplicationSchema.pre("validate", function () {
+  const submitted = ["submitted", "underReview", "needsInformation", "approved", "rejected", "withdrawn"];
+  const reviewed = ["needsInformation", "approved", "rejected"];
+  if (submitted.includes(this.status) && !this.submittedAt) {
+    this.invalidate("submittedAt", "Submitted applications require a submission timestamp.");
+  }
+  if (this.status === "draft" && this.submittedAt) {
+    this.invalidate("submittedAt", "Draft applications cannot have a submission timestamp.");
+  }
+  if (reviewed.includes(this.status) && (!this.reviewedBy || !this.reviewedAt)) {
+    this.invalidate("status", "Reviewed applications require reviewer and review timestamp.");
+  }
+  if (!reviewed.includes(this.status) && (this.reviewedBy || this.reviewedAt)) {
+    this.invalidate("status", "This application state cannot carry review metadata.");
+  }
+  if ((this.status === "needsInformation" || this.status === "rejected") && !this.decisionNote) {
+    this.invalidate("decisionNote", "A review reason is required for this decision.");
+  }
+  if (this.status === "draft" && this.decisionNote) {
+    this.invalidate("decisionNote", "Draft applications cannot have a decision note.");
+  }
+  if (this.status === "approved" && !this.sellerProfileId) {
+    this.invalidate("sellerProfileId", "Approved applications must reference a SellerProfile.");
+  }
+  if (this.status !== "approved" && this.sellerProfileId) {
+    this.invalidate("sellerProfileId", "Only approved applications may reference a SellerProfile.");
+  }
+});
+sellerApplicationSchema.index({ userId: 1, applicationVersion: 1 }, { unique: true });
+sellerApplicationSchema.index({ userId: 1 }, {
+  unique: true,
+  partialFilterExpression: { status: { $in: ["draft", "submitted", "underReview", "needsInformation"] } },
+});
+sellerApplicationSchema.index({ status: 1, submittedAt: -1 });
+sellerApplicationSchema.index({ userId: 1, status: 1 });
+
+export const SellerApplication =
+  models.SellerApplication ?? model("SellerApplication", sellerApplicationSchema);
