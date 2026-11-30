@@ -1743,3 +1743,22 @@ Purpose: provide a bounded, cursor-paginated read-only directory of active persi
 ### Boundaries
 - No directory route/UI, search, facets, listing counts, seller write/auth, private seller data, address/phone/hours, production seed/import, migration/index deployment or market activation in this service batch.
 - Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and build; no local browser acceptance claimed.
+
+
+## PUBLIC-SHOP-DIRECTORY-READ-1 — implementation completion (2026-11-30)
+- Added `listPublicShops({ limit, after })` to the public catalogue service. It scans active Shops in deterministic ObjectId order, loads linked approved SellerProfiles, returns sanitized public identity DTOs, and uses a 100-candidate scan cap with cursor continuation.
+- Integration verifies paginated distinct shop IDs, approved seller identity, invalid cursor fail-closed behavior and exclusion of a shop while its linked seller is suspended.
+- Exact code head `85a3917707c226c9841c90885cf33051a483c6e0`; exact-head CI [46348727016](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348727016) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+
+## PUBLIC-SHOP-DIRECTORY-UI-1 — persisted shop directory (next exact code batch)
+Purpose: connect `/shops` to the verified public shop directory service with cursor pagination and disclosed synthetic fallback.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/shops/page.tsx` | Add DB-first directory route | Lazy service call only when `MONGODB_URI` exists; use cursor only; no demo address search/count/focus in DB mode; empty/error fallback clearly disclosed; no DB/demo mixing |
+| `src/components/public-shop-directory.tsx` | Render sanitized public shop cards and continuation | Public shop/seller name and description only; link to shop slug; accessible responsive grid; no address/phone/hours/listing counts/rating/verification claims |
+
+### Boundaries
+- No DB search/facets, listing counts, seller write/auth, private data, address/phone/hours, production seed/import, migration/index deployment or market activation.
+- Acceptance: exact-path diff review, lint, model tests, MongoDB integration, type-check and build; no local browser acceptance claimed.

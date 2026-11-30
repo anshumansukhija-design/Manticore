@@ -761,3 +761,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - DB shop pages never mix synthetic listings; if no persisted shop is found, the synthetic profile fallback is explicitly disclosed. Listing errors for a persisted shop show a separate error state.
 - Owner browser/responsive/keyboard/screen-reader acceptance remains pending. No seller write/auth, inventory, checkout, production seed/import, migration/index deployment or market activation.
 - Next: build the read-only persisted public shop directory service; directory UI follows after service verification.
+
+
+## PUBLIC-SHOP-DIRECTORY-READ-1 — paginated public shop query (2026-11-30)
+- Exact code head `85a3917707c226c9841c90885cf33051a483c6e0`; exact-head CI [46348727016](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348727016) passed full CI including MongoDB integration.
+- Added bounded ObjectId cursor query for active Shops whose linked SellerProfile is approved. Public DTO excludes seller IDs/private fields and no listing counts are calculated.
+- Integration covers cursor progression, distinct pages, invalid cursor and seller suspension filtering.
+- Next: connect the public `/shops` directory route to this service; search/address matching remains synthetic-only.

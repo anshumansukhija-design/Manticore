@@ -328,7 +328,7 @@ The existing product detail route now consumes the verified read-only public off
 
 Completed: `/products` now consumes `listPublicListings` with cursor pagination and a separately disclosed synthetic fallback (exact-head CI 46346971880 passed). Owner browser acceptance is still required.
 
-Completed: added `getPublicShopBySlug` for active Shop + approved SellerProfile; exact-head CI 46347605614 passed. Completed: `/shops/[slug]` now uses `getPublicShopBySlug` and shop-scoped `listPublicListings({ shopId })`; exact-head CI 46348253866 passed. Next approved step: add a bounded read-only `listPublicShops` service and integration coverage before building the public directory UI. Seller editing, auth/RBAC, inventory, cart and checkout remain blocked.
+Completed: added `getPublicShopBySlug` for active Shop + approved SellerProfile; exact-head CI 46347605614 passed. Completed: `/shops/[slug]` now uses `getPublicShopBySlug` and shop-scoped `listPublicListings({ shopId })`; exact-head CI 46348253866 passed. Completed: `listPublicShops` now returns active Shops linked to approved SellerProfiles with bounded ObjectId cursor pagination; exact-head CI 46348727016 passed. Next approved step: connect `/shops` to this service with explicit synthetic fallback and no demo address/search claims in DB mode. Seller editing, auth/RBAC, inventory, cart and checkout remain blocked.
 
 
 ## PUBLIC-CATALOGUE-UI-1 dependency closure (2026-11-30)
@@ -348,3 +348,7 @@ Public shop identity resolver is implemented and exact-head CI [46347605614](htt
 
 ## PUBLIC-SHOP-UI-1 dependency closure (2026-11-30)
 Persisted public shop profile route is implemented and exact-head CI [46348253866](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348253866) passed. Shop-scoped cursor navigation preserves the resolved shop ID. Next approved dependency is the public shop directory query service (`PUBLIC-SHOP-DIRECTORY-READ-1` in the manifest).
+
+
+## PUBLIC-SHOP-DIRECTORY-READ-1 dependency closure (2026-11-30)
+The bounded public shop directory service is implemented and exact-head CI [46348727016](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348727016) passed. Next route/UI batch `PUBLIC-SHOP-DIRECTORY-UI-1` is approved in the manifest.

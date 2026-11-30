@@ -1082,3 +1082,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** no arbitrary shop ID accepted, no demo/DB listing mix, public-only shop/seller details, route-aware empty/continuation links. Initial lint caught unescaped apostrophe; corrected.
 - **Verification:** final code head `2556f1ed8dc5643b3613d3edaf4d12e5421482ab`; exact-head CI [46348253866](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348253866) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Next approval:** `PUBLIC-SHOP-DIRECTORY-READ-1` exact two service/test paths approved in manifest.
+
+
+## PUBLIC-SHOP-DIRECTORY-READ-1 — public shop directory query (2026-11-30)
+- **Approval:** Exact two service/test paths recorded in manifest; approval CI [46348497713](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348497713) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** Active Shop scan, approved SellerProfile join, public DTO, bounded ObjectId cursor pagination.
+- **Self-review:** Suspended seller excluded; invalid cursor fails closed; no seller ID/private fields or listing count; integration fixture cleanup preserved.
+- **Verification:** Code head `85a3917707c226c9841c90885cf33051a483c6e0`; exact-head CI [46348727016](https://github.com/anshumansukhija-design/Manticore/actions/runs/46348727016) passed full CI.
+- **Next approval:** `PUBLIC-SHOP-DIRECTORY-UI-1` exact two route/component paths approved in manifest.
