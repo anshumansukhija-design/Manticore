@@ -1632,3 +1632,20 @@ Purpose: add a read-only paginated listing query for storefront browse/shop page
 - Integration covers shop-scoped two-page traversal of two eligible listings, skipping draft/variant mismatch, no duplicate IDs, terminal cursor and invalid inputs.
 - Exact code commit `375f81f8eeced4a6e175d02dc7a42a3e204f7962` passed GitHub Actions [46327862583](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327862583): Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
 - No route/UI, total count, search facets, seller write service, auth/RBAC, migration/index deployment, seed or local browser/DB acceptance was performed.
+
+
+## PUBLIC-PRODUCT-DETAIL-UI-1 — connect verified database offers to product detail (owner continuation 2026-11-30)
+
+Purpose: let an existing product-detail route display real persisted eligible offers when available, while preserving the clearly disclosed synthetic demo fallback. This does not activate checkout or real inventory.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/products/[slug]/page.tsx` | Add database-offer lookup with graceful, explicit fallback | Query only when `MONGODB_URI` exists; render DB branch only when eligible offers exist; on DB failure preserve demo page with clear unavailable/fallback notice; keep existing synthetic product behavior |
+| `src/components/public-product-offers.tsx` | Add accessible responsive public offer section | Show canonical product name/description, eligible offer price/currency, shop name, condition and variant; display bounded-scan notice; no dead shop links, seller SKU, stock, wishlist, cart or checkout claims |
+
+### Domain and safety boundaries
+- Database branch uses only `getPublicOffersByProductSlug` and its sanitized DTO. It must not expose private seller fields or invent stock/availability.
+- Synthetic fallback remains visibly labeled and is never mixed into real database offers. If DB lookup fails, show an honest fallback notice.
+- No new API route, seller/admin write route, checkout, inventory reservation, migration/index deployment, seed or market activation is approved. No local browser acceptance is claimed.
+- Acceptance requires exact-path diff review, lint, type-check and production build in GitHub Actions; owner browser/responsive/keyboard/screen-reader review remains pending.
