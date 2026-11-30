@@ -2417,3 +2417,20 @@ Purpose: show approved public brands associated with the selected active categor
 - Database category pages now request up to eight approved brands associated with the selected active category/subtree and link them to existing brand profiles. The brand query runs alongside public listings with independent failure handling; a brand lookup failure does not hide eligible category listings.
 - Empty/error states do not show synthetic brands; no product totals or authenticity claims are made. No DB mode retains the existing synthetic category page.
 - Final code head: `b60368aba146000e501f60215d130156041e2220`. Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/accessibility acceptance remains pending.
+
+
+## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — approved (2026-11-30)
+Purpose: make the persisted public shop directory search functional and preserve query state through pagination, without mixing the separate synthetic demo directory into database mode.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add bounded literal-safe query support to `listPublicShops` | Query length ≤80; matches active shop name/slug/description and approved seller display name/slug; approved seller/active shop eligibility is enforced in the query; stable ObjectId cursor with no duplicate results; no address fields exposed |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify shop-name and seller-name search, literal regex safety, cursor continuity and suspended-seller exclusion in MongoDB | Query results are public-only, bounded and deterministic; invalid/overlong query fails closed; existing test DB guard and cleanup preserved |
+| `src/app/shops/page.tsx` | Pass query to persisted directory, provide DB-mode search UI, and always return a DB-mode state when `MONGODB_URI` is configured | Query is applied and preserved; empty/error results show a distinct state; never fall through to synthetic demo shops in DB mode; demo mode remains unchanged |
+| `src/components/public-shop-directory.tsx` | Preserve query in load-more link and make empty-state text query-aware | Cursor links retain `q`; no total count/rating/address claims; clear-search returns to first page |
+
+### Boundaries
+- Shop/seller name and public shop description search only. Location/address search is not available because the persisted public shop DTO does not contain a delivery address; UI must not promise it.
+- No seller write/auth, moderation, shop counts, ratings, inventory, checkout, new model/schema/dependency or production activation.
+- Implement service/test in a small batch, then UI/component in a separate small batch. Acceptance on final code head: lint, model tests, MongoDB integration, type-check and production build. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
