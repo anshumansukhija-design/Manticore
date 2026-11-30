@@ -2097,3 +2097,11 @@ Purpose: make the read-only approved-brand directory support its existing catego
 ### Boundaries
 - Read-only brand discovery only; no brand creation/edit/approval, authenticity verification, product counts, seller writes/auth, schema/dependency, production index deployment, inventory, checkout or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Route/UI remains a separate batch; owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — implementation record (2026-11-30)
+- Implemented the approved two-file service/test batch on main; code commits: 94e630fcbc649b0aa8c8e9e833b6ba8381d6adb3, cd3e02007ff5bcf5773530eedf0bd2da5e15ee6d, 2c102c5a44ed360c9b949bb4208e04e4f5952b8c, and corrective service commit 20ab79f6b3d16c05a09d9227394a542c67ac1b0e.
+- Search is trimmed, case-insensitive and capped at 80 characters; regex metacharacters are escaped by explicit character handling. Category filtering uses the active public tree and includes active descendants; unknown/inactive categories fail closed. Filters remain combined with approved status and ObjectId pagination.
+- Integration coverage added for case-insensitive search, literal regex metacharacters, invalid/overlong inputs, active descendant associations, inactive category exclusion and filtered cursor continuity.
+- Verification status: exact-head CI result is not available through the current connected GitHub status/run view; do not mark this batch verified until the push CI run is observed or the owner runs the documented checks. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+- Route/UI remains a separate exact-path batch; no brand creation/moderation, product counts, authenticity claims, seller writes/auth, inventory, checkout or market activation.
