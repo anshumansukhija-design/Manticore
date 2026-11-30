@@ -1646,3 +1646,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review added transaction-abort handling for settings CAS conflict and explicit denial of dangling provider identities. Account/identity/grant/settings/audit writes share one MongoDB transaction; provider readiness and exact configured verified email are server-checked.
 - Exact code-head CI [46425237222](https://github.com/anshumansukhija-design/Manticore/actions/runs/46425237222) passed on `cb154001c3d11c8f6b60d229ca19bf7a401cc6ef`: lint, model/unit tests, loopback MongoDB integration, TypeScript type-check and production build.
 - No local command was executed by the assistant. No bootstrap CLI, provider credential setup, PR merge or live browser acceptance was performed.
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — final self-review and CI (2026-11-30)
+- Final reviewed code head: `64699d289ded5525283e04b6b3ba24f63a57eaa7`; exact-head CI [46426392267](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426392267) passed: lint, model/unit tests, loopback MongoDB integration, TypeScript type-check and production build.
+- Final review addressed: selected OAuth provider may already be enabled; settings revision is bounded below `Number.MAX_SAFE_INTEGER`; dangling provider identity cannot create a replacement account; settings CAS failure aborts account/identity writes; immutable bootstrap audit permanently blocks callback and guarded CLI replay after grant revocation.
+- Test-suite corrections were made after failed intermediate CI attempts: fake repositories now implement the audit-marker query; MongoDB CLI integration tests exercise audit failure before the first successful bootstrap and then test concurrent one-time attempts. The exact final code-head CI passed.
+- Final test cleanup removes the audit record using the actual canonical account ID returned by the database, not a separately generated test fixture ID.
+- No local Codespace commands were run by the assistant. No CLI bootstrap, credential changes, PR merge or owner browser acceptance occurred.
