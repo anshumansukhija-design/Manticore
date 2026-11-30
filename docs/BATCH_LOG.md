@@ -1427,3 +1427,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Exact-head CI [46370119546](https://github.com/anshumansukhija-design/Manticore/actions/runs/46370119546) passed on `720806568f3c3c1ebae74ffd51562521aab67670`: Compose validation, install, lint, server-side model/policy tests, isolated MongoDB integration, type-check and production build.
 - Status: policy foundation verified; live session-to-account resolution, route/API guards, resource-specific ownership checks, seller onboarding, login provider, and owner browser/accessibility acceptance remain incomplete.
 - Next dependency: choose/configure an actual sign-in method and verification/recovery controls, then integrate trusted Auth.js identity with persisted UserAccount/AccessGrant and server route guards. No private marketplace route is considered protected yet.
+
+
+## SELLER-ACCOUNT-LINK-1 — exact-head CI verified (2026-11-30)
+- Added optional trusted `SellerProfile.ownerUserId` reference to `UserAccount` and a unique partial index for bound accounts. Existing public seller profiles remain valid with null ownership; no legacy records were assigned automatically.
+- Exact-head CI [46370531857](https://github.com/anshumansukhija-design/Manticore/actions/runs/46370531857) passed on `1c61f0eb9e0661663684198a59ba8412bc7a6c1f`: Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- Status: account-to-seller identity model verified; no seller application, KYC/document upload, owner assignment workflow, grant creation, migration, seller write service or protected portal. Owner IDs must be set only by trusted server-side approval workflow.
+- Next dependency: design and test a seller application lifecycle bound to UserAccount, then implement authenticated application submission and controlled review/approval before seller portal operations.
