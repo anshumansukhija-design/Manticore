@@ -481,7 +481,7 @@ test("returns only eligible public listing details and fails closed for invalid 
 
     const descriptionSearch = await listPublicListings({ query: "public description" });
     assert.ok(descriptionSearch.items.some((item) => item.product.slug === product.slug));
-    const otherCategorySearch = await listPublicListings({ query: "OTHER CATEGORY" });
+    const otherCategorySearch = await listPublicListings({ query: "OTHER" });
     assert.deepEqual(
       otherCategorySearch.items.map((item) => item.listing.id),
       [otherCategoryListing._id.toString()],
