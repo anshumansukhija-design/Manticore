@@ -1200,3 +1200,33 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Added guarded owner CLI npm run bootstrap:first-admin -- google --confirm-first-admin-bootstrap (or apple), plus argument-guard tests. It is never invoked by app startup/build/CI and does not accept user IDs or credentials.
 - Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d: Compose/rs0, lint, model/unit tests, MongoDB integration, type-check and production build.
 - Owner still must configure private environment values, complete the first verified OAuth sign-in, and explicitly run the CLI once. The assistant has not run the command. No public login UI, protected account/admin routes, recovery, OTP, seller/customer workflows or production database topology are live.
+
+
+## Current verified state — supersedes earlier snapshot (2026-11-30)
+
+Canonical owner requirements are Sections 1–72 in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`. Earlier route/requirement status notes in this file are historical; use this block as the current snapshot and retain prior records for audit history.
+
+### Repository and CI
+- Main baseline from the latest repository audit: `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; latest main CI run [46400821233](https://github.com/anshumansukhija-design/Manticore/actions/runs/46400821233) passed.
+- Account A branch is being used for documentation reconciliation; do not commit directly to main. Account B branch was absent at the audit.
+- PR #8 remains open/draft; not merged without owner approval.
+- Local Codespace changes to `package.json` and `next-env.d.ts` are uncommitted and are not included in this remote branch.
+
+### Backend foundations
+Canonical account identity and OAuth provider identity, trusted AccessGrant role checks, server authorization, auth-method settings/readiness and audit, first-admin bootstrap service/CLI, audit-event protections, seller application/profile/shop, product/variant/listing/brand/category/attributes, public eligibility/catalogue/category/shop services, deterministic search suggestion route, and a protected admin landing shell are present in the audited codebase. Relevant exact-head CI records include [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050), [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389), [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970), [46399771365](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399771365) and [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213). These verify the recorded focused code heads, not production deployment.
+
+### Owner action still pending
+No provider secrets were inspected or configured by the assistant. Owner must prepare the selected provider, complete the first verified OAuth sign-in, review the command/environment, and explicitly run the guarded first-admin CLI. Until then, no active platform admin or enabled sign-in method is assumed. Do not run bootstrap automatically.
+
+### Current product status
+The public storefront still includes synthetic demo fixtures. Production database-backed catalogue, approved real seller/shop profiles, customer/seller/admin operational portals, OTP, inventory ledger/reservations, cart/checkout/orders, payment/webhook/refund/settlement, shipping/returns/support, production AI search, production migrations/deployment and complete privacy/tenant-isolation evidence remain incomplete. The `/admin` page is only a protected roadmap landing page. Browser/visual acceptance is owner-side and pending unless separately evidenced.
+
+### Next dependency sequence
+1. Reconcile supporting control docs to Sections 1–72 and exact current source.
+2. Complete owner launch market/entity/marketplace-role decisions and provider setup only when ready.
+3. Continue server foundation, identity/session/RBAC/ownership and seller/shop approval.
+4. Complete canonical catalogue/offers/media, moderation and deterministic search.
+5. Implement inventory/reservations, customer account/cart, checkout/order snapshots and one approved payment integration.
+6. Add webhook reconciliation, refunds/ledger/settlement, shipping/returns/support/notifications and operational admin controls.
+7. Demonstrate security, accessibility, performance, backup/restore, monitoring, rollback and limited-pilot evidence.
+8. Keep wallet/live funds, international market activation, ads billing, B2B credit, fleet and other phase-gated features disabled until required legal/provider/owner gates pass.
