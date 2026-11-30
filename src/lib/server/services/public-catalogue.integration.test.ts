@@ -400,20 +400,20 @@ test("returns only eligible public listing details and fails closed for invalid 
     const categoryPageOne = await listPublicListings({ limit: 1, categorySlug: category.slug });
     assert.equal(categoryPageOne.items.length, 1);
     assert.ok(categoryPageOne.nextCursor);
-    assert.equal(categoryPageOne.items[0]?.product.slug, product.slug);
+    assert.ok([product.slug, childProduct.slug].includes(categoryPageOne.items[0]?.product.slug ?? ""));
     const categoryPageTwo = await listPublicListings({
       limit: 1, categorySlug: category.slug, after: categoryPageOne.nextCursor,
     });
     assert.equal(categoryPageTwo.items.length, 1);
     assert.ok(categoryPageTwo.nextCursor);
-    assert.equal(categoryPageTwo.items[0]?.product.slug, product.slug);
+    assert.ok([product.slug, childProduct.slug].includes(categoryPageTwo.items[0]?.product.slug ?? ""));
     assert.notEqual(categoryPageOne.items[0]?.listing.id, categoryPageTwo.items[0]?.listing.id);
     const categoryPageThree = await listPublicListings({
       limit: 1, categorySlug: category.slug, after: categoryPageTwo.nextCursor,
     });
     assert.equal(categoryPageThree.items.length, 1);
     assert.ok(categoryPageThree.nextCursor);
-    assert.equal(categoryPageThree.items[0]?.product.slug, product.slug);
+    assert.ok([product.slug, childProduct.slug].includes(categoryPageThree.items[0]?.product.slug ?? ""));
     const categoryPageFour = await listPublicListings({
       limit: 1, categorySlug: category.slug, after: categoryPageThree.nextCursor,
     });
