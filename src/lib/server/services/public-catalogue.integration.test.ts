@@ -465,7 +465,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       maxPrice: "399.00",
     });
     assert.deepEqual(
-      exactPricePage.items.map((item) => item.listing.id),
+      new Set(exactPricePage.items.map((item) => item.listing.id)),
       new Set([secondOffer._id.toString(), samePriceOffer._id.toString()]),
     );
     const categoryPricePageOne = await listPublicListings({
