@@ -1003,3 +1003,14 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Owner ran `node --conditions=react-server --import=tsx --test src/lib/server/auth/auth-config.test.ts`; result: 1 test passed, 0 failed.
 - The provider-free Auth.js framework scaffold is verified. This does not enable sign-in: provider/login method, account model, registration, roles/RBAC, route protection and private customer/seller/admin workflows remain unimplemented.
 - Next work: reconcile stale status summaries, then proceed through the manifest-approved identity/authentication and seller workflow dependencies. Do not implement private account features before authentication method and authorization design are approved.
+## ACCOUNT-IDENTITY-MODEL-1 — exact-head CI verified (2026-11-30)
+- Added strict Mongoose `UserAccount` identity/lifecycle model and validation/index tests. Email is trimmed/lowercased; account status is active/suspended/closed; public account fields cannot set admin/seller roles, passwordHash or sellerId.
+- Added the model test to the explicit `test:models` script so it is included in CI.
+- Corrected the email pattern after reviewing the submitted diff.
+- Exact-head CI [46369174906](https://github.com/anshumansukhija-design/Manticore/actions/runs/46369174906) passed on `5f757cd9fdfd1ad3519864c16c70fb1652e99f2f`: install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- Status: account data foundation verified; no registration/sign-in, Auth.js adapter, role assignment, route protection, migration or production index deployment. Email uniqueness is declared in schema; database index deployment still requires an explicit migration/ops step.
+- Next dependency-safe batch: a separate controlled access-grant model and tests. Login method/provider and production session behavior remain owner/provider gates.
+
+## ACCESS-GRANT-MODEL-1 — approved next batch (2026-11-30)
+- Exact approved paths: `src/lib/server/models/access-grant.ts`, `src/lib/server/models/access-grant.test.ts`.
+- Role grants will be separate from UserAccount, server-controlled and ineffective until authorization guards are implemented.

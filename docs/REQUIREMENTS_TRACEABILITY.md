@@ -839,3 +839,14 @@ Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/
 ## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — verified (2026-11-30)
 
 Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976) passed on `91b14f61cc32bd7c80606d311681c294de46a00d`. Database shop directory search applies bounded literal-safe shop/seller query, preserves it through cursor pagination, and remains DB-only for empty/error results. Owner browser/accessibility acceptance remains pending.
+## ACCOUNT-IDENTITY-MODEL-1 — exact-head CI verified (2026-11-30)
+- Added strict Mongoose `UserAccount` identity/lifecycle model and validation/index tests. Email is trimmed/lowercased; account status is active/suspended/closed; public account fields cannot set admin/seller roles, passwordHash or sellerId.
+- Added the model test to the explicit `test:models` script so it is included in CI.
+- Corrected the email pattern after reviewing the submitted diff.
+- Exact-head CI [46369174906](https://github.com/anshumansukhija-design/Manticore/actions/runs/46369174906) passed on `5f757cd9fdfd1ad3519864c16c70fb1652e99f2f`: install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- Status: account data foundation verified; no registration/sign-in, Auth.js adapter, role assignment, route protection, migration or production index deployment. Email uniqueness is declared in schema; database index deployment still requires an explicit migration/ops step.
+- Next dependency-safe batch: a separate controlled access-grant model and tests. Login method/provider and production session behavior remain owner/provider gates.
+
+## ACCESS-GRANT-MODEL-1 — approved; implementation pending (2026-11-30)
+- Scope: controlled seller/support/admin grants in a separate strict model; no route or role assignment flow.
+- Status: approved by user's request to continue building missing important requirements; implementation and CI evidence pending.

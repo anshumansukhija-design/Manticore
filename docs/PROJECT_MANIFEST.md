@@ -2504,3 +2504,17 @@ Purpose: establish the minimum persisted account identity and lifecycle model ne
 ## ACCOUNT-IDENTITY-MODEL-1 — test-runner integration approved (2026-11-30)
 - Exact additional approved path: `package.json`.
 - Add `src/lib/server/models/user-account.test.ts` to the explicit `test:models` command so CI actually executes the new account-model tests. No dependency or lockfile change is required.
+## ACCESS-GRANT-MODEL-1 — approved by owner request (2026-11-30)
+Purpose: represent server-controlled capability grants separately from customer-editable account profile fields. This is a data foundation only; it does not grant access until a later authorization service enforces it.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/access-grant.ts` | Strict Mongoose model for explicit, revocable role grants | Role enum limited to seller, support, admin; account reference required; status active/revoked; grant/revoke audit actor and timestamps; optional scope ID; no public registration write path; unique active grant per user/role/scope policy expressed by indexes |
+| `src/lib/server/models/access-grant.test.ts` | Validate grant schema and privilege boundaries | Reject unknown role/status and malformed IDs; require grant actor; test index definitions; reject password, credential and arbitrary privilege fields |
+
+### Boundaries
+- Owner request to continue closing missing core requirements authorizes this exact schema/test batch.
+- Customer remains the baseline capability and is not represented as a grant.
+- This batch does not implement authorization decisions, API/route guards, session claims, grant mutation endpoints, staff UI, seller onboarding or any self-service role request.
+- No role grant is effective until a later server-only authorization layer validates active account, grant status, scope and resource ownership; every privilege mutation must be audited.
+- Acceptance: diff review, model test, lint, typecheck, build and exact-head CI.

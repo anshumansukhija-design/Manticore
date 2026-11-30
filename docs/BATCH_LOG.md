@@ -1407,3 +1407,15 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Exact-head CI run [46367807910](https://github.com/anshumansukhija-design/Manticore/actions/runs/46367807910) passed on `38eaae8a75ba7b04bc463019a4da6bb146230670`, including lint, model tests, loopback MongoDB integration tests, type-check and production build.
 - Owner independently ran `node --conditions=react-server --import=tsx --test src/lib/server/auth/auth-config.test.ts`; output confirmed 1 pass and 0 failures.
 - Status upgraded from verification pending to verified for the provider-free Auth.js scaffold only. No login provider, account/role flow, route protection or production authentication was added.
+## ACCOUNT-IDENTITY-MODEL-1 — exact-head CI verified (2026-11-30)
+- Added strict Mongoose `UserAccount` identity/lifecycle model and validation/index tests. Email is trimmed/lowercased; account status is active/suspended/closed; public account fields cannot set admin/seller roles, passwordHash or sellerId.
+- Added the model test to the explicit `test:models` script so it is included in CI.
+- Corrected the email pattern after reviewing the submitted diff.
+- Exact-head CI [46369174906](https://github.com/anshumansukhija-design/Manticore/actions/runs/46369174906) passed on `5f757cd9fdfd1ad3519864c16c70fb1652e99f2f`: install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- Status: account data foundation verified; no registration/sign-in, Auth.js adapter, role assignment, route protection, migration or production index deployment. Email uniqueness is declared in schema; database index deployment still requires an explicit migration/ops step.
+- Next dependency-safe batch: a separate controlled access-grant model and tests. Login method/provider and production session behavior remain owner/provider gates.
+
+## ACCESS-GRANT-MODEL-1 — approved implementation batch (2026-11-30)
+- Exact scope: strict access grant model and schema tests only.
+- Approved paths: `src/lib/server/models/access-grant.ts`, `src/lib/server/models/access-grant.test.ts`.
+- No self-service grants or effective authorization until server-side policy/guards are implemented.
