@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { searchSuggestionService } from "@/lib/server/services/search-suggestion-data";
+import { publicSearchSuggestionService } from "@/lib/server/services/public-search-suggestions";
 
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams.get("q");
 
   try {
-    const suggestions = await searchSuggestionService.suggest(query);
+    const service = process.env.MONGODB_URI ? publicSearchSuggestionService : searchSuggestionService;
+    const suggestions = await service.suggest(query);
     return NextResponse.json(
       { suggestions },
       { headers: { "Cache-Control": "no-store" } },

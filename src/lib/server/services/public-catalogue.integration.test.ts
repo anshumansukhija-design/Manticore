@@ -418,6 +418,23 @@ test("returns only eligible public listing details and fails closed for invalid 
     const overlongSearch = await listPublicListings({ query: "x".repeat(101) });
     assert.deepEqual(overlongSearch.items, []);
 
+    const { publicSearchSuggestionService } = await import("./public-search-suggestions");
+    const publicSuggestions = await publicSearchSuggestionService.suggest("public detail");
+    const publicProductSuggestions = publicSuggestions.filter((item) => item.type === "product");
+    assert.equal(
+      publicProductSuggestions.filter((item) => item.id === "product-" + product.slug).length,
+      1,
+    );
+    assert.ok(publicSuggestions.some(
+      (item) => item.type === "category" && item.href === "/products?category=" + encodeURIComponent(category.slug),
+    ));
+    assert.ok(publicSuggestions.some(
+      (item) => item.type === "shop" && item.href === "/shops/" + encodeURIComponent(shop.slug),
+    ));
+    assert.ok(publicSuggestions.every((item) => item.isSynthetic === false));
+    const hiddenSuggestions = await publicSearchSuggestionService.suggest("hidden");
+    assert.ok(!hiddenSuggestions.some((item) => item.type === "product" && item.label === "Hidden product"));
+
     const invalidCursorPage = await listPublicListings({ after: "not-an-object-id" });
     assert.deepEqual(invalidCursorPage.items, []);
     assert.equal(invalidCursorPage.nextCursor, null);
