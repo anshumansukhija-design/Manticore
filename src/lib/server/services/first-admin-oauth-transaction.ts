@@ -13,7 +13,7 @@ const inputSchema = z.object({
   provider: z.enum(["google", "apple"]),
   providerAccountId: z.string().min(1).max(255).refine((value) => value === value.trim()),
   providerEmail: z.string().min(3).max(254),
-  providerEmailVerified: z.literal(true),
+  providerEmailVerified: z.boolean(),
 }).strict();
 
 type Provider = "google" | "apple";
@@ -80,6 +80,7 @@ export async function bootstrapFirstAdminOAuth(
       normalizeEmail(configured).length > 254) return { ok: false, code: "not_ready" };
   const ownerEmail = normalizeEmail(configured);
   const providerEmail = normalizeEmail(parsed.data.providerEmail);
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(providerEmail)) return { ok: false, code: "not_ready" };
   if (providerEmail !== ownerEmail) return { ok: false, code: "email_mismatch" };
   if (parsed.data.providerEmailVerified !== true) return { ok: false, code: "unverified" };
 
