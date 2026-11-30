@@ -3188,9 +3188,9 @@ Exact-path authorization for one documentation-only batch on `feature/account-a-
 Boundaries: append-only historical log update; do not alter application code, canonical requirements, provider settings, bootstrap state, or merge PR #9. Preserve prior entries.
 
 
-## AUTH-METHOD-ADMIN-API-1 — Admin auth-method settings API (owner approval required)
+## AUTH-METHOD-ADMIN-API-1 — Admin auth-method settings API (approved implementation)
 
-Status: **approved by owner continuation on 2026-11-30**. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries below; no additional scope is approved.
+Status: **approved and implemented on 2026-11-30**. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries below; no additional scope is approved.
 
 ### Verified prerequisites
 - Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 72.2–72.4 (four owner-approved methods, readiness, identity/privilege and rollout gates).
@@ -3201,10 +3201,10 @@ Status: **approved by owner continuation on 2026-11-30**. Approval is limited to
 ### Exact proposed paths and batch limit
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | proposed |
-| `src/app/api/admin/auth-methods/route.ts` | Implement GET and PATCH handlers with strict input/output schemas and HTTP error mapping | Server-side canonical account/admin check; GET read-only; PATCH calls existing transaction-backed update service only | proposed |
-| `src/app/api/admin/auth-methods/route.test.ts` | Route-level tests using controlled dependencies/fakes; no production credentials or owner bootstrap | Cover auth, schema, four-method response, readiness redaction, revision conflict and service delegation | proposed |
-| `package.json` | Register route tests in existing test script only; no dependencies | Test command includes route test and existing suites; package lock unchanged unless a dependency change is separately approved (none expected) | proposed |
+| `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | complete |
+| `src/app/api/admin/auth-methods/route.ts` | Implement GET and PATCH handlers with strict input/output schemas and HTTP error mapping | Server-side canonical account/admin check; GET read-only; PATCH calls existing transaction-backed update service only | complete |
+| `src/app/api/admin/auth-methods/route.test.ts` | Route-level tests using controlled dependencies/fakes; no production credentials or owner bootstrap | Cover auth, schema, four-method response, readiness redaction, revision conflict and service delegation | complete |
+| `package.json` | Register route tests in existing test script only; no dependencies | Test command includes route test and existing suites; package lock unchanged unless a dependency change is separately approved (none expected) | complete |
 
 Keep the implementation within 1–3 files per code batch:
 - **Batch A (3 files):** settings service read-only snapshot, route handler and route tests. Run the route test directly during this batch if not yet registered.
@@ -3228,3 +3228,11 @@ No other path is authorized by this proposal.
 - Route tests: unauthenticated 401; non-admin 403; admin GET returns current revision and all four IDs; strict extra/missing/duplicate/invalid entries rejected; response contains no secret values; readiness is server-derived; PATCH delegates only validated settings to the existing service; stale revision returns 409; unavailable service maps safely.
 - Existing service unit and loopback-only MongoDB integration tests continue to verify transaction/audit atomicity, CAS conflict and rollback.
 - Exact-head CI must run model/unit tests, MongoDB integration, lint, typecheck and production build. Inspect full diff and changed-path list; record exact commit/CI and limitations. Owner browser acceptance requires separately completed owner OAuth/bootstrap and is not claimed here.
+
+
+### Implementation evidence (2026-11-30)
+- Batch A source: snapshot service commit `60f2bae9e0e0d226c93f41acfa616aa9b30ac912`; route implementation `11e2ba3fc1c11dec84008503b7a2d5c2fb16b598`; route tests `13ed68edcb949fe3d053608014b8cb4f9ab489a3`; strict output validation and safe failure handling `8513c6932dca0dcb1a55f0975f4754c49b0d3054`.
+- Batch B package test registration: `d09816220ff36dad2b2243801180ad5d0eddeb97`. No package lock or dependency change.
+- Additional test hardening and snapshot-service coverage: `7155c239e5abf69f5fc5e0e68b2ddb789c7034cf`.
+- Contract published in `docs/API_CONTRACTS.md` at `a92cf1c8818e78d256e4bf16fadea63976e2b6c9`.
+- Source review confirms only the four approved implementation files changed across code batches. Exact-head CI is pending on the latest documentation commit; do not mark the batch verified until that run succeeds.
