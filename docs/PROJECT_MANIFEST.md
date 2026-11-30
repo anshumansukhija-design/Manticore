@@ -2350,3 +2350,16 @@ Purpose: correct one JSX parser failure in the approved category catalogue page 
 - The synthetic category/product-type page remains only when category data is synthetic. No total product counts, stock, review, checkout or market-activation claims.
 - Exact final review CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on `9a76486c13e543e86f6117bced3217fc52b349b7` (env preparation, Compose, install, lint with no ESLint warnings, model tests, MongoDB integration, type-check and production build).
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## HOME-PUBLIC-SHOPS-1 — approved (2026-11-30)
+Purpose: show approved-seller active public shops in the homepage shop discovery section when database mode is configured, while preserving synthetic demo shop highlights when no database URI is configured.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/page.tsx` | Load up to four eligible public shops using `listPublicShops` and render their public shop/seller names in the existing homepage shop section | Only active Shops linked to approved SellerProfiles; links use public shop slug; database errors show a distinct unavailable state and no synthetic shop fallback; no ratings, addresses, shop counts or availability claims; no DB URI preserves existing demo shop cards |
+
+### Boundaries
+- Read-only homepage discovery; reuse existing public shop service and route. No new model/schema/dependency, seller write/auth, moderation, inventory, checkout, production seed/import or market activation.
+- Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
