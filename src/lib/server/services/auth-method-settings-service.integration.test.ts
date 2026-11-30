@@ -84,7 +84,19 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
       grantedBy: userId,
     });
 
-    const repository = createAuthMethodSettingsServiceRepository();
+    const baseRepository = createAuthMethodSettingsServiceRepository();
+    let transactionFailure: unknown = null;
+    const repository = {
+      ...baseRepository,
+      runTransaction: async (work: Parameters<typeof baseRepository.runTransaction>[0]) => {
+        try {
+          return await baseRepository.runTransaction(work);
+        } catch (error) {
+          transactionFailure = error;
+          throw error;
+        }
+      },
+    };
     const input = {
       expectedRevision: 1,
       methods: enabledGoogleMethods,
@@ -114,6 +126,13 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     const succeeded = await updateAuthMethodSettings(
       input,
       { ...dependencies, repository },
+    );
+    assert.equal(
+      succeeded.ok,
+      true,
+      transactionFailure instanceof Error
+        ? "Auth settings transaction failed: " + transactionFailure.message
+        : "Auth settings returned unavailable without a captured transaction error",
     );
     assert.deepEqual(succeeded, {
       ok: true,
