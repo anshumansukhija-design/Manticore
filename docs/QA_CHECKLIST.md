@@ -747,3 +747,14 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Exact-head CI [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970) passed on `3ea02f55ba14c0aaae3b92d82968f368f361194b`.
 - [ ] Transaction-safe initial admin grant + one readiness-approved OAuth method + immutable audit.
 - [ ] Owner-run one-time command, login UI, private route protection and owner-side provider credential/browser verification.
+
+## First-admin OAuth bootstrap service and owner command — 2026-11-30
+- [x] Only the configured owner email can resolve; account must be active, email verified and linked to the selected persisted Google/Apple identity.
+- [x] Existing active platform admin, unknown/missing owner, non-default/malformed settings and incomplete provider readiness fail closed.
+- [x] Initial admin grant, exactly one OAuth method activation and audit event commit in one MongoDB transaction.
+- [x] Audit insert failure rolls back the settings and grant; repeat invocation is denied.
+- [x] Concurrent MongoDB integration test proves two attempts yield exactly one admin grant and one audit event.
+- [x] CLI requires explicit provider and --confirm-first-admin-bootstrap; invalid/missing/extra arguments do not connect to DB.
+- [x] Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d.
+- [ ] Owner configures private environment and OAuth provider callback URI, completes first verified sign-in, and explicitly runs the command.
+- [ ] Public sign-in UI, protected routes, recovery, session revocation, OTP and production deployment acceptance remain pending.
