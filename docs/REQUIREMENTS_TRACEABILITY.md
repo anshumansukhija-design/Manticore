@@ -893,3 +893,8 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - **Verified foundation:** strict applicant input parser, pure transition policy, and pure submission-command builder. Exact-head CI [46374383376](https://github.com/anshumansukhija-design/Manticore/actions/runs/46374383376) passed on `183b70024145d757df3fd6fe49f418003337d594`.
 - The command builder creates only the safe update shape and expectedStatus compare-and-set value; it does not perform a mutation or authorize an actor.
 - **Not implemented:** Auth.js identity-to-UserAccount resolution for a selected verified login method, authenticated application API, ownership-aware atomic update service, admin review endpoint/UI, SellerProfile creation/binding, grant issuance, KYC document handling or seller portal. Keep SEL-01 and SEL-10 not implemented until those acceptance tests exist.
+
+## SELLER-APPLICATION-REVIEW-COMMAND-1 — verified command foundation (2026-11-30)
+- Pure review-command builder and unit tests are implemented at manifest-approved paths; exact-head CI [46376421667](https://github.com/anshumansukhija-design/Manticore/actions/runs/46376421667) passed on `9a14a670445de0fb7e069f3ad1f62d601be4232e`.
+- Verified scope: admin-only policy decision from trusted inputs, owner-matched SellerProfile for approval, server-provided reviewer/time, decision-reason rules, narrow update and expected-status compare-and-set contract.
+- Not implemented: authenticated route, session-to-UserAccount mapping, DB reads/writes, atomic mutation/matchedCount handling, admin review UI, seller profile creation/grant issuance, KYC or seller portal. Treat seller onboarding/admin review as not live.
