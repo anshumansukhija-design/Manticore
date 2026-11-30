@@ -3190,7 +3190,7 @@ Boundaries: append-only historical log update; do not alter application code, ca
 
 ## AUTH-METHOD-ADMIN-API-1 — Admin auth-method settings API (approved implementation)
 
-Status: **approved and implemented on 2026-11-30**. This current implementation record supersedes the initial proposed-status table below. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries; no additional scope is approved.
+Status: **approved, implemented and verified on 2026-11-30**. Exact-head CI run [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) succeeded on code/documentation head `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`. This current implementation record supersedes the initial proposed-status table below. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries; no additional scope is approved.
 
 ### Verified prerequisites
 - Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 72.2–72.4 (four owner-approved methods, readiness, identity/privilege and rollout gates).
@@ -3201,7 +3201,7 @@ Status: **approved and implemented on 2026-11-30**. This current implementation 
 ### Exact approved paths and batch limit
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
-| `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | complete |
+| `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | verified |
 | `src/app/api/admin/auth-methods/route.ts` | Implement GET and PATCH handlers with strict input/output schemas and HTTP error mapping | Server-side canonical account/admin check; GET read-only; PATCH calls existing transaction-backed update service only | complete |
 | `src/app/api/admin/auth-methods/route.test.ts` | Route-level tests using controlled dependencies/fakes; no production credentials or owner bootstrap | Cover auth, schema, four-method response, readiness redaction, revision conflict and service delegation | complete |
 | `package.json` | Register route tests in existing test script only; no dependencies | Test command includes route test and existing suites; package lock unchanged unless a dependency change is separately approved (none expected) | complete |
@@ -3235,4 +3235,4 @@ No other path is authorized by this proposal.
 - Batch B package test registration: `d09816220ff36dad2b2243801180ad5d0eddeb97`. No package lock or dependency change.
 - Additional test hardening and snapshot-service coverage: `7155c239e5abf69f5fc5e0e68b2ddb789c7034cf`.
 - Contract published in `docs/API_CONTRACTS.md` at `a92cf1c8818e78d256e4bf16fadea63976e2b6c9`.
-- Source review confirms only the four approved implementation files changed across code batches. Exact-head CI is pending on the latest documentation commit; do not mark the batch verified until that run succeeds.
+- Source review confirms only the four approved implementation files changed across code batches. Exact-head GitHub Actions run [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) succeeded on `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`: install, lint, model/unit tests (including `route.test.ts`), serialized MongoDB integration tests, TypeScript type-check and production build. The final documentation update is still subject to its own exact-head CI.
