@@ -1,6 +1,6 @@
 # Manticore — Requirements Traceability & Readiness Ledger
 
-Last reassessed: 2026-11-29 (second-pass current-domain audit)  
+Last reassessed: 2026-11-30 (brand directory and wishlist follow-up)  
 Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–68 (canonical owner requirements), `docs/MARKETPLACE_PRODUCT_OPERATING_BLUEPRINT.md`, exact-path `docs/PROJECT_MANIFEST.md`, and verified live `main` repository/test evidence.  
 Purpose: connect owner requirements to implementation dependencies and verifiable acceptance evidence.
 
@@ -772,3 +772,12 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - **Evidence:** `src/app/brands/page.tsx` with `listPublicBrands` and active public category tree; exact-head CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) on `3e9945caff24a53745516f0de3c95e3f80b3bca8`.
 - DB mode displays approved brand identities with bounded search/category/cursor; brand cards link to DB-backed profiles. No synthetic brand mixing or counts in DB mode.
 - **Status:** implemented at public read-only discovery scope. Owner browser/accessibility acceptance, authenticity verification, product counts, seller write/auth, inventory, checkout and market activation remain incomplete.
+
+
+## Public brand discovery / wishlist trace — 2026-11-30
+
+- Approved brand directory and profile read paths: implemented and exact-head CI verified at `3e9945caff24a53745516f0de3c95e3f80b3bca8` (run [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612)). Public identities are approved-only; profile listings pass existing public eligibility; DB errors do not mix synthetic products.
+- Homepage brand discovery: implemented using active public category tree in DB mode; synthetic featured products/shops/prices remain explicitly disclosed.
+- Public listing/product wishlist controls and source-neutral disclosure: implemented as browser-local snapshots, not account persistence or reservation.
+- DB predictive brand suggestions: implementation committed at `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; exact-head CI run [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) was pending at this ledger update. Keep status pending until CI passes.
+- UI acceptance remains owner-pending for responsive/mobile, keyboard and screen-reader review. This trace does not mark seller/admin/auth, inventory, cart, checkout, payment or market activation as implemented.
