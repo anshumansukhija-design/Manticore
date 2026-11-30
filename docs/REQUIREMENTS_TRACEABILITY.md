@@ -829,3 +829,8 @@ Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/
 ## HOME-PUBLIC-BRANDS-1 — verified (2026-11-30)
 
 Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972) passed on `6344b8335a66b671726681adc7d03e8746cd5641`. Homepage database mode shows approved public brand identities and links to existing profiles; no authenticity or product-total claim. Owner browser/accessibility acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — verified (2026-11-30)
+
+Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365381804) passed on `b60368aba146000e501f60215d130156041e2220`. Category pages in DB mode show approved brands associated with the active category subtree and link to existing brand profiles; brand lookup failure does not hide listings or mix demo brands. Owner browser/accessibility acceptance remains pending.
