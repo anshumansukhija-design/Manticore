@@ -461,7 +461,27 @@ export async function listPublicBrands(options: {
   const filter: Record<string, unknown> = { status: "approved" };
   if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
   if (query !== null) {
-    const escapedQuery = query.replace(/[.*+?^$(){}|[\]\\]/g, "\\    const escapedQuery = query.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");");
+    const escapedQuery = Array.from(query, (character) => {
+      switch (character) {
+        case ".":
+        case "*":
+        case "+":
+        case "?":
+        case "^":
+        case "$":
+        case "{":
+        case "}":
+        case "(":
+        case ")":
+        case "|":
+        case "[":
+        case "]":
+        case "\\":
+          return "\\" + character;
+        default:
+          return character;
+      }
+    }).join("");
     filter.name = { $regex: escapedQuery, $options: "i" };
   }
 
@@ -496,6 +516,7 @@ export async function listPublicBrands(options: {
     hasMoreCandidates,
   };
 }
+
 export async function listPublicListings(options: {
   limit?: number;
   after?: string | null;
