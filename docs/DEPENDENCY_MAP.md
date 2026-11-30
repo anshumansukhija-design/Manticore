@@ -409,3 +409,8 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 ## OAuth identity decision policy — verified (2026-11-30)
 - Pure policy is CI-verified [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892): active identity resolution; verified-email new account gate; explicit email conflict denial; method-enabled and lookup fail-closed behavior.
 - Next: implement provider callback boundary and race-safe canonical UserAccount/AuthIdentity persistence with duplicate-key recovery and scoped cleanup; never auto-link by email. Then integrate Auth.js JWT/session canonical account ID and server RBAC. Provider secrets and OTP delivery provider remain environment/provider setup gates; no auth is active.
+
+
+## OAuth account resolution service — verified foundation (2026-11-30)
+- `resolveOAuthAccount` is exact-head CI verified [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452). It uses trusted enabled-method/readiness, resolves stable provider subjects, refuses email auto-linking, and handles identity insert races with scoped cleanup.
+- Next dependency: wire a provider callback only after provider config and method readiness are complete; map callback to canonical UserAccount ID in JWT/session and enforce server RBAC. Provider credentials/delivery, DB unique-index rollout, audit/recovery/rate limits and private-route acceptance remain gates.

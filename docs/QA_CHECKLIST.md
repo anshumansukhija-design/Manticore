@@ -687,3 +687,11 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Existing email account is not auto-linked; tests cover conflict and unverified email.
 - [x] Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`.
 - [ ] Provider callback, atomic/race-safe account + identity persistence, audit, session and browser sign-in remain pending.
+
+
+## OAuth account resolution service — 2026-11-30
+- [x] Method disabled/not ready fails closed; existing identity requires active canonical account.
+- [x] New account requires verified valid email and no existing email; no automatic email linking.
+- [x] Duplicate provider-subject race and unlinked-user cleanup behavior tested.
+- [x] Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`.
+- [ ] Auth.js callback/session, provider setup, deployed indexes, audit/abuse/recovery and browser sign-in remain pending.

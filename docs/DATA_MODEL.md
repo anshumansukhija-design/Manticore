@@ -295,3 +295,7 @@ The initial identity concepts above now have these strict Mongoose foundations:
 - `AccessGrant` is separate from UserAccount and holds server-assigned seller/support/admin grants; the pure authorization policy consumes only trusted loaded grants.
 
 These models do not implement OAuth callbacks, verified email/account linking, session resolution, index deployment or route protection. Do not link accounts based on email alone.
+
+
+## OAuth account resolution service note — 2026-11-30
+`src/lib/server/services/oauth-account.ts` resolves provider subjects through `AuthIdentity` to an active `UserAccount`; new accounts require provider-verified email and no existing canonical email account. It uses unique indexes for race protection and performs scoped cleanup if identity creation fails. The service returns canonical account ID only and does not create Auth.js sessions or expose a route. Provider callback verification and production index deployment remain prerequisites.

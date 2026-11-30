@@ -1129,3 +1129,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Tests cover disabled methods, malformed subjects, missing/inactive identity account, unverified/invalid email, email conflict and missing conflict lookup.
 - Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`.
 - No DB writes/callbacks/session/provider/login. Next is a race-safe persistence service plus trusted callback/account lifecycle, with explicit audit and index-deployment design.
+
+
+## AUTH-OAUTH-ACCOUNT-SERVICE-1 — exact-head CI verified (2026-11-30)
+- Added a server-only OAuth account resolution service using trusted method settings/readiness, AuthIdentity and UserAccount. Existing identities require active accounts; new accounts require provider-verified email and no email conflict; existing email accounts are never silently linked.
+- Handles duplicate provider identity race by resolving the winning mapping and cleaning only a newly created unlinked account. Tests cover existing/disabled/suspended, new account, conflict, unverified email, cleanup and post-write error race.
+- Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`.
+- Service is not connected to Auth.js callback/session. All methods remain not enableable; no actual login or private route is live. Database unique indexes must be deployed before production use.

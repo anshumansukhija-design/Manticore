@@ -960,3 +960,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: admin-enabled method input gate; active canonical account for known identity; new account only with provider-verified email and confirmed email non-conflict; no email-based auto-link; fail-closed missing lookups and invalid subject.
 - Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`.
 - Not implemented: trusted provider callback, DB identity/account writes, race handling, session resolution, linking/unlinking UI or provider activation.
+
+
+## OAuth canonical account resolution service — verification record (2026-11-30)
+- Evidence: `src/lib/server/services/oauth-account.ts`, `.test.ts`, and `package.json` model-test registration.
+- Verified: trusted method setting/readiness gate; active identity account resolution; new verified-email account creation only when email is unused; no email auto-link; duplicate provider-subject race handling; scoped cleanup of newly created unlinked account; fail-closed errors.
+- Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`.
+- Not implemented: provider callback validation/wiring, Auth.js session, DB index rollout, account linking/unlinking, audit strategy, admin UI or operational login.

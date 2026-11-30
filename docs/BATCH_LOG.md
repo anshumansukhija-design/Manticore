@@ -1525,3 +1525,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Policy self-review confirmed existing identity may not require repeated email claim (e.g. provider only returns email at first consent), while new account creation must require verified email. Existing email account is explicitly denied rather than silently linked.
 - Exact-head CI [46384315892](https://github.com/anshumansukhija-design/Manticore/actions/runs/46384315892) passed on `1597ba9bcb8c35c6df759231742ad7769dbed34b`: Compose, install, lint, model/policy tests, isolated MongoDB integration, type-check and build.
 - No persistence or Auth.js runtime code added.
+
+
+## AUTH-OAUTH-ACCOUNT-SERVICE-1 — implementation and exact-head verification (2026-11-30)
+- Added `src/lib/server/services/oauth-account.ts` and `.test.ts`; registered service tests in `test:models`.
+- Self-review/CI corrections: lazy-load DB connection module so pure service tests do not require `MONGODB_URI`; annotate Mongoose `lean()` method list for strict TypeScript; validate bounded email candidate before conflict query; stop before identity lookup when method is disabled; protect cleanup if identity was persisted before an error.
+- Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`: Compose, install, lint, model/service tests, isolated MongoDB integration, type-check and build.
+- No provider callback, session, endpoint or production sign-in added.

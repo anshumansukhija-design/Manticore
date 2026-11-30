@@ -2864,3 +2864,10 @@ Purpose: safely resolve an Auth.js-validated Google/Apple callback to a canonica
 - Service returns only canonical user ID or null. It does not create a session, wire providers/callbacks, expose a route/UI, create admin/seller grants, deploy indexes or activate sign-in.
 - DB unique indexes must be deployed before production OAuth use. Provider account creation/linking and session/RBAC still require full callback, audit, abuse, recovery and browser acceptance.
 - Acceptance: inspect exact diff; unit/model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUTH-OAUTH-ACCOUNT-SERVICE-1 — exact-head verification (2026-11-30)
+- Added server-only `resolveOAuthAccount` with an injectable repository and default MongoDB implementation. It checks admin-enabled method settings and readiness from trusted server state, resolves existing provider subject to an active UserAccount, and creates a new account only for verified email with no existing account.
+- Existing email is never auto-linked. Duplicate provider-subject races re-resolve the winning identity; newly created accounts are cleaned only when no identity is linked. Self-review fixed a test import that eagerly loaded server env, a strict TypeScript `lean()` inference issue, and the email-candidate regex; tests now cover post-write error handling and no cleanup of a linked account.
+- Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`: Compose, install, lint, model/service tests, MongoDB integration, type-check and production build.
+- No Auth.js callback/session, provider wiring, account-linking UI, admin route, index deployment or production sign-in. Readiness remains false for all methods.
