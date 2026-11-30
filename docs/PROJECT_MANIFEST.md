@@ -2736,3 +2736,19 @@ Purpose: prevent accidental audit-event modification/deletion through ordinary M
 - The first integration attempt changed an immutable field, causing Mongoose validation to reject before the append-only save hook. The test was corrected to save an existing unchanged event, then assert the hook rejects it.
 - Exact-head CI [46381339594](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381339594) passed on `f1b4287854f39c81d0fa29039abcac5b78c3ce02`: Compose, install, lint, model tests, MongoDB integration (including audit guard), type-check and production build.
 - Mongoose-level guards verified. Direct native collection/database-owner writes can bypass them; production append-only guarantees still require a least-privilege write-only database role and a trusted append service before privileged actions are enabled.
+
+
+## AUDIT-EVENT-WRITER-1 — approved implementation batch (2026-11-30)
+Purpose: provide a server-only, strict append operation so future trusted admin/security services can record audit events without using the model directly.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/audit-event.ts` | Server-only audit append service with strict Zod input validation, trusted actor/action/target/scope/outcome/reason/correlation/changed-field shape, database connection and AuditEvent create | Reject unknown/sensitive fields and inconsistent actor/scope before DB access; do not accept client roles, arbitrary metadata, before/after payloads, secrets, OTPs, documents, raw IP/user-agent or caller-supplied timestamps; return only the created event ID |
+| `src/lib/server/models/audit-event.integration.test.ts` | Extend the existing isolated integration test to verify the append service writes a valid event and rejects malformed/extra-field input | Use only loopback `manticore_test`; read back the created event and verify minimal stored fields; clean only test-owned event IDs |
+| `package.json` | Keep the audit append integration in `test:integration` | No dependency or lockfile change |
+
+### Boundaries
+- The service is a server-side append helper, not authentication or authorization. Callers must supply actor identity and other trusted values from server-loaded context; never pass request bodies directly.
+- No admin route/UI, seller/customer workflow, grant mutation, database role provisioning or production activation is included.
+- A single audit append is not automatically atomic with another privileged state change. Future privileged services must use a transaction or explicit fail-closed ordering/compensation and must not expose a mutation without its audit evidence.
+- Acceptance: exact diff review; unit/model/integration tests, lint, type-check and production build on exact head.
