@@ -285,3 +285,13 @@ Product may store an attribute snapshot in `src/lib/server/models/catalogue.ts`:
 - Scans at most 100 candidates and loads details in batches of 12, reusing `getPublicListingById` and cross-model eligibility.
 - Returns eligible items, nextCursor and hasMoreCandidates; cursor advances over filtered candidates when needed.
 - No route, browse UI, total count, marketplace search, filters, auth/RBAC, seller write service or production activation is implemented.
+
+
+## Implemented identity model note — 2026-11-30
+
+The initial identity concepts above now have these strict Mongoose foundations:
+- `UserAccount` uses the conventional `users` collection with normalized unique email and lifecycle status; client registration cannot set role/password/seller privilege fields.
+- `AuthIdentity` uses `auth_identities` and stores only `provider` (`google` or `apple`), case-sensitive opaque `providerAccountId`, and canonical `userId` reference. Unique indexes enforce one provider subject → one account and at most one identity per provider per account.
+- `AccessGrant` is separate from UserAccount and holds server-assigned seller/support/admin grants; the pure authorization policy consumes only trusted loaded grants.
+
+These models do not implement OAuth callbacks, verified email/account linking, session resolution, index deployment or route protection. Do not link accounts based on email alone.

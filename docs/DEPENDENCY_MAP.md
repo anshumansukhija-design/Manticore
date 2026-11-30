@@ -398,3 +398,9 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 - Owner-approved method catalogue remains Google OAuth, phone/SMS OTP, email OTP and Apple OAuth; owner-removed options remain excluded.
 - Readiness diagnostic and pure revision-checked admin command builder are exact-head CI verified ([46382522120](https://github.com/anshumansukhija-design/Manticore/actions/runs/46382522120), [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614)). The command rejects enablement unless trusted readiness says credentials/configuration and integration are complete.
 - Next dependency: implement a trusted Auth.js session-to-canonical-UserAccount resolver and secure sign-in provider flow. For OAuth, use verified stable provider subject and safe account linking; for OTP, choose and implement delivery/verification adapters plus rate/abuse controls. Then connect admin settings compare-and-set and audit under server RBAC. No private route is protected or auth method active.
+
+
+## OAuth identity model — verified foundation (2026-11-30)
+- `AuthIdentity` model maps provider + stable opaque subject to canonical UserAccount and declares unique provider-subject and account-provider indexes; exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed.
+- Identity mapping must be created only after a validated Google/Apple callback. Existing email matches are not auto-linked; explicit authenticated linking policy is required.
+- Next dependency: pure trusted provider identity resolution/linking policy and tests, then an isolated DB service with unique-index race handling and audit. Provider callbacks and private routes remain disabled until full session/RBAC/security acceptance.

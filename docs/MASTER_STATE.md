@@ -1115,3 +1115,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Tests cover active/suspended account, admin/support/revoked/wrong-user grants, stale/invalid revision, duplicate/missing/unsupported/extra method data, invalid reason and readiness contradictions.
 - Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`: lint, model/command tests, MongoDB integration, type-check and production build.
 - This is a pure command, not an endpoint or persistence layer. Auth.js session-to-UserAccount resolution, settings compare-and-set service, atomic audit coupling, admin UI and provider integration remain pending. All methods remain disabled/not enableable.
+
+
+## AUTH-IDENTITY-MODEL-1 — exact-head CI verified (2026-11-30)
+- Added strict server-only AuthIdentity provider-subject mapping for Google and Apple to canonical UserAccount. Provider subject is opaque/case-sensitive; no email, access/refresh/id token, scopes or roles are persisted.
+- Tests cover model validation, strict-field rejection and unique provider-subject/account-provider indexes.
+- Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`: lint, model tests, isolated MongoDB integration, type-check and build.
+- No callback, account creation/linking service, auth session resolver, index rollout, provider integration or login is live. Never auto-link an existing account solely by email.

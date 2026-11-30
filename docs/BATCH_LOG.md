@@ -1511,3 +1511,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Review found and fixed a readiness-validation gap: all four readiness records are now validated for exact shape, uniqueness and consistency, not only the method being enabled. Added regression coverage.
 - Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`: Compose, install, lint, model/command tests, isolated MongoDB integration, type-check and build.
 - No endpoint, persisted mutation, session resolver or audit coupling was added.
+
+
+## AUTH-IDENTITY-MODEL-1 — implementation and exact-head verification (2026-11-30)
+- Added `src/lib/server/models/auth-identity.ts` and model tests; registered tests in `test:models`.
+- The model stores only provider, opaque provider subject and canonical UserAccount ID. Unique indexes prevent subject takeover/duplicate mapping and more than one account identity per provider. Test confirms case-sensitive subject preservation and strict token/email/role rejection.
+- Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`: Compose, install, lint, model tests, isolated MongoDB integration, type-check and build.
+- No provider callback, account link/unlink, session or private route was added.

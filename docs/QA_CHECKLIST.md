@@ -672,3 +672,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Complete strict method catalogue, revision conflict, unique order, reason and readiness checks covered by tests.
 - [x] Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`.
 - [ ] Trusted session mapping, DB compare-and-set service, atomic audit, admin route/UI, provider integration and owner browser acceptance remain pending.
+
+
+## OAuth identity model — 2026-11-30
+- [x] Provider subject is opaque/case-sensitive and linked only to canonical UserAccount ID; no email/token/scope/role fields stored.
+- [x] Unique provider-subject and account-provider indexes declared and tested; strict model validation tests passed.
+- [x] Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`.
+- [ ] Verified provider callback, safe account-linking policy/service, session resolver, database index rollout, auth UI and owner browser acceptance remain pending.

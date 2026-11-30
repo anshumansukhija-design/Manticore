@@ -946,3 +946,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: trusted active admin grant policy; active account; exact revision match; strict complete owner-approved catalogue; unique bounded positions; reason validation; readiness catalogue consistency; enabling requires credentials, integration and no missing environment values.
 - Exact-head CI [46383373614](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383373614) passed on `df6a42b4238776099c41837f7fd4bbcbf7c6fd9d`.
 - Not implemented: trusted Auth.js identity loader, database compare-and-set mutation, audit/state transaction, route/UI, provider activation or browser acceptance.
+
+
+## Canonical OAuth identity mapping — verification record (2026-11-30)
+- Evidence: `src/lib/server/models/auth-identity.ts`, `src/lib/server/models/auth-identity.test.ts`, and `package.json` model-test registration.
+- Verified: Google/Apple provider allowlist; case-sensitive opaque provider subject; canonical UserAccount ObjectId; strict rejection of email, tokens, scopes and privilege fields; unique provider+subject and account+provider indexes.
+- Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`.
+- Not implemented: trusted callback validation, account creation/linking, identity resolution, session strategy, index deployment or operational login.

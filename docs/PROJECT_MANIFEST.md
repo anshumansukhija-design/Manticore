@@ -2819,3 +2819,10 @@ Purpose: store the minimum stable OAuth provider identity mapping to canonical U
 - Mapping must be created only after a provider callback has cryptographically validated the provider subject and the approved account-linking policy; never link or merge accounts solely by an email string, even if it appears in a callback.
 - This batch adds no provider, callback, session resolver, account creation, link/unlink endpoint, migration/index rollout, login UI, admin route or production activation.
 - Acceptance: inspect exact diff; model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUTH-IDENTITY-MODEL-1 — exact-head verification (2026-11-30)
+- Added strict `AuthIdentity` model mapping a Google/Apple provider subject to canonical `UserAccount` ObjectId. Provider subjects remain opaque/case-sensitive; schema stores no email or OAuth tokens.
+- Added unique provider+subject and unique account+provider indexes and tests for valid IDs, invalid/blank subject, unsupported provider, missing/invalid account ID, strict rejection of email/token/role extras and index declarations.
+- Exact-head CI [46383830621](https://github.com/anshumansukhija-design/Manticore/actions/runs/46383830621) passed on `2889616f1edefcab571f6514abb2ca829402fea9`: Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Model only. No provider callback, account creation/linking service, session resolver, migration/index deployment, login UI or sign-in activation. Identity records may only be created after verified provider callback and approved link policy.
