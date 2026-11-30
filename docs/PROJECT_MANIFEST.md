@@ -2398,3 +2398,16 @@ The public discovery/catalogue batches are complete at read-only scope. The next
 - Homepage database mode now loads up to eight approved public Brand identities and links them to existing `/brands/<slug>` profiles. The cards disclose identity only; no authenticity badge or product count is shown.
 - When local category database reads are disabled, synthetic category shortcuts/counts remain explicitly labeled separately from the approved public brand row. DB errors and empty brand results do not fall back to synthetic brands.
 - Final code head: `6344b8335a66b671726681adc7d03e8746cd5641`. Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/accessibility acceptance remains pending.
+
+
+## PUBLIC-CATEGORY-BRAND-DISCOVERY-1 — approved (2026-11-30)
+Purpose: show approved public brands associated with the selected active category on the database-backed category catalogue page.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/categories/page.tsx` | Load a bounded brand page using `listPublicBrands({ limit: 8, categorySlug: selectedCategory.slug })` in the existing DB category branch and render profile links | Only approved brands whose category associations are derived from eligible public listings; parent category includes active descendants; no brand counts/authenticity badges; brand-query failure does not hide valid listing results and does not show synthetic brands; no database mode leaves current synthetic category page unchanged |
+
+### Boundaries
+- Read-only category discovery only; reuse verified public brand directory query and brand profile route. No brand CRUD/moderation, product counts, seller write/auth, schema/dependency, inventory or checkout.
+- Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
