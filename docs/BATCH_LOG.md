@@ -1212,3 +1212,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46359329210](https://github.com/anshumansukhija-design/Manticore/actions/runs/46359329210) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `3888b7a79c365395b862b77d790832f9069def61`.
 - **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no seller editing/auth, inventory, cart, checkout, production index deployment or market activation.
 - **Next approved batch:** `PUBLIC-BRAND-DIRECTORY-READ-1` is approved for the existing public catalogue service and its MongoDB integration test only; route/UI is separate.
+
+
+## PUBLIC-BRAND-DIRECTORY-READ-1 — approved brand identity pagination (2026-11-30)
+- **Approval:** Exact service and MongoDB integration-test paths approved in `docs/PROJECT_MANIFEST.md`.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** Added `listPublicBrands` with approved-only status filtering, stable ObjectId cursor pagination, max 24 per page and a sanitized name/slug/description projection.
+- **Self-review:** Verified malformed cursor fail-closed, stable ordering, page continuation, no duplicate page entries, no ID/status leakage, and draft/suspended exclusion. Added 25 approved fixture records to force pagination and scoped cleanup to fixture IDs.
+- **Verification:** Exact-head CI [46360706765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46360706765) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `308299fcb54f6543c490fc8f0664ba5a12ae26c3`.
+- **Not done:** Brand authenticity verification, brand route/UI DB integration, product counts/availability, moderation writes, seller auth/write, inventory, checkout or market activation.
+- **Next approved batch:** `PUBLIC-BRAND-DIRECTORY-FILTERS-1` adds safe name search and active category subtree filtering to the existing service and integration test.
