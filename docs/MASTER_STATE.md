@@ -942,3 +942,14 @@ Full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/action
 ## HOME-PUBLIC-SHOPS-1 — verified status (2026-11-30)
 
 Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889) passed on `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19`. Homepage DB mode shows up to four eligible public shops and approved seller display names; no synthetic shop fallback is shown. Owner browser acceptance remains pending.
+
+
+## Current implementation snapshot — 2026-11-30
+- Public discovery/catalogue scope is complete at read-only CI-verified level: database-backed public product listings, category filters/pages, brand directory/profile, shop profile/directory, homepage public listings/shops, brand/search suggestions and wishlist snapshots are implemented in their approved scopes. Exact evidence is recorded in the manifest, batch log and traceability ledger.
+- Latest verified homepage public-shop code head `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19`; exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889) passed full CI. Subsequent docs-only trace commit `97d3bc1795eab8117906944f8424cf46d98c5f05` records the evidence.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending. Production database seeding/index deployment, seller/customer/admin auth/RBAC, seller onboarding, private dashboards, inventory mutations, cart/order/checkout/payment and market activation remain incomplete.
+
+## AUTH-PROVIDER-DECISION-1 — STOP / owner input required
+- ADR-006 and the project specification explicitly leave authentication provider selection to the owner. The next roadmap stage depends on a provider decision before account/session models, sign-in routes, RBAC and seller onboarding can be implemented safely.
+- Recommended default: Auth.js for this Next.js project. No auth provider has been installed or selected.
+- Await owner confirmation before continuing into authentication or private seller/customer workflows.
