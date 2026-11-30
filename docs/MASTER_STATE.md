@@ -975,3 +975,11 @@ Exact-head CI [46365381804](https://github.com/anshumansukhija-design/Manticore/
 ## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — verified status (2026-11-30)
 
 Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976) passed on `91b14f61cc32bd7c80606d311681c294de46a00d`. Persisted shop search now matches public shop/seller names and descriptions, preserves query cursors, and does not fall back to synthetic shops in database mode. Owner browser acceptance remains pending.
+
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — next action (2026-11-30)
+- Auth.js / NextAuth.js is the approved framework, as recorded in the owner approval section and ADR-014.
+- The former AUTH-PROVIDER-DECISION-1 stop requiring owner framework choice is superseded. The actual login method remains undecided; no credentials, email, OAuth or social provider is selected.
+- Manifest now approves only a provider-free Auth.js scaffold: src/auth.ts, src/app/api/auth/[...nextauth]/route.ts and src/lib/server/auth/auth-config.test.ts.
+- Blocked until the owner generates package.json and package-lock.json through npm install next-auth@beta in the Codespace and pushes the result. The assistant cannot execute npm inside that Codespace.
+- No authentication, registration, user model, role claims, private dashboard or production login is enabled by this framework scaffold. AUTH_SECRET stays in the user's environment and must not be shared in chat.

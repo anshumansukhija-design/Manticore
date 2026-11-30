@@ -356,3 +356,9 @@ The bounded public shop directory service is implemented and exact-head CI [4634
 
 ## PUBLIC-SHOP-DIRECTORY-UI-1 dependency closure (2026-11-30)
 Persisted public shop directory route is implemented and exact-head CI [46349184537](https://github.com/anshumansukhija-design/Manticore/actions/runs/46349184537) passed. The next approved dependency is wishlist source metadata (`WISHLIST-SOURCE-METADATA-1`) before attaching wishlist controls to DB listing cards.
+
+
+## Authentication framework scaffold dependency closure — 2026-11-30
+- Owner approval of Auth.js framework → npm-installed Auth.js dependency and generated lockfile → provider-free framework config + App Router handler + configuration tests.
+- Provider-free scaffold → explicitly selected sign-in method and verification/recovery/rate-limit/abuse controls → trusted account/session model and server-side RBAC/ownership → private customer/seller/admin workflows.
+- Do not advance from scaffold to account creation, credentials, OAuth/email providers, seller onboarding or private dashboards until their exact paths, trust boundaries, data model and acceptance tests are approved in the manifest.

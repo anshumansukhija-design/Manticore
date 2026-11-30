@@ -1381,3 +1381,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final UI code head `91b14f61cc32bd7c80606d311681c294de46a00d` passed exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Persisted `/shops` search now applies the bounded shop/seller query and preserves it through cursor pagination. DB mode always returns persisted results or an explicit empty/error state; it never falls through to demo shops. Synthetic directory remains only without `MONGODB_URI`.
 - Search UI does not promise address/location search. Owner browser/responsive/keyboard/screen-reader acceptance remains pending.
+
+
+## AUTH-FRAMEWORK-SCAFFOLD-1 — approved planning batch (2026-11-30)
+- Reconciled the stale framework-choice stop with the owner approval of Auth.js. ADR-014 records the framework decision and security constraints.
+- Added exact manifest paths for a provider-free Auth.js configuration, App Router handler and configuration test. No provider or account flow is selected or activated.
+- Dependency remains owner-side: install next-auth@beta with npm and commit the generated package-lock.json. No lockfile was manually edited and no code/test/build verification is claimed for this documentation batch.
+- Next implementation is blocked until the package and generated lockfile are pushed from the Codespace.
