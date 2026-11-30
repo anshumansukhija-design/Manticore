@@ -13,6 +13,7 @@ const otherUserId = "cccccccccccccccccccccccc";
 
 class FakeRepository implements OAuthAccountRepository {
   enabled = true;
+  activePlatformAdmin = false;
   identities = new Map<string, string>();
   accounts = new Map<string, string>();
   existingEmails = new Set<string>();
@@ -29,6 +30,10 @@ class FakeRepository implements OAuthAccountRepository {
 
   async isMethodEnabled() {
     return this.enabled;
+  }
+
+  async hasActivePlatformAdmin() {
+    return this.activePlatformAdmin;
   }
 
   async findIdentity(provider: OAuthProviderId, subject: string) {
@@ -98,6 +103,47 @@ test("disabled methods fail closed without creating an account", async () => {
 
   assert.equal(await resolveOAuthAccount(baseInput(), repository), null);
   assert.equal(repository.createdUsers.length, 0);
+});
+
+test("first-admin bootstrap resolves only the configured verified owner before any admin exists", async () => {
+  const repository = new FakeRepository();
+  repository.enabled = false;
+
+  assert.equal(
+    await resolveOAuthAccount(baseInput(), repository, "CUSTOMER@example.com"),
+    newUserId,
+  );
+  assert.equal(repository.createdUsers.length, 1);
+  assert.equal(repository.createdIdentities.length, 1);
+  // The resolver creates a normal account only; it does not grant admin.
+  assert.equal(repository.activePlatformAdmin, false);
+});
+
+test("first-admin bootstrap rejects mismatched/unverified email and an existing active admin", async () => {
+  const mismatched = new FakeRepository();
+  mismatched.enabled = false;
+  assert.equal(
+    await resolveOAuthAccount(baseInput(), mismatched, "other@example.com"),
+    null,
+  );
+  assert.equal(mismatched.createdUsers.length, 0);
+
+  const unverified = new FakeRepository();
+  unverified.enabled = false;
+  assert.equal(
+    await resolveOAuthAccount(baseInput({ providerEmailVerified: false }), unverified, "customer@example.com"),
+    null,
+  );
+  assert.equal(unverified.createdUsers.length, 0);
+
+  const adminExists = new FakeRepository();
+  adminExists.enabled = false;
+  adminExists.activePlatformAdmin = true;
+  assert.equal(
+    await resolveOAuthAccount(baseInput(), adminExists, "customer@example.com"),
+    null,
+  );
+  assert.equal(adminExists.createdUsers.length, 0);
 });
 
 test("existing active identity resolves to canonical account", async () => {

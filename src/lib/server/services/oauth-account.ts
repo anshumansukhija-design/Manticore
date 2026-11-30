@@ -3,15 +3,18 @@ import "server-only";
 import { AuthIdentity } from "../models/auth-identity";
 import { AuthMethodSettings } from "../models/auth-method-settings";
 import { UserAccount } from "../models/user-account";
+import { AccessGrant } from "../models/access-grant";
 import { getAuthMethodReadiness } from "../auth/auth-method-readiness";
 import {
   decideOAuthIdentity,
   type OAuthProviderId,
 } from "../auth/oauth-identity-policy";
+import { isFirstAdminOAuthBootstrapAllowed } from "../auth/first-admin-oauth-bootstrap-policy";
 
 export interface OAuthAccountRepository {
   connect(): Promise<void>;
   isMethodEnabled(provider: OAuthProviderId): Promise<boolean>;
+  hasActivePlatformAdmin(): Promise<boolean>;
   findIdentity(
     provider: OAuthProviderId,
     providerAccountId: string,
@@ -73,6 +76,7 @@ export async function resolveOAuthAccount(
     providerEmailVerified?: boolean;
   },
   repository: OAuthAccountRepository = createOAuthAccountRepository(),
+  configuredBootstrapEmail: string | null | undefined = process.env.MANTICORE_BOOTSTRAP_ADMIN_EMAIL,
 ): Promise<string | null> {
   if (!isProvider(input.provider)) return null;
   if (
@@ -86,7 +90,20 @@ export async function resolveOAuthAccount(
     await repository.connect();
 
     const methodEnabled = await repository.isMethodEnabled(input.provider);
-    if (!methodEnabled) return null;
+    let bootstrapAllowed = false;
+
+    if (!methodEnabled) {
+      const activeAdminExists = await repository.hasActivePlatformAdmin();
+      bootstrapAllowed = isFirstAdminOAuthBootstrapAllowed({
+        provider: input.provider,
+        providerEmail: input.providerEmail,
+        providerEmailVerified: input.providerEmailVerified === true,
+        configuredBootstrapEmail,
+        activePlatformAdminState: activeAdminExists ? "present" : "absent",
+      });
+    }
+
+    if (!methodEnabled && !bootstrapAllowed) return null;
 
     const identity = await repository.findIdentity(
       input.provider,
@@ -117,7 +134,7 @@ export async function resolveOAuthAccount(
     }
 
     const decision = decideOAuthIdentity({
-      methodEnabled,
+      methodEnabled: methodEnabled || bootstrapAllowed,
       provider: input.provider,
       providerAccountId: input.providerAccountId,
       existingIdentity,
@@ -173,6 +190,23 @@ export async function resolveOAuthAccount(
 
 function createOAuthAccountRepository(): OAuthAccountRepository {
   return {
+    async hasActivePlatformAdmin() {
+      const activeGrants = await AccessGrant.find({
+        role: "admin",
+        status: "active",
+        scopeId: null,
+      })
+        .select({ userId: 1 })
+        .lean();
+
+      if (activeGrants.length === 0) return false;
+
+      return (await UserAccount.exists({
+        _id: { $in: activeGrants.map((grant) => grant.userId) },
+        status: "active",
+      })) !== null;
+    },
+
     async connect() {
       const { connectToDatabase } = await import("../db");
       await connectToDatabase();
