@@ -124,3 +124,12 @@ The requirements audit does not select providers, legal roles, market contacts, 
 - Unknown payment outcomes require provider lookup/reconciliation before retry; no duplicate capture/refund or unsafe stock release.
 - Cross-border quote and order snapshots include exact Incoterm rule/edition/named place, importer responsibility, itemized landed cost and quote validity/acknowledgement.
 - Migration strategy is expand/contract with checkpointed idempotent backfill and forward-fix recovery where destructive rollback is unsafe.
+
+
+## ADR-014 — Auth.js authentication framework (2026-11-30)
+- Status: accepted by owner in response to the proposed Auth.js default.
+- Decision: use Auth.js / NextAuth.js for the Next.js App Router authentication integration. The official installation guidance currently uses `next-auth@beta`; pin the exact resolved version in the lockfile and verify compatibility in CI before adoption.
+- This selects the authentication framework only. It does not select Google/GitHub/social login, SMTP/email vendor, production secrets, or enable production authentication.
+- Customer accounts start with the least-privileged customer role. Seller and administrator privileges are granted only by controlled server-side workflows; never accept role values from client registration or session input.
+- Sessions, password/email verification, recovery, rate limiting, account lockout, CSRF, audit events and seller/admin access are separate acceptance requirements. Do not expose private dashboards until authorization is enforced server-side and tested.
+- Existing Mongoose models remain the source of business data. Avoid introducing a second database abstraction or duplicating MongoDB connection pools without an explicit architecture review.
