@@ -5,10 +5,12 @@ export function PublicShopDirectory({
   items,
   nextCursor,
   hasMoreCandidates,
+  query = "",
 }: {
   items: PublicShopProfile[];
   nextCursor: string | null;
   hasMoreCandidates: boolean;
+  query?: string;
 }) {
   if (items.length === 0) {
     return (
