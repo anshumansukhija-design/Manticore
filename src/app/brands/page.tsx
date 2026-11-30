@@ -275,7 +275,6 @@ export default async function BrandsPage({
     }
 
     const category = categories.find((item) => item.slug === requestedCategory);
-    const firstPageHref = publicBrandDirectoryHref(requestedCategory, query);
     const nextPageHref = brandPage.nextCursor
       ? publicBrandDirectoryHref(requestedCategory, query, brandPage.nextCursor)
       : null;
