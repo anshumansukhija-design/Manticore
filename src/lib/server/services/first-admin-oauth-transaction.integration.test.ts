@@ -88,10 +88,14 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     assert.deepEqual(replay, { ok: false, code: "admin_exists" });
   } finally {
     const createdAccount = await UserAccount.findOne({ email }).select({ _id: 1 }).lean();
+    const createdAccountId = createdAccount?._id.toString();
     if (createdAccount) await AccessGrant.collection.deleteMany({ userId: createdAccount._id });
     await AuthIdentity.collection.deleteMany({ providerAccountId: subject });
     await UserAccount.collection.deleteMany({ email });
-    await AuditEvent.collection.deleteMany({ action: "auth.first_admin.bootstrapped", targetId: ownerId.toHexString() });
+    await AuditEvent.collection.deleteMany({
+      action: "auth.first_admin.bootstrapped",
+      targetId: createdAccountId ?? ownerId.toHexString(),
+    });
     if (originalSettings) {
       await AuthMethodSettings.collection.replaceOne({ key: "primary" }, originalSettings, { upsert: true });
     } else {
