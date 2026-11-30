@@ -915,3 +915,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 ## PUBLIC-DB-BRAND-SUGGESTIONS-1 — final status correction
 
 The provisional pending status above is superseded: exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) completed successfully on `8c8fb15d798e3f1dd108218adec40625d42ff6d1`. Public brand predictive suggestions are implemented and CI-verified; owner browser/accessibility acceptance remains pending.
+
+
+## HOME-BRAND-DISCOVERY-DATABASE-1 — verified (2026-11-30)
+- Code head `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) passed full CI including MongoDB integration and production build.
+- Homepage brand-discovery links now use active public database categories without synthetic brand counts when category data is database-backed. Demo mode retains synthetic category counts. Featured product/shop/wishlist behavior is unchanged.
+- Next approved batch: `PUBLIC-CATEGORY-CATALOGUE-UI-1` connects `src/app/categories/page.tsx` to eligible public listing results in DB mode; exact path and fail-closed/no-demo-mixing requirements are in the manifest.
