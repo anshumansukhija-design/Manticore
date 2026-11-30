@@ -744,3 +744,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - Code: src/lib/server/services/public-catalogue.ts and src/lib/server/services/public-catalogue.integration.test.ts; final code head 20ab79f6b3d16c05a09d9227394a542c67ac1b0e.
 - Brand identity directory query supports safe case-insensitive name matching and active public category subtree filtering with approved-only records and stable cursor continuation. Integration coverage added for literal regex characters, inactive categories and filtered pagination.
 - Status: implementation committed; exact-head CI has not been observed and must be recorded before marking verified. This remains read-only directory filtering, not brand moderation/authenticity, product counts/availability, seller write/auth, inventory, checkout or market activation.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — final verified discovery evidence (2026-11-30)
+- **Evidence:** `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`; exact-head CI [46361644353](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361644353) on `bc508e37cbfb4da276a35e2f232114c7e17cfab5`.
+- Approved Brand directory query supports case-insensitive literal-safe name matching, active category subtree filtering and stable cursor continuation; inactive/unknown category and invalid/overlong input fail closed.
+- **Status:** implemented at read-only discovery scope. Brand UI, moderation/authenticity, product counts/availability, seller write/auth, inventory, checkout and market activation remain incomplete.
