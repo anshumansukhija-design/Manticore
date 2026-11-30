@@ -10,6 +10,7 @@ import {
   type OAuthProviderId,
 } from "../auth/oauth-identity-policy";
 import { isFirstAdminOAuthBootstrapAllowed } from "../auth/first-admin-oauth-bootstrap-policy";
+import { bootstrapFirstAdminOAuth } from "./first-admin-oauth-transaction";
 
 export interface OAuthAccountRepository {
   connect(): Promise<void>;
@@ -77,6 +78,7 @@ export async function resolveOAuthAccount(
   },
   repository: OAuthAccountRepository = createOAuthAccountRepository(),
   configuredBootstrapEmail: string | null | undefined = process.env.MANTICORE_BOOTSTRAP_ADMIN_EMAIL,
+  bootstrapper: typeof bootstrapFirstAdminOAuth = bootstrapFirstAdminOAuth,
 ): Promise<string | null> {
   if (!isProvider(input.provider)) return null;
   if (
@@ -104,6 +106,16 @@ export async function resolveOAuthAccount(
     }
 
     if (!methodEnabled && !bootstrapAllowed) return null;
+
+    if (!methodEnabled && bootstrapAllowed) {
+      const result = await bootstrapper({
+        provider: input.provider,
+        providerAccountId: input.providerAccountId,
+        providerEmail: input.providerEmail,
+        providerEmailVerified: input.providerEmailVerified === true,
+      }, { configuredOwnerEmail: configuredBootstrapEmail });
+      return result.ok ? result.userId : null;
+    }
 
     const identity = await repository.findIdentity(
       input.provider,
