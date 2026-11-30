@@ -151,6 +151,7 @@ const productSchema = new Schema(
 );
 
 productSchema.index({ slug: 1 }, { unique: true });
+productSchema.index({ name: "text", description: "text" }, { name: "product_name_description_text" });
 productSchema.index({ categoryId: 1, status: 1 });
 productSchema.index({ attributeSetId: 1, attributeSetVersion: 1, status: 1 });
 productSchema.index({ status: 1, createdAt: -1 });

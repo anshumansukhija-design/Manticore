@@ -338,6 +338,12 @@ test("schema declares unique product slug, variant key and shop-scoped seller SK
   assert.ok(productIndexes.some(([keys, options]) =>
     keys.slug === 1 && options.unique === true,
   ));
+  const productTextIndexes = productIndexes.filter(([keys]) =>
+    Object.values(keys).includes("text"),
+  );
+  assert.equal(productTextIndexes.length, 1);
+  assert.deepEqual(productTextIndexes[0]?.[0], { name: "text", description: "text" });
+  assert.equal(productTextIndexes[0]?.[1].name, "product_name_description_text");
   assert.ok(variantIndexes.some(([keys, options]) =>
     keys.productId === 1 && keys.variantKey === 1 && options.unique === true,
   ));
