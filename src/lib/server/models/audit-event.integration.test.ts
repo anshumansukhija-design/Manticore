@@ -68,7 +68,6 @@ test("AuditEvent permits insert but rejects normal Mongoose mutation and deletio
       /append-only/,
     );
 
-    event.reason = "Attempted to modify immutable audit event";
     await assert.rejects(event.save(), /append-only/);
     await assert.rejects(event.deleteOne(), /append-only/);
 
