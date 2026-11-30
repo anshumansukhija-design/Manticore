@@ -1,0 +1,170 @@
+import "server-only";
+
+import { Types } from "mongoose";
+import { connectToDatabase } from "../db";
+import { Brand } from "../models/brand";
+import { Category } from "../models/category";
+import { CategoryAttributeSet } from "../models/category-attributes";
+import { Listing, Product, ProductVariant } from "../models/catalogue";
+import { SellerProfile, Shop } from "../models/seller-shop";
+import { evaluateListingEligibility } from "./listing-eligibility";
+
+export interface PublicListingDetail {
+  listing: {
+    id: string;
+    priceMinor: number;
+    currency: string;
+    condition: string;
+    createdAt: Date;
+  };
+  product: {
+    id: string;
+    name: string;
+    slug: string;
+    description: string;
+    brandId: string | null;
+    attributeSetVersion: number | null;
+    attributes: Array<{
+      key: string;
+      type: string;
+      textValue?: string;
+      numberValue?: number;
+      booleanValue?: boolean;
+      enumValue?: string;
+    }>;
+  };
+  category: {
+    id: string;
+    name: string;
+    slug: string;
+  };
+  seller: {
+    id: string;
+    displayName: string;
+    slug: string;
+  };
+  shop: {
+    id: string;
+    name: string;
+    slug: string;
+    description: string;
+  };
+  brand: {
+    id: string;
+    name: string;
+    slug: string;
+    description: string;
+  } | null;
+  variant: {
+    id: string;
+    label: string;
+    variantKey: string;
+    attributes: Array<{ key: string; value: string }>;
+  } | null;
+}
+
+export async function getPublicListingById(
+  listingId: string,
+): Promise<PublicListingDetail | null> {
+  if (!Types.ObjectId.isValid(listingId)) return null;
+
+  await connectToDatabase();
+
+  const listing = await Listing.findOne({
+    _id: new Types.ObjectId(listingId),
+    status: "active",
+  }).lean();
+
+  if (!listing) return null;
+
+  const [product, seller, shop, variant] = await Promise.all([
+    Product.findById(listing.productId).lean(),
+    SellerProfile.findById(listing.sellerId).lean(),
+    Shop.findById(listing.shopId).lean(),
+    listing.variantId ? ProductVariant.findById(listing.variantId).lean() : Promise.resolve(null),
+  ]);
+
+  const [category, brand, attributeSet] = await Promise.all([
+    product ? Category.findById(product.categoryId).lean() : Promise.resolve(null),
+    product?.brandId ? Brand.findById(product.brandId).lean() : Promise.resolve(null),
+    product?.attributeSetId
+      ? CategoryAttributeSet.findById(product.attributeSetId).lean()
+      : Promise.resolve(null),
+  ]);
+
+  const eligibility = evaluateListingEligibility({
+    listing,
+    product,
+    category,
+    seller,
+    shop,
+    brand,
+    attributeSet,
+    variant,
+  });
+
+  if (!eligibility.eligible || !listing || !product || !category || !seller || !shop) {
+    return null;
+  }
+
+  return {
+    listing: {
+      id: listing._id.toString(),
+      priceMinor: listing.priceMinor,
+      currency: listing.currency,
+      condition: listing.condition,
+      createdAt: listing.createdAt,
+    },
+    product: {
+      id: product._id.toString(),
+      name: product.name,
+      slug: product.slug,
+      description: product.description,
+      brandId: product.brandId ? product.brandId.toString() : null,
+      attributeSetVersion: product.attributeSetVersion ?? null,
+      attributes: (product.attributes ?? []).map((attribute) => ({
+        key: attribute.key,
+        type: attribute.type,
+        ...(attribute.textValue !== undefined ? { textValue: attribute.textValue } : {}),
+        ...(attribute.numberValue !== undefined ? { numberValue: attribute.numberValue } : {}),
+        ...(attribute.booleanValue !== undefined ? { booleanValue: attribute.booleanValue } : {}),
+        ...(attribute.enumValue !== undefined ? { enumValue: attribute.enumValue } : {}),
+      })),
+    },
+    category: {
+      id: category._id.toString(),
+      name: category.name,
+      slug: category.slug,
+    },
+    seller: {
+      id: seller._id.toString(),
+      displayName: seller.displayName,
+      slug: seller.slug,
+    },
+    shop: {
+      id: shop._id.toString(),
+      name: shop.name,
+      slug: shop.slug,
+      description: shop.description,
+    },
+    brand: brand
+      ? {
+          id: brand._id.toString(),
+          name: brand.name,
+          slug: brand.slug,
+          description: brand.description,
+        }
+      : null,
+    variant: variant
+      ? {
+          id: variant._id.toString(),
+          label: variant.label,
+          variantKey: variant.variantKey,
+          attributes: variant.attributes.map((attribute) => ({
+            key: attribute.key,
+            value: attribute.value,
+          })),
+        }
+      : null,
+  };
+}

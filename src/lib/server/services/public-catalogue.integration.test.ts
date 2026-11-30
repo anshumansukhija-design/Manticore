@@ -1,0 +1,260 @@
+import assert from "node:assert/strict";
+import { after, test } from "node:test";
+import mongoose, { Types } from "mongoose";
+import { connectToDatabase } from "../db";
+import { Brand } from "../models/brand";
+import { Category } from "../models/category";
+import { CategoryAttributeSet } from "../models/category-attributes";
+import { Listing, Product, ProductVariant } from "../models/catalogue";
+import { SellerProfile, Shop } from "../models/seller-shop";
+import { getPublicListingById } from "./public-catalogue";
+
+function assertSafeTestDatabase(uri: string): void {
+  let parsed: URL;
+  try {
+    parsed = new URL(uri);
+  } catch {
+    throw new Error("Integration test requires a valid MongoDB URI");
+  }
+
+  const loopbackHosts = ["localhost", "127.0.0.1", "[::1]"];
+  if (
+    parsed.protocol !== "mongodb:" ||
+    !loopbackHosts.includes(parsed.hostname) ||
+    parsed.pathname !== "/manticore_test"
+  ) {
+    throw new Error(
+      "Integration test is restricted to a loopback MongoDB host and the manticore_test database",
+    );
+  }
+}
+
+test("returns only eligible public listing details and fails closed for invalid graphs", async () => {
+  const uri = process.env.MONGODB_URI;
+  assert.ok(uri, "MONGODB_URI must be set for the integration test");
+  assertSafeTestDatabase(uri);
+  await connectToDatabase();
+
+  const ids = {
+    categories: [] as Types.ObjectId[],
+    sellers: [] as Types.ObjectId[],
+    shops: [] as Types.ObjectId[],
+    brands: [] as Types.ObjectId[],
+    attributeSets: [] as Types.ObjectId[],
+    products: [] as Types.ObjectId[],
+    variants: [] as Types.ObjectId[],
+    listings: [] as Types.ObjectId[],
+  };
+
+  try {
+    await Promise.all([
+      Category.init(),
+      SellerProfile.init(),
+      Shop.init(),
+      Brand.init(),
+      CategoryAttributeSet.init(),
+      Product.init(),
+      ProductVariant.init(),
+      Listing.init(),
+    ]);
+
+    const category = await Category.create({
+      name: "Public detail test category",
+      slug: "public-detail-test-category",
+      isActive: true,
+    });
+    ids.categories.push(category._id);
+
+    const seller = await SellerProfile.create({
+      displayName: "Public detail test seller",
+      slug: "public-detail-test-seller",
+      status: "approved",
+    });
+    ids.sellers.push(seller._id);
+
+    const shop = await Shop.create({
+      sellerId: seller._id,
+      name: "Public detail test shop",
+      slug: "public-detail-test-shop",
+      description: "Public shop description",
+      status: "active",
+    });
+    ids.shops.push(shop._id);
+
+    const brand = await Brand.create({
+      name: "Public detail test brand",
+      slug: "public-detail-test-brand",
+      categoryIds: [category._id],
+      status: "approved",
+    });
+    ids.brands.push(brand._id);
+
+    const attributeSet = await CategoryAttributeSet.create({
+      categoryId: category._id,
+      version: 1,
+      attributes: [
+        {
+          key: "color",
+          label: "Color",
+          type: "enum",
+          allowedValues: ["Blue"],
+        },
+      ],
+      status: "approved",
+    });
+    ids.attributeSets.push(attributeSet._id);
+
+    const product = await Product.create({
+      name: "Public detail test product",
+      slug: "public-detail-test-product",
+      description: "Public product description",
+      categoryId: category._id,
+      brandId: brand._id,
+      attributeSetId: attributeSet._id,
+      attributeSetVersion: 1,
+      attributes: [{ key: "color", type: "enum", enumValue: "Blue" }],
+      status: "approved",
+    });
+    ids.products.push(product._id);
+
+    const variant = await ProductVariant.create({
+      productId: product._id,
+      label: "Blue",
+      variantKey: "color-blue",
+      attributes: [{ key: "color", value: "Blue" }],
+      status: "approved",
+    });
+    ids.variants.push(variant._id);
+
+    const listing = await Listing.create({
+      productId: product._id,
+      variantId: variant._id,
+      sellerId: seller._id,
+      shopId: shop._id,
+      sellerSku: "PRIVATE-SKU-DO-NOT-RETURN",
+      priceMinor: 49900,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(listing._id);
+
+    const publicDetail = await getPublicListingById(listing._id.toString());
+    assert.ok(publicDetail);
+    assert.equal(publicDetail.listing.priceMinor, 49900);
+    assert.equal(publicDetail.product.slug, "public-detail-test-product");
+    assert.equal(publicDetail.brand?.slug, "public-detail-test-brand");
+    assert.equal(publicDetail.variant?.variantKey, "color-blue");
+    assert.equal(publicDetail.product.attributes[0]?.enumValue, "Blue");
+    assert.equal("sellerSku" in publicDetail.listing, false);
+    assert.equal("sellerId" in publicDetail.listing, false);
+    assert.equal(await getPublicListingById("not-an-object-id"), null);
+
+    const draftProduct = await Product.create({
+      name: "Hidden product",
+      slug: "public-detail-hidden-product",
+      categoryId: category._id,
+      status: "draft",
+    });
+    ids.products.push(draftProduct._id);
+    const hiddenListing = await Listing.create({
+      productId: draftProduct._id,
+      sellerId: seller._id,
+      shopId: shop._id,
+      sellerSku: "HIDDEN-SKU",
+      priceMinor: 1000,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(hiddenListing._id);
+    assert.equal(await getPublicListingById(hiddenListing._id.toString()), null);
+
+    const otherSeller = await SellerProfile.create({
+      displayName: "Other seller",
+      slug: "public-detail-other-seller",
+      status: "approved",
+    });
+    ids.sellers.push(otherSeller._id);
+    const mismatchedShop = await Shop.create({
+      sellerId: otherSeller._id,
+      name: "Other seller shop",
+      slug: "public-detail-other-shop",
+      status: "active",
+    });
+    ids.shops.push(mismatchedShop._id);
+    const mismatchedListing = await Listing.create({
+      productId: product._id,
+      sellerId: seller._id,
+      shopId: mismatchedShop._id,
+      sellerSku: "MISMATCH-SKU",
+      priceMinor: 2000,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(mismatchedListing._id);
+    assert.equal(await getPublicListingById(mismatchedListing._id.toString()), null);
+
+    const missingBrandProduct = await Product.create({
+      name: "Missing brand product",
+      slug: "public-detail-missing-brand",
+      categoryId: category._id,
+      brandId: new Types.ObjectId(),
+      status: "approved",
+    });
+    ids.products.push(missingBrandProduct._id);
+    const missingBrandListing = await Listing.create({
+      productId: missingBrandProduct._id,
+      sellerId: seller._id,
+      shopId: shop._id,
+      sellerSku: "MISSING-BRAND-SKU",
+      priceMinor: 3000,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(missingBrandListing._id);
+    assert.equal(await getPublicListingById(missingBrandListing._id.toString()), null);
+
+    const otherProduct = await Product.create({
+      name: "Variant mismatch product",
+      slug: "public-detail-variant-mismatch",
+      categoryId: category._id,
+      status: "approved",
+    });
+    ids.products.push(otherProduct._id);
+    const wrongVariant = await ProductVariant.create({
+      productId: otherProduct._id,
+      label: "Wrong product variant",
+      variantKey: "wrong-product",
+      attributes: [{ key: "size", value: "large" }],
+      status: "approved",
+    });
+    ids.variants.push(wrongVariant._id);
+    const variantMismatchListing = await Listing.create({
+      productId: product._id,
+      variantId: wrongVariant._id,
+      sellerId: seller._id,
+      shopId: shop._id,
+      sellerSku: "VARIANT-MISMATCH-SKU",
+      priceMinor: 4000,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(variantMismatchListing._id);
+    assert.equal(await getPublicListingById(variantMismatchListing._id.toString()), null);
+  } finally {
+    await Promise.all([
+      Listing.deleteMany({ _id: { $in: ids.listings } }),
+      ProductVariant.deleteMany({ _id: { $in: ids.variants } }),
+      Product.deleteMany({ _id: { $in: ids.products } }),
+      CategoryAttributeSet.deleteMany({ _id: { $in: ids.attributeSets } }),
+      Brand.deleteMany({ _id: { $in: ids.brands } }),
+      Shop.deleteMany({ _id: { $in: ids.shops } }),
+      SellerProfile.deleteMany({ _id: { $in: ids.sellers } }),
+      Category.deleteMany({ _id: { $in: ids.categories } }),
+    ]);
+    if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
+  }
+});
+
+after(async () => {
+  if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
+});
