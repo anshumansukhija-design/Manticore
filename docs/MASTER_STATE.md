@@ -1164,3 +1164,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Tests cover malformed ID, missing/mismatched/inactive account, foreign/revoked/invalid grants, role mismatch and database failures.
 - Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a` including authenticated MongoDB integration and build.
 - Admin bootstrap, settings persistence/UI and route protection remain next dependencies.
+
+
+## AUTH-METHOD-SETTINGS-SERVICE-1 — exact-head CI verified (2026-11-30)
+- Added server-only auth-method settings mutation service. It obtains actor ID from Auth.js session, reloads active admin account/grant in transaction, validates through the pure command builder/readiness, performs revision compare-and-set, and writes append-only audit within the same transaction.
+- Unit tests passed for stale/conflicting updates, non-admin/unauthenticated denial, readiness/input validation and rollback on audit failure. Strict TypeScript review fixed Mongoose lean-result inference; DB connection import is lazy so tests do not require database env.
+- Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`.
+- Pending: DB-backed transaction/audit integration test, initial admin bootstrap, API route/UI and browser acceptance. All auth methods remain disabled.

@@ -988,3 +988,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: validated Auth.js account ID pointer, active canonical UserAccount recheck, trusted active AccessGrant query, account/scope filtering, platform role helper and fail-closed DB errors. No request/session role is trusted.
 - Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a`.
 - Not implemented: first-admin bootstrap, grant mutation, protected routes or browser account/admin flows.
+
+
+## Admin auth-method settings mutation service — unit verification (2026-11-30)
+- Evidence: `src/lib/server/services/auth-method-settings-service.ts`, `.test.ts`, and `package.json` test registration.
+- Verified: strict input; session-derived actor; active admin recheck; revision compare-and-set; trusted readiness; audit appended in transaction; fake-repository rollback when audit fails; no credential data accepted/returned.
+- Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`.
+- Database transaction integration, bootstrap, route/UI and actual admin enablement remain unverified/pending.

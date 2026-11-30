@@ -1557,3 +1557,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added `src/lib/server/auth/current-account.ts` and tests; registered tests in `test:models`.
 - Self-review: only Auth.js session ID is used as account pointer; account status and grants are reloaded from DB; foreign, revoked, malformed and invalid-scope grants are filtered; all DB failures return null.
 - Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a` through lint, model tests, MongoDB integration, type-check and production build.
+
+
+## AUTH-METHOD-SETTINGS-SERVICE-1 — implementation and unit verification (2026-11-30)
+- Added `src/lib/server/services/auth-method-settings-service.ts` and unit tests; registered in `test:models`.
+- Service uses MongoDB session transaction, rechecks active admin, initializes the singleton, applies revision CAS and writes audit event within the same transaction. Failure/transaction errors fail closed.
+- Self-review corrected eager database env import, null-session test injection and strict Mongoose result typing.
+- Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`.
+- Integration against actual MongoDB transaction and audit collection is the next test batch; no route or method activation.

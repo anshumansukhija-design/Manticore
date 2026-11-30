@@ -2998,3 +2998,10 @@ Purpose: persist authorized admin changes to the sign-in method catalogue using 
 - MongoDB transaction must be supported; failure to start/commit transaction rejects the update. CI now provisions authenticated rs0 for transaction tests.
 - No secrets or provider values are written to settings/audit. Successful mutation and audit must commit or abort together.
 - Acceptance: exact diff review; unit tests, lint, model tests, MongoDB transaction integration, type-check and production build on exact head.
+
+
+## AUTH-METHOD-SETTINGS-SERVICE-1 — unit verification (2026-11-30)
+- Added transaction-backed admin settings service with strict request schema, Auth.js session actor pointer, active-account/admin-grant recheck, revision compare-and-set, trusted readiness and append-only audit in the same MongoDB transaction.
+- Unit tests cover authorized update, unauthenticated/non-admin/inactive denial, stale revision, compare-and-set race, invalid catalogue/readiness/reason, credential-field rejection and audit-failure rollback using an injected transaction repository.
+- Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`: Compose/rs0 startup, lint, model/service tests, MongoDB integration, type-check and build.
+- Service remains route-less. A real MongoDB transaction integration test and initial-admin bootstrap are still pending; no method was enabled.
