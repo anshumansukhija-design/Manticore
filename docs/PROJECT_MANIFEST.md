@@ -3075,16 +3075,16 @@ Purpose: provide the transaction-safe server service that an eventual owner-run 
 | `src/lib/server/services/first-admin-bootstrap-service.ts` | Owner bootstrap service; resolve owner only from server-configured email and canonical persisted account/provider identity; atomically create first platform-admin grant, enable exactly the selected readiness-approved Google/Apple method, and append immutable audit event | Reject malformed provider/config, missing/inactive/unverified account, absent provider identity, existing active platform admin, missing credentials/readiness, malformed settings or transaction conflicts; never accept user ID/email/role/method enablement from request data; use MongoDB transaction and singleton revision CAS as serialization guard; fail closed |
 | `src/lib/server/services/first-admin-bootstrap-service.test.ts` | Deterministic service/policy tests with injected repository and readiness | Cover owner/account/provider identity validation, admin already exists, missing/unknown state, readiness failures, invalid settings/revision, duplicate/replay and transaction/audit failures; no network or production DB |
 | `src/lib/server/services/first-admin-bootstrap-service.integration.test.ts` | Real MongoDB rs0 integration test | Restrict to loopback `manticore_test`; verify successful grant + selected OAuth method + one audit event commit together; verify audit failure rollback, second invocation denial, and concurrent/serialization safety; restore singleton and clean only test-owned records |
+| `package.json` | Register first-admin bootstrap unit and MongoDB integration tests; serialize integration suite against shared test database | Existing Node test runner; no new dependency | approved |
 
 ### Boundaries and dependencies
-
-| `package.json` | Register first-admin bootstrap unit and MongoDB integration tests; serialize integration suite against shared test database | Existing Node test runner; no new dependency | approved |
+ 
 - Reuse existing `UserAccount`, `AuthIdentity`, `AccessGrant`, `AuthMethodSettings`, `AuditEvent`, and `getAuthMethodReadiness`; no new dependency, schema, migration, public endpoint or UI.
 - Owner email comes only from `MANTICORE_BOOTSTRAP_ADMIN_EMAIL`; provider credentials remain server environment values. The selected provider is an explicit CLI/service argument, never a request-supplied privilege.
 - The service may grant admin only to the already-existing active canonical account whose verified email exactly matches the configured owner and which has the selected Google/Apple identity.
 - The owner account is the grant actor (`grantedBy`) for this one-time self-bootstrap. All other users and any existing active admin cause denial.
 - No method is enabled unless current server readiness says credentials are present and integration is enableable. OTP remains disabled.
-- No CLI/script, package script, Auth.js route/UI, credential changes, production deployment or normal account/admin workflow is included in this batch. A separate subsequent 1–2-file batch may add the owner-run CLI and package script after this service is verified.
+- This service batch does not add the CLI, Auth.js route/UI, credential changes, production deployment or normal account/admin workflow. The owner-run CLI is separately approved and tracked under FIRST-ADMIN-BOOTSTRAP-CLI-1 below.
 - Acceptance: inspect complete diff; run focused service tests, existing model/integration suite, lint, type-check and production build on exact head; run the new MongoDB integration test on authenticated local/CI rs0.
 
 
