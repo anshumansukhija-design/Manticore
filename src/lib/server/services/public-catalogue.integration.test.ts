@@ -769,8 +769,18 @@ test("returns only eligible public listing details and fails closed for invalid 
       limit: 24,
       categorySlug: category.slug,
     });
-    assert.ok(parentCategoryBrandPage.items.some((item) => item.slug === childDirectoryBrand.slug));
-    assert.ok(!parentCategoryBrandPage.items.some((item) => item.slug === inactiveCategoryBrand.slug));
+    assert.ok(parentCategoryBrandPage.nextCursor);
+    const parentCategoryBrandPageTwo = await listPublicBrands({
+      limit: 24,
+      categorySlug: category.slug,
+      after: parentCategoryBrandPage.nextCursor,
+    });
+    const parentCategoryBrandSlugs = new Set([
+      ...parentCategoryBrandPage.items.map((item) => item.slug),
+      ...parentCategoryBrandPageTwo.items.map((item) => item.slug),
+    ]);
+    assert.ok(parentCategoryBrandSlugs.has(childDirectoryBrand.slug));
+    assert.ok(!parentCategoryBrandSlugs.has(inactiveCategoryBrand.slug));
 
     const filteredBrandPageOne = await listPublicBrands({
       limit: 2,
