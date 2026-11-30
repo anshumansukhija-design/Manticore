@@ -818,3 +818,9 @@ Final full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/
 ## HOME-PUBLIC-SHOPS-1 — verified (2026-11-30)
 
 Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889) passed on `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19`. Homepage database mode shows a bounded set of active public shops linked to approved SellerProfiles; failures/empty results do not mix synthetic shop cards. Owner browser/accessibility acceptance remains pending.
+
+
+## AUTH-PROVIDER-DECISION-1 — roadmap gate (2026-11-30)
+- **Evidence:** `docs/ARCHITECTURE_DECISIONS.md` ADR-006 and `docs/PROJECT_SPEC.md` provider-selection and staged implementation rules.
+- Public discovery/catalogue requirements are implemented at read-only scope with CI evidence in the preceding entries. Authentication, RBAC, private dashboards and seller onboarding are not implemented.
+- **Status:** blocked pending owner selection of authentication provider. No auth dependency, route, session/account model or private workflow is authorized until the decision is recorded.
