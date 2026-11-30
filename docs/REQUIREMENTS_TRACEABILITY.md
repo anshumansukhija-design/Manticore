@@ -824,3 +824,8 @@ Exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/
 - **Evidence:** `docs/ARCHITECTURE_DECISIONS.md` ADR-006 and `docs/PROJECT_SPEC.md` provider-selection and staged implementation rules.
 - Public discovery/catalogue requirements are implemented at read-only scope with CI evidence in the preceding entries. Authentication, RBAC, private dashboards and seller onboarding are not implemented.
 - **Status:** blocked pending owner selection of authentication provider. No auth dependency, route, session/account model or private workflow is authorized until the decision is recorded.
+
+
+## HOME-PUBLIC-BRANDS-1 — verified (2026-11-30)
+
+Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972) passed on `6344b8335a66b671726681adc7d03e8746cd5641`. Homepage database mode shows approved public brand identities and links to existing profiles; no authenticity or product-total claim. Owner browser/accessibility acceptance remains pending.
