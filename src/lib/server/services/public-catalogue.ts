@@ -460,13 +460,7 @@ export async function listPublicBrands(options: {
   const filter: Record<string, unknown> = { status: "approved" };
   if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
   if (query) {
-    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\  if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
-
-  await connectToDatabase();
-  const filter: Record<string, unknown> = { status: "approved" };
-  if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
-
-  const brands = await Brand.find(filter)");
+    const escapedQuery = query.replace(/[.*+?^$(){}|[\\]\\]/g, "\\$&");
     filter.name = { $regex: escapedQuery, $options: "i" };
   }
   if (categorySlug !== null) {
