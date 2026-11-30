@@ -109,3 +109,11 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Public brand selector is bounded to 100 approved brands, not a complete brand directory.
 - Public database sorting remains the next approved batch; stock indicators and total counts remain unavailable. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
 - Manticore is still a read-only marketplace foundation/demo. Seller write/auth, inventory, cart, checkout, payment, fulfillment, admin and market activation remain unimplemented/gated.
+
+
+## Database catalogue sorting — 2026-11-30
+- DB catalogue supports newest, price low-to-high and price high-to-low with stable compound cursors; existing shop-profile ID cursors remain compatible.
+- Exact-head CI [46356805977](https://github.com/anshumansukhija-design/Manticore/actions/runs/46356805977) passed full CI on `1f786102b81655e5884f91f6b2d6afbce8970d80`.
+- Integration tests cover ordering, equal-price tie breaks, cursor continuation and malformed/mismatched cursor rejection.
+- Current read-only DB catalogue filters: category, deterministic query, inclusive price range, approved brand; sort options newest/price ascending/descending. No stock indicators or total counts.
+- Next approved improvement is database-backed shop filtering. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
