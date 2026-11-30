@@ -429,6 +429,7 @@ export async function listPublicListings(options: {
   maxPrice?: string | null;
   brandSlug?: string;
   shopSlug?: string;
+  condition?: string;
   sort?: PublicListingSort;
 } = {}): Promise<PublicListingPage> {
   const requestedLimit = options.limit ?? 24;
@@ -446,6 +447,8 @@ export async function listPublicListings(options: {
   const shopId = options.shopId ?? null;
   const rawShopSlug = options.shopSlug ?? null;
   const shopSlug = rawShopSlug === null ? null : rawShopSlug.trim().toLowerCase();
+  const rawCondition = options.condition ?? null;
+  const condition = rawCondition === null ? null : rawCondition.trim().toLowerCase();
   const rawCategorySlug = options.categorySlug ?? null;
   const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
   const rawBrandSlug = options.brandSlug ?? null;
@@ -460,6 +463,9 @@ export async function listPublicListings(options: {
   if (shopId !== null && !Types.ObjectId.isValid(shopId)) return emptyPage();
   if (shopSlug !== null &&
     (shopSlug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(shopSlug))) {
+    return emptyPage();
+  }
+  if (condition !== null && !["new", "refurbished", "used"].includes(condition)) {
     return emptyPage();
   }
   if (categorySlug !== null &&
@@ -522,6 +528,7 @@ export async function listPublicListings(options: {
     else Object.assign(filter, publicListingCursorCondition(parsedCursor, sort));
   }
   if (effectiveShopId !== null) filter.shopId = effectiveShopId;
+  if (condition !== null) filter.condition = condition;
   if (Object.keys(priceMinorFilter).length > 0) filter.priceMinor = priceMinorFilter;
 
   const scanLimit = 100;
@@ -538,6 +545,7 @@ export async function listPublicListings(options: {
       else Object.assign(listingFilter, publicListingCursorCondition(parsedCursor, sort, "matchedListings."));
     }
     if (effectiveShopId !== null) listingFilter["matchedListings.shopId"] = effectiveShopId;
+    if (condition !== null) listingFilter["matchedListings.condition"] = condition;
     if (Object.keys(priceMinorFilter).length > 0) listingFilter["matchedListings.priceMinor"] = priceMinorFilter;
 
     const pipeline: PipelineStage[] = [
