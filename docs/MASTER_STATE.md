@@ -832,3 +832,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Shop filter combines with brand/category/query/price/sort and preserves cursor. Unknown or suspended shops fail closed; no DB/demo mixing for filtered results.
 - Next approved batch: `PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1` includes active descendants when filtering a parent category; exact paths and tests are in the manifest.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — verified (2026-11-30)
+- Final code head `f5f87ea5a3cde87fb8780ee4395c882c418b8e5b`; exact-head CI [46358255116](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358255116) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Public category filter resolves active category subtree from the public tree using iterative cycle-safe traversal. Parent filter includes active descendants; inactive descendants are excluded. Product query uses category ID set.
+- Integration tests cover parent/child scope, inactive child, pagination without duplicates and existing price/brand/shop/sort combinations.
+- Next approved batch: `PUBLIC-CATALOGUE-CONDITION-FILTER-1` connects persisted Listing condition to DB catalogue filters; see manifest.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
