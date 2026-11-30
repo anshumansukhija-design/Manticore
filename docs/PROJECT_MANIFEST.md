@@ -2647,3 +2647,19 @@ Purpose: build a pure admin-review update command that reuses the existing deny-
 
 ## Next implementation gate
 - Authenticated seller application submission/review cannot be safely enabled until a sign-in method/provider is selected and verified identity is mapped to `UserAccount`. Provider decision is owner-gated in ADR-006. Continue only provider-independent work in exact manifest-approved batches; do not infer that prior command builders authorize routes or private workflows.
+
+## AUTH-METHODS-ADMIN-POLICY-1 — owner decision and documentation scope (2026-11-30)
+
+Owner decision: Manticore should support Google, mobile/phone OTP and a catalogue of other common authentication methods, with **only authorized administrators deciding which methods are enabled and offered**. Users may select only from the currently enabled methods. This is an authentication-policy requirement, not permission to activate providers or expose an admin setting before secure admin RBAC exists.
+
+Approved documentation paths for this decision:
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` | Record admin-governed authentication method catalogue, readiness and security gates | Provider options are capability targets; no unsupported method claimed live; admin-only enablement and secret handling explicit |
+| `docs/ARCHITECTURE_DECISIONS.md` | Resolve owner direction and preserve Auth.js/provider adapter boundary | Auth.js framework remains selected; individual providers remain staged; no role escalation or unverified account merge |
+| `docs/PROJECT_MANIFEST.md` | Record this decision and documentation scope | No app path/dependency/provider credential or production activation approved |
+| `docs/MASTER_STATE.md` | Record current auth status and owner decision | Auth.js scaffold only; no active login methods or secure admin control yet |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Map auth method governance to implementation evidence | Requirements-only until exact code/test paths and security acceptance exist |
+
+### Implementation boundary
+No authentication provider package, secret, email/SMS vendor, account-linking behavior, admin setting route/UI or production login is authorized by this documentation batch. Before coding, inspect the current tree and Auth.js scaffold; approve exact paths and tests in a separate 1–3-file batch. Admin policy must be persisted server-side and enforced at the auth boundary, not merely hidden in UI.
