@@ -188,7 +188,7 @@ export function DemoWishlistProducts({ standalone = false }: { standalone?: bool
         <div className="home-section-heading">
           <div>
             <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
-            <h2 id="demo-wishlist-title">{standalone ? "Your wishlist is empty" : "Your demo wishlist"}</h2>
+            <h2 id="demo-wishlist-title">{standalone ? "Your wishlist is empty" : "Your wishlist"}</h2>
             <p>{standalone ? "Save a listing using the heart button on a product card or product page." : "Keep saved product snapshots handy while exploring."}</p>
           </div>
         </div>
@@ -205,7 +205,7 @@ export function DemoWishlistProducts({ standalone = false }: { standalone?: bool
       <div className="home-section-heading">
         <div>
           <span className="home-section-kicker">SAVED IN THIS BROWSER</span>
-          <h2 id="demo-wishlist-title">{standalone ? "Your wishlist" : "Your demo wishlist"}</h2>
+          <h2 id="demo-wishlist-title">{standalone ? "Your wishlist" : "Your wishlist"}</h2>
           <p>{standalone ? "Saved product snapshots from this browser." : "Keep saved product snapshots handy while exploring."}</p>
         </div>
         <button className="min-h-11 text-sm font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" type="button" onClick={clearWishlist}>

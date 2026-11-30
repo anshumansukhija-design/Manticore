@@ -43,6 +43,7 @@ test("deduplicates by slug and preserves first valid saved snapshot", () => {
 
 test("preserves public source and defaults legacy records to demo", () => {
   const publicSnapshot = { ...item(7), source: "public" as const };
+  assert.equal(toggleDemoWishlistItem(publicSnapshot, [])[0]?.source, "public");
   assert.deepEqual(parseDemoWishlist(JSON.stringify([publicSnapshot])), [publicSnapshot]);
 
   const legacySnapshot = { ...item(8) } as Partial<DemoWishlistItem>;
