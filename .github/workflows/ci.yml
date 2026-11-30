@@ -40,6 +40,9 @@ jobs:
       - name: Validate local database Compose configuration
         run: docker compose --env-file .env.example config -q
 
+      - name: Prepare local test environment
+        run: cp .env.example .env
+
       - name: Install dependencies
         run: npm ci
 
