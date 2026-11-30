@@ -1456,3 +1456,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added strict applicant allowlist validation for businessName and sellerType only; unknown privilege, identity, status, reviewer, profile, grant and owner fields are rejected.
 - Exact-head CI [46372970464](https://github.com/anshumansukhija-design/Manticore/actions/runs/46372970464) passed: Compose validation, dependency install, lint, model/policy tests, isolated MongoDB integration, type-check and production build on `a724dc75e17d8d0feabd8cacd057506a96e78868`.
 - Lifecycle audit corrected earlier wording: applicationVersion is not immutable revision history; no resubmission mutation service exists. Keep application lifecycle non-live until trusted auth/session mapping and safe atomic mutation are implemented.
+
+## SELLER-APPLICATION-SUBMISSION-COMMAND-1 — exact-head CI verified (2026-11-30)
+- Added `src/lib/server/auth/seller-application-submission-command.ts`, a pure builder for draft/needsInformation submission, and its unit test. Added the test to the explicit `test:models` script.
+- Strict input is re-parsed; status and timestamp are server-supplied; reviewer, review timestamp, decision note and SellerProfile reference are cleared. The returned expectedStatus documents the required compare-and-set filter.
+- Self-review: confirmed no request-provided identity/role/status reaches the update, invalid state/input/time returns null, and applicationVersion is not changed. No DB write, session, owner check, transition-policy call or route exists; future service must enforce these and check matchedCount.
+- Exact-head CI [46374383376](https://github.com/anshumansukhija-design/Manticore/actions/runs/46374383376) passed on `183b70024145d757df3fd6fe49f418003337d594`: Compose, install, lint, model/policy/command tests, isolated MongoDB integration, type-check and production build.
+- Owner browser acceptance remains pending. Seller application is still not a live workflow.
