@@ -85,7 +85,7 @@ export async function bootstrapFirstAdminOAuth(
       normalizeEmail(configured).length > 254) return { ok: false, code: "not_ready" };
   const ownerEmail = normalizeEmail(configured);
   const providerEmail = normalizeEmail(parsed.data.providerEmail);
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(providerEmail)) return { ok: false, code: "not_ready" };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(providerEmail)) return { ok: false, code: "not_ready" };
   if (providerEmail !== ownerEmail) return { ok: false, code: "email_mismatch" };
   if (parsed.data.providerEmailVerified !== true) return { ok: false, code: "unverified" };
 
