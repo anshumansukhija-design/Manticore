@@ -3,11 +3,7 @@ import Google from "next-auth/providers/google";
 import type { NextAuthConfig } from "next-auth";
 import { resolveOAuthAccount } from "../services/oauth-account";
 
-type OAuthAccountResolver = Parameters<typeof resolveOAuthAccount>[0] extends never
-  ? never
-  : (
-      input: Parameters<typeof resolveOAuthAccount>[0],
-    ) => Promise<string | null>;
+type OAuthAccountResolver = typeof resolveOAuthAccount;
 
 function isObjectId(value: unknown): value is string {
   return typeof value === "string" && /^[a-f0-9]{24}$/i.test(value.trim());

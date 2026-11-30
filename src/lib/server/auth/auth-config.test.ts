@@ -42,8 +42,12 @@ test("Google and Apple providers are configured only with complete server secret
 });
 
 test("OAuth sign-in callback maps provider subject to canonical account ID", async () => {
-  const resolverInputs: Array<Parameters<typeof buildAuthConfig>[1] extends
-    (input: infer Input) => Promise<string | null ? Input : never> = [];
+  const resolverInputs: Array<{
+    provider: string;
+    providerAccountId: string;
+    providerEmail?: string | null;
+    providerEmailVerified?: boolean;
+  }> = [];
   const config = buildAuthConfig({
     AUTH_SECRET: "dummy-auth-secret",
     AUTH_GOOGLE_ID: "dummy-google-id",
