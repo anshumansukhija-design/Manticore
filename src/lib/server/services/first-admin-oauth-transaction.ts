@@ -106,6 +106,9 @@ export async function bootstrapFirstAdminOAuth(
       let account: Account | null = null;
       if (existingIdentity) {
         account = await repository.findAccount(existingIdentity.userId, session);
+        // A dangling provider identity must not be repaired by silently
+        // creating a different canonical account during privilege bootstrap.
+        if (!account) return { ok: false, code: "not_ready" };
       } else {
         account = await repository.findAccountByEmail(ownerEmail, session);
       }
