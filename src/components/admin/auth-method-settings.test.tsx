@@ -202,7 +202,10 @@ test("HTTP errors map to safe, actionable messages", () => {
   assert.match(getAuthMethodErrorMessage(401), /session has expired/i);
   assert.match(getAuthMethodErrorMessage(403), /permission/i);
   assert.match(getAuthMethodErrorMessage(409), /reloaded/i);
-  assert.match(getAuthMethodErrorMessage(503), /temporarily unavailable/i);
+  const ambiguous503 = getAuthMethodErrorMessage(503);
+  assert.match(ambiguous503, /could not confirm the result/i);
+  assert.match(ambiguous503, /refresh authentication settings/i);
+  assert.doesNotMatch(ambiguous503, /no changes were saved/i);
   assert.equal(getAuthMethodErrorMessage(400, "Invalid method order"), "Invalid method order");
   assert.match(getAuthMethodErrorMessage(500), /could not be completed/i);
 });
