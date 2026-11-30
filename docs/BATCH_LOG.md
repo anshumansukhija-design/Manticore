@@ -1346,3 +1346,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head `139a5a90d485a2b54eed2aa0f6ce2fdc84606a19` passed exact-head CI [46364713889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364713889): Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - Database mode shows up to four active shops linked to approved sellers, using public shop-profile links. Empty/error states do not mix in demo shops. Product and shop queries have independent error states.
 - No seller rating/address/count/availability or checkout claim. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## AUTH-PROVIDER-DECISION-1 — implementation stop point (2026-11-30)
+- Public discovery/catalogue work has reached the read-only boundary: public product listings, categories, brand/shop identity and catalogue routes, homepage public listings/shops, search suggestions and wishlist snapshots are implemented in approved batches and CI-verified. See individual batch entries for exact paths and run evidence.
+- The next roadmap stage requires customer/seller/admin authentication, private dashboards and RBAC. ADR-006 and the project specification explicitly require owner provider selection first.
+- **No auth code/dependency/configuration was added.** Recommended default for owner approval: Auth.js. Clerk or another provider remains an alternative.
+- Work is paused at this provider decision; seller verification and role-policy details can be defined after the provider is selected.
