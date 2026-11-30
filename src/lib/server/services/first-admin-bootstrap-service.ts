@@ -8,6 +8,7 @@ import { AuditEvent } from "../models/audit-event";
 import { AuthIdentity } from "../models/auth-identity";
 import { UserAccount } from "../models/user-account";
 import { getAuthMethodReadiness, type AuthMethodReadiness } from "../auth/auth-method-readiness";
+import type { AuthMethodSettingsEntry } from "../auth/auth-method-settings-command";
 
 const requestSchema = z.object({
   provider: z.enum(["google", "apple"]),
@@ -228,7 +229,7 @@ function createFirstAdminBootstrapRepository(): FirstAdminBootstrapRepository {
       const current = await AuthMethodSettings.findOne({ key: "primary", revision: input.expectedRevision })
         .session(session).lean();
       if (!current || !validSettingsMethods(current.methods)) return null;
-      const methods = current.methods.map((entry) => ({
+      const methods = current.methods.map((entry: AuthMethodSettingsEntry) => ({
         methodId: entry.methodId,
         enabled: entry.methodId === input.provider,
         position: entry.position,
