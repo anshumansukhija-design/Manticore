@@ -3005,3 +3005,18 @@ Purpose: persist authorized admin changes to the sign-in method catalogue using 
 - Unit tests cover authorized update, unauthenticated/non-admin/inactive denial, stale revision, compare-and-set race, invalid catalogue/readiness/reason, credential-field rejection and audit-failure rollback using an injected transaction repository.
 - Exact-head CI [46391477075](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391477075) passed on `ea37defa6c5129470bc9bd8e9710a2e54368aef5`: Compose/rs0 startup, lint, model/service tests, MongoDB integration, type-check and build.
 - Service remains route-less. A real MongoDB transaction integration test and initial-admin bootstrap are still pending; no method was enabled.
+
+
+## AUTH-METHOD-SETTINGS-TRANSACTION-TEST-1 — approved implementation batch (2026-11-30)
+Purpose: exercise the auth-method settings mutation against the actual local/CI MongoDB replica set and prove the settings write and audit record commit or abort together.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/auth-method-settings-service.ts` | Export the default Mongo-backed repository factory for controlled integration tests | No behavior change to public service; tests may inject verified session ID while using the real transaction/model repository |
+| `src/lib/server/services/auth-method-settings-service.integration.test.ts` | DB-backed transaction/audit integration test | Restrict to loopback `manticore_test`; create unique active test account/admin grant; force audit failure and verify settings mutation rolls back; then verify successful revision update + audit and stale revision conflict; restore singleton and clean test records in finally |
+| `package.json` | Register integration test in `test:integration` | No dependency or lockfile change |
+
+### Boundaries
+- Test-only admin grant and account are synthetic, random and cleaned up; no production database allowed.
+- Use the configured authenticated rs0; do not bypass transactions or write audit outside the transaction.
+- Acceptance: exact diff review; full CI on exact head, including real MongoDB transaction test, lint, model tests, type-check and build.
