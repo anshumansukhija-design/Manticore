@@ -899,7 +899,8 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified scope: admin-only policy decision from trusted inputs, owner-matched SellerProfile for approval, server-provided reviewer/time, decision-reason rules, narrow update and expected-status compare-and-set contract.
 - Not implemented: authenticated route, session-to-UserAccount mapping, DB reads/writes, atomic mutation/matchedCount handling, admin review UI, seller profile creation/grant issuance, KYC or seller portal. Treat seller onboarding/admin review as not live.
 
-## AUTH-METHODS-ADMIN-POLICY-1 — owner decision (2026-11-30)
-- Requirement: admin-only control of enabled/offered authentication methods; provider catalogue includes Google, phone/mobile OTP and other common methods, with readiness-aware activation and secure provider adapter boundaries.
-- Evidence: canonical `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Section 72 and `docs/ARCHITECTURE_DECISIONS.md` ADR-006.
-- Status: specified / not implemented. Auth.js scaffold is provider-free; no active provider, method settings service/UI, account linking or secure admin enforcement exists. SEL/customer/admin workflows remain blocked until authentication and RBAC acceptance evidence is complete.
+## AUTH-METHODS-ADMIN-POLICY-1 — owner decision and updated catalogue (2026-11-30)
+- Requirement: only authorized admins control offered methods. Planned catalogue: Google OAuth, phone/SMS OTP, email OTP and Apple OAuth.
+- Owner removed email magic link, email/password, passkeys, Microsoft and Facebook; do not reintroduce without new approval.
+- Evidence: Section 72, ADR-006 and the auth-method-settings model/tests.
+- Status: model implementation under CI verification; no provider active, admin mutation service/UI, account linking or secure admin enforcement exists. Private workflows remain blocked until auth and RBAC acceptance evidence is complete.
