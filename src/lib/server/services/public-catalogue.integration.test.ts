@@ -285,6 +285,36 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     ids.listings.push(childListing._id);
 
+    const inactiveChildCategory = await Category.create({
+      name: "Inactive public child category",
+      slug: testSlug("inactive-public-child-category"),
+      parentId: category._id,
+      isActive: false,
+    });
+    ids.categories.push(inactiveChildCategory._id);
+    const childDirectoryBrand = await Brand.create({
+      name: "Nested filter brand",
+      slug: testSlug("nested-filter-brand"),
+      description: "Brand linked to an active child category",
+      categoryIds: [childCategory._id],
+      status: "approved",
+    });
+    ids.brands.push(childDirectoryBrand._id);
+    const inactiveCategoryBrand = await Brand.create({
+      name: "Inactive category brand",
+      slug: testSlug("inactive-category-brand"),
+      categoryIds: [inactiveChildCategory._id],
+      status: "approved",
+    });
+    ids.brands.push(inactiveCategoryBrand._id);
+    const specialNameBrand = await Brand.create({
+      name: "Literal + Brand [Special]",
+      slug: testSlug("literal-special-brand"),
+      categoryIds: [category._id],
+      status: "approved",
+    });
+    ids.brands.push(specialNameBrand._id);
+
     const publicDetail = await getPublicListingById(listing._id.toString());
     assert.ok(publicDetail);
     assert.equal(publicDetail.listing.priceMinor, 49900);
@@ -723,6 +753,41 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     assert.equal(filteredBrandPageTwo.items.length, 1);
     assert.ok(!filteredBrandPageOne.items.some((item) => filteredBrandPageTwo.items.some((next) => next.slug === item.slug)));
+
+    const caseInsensitiveBrandSearch = await listPublicBrands({ query: "PUBLIC DIRECTORY BRAND 01" });
+    assert.deepEqual(
+      caseInsensitiveBrandSearch.items.map((item) => item.slug),
+      [directoryBrands[0]!.slug],
+    );
+    const literalRegexBrandSearch = await listPublicBrands({ query: "+ Brand [Special]" });
+    assert.deepEqual(literalRegexBrandSearch.items.map((item) => item.slug), [specialNameBrand.slug]);
+    assert.deepEqual((await listPublicBrands({ query: "x".repeat(81) })).items, []);
+    assert.deepEqual((await listPublicBrands({ categorySlug: "bad category slug" })).items, []);
+    assert.deepEqual((await listPublicBrands({ categorySlug: inactiveChildCategory.slug })).items, []);
+
+    const parentCategoryBrandPage = await listPublicBrands({
+      limit: 24,
+      categorySlug: category.slug,
+    });
+    assert.ok(parentCategoryBrandPage.items.some((item) => item.slug === childDirectoryBrand.slug));
+    assert.ok(!parentCategoryBrandPage.items.some((item) => item.slug === inactiveCategoryBrand.slug));
+
+    const filteredBrandPageOne = await listPublicBrands({
+      limit: 2,
+      query: "public directory brand",
+      categorySlug: category.slug,
+    });
+    assert.equal(filteredBrandPageOne.items.length, 2);
+    assert.ok(filteredBrandPageOne.nextCursor);
+    const filteredBrandPageTwo = await listPublicBrands({
+      limit: 2,
+      query: "public directory brand",
+      categorySlug: category.slug,
+      after: filteredBrandPageOne.nextCursor,
+    });
+    assert.equal(filteredBrandPageTwo.items.length, 2);
+    const filteredFirstSlugs = new Set(filteredBrandPageOne.items.map((item) => item.slug));
+    assert.ok(filteredBrandPageTwo.items.every((item) => !filteredFirstSlugs.has(item.slug)));
 
     const brandPageOne = await listPublicListings({ limit: 1, brandSlug: brand.slug });
     assert.equal(brandPageOne.items.length, 1);
