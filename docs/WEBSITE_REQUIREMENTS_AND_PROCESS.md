@@ -3336,11 +3336,11 @@ Manticore shall support a provider-adapter approach for multiple authentication 
 
 Plan for provider-independent support of:
 - Google OAuth sign-in.
-- Phone/mobile number with SMS one-time code; add WhatsApp OTP only if a verified provider and consent/compliance requirements are approved.
-- Email magic link or email one-time code.
-- Email + password with verified email, secure password hashing, recovery and breach/abuse protections.
-- Passkeys/WebAuthn where compatible with the selected Auth.js adapter and supported browser/device set.
-- Additional OAuth/social providers (for example Apple, Microsoft and Facebook) through separately reviewed adapters when justified and technically supported.
+- Phone/mobile number with SMS one-time code.
+- Email one-time code (OTP).
+- Apple OAuth sign-in.
+
+The owner explicitly removed email magic link, email/password, passkeys, Microsoft and Facebook on 2026-11-30. Do not reintroduce these without a new owner decision.
 
 The list is a capability target, not a statement that every provider is installed, configured or operational. Do not add unsupported/unsafe methods merely to claim “all methods.”
 
