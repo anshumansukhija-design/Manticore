@@ -2054,3 +2054,25 @@ Purpose: connect the existing condition filter to persisted active Listing condi
 - Exact paths, acceptance and boundaries are approved in the preceding manifest section.
 - Condition values are restricted to existing Listing model values: `new`, `refurbished`, `used`.
 - Condition filter must be applied to persisted active listings in both direct Listing query and Product/Listing aggregation; no schema or model change is authorized.
+
+
+## PUBLIC-CATALOGUE-CONDITION-FILTER-1 — completion and verification (2026-11-30)
+- Implemented the approved three-file batch: `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, and `src/app/products/page.tsx`.
+- Persisted public listings support the allowlisted `new`, `refurbished`, and `used` conditions in both direct Listing queries and Product/Listing aggregation. Condition combines with shop, brand, active category subtree, text query, inclusive price range, sorting and cursor pagination.
+- The database catalogue selector preserves condition across first/next-page URLs. Invalid values fail closed. Demo mode explicitly displays an unavailable-condition state for `used` rather than returning unrelated synthetic records.
+- Exact-head CI [46359329210](https://github.com/anshumansukhija-design/Manticore/actions/runs/46359329210) passed on `3888b7a79c365395b862b77d790832f9069def61` (Compose, install, lint, model tests, MongoDB integration, type-check and production build).
+- No listing condition editing, seller write/auth, inventory, cart, checkout, production index deployment or market activation. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+## PUBLIC-BRAND-DIRECTORY-READ-1 — approved (2026-11-30)
+Purpose: provide a complete cursor-paginated read-only directory of approved persisted Brand identities, beyond the catalogue's bounded 100-brand filter selector.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add `listPublicBrands({ limit, after })` using approved Brand records and ObjectId keyset pagination | Limit clamped to 1–24; stable ascending _id order; malformed cursor fails closed; only approved records returned; DTO contains public name/slug/description only; cursor and hasMoreCandidates are deterministic |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify public brand directory pagination and visibility | At least 25 approved fixture brands force multiple pages; pages contain no duplicate identities; draft/suspended brands excluded; malformed cursor returns empty page; no private status or database ID in DTO; cleanup isolated |
+
+### Boundaries
+- Read-only approved Brand identity directory only. It does not assert that a brand currently has eligible listings, show product counts, verify brand authenticity, create/moderate brands, deploy indexes, add seller writes/auth, inventory, checkout or activate a market.
+- Route/UI and navigation are a separate batch after service CI verification.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
