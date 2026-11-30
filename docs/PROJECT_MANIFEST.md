@@ -2186,3 +2186,24 @@ Purpose: make the existing integration-test command's required `.env` file avail
 - Implemented the approved workflow path `.github/workflows/ci.yml` with a deterministic `cp .env.example .env` step before dependency/test execution. `.env` remains ignored; workflow's explicit `MONGODB_URI` overrides template values.
 - Exact-head CI [46362550265](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362550265) passed on `11aac2913b1b8af1ac2bb4ecb73638727817d2da`, including the integration step that previously stopped with `node: .env: not found`.
 - No secrets or production configuration were added.
+
+
+## PUBLIC-BRAND-DIRECTORY-UI-1 — completion and verification (2026-11-30)
+- Implemented the approved route `src/app/brands/page.tsx` with database mode using `listPublicBrands` and the active public category tree.
+- Database mode supports safe name search, active category subtree filtering and ObjectId cursor pagination; filters are preserved in load-more links and brand cards open the database-backed brand profile route. Only approved brand identities are shown; no product counts or authenticity claims are displayed.
+- Database errors and empty results stay in database mode and do not mix in synthetic brands. Synthetic directory behavior remains only when `MONGODB_URI` is absent.
+- Exact-head CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed on `3e9945caff24a53745516f0de3c95e3f80b3bca8` (env preparation, Compose, install, lint, model tests, MongoDB integration, type-check and production build).
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No brand authenticity, product count, inventory, checkout or market activation claim.
+
+## HOME-BRAND-DISCOVERY-DATABASE-1 — approved (2026-11-30)
+Purpose: remove synthetic brand counts/category labels from the homepage brand-discovery section when database mode is configured.
+
+### Exact approved code path
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/page.tsx` | In database mode, source homepage brand category links from the active public category tree and link to `/brands?category=<slug>` | No synthetic brand counts or synthetic brand associations in DB mode; show active public category names only; clear note that the directory lists approved brand identities and products are shown only on brand/profile or catalogue routes; database error state does not fall back to synthetic category/counts; no DB URI preserves existing synthetic homepage |
+
+### Boundaries
+- Homepage brand-discovery section only; shop discovery and other homepage demo sections remain clearly synthetic and are not changed by this batch.
+- No brand CRUD/moderation/authenticity, product counts, seller write/auth, inventory, checkout, schema/dependency, production index deployment or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
