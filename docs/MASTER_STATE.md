@@ -1211,8 +1211,8 @@ Canonical owner requirements are Sections 1–72 in `docs/WEBSITE_REQUIREMENTS_A
 
 ### Repository and CI
 - Main baseline from the latest repository audit: `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; latest main CI run [46400821233](https://github.com/anshumansukhija-design/Manticore/actions/runs/46400821233) passed.
-- Account A backend branch: `feature/account-a-platform`; Account B frontend branch: `feature/account-b-experience`. Do not commit directly to `main`.
-- PR #9 (backend) and PR #10 (frontend auth-method settings UI) are both open, draft and unmerged. PR #9 must be reviewed/merged before PR #10; owner approval is required.
+- Account A backend branch: `feature/account-a-platform`; Account A full-stack branch: `feature/account-a-fullstack`. Do not commit directly to `main`.
+- PR #9 (backend) and PR #11 (Account A full-stack auth-method settings UI) are open, draft and unmerged. PR #10 is closed without merge. PR #9 requires owner review before PR #11 can be integrated; owner approval is required.
 - Local Codespace changes to `package.json` and `next-env.d.ts` are uncommitted and are not included in this remote branch.
 
 ### Backend foundations
@@ -1225,7 +1225,7 @@ No provider secrets were inspected or configured by the assistant. Owner must pr
 The public storefront still includes synthetic demo fixtures. Production database-backed catalogue, approved real seller/shop profiles, customer/seller/admin operational portals, OTP, inventory ledger/reservations, cart/checkout/orders, payment/webhook/refund/settlement, shipping/returns/support, production AI search, production migrations/deployment and complete privacy/tenant-isolation evidence remain incomplete. The `/admin` page is only a protected roadmap landing page. Browser/visual acceptance is owner-side and pending unless separately evidenced.
 
 ### Next dependency sequence
-1. Owner reviews and, after exact-head CI succeeds, explicitly approves/merges backend PR #9; then review frontend PR #10 against the merged backend contract. No assistant merge.
+1. Owner reviews and, after exact-head CI succeeds, explicitly approves/merges backend PR #9; then review PR #11 against the merged backend contract. No assistant merge.
 2. Complete owner launch market/entity/marketplace-role decisions and provider setup only when ready.
 3. Continue server foundation, identity/session/RBAC/ownership and seller/shop approval.
 4. Complete canonical catalogue/offers/media, moderation and deterministic search.
@@ -1247,7 +1247,7 @@ This entry supersedes the earlier PR #9 snapshot that called the PR documentatio
 - Review timeline: no unresolved inline review threads were returned. The PR has an owner discussion comment describing the OAuth admin redirect loop and the requested first-admin grant; the implementation now addresses that request. Draft status means final owner review/approval is still outstanding.
 - Security boundary remains: canonical active-admin authorization; strict four-method API and server-derived readiness; no secrets in API responses; revision CAS and audit atomicity; callback bootstrap requires verified configured owner email, no active admin and no prior immutable bootstrap audit; transaction protects account/identity/settings/admin grant/audit; fail-closed and one-time behavior.
 - No provider secrets were inspected or changed. No auth method was enabled by this review, no bootstrap CLI was run, and no PR was merged. Owner live-provider/browser acceptance remains pending.
-- Owner action: review the complete final diff and exact-head CI after the documentation corrections; then explicitly approve/merge PR #9. Do not merge PR #10 first.
+- Owner action: review the complete final diff and exact-head CI after the documentation corrections; then explicitly approve/merge PR #9. PR #11 remains dependent on PR #9 and owner approval.
 
 
 
@@ -1266,3 +1266,10 @@ This entry supersedes the earlier PR #9 snapshot that called the PR documentatio
 - MongoDB integration coverage was aligned with this permanent marker: injected audit failure runs before the successful one-time bootstrap; concurrent attempts for the first owner yield exactly one success; grant revocation does not permit replay.
 - Exact-head CI [46426392267](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426392267) passed on `64699d289ded5525283e04b6b3ba24f63a57eaa7`: lint, model/unit tests, MongoDB integration, type-check and production build.
 - PR #9 remains draft/unmerged. No first-admin CLI command was run, no secrets were inspected, and live provider/browser acceptance remains owner-side.
+
+
+## Account A-only workflow — current correction (2026-11-30)
+- Owner direction: all future Manticore development is handled through this assistant/account only.
+- PR #10 was closed without merge. The authentication settings UI is preserved in Account A's draft PR #11.
+- Active development branch: `feature/account-a-fullstack`, based on `feature/account-a-platform` (PR #9). No changes were merged to `main`.
+- PR #11 exact-head CI and direct component tests have not yet run. The former remote branch `feature/account-b-experience` is still present because this connection cannot delete remote branches; owner deletion is the only remaining cleanup action.
