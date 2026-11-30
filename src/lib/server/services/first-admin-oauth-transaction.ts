@@ -32,6 +32,7 @@ export interface FirstAdminOAuthTransactionRepository {
   connect(): Promise<void>;
   runTransaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T>;
   hasActivePlatformAdmin(session: ClientSession): Promise<boolean>;
+  hasPriorBootstrapAudit(session: ClientSession): Promise<boolean>;
   findIdentity(provider: Provider, subject: string, session: ClientSession): Promise<{ userId: string } | null>;
   findAccount(userId: string, session: ClientSession): Promise<Account | null>;
   findAccountByEmail(email: string, session: ClientSession): Promise<Account | null>;
@@ -100,7 +101,8 @@ export async function bootstrapFirstAdminOAuth(
   try {
     await repository.connect();
     return await repository.runTransaction(async (session) => {
-      if (await repository.hasActivePlatformAdmin(session)) return { ok: false, code: "admin_exists" };
+      if (await repository.hasActivePlatformAdmin(session) ||
+          await repository.hasPriorBootstrapAudit(session)) return { ok: false, code: "admin_exists" };
 
       const existingIdentity = await repository.findIdentity(parsed.data.provider, parsed.data.providerAccountId, session);
       let account: Account | null = null;
@@ -175,6 +177,9 @@ export function createFirstAdminOAuthTransactionRepository(): FirstAdminOAuthTra
         _id: { $in: grants.map((grant) => grant.userId) },
         status: "active",
       }).session(session)) !== null;
+    },
+    async hasPriorBootstrapAudit(session) {
+      return (await AuditEvent.exists({ action: "auth.first_admin.bootstrapped" }).session(session)) !== null;
     },
     async findIdentity(provider, subject, session) {
       const identity = await AuthIdentity.findOne({ provider, providerAccountId: subject })
