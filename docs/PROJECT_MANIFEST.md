@@ -3129,3 +3129,32 @@ Purpose: establish the first protected Admin Control Center route without exposi
 - No admin actions, grant management, auth-method settings UI, seller moderation, financial operation or data export is implemented by this shell.
 - No dependency, schema, route handler or provider changes.
 - Acceptance: exact diff review, lint, model/unit tests, type-check and production build on exact head; owner browser verification requires the owner-run first-admin bootstrap and valid provider environment.
+
+
+## DOC-RECON-72-1 — superseding current-state reconciliation (2026-11-30)
+
+Owner-approved documentation-only batch. This entry supersedes conflicting historical snapshots above; older entries are retained as history and must not be read as current status. Canonical requirements are `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–72. Do not modify that canonical file in this batch.
+
+### Current main baseline
+- Main baseline audited in the project handoff: `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; latest main CI run [46400821233](https://github.com/anshumansukhija-design/Manticore/actions/runs/46400821233) passed.
+- Account A branch `feature/account-a-platform` created from main for this batch. Account B branch `feature/account-b-experience` was not present at audit time.
+- PR #8 remains open/draft and is not merged. Do not merge without owner approval.
+- Main branch protection was reported disabled at audit. Owner policy still prohibits direct commits to main; use reviewed PRs.
+- Owner Codespace currently has uncommitted changes to `package.json` and `next-env.d.ts`; these are local-only and are not part of this remote docs commit. Preserve them.
+
+### Actual implemented backend foundation (not production launch readiness)
+- MongoDB/Mongoose lifecycle and environment validation; local/CI replica-set integration.
+- Canonical UserAccount/AuthIdentity/AccessGrant identity and current-account platform-role checks; server authorization policy foundation.
+- Auth-method settings/readiness/revision/audit services; Google/Apple OAuth callback identity resolution; OTP methods remain unavailable.
+- First-admin bootstrap service, transactional audit, owner CLI and tests exist. Owner has not yet configured provider credentials, completed verified OAuth sign-in or explicitly run the CLI. No active admin is assumed.
+- Append-only AuditEvent protections/writer; seller application/profile/shop foundation; brand/product/variant/SKU/listing/category/attribute models; listing eligibility, public catalogue/category tree/shop directory services; deterministic search suggestions.
+- Protected server-rendered `/admin` landing page is a roadmap shell only, not a functional Admin Control Center.
+
+### Current public surface and limitations
+Routes present on the audited main include `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`, `/brands`, `/brands/[slug]`, `/wishlist`, `/admin`, Auth.js `/api/auth/*` and `/api/search/suggest`. Public demo catalogue/shop content remains synthetic. The database-backed production catalogue and seller storefronts, customer/seller/admin workflows, operational OTP, cart/checkout/orders/inventory/payment/refund/settlement/shipping/returns/support, production AI search, deployment/migrations and production privacy/tenant-isolation evidence are incomplete.
+
+### Requirements range and phase status
+Sections 1–72 are the current canonical requirement range. Sections 71 (30 configurable storefront features) and 72 (admin-governed auth methods) are requirements, not a declaration that all capabilities are implemented. Section 47.9 is the authoritative phase boundary; Section 65.8 is the market-readiness register. Phase 1 launch remains gated by owner market/entity/operating decisions, production identity/tenant security, real catalogue and seller approval, inventory/reservation, deterministic search, customer/cart/checkout/order/payment reconciliation, support/compliance operations and security/restore/release evidence. Wallet, international activation, ads billing, B2B credit, fleet and other explicitly deferred capabilities remain gated.
+
+### Documentation conflicts to resolve in follow-up batches
+This file contains historical entries that contradict later evidence (for example, category route absent/present snapshots and multiple requirement ranges). The current status above supersedes them; do not delete history. Follow-up approved documentation batches should reconcile `BUILD_START_CHECKLIST.md`, `API_CONTRACTS.md`, `DEPENDENCY_MAP.md` and `BATCH_LOG.md` separately.
