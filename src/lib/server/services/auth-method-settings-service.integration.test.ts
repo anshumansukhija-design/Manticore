@@ -123,6 +123,9 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
     assert.equal(await AuditEvent.findOne({ requestId: failedRequestId }).lean(), null);
 
+    // The previous transaction intentionally failed during audit insertion.
+    // Clear that expected error so this assertion reports the success-path failure.
+    transactionFailure = null;
     const succeeded = await updateAuthMethodSettings(
       input,
       { ...dependencies, repository },
