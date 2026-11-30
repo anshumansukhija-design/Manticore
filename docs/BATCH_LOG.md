@@ -1166,3 +1166,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46355900490](https://github.com/anshumansukhija-design/Manticore/actions/runs/46355900490) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`.
 - **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no production brand moderation, seller write/auth, inventory, checkout or market activation.
 - **Next approval:** `PUBLIC-CATALOGUE-SORT-1` exact service/test/page paths approved in manifest.
+
+
+## PUBLIC-CATALOGUE-SORT-1 — persisted public catalogue sorting (2026-11-30)
+- **Approval:** Exact three code paths recorded in manifest; approval CI [46356170284](https://github.com/anshumansukhija-design/Manticore/actions/runs/46356170284) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** DB catalogue supports newest, price ascending and descending. Versioned base64url cursor stores sort key plus listing ID; cursor validation binds to selected sort. Existing shop-profile queries retain ID-based pagination.
+- **Self-review corrections:** CI caught test fixtures that no longer matched the added equal-price listing: fixed the exact-price set assertion and expanded category cursor test to include the additional same-price offer. No production logic was weakened.
+- **Verification:** Exact-head CI [46356805977](https://github.com/anshumansukhija-design/Manticore/actions/runs/46356805977) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no AI ranking, stock/count, seller write/auth, inventory, checkout or market activation.
+- **Next approval:** `PUBLIC-CATALOGUE-SHOP-FILTER-1` exact service/test/page paths approved in manifest.
