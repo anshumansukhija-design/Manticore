@@ -2691,3 +2691,19 @@ Owner direction in Section 72 authorizes a provider-independent persisted policy
 - TypeScript self-review found implicit `any` in three test callbacks because the Mongoose array type is not inferred. The test now narrows the methods array explicitly; runtime model behavior and TypeScript strictness are unchanged.
 - Exact-head CI [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d`: Compose validation, dependency install, lint, all model tests, isolated MongoDB integration, type-check and production build.
 - Verified scope is policy storage only: Google, phone/SMS OTP, email OTP and Apple; all disabled by default. No provider is operational, and no admin settings UI/service or account linking is live.
+
+
+## AUDIT-EVENT-MODEL-1 — approved implementation batch (2026-11-30)
+Purpose: create the provider-independent audit-record data foundation required before privileged admin configuration and security workflows can be enabled.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/audit-event.ts` | Strict Mongoose audit-event model for trusted user/system actors, action, target, optional resource scope, outcome, reason, request correlation and changed-field names | Bounded normalized action/target identifiers; user actor requires trusted UserAccount reference; system actor may omit it; no arbitrary before/after payload, secret, OTP, payment credential, raw KYC/document content, client role/grant or raw IP/user-agent fields; strict schema and useful indexes |
+| `src/lib/server/models/audit-event.test.ts` | Validate actor invariants, identifier/bounds, outcome, reason/correlation, indexes and secret/privilege rejection | Tests fail closed on malformed actor/action/target/scope; ensure no sensitive-value payload fields are accepted |
+| `package.json` | Add audit-event model tests to the explicit `test:models` command | No dependency or lockfile change |
+
+### Boundaries and acceptance
+- Model only: no audit writer/repository, admin route/UI, grant mutation, authentication, migration, database role change or production activation.
+- This model alone does **not** guarantee append-only storage. Before privileged writes are enabled, implement a write-only audit service/collection permission strategy, deny update/delete paths, and test that every privileged mutation records its audit event atomically or safely fails closed.
+- Store only necessary audit metadata; do not persist secrets or unrestricted before/after snapshots. Actor, reason, action and target values must come from trusted server-side context, not client privilege fields.
+- Acceptance: review exact diff; run dedicated/model tests, lint, isolated MongoDB integration, type-check and production build on exact head.
