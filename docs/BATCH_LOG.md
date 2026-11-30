@@ -1176,3 +1176,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Verification:** Exact-head CI [46356805977](https://github.com/anshumansukhija-design/Manticore/actions/runs/46356805977) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no AI ranking, stock/count, seller write/auth, inventory, checkout or market activation.
 - **Next approval:** `PUBLIC-CATALOGUE-SHOP-FILTER-1` exact service/test/page paths approved in manifest.
+
+
+## PUBLIC-CATALOGUE-SHOP-FILTER-1 — persisted public shop filter (2026-11-30)
+- **Approval:** Exact three code paths recorded in manifest; approval CI [46357037493](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357037493) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** Added bounded public shop options from active shops with approved sellers; catalogue filters by normalized public shop slug resolved to Shop ID. Existing shop-profile ID-based query/cursors remain compatible.
+- **Self-review:** Checked public DTO fields, seller approval, direct and aggregate query filters, combined filters, URL/cursor preservation, suspended seller and empty/error fail-closed behavior.
+- **Verification:** Exact-head CI [46357272286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357272286) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `322425c1c10294c016a64398400b83ff8eaf5a47`.
+- **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no shop editing/verification, seller auth, inventory, checkout or market activation.
+- **Next approval:** `PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1` exact service/test/page paths approved in manifest.
