@@ -214,9 +214,16 @@ export async function getPublicOffersByProductSlug(
     .lean();
   const hasMoreCandidates = candidates.length > candidateLimit;
   const candidateIds = candidates.slice(0, candidateLimit);
-  const loadedOffers = await Promise.all(
-    candidateIds.map((candidate) => getPublicListingById(candidate._id.toString())),
-  );
+  const loadedOffers: Array<PublicListingDetail | null> = [];
+  const loadBatchSize = 12;
+  for (let offset = 0; offset < candidateIds.length; offset += loadBatchSize) {
+    const batch = candidateIds.slice(offset, offset + loadBatchSize);
+    loadedOffers.push(
+      ...(await Promise.all(
+        batch.map((candidate) => getPublicListingById(candidate._id.toString())),
+      )),
+    );
+  }
   const eligibleOffers = loadedOffers
     .filter((offer): offer is PublicListingDetail => offer !== null)
     .sort((left, right) =>
