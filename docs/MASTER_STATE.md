@@ -868,3 +868,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Integration tests cover literal metacharacters, case-insensitive matching, active child and inactive category behavior, and filtered pagination.
 - The service/test diff was self-reviewed and a malformed escaping line found during review was replaced with explicit character-by-character escaping. Exact-head CI has not been observed in the current connected tool view; do not mark verified until evidence is available.
 - Next: confirm CI on final code head (or run lint, model tests, MongoDB integration, type-check and build in Codespaces). After CI, the brand directory route/UI is a separate manifest-authorized batch. No browser acceptance, brand moderation/authenticity, product counts, seller write/auth, inventory, checkout or market activation is claimed.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — verified (2026-11-30)
+- Final code head `bc508e37cbfb4da276a35e2f232114c7e17cfab5`; exact-head CI [46361644353](https://github.com/anshumansukhija-design/Manticore/actions/runs/46361644353) passed full CI including MongoDB integration and production build.
+- `listPublicBrands` supports bounded case-insensitive literal-safe name search (80 characters maximum) and active category subtree filtering. Inactive/unknown categories and malformed/overlong inputs fail closed; filters preserve approved-only status and ObjectId cursor pagination.
+- Next approved batch: `PUBLIC-BRAND-PROFILE-READ-1` adds a read-only approved-brand slug resolver and integration coverage; exact paths and privacy projection are recorded in the manifest.
+- Brand directory/profile UI remains synthetic until its separate approved route batches; no brand authenticity, product-count or live-availability claim is made.
