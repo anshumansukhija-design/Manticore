@@ -60,9 +60,25 @@ export default async function HomePage() {
           </div>
           <Link href="/products">Browse catalogue <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="product-grid home-product-grid">
-          {visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}
-        </div>
+        {process.env.MONGODB_URI ? (
+          databaseCatalogueUnavailable || !publicHomePage ? (
+            <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+              The public catalogue is unavailable right now. Synthetic products are not shown in database mode.
+            </p>
+          ) : (
+            <PublicListingGrid
+              items={publicHomePage.items}
+              nextCursor={publicHomePage.nextCursor}
+              hasMoreCandidates={publicHomePage.hasMoreCandidates}
+              nextPageHref={publicHomePage.nextCursor ? "/products?sort=newest&after=" + encodeURIComponent(publicHomePage.nextCursor) : null}
+              emptyHref="/products"
+            />
+          )
+        ) : (
+          <div className="product-grid home-product-grid">
+            {visibleProducts.map((product) => <ProductCard product={product} key={product.id} />)}
+          </div>
+        )}
       </section>
 
       <RecentlyViewedProducts />
