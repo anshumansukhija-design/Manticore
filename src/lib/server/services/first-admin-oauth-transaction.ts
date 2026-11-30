@@ -22,6 +22,11 @@ type Result =
   | { ok: false; code: "invalid" | "not_ready" | "email_mismatch" | "unverified" | "admin_exists" | "unavailable" };
 
 type Account = { id: string; email: string; status: string; emailVerified: Date | null };
+type Denial = Extract<Result, { ok: false }>;
+
+class BootstrapAbort extends Error {
+  constructor(readonly result: Denial) { super(result.code); }
+}
 
 export interface FirstAdminOAuthTransactionRepository {
   connect(): Promise<void>;
@@ -123,7 +128,7 @@ export async function bootstrapFirstAdminOAuth(
         accountId,
         session,
       );
-      if (settingsRevision === null) return { ok: false, code: "not_ready" };
+      if (settingsRevision === null) throw new BootstrapAbort({ ok: false, code: "not_ready" });
 
       await repository.createAdminGrant(accountId, session);
       await repository.appendAudit(accountId, parsed.data.provider, session);
@@ -134,7 +139,8 @@ export async function bootstrapFirstAdminOAuth(
         settingsRevision,
       };
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof BootstrapAbort) return error.result;
     return { ok: false, code: "unavailable" };
   }
 }
