@@ -2944,3 +2944,20 @@ Purpose: add a trusted server-side loader for the canonical account and current 
 - This batch does not expose a route or page, bootstrap the first administrator, mutate grants, enable auth methods, or make seller/customer/admin workflows live.
 - Auth.js session must already have been verified by the framework; loader still rechecks canonical UserAccount status and database grants on every call.
 - Acceptance: inspect exact diff; tests, lint, model tests, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## LOCAL-MONGO-REPLSET-KEYFILE-1 — approved infrastructure correction (2026-11-30)
+Purpose: make the owner-requested single-node MongoDB replica set start securely with authorization, so local and CI transactions can be exercised. The previous CI diagnostics showed MongoDB exits because authenticated replica sets require an internal keyFile.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `.env.example` | Document ignored local keyfile path | No key material committed |
+| `.gitignore` | Ignore generated local MongoDB replica keyfile | Generated secret cannot be staged accidentally |
+| `compose.yaml` | Mount local keyfile read-only and pass it to mongod; retain health and one-shot replica initialization | Compose validates; MongoDB healthy and rs0 primary in CI |
+| `.github/workflows/ci.yml` | Generate ephemeral CI keyfile with restrictive permissions before starting MongoDB | CI initializes replica set, then runs full suite |
+| `README.md`, `docs/BUILD_START_CHECKLIST.md` | Document one-time local keyfile generation and replica init command | Beginner-safe, no destructive volume reset |
+
+### Boundaries
+- Keyfile is local MongoDB member-authentication material, not a production application credential. Generate per environment; never commit or reuse for production.
+- Do not delete or reset existing MongoDB volumes. Existing local volumes may need one-time rs0 initialization after start.
+- Acceptance: Compose validation, MongoDB startup/primary confirmation, full lint/model/integration/typecheck/build CI on exact head.
