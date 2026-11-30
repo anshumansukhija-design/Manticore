@@ -1684,3 +1684,19 @@ Purpose: connect the existing public `/products` route to the verified read-only
 - Initial exact-head CI found React lint errors from JSX inside try/catch. Corrected by limiting try/catch to the service query; JSX now renders outside it.
 - Final code head `ee734c5dc6d3ecb547604f86d18a08fc309f5491`; exact-head CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880) passed Compose validation, dependency install, lint, server/model tests, MongoDB integration, type-check and production build.
 - No seller write route, auth/RBAC, inventory, checkout, production seed/import, migration/index deployment, market activation or local browser acceptance was performed.
+
+
+## PUBLIC-SHOP-READ-1 — resolve public shop identity (owner continuation 2026-11-30)
+
+Purpose: add a read-only resolver for an active persisted Shop public slug and its approved SellerProfile identity, as a prerequisite to connecting shop profile pages to shop-scoped catalogue listings.
+
+### Exact approved code paths — one code batch (2 files)
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Add `getPublicShopBySlug` returning a sanitized public shop/seller DTO | Normalize and validate slug; require active Shop and approved SellerProfile; return only public IDs/names/slugs/description; invalid or unavailable graph returns null |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify persisted public shop lookup | Loopback `manticore_test` integration checks case-normalized slug, public fields, unknown slug and approved seller/shop fixture; reuse existing test fixture cleanup |
+
+### Boundaries
+- No shop route/UI, shop listing pagination, seller edit/write, authentication/RBAC, private/legal/KYC data, address/phone/hours, inventory, checkout, production records, migration/index deployment or market activation is approved in this batch.
+- The next route must resolve shop by slug server-side and use the returned database Shop ID for `listPublicListings({ shopId })`; never accept an arbitrary user-provided Shop ID as the public identity.
+- Acceptance: exact diff review, lint, model tests, MongoDB integration, type-check and production build; no local browser acceptance claimed.
