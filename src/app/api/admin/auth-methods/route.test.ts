@@ -1,0 +1,177 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { AUTH_METHOD_IDS } from "@/lib/server/models/auth-method-settings";
+import type { CurrentAccount } from "@/lib/server/auth/current-account";
+import type { AuthMethodReadiness } from "@/lib/server/auth/auth-method-readiness";
+import type { AuthMethodSettingsSnapshotResult, AuthMethodSettingsUpdateResult } from "@/lib/server/services/auth-method-settings-service";
+import { createAuthMethodSettingsHandlers } from "./route";
+
+const adminId = "aaaaaaaaaaaaaaaaaaaaaaaa";
+const adminAccount: CurrentAccount = {
+  id: adminId,
+  email: "admin@example.test",
+  status: "active",
+  grants: [{
+    userId: adminId,
+    role: "admin",
+    status: "active",
+    scopeId: null,
+  }],
+};
+const customerAccount: CurrentAccount = {
+  ...adminAccount,
+  grants: [],
+};
+
+const methods = AUTH_METHOD_IDS.map((methodId, position) => ({
+  methodId,
+  enabled: false,
+  position,
+}));
+
+const readiness: AuthMethodReadiness[] = AUTH_METHOD_IDS.map((methodId) => ({
+  methodId,
+  credentialsPresent: false,
+  missingEnvironment: ["AUTH_" + methodId.toUpperCase().replaceAll("-", "_") + "_SECRET"],
+  integrationAvailable: methodId === "google" || methodId === "apple",
+  canEnable: false,
+  blockers: [],
+}));
+
+const snapshot: AuthMethodSettingsSnapshotResult = {
+  ok: true,
+  snapshot: { revision: 7, methods },
+};
+
+function responseResult(
+  revision: number,
+  resultMethods = methods,
+): AuthMethodSettingsUpdateResult {
+  return { ok: true, revision, methods: resultMethods };
+}
+
+function handlers(options: {
+  account?: CurrentAccount | null;
+  snapshot?: AuthMethodSettingsSnapshotResult;
+  update?: AuthMethodSettingsUpdateResult;
+  readiness?: AuthMethodReadiness[];
+  onUpdate?: (input: unknown) => void;
+} = {}) {
+  return createAuthMethodSettingsHandlers({
+    getAccount: async () => options.account === undefined ? adminAccount : options.account,
+    getSnapshot: async () => options.snapshot ?? snapshot,
+    updateSettings: async (input) => {
+      options.onUpdate?.(input);
+      return options.update ?? responseResult(8);
+    },
+    getReadiness: () => options.readiness ?? readiness,
+  });
+}
+
+function patchRequest(body: unknown): Request {
+  return new Request("http://localhost/api/admin/auth-methods", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+function patchBody(overrides: Record<string, unknown> = {}) {
+  return {
+    expectedRevision: 7,
+    methods,
+    changeReason: "Update authentication settings",
+    ...overrides,
+  };
+}
+
+test("GET requires a canonical active admin account", async () => {
+  const unauthenticated = await handlers({ account: null }).GET();
+  assert.equal(unauthenticated.status, 401);
+
+  const forbidden = await handlers({ account: customerAccount }).GET();
+  assert.equal(forbidden.status, 403);
+});
+
+test("GET returns current revision, all four methods and safe readiness", async () => {
+  const response = await handlers().GET();
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+
+  const payload = await response.json() as {
+    data: { revision: number; methods: Array<{ methodId: string; readiness: AuthMethodReadiness }> };
+  };
+  assert.equal(payload.data.revision, 7);
+  assert.deepEqual(payload.data.methods.map((entry) => entry.methodId), [...AUTH_METHOD_IDS]);
+  assert.equal(payload.data.methods.length, 4);
+  assert.ok(payload.data.methods.every((entry) => typeof entry.readiness.canEnable === "boolean"));
+  assert.equal(JSON.stringify(payload).includes("CLIENT_SECRET_VALUE"), false);
+});
+
+test("GET fails closed for unavailable or invalid snapshot data", async () => {
+  const unavailable = await handlers({
+    snapshot: { ok: false, code: "unavailable" },
+  }).GET();
+  assert.equal(unavailable.status, 503);
+
+  const invalid = await handlers({
+    snapshot: {
+      ok: true,
+      snapshot: {
+        revision: 0,
+        methods,
+      },
+    } as unknown as AuthMethodSettingsSnapshotResult,
+  }).GET();
+  assert.equal(invalid.status, 503);
+});
+
+test("PATCH rejects malformed JSON, unknown keys and duplicate method IDs", async () => {
+  const api = handlers();
+  const malformed = await api.PATCH(new Request("http://localhost/api/admin/auth-methods", {
+    method: "PATCH",
+    body: "{not-json",
+  }));
+  assert.equal(malformed.status, 400);
+
+  const extra = await api.PATCH(patchRequest(patchBody({ clientRole: "admin" })));
+  assert.equal(extra.status, 400);
+
+  const duplicate = methods.map((entry) => ({ ...entry }));
+  duplicate[1].methodId = duplicate[0].methodId;
+  const invalidMethods = await api.PATCH(patchRequest(patchBody({ methods: duplicate })));
+  assert.equal(invalidMethods.status, 400);
+});
+
+test("PATCH delegates validated settings and returns the complete response", async () => {
+  let received: unknown;
+  const api = handlers({
+    onUpdate: (input) => { received = input; },
+    update: responseResult(8),
+  });
+  const response = await api.PATCH(patchRequest(patchBody()));
+  assert.equal(response.status, 200);
+
+  const request = received as Record<string, unknown>;
+  assert.equal(request.expectedRevision, 7);
+  assert.equal(typeof request.requestId, "string");
+  assert.match(request.requestId as string, /^[0-9a-f-]{36}$/i);
+  assert.equal("userId" in request, false);
+  assert.equal("role" in request, false);
+
+  const payload = await response.json() as { data: { revision: number; methods: unknown[] } };
+  assert.equal(payload.data.revision, 8);
+  assert.equal(payload.data.methods.length, 4);
+});
+
+test("PATCH maps revision conflicts and never bypasses the settings service", async () => {
+  const conflict = await handlers({
+    update: { ok: false, code: "conflict" },
+  }).PATCH(patchRequest(patchBody()));
+  assert.equal(conflict.status, 409);
+
+  const forbidden = await handlers({
+    update: { ok: false, code: "forbidden" },
+  }).PATCH(patchRequest(patchBody()));
+  assert.equal(forbidden.status, 403);
+});
