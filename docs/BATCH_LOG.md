@@ -1029,3 +1029,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review/CI fixes:** First exact code CI failed type-check for implicit-any projection callbacks; explicit callback types added. Integration then failed because fixture slugs were unique but assertions expected fixed slugs; assertions now use the same suffix helper. The first integration test used fixed slugs; final fixtures are per-run unique. No private seller SKU/ID in public DTO.
 - **Verification:** Final commit `b4a9570607e02290c7f60f64a53e124580528579`; exact-head GitHub Actions run [46326714635](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326714635) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Limitations:** No route/UI, list/search/pagination, seller write service, auth/RBAC, migration/index deployment, production records or local browser acceptance.
+
+
+## PUBLIC-PRODUCT-OFFERS-1 — product slug eligible-offer aggregation (2026-11-30)
+- **Approval:** Exact two paths recorded in `docs/PROJECT_MANIFEST.md` before implementation; approval CI [46327110097](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327110097) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`.
+- **Implementation:** Approved Product slug lookup; active candidate Listings; reused public detail and eligibility; deterministic price/ID sort; bounded 100-candidate scan; 12 concurrent detail loads; incomplete-candidate indicator.
+- **Self-review:** Added bounded fan-out after review; integration tests use unique slugs/SKUs and loopback-only `manticore_test`. No seller SKU/private fields in DTO; no route, UI, API, seed or migration.
+- **Verification:** Code commit `c15ba92d327a02afdc7b57c6d732004c45a748d1`; exact-head GitHub Actions run [46327363243](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327363243) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Limitations:** No public route/UI, marketplace-wide pagination, auth/RBAC, checkout, production data or local browser acceptance.

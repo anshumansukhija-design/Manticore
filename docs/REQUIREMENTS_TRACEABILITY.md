@@ -628,3 +628,12 @@ This row does not complete seller RBAC, listing write service, database-backed p
 | PUBLIC-LISTING-READ-01 | Read active Listing by ID; load exact related graph; apply eligibility; return sanitized public DTO or null | `src/lib/server/services/public-catalogue.ts`, MongoDB integration test; exact-head CI 46326714635 | implemented for one listing detail; no collection query or route |
 
 Integration coverage includes a valid linked graph, draft Product, Shop/Seller mismatch, missing Brand, wrong ProductVariant and invalid ID. No production records or index deployment are included.
+
+
+## PUBLIC-PRODUCT-OFFERS-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PUBLIC-PRODUCT-OFFERS-01 | Return eligible active seller offers for an approved Product slug, deterministically sorted and bounded | `src/lib/server/services/public-catalogue.ts`, MongoDB integration; exact-head CI 46327363243 | implemented as read-only offer service; no route or marketplace pagination |
+
+Integration verifies two eligible offers sorted by price, plus exclusion of mismatched Shop/Seller and ProductVariant/Product graph. Bounded candidate scan may be incomplete and is surfaced through `hasMoreCandidates`.

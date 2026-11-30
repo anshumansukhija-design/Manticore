@@ -266,3 +266,12 @@ Product may store an attribute snapshot in `src/lib/server/models/catalogue.ts`:
 - Calls `evaluateListingEligibility`; missing or mismatched related records fail closed (null).
 - Returns a typed public DTO with listing price/currency/condition and safe product/category/seller/shop/brand/variant fields. Seller SKU, internal sellerId and inventory/payment data are not returned.
 - No route, public listing collection/search, pagination, seller write service, auth/RBAC, migration/index deployment or public-market activation is implemented.
+
+
+## PUBLIC-PRODUCT-OFFERS-1 — implemented offer aggregation slice (2026-11-30)
+
+`src/lib/server/services/public-catalogue.ts` exports `getPublicOffersByProductSlug(slug, { limit })`:
+- Finds an approved canonical Product by normalized slug; invalid/unknown/draft product returns an empty result.
+- Queries active Listing candidates in ascending priceMinor then ID order, bounded to at most 100 candidates; loads public detail in batches of 12 and reuses the cross-model eligibility validator.
+- Returns sanitized public offers and `hasMoreCandidates` when the bounded scan may not include all candidates. Offer DTO does not expose seller SKU, sellerId, inventory or payment fields.
+- No public route, product page, checkout, search/pagination across the marketplace, seller write service or production activation is implemented.

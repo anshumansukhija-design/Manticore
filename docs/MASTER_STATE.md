@@ -717,3 +717,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Added read-only listing-by-ID service using exact related records and cross-model eligibility. Ineligible or incomplete graph returns null. DTO is sanitized and excludes seller SKU/private seller fields.
 - Integration covers valid linked graph, hidden draft Product, shop/seller mismatch, missing Brand, wrong ProductVariant and invalid ID; fixture slugs/SKUs are unique per run and cleaned.
 - CI initially exposed two defects (implicit-any projection callbacks and static expected fixture slugs); both were corrected, and the final exact-head run passed. No route/UI or local browser acceptance; current storefront remains synthetic.
+
+
+## PUBLIC-PRODUCT-OFFERS-1 — verified eligible-offer aggregation (2026-11-30)
+- Exact code head `c15ba92d327a02afdc7b57c6d732004c45a748d1`; exact-head CI [46327363243](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327363243) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Added product-slug offer aggregation: approved Product only, active Listing candidates, reused eligibility validator, deterministic price/ID ordering, bounded candidate scan and 12-at-a-time detail loading.
+- Integration confirms eligible offers sorted by minor-unit price and invalid/mismatched offers excluded. `hasMoreCandidates` warns when candidate scan may be incomplete.
+- Read-only service only; no product route/UI, checkout, seller write service, auth/RBAC, production data, migration/index deployment or local browser acceptance.

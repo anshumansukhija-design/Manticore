@@ -300,3 +300,13 @@ Read-only listing detail service and MongoDB integration test are implemented; e
 3. Resolve auth/session before seller write service; this read service is not seller authorization.
 4. Add route/UI integration only after public query and database/index migration plan are reviewed; no routes are added by this batch.
 5. Keep production database empty until approved migration, data import and moderation gates are complete.
+
+
+## PUBLIC-PRODUCT-OFFERS-1 dependency closure (2026-11-30)
+
+Eligible product-offer aggregation is implemented and exact-head CI passed. Next dependency sequence:
+1. Add a paginated public listing collection query with deterministic cursor semantics and explicit handling of filtered/ineligible candidates.
+2. Define product detail page contract that uses canonical Product data plus eligible seller offers; keep synthetic storefront fallback until real data and route acceptance are approved.
+3. Resolve auth/session before seller write service, inventory changes, cart or checkout.
+4. Add route/UI integration only after public query pagination, API boundaries, index/migration plan and responsive/accessibility acceptance.
+5. No production seed/import, public market activation or DB index deployment is included.

@@ -1599,3 +1599,11 @@ Purpose: support a product detail view that shows eligible seller offers for a c
 - Product slug does not authorize seller data; DTO remains sanitized and excludes seller SKU, sellerId, inventory, payment and private account fields.
 - No product route/UI, seller write service, auth/RBAC, checkout, migration/index deployment, seed or market activation is approved. No local DB/browser acceptance is claimed.
 - Acceptance requires exact-path diff review, MongoDB integration, model tests, lint, type-check and production build in GitHub Actions.
+
+
+### PUBLIC-PRODUCT-OFFERS-1 — implementation and exact-head CI closure (2026-11-30)
+- Exact approved code paths: `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts` (2-file code batch; no package/dependency change).
+- Added `getPublicOffersByProductSlug`: finds only approved canonical Product, selects active listing candidates sorted by price then ID, loads each through the verified public detail service, filters ineligible graphs, returns eligible offers in deterministic price order and a `hasMoreCandidates` indicator when the bounded candidate scan may omit further candidates.
+- Candidate scan is bounded (at most 100 active listings) and detail loads are batched at 12 concurrent requests to avoid unbounded DB fan-out.
+- Exact final code commit `c15ba92d327a02afdc7b57c6d732004c45a748d1` passed GitHub Actions [46327363243](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327363243): Compose validation, install, lint, model tests, MongoDB integration, type-check and production build.
+- Integration covers two eligible offers sorted by price and exclusion of shop/seller and variant/Product mismatches; invalid/draft product slug returns no offers. No route/UI, migration/index deployment, seed or local DB/browser acceptance was performed.

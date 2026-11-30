@@ -575,3 +575,13 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Final exact-head CI [46326714635](https://github.com/anshumansukhija-design/Manticore/actions/runs/46326714635) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] No route/UI, collection pagination/search, auth/RBAC, production migration/index deployment, seed or local browser acceptance was performed.
 - [x] CI defects were recorded and corrected: projection callback typing and dynamic fixture slug assertions.
+
+
+## PUBLIC-PRODUCT-OFFERS-1 QA evidence — 2026-11-30
+- [x] Only approved Product slug is queried; invalid/unknown/draft product returns empty offers.
+- [x] Active listing candidates are sorted by priceMinor then ID.
+- [x] Eligibility validator excludes mismatched Shop/Seller and ProductVariant/Product records.
+- [x] Integration confirms two eligible offers returned in ascending price order.
+- [x] Candidate scan is bounded to 100 and detail loading concurrency to 12; possible incomplete scan is reported.
+- [x] Exact-head CI [46327363243](https://github.com/anshumansukhija-design/Manticore/actions/runs/46327363243) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] No route/UI, marketplace pagination, seller write/auth, checkout, migration/index deployment, seed or local browser acceptance was performed.
