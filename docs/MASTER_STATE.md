@@ -738,3 +738,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Product detail now prefers eligible DB-backed public offers when configured; empty/error states remain clearly separated from the labeled synthetic fallback.
 - Read-only offer component displays only sanitized public product/offer fields; no stock or checkout is asserted.
 - Owner browser/responsive/keyboard/screen-reader acceptance remains pending; no production records or seller write flow added.
+
+
+## PUBLIC-CATALOGUE-UI-1 — database-backed public catalogue (2026-11-30)
+- Code head `ee734c5dc6d3ecb547604f86d18a08fc309f5491`; exact-head CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880) passed Compose, install, lint, server/model tests, MongoDB integration, type-check and production build.
+- `/products` now prefers eligible DB-backed public listings when configured. Cards show sanitized public fields and cursor continuation; no seller-private SKU, stock, ratings or checkout claims.
+- DB results are never mixed with demo records. Invalid cursors are rejected; empty DB results and DB failures disclose the synthetic fallback. Search/filter/sort and total count remain demo-only/unavailable in DB mode.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No production records, seller write/auth flow, inventory, checkout, migration/index deployment or market activation.
+- Next safe storefront step: connect public shop profiles to persisted shop identity and eligible shop-scoped listings, with explicit demo fallback; do not add seller editing before auth/RBAC.

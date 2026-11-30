@@ -1055,3 +1055,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** typed public DTO; DB lookup gated by `MONGODB_URI` and lazily imported; real offers never mixed with synthetic items; empty result vs connection failure distinguished; private seller data and seller SKU excluded; no stock or checkout assertion; internal navigation uses Next Link.
 - **Verification:** code head `1a31f7d6b88764b1255ed5a0ab134108d931b8eb`; exact-head CI [46328757042](https://github.com/anshumansukhija-design/Manticore/actions/runs/46328757042) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - **Not done:** local browser acceptance, production data/import, seller auth/write flow, inventory, cart, checkout or market activation.
+
+
+## PUBLIC-CATALOGUE-UI-1 — database-backed public catalogue (2026-11-30)
+- **Approval:** Exact 2 code paths were recorded in `docs/PROJECT_MANIFEST.md`; approval CI [46346410200](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346410200) passed.
+- **Changed paths:** `src/app/products/page.tsx`, `src/components/public-listing-grid.tsx`.
+- **Implementation:** DB-first eligible public listings when configured, sanitized cards, currency-formatted minor-unit prices, optional public attributes/brand/variant, ObjectId cursor continuation and clear synthetic fallback disclosure.
+- **Self-review:** Confirmed no DB/demo mixing, no seller-private SKU or stock, no fake ratings/checkout, invalid cursor handling and internal Next Link navigation. Initial CI lint rejected JSX inside try/catch; moved JSX outside catch and reran exact-head checks.
+- **Verification:** Final code head `ee734c5dc6d3ecb547604f86d18a08fc309f5491`; exact-head CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- **Not done:** local browser acceptance, production seed/import, migration/index deployment, seller auth/write, inventory, cart, checkout or market activation.

@@ -1675,3 +1675,12 @@ Purpose: connect the existing public `/products` route to the verified read-only
 - Use the existing bounded cursor service and its `nextCursor`/`hasMoreCandidates`; do not claim total counts, facets, DB search, or sorting/filtering that the service does not implement.
 - No seller/admin write route, auth/RBAC, inventory, cart/checkout, migration/index deployment, seed, production data import or market activation is approved. No local browser acceptance is claimed.
 - Acceptance requires exact-path diff review, lint, model tests, MongoDB integration, type-check and production build in GitHub Actions; owner browser/responsive/keyboard/screen-reader review remains pending.
+
+
+## PUBLIC-CATALOGUE-UI-1 — completion evidence (2026-11-30)
+- Implemented the approved 2-file batch: `src/app/products/page.tsx` and `src/components/public-listing-grid.tsx`.
+- The public `/products` route now uses the read-only listing service when `MONGODB_URI` is configured and eligible records are returned. It renders sanitized public product/category/shop/brand/price/condition/variant/attribute fields and cursor-based Load more navigation.
+- Database mode does not render synthetic filters or mix demo records. Invalid cursors fail with a clear restart link; an empty first DB page or DB lookup failure is disclosed before the separate synthetic fallback.
+- Initial exact-head CI found React lint errors from JSX inside try/catch. Corrected by limiting try/catch to the service query; JSX now renders outside it.
+- Final code head `ee734c5dc6d3ecb547604f86d18a08fc309f5491`; exact-head CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880) passed Compose validation, dependency install, lint, server/model tests, MongoDB integration, type-check and production build.
+- No seller write route, auth/RBAC, inventory, checkout, production seed/import, migration/index deployment, market activation or local browser acceptance was performed.

@@ -605,3 +605,13 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Internal navigation uses framework links; responsive grid and semantic sections/labels included.
 - [x] Exact-head CI [46328757042](https://github.com/anshumansukhija-design/Manticore/actions/runs/46328757042) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - [ ] Owner browser, mobile layout, keyboard/touch and screen-reader acceptance pending; no production seed/migration or market activation.
+
+
+## PUBLIC-CATALOGUE-UI-1 QA evidence — 2026-11-30
+- [x] Database query runs only when `MONGODB_URI` is configured and uses a lazy service import.
+- [x] Database listings render only when returned by the eligibility-enforcing read service; synthetic listings are never mixed into DB results.
+- [x] Public cards use sanitized DTO fields and framework links; no seller SKU, stock, rating, wishlist-sync or checkout claim.
+- [x] Cursor is validated; continuation uses service `nextCursor`; no total count is claimed.
+- [x] Empty DB first page and DB lookup failure disclose separate synthetic fallback; invalid cursor offers a restart.
+- [x] Exact-head CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- [ ] Owner browser/mobile/responsive, keyboard/touch and screen-reader acceptance pending; no production seed/import, migration/index deployment or market activation.

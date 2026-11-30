@@ -326,4 +326,17 @@ Bounded cursor listing service and integration coverage are implemented; exact-h
 
 The existing product detail route now consumes the verified read-only public offer service when `MONGODB_URI` is present. Eligible DB offers render in a dedicated responsive component. If no eligible offer is returned, the synthetic fallback is separately labeled; database errors have a distinct fallback notice.
 
-Next: connect the public catalogue/browse route to `listPublicListings` with cursor pagination and explicit synthetic demo fallback. Owner browser acceptance is still required. Seller write actions, auth, inventory, cart and checkout remain blocked.
+Completed: `/products` now consumes `listPublicListings` with cursor pagination and a separately disclosed synthetic fallback (exact-head CI 46346971880 passed). Owner browser acceptance is still required.
+
+Next: connect public shop profile pages to persisted Shop/Seller identity and shop-scoped eligible listings, using the existing read-only service and explicit demo fallback. Resolve auth/session before any seller editing, listing creation, inventory, cart or checkout.
+
+
+## PUBLIC-CATALOGUE-UI-1 dependency closure (2026-11-30)
+The public catalogue route now consumes the verified bounded cursor service. Exact code head `ee734c5dc6d3ecb547604f86d18a08fc309f5491` passed CI [46346971880](https://github.com/anshumansukhija-design/Manticore/actions/runs/46346971880), including lint, MongoDB integration, type-check and build.
+
+Next dependency sequence:
+1. Resolve persisted Shop by public slug and SellerProfile display identity through a read-only service, reusing eligibility checks.
+2. Show shop-scoped public listings using `listPublicListings({ shopId })`; never trust a URL-supplied shop ID without resolving it from an approved public Shop record.
+3. Keep synthetic shop fixtures separately labeled when no DB shop exists or lookup fails.
+4. Owner browser acceptance for catalogue/shop navigation, pagination, responsive behavior, keyboard/touch and screen-reader status.
+5. Seller edit/write, auth/RBAC, inventory, checkout, production seed/import and migration/index deployment remain blocked.

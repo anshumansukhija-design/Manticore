@@ -655,3 +655,12 @@ Integration verifies two eligible shop listings across successive pages, exclude
 | PUBLIC-PRODUCT-DETAIL-UI-01 | Prefer eligible database-backed offers on product detail; safely disclose synthetic fallback | `src/app/products/[slug]/page.tsx`, `src/components/public-product-offers.tsx`; exact-head CI 46328757042 | implemented read-only; no seller write/checkout |
 
 The component uses sanitized public DTO fields and labels offer condition, shop/seller profile names, price/currency and optional variant. It does not show stock, seller SKU or checkout affordance.
+
+
+## PUBLIC-CATALOGUE-UI-1 — implementation evidence (2026-11-30)
+
+| Requirement ID | Requirement / bounded implementation | Evidence | Status |
+|---|---|---|---|
+| PUBLIC-CATALOGUE-UI-01 | Public `/products` route consumes eligible DB listings, sanitized responsive cards, cursor pagination and explicit synthetic fallback | `src/app/products/page.tsx`, `src/components/public-listing-grid.tsx`; exact-head CI 46346971880 | implemented read-only; DB search/filter/sort and total count not implemented |
+
+Database mode does not mix synthetic listings, displays only public DTO fields and makes no stock, review, wishlist-sync or checkout claims. Empty/error fallback is disclosed. Owner browser acceptance and production data activation remain pending.
