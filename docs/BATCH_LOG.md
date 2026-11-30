@@ -1202,3 +1202,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - CI exposed two fixture issues after adding the child category: a broad text query matched the child product, and price-high expected the parent-only highest price. Replaced the search term with unique `DISTINCTIVE` and updated the price-high expected order to include the child listing.
 - Final exact-head CI [46358810168](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358810168) passed Compose, install, lint, model tests, MongoDB integration, type-check and build.
 - Category subtree service behavior remained unchanged during these test-only corrections.
+
+
+## PUBLIC-CATALOGUE-CONDITION-FILTER-1 — persisted listing condition filter (2026-11-30)
+- **Approval:** Exact service, integration-test and catalogue-page paths approved in `docs/PROJECT_MANIFEST.md`.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** Database public listings filter by allowlisted `new`, `refurbished`, or `used` condition. The condition combines with existing category subtree, brand, shop, query, price and sort filters and is retained in cursor URLs. Demo mode explicitly reports `used` as unavailable rather than misrepresenting unrelated fixture results.
+- **Self-review:** Inspected direct Listing and Product/Listing aggregation conditions, invalid value handling, filter URL preservation, cursor continuity and demo fallback behavior. Latest corrective commit makes unsupported demo condition fail closed.
+- **Verification:** Exact-head CI [46359329210](https://github.com/anshumansukhija-design/Manticore/actions/runs/46359329210) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `3888b7a79c365395b862b77d790832f9069def61`.
+- **Not done:** Browser/mobile/keyboard/screen-reader acceptance; no seller editing/auth, inventory, cart, checkout, production index deployment or market activation.
+- **Next approved batch:** `PUBLIC-BRAND-DIRECTORY-READ-1` is approved for the existing public catalogue service and its MongoDB integration test only; route/UI is separate.
