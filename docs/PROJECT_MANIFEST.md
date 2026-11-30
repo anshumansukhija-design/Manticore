@@ -2044,3 +2044,13 @@ Purpose: connect the existing condition filter to persisted active Listing condi
 ### Boundaries
 - Read-only public listing filter only; no listing condition edits, seller write/auth, inventory, schema/dependency, production index deployment, cart, checkout or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — final test correction and verification
+- Final test used a unique non-stopword search term and updated price-high expectations for the newly included child-category listing; this preserves intended search/category semantics and makes the fixture deterministic.
+- Exact-head CI [46358810168](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358810168) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `dfeb6de6b1067cb90e41640cb235fc1a01050fb0`.
+
+## PUBLIC-CATALOGUE-CONDITION-FILTER-1 — approved (2026-11-30)
+- Exact paths, acceptance and boundaries are approved in the preceding manifest section.
+- Condition values are restricted to existing Listing model values: `new`, `refurbished`, `used`.
+- Condition filter must be applied to persisted active listings in both direct Listing query and Product/Listing aggregation; no schema or model change is authorized.
