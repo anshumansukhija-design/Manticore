@@ -785,71 +785,119 @@ export interface PublicShopDirectoryPage {
   hasMoreCandidates: boolean;
 }
 
+function escapeShopSearchQuery(query: string): string {
+  return Array.from(query, (character) => {
+    switch (character) {
+      case ".":
+      case "*":
+      case "+":
+      case "?":
+      case "^":
+      case "$":
+      case "{":
+      case "}":
+      case "(":
+      case ")":
+      case "|":
+      case "[":
+      case "]":
+      case "\\":
+        return "\\" + character;
+      default:
+        return character;
+    }
+  }).join("");
+}
+
+type PublicShopSearchRecord = {
+  _id: Types.ObjectId;
+  name: string;
+  slug: string;
+  description?: string;
+  seller: {
+    displayName: string;
+    slug: string;
+  };
+};
+
 export async function listPublicShops(options: {
   limit?: number;
   after?: string | null;
+  query?: string;
 } = {}): Promise<PublicShopDirectoryPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
     ? Math.min(100, Math.max(1, requestedLimit))
     : 100;
   const after = options.after ?? null;
+  const query = options.query?.trim() ?? "";
+  const emptyPage = (): PublicShopDirectoryPage => ({
+    items: [],
+    nextCursor: null,
+    hasMoreCandidates: false,
+  });
 
-  if (after !== null && !Types.ObjectId.isValid(after)) {
-    return { items: [], nextCursor: null, hasMoreCandidates: false };
-  }
+  if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
+  if (query.length > 80) return emptyPage();
 
   await connectToDatabase();
-  const filter: Record<string, unknown> = { status: "active" };
-  if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
+  const shopFilter: Record<string, unknown> = { status: "active" };
+  if (after !== null) shopFilter._id = { $gt: new Types.ObjectId(after) };
 
-  const scanLimit = 100;
-  const candidates = await Shop.find(filter)
-    .sort({ _id: 1 })
-    .limit(scanLimit + 1)
-    .select("_id sellerId name slug description")
-    .lean();
-  const hasMoreCandidateRecords = candidates.length > scanLimit;
-  const candidateShops = candidates.slice(0, scanLimit);
-  const sellerIds = candidateShops.map((shop) => shop.sellerId);
-  const approvedSellers = await SellerProfile.find({
-    _id: { $in: sellerIds },
-    status: "approved",
-  })
-    .select("_id displayName slug")
-    .lean();
-  const sellersById = new Map(
-    approvedSellers.map((seller) => [seller._id.toString(), seller]),
-  );
-
-  const eligibleShops: PublicShopProfile[] = [];
-  for (const shop of candidateShops) {
-    const seller = sellersById.get(shop.sellerId.toString());
-    if (!seller) continue;
-    eligibleShops.push({
-      shop: {
-        id: shop._id.toString(),
-        name: shop.name,
-        slug: shop.slug,
-        description: shop.description ?? "",
-      },
-      seller: {
-        displayName: seller.displayName,
-        slug: seller.slug,
-      },
-    });
+  const sellerMatch: Record<string, unknown> = { "seller.status": "approved" };
+  if (query) {
+    const escapedQuery = escapeShopSearchQuery(query);
+    const regex = { $regex: escapedQuery, $options: "i" };
+    sellerMatch.$or = [
+      { name: regex },
+      { slug: regex },
+      { description: regex },
+      { "seller.displayName": regex },
+      { "seller.slug": regex },
+    ];
   }
 
-  const hasMoreCandidates =
-    hasMoreCandidateRecords || eligibleShops.length > limit;
-  const items = eligibleShops.slice(0, limit);
-  let nextCursor: string | null = null;
+  const candidates = await Shop.aggregate<PublicShopSearchRecord>([
+    { $match: shopFilter },
+    {
+      $lookup: {
+        from: SellerProfile.collection.name,
+        localField: "sellerId",
+        foreignField: "_id",
+        as: "seller",
+      },
+    },
+    { $unwind: "$seller" },
+    { $match: sellerMatch },
+    { $sort: { _id: 1 } },
+    { $limit: limit + 1 },
+    {
+      $project: {
+        _id: 1,
+        name: 1,
+        slug: 1,
+        description: 1,
+        "seller.displayName": 1,
+        "seller.slug": 1,
+      },
+    },
+  ]).option({ maxTimeMS: 3000 }).exec();
 
-  if (eligibleShops.length > limit) {
-    nextCursor = items.at(-1)?.shop.id ?? null;
-  } else if (hasMoreCandidateRecords) {
-    nextCursor = candidateShops.at(-1)?._id.toString() ?? null;
-  }
+  const hasMoreCandidates = candidates.length > limit;
+  const pageCandidates = candidates.slice(0, limit);
+  const items: PublicShopProfile[] = pageCandidates.map((shop) => ({
+    shop: {
+      id: shop._id.toString(),
+      name: shop.name,
+      slug: shop.slug,
+      description: shop.description ?? "",
+    },
+    seller: {
+      displayName: shop.seller.displayName,
+      slug: shop.seller.slug,
+    },
+  }));
+  const nextCursor = hasMoreCandidates ? items.at(-1)?.shop.id ?? null : null;
 
   return { items, nextCursor, hasMoreCandidates };
 }
