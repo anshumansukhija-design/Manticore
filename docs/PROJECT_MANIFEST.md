@@ -3086,3 +3086,19 @@ Purpose: provide the transaction-safe server service that an eventual owner-run 
 - No method is enabled unless current server readiness says credentials are present and integration is enableable. OTP remains disabled.
 - No CLI/script, package script, Auth.js route/UI, credential changes, production deployment or normal account/admin workflow is included in this batch. A separate subsequent 1–2-file batch may add the owner-run CLI and package script after this service is verified.
 - Acceptance: inspect complete diff; run focused service tests, existing model/integration suite, lint, type-check and production build on exact head; run the new MongoDB integration test on authenticated local/CI rs0.
+
+
+## FIRST-ADMIN-BOOTSTRAP-CLI-1 — approved owner-run command batch (2026-11-30)
+Purpose: expose the already-verified bootstrap service as a deliberately guarded one-time local/operator command. The command must never execute during build, app startup, CI, request handling or deployment.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/scripts/bootstrap-first-admin.ts` | Owner-invoked CLI requiring an explicit provider and confirmation flag; calls only `bootstrapFirstAdmin`; prints non-secret result and exits nonzero on denial | Reject missing/extra/unsupported arguments; no secret output; no automatic execution; no database operation without explicit confirmation |
+| `package.json` | Add `bootstrap:first-admin` npm script | Runs the CLI with Node env-file support and React server condition; no new dependency |
+
+### Boundaries
+- Requires owner to configure `MANTICORE_BOOTSTRAP_ADMIN_EMAIL`, `MONGODB_URI`, `AUTH_SECRET`, `AUTH_URL`, and the selected provider's OAuth credentials in private environment settings.
+- Owner must first complete the selected provider's verified OAuth sign-in so the canonical active UserAccount and AuthIdentity exist.
+- The command does not create an account, request credentials, set arbitrary user IDs, or expose a public endpoint. It only bootstraps the configured owner identity already persisted by the verified callback.
+- The command is not run by the assistant. Owner explicitly runs it once after reviewing the environment and selected provider.
+- Acceptance: CLI guard tests or safe argument-path checks, lint, full model and MongoDB integration suites, type-check and production build on exact head.
