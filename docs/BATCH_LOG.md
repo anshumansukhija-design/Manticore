@@ -1545,3 +1545,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Updated OAuth readiness to integration-available after provider wiring and account resolver were verified. Credential presence remains separate from integration status; OTP methods remain blocked.
 - Updated tests for missing/complete OAuth env and secret/URL non-disclosure; self-review removed duplicate assertions.
 - Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`: Compose, install, lint, model/auth tests, isolated MongoDB integration, type-check and build.
+
+
+## LOCAL-MONGO-REPLSET-KEYFILE-1 — replica set startup correction (2026-11-30)
+- Owner's replica-set change initially failed because authenticated replica sets require a keyFile. CI diagnostics exposed a shell-command argument issue and missing keyfile mount; corrected by generating the keyfile in a named Docker volume with MongoDB ownership/mode.
+- Compose now has separate keyfile preparation and idempotent replica initialization services; CI waits for healthy MongoDB and records diagnostics on failure.
+- Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36` through lint, model/integration tests, type-check and production build.

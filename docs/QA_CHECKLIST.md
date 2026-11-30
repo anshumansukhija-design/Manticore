@@ -709,3 +709,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Complete OAuth credentials make methods eligible for admin enablement; absent credentials block; phone/email OTP remain unavailable.
 - [x] Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`.
 - [ ] Persisted admin enablement, initial admin bootstrap, provider credentials/callback domain, login UI, recovery/rate limiting and private-route acceptance remain pending.
+
+
+## MongoDB replica set test environment — 2026-11-30
+- [x] Generated internal keyfile stored in Docker named volume, not repository; MongoDB reads it read-only with restrictive ownership/mode.
+- [x] CI starts authenticated rs0, confirms health/primary, and runs MongoDB integration tests.
+- [x] Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36`.
+- [ ] Owner Codespace local startup/transaction test remains to be confirmed; do not reset existing volumes.

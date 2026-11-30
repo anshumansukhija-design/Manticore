@@ -1150,3 +1150,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Phone/email OTP remain blocked because delivery/verification adapters and abuse controls are not implemented.
 - Exact-head CI [46387479942](https://github.com/anshumansukhija-design/Manticore/actions/runs/46387479942) passed on `debb4248f25a345d17c99f8ea4557b2cefad1888`.
 - Methods remain disabled in stored settings. Admin settings mutation/route, bootstrap admin, real credentials, login UI, recovery/rate limits and private-route RBAC are not live.
+
+
+## LOCAL-MONGO-REPLSET-KEYFILE-1 — exact-head verified (2026-11-30)
+- Local/CI MongoDB is an authenticated single-node replica set for transaction testing. Internal keyfile is generated in a named Docker volume and mounted read-only; no keyfile material is committed.
+- CI prepares keyfile, starts MongoDB, verifies health, initializes rs0 and runs full verification.
+- Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36`, including MongoDB integration, lint, model tests, type-check and build.
+- Local Codespace setup instructions include initialization commands; existing named data volumes are preserved.

@@ -2961,3 +2961,10 @@ Purpose: make the owner-requested single-node MongoDB replica set start securely
 - Keyfile is local MongoDB member-authentication material, not a production application credential. Generate per environment; never commit or reuse for production.
 - Do not delete or reset existing MongoDB volumes. Existing local volumes may need one-time rs0 initialization after start.
 - Acceptance: Compose validation, MongoDB startup/primary confirmation, full lint/model/integration/typecheck/build CI on exact head.
+
+
+## LOCAL-MONGO-REPLSET-KEYFILE-1 — exact-head verification (2026-11-30)
+- MongoDB uses a generated internal keyfile in a named Docker volume; it is created inside the Mongo image, owned by the MongoDB service user, and mounted read-only. No keyfile material is committed or used as a production credential.
+- CI prepares the keyfile, starts MongoDB, waits for health with diagnostics, and runs the idempotent rs0 initialization service.
+- Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36`: Compose, install, keyfile generation, MongoDB startup/health/replica initiation, lint, model tests, integration tests, type-check and production build.
+- Local setup requires the documented one-time `mongo-keyfile-init` command before starting MongoDB. Do not delete or reset volumes.
