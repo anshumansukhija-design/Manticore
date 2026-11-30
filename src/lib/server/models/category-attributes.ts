@@ -1,6 +1,6 @@
 import "server-only";
 
-import { model, models, Schema, Types } from "mongoose";
+import { model, models, Schema } from "mongoose";
 
 const categoryAttributeSchema = new Schema(
   {
