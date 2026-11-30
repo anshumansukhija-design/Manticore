@@ -1532,3 +1532,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Self-review/CI corrections: lazy-load DB connection module so pure service tests do not require `MONGODB_URI`; annotate Mongoose `lean()` method list for strict TypeScript; validate bounded email candidate before conflict query; stop before identity lookup when method is disabled; protect cleanup if identity was persisted before an error.
 - Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`: Compose, install, lint, model/service tests, isolated MongoDB integration, type-check and build.
 - No provider callback, session, endpoint or production sign-in added.
+
+
+## AUTH-OAUTH-PROVIDER-WIRING-1 — implementation and exact-head verification (2026-11-30)
+- Updated `src/lib/server/auth/auth-config.ts` and tests to conditionally configure Google/Apple, resolve callback identity through the canonical account service, and set canonical JWT/session subject.
+- Self-review fixed a malformed test type annotation and nullable JWT callback result; exact-head lint, tests, type-check and build passed.
+- Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
+- OAuth readiness remains false until the next gated update; no provider credential or operational login added.

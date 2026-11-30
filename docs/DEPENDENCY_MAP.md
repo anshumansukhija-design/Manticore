@@ -414,3 +414,8 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 ## OAuth account resolution service — verified foundation (2026-11-30)
 - `resolveOAuthAccount` is exact-head CI verified [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452). It uses trusted enabled-method/readiness, resolves stable provider subjects, refuses email auto-linking, and handles identity insert races with scoped cleanup.
 - Next dependency: wire a provider callback only after provider config and method readiness are complete; map callback to canonical UserAccount ID in JWT/session and enforce server RBAC. Provider credentials/delivery, DB unique-index rollout, audit/recovery/rate limits and private-route acceptance remain gates.
+
+
+## Google/Apple Auth.js provider wiring — verified but gated (2026-11-30)
+- Conditional providers and canonical callback/JWT/session mapping are CI-verified [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941).
+- Current readiness remains deliberately false for OAuth, so callback service denies sign-in. Next: update readiness integration status after provider/account mapping tests, then build the admin-controlled settings persistence + audit service under trusted RBAC. Provider credentials and initial admin bootstrap remain environment/owner gates; no private route is live.

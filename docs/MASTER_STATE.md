@@ -1136,3 +1136,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Handles duplicate provider identity race by resolving the winning mapping and cleaning only a newly created unlinked account. Tests cover existing/disabled/suspended, new account, conflict, unverified email, cleanup and post-write error race.
 - Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`.
 - Service is not connected to Auth.js callback/session. All methods remain not enableable; no actual login or private route is live. Database unique indexes must be deployed before production use.
+
+
+## AUTH-OAUTH-PROVIDER-WIRING-1 — exact-head CI verified (2026-11-30)
+- Added conditional Google and Apple Auth.js providers using environment secrets; no provider is registered unless shared AUTH_SECRET and both provider credentials exist.
+- Auth.js signIn callback routes only Google/Apple through `resolveOAuthAccount`; callback sets canonical UserAccount ID, JWT sub and session user ID. Dangerous email linking is not enabled.
+- Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
+- Still not operational: readiness intentionally reports OAuth integration unavailable until its separate verification update; methods disabled by default; no admin method mutation route, login page, OTP adapter, account recovery/rate limit or private route.

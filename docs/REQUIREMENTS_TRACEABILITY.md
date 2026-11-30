@@ -967,3 +967,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Verified: trusted method setting/readiness gate; active identity account resolution; new verified-email account creation only when email is unused; no email auto-link; duplicate provider-subject race handling; scoped cleanup of newly created unlinked account; fail-closed errors.
 - Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`.
 - Not implemented: provider callback validation/wiring, Auth.js session, DB index rollout, account linking/unlinking, audit strategy, admin UI or operational login.
+
+
+## Google/Apple Auth.js provider callback wiring — verification record (2026-11-30)
+- Evidence: `src/lib/server/auth/auth-config.ts` and `.test.ts`.
+- Verified: provider conditional on server credentials; only approved providers accepted; canonical account resolver used; provider email verification claim forwarded; canonical account ID assigned to user/JWT/session; resolver denial fails sign-in; no dangerous email linking.
+- Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
+- Not enabled: readiness gate, admin method setting, actual provider secrets, login UI, OTP, recovery/abuse controls, session revocation and private route guards.

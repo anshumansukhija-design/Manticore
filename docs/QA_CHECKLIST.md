@@ -695,3 +695,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Duplicate provider-subject race and unlinked-user cleanup behavior tested.
 - [x] Exact-head CI [46385754452](https://github.com/anshumansukhija-design/Manticore/actions/runs/46385754452) passed on `c3fe32e1fc69e06a60e1b36335766e4bdb281c28`.
 - [ ] Auth.js callback/session, provider setup, deployed indexes, audit/abuse/recovery and browser sign-in remain pending.
+
+
+## Google/Apple Auth.js wiring — 2026-11-30
+- [x] Provider omitted when secret or provider credentials are absent; complete dummy env creates only Google/Apple providers.
+- [x] Callback resolves canonical account, denies unsupported/failed resolver, and carries canonical ID to JWT/session.
+- [x] Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`.
+- [ ] Readiness gate update, admin-enabled method setting, real credentials/callback domain, account recovery/rate limiting and browser sign-in remain pending.

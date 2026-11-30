@@ -2886,3 +2886,10 @@ Purpose: wire Google and Apple OAuth providers into Auth.js with canonical UserA
 - Auth method readiness remains false until this wiring and account mapping are accepted; method settings default disabled and callback service independently checks DB-enabled state + readiness.
 - No login page, admin settings route, provider credential setup, phone/email OTP, session revocation/recovery, rate limiting or production activation.
 - Acceptance: exact diff review; auth config tests, lint, model tests, isolated MongoDB integration, type-check and production build on exact head.
+
+
+## AUTH-OAUTH-PROVIDER-WIRING-1 — exact-head verification (2026-11-30)
+- Auth.js now conditionally configures Google/Apple only when `AUTH_SECRET` and the provider's ID/secret are present. Sign-in callback accepts only these providers, calls the canonical OAuth account service with provider subject and provider-verified email claim, and rewrites user/JWT/session ID to canonical UserAccount ObjectId.
+- Tests verify no providers with empty/incomplete env, both providers with complete dummy env, canonical mapping, unsupported/resolver denial, and JWT/session ID behavior. No real credential/network used.
+- Exact-head CI [46386833941](https://github.com/anshumansukhija-design/Manticore/actions/runs/46386833941) passed on `65f4dc036432561cfb2ceabd1a0fca091a64aca0`: Compose, install, lint, model/auth tests, MongoDB integration, type-check and production build.
+- Important: `getAuthMethodReadiness` still marks OAuth integration unavailable, so the account service denies sign-in even if env credentials exist. Admin settings are disabled by default. No operational login yet.
