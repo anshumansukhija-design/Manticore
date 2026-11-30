@@ -84,6 +84,12 @@ export default async function AdminPage() {
         <p className="mt-1 text-sm text-[var(--muted)]">
           Signed in as {account.email}. Access is checked against your active account and persisted platform grant.
         </p>
+        <Link
+          href="/admin/settings/authentication"
+          className="mt-4 inline-flex min-h-10 items-center rounded-md border border-[var(--line)] px-4 text-sm font-semibold text-[var(--green)] transition hover:border-[var(--green)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]"
+        >
+          Manage authentication methods
+        </Link>
       </section>
 
       <section aria-labelledby="admin-modules-title">
