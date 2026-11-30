@@ -1,6 +1,6 @@
 # Manticore — Master State
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 Current requirements snapshot: canonical Sections 1–70; current QA/security suite 17 gates. Dated entries below preserve historical snapshots and may mention earlier section ranges; they are not current scope. Section 70 is requirements-only. For current implementation, inspect the live branch/commit, actual files, MASTER_STATE snapshot and CI/test evidence under Section 39.
 
@@ -900,3 +900,14 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head `3e9945caff24a53745516f0de3c95e3f80b3bca8`; exact-head CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed full CI including MongoDB integration and production build.
 - `/brands` now reads approved persisted brand identities with search, active category subtree filtering and cursor pagination in DB mode; cards link to the DB-backed brand profile. DB errors/empty results do not show synthetic brands. No DB URI retains the labeled synthetic directory.
 - Next approved batch: `HOME-BRAND-DISCOVERY-DATABASE-1` changes only `src/app/page.tsx` so homepage brand category links use the active public category tree without synthetic brand counts in DB mode.
+
+
+## Current implementation snapshot — 2026-11-30
+
+- Current main includes database-backed public product catalogue, public shop directory/profile, public brand directory/profile, brand/category/shop/price/condition filters, stable sorting/cursors, and DB-backed predictive search for categories/products/shops. Brand suggestion integration is the newest code batch and remains CI-pending until its exact-head run completes.
+- Public brand directory/profile pages use approved persisted Brand identity and eligible listings in DB mode. Homepage brand discovery uses active public categories and clearly distinguishes approved brand identities from synthetic featured products/shops/prices.
+- Public listing cards and product detail include browser-local wishlist hearts; public and synthetic snapshots are source-tagged in the validated local store. Wishlist is not account-synced and does not reserve stock, refresh price/availability or enable checkout.
+- Latest fully verified feature head before brand suggestions: `3e9945caff24a53745516f0de3c95e3f80b3bca8`, CI [46362840612](https://github.com/anshumansukhija-design/Manticore/actions/runs/46362840612) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Current brand suggestion code head: `8c8fb15d798e3f1dd108218adec40625d42ff6d1`; exact-head CI [46363278765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363278765) was in progress when this snapshot was written. Update only after observing the result.
+- User-run local verification on the prior head: 100 model tests passed, 2 MongoDB integration tests passed with isolated `manticore_test` URI, typecheck and production build passed; lint had two non-blocking unused-variable/import warnings.
+- Owner browser/mobile/keyboard/screen-reader acceptance remains pending. No seller write/auth, moderation, inventory, cart, checkout, payment, production seed/import or market activation is implemented by these discovery batches.
