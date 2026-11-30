@@ -183,6 +183,34 @@ export async function patchAuthMethodSettings(
   return payload.data;
 }
 
+export function isAuthMethodToggleDisabled(
+  enabled: boolean,
+  canEnable: boolean,
+  saving: boolean,
+): boolean {
+  return saving || (!enabled && !canEnable);
+}
+
+export async function saveAndRefreshAuthMethodSettings(
+  revision: number,
+  methods: AuthMethodEntry[],
+  changeReason: string,
+  fetcher: typeof fetch = fetch,
+): Promise<{ settings: SettingsData; conflict: boolean }> {
+  try {
+    return {
+      settings: await patchAuthMethodSettings(revision, methods, changeReason, fetcher),
+      conflict: false,
+    };
+  } catch (error) {
+    if (!(error instanceof AuthMethodRequestError) || error.status !== 409) throw error;
+    return {
+      settings: await getAuthMethodSettings(fetcher),
+      conflict: true,
+    };
+  }
+}
+
 export function AuthMethodSettings() {
   const [settings, setSettings] = useState<SettingsData | null>(null);
   const [originalSnapshot, setOriginalSnapshot] = useState("");
@@ -261,20 +289,23 @@ export function AuthMethodSettings() {
     setError("");
     setNotice("");
     try {
-      const updated = await patchAuthMethodSettings(settings.revision, settings.methods, changeReason);
-      setSettings(updated);
-      setOriginalSnapshot(JSON.stringify(updated));
+      const result = await saveAndRefreshAuthMethodSettings(
+        settings.revision,
+        settings.methods,
+        changeReason,
+      );
+      setSettings(result.settings);
+      setOriginalSnapshot(JSON.stringify(result.settings));
       setChangeReason("");
-      setNotice("Authentication settings saved. The server confirmed the new revision.");
-    } catch (caught) {
-      if (caught instanceof AuthMethodRequestError && caught.status === 409) {
-        setNotice("A newer settings revision was detected. Loading the latest values…");
-        await loadSettings(true);
+      if (result.conflict) {
+        setNotice("A newer settings revision was detected. Latest settings loaded; review them before saving again.");
       } else {
-        setError(caught instanceof AuthMethodRequestError
-          ? caught.message
-          : "The save could not be confirmed. Reload settings before trying again.");
+        setNotice("Authentication settings saved. The server confirmed the new revision.");
       }
+    } catch (caught) {
+      setError(caught instanceof AuthMethodRequestError
+        ? caught.message
+        : "The save could not be confirmed. Reload settings before trying again.");
     } finally {
       setSaving(false);
     }
@@ -323,7 +354,7 @@ export function AuthMethodSettings() {
           const details = METHOD_DETAILS[method.methodId];
           const blocked = !method.readiness.canEnable;
           const unavailable = !method.readiness.integrationAvailable;
-          const toggleDisabled = saving || (!method.enabled && blocked);
+          const toggleDisabled = isAuthMethodToggleDisabled(method.enabled, method.readiness.canEnable, saving);
           return (
             <article key={method.methodId} className="rounded-xl border border-[var(--line)] bg-white p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
