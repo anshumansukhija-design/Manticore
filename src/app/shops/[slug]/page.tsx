@@ -37,7 +37,7 @@ export default async function ShopProfilePage({
           </nav>
           <section className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
             <h1 className="font-serif text-2xl">Invalid shop catalogue link</h1>
-            <p className="mt-2">The database shop listing cursor is invalid. Start again from this shop's first page.</p>
+            <p className="mt-2">The database shop listing cursor is invalid. Start again from the first page of this shop.</p>
             <Link href={"/shops/" + encodeURIComponent(slug)} className="mt-4 inline-flex font-medium underline underline-offset-4">Open shop</Link>
           </section>
         </main>
