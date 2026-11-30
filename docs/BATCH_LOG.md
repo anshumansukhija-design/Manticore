@@ -1434,3 +1434,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Exact-head CI [46370531857](https://github.com/anshumansukhija-design/Manticore/actions/runs/46370531857) passed on `1c61f0eb9e0661663684198a59ba8412bc7a6c1f`: Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
 - Status: account-to-seller identity model verified; no seller application, KYC/document upload, owner assignment workflow, grant creation, migration, seller write service or protected portal. Owner IDs must be set only by trusted server-side approval workflow.
 - Next dependency: design and test a seller application lifecycle bound to UserAccount, then implement authenticated application submission and controlled review/approval before seller portal operations.
+
+
+## SELLER-APPLICATION-MODEL-1 — exact-head CI verified (2026-11-30)
+- Added a strict SellerApplication model linked to UserAccount with versioned application history, one-active-application index, business display identity, submission/review lifecycle and optional SellerProfile linkage only after approval.
+- Lifecycle validation requires submission timestamps, trusted reviewer/timestamp for reviewed decisions, internal reasons for rejection/needs-information, and a SellerProfile reference for approved status. Internal decision notes are rejected in unreviewed states; raw KYC/document payloads and client role/grant fields are rejected.
+- Model test is included in `test:models`. Exact-head CI [46371184619](https://github.com/anshumansukhija-design/Manticore/actions/runs/46371184619) passed on `c1a6e61e3528d4f1262a1fb81817c1cf4be17182`: Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- Status: seller application data model verified only. No authenticated application API, state-transition service, KYC/document storage, review UI, appeal, seller grant creation, migration or private seller portal exists.
+- Next dependency-safe work: pure seller-application transition policy and tests; then trusted authenticated application service after a real sign-in method/session-to-UserAccount mapping is configured.
