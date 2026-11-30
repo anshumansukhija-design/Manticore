@@ -363,6 +363,25 @@ function listingSortFor(sort: PublicListingSort): Record<string, 1 | -1> {
   return { _id: 1 };
 }
 
+function collectCategorySubtreeIds(root: CategoryTreeNode): Types.ObjectId[] {
+  const ids: Types.ObjectId[] = [];
+  const pending = [root];
+  const visited = new Set<string>();
+
+  while (pending.length > 0) {
+    const node = pending.pop();
+    if (!node || visited.has(node.id)) continue;
+    visited.add(node.id);
+    if (Types.ObjectId.isValid(node.id)) ids.push(new Types.ObjectId(node.id));
+    for (let index = node.children.length - 1; index >= 0; index -= 1) {
+      const child = node.children[index];
+      if (child) pending.push(child);
+    }
+  }
+
+  return ids;
+}
+
 function findCategoryInPublicTree(roots: CategoryTreeNode[], slug: string): CategoryTreeNode | null {
   const pending = [...roots].reverse();
   const visited = new Set<string>();
@@ -468,12 +487,13 @@ export async function listPublicListings(options: {
   if (query !== null && !searchText) return emptyPage();
 
   await connectToDatabase();
-  let categoryId: Types.ObjectId | null = null;
+  let categoryIds: Types.ObjectId[] | null = null;
   if (categorySlug !== null) {
     const publicTree = await getPublicCategoryTree({ maxNodes: 1000 });
     const category = findCategoryInPublicTree(publicTree, categorySlug);
     if (!category) return emptyPage();
-    categoryId = new Types.ObjectId(category.id);
+    categoryIds = collectCategorySubtreeIds(category);
+    if (categoryIds.length === 0) return emptyPage();
   }
 
   let brandId: Types.ObjectId | null = null;
@@ -506,9 +526,9 @@ export async function listPublicListings(options: {
 
   const scanLimit = 100;
   let candidates: Array<{ _id: Types.ObjectId; priceMinor?: number; createdAt?: Date }> = [];
-  if (categoryId !== null || searchText !== null || brandId !== null) {
+  if (categoryIds !== null || searchText !== null || brandId !== null) {
     const productFilter: Record<string, unknown> = { status: "approved" };
-    if (categoryId !== null) productFilter.categoryId = categoryId;
+    if (categoryIds !== null) productFilter.categoryId = { $in: categoryIds };
     if (brandId !== null) productFilter.brandId = brandId;
     if (searchText !== null) productFilter.$text = { $search: searchText };
 
