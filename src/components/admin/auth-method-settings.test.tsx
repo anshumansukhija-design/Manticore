@@ -80,6 +80,13 @@ test("GET rejects malformed catalogue or inconsistent readiness data", async () 
     getAuthMethodSettings(mockedFetch([jsonResponse({ data: invalid })])),
     /unexpected settings response/i,
   );
+
+  const inconsistent = settingsFixture();
+  inconsistent.methods[1].readiness.canEnable = true;
+  await assert.rejects(
+    getAuthMethodSettings(mockedFetch([jsonResponse({ data: inconsistent })])),
+    /unexpected settings response/i,
+  );
 });
 
 test("change reason is required and bounded to 8–500 trimmed characters", () => {
