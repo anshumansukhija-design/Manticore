@@ -1470,3 +1470,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Initial CI found a missing `SellerApplicationStatus` import after an attempted correction. Restored the import and reran exact-head CI.
 - Exact-head run [46376421667](https://github.com/anshumansukhija-design/Manticore/actions/runs/46376421667), commit `9a14a670445de0fb7e069f3ad1f62d601be4232e`, passed Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
 - Remaining: owner/provider sign-in decision, trusted session-to-account mapping, database-backed review service with atomic update/matchedCount, admin UI, SellerProfile creation/binding, seller grant issuance, KYC and seller portal.
+
+
+## AUTH-METHOD-SETTINGS-MODEL-1 — type correction and exact-head verification (2026-11-30)
+- Self-review found three implicit-any callback parameters in `src/lib/server/models/auth-method-settings.test.ts`; fixed by narrowing the model's methods array to its test shape. No runtime code or TypeScript configuration changed.
+- CI run [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d`: Compose validation, install, lint, model tests, isolated MongoDB integration, type-check and production build.
+- The preceding attempt failed only at type-check; its logs identified the exact test typing issue. The retry after correction passed all checks. Do not treat the failed intermediate run as current verification evidence.

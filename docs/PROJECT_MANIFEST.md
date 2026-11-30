@@ -2684,3 +2684,10 @@ Owner direction in Section 72 authorizes a provider-independent persisted policy
 - Owner requested removal of email magic link, email/password, passkeys, Microsoft and Facebook; keep the remaining methods.
 - Exact approved model paths remain `src/lib/server/models/auth-method-settings.ts` and `src/lib/server/models/auth-method-settings.test.ts`; `package.json` test script is unchanged.
 - Current allowlist is Google, phone/SMS OTP, email OTP and Apple. All methods default disabled. This change does not activate providers or authorize an admin settings endpoint.
+
+
+## AUTH-METHOD-SETTINGS-MODEL-1 — exact-head verification (2026-11-30)
+- The owner-approved auth method settings model and catalogue tests are present at the exact manifest paths.
+- TypeScript self-review found implicit `any` in three test callbacks because the Mongoose array type is not inferred. The test now narrows the methods array explicitly; runtime model behavior and TypeScript strictness are unchanged.
+- Exact-head CI [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d`: Compose validation, dependency install, lint, all model tests, isolated MongoDB integration, type-check and production build.
+- Verified scope is policy storage only: Google, phone/SMS OTP, email OTP and Apple; all disabled by default. No provider is operational, and no admin settings UI/service or account linking is live.

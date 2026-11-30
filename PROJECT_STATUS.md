@@ -137,3 +137,9 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Parent category includes active descendant listings; inactive descendant is excluded. Test fixture corrections are complete.
 - Exact-head CI [46358810168](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358810168) passed full CI on `dfeb6de6b1067cb90e41640cb235fc1a01050fb0`.
 - Next approved DB catalogue filter: persisted Listing condition (new/refurbished/used).
+
+
+## Auth method catalogue foundation — 2026-11-30
+- The persisted auth-method settings model and tests are implemented and exact-head CI verified (run [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863), commit `fc957d04abf86056546053cbe0d42c13ea69f06d`).
+- Planned methods are Google, phone/SMS OTP, email OTP and Apple; all default disabled. Removed methods remain excluded.
+- This is not an operational sign-in system. Provider credentials/adapters, admin RBAC/settings service, method readiness, account linking and login UI remain incomplete.

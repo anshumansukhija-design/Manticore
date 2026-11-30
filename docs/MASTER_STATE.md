@@ -1072,3 +1072,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Owner-approved planned catalogue: Google OAuth, phone/SMS OTP, email OTP and Apple OAuth. Removed by owner: email magic link, email/password, passkeys, Microsoft and Facebook.
 - Auth.js remains provider-free; the disabled-by-default method settings model is storage only. No provider is operational; admin mutation service/UI, readiness checks, audit writer, account linking and active login remain unimplemented.
 - This is a product/architecture decision, not app-code authorization. Exact provider integrations, method policy model/service, admin UI, callback/session configuration and security tests must be separately manifest-approved. Do not activate methods before verified delivery/credential setup, abuse controls and server-side admin RBAC.
+
+
+## AUTH-METHOD-SETTINGS-MODEL-1 — exact-head verification (2026-11-30)
+- Current main contains the strict singleton auth-method settings model and catalogue tests. Allowed methods: Google OAuth, phone/SMS OTP, email OTP and Apple OAuth; each defaults disabled. Owner-removed methods remain excluded.
+- A strict-TypeScript test typing defect was corrected by explicitly narrowing the Mongoose methods array in the test only.
+- Exact-head CI [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d`: Compose, install, lint, model tests, MongoDB integration, type-check and build.
+- No provider integration, operational login, admin method-setting service/UI, verified identity linking or secure admin enforcement is live. All methods remain disabled; this is not a login-ready site.

@@ -904,3 +904,10 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Owner removed email magic link, email/password, passkeys, Microsoft and Facebook; do not reintroduce without new approval.
 - Evidence: Section 72, ADR-006 and the auth-method-settings model/tests.
 - Status: model implementation under CI verification; no provider active, admin mutation service/UI, account linking or secure admin enforcement exists. Private workflows remain blocked until auth and RBAC acceptance evidence is complete.
+
+
+## Auth method catalogue — verification record (2026-11-30)
+- Model/test evidence: `src/lib/server/models/auth-method-settings.ts` and `src/lib/server/models/auth-method-settings.test.ts`.
+- Current allowlist: Google OAuth, phone/SMS OTP, email OTP, Apple OAuth. Email magic link, email/password, passkeys, Microsoft and Facebook remain removed per owner decision. All methods default disabled.
+- Exact-head CI [46379979863](https://github.com/anshumansukhija-design/Manticore/actions/runs/46379979863) passed on `fc957d04abf86056546053cbe0d42c13ea69f06d` including model tests, MongoDB integration, lint, type-check and production build.
+- Coverage is only policy-model storage and validation. Admin-only mutation, readiness checks, immutable audit write, runtime provider wiring, account linking and sign-in acceptance remain not implemented.
