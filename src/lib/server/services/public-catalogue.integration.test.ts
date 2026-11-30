@@ -13,6 +13,7 @@ import {
   listPublicShops,
   getPublicOffersByProductSlug,
   listPublicListings,
+  listPublicBrandOptions,
 } from "./public-catalogue";
 
 function assertSafeTestDatabase(uri: string): void {
@@ -103,6 +104,13 @@ test("returns only eligible public listing details and fails closed for invalid 
       status: "approved",
     });
     ids.brands.push(brand._id);
+    const suspendedBrand = await Brand.create({
+      name: "Suspended public test brand",
+      slug: testSlug("suspended-public-test-brand"),
+      categoryIds: [category._id],
+      status: "suspended",
+    });
+    ids.brands.push(suspendedBrand._id);
 
     const attributeSet = await CategoryAttributeSet.create({
       categoryId: category._id,
@@ -486,6 +494,44 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.deepEqual(overlargePricePage.items, []);
     const invertedPricePage = await listPublicListings({ minPrice: "600", maxPrice: "500" });
     assert.deepEqual(invertedPricePage.items, []);
+
+    const publicBrandOptions = await listPublicBrandOptions({ limit: 100 });
+    assert.ok(publicBrandOptions.some((option) => option.slug === brand.slug && option.name === brand.name));
+    assert.ok(!publicBrandOptions.some((option) => option.slug === suspendedBrand.slug));
+
+    const brandPageOne = await listPublicListings({ limit: 1, brandSlug: brand.slug });
+    assert.equal(brandPageOne.items.length, 1);
+    assert.ok(brandPageOne.nextCursor);
+    assert.equal(brandPageOne.items[0]?.product.slug, product.slug);
+    const brandPageTwo = await listPublicListings({
+      limit: 1,
+      brandSlug: brand.slug,
+      after: brandPageOne.nextCursor,
+    });
+    assert.equal(brandPageTwo.items.length, 1);
+    assert.notEqual(brandPageOne.items[0]?.listing.id, brandPageTwo.items[0]?.listing.id);
+    const brandCategoryPage = await listPublicListings({
+      categorySlug: category.slug,
+      brandSlug: brand.slug,
+    });
+    assert.equal(brandCategoryPage.items.length, 3);
+    assert.ok(brandCategoryPage.items.every((item) => item.product.brandId === brand._id.toString()));
+    const queryBrandPage = await listPublicListings({
+      query: "public detail",
+      brandSlug: brand.slug,
+      minPrice: "450",
+      maxPrice: "499",
+    });
+    assert.deepEqual(
+      new Set(queryBrandPage.items.map((item) => item.listing.id)),
+      new Set([listing._id.toString(), thirdOffer._id.toString()]),
+    );
+    const suspendedBrandPage = await listPublicListings({ brandSlug: suspendedBrand.slug });
+    assert.deepEqual(suspendedBrandPage.items, []);
+    const unknownBrandPage = await listPublicListings({ brandSlug: testSlug("missing-brand") });
+    assert.deepEqual(unknownBrandPage.items, []);
+    const malformedBrandPage = await listPublicListings({ brandSlug: "bad brand slug" });
+    assert.deepEqual(malformedBrandPage.items, []);
 
     const invalidCursorPage = await listPublicListings({ after: "not-an-object-id" });
     assert.deepEqual(invalidCursorPage.items, []);
