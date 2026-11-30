@@ -35,7 +35,7 @@ function normalizeEmail(value: string): string {
 
 function isEmailCandidate(value: string): boolean {
   const email = normalizeEmail(value);
-  return email.length <= 254 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 function isProvider(value: unknown): value is OAuthProviderId {
