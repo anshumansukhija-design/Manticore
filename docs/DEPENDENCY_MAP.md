@@ -446,3 +446,30 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 ## First-admin bootstrap policy — verified foundation (2026-11-30)
 - Pure policy and tests are exact-head CI verified [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746). It only allows configured, provider-verified Google/Apple email before any active platform admin; no role is granted.
 - Next: integrate this exception into the OAuth account resolver using a trusted active-admin query; then add a one-time owner-run bootstrap command that verifies the linked canonical account and atomically grants the first admin, enables one readiness-approved OAuth method, and audits the action. No public bootstrap endpoint.
+
+
+## Current dependency reconciliation — 2026-11-30
+
+This snapshot supersedes stale “next dependency” notes above where they describe already completed foundations. The canonical requirements are Sections 1–72 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`; the manifest remains the exact-path approval authority.
+
+### Verified foundations now present
+- MongoDB/Mongoose lifecycle, environment validation and local/CI authenticated replica-set transaction environment.
+- Canonical UserAccount/AuthIdentity/AccessGrant, current-account loading and server-side platform-role checks.
+- Google/Apple OAuth provider wiring and canonical account resolution; auth-method readiness/settings/revision/audit services.
+- Transaction-safe first-admin bootstrap service and guarded owner CLI with unit and MongoDB integration coverage.
+- AuditEvent protections/writer; seller application/profile/shop foundations; product/variant/SKU/listing/brand/category/attribute models; public eligibility/catalogue/category/shop services and deterministic search suggestions.
+- Protected `/admin` landing shell only; not a functional Admin Control Center.
+
+### Dependency order from the current state
+1. Complete the approved supporting-document reconciliation and verify the exact PR head/CI; do not merge without owner approval.
+2. Resolve owner launch market/entity/marketplace-role decisions and provider setup when the owner is ready. Provider secrets stay private; the first-admin CLI is owner-run and must not be automated.
+3. Continue authentication UX and protected customer/seller/admin workflows only after trusted session/account mapping, authorization, ownership and tenant-isolation requirements are manifest-approved and tested. Admin operations depend on the owner-controlled first-admin activation.
+4. Complete real seller/shop approval, catalogue/offers/media moderation and deterministic database-backed discovery; keep synthetic fixtures separate from real marketplace data.
+5. Implement inventory ledger/reservation integrity, customer account/cart, checkout and immutable order snapshots; then one owner-approved payment integration and authenticated webhook reconciliation.
+6. Add refunds/financial ledger/settlement, shipping/returns/support/notifications and operational admin controls with state machines, audit and idempotency.
+7. Establish production deployment/migrations, privacy/tenant-isolation, accessibility/performance, backup/restore, monitoring, rollback and limited-pilot evidence before launch.
+8. Keep wallet/live funds, international market activation, ad billing, B2B credit, fleet and other phase-gated capabilities disabled until their legal/provider/owner gates are satisfied.
+
+### Scope and verification guardrails
+- No endpoint, code path, dependency, provider activation or live-money operation is authorized by this documentation update.
+- Each implementation batch must cite exact manifest-approved paths, stay within the project batch limit, inspect the current branch and user changes, and record exact-head tests/CI. A passing build is not production or browser acceptance.
