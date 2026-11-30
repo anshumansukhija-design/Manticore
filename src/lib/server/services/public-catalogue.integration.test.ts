@@ -588,7 +588,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       categorySlug: category.slug,
       sort: "price-high",
     });
-    assert.equal(highPriceFirst.items[0]?.listing.id, listing._id.toString());
+    assert.equal(highPriceFirst.items[0]?.listing.id, childListing._id.toString());
     assert.ok(highPriceFirst.nextCursor);
     const highPriceSecond = await listPublicListings({
       limit: 1,
@@ -596,7 +596,7 @@ test("returns only eligible public listing details and fails closed for invalid 
       sort: "price-high",
       after: highPriceFirst.nextCursor,
     });
-    assert.equal(highPriceSecond.items[0]?.listing.id, thirdOffer._id.toString());
+    assert.equal(highPriceSecond.items[0]?.listing.id, listing._id.toString());
 
     const newestFirst = await listPublicListings({
       limit: 1,
