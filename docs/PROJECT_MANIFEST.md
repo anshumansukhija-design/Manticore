@@ -2306,9 +2306,9 @@ Purpose: remove two existing non-functional unused declarations without changing
 - Acceptance: exact diff review, lint (zero warnings), model tests, type-check and production build. MongoDB integration is also run by full CI. Owner browser acceptance not required for this cleanup.
 
 
-## LINT-UNUSED-DECLARATIONS-1 — implementation record; CI pending (2026-11-30)
+## LINT-UNUSED-DECLARATIONS-1 — implementation verified (2026-11-30)
 - Removed the unused `walletAccess` declaration from `src/lib/navigation/registry.ts` and unused `Types` import from `src/lib/server/models/category-attributes.ts`. No navigation entries, feature gates, schema definitions or indexes changed.
-- Final code head: `e82989a05b5a1ca34e10541e9f8b1ed4d94e97c8`. Exact-head CI [46363949135](https://github.com/anshumansukhija-design/Manticore/actions/runs/46363949135) is in progress; do not mark verified until it passes.
+- Code commit: `e82989a05b5a1ca34e10541e9f8b1ed4d94e97c8`. Full corrective CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed lint, model tests, MongoDB integration, type-check and production build on final review head. Lint reported no ESLint warnings; CI still emits upstream Node/npm deprecation notices.
 
 
 ## CI-LINT-CORRECTION-1 — approved (2026-11-30)
@@ -2329,3 +2329,9 @@ Purpose: correct one JSX parser failure in the approved category catalogue page 
 ## PUBLIC-CATEGORY-CATALOGUE-UI-1 — type-narrowing correction (2026-11-30)
 - Within the already approved `src/app/categories/page.tsx`, the database branch returns before the synthetic branch. Remove redundant `pageData.source === "local-database"` comparisons in the synthetic branch and use its synthetic-only copy to satisfy TypeScript's narrowed source union.
 - Preserve the database branch, demo category/product-type behavior, URLs and disclosures. This is a correctness-only extension of the approved category UI path, not a new route or feature.
+
+
+## CI-LINT-CORRECTION-1 — implementation verified (2026-11-30)
+- Rewrote the category breadcrumb callback as a multiline explicit-return JSX expression, removed the unused brand directory `firstPageHref`, and removed the redundant static search-suggestion import from the integration test.
+- A further TypeScript narrowing correction in the approved category UI path removed unreachable database-source comparisons from the synthetic-only branch while preserving the earlier DB return path and synthetic behavior.
+- Exact final code correction: `9a0a9a2c7112709201b34aa690b81f06ebf08f50`; full CI [46364272073](https://github.com/anshumansukhija-design/Manticore/actions/runs/46364272073) passed on review head `9a76486c13e543e86f6117bced3217fc52b349b7`: lint, model tests, MongoDB integration, type-check and production build. Lint has no ESLint warnings. Owner browser acceptance remains pending for category UI.
