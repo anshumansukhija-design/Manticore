@@ -383,6 +383,41 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.deepEqual(inactiveCategoryPage.items, []);
     await Category.updateOne({ _id: category._id }, { $set: { isActive: true } });
 
+    const textSearchPage = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      query: "PUBLIC DETAIL",
+    });
+    assert.equal(textSearchPage.items.length, 1);
+    assert.equal(textSearchPage.items[0]?.product.slug, product.slug);
+    assert.ok(textSearchPage.nextCursor);
+    const textSearchNextPage = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      query: "public detail",
+      after: textSearchPage.nextCursor,
+    });
+    assert.equal(textSearchNextPage.items.length, 1);
+    assert.equal(textSearchNextPage.items[0]?.product.slug, product.slug);
+    assert.notEqual(
+      textSearchPage.items[0]?.listing.id,
+      textSearchNextPage.items[0]?.listing.id,
+    );
+
+    const descriptionSearch = await listPublicListings({ query: "public description" });
+    assert.ok(descriptionSearch.items.some((item) => item.product.slug === product.slug));
+    const otherCategorySearch = await listPublicListings({ query: "OTHER CATEGORY" });
+    assert.deepEqual(
+      otherCategorySearch.items.map((item) => item.listing.id),
+      [otherCategoryListing._id.toString()],
+    );
+    const hiddenProductSearch = await listPublicListings({ query: "hidden product" });
+    assert.deepEqual(hiddenProductSearch.items, []);
+    const noTokenSearch = await listPublicListings({ query: "!!!" });
+    assert.deepEqual(noTokenSearch.items, []);
+    const overlongSearch = await listPublicListings({ query: "x".repeat(101) });
+    assert.deepEqual(overlongSearch.items, []);
+
     const invalidCursorPage = await listPublicListings({ after: "not-an-object-id" });
     assert.deepEqual(invalidCursorPage.items, []);
     assert.equal(invalidCursorPage.nextCursor, null);

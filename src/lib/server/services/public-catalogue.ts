@@ -273,6 +273,7 @@ export async function listPublicListings(options: {
   after?: string | null;
   shopId?: string;
   categorySlug?: string;
+  query?: string;
 } = {}): Promise<PublicListingPage> {
   const requestedLimit = options.limit ?? 24;
   const limit = Number.isInteger(requestedLimit)
@@ -282,6 +283,8 @@ export async function listPublicListings(options: {
   const shopId = options.shopId ?? null;
   const rawCategorySlug = options.categorySlug ?? null;
   const categorySlug = rawCategorySlug === null ? null : rawCategorySlug.trim().toLowerCase();
+  const trimmedQuery = options.query?.trim() ?? "";
+  const query = trimmedQuery.length > 0 ? trimmedQuery : null;
   const emptyPage = (): PublicListingPage => ({ items: [], nextCursor: null, hasMoreCandidates: false });
 
   if (after !== null && !Types.ObjectId.isValid(after)) return emptyPage();
@@ -290,6 +293,10 @@ export async function listPublicListings(options: {
     (categorySlug.length > 180 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(categorySlug))) {
     return emptyPage();
   }
+  if (query !== null && query.length > 100) return emptyPage();
+
+  const searchText = query?.match(/[\p{L}\p{N}]+/gu)?.join(" ") ?? null;
+  if (query !== null && !searchText) return emptyPage();
 
   await connectToDatabase();
   let categoryId: Types.ObjectId | null = null;
@@ -306,24 +313,33 @@ export async function listPublicListings(options: {
 
   const scanLimit = 100;
   let candidates: Array<{ _id: Types.ObjectId }> = [];
-  if (categoryId !== null) {
+  if (categoryId !== null || searchText !== null) {
+    const productFilter: Record<string, unknown> = { status: "approved" };
+    if (categoryId !== null) productFilter.categoryId = categoryId;
+    if (searchText !== null) productFilter.$text = { $search: searchText };
+
+    const listingFilter: Record<string, unknown> = { "matchedListings.status": "active" };
+    if (after !== null) listingFilter["matchedListings._id"] = { $gt: new Types.ObjectId(after) };
+    if (shopId !== null) listingFilter["matchedListings.shopId"] = new Types.ObjectId(shopId);
+
     const pipeline: PipelineStage[] = [
-      { $match: filter as PipelineStage.Match["$match"] },
+      { $match: productFilter as PipelineStage.Match["$match"] },
+      { $sort: { _id: 1 } },
       {
         $lookup: {
-          from: Product.collection.name,
-          localField: "productId",
-          foreignField: "_id",
-          as: "matchedProduct",
+          from: Listing.collection.name,
+          localField: "_id",
+          foreignField: "productId",
+          as: "matchedListings",
         },
       },
-      { $unwind: "$matchedProduct" },
-      { $match: { "matchedProduct.categoryId": categoryId, "matchedProduct.status": "approved" } },
-      { $sort: { _id: 1 } },
+      { $unwind: "$matchedListings" },
+      { $match: listingFilter as PipelineStage.Match["$match"] },
+      { $sort: { "matchedListings._id": 1 } },
       { $limit: scanLimit + 1 },
-      { $project: { _id: 1 } },
+      { $project: { _id: "$matchedListings._id" } },
     ];
-    candidates = await Listing.aggregate<{ _id: Types.ObjectId }>(pipeline).exec();
+    candidates = await Product.aggregate<{ _id: Types.ObjectId }>(pipeline).exec();
   } else {
     candidates = await Listing.find(filter)
       .sort({ _id: 1 })
