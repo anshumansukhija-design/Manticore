@@ -2441,10 +2441,10 @@ Purpose: make the persisted public shop directory search functional and preserve
 - MongoDB integration coverage verifies shop-name search, seller-name search, query-preserving cursor order, literal regex safety, overlong query rejection and existing suspended-seller exclusion.
 - Exact-head CI [46365990593](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365990593) passed on `b38db1ad6d299e21cd0599aaa4bdcbc7bcf3a183` (lint, model tests, MongoDB integration, type-check and build).
 
-## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — UI sub-batch; CI pending (2026-11-30)
+## PUBLIC-SHOP-DIRECTORY-SEARCH-1 — UI sub-batch verified (2026-11-30)
 - `src/app/shops/page.tsx` applies the query in database mode and always returns the persisted directory/error/empty state when `MONGODB_URI` is configured; it no longer falls through to demo shops on empty/error.
 - `src/components/public-shop-directory.tsx` accepts the query, preserves it in load-more URLs, and provides query-aware empty state. DB search UI promises shop/seller names and public description only; location/address search is explicitly unavailable.
-- Final UI code head: `91b14f61cc32bd7c80606d311681c294de46a00d`. Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976) is running; do not mark UI verified until it passes.
+- Final UI code head: `91b14f61cc32bd7c80606d311681c294de46a00d`. Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/actions/runs/46366285976) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 
 
 ## AUTH-PROVIDER-DECISION-1 — owner approval (2026-11-30)
