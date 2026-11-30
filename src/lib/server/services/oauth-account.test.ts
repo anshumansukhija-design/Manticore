@@ -18,6 +18,7 @@ class FakeRepository implements OAuthAccountRepository {
   existingEmails = new Set<string>();
   createUserError: Error | null = null;
   createIdentityError: Error | null = null;
+  createIdentityWritesThenErrors = false;
   raceIdentity: { provider: OAuthProviderId; subject: string; userId: string } | null = null;
   createdUsers: Array<{ id: string; email: string; verifiedAt: Date }> = [];
   createdIdentities: Array<{ provider: OAuthProviderId; subject: string; userId: string }> = [];
@@ -63,12 +64,16 @@ class FakeRepository implements OAuthAccountRepository {
   }
 
   async createIdentity(provider: OAuthProviderId, subject: string, userId: string) {
-    if (this.createIdentityError) throw this.createIdentityError;
+    if (this.createIdentityError && !this.createIdentityWritesThenErrors) {
+      throw this.createIdentityError;
+    }
     this.createdIdentities.push({ provider, subject, userId });
     this.identities.set(provider + ":" + subject, userId);
+    if (this.createIdentityError) throw this.createIdentityError;
   }
 
   async cleanupUserIfUnlinked(userId: string, email: string) {
+    if ([...this.identities.values()].includes(userId)) return;
     this.cleanedUsers.push({ userId, email });
     this.accounts.delete(userId);
     this.existingEmails.delete(email);
@@ -183,4 +188,13 @@ test("invalid provider input is rejected before database connection", async () =
 
   assert.equal(await resolveOAuthAccount(baseInput({ provider: "facebook" }), repository), null);
   assert.equal(connected, false);
+});
+
+test("does not clean up a user when identity insert succeeded before an error", async () => {
+  const repository = new FakeRepository();
+  repository.createIdentityError = new Error("simulated post-write response error");
+  repository.createIdentityWritesThenErrors = true;
+
+  assert.equal(await resolveOAuthAccount(baseInput(), repository), newUserId);
+  assert.deepEqual(repository.cleanedUsers, []);
 });

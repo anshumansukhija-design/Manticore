@@ -33,6 +33,11 @@ function normalizeEmail(value: string): string {
   return value.trim().toLowerCase();
 }
 
+function isEmailCandidate(value: string): boolean {
+  const email = normalizeEmail(value);
+  return email.length <= 254 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+}
+
 function isProvider(value: unknown): value is OAuthProviderId {
   return value === "google" || value === "apple";
 }
@@ -81,6 +86,8 @@ export async function resolveOAuthAccount(
     await repository.connect();
 
     const methodEnabled = await repository.isMethodEnabled(input.provider);
+    if (!methodEnabled) return null;
+
     const identity = await repository.findIdentity(
       input.provider,
       input.providerAccountId,
@@ -102,7 +109,8 @@ export async function resolveOAuthAccount(
     if (
       !identity &&
       input.providerEmailVerified === true &&
-      typeof input.providerEmail === "string"
+      typeof input.providerEmail === "string" &&
+      isEmailCandidate(input.providerEmail)
     ) {
       const email = normalizeEmail(input.providerEmail);
       existingEmailAccountExists = await repository.emailExists(email);
