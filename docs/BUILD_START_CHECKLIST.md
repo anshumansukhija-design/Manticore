@@ -117,3 +117,35 @@ docker compose run --rm mongo-init
 ```
 
 The internal keyfile is generated inside a named Docker volume and never committed. Then install dependencies and start the app as usual. Do not use `docker compose down -v` to troubleshoot; it deletes the database and keyfile volumes.
+
+
+## Current branch and Codespaces safety reconciliation — 2026-11-30
+
+This dated snapshot supersedes conflicting earlier route, PR, and requirement-range notes above. Canonical requirements are `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 1–72. Exact paths and batch approval remain governed by `docs/PROJECT_MANIFEST.md`.
+
+### Current repository/PR state
+- Account A work is on `feature/account-a-platform`, tracking `origin/feature/account-a-platform`; do not commit directly to `main`.
+- PR #9 is an open draft documentation PR. Its prior exact-head CI run [46406628239](https://github.com/anshumansukhija-design/Manticore/actions/runs/46406628239) passed on head `bed033f3a784e504f9f57f19c137787df7036c17`. Subsequent documentation commits change the head; verify CI against the latest PR head before calling the PR verified.
+- Current public route surface on the audited source includes `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`, `/brands`, `/brands/[slug]`, `/wishlist`, `/admin`, Auth.js `/api/auth/*`, and `/api/search/suggest`. Demo catalogue/shop content is synthetic. The admin route is a protected landing shell, not a complete admin portal.
+- Production catalogue, full customer/seller/admin workflows, OTP, cart/checkout/orders, inventory reservation, payment/refund/settlement, shipping/returns/support, production AI search and production deployment remain incomplete.
+
+### Safe update workflow
+From the repository root:
+
+1. Run `git status -sb`. If there are local modifications, preserve them; do not reset, clean, discard, or overwrite them.
+2. Run `git fetch origin` to refresh remote references.
+3. Only if the working tree is clean, update the feature branch with `git pull --ff-only origin feature/account-a-platform`. Do not pull `main` into this feature branch as a substitute for reviewing the PR.
+4. If the tree is dirty, stop before pulling and ask for help if the local changes need to be reconciled. Do not stash or commit changes automatically.
+5. Check `git status -sb` and `git log -3 --oneline` after updating.
+
+### Next.js dev server duplicate-process handling
+- Start with `npm run dev -- --hostname 0.0.0.0` only when no dev server is already running.
+- If Next.js reports that port 3000 is in use and another `next dev` server is running in this project, use the existing preview at port 3000. Press `Ctrl+C` to stop only the duplicate process you just started.
+- Do not kill an unknown PID. Verify the process and its working directory before stopping an existing server; stopping it is optional if the preview is working.
+- A port-3001 message followed by “Another next dev server is already running” indicates a duplicate Next.js dev instance, not a second application that needs to be kept running.
+
+### Local generated/configuration changes
+Next.js may rewrite `next-env.d.ts` during development, and package-manager script approval may change `package.json`. Inspect the diff and keep changes local until their purpose and intended scope are clear. These are not automatically part of the remote PR. Do not delete or commit them without reviewing with the owner.
+
+### First-admin owner gate
+The first-admin service/CLI is implemented and CI-tested, but provider setup, verified owner OAuth sign-in and explicit owner execution remain pending. Never run `npm run bootstrap:first-admin` automatically or ask the owner to paste credentials into chat.
