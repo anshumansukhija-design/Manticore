@@ -3027,3 +3027,17 @@ Purpose: exercise the auth-method settings mutation against the actual local/CI 
 - It injects an audit insert failure and verifies transaction rollback (no singleton or audit record), then verifies successful revision-2 settings + audit commit and stale revision conflict without duplicate audit.
 - Self-review found and fixed strict TypeScript inference in the integration test; prior run [46391969689](https://github.com/anshumansukhija-design/Manticore/actions/runs/46391969689) failed only at type-check. Exact-head CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389) passed on `c61d985d6cde93e216230aa635f8fa11577fe754`: Compose/keyfile/rs0, lint, model tests, all MongoDB integration tests, type-check and production build.
 - This verifies the service transaction in local/CI only. Production MongoDB topology, first-admin bootstrap, route/UI and method activation remain pending.
+
+
+## FIRST-ADMIN-OAUTH-BOOTSTRAP-POLICY-1 — approved implementation batch (2026-11-30)
+Purpose: define the narrow policy for the initial owner-configured administrator's first verified OAuth sign-in, without opening normal sign-in methods or granting a role.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/first-admin-oauth-bootstrap-policy.ts` | Pure predicate for the first-admin OAuth bootstrap exception | Allow only Google/Apple; require a syntactically valid configured bootstrap email, exact normalized match to a provider-verified email, and trusted evidence that no active platform admin exists; reject all absent/unknown/invalid state and never create or grant roles |
+| `src/lib/server/auth/first-admin-oauth-bootstrap-policy.test.ts` | Unit tests for all policy boundaries | Test allowed exact match, provider/email verification, absent config, email mismatch, unsupported provider, invalid email and existing/unknown admin state; no DB/provider/network |
+
+### Boundaries
+- Policy only; no Auth.js callback change, account creation, AccessGrant mutation, command/script, API route, UI, method activation or credentials.
+- The eventual integration must recheck no-admin state in a transaction and must not trust client input; a separate one-time owner-run bootstrap must create the initial admin grant and audit atomically.
+- Acceptance: inspect exact diff; unit tests, lint, model/integration tests, type-check and production build on exact head.
