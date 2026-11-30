@@ -124,3 +124,10 @@ Latest code head: `4576b99a3db2cea596cfff3bb0dac8fcbb88178c`; exact-head GitHub 
 - Shop filter combines with brand, category, text query, price range and sort while preserving cursor. Existing shop-profile ID-based pagination remains compatible.
 - Exact-head CI [46357272286](https://github.com/anshumansukhija-design/Manticore/actions/runs/46357272286) passed full CI on `322425c1c10294c016a64398400b83ff8eaf5a47`.
 - Next approved improvement: parent category filters include eligible active descendants. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## Hierarchical database category filtering — 2026-11-30
+- Parent category filter now includes eligible listings in active descendants; child filter remains child-specific and inactive child categories are excluded.
+- Exact-head CI [46358255116](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358255116) passed full CI on `f5f87ea5a3cde87fb8780ee4395c882c418b8e5b`.
+- DB catalogue filters currently include category subtree, deterministic text, price range, approved brand, approved shop and newest/price sorting.
+- Next approved improvement: persisted listing condition filter. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
