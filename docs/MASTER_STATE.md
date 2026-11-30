@@ -840,3 +840,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Integration tests cover parent/child scope, inactive child, pagination without duplicates and existing price/brand/shop/sort combinations.
 - Next approved batch: `PUBLIC-CATALOGUE-CONDITION-FILTER-1` connects persisted Listing condition to DB catalogue filters; see manifest.
 - Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-CATEGORY-TREE-FILTER-1 — final verification
+- Final code head `dfeb6de6b1067cb90e41640cb235fc1a01050fb0`; exact-head CI [46358810168](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358810168) passed full CI.
+- Active descendant category filtering, inactive child exclusion and parent/child pagination are implemented and tested.
+- Next approved batch: `PUBLIC-CATALOGUE-CONDITION-FILTER-1` adds persisted Listing condition filtering for new/refurbished/used; no schema change.
