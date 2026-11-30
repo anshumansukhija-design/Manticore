@@ -738,3 +738,12 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Only Google/Apple allowed; admin state must be trusted and explicitly absent; unknown/present denied.
 - [x] Exact-head CI [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746) passed on `f8e8bc03e23aaf37267326bbcc9d7d94332557bf`.
 - [ ] OAuth callback integration, transaction-safe first-admin grant, initial method enablement, route/UI and owner acceptance remain pending.
+
+
+## First-admin OAuth callback exception — 2026-11-30
+- [x] Callback routes Google/Apple identities through the canonical resolver and forwards provider email-verification state.
+- [x] First-admin exception requires configured owner email, verified provider email, exact normalized match and trusted absence of an active platform admin.
+- [x] Callback does not create AccessGrant records or enable authentication methods.
+- [x] Exact-head CI [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970) passed on `3ea02f55ba14c0aaae3b92d82968f368f361194b`.
+- [ ] Transaction-safe initial admin grant + one readiness-approved OAuth method + immutable audit.
+- [ ] Owner-run one-time command, login UI, private route protection and owner-side provider credential/browser verification.
