@@ -110,6 +110,7 @@ test("JWT and session callbacks expose only the canonical account ID", async () 
     token: { sub: "provider-subject" },
     user: { id: canonicalUserId },
   } as unknown as Parameters<typeof jwtCallback>[0]);
+  assert.ok(token);
   assert.equal(token.sub, canonicalUserId);
 
   const session = await sessionCallback({
