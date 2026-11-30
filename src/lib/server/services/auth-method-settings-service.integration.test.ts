@@ -123,8 +123,12 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
 
     const persistedSettings = await AuthMethodSettings.findOne({ key: "primary" }).lean();
     assert.equal(persistedSettings?.revision, 2);
+    const persistedMethods = persistedSettings?.methods as Array<{
+      methodId: string;
+      enabled: boolean;
+    }> | undefined;
     assert.equal(
-      persistedSettings?.methods.find((entry) => entry.methodId === "google")?.enabled,
+      persistedMethods?.find((entry) => entry.methodId === "google")?.enabled,
       true,
     );
 
