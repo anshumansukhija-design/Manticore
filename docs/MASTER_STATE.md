@@ -1065,3 +1065,9 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Self-review correction: a missing `SellerApplicationStatus` type import caused two intermediate CI failures; it was restored, and the corrected exact head passed all checks. The builder remains pure; it does not load authenticated sessions, application/grant/profile records, mutate MongoDB or expose a route.
 - Caller contract: resolve verified Auth.js identity to UserAccount, load active admin grant/application/profile from trusted storage, validate profile ownership, atomically filter application ID + trusted applicant + expected `underReview` status, and verify matchedCount. No seller application/review workflow is live.
 - Next blocking owner decision remains the sign-in method/provider and secure credential setup; do not paste credentials into chat.
+
+## AUTH-METHODS-ADMIN-POLICY-1 — owner direction recorded (2026-11-30)
+- Owner directed that Manticore support Google, mobile/phone and other common sign-in methods, while only authorized admins decide which methods are enabled/offered. Customers can choose only from the admin-enabled methods.
+- Canonical requirements Section 72 and ADR-006 now record the method catalogue, provider readiness gates, secure secret handling, canonical account linking and privilege separation.
+- Current implementation remains Auth.js framework scaffold/provider-free configuration only. No Google/phone/email/passkey provider is operational; no admin authentication settings UI/service, account-linking workflow or active sign-in route is verified.
+- This is a product/architecture decision, not app-code authorization. Exact provider integrations, method policy model/service, admin UI, callback/session configuration and security tests must be separately manifest-approved. Do not activate methods before verified delivery/credential setup, abuse controls and server-side admin RBAC.
