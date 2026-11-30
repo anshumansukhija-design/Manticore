@@ -93,14 +93,18 @@ function isAuthMethodEntry(value: unknown): value is AuthMethodEntry {
     typeof readiness.integrationAvailable === "boolean" &&
     typeof readiness.canEnable === "boolean" &&
     Array.isArray(readiness.blockers) &&
-    readiness.blockers.every((item) => typeof item === "string")
+    readiness.blockers.every((item) => typeof item === "string") &&
+    (readiness.canEnable !== true ||
+      (readiness.credentialsPresent === true &&
+        readiness.integrationAvailable === true &&
+        readiness.missingEnvironment.length === 0))
   );
 }
 
 function isSettingsData(value: unknown): value is SettingsData {
   if (!value || typeof value !== "object") return false;
   const data = value as Partial<SettingsData>;
-  if (!Number.isInteger(data.revision) || (data.revision ?? 0) < 1) return false;
+  if (!Number.isSafeInteger(data.revision) || (data.revision ?? 0) < 1) return false;
   if (!Array.isArray(data.methods) || data.methods.length !== METHOD_IDS.length) return false;
   if (!data.methods.every(isAuthMethodEntry)) return false;
   const ids = data.methods.map((entry) => entry.methodId);
