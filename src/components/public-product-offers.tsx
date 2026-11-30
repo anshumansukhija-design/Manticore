@@ -44,7 +44,7 @@ export function PublicProductOffers({
       </nav>
 
       <aside className="my-6 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-950" role="note">
-        <strong>Database-backed public offers.</strong> These offers passed Manticore's public listing eligibility checks. This page is read-only; inventory reservation, cart and checkout are not enabled.
+        <strong>Database-backed public offers.</strong> These offers passed the public listing eligibility checks implemented by Manticore. This page is read-only; inventory reservation, cart and checkout are not enabled.
       </aside>
 
       <section className="max-w-4xl">
