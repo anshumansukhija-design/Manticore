@@ -9,6 +9,7 @@ import { Listing, Product, ProductVariant } from "../models/catalogue";
 import { SellerProfile, Shop } from "../models/seller-shop";
 import {
   getPublicListingById,
+  getPublicShopBySlug,
   getPublicOffersByProductSlug,
   listPublicListings,
 } from "./public-catalogue";
@@ -323,8 +324,19 @@ test("returns only eligible public listing details and fails closed for invalid 
     const invalidCursorPage = await listPublicListings({ after: "not-an-object-id" });
     assert.deepEqual(invalidCursorPage.items, []);
     assert.equal(invalidCursorPage.nextCursor, null);
+    const publicShop = await getPublicShopBySlug(shop.slug.toUpperCase());
+    assert.equal(publicShop?.shop.id, shop._id.toString());
+    assert.equal(publicShop?.shop.name, shop.name);
+    assert.equal(publicShop?.seller.displayName, seller.displayName);
+    assert.equal("sellerId" in (publicShop?.shop ?? {}), false);
+    assert.equal(await getPublicShopBySlug("missing-" + suffix), null);
+
     const invalidShopPage = await listPublicListings({ shopId: "invalid-shop-id" });
     assert.deepEqual(invalidShopPage.items, []);
+
+    await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "suspended" } });
+    assert.equal(await getPublicShopBySlug(shop.slug), null);
+    await SellerProfile.updateOne({ _id: seller._id }, { $set: { status: "approved" } });
   } finally {
     await Promise.all([
       Listing.deleteMany({ _id: { $in: ids.listings } }),

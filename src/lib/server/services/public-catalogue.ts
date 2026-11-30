@@ -310,3 +310,44 @@ export async function listPublicListings(options: {
 
   return { items, nextCursor, hasMoreCandidates };
 }
+
+export interface PublicShopProfile {
+  shop: {
+    id: string;
+    name: string;
+    slug: string;
+    description: string;
+  };
+  seller: {
+    displayName: string;
+    slug: string;
+  };
+}
+
+export async function getPublicShopBySlug(rawSlug: string): Promise<PublicShopProfile | null> {
+  const slug = rawSlug.trim().toLowerCase();
+  if (slug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+
+  await connectToDatabase();
+  const shop = await Shop.findOne({ slug, status: "active" }).lean();
+  if (!shop) return null;
+
+  const seller = await SellerProfile.findOne({
+    _id: shop.sellerId,
+    status: "approved",
+  }).lean();
+  if (!seller) return null;
+
+  return {
+    shop: {
+      id: shop._id.toString(),
+      name: shop.name,
+      slug: shop.slug,
+      description: shop.description ?? "",
+    },
+    seller: {
+      displayName: seller.displayName,
+      slug: seller.slug,
+    },
+  };
+}
