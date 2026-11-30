@@ -495,6 +495,73 @@ test("returns only eligible public listing details and fails closed for invalid 
     const invertedPricePage = await listPublicListings({ minPrice: "600", maxPrice: "500" });
     assert.deepEqual(invertedPricePage.items, []);
 
+    const lowPriceFirst = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      sort: "price-low",
+    });
+    assert.equal(lowPriceFirst.items[0]?.listing.id, secondOffer._id.toString());
+    assert.ok(lowPriceFirst.nextCursor);
+    assert.notEqual(lowPriceFirst.nextCursor, secondOffer._id.toString());
+    const lowPriceSecond = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      sort: "price-low",
+      after: lowPriceFirst.nextCursor,
+    });
+    assert.equal(lowPriceSecond.items[0]?.listing.id, thirdOffer._id.toString());
+    assert.notEqual(lowPriceFirst.items[0]?.listing.id, lowPriceSecond.items[0]?.listing.id);
+
+    const highPriceFirst = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      sort: "price-high",
+    });
+    assert.equal(highPriceFirst.items[0]?.listing.id, listing._id.toString());
+    assert.ok(highPriceFirst.nextCursor);
+    const highPriceSecond = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      sort: "price-high",
+      after: highPriceFirst.nextCursor,
+    });
+    assert.equal(highPriceSecond.items[0]?.listing.id, thirdOffer._id.toString());
+
+    const newestFirst = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      sort: "newest",
+    });
+    assert.equal(newestFirst.items.length, 1);
+    assert.ok(newestFirst.nextCursor);
+    const newestSecond = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      sort: "newest",
+      after: newestFirst.nextCursor,
+    });
+    assert.equal(newestSecond.items.length, 1);
+    assert.notEqual(newestFirst.items[0]?.listing.id, newestSecond.items[0]?.listing.id);
+    const newestA = newestFirst.items[0]!.listing;
+    const newestB = newestSecond.items[0]!.listing;
+    assert.ok(
+      newestA.createdAt > newestB.createdAt ||
+      (newestA.createdAt.getTime() === newestB.createdAt.getTime() && newestA.id > newestB.id),
+    );
+
+    const mismatchedSortCursor = await listPublicListings({
+      limit: 1,
+      categorySlug: category.slug,
+      sort: "price-high",
+      after: lowPriceFirst.nextCursor,
+    });
+    assert.deepEqual(mismatchedSortCursor.items, []);
+    const malformedSortCursor = await listPublicListings({
+      sort: "price-low",
+      after: "not-a-valid-cursor",
+    });
+    assert.deepEqual(malformedSortCursor.items, []);
+
     const publicBrandOptions = await listPublicBrandOptions({ limit: 100 });
     assert.ok(publicBrandOptions.some((option) => option.slug === brand.slug && option.name === brand.name));
     assert.ok(!publicBrandOptions.some((option) => option.slug === suspendedBrand.slug));
