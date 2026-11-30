@@ -1799,3 +1799,14 @@ Owner's continuing instruction to build Manticore authorizes this next small, de
 - Reuse the validated `demo-wishlist` store and existing heart control; do not add server persistence or wishlist API.
 - Keep saved public products labeled as snapshots; product links return to the public product detail and its eligible offers.
 - Acceptance: exact diff review, lint, registered model tests, type-check and production build in exact-head CI. Owner browser/mobile/keyboard review remains pending until performed.
+
+
+## PUBLIC-WISHLIST-DISCLOSURE-1 — correct mixed-source wishlist messaging (approved 2026-11-30)
+Self-review of PUBLIC-WISHLIST-CONTROLS-1 found two existing descriptions still said every saved item was a demo item. The shared wishlist store already supports both source types, so update only the page-level metadata and header accessible count wording.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/app/wishlist/page.tsx` | Describe saved entries as browser-local product snapshots that may be public or synthetic | No claim of account sync, reservation, current price/stock or purchase |
+| `src/components/site-header.tsx` | Make the wishlist count's accessible label source-neutral | Count remains derived from validated local storage and same-tab/cross-tab events; visible link and count behavior unchanged |
+
+This is a corrective disclosure-only batch. No data model, storage, navigation or dependency changes.
