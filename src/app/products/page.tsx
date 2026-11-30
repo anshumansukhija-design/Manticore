@@ -81,7 +81,7 @@ export default async function ProductsPage({
       databaseCatalogueUnavailable = true;
     }
 
-    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug))
+    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug)) {
       return (
         <main className="section container">
           <nav aria-label="Breadcrumb" className="section-description">
