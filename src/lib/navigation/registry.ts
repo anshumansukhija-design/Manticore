@@ -50,7 +50,6 @@ const anyUser = { auth: "any" as const };
 const accountAccess: NavVisibility = { auth: "authenticated" };
 const sellerAccess: NavVisibility = { auth: "authenticated", roles: ["seller"] };
 const adminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"] };
-const walletAccess: NavVisibility = { auth: "authenticated", conditions: ["wallet.enabled"] };
 const walletAdminAccess: NavVisibility = { auth: "authenticated", roles: ["admin"], conditions: ["wallet.enabled"] };
 
 
