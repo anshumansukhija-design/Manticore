@@ -738,3 +738,9 @@ DB mode excludes synthetic addresses, listing counts and demo category focus. No
 - **Evidence:** `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`; exact-head CI [46360706765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46360706765) on `308299fcb54f6543c490fc8f0664ba5a12ae26c3`.
 - The read-only directory returns approved Brand name/slug/description with bounded ObjectId cursor pagination; draft/suspended records are excluded and internal ID/status are omitted from DTOs.
 - **Status:** implemented as a public identity directory query only. It does not prove brand authenticity or current eligible product availability; brand route/UI, moderation, seller writes/auth, inventory, checkout and production index deployment remain incomplete.
+
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — read-only discovery implementation evidence (2026-11-30)
+- Code: src/lib/server/services/public-catalogue.ts and src/lib/server/services/public-catalogue.integration.test.ts; final code head 20ab79f6b3d16c05a09d9227394a542c67ac1b0e.
+- Brand identity directory query supports safe case-insensitive name matching and active public category subtree filtering with approved-only records and stable cursor continuation. Integration coverage added for literal regex characters, inactive categories and filtered pagination.
+- Status: implementation committed; exact-head CI has not been observed and must be recorded before marking verified. This remains read-only directory filtering, not brand moderation/authenticity, product counts/availability, seller write/auth, inventory, checkout or market activation.
