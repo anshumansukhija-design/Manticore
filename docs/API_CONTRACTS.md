@@ -155,3 +155,23 @@ Define feature APIs only when their exact paths are approved and decisions are s
 Required future contract families include: market activation/evidence and legal disclosure publication; grievance intake/status/appeal and SLA; seller/product disclosure and price-history evidence; consent purpose/vendor/channel preference; seller warehouse/location inventory, reservation, transfer and allocation; carrier label/void/pickup/acceptance/manifest/RTO inspection; seller staff invitations/role changes/pause/offboarding; staged bulk catalogue import/preview/confirm/job/result; provider capability and payment attempt/unknown-outcome reconciliation; settlement batch import/exception resolution/financial close; chargeback representment; customs classification/origin/Incoterm/landed-cost quote/document; export/sanctions review and seller reporting evidence; IP claim/brand authorization/counter-notice/recall; support access grant and audit; customer order documents, packages, line returns/replacements/disputes; guest cart token/merge; notification consent and wishlist/back-in-stock/price-drop subscription; price allocation/refund/seller recovery; and migration/backfill/recovery status.
 
 No endpoint may accept client-authoritative price, tax, stock, payment status, seller payout/balance, legal screening result, market eligibility or fulfillment proof. Payment/provider webhooks require signature verification, replay/idempotency, state-machine validation and reconciliation of ambiguous outcomes. API contracts must map to stable requirement IDs and acceptance tests in REQUIREMENTS_TRACEABILITY.md.
+
+
+## Current API implementation boundary — 2026-11-30
+
+This current snapshot supplements the future contract families above. Canonical requirements are `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 1–72. Listing a future contract here does not authorize or imply an implemented endpoint; exact route paths must be approved in `docs/PROJECT_MANIFEST.md` and verified in source.
+
+### Existing API surface evidenced in the current repository
+- Auth.js route family: `/api/auth/*` (framework authentication handlers; provider methods remain disabled by default until owner readiness/bootstrap gates are completed).
+- Deterministic search suggestion route: `/api/search/suggest`.
+- The public storefront/catalogue/category/shop/brand pages are primarily Next.js page routes and server-side services, not a declaration that corresponding JSON APIs exist.
+
+### Security and status boundaries
+- Current-account identity and platform grants are loaded from trusted server-side account/grant records; never accept client-provided role, account ownership, admin status or privilege fields.
+- OAuth identity resolution uses stable provider subject and verified identity policy; do not silently link accounts by matching email.
+- Auth-method settings and first-admin bootstrap services exist with transactional audit tests, but no public bootstrap endpoint or completed admin settings API is implied. Owner provider setup, verified sign-in and manual bootstrap are still pending.
+- No operational customer/seller portal APIs, OTP delivery/verification APIs, cart/checkout/order/inventory/payment/refund/settlement/shipping/return/support APIs, production AI search API or live-money endpoints are currently declared implemented by this document.
+- Future handlers must validate input at the boundary, enforce actor/role/object ownership server-side, apply eligibility and rate limits, use idempotency for stateful/financial operations, and emit safe audit/correlation evidence where required. Never treat client or AI output as authoritative for price, stock, payment, seller payout, compliance or fulfillment.
+
+### Verification rule
+Before marking an API implemented, record its exact route path, methods, request/response/error schemas, authorization and ownership rules, idempotency/replay behavior, relevant tests and exact-head CI evidence in the manifest and traceability ledger. This note adds no route or endpoint authorization.
