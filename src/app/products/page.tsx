@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { PublicListingGrid } from "@/components/public-listing-grid";
-import type { PublicBrandOption, PublicListingPage } from "@/lib/server/services/public-catalogue";
+import type { PublicBrandOption, PublicListingPage, PublicShopOption } from "@/lib/server/services/public-catalogue";
 import {
   demoBrands,
   demoCategories,
@@ -62,12 +62,15 @@ export default async function ProductsPage({
   const hasPriceFilter = Boolean(minPrice || maxPrice);
   const brandSlug = valueOf(params, "brand").trim().toLowerCase().slice(0, 160);
   const hasBrandFilter = Boolean(brandSlug);
+  const shopSlug = valueOf(params, "shop").trim().toLowerCase().slice(0, 160);
+  const hasShopFilter = Boolean(shopSlug);
   const rawDatabaseSort = valueOf(params, "sort");
   const databaseSort: DatabaseCatalogueSort = databaseSortOptions.includes(rawDatabaseSort as DatabaseCatalogueSort)
     ? rawDatabaseSort as DatabaseCatalogueSort
     : "newest";
   const hasSortFilter = databaseSort !== "newest";
   let databaseBrands: PublicBrandOption[] = [];
+  let databaseShops: PublicShopOption[] = [];
   let databaseCatalogueUnavailable = false;
   let databaseCatalogueEmpty = false;
 
@@ -89,8 +92,9 @@ export default async function ProductsPage({
 
     let databasePage: PublicListingPage | null = null;
     try {
-      const { listPublicBrandOptions, listPublicListings } = await import("@/lib/server/services/public-catalogue");
+      const { listPublicBrandOptions, listPublicShopOptions, listPublicListings } = await import("@/lib/server/services/public-catalogue");
       databaseBrands = await listPublicBrandOptions({ limit: 100 });
+      databaseShops = await listPublicShopOptions({ limit: 100 });
       databasePage = await listPublicListings({
         limit: 24,
         after: cursor || null,
@@ -99,19 +103,21 @@ export default async function ProductsPage({
         minPrice: minPrice || undefined,
         maxPrice: maxPrice || undefined,
         brandSlug: brandSlug || undefined,
+        shopSlug: shopSlug || undefined,
         sort: databaseSort,
       });
     } catch {
       databaseCatalogueUnavailable = true;
     }
 
-    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug || searchQuery || hasPriceFilter || hasBrandFilter || hasSortFilter)) {
+    if (databasePage && (databasePage.items.length > 0 || cursor || categorySlug || searchQuery || hasPriceFilter || hasBrandFilter || hasShopFilter || hasSortFilter)) {
       const databaseFilterParams = new URLSearchParams();
       if (categorySlug) databaseFilterParams.set("category", categorySlug);
       if (searchQuery) databaseFilterParams.set("q", searchQuery);
       if (minPrice) databaseFilterParams.set("minPrice", minPrice);
       if (maxPrice) databaseFilterParams.set("maxPrice", maxPrice);
       if (brandSlug) databaseFilterParams.set("brand", brandSlug);
+      if (shopSlug) databaseFilterParams.set("shop", shopSlug);
       if (databaseSort !== "newest") databaseFilterParams.set("sort", databaseSort);
       const firstPageHref = databaseFilterParams.toString() ? "/products?" + databaseFilterParams.toString() : "/products";
       const nextPageParams = new URLSearchParams(databaseFilterParams);
@@ -143,6 +149,18 @@ export default async function ProductsPage({
               </select>
             </label>
             <label className="flex flex-col gap-1 text-sm">
+              <span>Shop</span>
+              <select className="min-w-48 rounded-md border border-gray-300 px-3 py-2" name="shop" defaultValue={shopSlug}>
+                <option value="">All shops</option>
+                {shopSlug && !databaseShops.some((shop) => shop.slug === shopSlug) && (
+                  <option value={shopSlug}>Unavailable shop</option>
+                )}
+                {databaseShops.map((shop) => (
+                  <option key={shop.slug} value={shop.slug}>{shop.name} — {shop.sellerDisplayName}</option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
               <span>Brand</span>
               <select className="min-w-48 rounded-md border border-gray-300 px-3 py-2" name="brand" defaultValue={brandSlug}>
                 <option value="">All brands</option>
@@ -163,10 +181,10 @@ export default async function ProductsPage({
               <input className="w-36 rounded-md border border-gray-300 px-3 py-2" name="maxPrice" type="number" min="0" step="0.01" defaultValue={maxPrice} />
             </label>
             <button className="rounded-md bg-[#315b45] px-4 py-2 text-sm font-medium text-white" type="submit">Apply filters</button>
-            {(hasPriceFilter || hasBrandFilter || hasSortFilter) && <Link className="px-2 py-2 text-sm underline underline-offset-4" href="/products">Clear filters</Link>}
+            {(hasPriceFilter || hasBrandFilter || hasShopFilter || hasSortFilter) && <Link className="px-2 py-2 text-sm underline underline-offset-4" href="/products">Clear filters</Link>}
           </form>
           <aside className="mb-8 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
-            Database catalogue mode: synthetic products are not mixed into these results. {searchQuery ? "Search: " + searchQuery + ". Basic text search matches approved product names and descriptions; AI search is not enabled. " : ""}{categorySlug ? "Category filter: " + categorySlug + ". " : ""}{hasPriceFilter ? "Price range (₹): " + (minPrice || "0") + "–" + (maxPrice || "Any") + ". " : ""}{hasBrandFilter ? "Brand filter: " + brandSlug + ". " : ""}{hasSortFilter ? "Sort: " + databaseSort + ". " : ""}Brand selector shows up to 100 approved brands, not a complete directory. Stock indicators and total listing counts are not yet available for database listings.
+            Database catalogue mode: synthetic products are not mixed into these results. {searchQuery ? "Search: " + searchQuery + ". Basic text search matches approved product names and descriptions; AI search is not enabled. " : ""}{categorySlug ? "Category filter: " + categorySlug + ". " : ""}{hasPriceFilter ? "Price range (₹): " + (minPrice || "0") + "–" + (maxPrice || "Any") + ". " : ""}{hasBrandFilter ? "Brand filter: " + brandSlug + ". " : ""}{hasShopFilter ? "Shop filter: " + shopSlug + ". " : ""}{hasSortFilter ? "Sort: " + databaseSort + ". " : ""}Brand selector shows up to 100 approved brands, not a complete directory. Shop selector shows up to 100 approved shops, not a complete directory. Stock indicators and total listing counts are not yet available for database listings.
           </aside>
           <PublicListingGrid
             items={databasePage.items}
@@ -181,7 +199,7 @@ export default async function ProductsPage({
 
     if (databasePage) databaseCatalogueEmpty = databasePage.items.length === 0;
   }
-  if (databaseCatalogueUnavailable && (categorySlug || searchQuery || hasPriceFilter || hasBrandFilter || hasSortFilter)) {
+  if (databaseCatalogueUnavailable && (categorySlug || searchQuery || hasPriceFilter || hasBrandFilter || hasShopFilter || hasSortFilter)) {
     return (
       <main className="section container">
         <nav aria-label="Breadcrumb" className="section-description">
