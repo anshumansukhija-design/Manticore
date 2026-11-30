@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type {
   PublicListingDetail,
   PublicProductOffers as PublicProductOffersData,
@@ -38,8 +39,8 @@ export function PublicProductOffers({
   return (
     <main className="section container">
       <nav aria-label="Breadcrumb" className="section-description">
-        <a href="/">Home</a> <span aria-hidden="true">/</span>{" "}
-        <a href="/products">Catalogue</a> <span aria-hidden="true">/</span> {product.name}
+        <Link href="/">Home</Link> <span aria-hidden="true">/</span>{" "}
+        <Link href="/products">Catalogue</Link> <span aria-hidden="true">/</span> {product.name}
       </nav>
 
       <aside className="my-6 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-950" role="note">
