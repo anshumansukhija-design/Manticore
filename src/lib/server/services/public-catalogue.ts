@@ -461,7 +461,7 @@ export async function listPublicBrands(options: {
   const filter: Record<string, unknown> = { status: "approved" };
   if (after !== null) filter._id = { $gt: new Types.ObjectId(after) };
   if (query !== null) {
-    const escapedQuery = query.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");
+    const escapedQuery = query.replace(/[.*+?^$(){}|[\]\\]/g, "\\    const escapedQuery = query.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");");
     filter.name = { $regex: escapedQuery, $options: "i" };
   }
 
