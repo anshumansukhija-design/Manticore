@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { canTransitionSellerApplication } from "./seller-application-policy";
 import type { TrustedAccessGrant } from "./authorization-policy";
+import type { canTransitionSellerApplication as transition } from "./seller-application-policy";
 
 const USER = "64a000000000000000000001";
 const OTHER = "64a000000000000000000002";
@@ -9,7 +10,7 @@ const PROFILE = "64a000000000000000000010";
 function adminGrant(overrides: Partial<TrustedAccessGrant> = {}): TrustedAccessGrant {
   return { userId: USER, role: "admin", status: "active", scopeId: null, ...overrides };
 }
-function input(overrides: Record<string, unknown> = {}) {
+function input(overrides: Partial<Parameters<typeof canTransitionSellerApplication>[0]> = {}) {
   return {
     accountStatus: "active",
     actorType: "applicant" as const,
