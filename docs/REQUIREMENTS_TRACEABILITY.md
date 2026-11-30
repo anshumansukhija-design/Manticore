@@ -850,3 +850,11 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 ## ACCESS-GRANT-MODEL-1 — approved; implementation pending (2026-11-30)
 - Scope: controlled seller/support/admin grants in a separate strict model; no route or role assignment flow.
 - Status: approved by user's request to continue building missing important requirements; implementation and CI evidence pending.
+
+
+## AUTHORIZATION-POLICY-1 — exact-head CI verified (2026-11-30)
+- Added a pure, deny-by-default authorization policy for active account checks, exact resource-owner identity, seller grants scoped to the requested Shop ID, and explicit platform-wide support/admin grants.
+- Policy requires trusted server-loaded grant data; it does not read client-supplied roles, create grants, load Auth.js sessions, or protect routes by itself. Malformed grant entries fail closed.
+- Exact-head CI [46370119546](https://github.com/anshumansukhija-design/Manticore/actions/runs/46370119546) passed on `720806568f3c3c1ebae74ffd51562521aab67670`: Compose validation, install, lint, server-side model/policy tests, isolated MongoDB integration, type-check and production build.
+- Status: policy foundation verified; live session-to-account resolution, route/API guards, resource-specific ownership checks, seller onboarding, login provider, and owner browser/accessibility acceptance remain incomplete.
+- Next dependency: choose/configure an actual sign-in method and verification/recovery controls, then integrate trusted Auth.js identity with persisted UserAccount/AccessGrant and server route guards. No private marketplace route is considered protected yet.

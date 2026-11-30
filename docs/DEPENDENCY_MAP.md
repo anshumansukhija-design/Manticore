@@ -362,3 +362,10 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 - Owner approval of Auth.js framework → npm-installed Auth.js dependency and generated lockfile → provider-free framework config + App Router handler + configuration tests.
 - Provider-free scaffold → explicitly selected sign-in method and verification/recovery/rate-limit/abuse controls → trusted account/session model and server-side RBAC/ownership → private customer/seller/admin workflows.
 - Do not advance from scaffold to account creation, credentials, OAuth/email providers, seller onboarding or private dashboards until their exact paths, trust boundaries, data model and acceptance tests are approved in the manifest.
+
+## AUTHORIZATION-POLICY-1 — exact-head CI verified (2026-11-30)
+- Added a pure, deny-by-default authorization policy for active account checks, exact resource-owner identity, seller grants scoped to the requested Shop ID, and explicit platform-wide support/admin grants.
+- Policy requires trusted server-loaded grant data; it does not read client-supplied roles, create grants, load Auth.js sessions, or protect routes by itself. Malformed grant entries fail closed.
+- Exact-head CI [46370119546](https://github.com/anshumansukhija-design/Manticore/actions/runs/46370119546) passed on `720806568f3c3c1ebae74ffd51562521aab67670`: Compose validation, install, lint, server-side model/policy tests, isolated MongoDB integration, type-check and production build.
+- Status: policy foundation verified; live session-to-account resolution, route/API guards, resource-specific ownership checks, seller onboarding, login provider, and owner browser/accessibility acceptance remain incomplete.
+- Next dependency: choose/configure an actual sign-in method and verification/recovery controls, then integrate trusted Auth.js identity with persisted UserAccount/AccessGrant and server route guards. No private marketplace route is considered protected yet.
