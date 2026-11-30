@@ -7,7 +7,10 @@ import { Category } from "../models/category";
 import { CategoryAttributeSet } from "../models/category-attributes";
 import { Listing, Product, ProductVariant } from "../models/catalogue";
 import { SellerProfile, Shop } from "../models/seller-shop";
-import { getPublicListingById } from "./public-catalogue";
+import {
+  getPublicListingById,
+  getPublicOffersByProductSlug,
+} from "./public-catalogue";
 
 function assertSafeTestDatabase(uri: string): void {
   let parsed: URL;
@@ -141,6 +144,30 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     ids.listings.push(listing._id);
 
+    const offerSeller = await SellerProfile.create({
+      displayName: "Second eligible offer seller",
+      slug: testSlug("public-detail-offer-seller"),
+      status: "approved",
+    });
+    ids.sellers.push(offerSeller._id);
+    const offerShop = await Shop.create({
+      sellerId: offerSeller._id,
+      name: "Second eligible offer shop",
+      slug: testSlug("public-detail-offer-shop"),
+      status: "active",
+    });
+    ids.shops.push(offerShop._id);
+    const secondOffer = await Listing.create({
+      productId: product._id,
+      sellerId: offerSeller._id,
+      shopId: offerShop._id,
+      sellerSku: "SECOND-OFFER-" + suffix.toUpperCase(),
+      priceMinor: 39900,
+      currency: "INR",
+      status: "active",
+    });
+    ids.listings.push(secondOffer._id);
+
     const publicDetail = await getPublicListingById(listing._id.toString());
     assert.ok(publicDetail);
     assert.equal(publicDetail.listing.priceMinor, 49900);
@@ -243,6 +270,22 @@ test("returns only eligible public listing details and fails closed for invalid 
     });
     ids.listings.push(variantMismatchListing._id);
     assert.equal(await getPublicListingById(variantMismatchListing._id.toString()), null);
+
+    const offers = await getPublicOffersByProductSlug(product.slug, { limit: 10 });
+    assert.equal(offers.product?.slug, product.slug);
+    assert.deepEqual(
+      offers.offers.map((offer) => offer.listing.priceMinor),
+      [39900, 49900],
+    );
+    assert.equal(offers.hasMoreCandidates, false);
+    assert.deepEqual(
+      (await getPublicOffersByProductSlug("invalid product slug")).offers,
+      [],
+    );
+    assert.deepEqual(
+      (await getPublicOffersByProductSlug(draftProduct.slug)).offers,
+      [],
+    );
   } finally {
     await Promise.all([
       Listing.deleteMany({ _id: { $in: ids.listings } }),

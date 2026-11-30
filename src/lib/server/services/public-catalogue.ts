@@ -175,3 +175,63 @@ export async function getPublicListingById(
       : null,
   };
 }
+
+
+export interface PublicProductOffers {
+  product: {
+    id: string;
+    name: string;
+    slug: string;
+    description: string;
+  } | null;
+  offers: PublicListingDetail[];
+  hasMoreCandidates: boolean;
+}
+
+export async function getPublicOffersByProductSlug(
+  productSlug: string,
+  options: { limit?: number } = {},
+): Promise<PublicProductOffers> {
+  const slug = productSlug.trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) {
+    return { product: null, offers: [], hasMoreCandidates: false };
+  }
+
+  const requestedLimit = options.limit ?? 12;
+  const limit = Number.isInteger(requestedLimit)
+    ? Math.min(24, Math.max(1, requestedLimit))
+    : 12;
+
+  await connectToDatabase();
+  const product = await Product.findOne({ slug, status: "approved" }).lean();
+  if (!product) return { product: null, offers: [], hasMoreCandidates: false };
+
+  const candidateLimit = Math.min(100, Math.max(24, limit * 4));
+  const candidates = await Listing.find({ productId: product._id, status: "active" })
+    .sort({ priceMinor: 1, _id: 1 })
+    .limit(candidateLimit + 1)
+    .select("_id")
+    .lean();
+  const hasMoreCandidates = candidates.length > candidateLimit;
+  const candidateIds = candidates.slice(0, candidateLimit);
+  const loadedOffers = await Promise.all(
+    candidateIds.map((candidate) => getPublicListingById(candidate._id.toString())),
+  );
+  const eligibleOffers = loadedOffers
+    .filter((offer): offer is PublicListingDetail => offer !== null)
+    .sort((left, right) =>
+      left.listing.priceMinor - right.listing.priceMinor ||
+      left.listing.id.localeCompare(right.listing.id),
+    );
+
+  return {
+    product: {
+      id: product._id.toString(),
+      name: product.name,
+      slug: product.slug,
+      description: product.description,
+    },
+    offers: eligibleOffers.slice(0, limit),
+    hasMoreCandidates: hasMoreCandidates || eligibleOffers.length > limit,
+  };
+}
