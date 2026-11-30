@@ -3202,9 +3202,9 @@ Status: **approved, implemented and verified on 2026-11-30**. Exact-head CI run 
 | Exact path | Purpose | Acceptance | Status |
 |---|---|---|---|
 | `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | verified |
-| `src/app/api/admin/auth-methods/route.ts` | Implement GET and PATCH handlers with strict input/output schemas and HTTP error mapping | Server-side canonical account/admin check; GET read-only; PATCH calls existing transaction-backed update service only | complete |
-| `src/app/api/admin/auth-methods/route.test.ts` | Route-level tests using controlled dependencies/fakes; no production credentials or owner bootstrap | Cover auth, schema, four-method response, readiness redaction, revision conflict and service delegation | complete |
-| `package.json` | Register route tests in existing test script only; no dependencies | Test command includes route test and existing suites; package lock unchanged unless a dependency change is separately approved (none expected) | complete |
+| `src/app/api/admin/auth-methods/route.ts` | Implement GET and PATCH handlers with strict input/output schemas and HTTP error mapping | Server-side canonical account/admin check; GET read-only; PATCH calls existing transaction-backed update service only | verified |
+| `src/app/api/admin/auth-methods/route.test.ts` | Route-level tests using controlled dependencies/fakes; no production credentials or owner bootstrap | Cover auth, schema, four-method response, readiness redaction, revision conflict and service delegation | verified |
+| `package.json` | Register route tests in existing test script only; no dependencies | Test command includes route test and existing suites; package lock unchanged unless a dependency change is separately approved (none expected) | verified |
 
 Keep the implementation within 1–3 files per code batch:
 - **Batch A (3 files):** settings service read-only snapshot, route handler and route tests. Run the route test directly during this batch if not yet registered.
@@ -3227,7 +3227,7 @@ No other path is authorized by this proposal.
 ### Acceptance and verification
 - Route tests: unauthenticated 401; non-admin 403; admin GET returns current revision and all four IDs; strict extra/missing/duplicate/invalid entries rejected; response contains no secret values; readiness is server-derived; PATCH delegates only validated settings to the existing service; stale revision returns 409; unavailable service maps safely.
 - Existing service unit and loopback-only MongoDB integration tests continue to verify transaction/audit atomicity, CAS conflict and rollback.
-- Exact-head CI must run model/unit tests, MongoDB integration, lint, typecheck and production build. Inspect full diff and changed-path list; record exact commit/CI and limitations. Owner browser acceptance requires separately completed owner OAuth/bootstrap and is not claimed here.
+- Code and contract exact-head CI [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) passed on `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`: model/unit tests including route tests, MongoDB integration, lint, type-check and production build. Latest documentation-only branch head `9162df0fc42d8473966c1fbef57b7c637cc34fb5` is checked by [run 46409345028](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409345028); that run was in progress when this manifest update was prepared. Owner browser acceptance requires separately completed owner OAuth/bootstrap and is not claimed here.
 
 
 ### Implementation evidence (2026-11-30)
