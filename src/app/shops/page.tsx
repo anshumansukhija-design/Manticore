@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { demoShops, getDemoShopCategoryFocus, publishedDemoListings } from "@/lib/sample-products";
+import { PublicShopDirectory } from "@/components/public-shop-directory";
+import type { PublicShopDirectoryPage } from "@/lib/server/services/public-catalogue";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -23,6 +25,55 @@ export default async function ShopsPage({
 }) {
   const params = (await searchParams) ?? {};
   const query = firstValue(params, "q").trim().slice(0, 100);
+  const cursor = firstValue(params, "after");
+  let databaseDirectoryUnavailable = false;
+  let databaseDirectoryEmpty = false;
+
+  if (process.env.MONGODB_URI) {
+    if (cursor && !/^[a-fA-F0-9]{24}$/.test(cursor)) {
+      return (
+        <main className="section container shop-directory-page">
+          <section className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
+            <h1 className="font-serif text-2xl">Invalid shop directory link</h1>
+            <p className="mt-2">The persisted shop directory cursor is invalid. Start from the first page.</p>
+            <Link href="/shops" className="mt-4 inline-flex font-medium underline underline-offset-4">Open shop directory</Link>
+          </section>
+        </main>
+      );
+    }
+
+    let databasePage: PublicShopDirectoryPage | null = null;
+    try {
+      const { listPublicShops } = await import("@/lib/server/services/public-catalogue");
+      databasePage = await listPublicShops({ limit: 24, after: cursor || null });
+    } catch {
+      databaseDirectoryUnavailable = true;
+    }
+
+    if (databasePage && (databasePage.items.length > 0 || cursor)) {
+      return (
+        <section className="section container shop-directory-page">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">SHOP DIRECTORY</span>
+              <h1>Explore public shops</h1>
+              <p className="section-description">Persisted shops with an active shop record and an approved seller profile.</p>
+            </div>
+          </div>
+          <aside className="mb-6 rounded-lg border border-gray-200 p-4 text-sm leading-6 text-gray-700" role="note">
+            Database directory mode: shop search, address search, listing counts, ratings and category-focus filters are not available here yet. {query ? "The search term in this URL was not applied." : ""}
+          </aside>
+          <PublicShopDirectory
+            items={databasePage.items}
+            nextCursor={databasePage.nextCursor}
+            hasMoreCandidates={databasePage.hasMoreCandidates}
+          />
+        </section>
+      );
+    }
+
+    databaseDirectoryEmpty = databasePage?.items.length === 0;
+  }
   const parsedPage = Number(firstValue(params, "page"));
   const requestedPage = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
   const normalizedQuery = query.toLowerCase();
@@ -46,6 +97,16 @@ export default async function ShopsPage({
         <span className="demo-status">{demoShops.length} FICTIONAL SHOPS</span>
       </div>
 
+      {databaseDirectoryUnavailable && (
+        <aside className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+          The persisted shop directory could not be loaded. This is a separate synthetic demo directory, not a list of real shops.
+        </aside>
+      )}
+      {databaseDirectoryEmpty && (
+        <aside className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+          No eligible persisted shops were found yet. The directory below is a separate synthetic demo directory.
+        </aside>
+      )}
       <form className="mb-6 rounded-lg border border-[#e8e6df] bg-white p-4" action="/shops" role="search">
         <label className="mb-2 block text-sm font-semibold text-[#20251f]" htmlFor="shop-directory-query">Search shop, seller or location</label>
         <div className="flex flex-col gap-3 sm:flex-row">
