@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { shopProfileService } from "@/lib/server/services/shop-profile-data";
+import { PublicShopProfile } from "@/components/public-shop-profile";
+import type { PublicListingPage, PublicShopProfile as PublicShopProfileData } from "@/lib/server/services/public-catalogue";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -22,10 +24,65 @@ export default async function ShopProfilePage({
   searchParams?: Promise<SearchParams>;
 }) {
   const { slug } = await params;
+  const query = (await searchParams) ?? {};
+  const cursor = firstValue(query, "after");
+  let databaseShopFallbackNotice: string | null = null;
+
+  if (process.env.MONGODB_URI) {
+    if (cursor && !/^[a-fA-F0-9]{24}$/.test(cursor)) {
+      return (
+        <main className="section container">
+          <nav aria-label="Breadcrumb" className="section-description">
+            <Link href="/">Home</Link> <span aria-hidden="true">/</span> Shops
+          </nav>
+          <section className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-5 text-sm leading-6 text-amber-950" role="status">
+            <h1 className="font-serif text-2xl">Invalid shop catalogue link</h1>
+            <p className="mt-2">The database shop listing cursor is invalid. Start again from this shop's first page.</p>
+            <Link href={"/shops/" + encodeURIComponent(slug)} className="mt-4 inline-flex font-medium underline underline-offset-4">Open shop</Link>
+          </section>
+        </main>
+      );
+    }
+
+    let databaseShop: PublicShopProfileData | null = null;
+    let databaseListings: PublicListingPage | null = null;
+    let databaseListingsUnavailable = false;
+    try {
+      const { getPublicShopBySlug, listPublicListings } = await import("@/lib/server/services/public-catalogue");
+      databaseShop = await getPublicShopBySlug(slug);
+      if (databaseShop) {
+        databaseListings = await listPublicListings({
+          shopId: databaseShop.shop.id,
+          limit: 12,
+          after: cursor || null,
+        });
+      }
+    } catch {
+      if (databaseShop) {
+        databaseListingsUnavailable = true;
+      } else {
+        databaseShopFallbackNotice = "The database shop profile could not be loaded. The profile below is a separate synthetic demo shop, not a persisted shop.";
+      }
+    }
+
+    if (databaseShop) {
+      return (
+        <PublicShopProfile
+          profile={databaseShop}
+          listings={databaseListings}
+          listingsUnavailable={databaseListingsUnavailable}
+          slug={slug}
+        />
+      );
+    }
+
+    if (!databaseShopFallbackNotice) {
+      databaseShopFallbackNotice = "No active database shop with an approved seller was found for this slug. If shown below, this is a separate synthetic demo shop.";
+    }
+  }
+
   const profile = shopProfileService.getPublicProfile(slug);
   if (!profile) notFound();
-
-  const query = (await searchParams) ?? {};
   const parsedPage = z.coerce.number().int().min(1).safeParse(firstValue(query, "page"));
   const requestedPage = parsedPage.success ? parsedPage.data : 1;
   const pageSize = 12;
@@ -63,6 +120,11 @@ export default async function ShopProfilePage({
         </div>
       </header>
 
+      {databaseShopFallbackNotice && (
+        <aside className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+          {databaseShopFallbackNotice}
+        </aside>
+      )}
       <aside className="mb-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="note" aria-label="Synthetic shop profile notice">
         <strong>Demo data only.</strong> This shop, seller, address, catalogue and brand associations are fictional test records. The address is not a real business or delivery address. Phone, opening hours, policies, verification and offers are not provided by this mock profile and are intentionally not displayed.
       </aside>

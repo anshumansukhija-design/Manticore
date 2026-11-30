@@ -22,10 +22,14 @@ export function PublicListingGrid({
   items,
   nextCursor,
   hasMoreCandidates,
+  nextPageHref,
+  emptyHref,
 }: {
   items: PublicListingDetail[];
   nextCursor: string | null;
   hasMoreCandidates: boolean;
+  nextPageHref?: string | null;
+  emptyHref?: string;
 }) {
   if (items.length === 0) {
     return (
@@ -34,7 +38,7 @@ export function PublicListingGrid({
         <p className="mt-3 text-sm leading-6 text-gray-600">
           There may be no more public listings after this cursor. Synthetic items are not shown in database mode.
         </p>
-        <Link href="/products" className="mt-5 inline-flex font-medium underline underline-offset-4">Return to first page</Link>
+        <Link href={emptyHref ?? "/products"} className="mt-5 inline-flex font-medium underline underline-offset-4">Return to first page</Link>
       </section>
     );
   }
@@ -82,7 +86,7 @@ export function PublicListingGrid({
       </div>
       {hasMoreCandidates && nextCursor && (
         <nav className="mt-10 flex justify-center" aria-label="Public catalogue pagination">
-          <Link className="button button-light" href={"/products?after=" + encodeURIComponent(nextCursor)}>
+          <Link className="button button-light" href={nextPageHref ?? ("/products?after=" + encodeURIComponent(nextCursor))}>
             Load more listings <span aria-hidden="true">→</span>
           </Link>
         </nav>
