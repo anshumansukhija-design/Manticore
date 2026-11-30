@@ -2076,3 +2076,24 @@ Purpose: provide a complete cursor-paginated read-only directory of approved per
 - Read-only approved Brand identity directory only. It does not assert that a brand currently has eligible listings, show product counts, verify brand authenticity, create/moderate brands, deploy indexes, add seller writes/auth, inventory, checkout or activate a market.
 - Route/UI and navigation are a separate batch after service CI verification.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+
+
+## PUBLIC-BRAND-DIRECTORY-READ-1 — completion and verification (2026-11-30)
+- Implemented the approved two-file batch: `src/lib/server/services/public-catalogue.ts` and `src/lib/server/services/public-catalogue.integration.test.ts`.
+- Added `listPublicBrands({ limit, after })`: approved Brand records only, stable ObjectId keyset pagination, a maximum page size of 24, fail-closed malformed cursors, and a sanitized public DTO containing name, slug and description only.
+- Integration creates 25 approved test brands to exercise multi-page continuity and verifies no duplicate identities, draft/suspended exclusion, no ID/status leakage and invalid-cursor behavior. Fixture cleanup is scoped to the created IDs.
+- Exact-head CI [46360706765](https://github.com/anshumansukhija-design/Manticore/actions/runs/46360706765) passed on `308299fcb54f6543c490fc8f0664ba5a12ae26c3` (Compose, install, lint, model tests, MongoDB integration, type-check and production build).
+- No brand authenticity verification, product counts/availability, moderation writes, migration/index deployment, seller write/auth, inventory, checkout or market activation.
+
+## PUBLIC-BRAND-DIRECTORY-FILTERS-1 — approved (2026-11-30)
+Purpose: make the read-only approved-brand directory support its existing category and name-search entry points.
+
+### Exact approved code paths
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-catalogue.ts` | Extend `listPublicBrands` with bounded `query` and `categorySlug` filters | Name query is trimmed, capped at 80 characters and escaped before regex use; active category resolves through public category tree and includes active descendants; invalid/inactive category and malformed slug fail closed; filters combine with approved status and ObjectId cursor; stable pagination preserved |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify brand directory search/category filtering | Case-insensitive name match; literal regex metacharacters are safe; parent category includes active descendant associations; inactive/unknown category empty; query/category plus cursor has no duplicates; suspended/draft brands remain excluded |
+
+### Boundaries
+- Read-only brand discovery only; no brand creation/edit/approval, authenticity verification, product counts, seller writes/auth, schema/dependency, production index deployment, inventory, checkout or market activation.
+- Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Route/UI remains a separate batch; owner browser/mobile/keyboard/screen-reader acceptance remains pending.
