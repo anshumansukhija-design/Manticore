@@ -2759,3 +2759,18 @@ Purpose: provide a server-only, strict append operation so future trusted admin/
 - Extended isolated integration coverage to verify successful append/readback, strict rejection of an extra credential field, and rejection of a user actor without an account ID. Test cleanup is scoped to its own event ID.
 - Exact-head CI [46381809607](https://github.com/anshumansukhija-design/Manticore/actions/runs/46381809607) passed on `e7e0a8d0e61c5ffb74e5b0a253d749f34fecddbe`: Compose, install, lint, model tests, MongoDB integration, type-check and production build.
 - The helper is not authorization: callers must pass trusted server context, and privileged state changes still need transaction/fail-closed ordering plus a production write-only database role. No caller or admin workflow is live.
+
+
+## AUTH-METHOD-READINESS-1 — approved implementation batch (2026-11-30)
+Purpose: provide a server-side, secret-safe readiness diagnostic before any auth method can be enabled or exposed by a future admin/login flow.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/auth/auth-method-readiness.ts` | Pure method-readiness evaluator for the owner-approved Google, phone/SMS OTP, email OTP and Apple catalogue | Report only missing environment variable names and non-secret blockers; never return credential values; distinguish credentials-present from integration-ready; all methods remain not enableable while provider integration/delivery adapter is absent |
+| `src/lib/server/auth/auth-method-readiness.test.ts` | Unit tests for required Google/Apple environment names, missing values, OTP delivery blockers, no secret leakage and fail-closed enablement | Tests use injected environment objects; no real credentials or network calls |
+| `package.json` | Add readiness tests to `test:models` | No dependency or lockfile change |
+
+### Boundaries
+- Diagnostic only: no Auth.js provider wiring, method settings mutation, admin route/UI, login UI, account linking or activation.
+- Phone/email OTP remain blocked until an OTP delivery provider/adapter and abuse/security controls are implemented. Google/Apple credentials being present does not mean OAuth integration is operational.
+- Acceptance: exact diff review; tests, lint, type-check and production build on exact head.
