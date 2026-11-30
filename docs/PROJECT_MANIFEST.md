@@ -3190,7 +3190,7 @@ Boundaries: append-only historical log update; do not alter application code, ca
 
 ## AUTH-METHOD-ADMIN-API-1 — Admin auth-method settings API (owner approval required)
 
-Status: **proposed**. This entry authorizes planning only; no route or implementation is approved until the owner changes this entry to approved or explicitly approves the exact batch.
+Status: **approved by owner continuation on 2026-11-30**. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries below; no additional scope is approved.
 
 ### Verified prerequisites
 - Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 72.2–72.4 (four owner-approved methods, readiness, identity/privilege and rollout gates).
