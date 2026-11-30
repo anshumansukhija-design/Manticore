@@ -4,7 +4,10 @@ Last updated: 2026-11-30
 
 Current requirements snapshot: canonical Sections 1–72; dated entries below preserve historical snapshots and may mention earlier ranges/statuses. Use the latest dated current-state and PR #9 owner-review entries below for present status. Sections 71–72 are requirements/controls, not a claim that every feature is implemented. Exact implementation and CI evidence must be tied to the live branch/head.
 
-## Repository identity and current snapshot
+## Repository identity and historical main baseline
+
+The following bullets record an earlier main/storefront snapshot. They are retained as baseline history; they do not describe current PR status. See the dated PR #9 owner-review preparation entry at the end of this file for live backend review status.
+
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Default branch: main
 - Focused feature merge commit: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5
@@ -1222,7 +1225,7 @@ No provider secrets were inspected or configured by the assistant. Owner must pr
 The public storefront still includes synthetic demo fixtures. Production database-backed catalogue, approved real seller/shop profiles, customer/seller/admin operational portals, OTP, inventory ledger/reservations, cart/checkout/orders, payment/webhook/refund/settlement, shipping/returns/support, production AI search, production migrations/deployment and complete privacy/tenant-isolation evidence remain incomplete. The `/admin` page is only a protected roadmap landing page. Browser/visual acceptance is owner-side and pending unless separately evidenced.
 
 ### Next dependency sequence
-1. Reconcile supporting control docs to Sections 1–72 and exact current source.
+1. Owner reviews and, after exact-head CI succeeds, explicitly approves/merges backend PR #9; then review frontend PR #10 against the merged backend contract. No assistant merge.
 2. Complete owner launch market/entity/marketplace-role decisions and provider setup only when ready.
 3. Continue server foundation, identity/session/RBAC/ownership and seller/shop approval.
 4. Complete canonical catalogue/offers/media, moderation and deterministic search.
