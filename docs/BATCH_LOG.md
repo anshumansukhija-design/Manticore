@@ -1597,3 +1597,19 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Integration tests are serialized because they share the loopback manticore_test database. No production DB is targeted by tests.
 - Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d: Compose/rs0, lint, all model/unit tests, MongoDB integration, type-check and production build.
 - Owner action remains: configure private OAuth/database environment, sign in once through the verified provider callback, then explicitly run the command. The assistant did not execute the bootstrap or access credentials.
+
+
+## DOC-RECON-72-1 — current-state docs reconciliation (2026-11-30)
+- Documentation-only update to `docs/PROJECT_MANIFEST.md`, `docs/MASTER_STATE.md` and `docs/REQUIREMENTS_TRACEABILITY.md`; reconciles current backend evidence to canonical requirements Sections 1–72 while retaining older records as history.
+- No application code, dependencies, schema, route handlers, canonical requirements, provider activation or first-admin bootstrap changed.
+- PR #9: [documentation reconciliation](https://github.com/anshumansukhija-design/Manticore/pull/9), open and draft; not merged.
+- Initial exact-head CI [46406628239](https://github.com/anshumansukhija-design/Manticore/actions/runs/46406628239) passed on the then-current head `bed033f3a784e504f9f57f19c137787df7036c17`. Later commits changed the PR head; this earlier run is not evidence for the latest head.
+
+## DOC-RECON-SUPPORT-1 — supporting control-doc reconciliation (2026-11-30)
+- Added current branch/Codespaces/local-change/duplicate-dev-server guidance to `docs/BUILD_START_CHECKLIST.md`; clarified existing vs future API surface in `docs/API_CONTRACTS.md`; reconciled backend dependency sequence in `docs/DEPENDENCY_MAP.md`.
+- Exact-path scope approved in `docs/PROJECT_MANIFEST.md`. Preserved historical entries and the user's local uncommitted `package.json` and `next-env.d.ts` changes; they are not included in remote commits.
+- PR #9 remains open/draft and owner-controlled. No merge, provider activation, bootstrap or live-money operation performed.
+- Latest known CI run [46407303310](https://github.com/anshumansukhija-design/Manticore/actions/runs/46407303310) was triggered for head `6b9989025ff65ac2149d8b6eca46de69deb88790`; at the time this log was authored it was still in progress. Check the final status against the current PR head before claiming verification.
+
+## DOC-RECON-BATCHLOG-1 — batch log update (2026-11-30)
+- Added these append-only records to make the two completed documentation batches auditable. This update is documentation-only and does not certify CI, production readiness or owner browser acceptance.
