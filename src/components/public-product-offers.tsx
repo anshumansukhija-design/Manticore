@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoWishlistToggle } from "@/components/demo-wishlist";
 import type {
   PublicListingDetail,
   PublicProductOffers as PublicProductOffersData,
@@ -49,7 +50,17 @@ export function PublicProductOffers({
 
       <section className="max-w-4xl">
         <p className="section-kicker">PUBLIC PRODUCT</p>
-        <h1 className="mt-3 font-serif text-4xl font-normal tracking-tight sm:text-5xl">{product.name}</h1>
+        <div className="mt-3 flex items-start justify-between gap-4">
+          <h1 className="min-w-0 font-serif text-4xl font-normal tracking-tight sm:text-5xl">{product.name}</h1>
+          <DemoWishlistToggle product={{
+            slug: product.slug,
+            name: product.name,
+            shop: offers.length === 1 ? offers[0].shop.name : "Multiple sellers",
+            art: "ceramic",
+            symbol: "◇",
+            source: "public",
+          }} />
+        </div>
         <p className="mt-5 max-w-3xl text-base leading-7 text-gray-700">
           {product.description || "No product description has been provided."}
         </p>
