@@ -48,7 +48,7 @@ export default async function BrandsPage({
       nextCursor: string | null;
       hasMoreCandidates: boolean;
     } | null = null;
-    let categories: Array<{ id: string; name: string; slug: string; children: Array<unknown> }> = [];
+    let categories: Array<{ id: string; name: string; slug: string }> = [];
     let databaseUnavailable = false;
 
     try {
@@ -57,14 +57,14 @@ export default async function BrandsPage({
         import("@/lib/server/services/category-service"),
       ]);
       const tree = await getPublicCategoryTree({ maxNodes: 1000 });
-      const flatCategories: Array<{ id: string; name: string; slug: string; children: Array<unknown> }> = [];
+      const flatCategories: Array<{ id: string; name: string; slug: string }> = [];
       const pending = [...tree].reverse();
       const visited = new Set<string>();
       while (pending.length > 0) {
         const node = pending.pop();
         if (!node || visited.has(node.id)) continue;
         visited.add(node.id);
-        flatCategories.push({ id: node.id, name: node.name, slug: node.slug, children: [] });
+        flatCategories.push({ id: node.id, name: node.name, slug: node.slug });
         for (let index = node.children.length - 1; index >= 0; index -= 1) {
           const child = node.children[index];
           if (child) pending.push(child);
@@ -83,15 +83,15 @@ export default async function BrandsPage({
 
     const selectedCategory = categories.find((category) => category.slug === rawCategory);
     const invalidCategory = Boolean(rawCategory) && !selectedCategory;
-    const nextHref = directoryPage?.nextCursor
-      ? (() => {
-          const next = new URLSearchParams();
-          if (query) next.set("q", query);
-          if (rawCategory) next.set("category", rawCategory);
-          next.set("after", directoryPage.nextCursor);
-          return "/brands?" + next.toString();
-        })()
-      : null;
+    const nextCursor = directoryPage?.nextCursor ?? null;
+    let nextHref: string | null = null;
+    if (nextCursor) {
+      const next = new URLSearchParams();
+      if (query) next.set("q", query);
+      if (rawCategory) next.set("category", rawCategory);
+      next.set("after", nextCursor);
+      nextHref = "/brands?" + next.toString();
+    }
 
     return (
       <main className="category-browser-page brand-catalogue-page brand-directory-page">
@@ -102,7 +102,7 @@ export default async function BrandsPage({
               <h2>Category</h2>
             </div>
             <nav className="category-browser-list" aria-label="Public brand categories">
-              <Link className={"category-browser-nav-item" + (!rawCategory ? " is-active" : "")} href="/brands" aria-current={!rawCategory ? "page" : undefined}>
+              <Link className={"category-browser-nav-item" + (!rawCategory ? " is-active" : "")} href={query ? "/brands?q=" + encodeURIComponent(query) : "/brands"} aria-current={!rawCategory ? "page" : undefined}>
                 <span className="category-browser-nav-mark mark-tone-0" aria-hidden="true">A</span>
                 <span className="category-browser-nav-name">All categories</span>
               </Link>
