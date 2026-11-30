@@ -53,8 +53,10 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
 
   const firstOwnerId = new Types.ObjectId();
   const secondOwnerId = new Types.ObjectId();
+  const raceOwnerId = new Types.ObjectId();
   const firstEmail = "first-admin-" + firstOwnerId.toHexString() + "@example.test";
   const secondEmail = "first-admin-" + secondOwnerId.toHexString() + "@example.test";
+  const raceEmail = "first-admin-" + raceOwnerId.toHexString() + "@example.test";
   const originalSettings = await AuthMethodSettings.collection.findOne({ key: "primary" });
 
   try {
@@ -67,10 +69,12 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     await UserAccount.create([
       { _id: firstOwnerId, email: firstEmail, emailVerified: new Date(), status: "active" },
       { _id: secondOwnerId, email: secondEmail, emailVerified: new Date(), status: "active" },
+      { _id: raceOwnerId, email: raceEmail, emailVerified: new Date(), status: "active" },
     ]);
     await AuthIdentity.create([
       { userId: firstOwnerId, provider: "google", providerAccountId: "google-" + firstOwnerId.toHexString() },
       { userId: secondOwnerId, provider: "apple", providerAccountId: "apple-" + secondOwnerId.toHexString() },
+      { userId: raceOwnerId, provider: "google", providerAccountId: "google-" + raceOwnerId.toHexString() },
     ]);
 
     const repository = createFirstAdminBootstrapRepository();
@@ -130,13 +134,38 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
       await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: secondOwnerId.toHexString() }),
       0,
     );
+
+    await AuthMethodSettings.collection.deleteOne({ key: "primary" });
+    const concurrentResults = await Promise.all([
+      bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: raceEmail, getReadiness: () => readyCatalogue },
+      ),
+      bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: raceEmail, getReadiness: () => readyCatalogue },
+      ),
+    ]);
+    assert.equal(concurrentResults.filter((result) => result.ok).length, 1);
+    assert.equal(
+      concurrentResults.filter((result) => !result.ok).length,
+      1,
+    );
+    assert.equal(
+      await AccessGrant.countDocuments({ userId: raceOwnerId, role: "admin", status: "active", scopeId: null }),
+      1,
+    );
+    assert.equal(
+      await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: raceOwnerId.toHexString() }),
+      1,
+    );
   } finally {
-    await AccessGrant.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId] } });
-    await AuthIdentity.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId] } });
-    await UserAccount.collection.deleteMany({ _id: { $in: [firstOwnerId, secondOwnerId] } });
+    await AccessGrant.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
+    await AuthIdentity.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
+    await UserAccount.collection.deleteMany({ _id: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
     await AuditEvent.collection.deleteMany({
       action: "auth.first_admin.bootstrapped",
-      targetId: { $in: [firstOwnerId.toHexString(), secondOwnerId.toHexString()] },
+      targetId: { $in: [firstOwnerId.toHexString(), secondOwnerId.toHexString(), raceOwnerId.toHexString()] },
     });
     if (originalSettings) {
       await AuthMethodSettings.collection.replaceOne(
