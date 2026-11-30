@@ -1,0 +1,105 @@
+import assert from "node:assert/strict";
+import { after, test } from "node:test";
+import mongoose, { Types } from "mongoose";
+import { connectToDatabase } from "../db";
+import { AUTH_METHOD_IDS, AuthMethodSettings } from "../models/auth-method-settings";
+import { AccessGrant } from "../models/access-grant";
+import { AuditEvent } from "../models/audit-event";
+import { AuthIdentity } from "../models/auth-identity";
+import { UserAccount } from "../models/user-account";
+import {
+  bootstrapFirstAdminOAuth,
+  createFirstAdminOAuthTransactionRepository,
+} from "./first-admin-oauth-transaction";
+import type { AuthMethodReadiness } from "../auth/auth-method-readiness";
+
+function assertSafeTestDatabase(uri: string): void {
+  let parsed: URL;
+  try { parsed = new URL(uri); } catch { throw new Error("Integration test requires a valid MongoDB URI"); }
+  if (parsed.protocol !== "mongodb:" ||
+      !["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname) ||
+      parsed.pathname !== "/manticore_test") {
+    throw new Error("Integration test is restricted to loopback MongoDB and manticore_test");
+  }
+}
+
+const ready: AuthMethodReadiness[] = AUTH_METHOD_IDS.map((methodId) => ({
+  methodId, credentialsPresent: true, missingEnvironment: [],
+  integrationAvailable: true, canEnable: true, blockers: [],
+}));
+
+test("first OAuth callback account, identity, admin grant, settings and audit are atomic and one-time", async () => {
+  const uri = process.env.MONGODB_URI;
+  assert.ok(uri, "MONGODB_URI must be set for integration tests");
+  assertSafeTestDatabase(uri);
+  await connectToDatabase();
+  await Promise.all([
+    AuthMethodSettings.init(), AccessGrant.init(), AuditEvent.init(),
+    AuthIdentity.init(), UserAccount.init(),
+  ]);
+
+  assert.equal(await AccessGrant.countDocuments({ role: "admin", status: "active", scopeId: null }), 0,
+    "integration database must not contain an active platform admin");
+  const ownerId = new Types.ObjectId();
+  const email = "oauth-bootstrap-" + ownerId.toHexString() + "@example.test";
+  const subject = "oauth-bootstrap-subject-" + ownerId.toHexString();
+  const originalSettings = await AuthMethodSettings.collection.findOne({ key: "primary" });
+  const repository = createFirstAdminOAuthTransactionRepository();
+
+  try {
+    await AuthMethodSettings.collection.deleteOne({ key: "primary" });
+    const failingRepository = {
+      ...repository,
+      appendAudit: async () => { throw new Error("injected audit failure"); },
+    };
+    const failed = await bootstrapFirstAdminOAuth(
+      { provider: "google", providerAccountId: subject, providerEmail: email, providerEmailVerified: true },
+      { repository: failingRepository, configuredOwnerEmail: email, getReadiness: () => ready },
+    );
+    assert.deepEqual(failed, { ok: false, code: "unavailable" });
+    assert.equal(await UserAccount.countDocuments({ email }), 0);
+    assert.equal(await AuthIdentity.countDocuments({ provider: "google", providerAccountId: subject }), 0);
+    assert.equal(await AccessGrant.countDocuments({ role: "admin", status: "active", scopeId: null }), 0);
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: ownerId.toHexString() }), 0);
+
+    const input = { provider: "google", providerAccountId: subject, providerEmail: email, providerEmailVerified: true };
+    const results = await Promise.all([
+      bootstrapFirstAdminOAuth(input, { repository, configuredOwnerEmail: email, getReadiness: () => ready }),
+      bootstrapFirstAdminOAuth(input, { repository, configuredOwnerEmail: email, getReadiness: () => ready }),
+    ]);
+    assert.equal(results.filter((result) => result.ok).length, 1);
+    assert.equal(await UserAccount.countDocuments({ email, status: "active", emailVerified: { $type: "date" } }), 1);
+    const account = await UserAccount.findOne({ email }).lean();
+    assert.ok(account);
+    assert.equal(await AuthIdentity.countDocuments({ provider: "google", providerAccountId: subject, userId: account._id }), 1);
+    assert.equal(await AccessGrant.countDocuments({ userId: account._id, role: "admin", status: "active", scopeId: null }), 1);
+    const settings = await AuthMethodSettings.findOne({ key: "primary" }).lean();
+    assert.equal(settings?.revision, 2);
+    assert.equal(settings?.methods.filter((entry: { enabled: boolean }) => entry.enabled).length, 1);
+    assert.equal(settings?.methods.find((entry: { methodId: string }) => entry.methodId === "google")?.enabled, true);
+    assert.equal(await AuditEvent.countDocuments({
+      action: "auth.first_admin.bootstrapped", targetId: account._id.toString(), outcome: "success",
+    }), 1);
+
+    const replay = await bootstrapFirstAdminOAuth(input, {
+      repository, configuredOwnerEmail: email, getReadiness: () => ready,
+    });
+    assert.deepEqual(replay, { ok: false, code: "admin_exists" });
+  } finally {
+    await AccessGrant.collection.deleteMany({ userId: ownerId });
+    await AuthIdentity.collection.deleteMany({ providerAccountId: subject });
+    await UserAccount.collection.deleteMany({ email });
+    await AuditEvent.collection.deleteMany({ action: "auth.first_admin.bootstrapped", targetId: ownerId.toHexString() });
+    if (originalSettings) {
+      await AuthMethodSettings.collection.replaceOne({ key: "primary" }, originalSettings, { upsert: true });
+    } else {
+      await AuthMethodSettings.collection.deleteOne({ key: "primary" });
+    }
+    if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
+  }
+});
+
+after(async () => {
+  if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
+});
