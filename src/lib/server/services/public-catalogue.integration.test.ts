@@ -718,7 +718,7 @@ test("returns only eligible public listing details and fails closed for invalid 
     assert.equal(approvedBrandSuggestion.isSynthetic, false);
     assert.equal(approvedBrandSuggestion.detail, "Public brand");
     assert.ok(!brandSuggestions.some((suggestion) => suggestion.href.includes(suspendedBrand.slug)));
-    assert.ok(!brandSuggestions.some((suggestion) => suggestion.href.includes(draftBrand.slug));
+    assert.ok(!brandSuggestions.some((suggestion) => suggestion.href.includes(draftBrand.slug)));
 
     const publicBrandOptions = await listPublicBrandOptions({ limit: 100 });
     assert.ok(publicBrandOptions.some((option) => option.slug === brand.slug && option.name === brand.name));
