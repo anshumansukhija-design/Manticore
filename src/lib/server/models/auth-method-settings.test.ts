@@ -10,12 +10,17 @@ test("auth method settings provide the full reviewed catalogue disabled by defau
 
   assert.equal(settings.key, "primary");
   assert.equal(settings.revision, 1);
+  const methods = settings.methods as Array<{
+    methodId: string;
+    enabled: boolean;
+    position: number;
+  }>;
   assert.deepEqual(
-    settings.methods.map((entry) => entry.methodId),
+    methods.map((entry) => entry.methodId),
     [...AUTH_METHOD_IDS],
   );
-  assert.ok(settings.methods.every((entry) => entry.enabled === false));
-  assert.ok(settings.methods.every((entry) => Number.isInteger(entry.position)));
+  assert.ok(methods.every((entry) => entry.enabled === false));
+  assert.ok(methods.every((entry) => Number.isInteger(entry.position)));
 });
 
 test("auth method settings exclude owner-removed methods", () => {
