@@ -2394,7 +2394,7 @@ The public discovery/catalogue batches are complete at read-only scope. The next
 - **No exact code paths are approved for authentication yet.** Do not infer provider choice from the roadmap's recommendation or install a provider without owner confirmation.
 
 
-## HOME-PUBLIC-BRANDS-1 — implementation record; CI pending (2026-11-30)
+## HOME-PUBLIC-BRANDS-1 — implementation verified (2026-11-30)
 - Homepage database mode now loads up to eight approved public Brand identities and links them to existing `/brands/<slug>` profiles. The cards disclose identity only; no authenticity badge or product count is shown.
 - When local category database reads are disabled, synthetic category shortcuts/counts remain explicitly labeled separately from the approved public brand row. DB errors and empty brand results do not fall back to synthetic brands.
-- Final code head: `6344b8335a66b671726681adc7d03e8746cd5641`. Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972) is running; do not mark verified until it passes. Owner browser/accessibility acceptance remains pending.
+- Final code head: `6344b8335a66b671726681adc7d03e8746cd5641`. Exact-head CI [46365046972](https://github.com/anshumansukhija-design/Manticore/actions/runs/46365046972) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build. Owner browser/accessibility acceptance remains pending.
