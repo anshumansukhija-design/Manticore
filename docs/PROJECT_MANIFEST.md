@@ -2982,3 +2982,19 @@ Purpose: make the owner-requested single-node MongoDB replica set start securely
 - Filters grants to the same canonical user, active status and valid scope/role combinations. Platform role helper and session-backed platform-account lookup fail closed.
 - Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a`: lint, model tests, MongoDB integration, type-check and production build. CI also exercised authenticated rs0 startup and initialization.
 - No admin bootstrap, grant mutation, protected route, login page or workflow activation added.
+
+
+## AUTH-METHOD-SETTINGS-SERVICE-1 — approved implementation batch (2026-11-30)
+Purpose: persist authorized admin changes to the sign-in method catalogue using MongoDB revision compare-and-set and a transaction-coupled append-only audit event.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/auth-method-settings-service.ts` | Server-only settings update service | Parse strict input; obtain actor ID only from verified Auth.js session; reload active account/admin grant inside transaction; use pure command builder and trusted readiness; initialize singleton defaults safely; revision compare-and-set; append audit event in same transaction; fail closed on conflict/denial/error |
+| `src/lib/server/services/auth-method-settings-service.test.ts` | Injected repository tests | Verify success, no session, non-admin/inactive account, stale revision, invalid method/readiness/reason, compare-and-set race, audit failure rollback and no secret leakage; no DB/network |
+| `package.json` | Register service tests in `test:models` | No dependency or lockfile change |
+
+### Boundaries
+- No API route, admin page, initial-admin bootstrap, provider activation or method enablement is included. The service is callable only from future trusted server routes/actions.
+- MongoDB transaction must be supported; failure to start/commit transaction rejects the update. CI now provisions authenticated rs0 for transaction tests.
+- No secrets or provider values are written to settings/audit. Successful mutation and audit must commit or abort together.
+- Acceptance: exact diff review; unit tests, lint, model tests, MongoDB transaction integration, type-check and production build on exact head.
