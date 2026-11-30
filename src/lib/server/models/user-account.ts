@@ -17,7 +17,7 @@ const userAccountSchema = new Schema(
       trim: true,
       lowercase: true,
       maxlength: 254,
-      match: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/,
+      match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
     },
     emailVerified: {
       type: Date,
