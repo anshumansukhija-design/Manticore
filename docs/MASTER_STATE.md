@@ -1242,3 +1242,12 @@ This entry supersedes the earlier “Next dependency sequence” item that calle
 - Previous exact-head CI runs passed on earlier commits only; do not report latest PR CI as passed until the current head's run completes.
 - Owner's local uncommitted `package.json` and `next-env.d.ts` remain outside the PR. Do not overwrite, stage or commit them automatically.
 - No code, dependency, canonical requirements, OAuth activation or first-admin bootstrap changed. Merge remains owner-controlled.
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — callback bootstrap implemented (2026-11-30)
+- The first verified Google/Apple OAuth callback now invokes the atomic first-admin callback service when the normalized provider email matches `MANTICORE_BOOTSTRAP_ADMIN_EMAIL` and no active platform admin exists. This exception applies even if the selected OAuth method was already enabled.
+- Within one MongoDB transaction, the service creates/resolves the canonical active verified owner account and provider identity, serializes against competing attempts through the auth-method-settings singleton revision, enables only the selected readiness-approved OAuth method, creates the first active platform-wide admin AccessGrant and appends immutable audit evidence.
+- Existing owner identity from an earlier callback is upgraded; inactive, unverified, mismatched or dangling identities fail closed. A settings conflict, transaction failure or audit failure aborts all bootstrap writes. Replay is denied once an active platform admin exists.
+- Added unit and loopback-only MongoDB integration tests for success, email mismatch, unverified provider email, existing admin/replay, existing/dangling identity, readiness/settings conflicts, transaction/audit rollback and concurrent attempts.
+- Exact-head CI run [46425237222](https://github.com/anshumansukhija-design/Manticore/actions/runs/46425237222) passed on code head `cb154001c3d11c8f6b60d229ca19bf7a401cc6ef`: lint, model/unit tests, MongoDB integration, type-check and production build.
+- This is remote CI evidence; no local Codespace commands were executed by the assistant. PR #9 remains draft/unmerged. No provider secret was inspected, no CLI bootstrap was run, and owner live-browser acceptance remains pending.
