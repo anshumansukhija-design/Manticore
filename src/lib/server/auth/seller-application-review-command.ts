@@ -1,5 +1,6 @@
 import {
   canTransitionSellerApplication,
+  type SellerApplicationStatus,
 } from "./seller-application-policy";
 import type { AccountStatus, TrustedAccessGrant } from "./authorization-policy";
 
