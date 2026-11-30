@@ -1584,3 +1584,16 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - The exception is limited to Google/Apple, exact normalized configured/provider-verified email match, and explicitly absent active-admin state. It returns/creates only a normal canonical account and provider identity; it does not create grants or enable methods.
 - Exact-head CI [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970) passed on `3ea02f55ba14c0aaae3b92d82968f368f361194b`: Compose/rs0, install, lint, model/service tests, MongoDB integration, type-check and production build.
 - Next: approved `FIRST-ADMIN-BOOTSTRAP-SERVICE-1` service + deterministic tests + loopback MongoDB transaction integration. The owner-run CLI is a later separate batch.
+
+## FIRST-ADMIN-BOOTSTRAP-SERVICE-1 — implementation and exact-head verification (2026-11-30)
+- Added src/lib/server/services/first-admin-bootstrap-service.ts and deterministic unit tests. Service resolves the owner only from MANTICORE_BOOTSTRAP_ADMIN_EMAIL, requires an active canonical account with verified email and persisted selected Google/Apple identity, and fails closed for existing active admins, malformed settings, disabled/unready provider credentials or CAS conflict.
+- In one MongoDB transaction it enables exactly the selected ready OAuth method, creates the first unscoped platform-admin AccessGrant with the owner as grantor, and appends the immutable audit event. No public endpoint or user-ID input exists.
+- Added a loopback-only MongoDB rs0 integration test for success, audit-failure rollback and repeat invocation denial. Then extended it to race two concurrent attempts and verify exactly one admin grant and audit event.
+- First CI attempts surfaced implicit-any errors in Mongoose lean-result test/service paths; explicit narrow types fixed them. Exact-head CI [46399771365](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399771365) passed on 1a9551af094335dd02a97e11f42c983af19a4e86: lint, model/unit tests, serialized MongoDB integration, type-check and build.
+
+## FIRST-ADMIN-BOOTSTRAP-CLI-1 — implementation and exact-head verification (2026-11-30)
+- Added src/lib/server/scripts/bootstrap-first-admin.ts and bootstrap:first-admin package script. It requires a supported provider plus --confirm-first-admin-bootstrap, invokes only the verified service, emits non-secret status and returns nonzero on denial.
+- Added argument guard tests for missing confirmation, unsupported provider and extra/missing arguments; registered in test:models.
+- Integration tests are serialized because they share the loopback manticore_test database. No production DB is targeted by tests.
+- Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d: Compose/rs0, lint, all model/unit tests, MongoDB integration, type-check and production build.
+- Owner action remains: configure private OAuth/database environment, sign in once through the verified provider callback, then explicitly run the command. The assistant did not execute the bootstrap or access credentials.
