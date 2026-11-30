@@ -2552,3 +2552,20 @@ Purpose: connect a SellerProfile to its trusted marketplace account without brea
 - Existing public seller/shop records are not migrated or assigned to accounts by this batch. Null-owner profiles cannot be treated as authenticated seller accounts.
 - No application/KYC/document collection, seller grant mutation, shop ownership API, route guard, seller portal or production migration is included.
 - Acceptance: exact diff review; model tests; lint, isolated MongoDB integration, type-check and production build on final head.
+
+
+## SELLER-APPLICATION-MODEL-1 — approved implementation batch (2026-11-30)
+Purpose: model a seller's application and review lifecycle before implementing authenticated submission, document handling or approval actions.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/models/seller-application.ts` | Strict SellerApplication record linked to UserAccount, with business display name/type, versioned application history, submission/review lifecycle and optional approved SellerProfile reference | Enumerated states only; submitted/review states require submission timestamp; terminal review states require trusted reviewer and timestamp; rejection/needs-information require internal reason; approved state requires a SellerProfile reference; one active application per account; no client-controlled role/grant or raw KYC/document content |
+| `src/lib/server/models/seller-application.test.ts` | Validate lifecycle invariants, IDs, enum boundaries, strict fields and active-application/history indexes | Test draft/submitted/under-review/needs-information/rejected/approved/withdrawn rules, malformed refs, no self-assigned reviewer/profile, and indexes |
+| `package.json` | Add the seller application model test to the explicit `test:models` CI command | CI runs the new test; do not hand-edit lockfile or change dependencies |
+
+### Boundaries
+- This is a data model only. No application API, sign-in, owner-supplied status transition, KYC/document upload, reviewer UI, appeal, seller grant creation, seller portal or production migration is included.
+- Business display name is not verified legal identity. Sensitive identity, tax, bank/payout and verification documents require a separate secure storage/access/retention design and explicit review.
+- Application owner is the UserAccount reference; the server must derive it from the authenticated session, never request input.
+- Approval workflow must create/bind SellerProfile and controlled shop grant in a later audited server transaction/workflow; model status alone grants no permission.
+- Acceptance: exact diff review; model tests; lint, isolated MongoDB integration, type-check and production build on final head.
