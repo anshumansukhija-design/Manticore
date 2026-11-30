@@ -716,3 +716,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] CI starts authenticated rs0, confirms health/primary, and runs MongoDB integration tests.
 - [x] Exact-head CI [46389567526](https://github.com/anshumansukhija-design/Manticore/actions/runs/46389567526) passed on `80e9b011f170c4daff6f3d24a3fd4c1f15ddbc36`.
 - [ ] Owner Codespace local startup/transaction test remains to be confirmed; do not reset existing volumes.
+
+
+## Current account/RBAC loader — 2026-11-30
+- [x] Auth.js session ID is only an account pointer; active canonical UserAccount and active AccessGrant records are reloaded server-side.
+- [x] Cross-user, revoked, invalid-scope and malformed grants are excluded; role helper fails closed.
+- [x] Exact-head CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) passed on `2b303b70b16576505b95df5b2ab3682c1d96bc3a`.
+- [ ] Initial admin bootstrap, grant mutation, route guards and browser auth remain pending.
