@@ -1883,3 +1883,23 @@ Purpose: connect the existing storefront search query to the Product text index 
 - This is conventional MongoDB text search, not AI/semantic search; no suggestion-provider changes, AI model, live ranking, total count, price/sort filters or production index deployment.
 - No new dependency, schema field, route, seller write/auth, inventory, cart, checkout or market activation.
 - Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build on final head. Owner browser/mobile/keyboard acceptance remains pending.
+
+
+## PUBLIC-CATALOGUE-TEXT-SEARCH-1 — completion and verification (2026-11-30)
+- Implemented the exact approved three-file batch: `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, and `src/app/products/page.tsx`.
+- The existing storefront `q` parameter now performs deterministic MongoDB text search over approved Product names/descriptions using the declared text index. Plain Unicode letter/number tokens are normalized; query length is capped at 100. Search may be combined with the active category filter, and results still pass full public listing eligibility.
+- Cursor pagination retains both query and category. Filtered database empty/error states do not fall back to synthetic listings. The UI discloses that this is basic text search, not AI search; price/sort/stock/count features remain unavailable in database mode.
+- Self-review/CI correction: first integration attempt used `hidden product`, but MongoDB text search treats terms as OR by default, so the common token `product` correctly matched other products. The draft-product exclusion test was corrected to use unique term `hidden`; no service logic was weakened.
+- Final exact-head CI [46353939711](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353939711) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build on `2ff1f65e334b6c6c6ecaabff03e535091156f5ab`.
+- No AI provider, semantic search, suggestion provider, production index deployment, seller write/auth, inventory, cart, checkout or market activation was performed.
+
+## PUBLIC-DB-SEARCH-SUGGESTIONS-1 — database-backed predictive suggestions (approved 2026-11-30)
+Purpose: make the existing header's predictive suggestion endpoint use persisted public catalogue data whenever `MONGODB_URI` is configured, while retaining deterministic synthetic suggestions only in demo mode.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/public-search-suggestions.ts` | Add public DB suggestion service | Categories come only from active public category tree; products come from text-search results that pass listing eligibility and are deduplicated by product slug; shops come from eligible public shop directory data; all suggestions carry `isSynthetic:false` and use existing public routes |
+| `src/app/api/search/suggest/route.ts` | Select persisted suggestion service when database is configured | DB error returns existing 503; no synthetic fallback in DB mode; existing 1–100 query validation and no-store response preserved |
+| `src/lib/server/services/public-catalogue.integration.test.ts` | Verify persisted suggestion sources and disclosure | Product/category/shop suggestions use public records, product dedupe works, inactive/draft/uneligible records are not exposed, suggestion URLs use public routes, and existing integration cleanup remains intact |
+
+Boundaries: basic deterministic suggestions only; no AI/semantic search, personalization, trending query analytics, brand suggestions (DB brand filter route is not yet supported), new route/API, dependency, schema, production index deployment or seller write/auth. Shop suggestions are based on the existing bounded public directory page; no completeness/total-count claim. Acceptance: exact-path review, lint, model tests, MongoDB integration, type-check and production build; owner browser/mobile/keyboard acceptance remains pending.

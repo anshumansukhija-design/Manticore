@@ -794,3 +794,9 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Code head `3143c0c4f83ca0a6c154baed22f7311c4902c5b2`; exact-head CI [46353294555](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353294555) passed full CI.
 - Product name/description text index declaration is covered by a model test. Production index deployment remains gated.
 - Next approved batch: `PUBLIC-CATALOGUE-TEXT-SEARCH-1` connects the existing search query to deterministic public Product text search, combined with category filters and eligible listing checks. This is not AI search.
+
+
+## PUBLIC-CATALOGUE-TEXT-SEARCH-1 — verified (2026-11-30)
+- Code head `2ff1f65e334b6c6c6ecaabff03e535091156f5ab`; exact-head CI [46353939711](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353939711) passed full CI.
+- Database `/products?q=...` now uses Product name/description text index, combines with category filtering and stable listing-ID cursor, and re-checks public listing eligibility. Filtered empty/error results remain database-only. This is conventional text search, not AI.
+- Next approved batch: `PUBLIC-DB-SEARCH-SUGGESTIONS-1` connects header predictive suggestions to active public categories, eligible persisted products and public shops when database mode is configured; synthetic suggestions remain demo-only.

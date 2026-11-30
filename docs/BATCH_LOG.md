@@ -1129,3 +1129,13 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - **Self-review:** Existing canonical indexes and model fields preserved; no production index deployment, migration or search route was added.
 - **Verification:** Exact-head CI [46353294555](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353294555) passed Compose, install, lint, model tests, MongoDB integration, type-check and build on `3143c0c4f83ca0a6c154baed22f7311c4902c5b2`.
 - **Next approval:** `PUBLIC-CATALOGUE-TEXT-SEARCH-1` exact three service/test/page paths approved in manifest.
+
+
+## PUBLIC-CATALOGUE-TEXT-SEARCH-1 — deterministic public product search (2026-11-30)
+- **Approval:** Exact three code paths recorded in `docs/PROJECT_MANIFEST.md`; approval documentation CI [46353525510](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353525510) passed.
+- **Changed paths:** `src/lib/server/services/public-catalogue.ts`, `src/lib/server/services/public-catalogue.integration.test.ts`, `src/app/products/page.tsx`.
+- **Implementation:** `q` is normalized to Unicode letter/number terms and capped at 100 characters; Product text index matches approved names/descriptions; category filter and shop scope can be combined; returned listings are rechecked for complete public eligibility; pagination retains `q` and category.
+- **Self-review correction:** MongoDB text search ORs terms by default. A draft exclusion test initially used the generic word `product` and therefore matched other approved products; the assertion now searches unique term `hidden`, proving the draft product itself is excluded.
+- **Verification:** Final code head `2ff1f65e334b6c6c6ecaabff03e535091156f5ab`; exact-head CI [46353939711](https://github.com/anshumansukhija-design/Manticore/actions/runs/46353939711) passed Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- **Boundaries:** No AI/semantic search, suggestions, production index deployment, price/sort/stock/count features, seller write/auth, inventory, cart or checkout.
+- **Next approval:** `PUBLIC-DB-SEARCH-SUGGESTIONS-1` exact service/route/integration-test paths approved in manifest.
