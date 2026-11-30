@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PublicListingGrid } from "@/components/public-listing-grid";
-import { listPublicListings, type PublicListingPage } from "@/lib/server/services/public-catalogue";
+import { listPublicBrands, listPublicListings, type PublicBrandDirectoryPage, type PublicListingPage } from "@/lib/server/services/public-catalogue";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { demoCategories } from "@/lib/sample-products";
@@ -129,17 +129,28 @@ export default async function CategoriesPage({
     }
 
     let publicPage: PublicListingPage | null = null;
+    let publicBrandPage: PublicBrandDirectoryPage | null = null;
     let databaseError = false;
-    try {
-      publicPage = await listPublicListings({
+    let brandDatabaseError = false;
+    const [listingResult, brandResult] = await Promise.allSettled([
+      listPublicListings({
         limit: 24,
         after: cursor || null,
         categorySlug: selectedCategory.slug,
         query: query || undefined,
         sort,
-      });
-    } catch {
+      }),
+      listPublicBrands({ limit: 8, categorySlug: selectedCategory.slug }),
+    ]);
+    if (listingResult.status === "fulfilled") {
+      publicPage = listingResult.value;
+    } else {
       databaseError = true;
+    }
+    if (brandResult.status === "fulfilled") {
+      publicBrandPage = brandResult.value;
+    } else {
+      brandDatabaseError = true;
     }
     if (databaseError || !publicPage) {
       return (
@@ -196,6 +207,31 @@ export default async function CategoriesPage({
               <span className="category-browser-demo-tag">DATABASE LISTINGS</span>
             </header>
             {parentCategory && <Link className="category-browser-back-link" href={publicCategoryListingHref(parentCategory.slug, query, sort)}>← Back to {parentCategory.name}</Link>}
+            <section className="mt-7" aria-labelledby="category-public-brands-heading">
+              <div className="category-browser-grid-heading">
+                <h2 id="category-public-brands-heading">Brands in {selectedCategory.name}</h2>
+                <Link className="text-sm font-medium underline underline-offset-4" href={"/brands?category=" + encodeURIComponent(selectedCategory.slug)}>Browse all brands</Link>
+              </div>
+              {brandDatabaseError || !publicBrandPage ? (
+                <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950" role="status">
+                  Approved brands for this category are unavailable. Synthetic brands are not shown in database mode.
+                </p>
+              ) : publicBrandPage.items.length === 0 ? (
+                <p className="mt-3 text-sm text-gray-600" role="status">
+                  No approved public brands are currently associated with this category.
+                </p>
+              ) : (
+                <nav className="home-brand-category-links" aria-label={"Approved brands in " + selectedCategory.name}>
+                  {publicBrandPage.items.map((brand) => (
+                    <Link href={"/brands/" + encodeURIComponent(brand.slug)} key={brand.slug}>
+                      <span>{brand.name}</span>
+                      <small>Public brand</small>
+                    </Link>
+                  ))}
+                </nav>
+              )}
+              <p className="mt-2 text-xs text-gray-500">Approved brand identities only; no product totals or authenticity claims.</p>
+            </section>
             {childCategories.length > 0 && <>
               <div className="category-browser-grid-heading"><h2>Browse subcategories</h2><span>{childCategories.length} categories</span></div>
               <div className="category-browser-product-grid">
