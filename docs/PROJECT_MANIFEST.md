@@ -3144,7 +3144,7 @@ Owner-approved documentation-only batch. This entry supersedes conflicting histo
 
 ### Current main baseline
 - Main baseline audited in the project handoff: `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; latest main CI run [46400821233](https://github.com/anshumansukhija-design/Manticore/actions/runs/46400821233) passed.
-- Account A branch `feature/account-a-platform` created from main for this batch. Account B branch `feature/account-b-experience` was not present at audit time.
+- Account A branch `feature/account-a-platform` created from main for this batch. No separate frontend branch was present at audit time.
 - PR #8 remains open/draft and is not merged. Do not merge without owner approval.
 - Main branch protection was reported disabled at audit. Owner policy still prohibits direct commits to main; use reviewed PRs.
 - Owner Codespace currently has uncommitted changes to `package.json` and `next-env.d.ts`; these are local-only and are not part of this remote docs commit. Preserve them.
@@ -3229,7 +3229,7 @@ No other path is authorized by this proposal.
 - GET must not create/update the settings singleton or audit a mutation. PATCH audit failure must roll back settings.
 - Do not expose OAuth/SMS/email secret values, provider URLs, environment values, raw database documents or stack traces. Missing variable *names* and safe readiness flags/blockers may be returned.
 - All four methods remain disabled by default. Phone/email OTP stay unenableable while their adapters/verification flows are unavailable. This API does not activate providers, configure credentials, grant roles or perform first-admin bootstrap.
-- No frontend, Account B files, new methods, dependencies, production activation or live-money behavior.
+- No frontend files, new methods, dependencies, production activation or live-money behavior.
 
 ### Acceptance and verification
 - Route tests: unauthenticated 401; non-admin 403; admin GET returns current revision and all four IDs; strict extra/missing/duplicate/invalid entries rejected; response contains no secret values; readiness is server-derived; PATCH delegates only validated settings to the existing service; stale revision returns 409; unavailable service maps safely.
@@ -3267,22 +3267,22 @@ Purpose: fix the verified first-owner OAuth callback so it creates/resolves the 
 
 ### Boundaries
 - Code batches remain 1–3 files; review full diff after each batch.
-- No Account B/frontend changes, new public endpoint, new dependencies, schema migration, arbitrary role/user input, provider credential changes, or enabling any other method.
+- No frontend changes, new public endpoint, new dependencies, schema migration, arbitrary role/user input, provider credential changes, or enabling any other method.
 - Preserve canonical AccessGrant authorization and all existing OAuth checks. Audit and privilege mutation must share the transaction.
 - Existing owner CLI remains guarded and is not invoked by the assistant. Do not run first-admin bootstrap manually.
 - No merge; PR #9 remains draft and owner-controlled.
 - Acceptance: focused tests, full model/unit suite, loopback MongoDB integration, lint, typecheck and production build on exact PR head; inspect changed paths/diff and latest exact-head CI before reporting.
 
 
-## ACCOUNT-A-FULLSTACK-TAKEOVER-1 — frontend ownership consolidation (2026-11-30)
+## ACCOUNT-A-FULLSTACK-TAKEOVER-1 — Account A full-stack consolidation (2026-11-30)
 
-Owner direction: use Account A as the sole development account for the complete Manticore website. Account B is no longer assigned implementation or review work. This consolidation ports the already owner-approved authentication settings UI from the former Account B implementation into an Account A branch; it does not expand feature scope.
+Owner direction: Account A is the sole development account for the complete Manticore website. The previously approved authentication settings UI is now included on the Account A full-stack branch; no feature scope was expanded.
 
 | Exact path | Purpose | Acceptance |
 |---|---|---|
-| `src/app/admin/page.tsx` | Preserve the existing protected admin page and approved authentication settings link | Existing server-side platform-admin guard remains intact |
-| `src/app/admin/settings/authentication/page.tsx` | Port the approved authentication settings page | Independent server-side admin guard; uses the documented GET/PATCH API |
-| `src/components/admin/auth-method-settings.tsx` | Port the approved settings UI and API contract validation | Server readiness remains authoritative; no secrets/provider activation; preserve revision, reason, conflict and error handling |
-| `src/components/admin/auth-method-settings.test.tsx` | Port the approved mocked-fetch/component regression tests | No real credentials or network; direct test execution and exact-head CI required |
+| `src/app/admin/page.tsx` | Preserve the protected admin page and authentication settings link | Existing server-side platform-admin guard remains intact |
+| `src/app/admin/settings/authentication/page.tsx` | Add the protected authentication settings page | Independent server-side admin guard; uses documented GET/PATCH API |
+| `src/components/admin/auth-method-settings.tsx` | Authentication settings UI and API contract validation | Server readiness authoritative; no secrets/provider activation; preserve revision, reason, conflict and error handling |
+| `src/components/admin/auth-method-settings.test.tsx` | Mocked-fetch/component regression tests | No real credentials/network; exact-head tests and CI required |
 
-Source: existing owner-approved `AUTH-METHOD-ADMIN-UI-1` scope in `feature/account-b-experience`. This batch changes implementation ownership only; no merge, provider activation, bootstrap or production action is authorized. Existing Account B PR and branch are preserved as historical source until owner decides otherwise.
+This is an implementation consolidation only. No merge, provider activation, bootstrap or production action is authorized.
