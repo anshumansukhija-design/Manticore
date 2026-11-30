@@ -846,3 +846,10 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Final code head `dfeb6de6b1067cb90e41640cb235fc1a01050fb0`; exact-head CI [46358810168](https://github.com/anshumansukhija-design/Manticore/actions/runs/46358810168) passed full CI.
 - Active descendant category filtering, inactive child exclusion and parent/child pagination are implemented and tested.
 - Next approved batch: `PUBLIC-CATALOGUE-CONDITION-FILTER-1` adds persisted Listing condition filtering for new/refurbished/used; no schema change.
+
+
+## PUBLIC-CATALOGUE-CONDITION-FILTER-1 — verified (2026-11-30)
+- Final code head `3888b7a79c365395b862b77d790832f9069def61`; exact-head CI [46359329210](https://github.com/anshumansukhija-design/Manticore/actions/runs/46359329210) passed full CI including Compose, install, lint, model tests, MongoDB integration, type-check and production build.
+- Persisted catalogue condition filtering supports `new`, `refurbished`, and `used` across direct and aggregate listing queries and combines with existing filters/sorting/cursors. Demo mode explicitly refuses unsupported `used` condition instead of showing unrelated demo listings.
+- No seller write/auth, inventory, checkout, production index deployment or market activation. Owner browser/mobile/keyboard/screen-reader acceptance remains pending.
+- Next approved batch: `PUBLIC-BRAND-DIRECTORY-READ-1` adds bounded cursor pagination over approved public Brand identities in the existing catalogue service and integration test; exact paths and boundaries are recorded in the manifest. It will not claim brand verification or product counts.
