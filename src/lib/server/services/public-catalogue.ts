@@ -260,7 +260,7 @@ function parseRupeePrice(raw: string | null | undefined): ParsedRupeePrice {
   }
 
   const value = raw.trim();
-  if (!/^(?:0|[1-9]\\d{0,8})(?:\\.\\d{1,2})?$/.test(value)) {
+  if (!/^(?:0|[1-9]\d{0,8})(?:\.\d{1,2})?$/.test(value)) {
     return { valid: false, minor: null };
   }
 
