@@ -216,7 +216,8 @@ export function createFirstAdminOAuthTransactionRepository(): FirstAdminOAuthTra
         { upsert: true, new: true, setDefaultsOnInsert: true, session },
       ).lean();
       if (!initial || !Number.isInteger(initial.revision) || initial.revision < 1 ||
-          !validSettings(initial.methods) || initial.methods.some((entry: { enabled: boolean }) => entry.enabled)) return null;
+          !validSettings(initial.methods) || initial.methods.some((entry: { methodId: AuthMethodId; enabled: boolean }) =>
+            entry.enabled && entry.methodId !== provider)) return null;
       const nextMethods = initial.methods.map((entry: { methodId: AuthMethodId; enabled: boolean; position: number }) => ({
         methodId: entry.methodId,
         enabled: entry.methodId === provider,
