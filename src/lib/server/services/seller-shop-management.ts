@@ -63,16 +63,18 @@ function exactSellerGrant(userId: string) {
 }
 
 /** The profile belongs to one account. A shop grant never conveys profile ownership. */
+async function projectOwnedProfile(userId: string, session: ClientSession) {
+  const row = await SellerProfile.findOne({ ownerUserId: userId,
+    $expr: { $eq: ["$ownerUserId", new Types.ObjectId(userId)] } })
+    .select({ displayName: 1, slug: 1, status: 1, updatedAt: 1 }).session(session).lean();
+  return { profile: row ? profileProjection.parse({
+    profileId: row._id.toString(), displayName: row.displayName, slug: row.slug,
+    status: row.status, updatedAt: row.updatedAt,
+  }) : null };
+}
+
 export function readOwnedSellerProfile(deps: Dependencies = {}) {
-  return read(deps, async (userId, session) => {
-    const row = await SellerProfile.findOne({ ownerUserId: userId,
-      $expr: { $eq: ["$ownerUserId", new Types.ObjectId(userId)] } })
-      .select({ displayName: 1, slug: 1, status: 1, updatedAt: 1 }).session(session).lean();
-    return { profile: row ? profileProjection.parse({
-      profileId: row._id.toString(), displayName: row.displayName, slug: row.slug,
-      status: row.status, updatedAt: row.updatedAt,
-    }) : null };
-  });
+  return read(deps, projectOwnedProfile);
 }
 
 /** Only the requested, already granted shop can be read, including its draft state.
@@ -113,27 +115,39 @@ export function readManagedShop(input: unknown, deps: Dependencies = {}) {
 /** Bounded candidate cursor. Inaccessible/retired relationships are omitted.
  * A short or empty page can still have a next cursor. No total is inferred.
  */
+async function projectGrantedShops(input: z.infer<typeof listInput>, userId: string, session: ClientSession) {
+  const grants = await AccessGrant.find({
+    ...exactSellerGrant(userId),
+    ...(input.after ? { scopeId: { $gt: new Types.ObjectId(input.after) } } : {}),
+  }).select({ _id: 0, scopeId: 1 }).sort({ scopeId: 1 }).limit(pageSize + 1)
+    .maxTimeMS(2500).session(session).lean();
+  const candidates = grants.slice(0, pageSize);
+  const shops: z.output<typeof shopProjection>[] = [];
+  for (const grant of candidates) {
+    const shopId = id.parse(grant.scopeId?.toString());
+    const shop = await projectGrantedShop(shopId, session);
+    if (shop) shops.push(shop);
+  }
+  return {
+    shops,
+    nextCursor: grants.length > pageSize ? id.parse(candidates.at(-1)?.scopeId?.toString()) : null,
+  };
+}
+
 export function listManagedShops(input: unknown = {}, deps: Dependencies = {}) {
   const parsed = listInput.safeParse(input);
   if (!parsed.success) return Promise.resolve({ ok: false as const, code: "invalid" as const });
-  return read(deps, async (userId, session) => {
-    const grants = await AccessGrant.find({
-      ...exactSellerGrant(userId),
-      ...(parsed.data.after ? { scopeId: { $gt: new Types.ObjectId(parsed.data.after) } } : {}),
-    }).select({ _id: 0, scopeId: 1 }).sort({ scopeId: 1 }).limit(pageSize + 1)
-      .maxTimeMS(2500).session(session).lean();
-    const candidates = grants.slice(0, pageSize);
-    const shops: z.output<typeof shopProjection>[] = [];
-    for (const grant of candidates) {
-      const shopId = id.parse(grant.scopeId?.toString());
-      const shop = await projectGrantedShop(shopId, session);
-      if (shop) shops.push(shop);
-    }
-    return {
-      shops,
-      nextCursor: grants.length > pageSize ? id.parse(candidates.at(-1)?.scopeId?.toString()) : null,
-    };
-  });
+  return read(deps, (userId, session) => projectGrantedShops(parsed.data, userId, session));
+}
+
+/** One authorization and database snapshot for the seller workspace. */
+export function readSellerManagementOverview(input: unknown = {}, deps: Dependencies = {}) {
+  const parsed = listInput.safeParse(input);
+  if (!parsed.success) return Promise.resolve({ ok: false as const, code: "invalid" as const });
+  return read(deps, async (userId, session) => ({
+    ...await projectOwnedProfile(userId, session),
+    ...await projectGrantedShops(parsed.data, userId, session),
+  }));
 }
 
 
