@@ -124,6 +124,29 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
     assert.equal((await readProof())?.consumedAt, null);
 
+    let attempts = 0;
+    const suspended = await updateAuthMethodSettings(input, {
+      ...dependencies,
+      repository: {
+        ...repository,
+        async runTransaction(work) {
+          return repository.runTransaction(async session => {
+            if (++attempts === 1) {
+              await UserAccount.findById(userId).session(session).orFail();
+              await UserAccount.updateOne({ _id: userId }, { $set: { status: "suspended" } });
+            }
+            return work(session);
+          });
+        },
+      },
+    });
+    assert.deepEqual(suspended, { ok: false, code: "forbidden" });
+    assert.ok(attempts >= 2);
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.findOne({ requestId: successRequestId }).lean(), null);
+    assert.equal((await readProof())?.consumedAt, null);
+    await UserAccount.updateOne({ _id: userId }, { $set: { status: "active" } });
+
     const failingRepository = {
       ...repository,
       appendAudit: async () => {
