@@ -1147,3 +1147,7 @@ Exact registered implementation head `990347d6bb3f1ef202ef4af317028be4b9fae144` 
 
 ## SEL-01 / SEL-EXT-01 draft/read delta (2026-12-01)
 Internal create and latest-owned retrieval implemented at `bb24a6469a932c2c964d4d064ce782d344295ba1`; automated verification pending observation. Existing submit/resubmit remains automated verified on prior head. Unique version/active indexes and transaction audit protect duplicate creation; only first/withdrawn-new-version drafts, rejection reapplication and approval changes remain gated. Read returns applicant-safe summary, not reviewer note, profile or identity internals. Remaining: saved draft edits and withdrawal, review/decision, evidence and agreements, applicant-safe feedback, grants, protected routes/UI, index deployment evidence and SEC-EXT-03 revocation serialization. No full seller onboarding or live acceptance.
+
+
+### SEL-01 / SEL-EXT-01 edit and withdrawal delta
+Draft create/read verified at bb24a6469a932c2c964d4d064ce782d344295ba1 (CI 46662072889); subsequent docs CI 46662294201 success. Internal draft edit and submitted withdrawal implemented through a8881340181e246e9b672960ac3af2c36f7b5634; automated verification pending. Remaining: reviewer decisions, KYC/agreements, applicant-safe feedback, grant/profile linkage, revocation serialization, protected UI/API and live acceptance.
