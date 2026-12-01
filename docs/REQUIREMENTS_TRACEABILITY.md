@@ -1177,3 +1177,6 @@ Assignment 002 manager review: exact head 24de8319486bc9efba4effa8715d652fe4a815
 ### MANTICORE-CODEX-003 — SEC-EXT-03 / SEL-EXT-01
 
 SEC-EXT-03 partial. Persistent authorities cover internal issuance, expiry, audited rotation and individual/account-wide revocation, and transaction-local settings authorization. The applicant read checks authority; legacy JWTs without a stored record are denied on participating paths. Dependency map records exact coverage and uncovered provider, lifecycle, seller mutation and administrator read paths. SEL-EXT-01 partial. Read-only applicant workspace displays the owned draft or lifecycle status, version, last submission and safe guidance. Evidence, agreements, full history, executable resumability, appeals and approval remain gated.
+
+
+Assignment 003 manager review: exact submission a92dfd7c18461d4fb2e47197de65a8c546c7d088, CI 46675385186 success. SEC-EXT-03 / SEL-EXT-01 remain partial, automated verified only for implemented authority primitives, settings fence and read-only applicant workspace. Full coverage, denial rollback, attribution, issuance/recovery, seller mutation integration, browser tests and evidence/agreements remain open. Not integrated or live accepted; see MASTER_STATE.
