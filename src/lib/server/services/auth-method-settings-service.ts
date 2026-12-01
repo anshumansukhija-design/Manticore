@@ -156,6 +156,8 @@ export async function updateAuthMethodSettings(
     resolveSessionUserId?: () => Promise<unknown>;
     repository?: AuthMethodSettingsServiceRepository;
     getReadiness?: () => AuthMethodReadiness[];
+    // Internal test seam only; no production proof issuer exists yet.
+    verifyStepUp?: (actorId: string, session: ClientSession) => Promise<boolean>;
   } = {},
 ): Promise<AuthMethodSettingsUpdateResult> {
   const parsed = requestSchema.safeParse(input);
@@ -182,6 +184,12 @@ export async function updateAuthMethodSettings(
     return await repository.runTransaction(async (session) => {
       const admin = await repository.findActiveAdmin(actorId, session);
       if (!admin || admin.accountStatus !== "active") {
+        return { ok: false, code: "forbidden" };
+      }
+
+      // Deny before any settings write until trusted step-up is implemented.
+      if (!dependencies.verifyStepUp ||
+          await dependencies.verifyStepUp(actorId, session) !== true) {
         return { ok: false, code: "forbidden" };
       }
 
