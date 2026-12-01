@@ -151,7 +151,8 @@ const draftShopInput = z.strictObject({
   expectedUpdatedAt: expectedTimestamp,
   name,
   description: z.string().max(2000).refine(value =>
-    value === value.trim() && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(value)),
+    value === value.trim() && Array.from(value).every(char =>
+      !/\p{Cc}/u.test(char) || char === "\n" || char === "\t" || char === "\r")),
 });
 
 async function write<T extends object>(deps: Dependencies, work: (userId: string, session: ClientSession) => Promise<T>): Promise<Result<T>> {
