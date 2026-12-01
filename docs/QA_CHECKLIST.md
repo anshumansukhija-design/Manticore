@@ -855,3 +855,6 @@ Assignment 004 manager review: remote CI 46679401457 verified; local Chromium an
 - [x] Verify read-only applicant requirement and agreement rendering without sensitive metadata. Synthetic Chromium exercised 390px/1366px, cross-account access and revoked sessions.
 - [x] Verify a linked attempt captured before recovery cannot issue fresh authority, including when recovery finds no previously active session.
 - [ ] Live configuration, provider acceptance, full browser acceptance and real data collection remain deferred.
+
+
+Assignment 005 manager review: exact-head remote CI 46685363383 passed; local browser and test counts agent-reported. Add private draft denial to reviewer eligibility, historical acceptance policy/scope/seller-type validation, monotonic concurrent publication and reacceptance, trusted artifact integrity and ingestion boundary, consistent applicant snapshot, lifecycle and durable redirect attempt coverage. Maintain operational gates.
