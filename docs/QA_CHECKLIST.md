@@ -1011,3 +1011,29 @@ Schedule workflow modernization as a separate verified batch.
   selection remain outstanding.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: transactional verification subject management.
+
+
+## SELLER-VERIFICATION-SUBJECT-SERVICE-1 — verified
+
+- Head: 586fcc5c5979d13bf31dd74175ac0a46c3587afb.
+- CI 46710333302 completed successfully.
+- Complete registered local model/server unit suite:
+  437 passed, zero failures.
+- Server-controlled application identity revisions.
+- Transactional verification subject pointer advancement.
+- Ownership and market authorization checks.
+- Material identity changes invalidate prior subject context.
+- Ordinary workflow changes preserve identity revision.
+- Attributed subject creation audit.
+- Production market authorization adapter remains absent.
+- Subject-specific MongoDB integration coverage pending.
+- Concurrent account revocation ordering remains outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+
+Maintenance observation:
+Mongoose validateSync() deprecation warnings were
+observed in the complete local model suite.
+Modernize affected tests separately without changing
+runtime validation behavior.
+
+Next: subject lifecycle database integration.

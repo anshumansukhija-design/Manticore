@@ -4024,3 +4024,46 @@ deployment, provider activation or main merge.
 
 Database integration tests and concurrent account
 revocation ordering remain separate acceptance gates.
+
+
+### SELLER-VERIFICATION-SUBJECT-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+586fcc5c5979d13bf31dd74175ac0a46c3587afb.
+CI 46710333302 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-subject-service.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify actual MongoDB subject creation, concurrent
+requests, application ownership, material identity changes,
+ordinary workflow updates, subject reuse, market changes,
+audit rollback, immutable history and legacy initialization.
+
+Exercise the existing applicant edit, submission and
+administrator review services rather than replacing
+their behavior with synthetic implementations.
+
+Use only uniquely scoped synthetic fixtures in a
+loopback manticore_test database.
+
+Trusted market authorization is synthetic and restricted
+to the integration test.
+
+No production service modifications, providers, routes,
+uploads, approvals, migrations, dependencies, deployment
+or main merge.
+
+Next: transactional evidence submission and replacement.
