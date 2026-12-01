@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ClientSession } from "mongoose";
-import { editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, submitSellerApplication, createSellerApplicationDraft, readLatestSellerApplication, type SellerApplicationView, type SellerApplicationServiceRepository } from "./seller-application-service";
+import { startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, submitSellerApplication, createSellerApplicationDraft, readLatestSellerApplication, type SellerApplicationView, type SellerApplicationServiceRepository } from "./seller-application-service";
 
 const owner = "a".repeat(24);
 const id = "b".repeat(24);
@@ -202,4 +202,86 @@ test("applicant mutations reject injection, stale tokens, foreign owner, inactiv
   assert.deepEqual(await withdrawSellerApplication(withdrawal, mutationSetup({ ...draftView, status: "underReview" })), { ok: false, code: "conflict" });
   assert.deepEqual(deps.counts(), { writes: 0, audits: 0 });
   assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, appendMutationAudit: async () => { throw new Error("private"); } } }), { ok: false, code: "unavailable" });
+});
+
+
+const reviewerId = "d".repeat(24);
+const reviewInput = { applicationId: id, expectedUpdatedAt: timestamp.toISOString() };
+function reviewSetup(overrides: Partial<ReturnType<typeof createSellerReviewStartRepository>> = {}) {
+  let writes = 0, audits = 0;
+  const session = {} as ClientSession;
+  const repository: ReturnType<typeof createSellerReviewStartRepository> = {
+    async connect() {},
+    async runTransaction(work) { return work(session); },
+    async findAccountStatus(actor, tx) { assert.equal(actor, reviewerId); assert.equal(tx, session); return "active"; },
+    async listActiveGrants(actor, tx) {
+      assert.equal(actor, reviewerId); assert.equal(tx, session);
+      return [{ userId: actor, role: "admin", status: "active", scopeId: null }];
+    },
+    async findApplication(target, tx) {
+      assert.equal(target, id); assert.equal(tx, session);
+      return { id, userId: owner, status: "submitted", updatedAt: timestamp };
+    },
+    async startReview(snapshot, updatedAt, tx) {
+      assert.equal(snapshot.id, id); assert.equal(snapshot.status, "submitted");
+      assert.equal(updatedAt.getTime(), timestamp.getTime() + 1); assert.equal(tx, session);
+      writes++; return true;
+    },
+    async appendReviewStartAudit(value, tx) {
+      assert.equal(value.userId, reviewerId); assert.equal(value.applicationId, id);
+      assert.ok(value.requestId); assert.equal(tx, session); audits++;
+    },
+    ...overrides,
+  };
+  return { dependencies: { repository, resolveUserId: async () => reviewerId, now: () => timestamp },
+    counts: () => ({ writes, audits }) };
+}
+
+test("review start uses trusted administrator and advances only the submitted state", async () => {
+  const { dependencies, counts } = reviewSetup();
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, dependencies), {
+    ok: true, applicationId: id, status: "underReview",
+    updatedAt: new Date(timestamp.getTime() + 1).toISOString(),
+  });
+  assert.deepEqual(counts(), { writes: 1, audits: 1 });
+});
+
+test("review start rejects injected authority, non-admin, revoked and scoped grants", async () => {
+  const { dependencies, counts } = reviewSetup();
+  for (const invalid of [{ ...reviewInput, userId: reviewerId }, { ...reviewInput, status: "approved" },
+    { ...reviewInput, reviewedBy: reviewerId }, { ...reviewInput, expectedUpdatedAt: "bad" }]) {
+    assert.deepEqual(await startSellerApplicationReview(invalid, dependencies), { ok: false, code: "invalid" });
+  }
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, { ...dependencies, resolveUserId: async () => null }),
+    { ok: false, code: "unauthenticated" });
+  for (const grants of [
+    [],
+    [{ userId: reviewerId, role: "support", status: "active", scopeId: null }],
+    [{ userId: reviewerId, role: "admin", status: "revoked", scopeId: null }],
+    [{ userId: reviewerId, role: "admin", status: "active", scopeId: id }],
+    [{ userId: owner, role: "admin", status: "active", scopeId: null }],
+  ] satisfies Awaited<ReturnType<ReturnType<typeof createSellerReviewStartRepository>["listActiveGrants"]>>[]) {
+    const denied = reviewSetup({ listActiveGrants: async () => grants });
+    assert.deepEqual(await startSellerApplicationReview(reviewInput, denied.dependencies), { ok: false, code: "forbidden" });
+    assert.deepEqual(denied.counts(), { writes: 0, audits: 0 });
+  }
+  const inactive = reviewSetup({ findAccountStatus: async () => "suspended" });
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, inactive.dependencies), { ok: false, code: "forbidden" });
+  assert.deepEqual(counts(), { writes: 0, audits: 0 });
+});
+
+test("review start denies missing, wrong-state, stale and racing applications", async () => {
+  for (const status of ["draft", "underReview", "needsInformation", "approved", "rejected", "withdrawn"]) {
+    const denied = reviewSetup({ findApplication: async () => ({ id, userId: owner, status, updatedAt: timestamp }) });
+    assert.deepEqual(await startSellerApplicationReview(reviewInput, denied.dependencies), { ok: false, code: "conflict" });
+    assert.deepEqual(denied.counts(), { writes: 0, audits: 0 });
+  }
+  const missing = reviewSetup({ findApplication: async () => null });
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, missing.dependencies), { ok: false, code: "not_found" });
+  const stale = reviewSetup();
+  assert.deepEqual(await startSellerApplicationReview({ ...reviewInput, expectedUpdatedAt: new Date(timestamp.getTime() - 1).toISOString() }, stale.dependencies), { ok: false, code: "conflict" });
+  const conflict = reviewSetup({ startReview: async () => false });
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, conflict.dependencies), { ok: false, code: "conflict" });
+  const failed = reviewSetup({ appendReviewStartAudit: async () => { throw new Error("private failure"); } });
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, failed.dependencies), { ok: false, code: "unavailable" });
 });
