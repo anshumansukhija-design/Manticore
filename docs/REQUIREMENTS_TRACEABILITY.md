@@ -1206,3 +1206,6 @@ MANTICORE-DIRECT-006B automated-test verified by CI 46688767436. MANTICORE-DIREC
 
 
 MANTICORE-DIRECT-006C automated-test verified by CI 46689627845. MANTICORE-DIRECT-006D SELLER-IDENTITY-01 / SHOP-IDENTITY-01 / SEL-01/03 / QA-01 / SEC-EXT-03 partial: owner profile and exact-grant shop detail/bounded list, implemented pending CI at 982cc41c320b14a1c6cd7ec13692400ed950566b. No write/lifecycle/approval/permission issuance, UI, performance or live acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006D original CI failed due to synthetic slug fixture; correction 12d13e124e3013168491e7c95bef40165802522c CI 46690992243 core checks passed at observation. MANTICORE-DIRECT-006E SELLER-IDENTITY-01 / SHOP-IDENTITY-01 / SEL-01/03 / QA-01 / SEC-EXT-03 partial: internal draft metadata edits with ownership, exact grant, session/parent fencing and atomic audit at 219c7700b487dd262fd805d57ae6b33bf6d4c87d; CI 46691307380 in_progress . No public mutations, staff write policy, approval/lifecycle, UI or live acceptance. See MASTER_STATE.
