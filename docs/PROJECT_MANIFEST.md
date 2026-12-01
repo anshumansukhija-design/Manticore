@@ -3521,3 +3521,40 @@ deployment, bootstrap or main merge.
 This evaluator is not approval authorization. Trusted policy
 publication, evidence persistence, subject-revision ownership,
 reviewer authorization, retention and secure storage are later gates.
+
+
+### SELLER-VERIFICATION-POLICY-PERSISTENCE-1 — owner continuation
+
+Previous evaluator:
+1f07cc9a0083c7080017e1b92101ed41b21bb1c8.
+CI 46701389534 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-verification-policy.ts
+- src/lib/server/models/seller-verification-policy.test.ts
+- src/lib/server/auth/seller-verification-policy.ts
+  (export existing shared validation schema only)
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Create immutable market/seller-type policy identities and
+append-only policy revision records. Reuse evaluator validation.
+Require author attribution and bounded change rationale.
+Enforce unique identity scope and unique revision per policy.
+
+Every stored revision remains unpublished in this batch.
+No active-policy pointer, publication service, real legal rules,
+provider integration, sensitive documents, approval, grants,
+live migration, deployment, bootstrap or main merge.
+
+Next: transactional policy creation/revision management,
+publication approval, effective-policy resolution and tests.

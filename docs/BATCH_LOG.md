@@ -1754,3 +1754,16 @@ Manifest 9921eb205d136f92b139e288a579b946b14dddf0; service 658234fa95d6f42afc357
   revocation ordering and operational acceptance remain open.
 - SEL-01 and SEL-EXT-01 remain partially implemented.
 - Next: SELLER-VERIFICATION-EVIDENCE-1.
+
+
+## SELLER-VERIFICATION-EVIDENCE-1 — verified evaluator
+
+- Source: 1f07cc9a0083c7080017e1b92101ed41b21bb1c8.
+- CI 46701389534 completed successfully.
+- Nine targeted evaluator tests passed locally.
+- Market/entity scope, version binding, duplicate prevention,
+  missing evidence, expiry and reverification implemented.
+- Evaluator is not seller approval authorization.
+- No authoritative policies or evidence providers activated.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: immutable policy identity and revision persistence.
