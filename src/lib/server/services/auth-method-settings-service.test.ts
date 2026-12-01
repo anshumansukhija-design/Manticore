@@ -252,3 +252,37 @@ test("proof consumption binds the exact normalized command to the trusted sessio
   });
   assert.equal(result.ok, true);
 });
+
+
+test("rollback requires the exact recorded older snapshot and binds its source to the step-up digest", async () => {
+  const fake = fakeRepository({ revision: 3 });
+  const recorded = { revision: 1, methods: methods.map((entry) => ({ ...entry, enabled: false })) };
+  const repo = { ...fake.repository, readRecordedRevision: async () => recorded };
+  const input = request({ expectedRevision: 3, rollbackRevision: 1, methods: recorded.methods });
+  const deps = dependencies(repo);
+  for (const invalid of [
+    { ...input, rollbackRevision: 3 },
+    { ...input, rollbackRevision: 2 },
+    { ...input, methods },
+  ]) {
+    assert.deepEqual(await updateAuthMethodSettings(invalid, {
+      ...deps, consumeStepUp: async () => { throw new Error("invalid rollback must not consume proof"); },
+    }), { ok: false, code: "invalid" });
+  }
+  assert.deepEqual(await updateAuthMethodSettings(input, dependencies(fake.repository)), { ok: false, code: "invalid" });
+  const command: AuthMethodSettingsCommand = { expectedRevision: 3, rollbackRevision: 1, update: {
+    $set: { methods: recorded.methods, revision: 4, updatedBy: adminId, changeReason: input.changeReason },
+  }};
+  const { rollbackRevision: _source, ...ordinary } = command;
+  void _source;
+  assert.notEqual(digestAuthMethodSettingsCommand(command), digestAuthMethodSettingsCommand(ordinary));
+  assert.deepEqual(await updateAuthMethodSettings(input, { ...deps, consumeStepUp: async () => false }), { ok: false, code: "forbidden" });
+  assert.equal(fake.state().revision, 3);
+  const result = await updateAuthMethodSettings(input, { ...deps, consumeStepUp: async (binding) => {
+    assert.equal(binding.commandDigest, digestAuthMethodSettingsCommand(command));
+    return true;
+  }});
+  assert.equal(result.ok, true);
+  assert.equal(fake.state().revision, 4);
+  assert.equal((fake.state().audit[0] as { restoredFromRevision?: number }).restoredFromRevision, 1);
+});
