@@ -30,6 +30,7 @@ const requestSchema = z.object({
   changeReason: z.string().trim().min(8).max(500),
   requestId: z.string().trim().min(1).max(128).regex(requestIdPattern).optional(),
   stepUpProof: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  rollbackRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER).optional(),
 }).strict();
 
 export type AuthMethodSettingsUpdateResult =
@@ -51,6 +52,7 @@ type AuditInput = {
   reason: string;
   requestId: string | null;
   authSettingsTransition: { before: AuthMethodSettingsSnapshot; after: AuthMethodSettingsSnapshot };
+  restoredFromRevision?: number;
 };
 
 export interface AuthMethodSettingsServiceRepository {
@@ -63,6 +65,7 @@ export interface AuthMethodSettingsServiceRepository {
     command: AuthMethodSettingsCommand,
   ): Promise<{ revision: number; methods: AuthMethodSettingsEntry[] } | null>;
   appendAudit(session: ClientSession, input: AuditInput): Promise<void>;
+  readRecordedRevision?(revision: number, session: ClientSession): Promise<AuthMethodSettingsSnapshot | null>;
 }
 
 const settingsEntrySchema = z.object({
@@ -154,6 +157,47 @@ function createAuthMethodSettingsSnapshotRepository(): AuthMethodSettingsSnapsho
   };
 }
 
+function orderedMethodDigest(methods: AuthMethodSettingsEntry[]): string {
+  return JSON.stringify([...methods].sort((a, b) => a.position - b.position)
+    .map(({ methodId, enabled, position }) => [methodId, enabled, position]));
+}
+
+/** Read a recorded revision; conflicting or malformed adjacent records fail closed. */
+export async function readRecordedAuthMethodRevision(revision: number, session?: ClientSession): Promise<AuthMethodSettingsSnapshot | null> {
+  if (!Number.isSafeInteger(revision) || revision < 1) return null;
+  if (!session) {
+    const { connectToDatabase } = await import("../db");
+    await connectToDatabase();
+  }
+  const query = AuditEvent.find({
+    action: { $in: ["auth.methods.updated", "auth.methods.bootstrapped"] },
+    outcome: "success", targetType: "auth_method_settings", targetId: "primary",
+    $or: [{ "authSettingsTransition.before.revision": revision }, { "authSettingsTransition.after.revision": revision }],
+  }).select({ _id: 0, authSettingsTransition: 1 }).limit(3);
+  if (session) query.session(session);
+  const records = await query.lean();
+  if (records.length === 0 || records.length > 2) return null;
+  let found: AuthMethodSettingsSnapshot | null = null;
+  const transitionSchema = z.object({ before: settingsSnapshotSchema, after: settingsSnapshotSchema }).strict();
+  for (const record of records) {
+    const parsed = transitionSchema.safeParse(record.authSettingsTransition);
+    if (!parsed.success || parsed.data.after.revision !== parsed.data.before.revision + 1) return null;
+    const candidate = parsed.data.before.revision === revision ? parsed.data.before
+      : parsed.data.after.revision === revision ? parsed.data.after : null;
+    if (!candidate || (found && orderedMethodDigest(found.methods) !== orderedMethodDigest(candidate.methods))) return null;
+    found = candidate;
+  }
+  return found;
+}
+
+/** Validate the exact recorded settings; no old readiness decision is restored. */
+export function matchesRecordedAuthMethodRevision(command: AuthMethodSettingsCommand, recorded: unknown): boolean {
+  const parsed = settingsSnapshotSchema.safeParse(recorded);
+  return command.rollbackRevision !== undefined && parsed.success &&
+    parsed.data.revision === command.rollbackRevision &&
+    orderedMethodDigest(parsed.data.methods) === orderedMethodDigest(command.update.$set.methods);
+}
+
 /** Digest the validated command, not the raw request or its property order. */
 export function digestAuthMethodSettingsCommand(command: AuthMethodSettingsCommand): string {
   const { methods, updatedBy, changeReason } = command.update.$set;
@@ -161,6 +205,7 @@ export function digestAuthMethodSettingsCommand(command: AuthMethodSettingsComma
     "auth.methods.update.v1", command.expectedRevision, updatedBy, changeReason,
     [...methods].sort((a, b) => a.position - b.position)
       .map(({ methodId, enabled, position }) => [methodId, enabled, position]),
+    ...(command.rollbackRevision !== undefined ? ["rollback", command.rollbackRevision] : []),
   ])).digest("hex");
 }
 
@@ -233,8 +278,13 @@ export async function updateAuthMethodSettings(
         methods: parsed.data.methods,
         readiness,
         changeReason: parsed.data.changeReason,
+        rollbackRevision: parsed.data.rollbackRevision,
       });
       if (!command) throw new SettingsTransactionDenied("invalid");
+      if (command.rollbackRevision !== undefined) {
+        const recorded = await repository.readRecordedRevision?.(command.rollbackRevision, session);
+        if (!matchesRecordedAuthMethodRevision(command, recorded)) throw new SettingsTransactionDenied("invalid");
+      }
 
       const consumed = await (dependencies.consumeStepUp ?? consumeAdminStepUpProof)({
         proof, actorId, sessionId, action: "auth.methods.update",
@@ -255,6 +305,7 @@ export async function updateAuthMethodSettings(
         reason: parsed.data.changeReason,
         requestId: parsed.data.requestId ?? null,
         authSettingsTransition: { before: before.data, after: after.data },
+        ...(command.rollbackRevision !== undefined ? { restoredFromRevision: command.rollbackRevision } : {}),
       });
 
       return { ok: true, revision: updated.revision, methods: updated.methods };
@@ -363,6 +414,8 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
       };
     },
 
+    readRecordedRevision: readRecordedAuthMethodRevision,
+
     async appendAudit(session, input) {
       await AuditEvent.create([{
         actorType: "user",
@@ -374,6 +427,7 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
         reason: input.reason,
         requestId: input.requestId,
         authSettingsTransition: input.authSettingsTransition,
+        ...(input.restoredFromRevision !== undefined ? { restoredFromRevision: input.restoredFromRevision } : {}),
         changedFields: ["methods", "revision", "updatedBy", "changeReason"],
       }], { session });
     },
