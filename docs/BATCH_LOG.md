@@ -1952,3 +1952,20 @@ Modernize affected tests separately without changing
 runtime validation behavior.
 
 Next: subject lifecycle database integration.
+
+
+## SELLER-VERIFICATION-SUBJECT-INTEGRATION-1 — verified
+
+- Head: 811a481e8122bacf363fa04d8dce40a5eba3b491.
+- CI 46711082383 completed successfully.
+- 79 targeted local regression tests passed.
+- Subject-specific MongoDB integration coverage passed.
+- Pointer, subject and audit transaction rollback.
+- Competing subject creation and ownership isolation.
+- Material identity revision tracking through real services.
+- Subject reuse after ordinary workflow changes.
+- Market replacement and legacy initialization.
+- Production market authorization and concurrent account
+  revocation ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional evidence submission.

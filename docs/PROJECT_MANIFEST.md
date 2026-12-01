@@ -4067,3 +4067,61 @@ uploads, approvals, migrations, dependencies, deployment
 or main merge.
 
 Next: transactional evidence submission and replacement.
+
+
+### SELLER-VERIFICATION-EVIDENCE-SUBMISSION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+811a481e8122bacf363fa04d8dce40a5eba3b491.
+CI 46711082383 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-evidence-submission-service.ts
+- src/lib/server/services/seller-verification-evidence-submission-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal transactional evidence submission and
+replacement with active applicant ownership, current
+subject identity revision and application lifecycle checks.
+
+Reuse the effective-policy resolver within the existing
+MongoDB transaction. Compare client expectations against
+trusted policy identity, revision and publication sequence.
+
+Require transaction-bound asset and market authorization
+and genuine governance validation. No permissive production
+default may be installed.
+
+Use latest evidence revision for the exact requirement and
+subject/policy scope. Reject stale versions and duplicate
+latest asset submissions.
+
+Advance the application's monotonic updatedAt token,
+append evidence and record attributed audit atomically.
+
+Every replacement starts pending. Never copy historical
+review status. Do not expose protected asset identifiers
+or reviewer/source metadata in the success projection.
+
+Authorization adapters must establish asset ownership,
+immutable content identity, safety, approved market scope
+and concurrent revocation ordering before production use.
+
+No upload, storage provider, live authorization adapter,
+HTTP endpoint, evidence acceptance, seller approval,
+migration, dependencies, deployment or main merge.
+
+Next: transactional evidence review and authoritative
+verification assessment, with database integration coverage.
