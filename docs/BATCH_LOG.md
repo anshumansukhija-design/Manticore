@@ -1696,3 +1696,7 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 
 ## SELLER-APPLICATION-EDIT-WITHDRAW-1 — 2026-12-01
 Manifest scope 8cdf4ccffc1e55bb6cb22603a9ef09cc69d86651. Prior source CI 46662072889 and docs CI 46662294201 successful. Three existing source/test paths updated through a8881340181e246e9b672960ac3af2c36f7b5634; new tests written, CI unverified at record creation. Existing withdrawal policy retained; no schema or dependency changes. No local tests, live operation, bootstrap, main merge or provider activation.
+
+
+### SELLER-APPLICATION-REVIEW-START-1 — 2026-12-01
+Manifest scope commit 36c7f91ec294761c4df469b63733952150631022; source 6197b9baf97b6794064ceb469a76ffa1209af05e; unit tests 6236cb0f92b4e03c6cf873ac993dbfa834b43b8d; integration tests 2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86. Compared source range: only three approved service/test paths changed. Prior edit/withdraw CI 46663035872 success. New source exact-head CI pending observation; no local test execution claim. Implementation is internal review-start only, no grants/approval or live operation. Next inspect CI, then scope decisions and evidence retention. No merge or activation.
