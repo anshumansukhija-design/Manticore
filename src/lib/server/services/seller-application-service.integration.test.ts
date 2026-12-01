@@ -4,7 +4,7 @@ import mongoose, { Types } from "mongoose";
 import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
-import { createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
+import { editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
 
 test("seller submission transaction enforces ownership, stale tokens, concurrency and audit rollback", async () => {
   const uri = process.env.MONGODB_URI;
@@ -143,6 +143,56 @@ test("draft creation, retrieval, version allocation and audit are isolated and t
   } finally {
     await AuditEvent.collection.deleteMany({ actorUserId: owner, action: "seller.application.draft_created" });
     await SellerApplication.collection.deleteMany({ userId: owner });
+    await UserAccount.collection.deleteMany({ _id: { $in: [owner, foreign] } });
+  }
+});
+
+
+test("draft edit and submitted withdrawal are transactional and reject concurrent stale writers", async () => {
+  const uri = process.env.MONGODB_URI;
+  assert.ok(uri);
+  const parsed = new URL(uri);
+  assert.ok(parsed.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname) && parsed.pathname === "/manticore_test");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+  await Promise.all([SellerApplication.init(), UserAccount.init(), AuditEvent.init()]);
+  const owner = new Types.ObjectId(), foreign = new Types.ObjectId(), id = new Types.ObjectId();
+  const target = id.toHexString();
+  const repository = createSellerApplicationMutationRepository();
+  const deps = { repository, resolveUserId: async () => owner.toHexString() };
+  const audits = () => AuditEvent.countDocuments({ targetId: target });
+  try {
+    await UserAccount.create([
+      { _id: owner, email: owner.toHexString() + "@example.test", status: "active" },
+      { _id: foreign, email: foreign.toHexString() + "@example.test", status: "active" },
+    ]);
+    const draft = await SellerApplication.create({ _id: id, userId: owner, businessName: "Initial shop", sellerType: "business" });
+    const input = { applicationId: target, expectedUpdatedAt: draft.updatedAt.toISOString(), businessName: "Saved shop", sellerType: "business" };
+    assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, resolveUserId: async () => foreign.toHexString() }), { ok: false, code: "not_found" });
+    const failing = { ...deps, repository: { ...repository, appendMutationAudit: async () => { throw new Error("Injected failure"); } } };
+    assert.deepEqual(await editSellerApplicationDraft(input, failing), { ok: false, code: "unavailable" });
+    assert.equal((await SellerApplication.findById(id))?.businessName, "Initial shop");
+    assert.equal(await audits(), 0);
+    const edits = await Promise.all([editSellerApplicationDraft(input, deps), editSellerApplicationDraft(input, deps)]);
+    assert.equal(edits.filter(r => r.ok).length, 1);
+    assert.equal(edits.filter(r => !r.ok && r.code === "conflict").length, 1);
+    const saved = await SellerApplication.findById(id);
+    assert.equal(saved?.businessName, "Saved shop"); assert.ok(saved);
+    const submission = await submitSellerApplication({ ...input, expectedUpdatedAt: saved.updatedAt.toISOString() }, { resolveUserId: deps.resolveUserId });
+    assert.ok(submission.ok);
+    const withdrawal = { applicationId: target, expectedUpdatedAt: submission.updatedAt };
+    assert.deepEqual(await withdrawSellerApplication(withdrawal, failing), { ok: false, code: "unavailable" });
+    assert.equal((await SellerApplication.findById(id))?.status, "submitted");
+    assert.equal(await audits(), 2);
+    const withdrawals = await Promise.all([withdrawSellerApplication(withdrawal, deps), withdrawSellerApplication(withdrawal, deps)]);
+    assert.equal(withdrawals.filter(r => r.ok).length, 1);
+    assert.equal(withdrawals.filter(r => !r.ok && r.code === "conflict").length, 1);
+    const final = await SellerApplication.findById(id);
+    assert.equal(final?.status, "withdrawn"); assert.equal(final?.applicationVersion, 1);
+    assert.ok(final?.submittedAt); assert.equal(await audits(), 3);
+  } finally {
+    await AuditEvent.collection.deleteMany({ targetId: target });
+    await SellerApplication.collection.deleteOne({ _id: id });
     await UserAccount.collection.deleteMany({ _id: { $in: [owner, foreign] } });
   }
 });
