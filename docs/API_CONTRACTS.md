@@ -337,3 +337,6 @@ Internal `publishSellerVerificationPolicy` accepts market, sellerType, expectedP
 
 
 Internal `editOwnedDraftSellerProfile({profileId,expectedUpdatedAt,displayName})` updates draft display name only; owner active session required. `editOwnedDraftShop({shopId,expectedUpdatedAt,name,description})` edits draft shop metadata only; active persisted session, exact current shop grant and approved owned seller parent required. Both return safe updated projection, use monotonic timestamp CAS and atomic audit; stale/no-op/wrong lifecycle returns conflict. Foreign ownership or missing grant returns not_found; unauthorized session denies. No public mutation routes, staff writes, slug/ownership/status changes or activation.
+
+
+Internal `readSellerManagementOverview({after?})` composes owner profile and exact-grant shop page in one authorized snapshot. Existing standalone reads unchanged. Protected dynamic `/sell/manage` server route renders safe profile and shop status, bounded cursor navigation and honest unavailable operations; no mutation endpoints or new authority. Applicant route links after successful owner read. Planned global seller navigation remains gated.
