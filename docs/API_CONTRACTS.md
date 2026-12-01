@@ -334,3 +334,6 @@ Internal `publishSellerVerificationPolicy` accepts market, sellerType, expectedP
 ### Internal seller management read foundation
 
 `readOwnedSellerProfile()` returns a minimal bound owner profile or null after active session check. `readManagedShop(shopId)` returns minimal shop metadata only for an exact active seller grant, approved bound seller and active owner. `listManagedShops({ after? })` uses a 20-candidate grant cursor and returns shops plus nextCursor (null at end); inaccessible relationships are omitted, short/empty pages may have a next cursor. No owner account ID, grant identity or private verification data. No administrator override, implicit owner grant, new public endpoint or mutation.
+
+
+Internal `editOwnedDraftSellerProfile({profileId,expectedUpdatedAt,displayName})` updates draft display name only; owner active session required. `editOwnedDraftShop({shopId,expectedUpdatedAt,name,description})` edits draft shop metadata only; active persisted session, exact current shop grant and approved owned seller parent required. Both return safe updated projection, use monotonic timestamp CAS and atomic audit; stale/no-op/wrong lifecycle returns conflict. Foreign ownership or missing grant returns not_found; unauthorized session denies. No public mutation routes, staff writes, slug/ownership/status changes or activation.
