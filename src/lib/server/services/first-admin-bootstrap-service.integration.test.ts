@@ -103,6 +103,7 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
       0,
     );
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.countDocuments({ action: "auth.methods.bootstrapped", scopeId: secondOwnerId.toHexString() }), 0);
     assert.equal(
       await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: secondOwnerId.toHexString() }),
       0,
@@ -134,6 +135,15 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     );
     const settings = await AuthMethodSettings.findOne({ key: "primary" }).lean();
     assert.equal(settings?.revision, 2);
+    const version = await AuditEvent.findOne({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: firstOwnerId.toHexString() }).lean();
+    assert.ok(version);
+    assert.equal(version.actorType, "system");
+    assert.equal(version.actorUserId, null);
+    assert.deepEqual(version.authSettingsTransition, {
+      before: { revision: 1, methods: AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, position, enabled: false })) },
+      after: { revision: 2, methods: AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, position, enabled: methodId === "google" })) },
+    });
+    assert.equal(await AuditEvent.countDocuments({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: firstOwnerId.toHexString() }), 1);
     assert.equal(settings?.methods.find((entry: { methodId: string; enabled: boolean }) => entry.methodId === "google")?.enabled, true);
     assert.equal(settings?.methods.filter((entry: { methodId: string; enabled: boolean }) => entry.enabled).length, 1);
     const audit = await AuditEvent.findOne({
@@ -173,6 +183,7 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     await AccessGrant.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
     await AuthIdentity.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
     await UserAccount.collection.deleteMany({ _id: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
+    await AuditEvent.collection.deleteMany({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: { $in: [firstOwnerId.toHexString(), secondOwnerId.toHexString(), raceOwnerId.toHexString()] } });
     await AuditEvent.collection.deleteMany({
       action: "auth.first_admin.bootstrapped",
       targetId: { $in: [firstOwnerId.toHexString(), secondOwnerId.toHexString(), raceOwnerId.toHexString()] },
