@@ -9,6 +9,7 @@ import {
 import {
   sellerAgreementRevisionSchema,
   sellerAgreementAcceptanceSchema,
+  sellerAgreementPublicationSchema,
 } from "../auth/seller-agreement-policy";
 
 function reference(ref?: string) {
@@ -286,3 +287,95 @@ export const SellerAgreementRevision =
 export const SellerAgreementAcceptance =
   models.SellerAgreementAcceptance ??
   model("SellerAgreementAcceptance", acceptanceSchema);
+
+
+const publicationSchema = new Schema({
+  marketId: {
+    type: String,
+    required: true,
+    maxlength: 80,
+    match: /^[a-z0-9]+(?:[-_.][a-z0-9]+)*$/,
+    immutable: true,
+  },
+
+  sellerType: {
+    type: String,
+    enum: ["individual", "business"],
+    required: true,
+    immutable: true,
+  },
+
+  agreementRevisionId:
+    reference("SellerAgreementRevision"),
+
+  agreementVersion: revision(),
+  publicationSequence: revision(),
+
+  action: {
+    type: String,
+    enum: ["publish", "withdraw"],
+    required: true,
+    immutable: true,
+  },
+
+  actorUserId: reference("UserAccount"),
+  governanceDecisionId: reference(),
+  recordedAt: requiredDate(),
+}, {
+  timestamps: true,
+  strict: "throw",
+});
+
+publicationSchema.pre("validate", function () {
+  const parsed =
+    sellerAgreementPublicationSchema.safeParse({
+      publicationId: this._id.toString(),
+      marketId: this.marketId,
+      sellerType: this.sellerType,
+
+      agreementRevisionId:
+        this.agreementRevisionId?.toString(),
+
+      agreementVersion:
+        this.agreementVersion,
+
+      publicationSequence:
+        this.publicationSequence,
+
+      action: this.action,
+
+      actorUserId:
+        this.actorUserId?.toString(),
+
+      governanceDecisionId:
+        this.governanceDecisionId?.toString(),
+
+      recordedAt: iso(this.recordedAt),
+    });
+
+  if (!parsed.success) {
+    this.invalidate(
+      "publicationSequence",
+      "Invalid agreement publication.",
+    );
+  }
+});
+
+publicationSchema.index({
+  marketId: 1,
+  sellerType: 1,
+  publicationSequence: 1,
+}, { unique: true });
+
+protectAppendOnly(publicationSchema);
+
+/**
+ * Append-only publication history.
+ * Existence does not itself prove legal authorization.
+ */
+export const SellerAgreementPublication =
+  models.SellerAgreementPublication ??
+  model(
+    "SellerAgreementPublication",
+    publicationSchema,
+  );

@@ -196,3 +196,125 @@ export function matchSellerAgreementAcceptance(
     effectiveFrom: agreement.effectiveFrom,
   };
 }
+
+
+export const sellerAgreementPublicationSchema =
+  z.object({
+    publicationId: objectId,
+    ...scope,
+    agreementRevisionId: objectId,
+    agreementVersion: revision,
+    publicationSequence: revision,
+    action: z.enum(["publish", "withdraw"]),
+    actorUserId: objectId,
+    governanceDecisionId: objectId,
+    recordedAt: timestamp,
+  }).strict();
+
+const publicationSelectionSchema = z.object({
+  scope: z.object(scope).strict(),
+  latestPublication:
+    sellerAgreementPublicationSchema.nullable(),
+  candidate:
+    sellerAgreementRevisionSchema.nullable(),
+  evaluatedAt: timestamp,
+}).strict();
+
+export type SellerAgreementPublication =
+  z.infer<typeof sellerAgreementPublicationSchema>;
+
+export type SellerAgreementRevisionRecord =
+  z.infer<typeof sellerAgreementRevisionSchema>;
+
+export type SellerAgreementSelection =
+  | {
+      ok: true;
+      agreement: SellerAgreementRevisionRecord;
+      publication: SellerAgreementPublication;
+    }
+  | {
+      ok: false;
+      code:
+        | "invalid"
+        | "unpublished"
+        | "withdrawn"
+        | "publication_mismatch"
+        | "not_effective";
+    };
+
+/**
+ * Structural selection only.
+ *
+ * Latest publication and exact candidate must originate
+ * from trusted storage. Governance authorization and
+ * actual content integrity are independently required.
+ */
+export function selectPublishedSellerAgreement(
+  input: unknown,
+): SellerAgreementSelection {
+  const parsed =
+    publicationSelectionSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return { ok: false, code: "invalid" };
+  }
+
+  const {
+    scope: requested,
+    latestPublication: publication,
+    candidate,
+    evaluatedAt,
+  } = parsed.data;
+
+  if (!publication) {
+    return { ok: false, code: "unpublished" };
+  }
+
+  const now = Date.parse(evaluatedAt);
+  const publishedAt = Date.parse(publication.recordedAt);
+
+  if (
+    publication.marketId !== requested.marketId ||
+    publication.sellerType !== requested.sellerType ||
+    publishedAt > now
+  ) {
+    return {
+      ok: false,
+      code: "publication_mismatch",
+    };
+  }
+
+  if (publication.action === "withdraw") {
+    return { ok: false, code: "withdrawn" };
+  }
+
+  if (
+    !candidate ||
+    candidate.agreementRevisionId !==
+      publication.agreementRevisionId ||
+    candidate.agreementVersion !==
+      publication.agreementVersion ||
+    candidate.marketId !== requested.marketId ||
+    candidate.sellerType !== requested.sellerType ||
+    Date.parse(candidate.recordedAt) > publishedAt
+  ) {
+    return {
+      ok: false,
+      code: "publication_mismatch",
+    };
+  }
+
+  // Immediate publication only. Scheduled activation
+  // requires a separate effective-version design.
+  if (
+    Date.parse(candidate.effectiveFrom) > publishedAt
+  ) {
+    return { ok: false, code: "not_effective" };
+  }
+
+  return {
+    ok: true,
+    agreement: candidate,
+    publication,
+  };
+}

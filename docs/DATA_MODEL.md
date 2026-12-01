@@ -547,3 +547,29 @@ Future orders, commission and financial records must
 retain the exact applicable agreement/acceptance
 references, not dynamically recalculate historical
 obligations from the latest agreement.
+
+
+## Seller agreement publication history
+
+SellerAgreementPublication is an immutable event
+bound to an exact market/entity, agreement revision,
+agreement version, publication sequence, action,
+actor, governance decision and recorded timestamp.
+
+Unique index:
+marketId, sellerType, publicationSequence.
+
+Publication sequences advance consecutively through
+the trusted writer. A new publish event must increase
+the agreement version.
+
+Withdrawal preserves the exact previously published
+revision and all historical acceptances.
+
+No previous version becomes effective automatically.
+Restoration requires a new governed agreement revision.
+
+Candidate storage does not establish publication.
+All production database permissions, deployed indexes,
+genuine governance records and retention controls
+remain mandatory before live acceptance.

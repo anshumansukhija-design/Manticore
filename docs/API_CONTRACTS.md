@@ -666,3 +666,66 @@ authorization checks are satisfied.
 
 No endpoint, publication writer, acceptance writer,
 live legal terms or seller approval is introduced.
+
+
+## Internal governed agreement publication
+
+Operation: changeSellerAgreementPublication.
+
+Strict input:
+marketId, sellerType, expectedSequence,
+governanceDecisionId, reason, action.
+
+Publish additionally requires agreementRevisionId.
+Withdrawal selects the latest published revision
+from trusted storage.
+
+Require an active authenticated platform-wide admin.
+Candidate author cannot publish their own revision.
+
+Mandatory authorizeChange adapter verifies actual
+legal/commercial approval, exact content integrity,
+applicable notice/effective dates, scope, separation
+of duties, command-bound step-up and concurrent
+revocation ordering.
+
+Adapter returns a strict validUntil timestamp as an
+authorization validation horizon. Boolean approval
+alone cannot authorize this operation.
+
+Immediate publication only. Future-dated candidates
+remain inactive and do not replace current terms.
+Scheduled publication requires a separate workflow.
+
+Publication and audit append atomically. Duplicate
+sequence conflicts fail closed.
+
+Operation: resolveEffectiveSellerAgreement.
+
+Strict input: marketId and sellerType.
+
+Select latest publication, then its exact candidate.
+Do not select a newer unpublished candidate.
+Do not fall back after withdrawal.
+
+Require trusted validateGovernance adapter returning
+a bounded validUntil attestation; recheck its validity
+after validation.
+
+Returns an internal agreement snapshot, publication
+sequence and evaluatedAt.
+
+The resolver does not authenticate callers, authorize
+acceptance, create an approval token or establish
+concurrent revocation ordering.
+
+Content identifiers and author metadata are internal.
+A separate safe applicant projection is required.
+
+Candidate management, publication scheduling, notice
+delivery, genuine governance records, transactional
+acceptance, receipts, MongoDB integration and
+production authorization remain outstanding.
+
+No actual commercial/legal terms, fee rates,
+provider, HTTP route or live seller approval added.
