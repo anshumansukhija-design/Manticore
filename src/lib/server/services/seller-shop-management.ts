@@ -1,8 +1,11 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
 import { Types, type ClientSession } from "mongoose";
 import { z } from "zod";
-import { parseSessionIdentity, readActiveSession, resolveSessionIdentity, type SessionIdentityResolver } from "../auth/session-authority";
+import { fenceActiveSession, parseSessionIdentity, readActiveSession, resolveSessionIdentity, type SessionIdentityResolver } from "../auth/session-authority";
+import { fenceActiveGrant } from "../auth/transactional-authorization";
+import { AuditEvent } from "../models/audit-event";
 import { AccessGrant } from "../models/access-grant";
 import { SellerProfile, Shop } from "../models/seller-shop";
 import { UserAccount } from "../models/user-account";
@@ -22,7 +25,7 @@ const shopProjection = z.object({
 });
 const listInput = z.strictObject({ after: id.optional() });
 const pageSize = 20;
-type Failure = "invalid" | "unauthenticated" | "forbidden" | "not_found" | "unavailable";
+type Failure = "invalid" | "unauthenticated" | "forbidden" | "not_found" | "conflict" | "unavailable";
 type Result<T extends object> = ({ ok: true } & T) | { ok: false; code: Failure };
 type Dependencies = {
   resolveSession?: SessionIdentityResolver;
@@ -130,5 +133,117 @@ export function listManagedShops(input: unknown = {}, deps: Dependencies = {}) {
       shops,
       nextCursor: grants.length > pageSize ? id.parse(candidates.at(-1)?.scopeId?.toString()) : null,
     };
+  });
+}
+
+
+const expectedTimestamp = z.string().refine(value => {
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString() === value;
+});
+const draftProfileInput = z.strictObject({
+  profileId: id,
+  expectedUpdatedAt: expectedTimestamp,
+  displayName: name,
+});
+const draftShopInput = z.strictObject({
+  shopId: id,
+  expectedUpdatedAt: expectedTimestamp,
+  name,
+  description: z.string().max(2000).refine(value =>
+    value === value.trim() && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(value)),
+});
+
+async function write<T extends object>(deps: Dependencies, work: (userId: string, session: ClientSession) => Promise<T>): Promise<Result<T>> {
+  try {
+    const actor = parseSessionIdentity(await (deps.resolveSession ?? resolveSessionIdentity)());
+    if (!actor) return { ok: false, code: "unauthenticated" };
+    const repo = deps.repository ?? createSellerApplicationServiceRepository();
+    await repo.connect();
+    return await repo.runTransaction(async session => {
+      if (!await fenceActiveSession(actor.userId, session, actor.sessionId)) throw new Denied("forbidden");
+      return { ...await work(actor.userId, session), ok: true as const };
+    });
+  } catch (error) {
+    return { ok: false, code: error instanceof Denied ? error.code : "unavailable" };
+  }
+}
+function nextTimestamp(previous: Date): Date {
+  const value = new Date(Math.max(Date.now(), previous.getTime() + 1));
+  if (!Number.isFinite(value.getTime())) throw new Denied("unavailable");
+  return value;
+}
+async function recordMetadataEdit(userId: string, targetType: "seller_profile" | "shop", targetId: string,
+  changedFields: string[], session: ClientSession) {
+  await AuditEvent.create([{
+    actorType: "user", actorUserId: userId, action: targetType === "shop" ? "seller.shop.draft_edited" : "seller.profile.draft_edited",
+    targetType, targetId, outcome: "success", requestId: randomUUID(), changedFields,
+  }], { session });
+}
+
+/** Draft identity metadata only; published identity edits require separate moderation. */
+export function editOwnedDraftSellerProfile(input: unknown, deps: Dependencies = {}) {
+  const parsed = draftProfileInput.safeParse(input);
+  if (!parsed.success) return Promise.resolve({ ok: false as const, code: "invalid" as const });
+  const command = parsed.data;
+  return write(deps, async (userId, session) => {
+    const owner = { _id: command.profileId, ownerUserId: userId,
+      $expr: { $eq: ["$ownerUserId", new Types.ObjectId(userId)] } };
+    const row = await SellerProfile.findOne(owner).session(session).lean();
+    if (!row) throw new Denied("not_found");
+    const current = profileProjection.parse({
+      profileId: row._id.toString(), displayName: row.displayName, slug: row.slug, status: row.status, updatedAt: row.updatedAt,
+    });
+    if (current.status !== "draft" || current.updatedAt !== command.expectedUpdatedAt) throw new Denied("conflict");
+    if (current.displayName === command.displayName) throw new Denied("conflict");
+    const updatedAt = nextTimestamp(new Date(current.updatedAt));
+    const updated = await SellerProfile.updateOne(
+      { ...owner, status: "draft", updatedAt: new Date(current.updatedAt) },
+      { $set: { displayName: command.displayName, updatedAt } },
+      { session, timestamps: false, runValidators: true },
+    );
+    if (updated.modifiedCount !== 1) throw new Denied("conflict");
+    await recordMetadataEdit(userId, "seller_profile", current.profileId, ["displayName", "updatedAt"], session);
+    return { profile: { ...current, displayName: command.displayName, updatedAt: updatedAt.toISOString() } };
+  });
+}
+
+/** Draft shop metadata only, requiring both actual parent ownership and exact active grant. */
+export function editOwnedDraftShop(input: unknown, deps: Dependencies = {}) {
+  const parsed = draftShopInput.safeParse(input);
+  if (!parsed.success) return Promise.resolve({ ok: false as const, code: "invalid" as const });
+  const command = parsed.data;
+  return write(deps, async (userId, session) => {
+    if ((await fenceActiveGrant(userId, { role: "seller", scopeId: command.shopId }, session)).length !== 1)
+      throw new Denied("not_found");
+    const row = await Shop.findById(command.shopId).session(session).lean();
+    if (!row) throw new Denied("not_found");
+    const sellerId = id.safeParse(row.sellerId?.toString());
+    if (!sellerId.success) throw new Denied("not_found");
+    const parent = await SellerProfile.updateOne({
+      _id: sellerId.data, ownerUserId: userId, status: "approved",
+      $expr: { $and: [
+        { $eq: ["$ownerUserId", new Types.ObjectId(userId)] },
+        { $eq: ["$status", "approved"] },
+      ] },
+    }, { $set: { managementWriteToken: randomUUID() } }, { session, timestamps: false });
+    if (parent.modifiedCount !== 1) throw new Denied("not_found");
+    const current = shopProjection.parse({
+      shopId: row._id.toString(), name: row.name, slug: row.slug, description: row.description, status: row.status, updatedAt: row.updatedAt,
+    });
+    if (current.status !== "draft" || current.updatedAt !== command.expectedUpdatedAt) throw new Denied("conflict");
+    const changedFields = [
+      ...(current.name !== command.name ? ["name"] : []),
+      ...(current.description !== command.description ? ["description"] : []),
+    ];
+    if (changedFields.length === 0) throw new Denied("conflict");
+    const updatedAt = nextTimestamp(new Date(current.updatedAt));
+    const updated = await Shop.updateOne({
+      _id: command.shopId, sellerId: sellerId.data, status: "draft", updatedAt: new Date(current.updatedAt),
+    }, { $set: { name: command.name, description: command.description, updatedAt } },
+    { session, timestamps: false, runValidators: true });
+    if (updated.modifiedCount !== 1) throw new Denied("conflict");
+    await recordMetadataEdit(userId, "shop", current.shopId, [...changedFields, "updatedAt"], session);
+    return { shop: { ...current, name: command.name, description: command.description, updatedAt: updatedAt.toISOString() } };
   });
 }
