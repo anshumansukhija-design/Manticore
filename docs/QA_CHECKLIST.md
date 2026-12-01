@@ -909,3 +909,18 @@ Source head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; written tests for strict
 - No active publication writer exists.
 - SEL-EXT-01 and §49.3 remain partially implemented.
 - Next: approval evidence and revocation safeguards.
+
+
+## SELLER-VERIFICATION-POLICY-APPROVAL-1 — verified
+
+- Head: 8dbc2390978d8cc56491d9f56581a48496e8e908.
+- CI 46704894415 completed successfully.
+- 52 combined targeted local tests passed.
+- Immutable approval and revocation evidence models.
+- Exact revision binding, chronology, expiry, revocation
+  and author/approver separation checks.
+- Genuine governance approval remains unestablished.
+- No live publication service or activation.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional publication orchestration with a
+  mandatory trusted authorization boundary.

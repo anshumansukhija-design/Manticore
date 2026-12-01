@@ -3716,3 +3716,47 @@ audit and approved governance decisions remain required.
 No live approval creation, publication, activation, seller
 approval, routes, provider integration, migrations,
 new dependencies, bootstrap, deployment or main merge.
+
+
+### SELLER-VERIFICATION-POLICY-PUBLICATION-SERVICE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+8dbc2390978d8cc56491d9f56581a48496e8e908.
+CI 46704894415 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-publication-service.ts
+- src/lib/server/services/seller-verification-publication-service.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal transactional publication and withdrawal
+with exact scope, expected sequence, trusted actor, active
+admin grant, approval and revocation reads, structural
+approval validation, append-only history and atomic audit.
+
+A mandatory trusted authorization adapter must enforce
+action-bound step-up, governance authorization and ordering
+against concurrent account/grant/approval revocation.
+No default permissive adapter exists.
+
+Existing auth.methods.update proofs cannot authorize
+seller verification publication.
+
+No HTTP routes, live authorization adapter, provider
+activation, real governance approval, migrations, seller
+approval, deployment, bootstrap or main merge.
+
+Synthetic tests exercise the transaction orchestration
+without claiming production governance acceptance.
