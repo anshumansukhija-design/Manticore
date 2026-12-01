@@ -296,3 +296,99 @@ export function createSellerApplicationDraftRepository(): DraftRepository {
     },
   };
 }
+
+
+const withdrawalSchema = z.object({ applicationId: objectId, expectedUpdatedAt: isoTimestamp }).strict();
+type ApplicantEdit = { kind: "edit"; data: DraftInput } | { kind: "withdraw" };
+type ApplicantMutationRepository = Pick<SellerApplicationServiceRepository, "connect" | "runTransaction" | "findAccountStatus"> & {
+  findOwnedView(applicationId: string, userId: string, session: ClientSession): Promise<OwnedView | null>;
+  mutate(current: SellerApplicationView, userId: string, mutation: ApplicantEdit, updatedAt: Date, session: ClientSession): Promise<OwnedView | null>;
+  appendMutationAudit(input: { applicationId: string; userId: string; requestId: string; kind: ApplicantEdit["kind"] }, session: ClientSession): Promise<void>;
+};
+type ApplicantMutationDependencies = { repository?: ApplicantMutationRepository; resolveUserId?: () => Promise<unknown>; now?: () => Date };
+
+async function mutateOwnedApplication(
+  target: z.infer<typeof withdrawalSchema>, mutation: ApplicantEdit, dependencies: ApplicantMutationDependencies,
+): Promise<SellerApplicationViewResult> {
+  try {
+    const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
+    if (!actor.success) return { ok: false, code: "unauthenticated" };
+    const userId = actor.data;
+    const repository = dependencies.repository ?? createSellerApplicationMutationRepository();
+    const requestId = randomUUID();
+    await repository.connect();
+    return await repository.runTransaction<SellerApplicationViewResult>(async (session) => {
+      const accountStatus = await repository.findAccountStatus(userId, session);
+      if (accountStatus !== "active") throw new SubmissionDenied("forbidden");
+      const owned = await repository.findOwnedView(target.applicationId, userId, session);
+      if (!owned || owned.ownerId !== userId || owned.application.applicationId !== target.applicationId)
+        throw new SubmissionDenied("not_found");
+      const current = safeOwnedView(owned, userId);
+      if (current.updatedAt !== target.expectedUpdatedAt) throw new SubmissionDenied("conflict");
+      if (mutation.kind === "edit" ? current.status !== "draft" : !canTransitionSellerApplication({
+        accountStatus, actorType: "applicant", actorUserId: userId, applicantUserId: userId,
+        currentStatus: current.status, nextStatus: "withdrawn",
+      })) throw new SubmissionDenied("conflict");
+      const clock = (dependencies.now ?? (() => new Date()))();
+      if (!(clock instanceof Date) || !Number.isFinite(clock.getTime())) throw new Error("Invalid server time");
+      const updatedAt = new Date(Math.max(clock.getTime(), Date.parse(current.updatedAt) + 1));
+      if (!Number.isFinite(updatedAt.getTime())) throw new Error("Invalid concurrency token");
+      const changed = await repository.mutate(current, userId, mutation, updatedAt, session);
+      if (!changed) throw new SubmissionDenied("conflict");
+      const application = safeOwnedView(changed, userId);
+      const expected: SellerApplicationView = { ...current,
+        ...(mutation.kind === "edit" ? mutation.data : { status: "withdrawn" as const }), updatedAt: updatedAt.toISOString() };
+      if ((Object.keys(expected) as (keyof SellerApplicationView)[]).some(key => application[key] !== expected[key]))
+        throw new Error("Unexpected mutation result");
+      await repository.appendMutationAudit({ applicationId: current.applicationId, userId, requestId, kind: mutation.kind }, session);
+      return { ok: true, application };
+    });
+  } catch (error) {
+    return { ok: false, code: error instanceof SubmissionDenied ? error.code : "unavailable" };
+  }
+}
+
+/** Save an existing owned draft without submitting it. */
+export async function editSellerApplicationDraft(input: unknown, dependencies: ApplicantMutationDependencies = {}): Promise<SellerApplicationViewResult> {
+  const parsed = inputSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  const { applicationId, expectedUpdatedAt, businessName, sellerType } = parsed.data;
+  return mutateOwnedApplication({ applicationId, expectedUpdatedAt }, { kind: "edit", data: { businessName, sellerType } }, dependencies);
+}
+
+/** Existing policy allows withdrawal only before reviewer start. */
+export async function withdrawSellerApplication(input: unknown, dependencies: ApplicantMutationDependencies = {}): Promise<SellerApplicationViewResult> {
+  const parsed = withdrawalSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  return mutateOwnedApplication(parsed.data, { kind: "withdraw" }, dependencies);
+}
+
+export function createSellerApplicationMutationRepository(): ApplicantMutationRepository {
+  const base = createSellerApplicationServiceRepository();
+  return {
+    connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
+    async findOwnedView(applicationId, userId, session) {
+      const app = await SellerApplication.findOne({ _id: applicationId, userId }).select(applicantProjection).session(session);
+      return app ? projectApplication(app) : null;
+    },
+    async mutate(current, userId, mutation, updatedAt, session) {
+      const filter = { _id: current.applicationId, userId, status: current.status, updatedAt: new Date(current.updatedAt) };
+      const app = await SellerApplication.findOne(filter).session(session);
+      if (!app) return null;
+      const changes = mutation.kind === "edit" ? { ...mutation.data, updatedAt } : { status: "withdrawn", updatedAt };
+      app.set(changes);
+      await app.validate();
+      const result = await SellerApplication.updateOne(filter, { $set: changes }, { session, timestamps: false, runValidators: true });
+      if (result.matchedCount !== 1 || result.modifiedCount !== 1) return null;
+      return projectApplication(app);
+    },
+    async appendMutationAudit(input, session) {
+      await AuditEvent.create([{
+        actorType: "user", actorUserId: input.userId,
+        action: input.kind === "edit" ? "seller.application.draft_edited" : "seller.application.withdrawn",
+        targetType: "seller_application", targetId: input.applicationId, outcome: "success", requestId: input.requestId,
+        changedFields: input.kind === "edit" ? ["businessName", "sellerType", "updatedAt"] : ["status", "updatedAt"],
+      }], { session });
+    },
+  };
+}
