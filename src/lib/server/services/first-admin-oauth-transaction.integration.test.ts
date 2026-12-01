@@ -85,8 +85,17 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     assert.ok(account);
     assert.equal(await AuthIdentity.countDocuments({ provider: "google", providerAccountId: subject, userId: account._id }), 1);
     assert.equal(await AccessGrant.countDocuments({ userId: account._id, role: "admin", status: "active", scopeId: null }), 1);
+    const grant = await AccessGrant.findOne({ userId: account._id, role: "admin" }).lean();
+    assert.equal(grant?.grantOrigin, "first-admin-bootstrap");
+    assert.equal(grant?.grantedBy, null);
+    const audit = await AuditEvent.findOne({ action: "auth.first_admin.bootstrapped", targetId: account._id.toString() }).lean();
+    assert.equal(audit?.actorType, "system");
+    assert.equal(audit?.actorUserId, null);
+    assert.equal(audit?.scopeType, "provider");
+    assert.equal(audit?.scopeId, "google");
     const settings = await AuthMethodSettings.findOne({ key: "primary" }).lean();
     assert.equal(settings?.revision, 2);
+    assert.equal(settings?.updatedBy, null);
     assert.equal(settings?.methods.filter((entry: { enabled: boolean }) => entry.enabled).length, 1);
     assert.equal(settings?.methods.find((entry: { methodId: string }) => entry.methodId === "google")?.enabled, true);
     assert.equal(await AuditEvent.countDocuments({
