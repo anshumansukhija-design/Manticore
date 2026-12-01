@@ -837,3 +837,11 @@ Assignment 002 manager review: exact-head CI 46673086182 passed; manager inspect
 
 
 Assignment 003 manager review: exact-head CI 46675385186 passed; manager reviewed source and tests, did not independently rerun local smoke. Add negative tests for settings denial rollback of authority tokens, explicit actor/target audit attribution, session checks on every protected read/write, account lifecycle atomic invalidation, expiry/replay, issuance/recovery/step-up and applicant UI/browser. Preserve release gates.
+
+### MANTICORE-CODEX-004
+
+- [x] Verify denied settings transactions leave account/session tokens, settings, proof and success audit unchanged, including a retry after concurrent revocation.
+- [x] Verify applicant and administrator seller reads and writes deny revoked or unknown authority; verify step-up completion leaves its challenge unconsumed after revocation.
+- [x] Verify atomic lifecycle rollback/reactivation and that administrator and system revocation records identify the actual actor and affected account separately.
+- [x] Verify safe applicant history rendering, receipt time and permission/unavailable messages. Chromium synthetic coverage exercised privacy, narrow/wide layouts, administrator keyboard detail focus and revoked access.
+- [ ] Verify live-provider readiness, comprehensive browser accessibility and operational acceptance.

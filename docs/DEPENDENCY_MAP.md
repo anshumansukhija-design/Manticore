@@ -522,3 +522,16 @@ Remaining SEC-EXT-03 dependencies: stateless Auth.js sessions have no durable re
 | Provider callbacks, recovery, credential change, suspension/reactivation workflows, step-up issuance | Existing gates and proof binding remain in place. | Wire trusted issuance after authentication acceptance, coordinate account-wide revocation in the same transaction as lifecycle changes, and deny stale session bindings before proof issuance. |
 
 Legacy JWTs have no authority record. Participating paths deny them. No migration may create records from legacy JWTs alone. Current Auth.js session callbacks still expose the existing binding identifier to the session consumer. It is not a bearer credential and never replaces verification of the encrypted JWT. Review removing it from client-visible responses when integrating issuance. Session revival after a status-only suspension/reactivation is still possible wherever a lifecycle writer skips account-wide invalidation.
+
+## MANTICORE-CODEX-004 session coverage
+
+| Operation | Participating boundary | Remaining prerequisite |
+| --- | --- | --- |
+| Authentication settings write | Account, session and grant fences precede command-bound proof consumption, settings CAS and audit. All denials abort. | Live providers and readiness remain gated. |
+| Applicant draft, edit, submit/resubmit and withdrawal | Existing internal transactions now fence account and matching persisted session before ownership and state changes. | Provider issuance, public route activation and approved lifecycle evidence remain gated. |
+| Seller review start and decision | Account, session and administrator grant fences precede review CAS and audit. | Public review write routes remain gated. |
+| Applicant status/history and administrator seller queue/detail | Snapshot-authorize account and persisted session before owner or administrator data access. Applicant history selects only allowlisted successful event types and dates. | Full cross-version workflow, cursor stability and search URL/log privacy. |
+| Shared current-account administrator surfaces and Google step-up | Snapshot-authorize account/session and grants; challenge and proof creation transaction fences account, session and administrator grant. | Trusted live issuance and provider identity lifecycle controls. |
+| Internal revocation and account lifecycle | Authenticated self/admin or explicit trusted system actor is recorded separately from the affected account. Internal lifecycle CAS invalidates sessions and appends immutable audit in the same transaction. | Connect trusted recovery, credential changes and provider callbacks; define secure inventory, retirement and digest retention. |
+
+No authority is issued from old JWTs. Existing Auth.js client-visible binding remains an identifier, not a standalone credential; remove it from client-visible responses when provider integration can verify the separate server-only path. No live provider, account-lifecycle endpoint, applicant mutation endpoint, seller approval or grant activation was introduced.

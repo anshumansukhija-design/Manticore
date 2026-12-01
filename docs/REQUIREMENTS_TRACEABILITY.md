@@ -1180,3 +1180,7 @@ SEC-EXT-03 partial. Persistent authorities cover internal issuance, expiry, audi
 
 
 Assignment 003 manager review: exact submission a92dfd7c18461d4fb2e47197de65a8c546c7d088, CI 46675385186 success. SEC-EXT-03 / SEL-EXT-01 remain partial, automated verified only for implemented authority primitives, settings fence and read-only applicant workspace. Full coverage, denial rollback, attribution, issuance/recovery, seller mutation integration, browser tests and evidence/agreements remain open. Not integrated or live accepted; see MASTER_STATE.
+
+### MANTICORE-CODEX-004 — SEC-EXT-03 / SEL-EXT-01
+
+SEC-EXT-03 partial. Persisted account/session authorization now participates in existing seller application transactions and administrator reads; step-up challenge/proof creation and settings changes fence authority and roll back denials. Revocation distinguishes actor and affected account. Internal lifecycle transitions invalidate session records atomically and preserve immutable evidence. Provider issuance, cross-device inventory, public recovery and credential changes, and accepted provider operations remain open. SEL-EXT-01 partial. Protected owner progress includes bounded audit-derived event labels and dates for the latest version. Executable onboarding, evidence/verification, agreements, appeals and pilot acceptance remain gated.
