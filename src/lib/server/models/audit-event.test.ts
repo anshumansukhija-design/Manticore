@@ -188,3 +188,19 @@ test("initial authentication settings history requires system attribution and ca
     { ...event, targetId: "other" },
   ]) await assert.rejects(new AuditEvent(invalid).validate());
 });
+
+
+test("rollback audit metadata requires an older revision and a successful user update", async () => {
+  const { AUTH_METHOD_IDS } = await import("./auth-method-settings");
+  const methods = AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, enabled: false, position }));
+  const entry = eventInput({ action: "auth.methods.updated", restoredFromRevision: 1,
+    authSettingsTransition: { before: { revision: 3, methods }, after: { revision: 4, methods } },
+  });
+  await new AuditEvent(entry).validate();
+  for (const invalid of [
+    { ...entry, restoredFromRevision: 3 },
+    { ...entry, restoredFromRevision: 0 },
+    { ...entry, authSettingsTransition: undefined },
+    { ...entry, outcome: "denied" },
+  ]) await assert.rejects(new AuditEvent(invalid).validate());
+});
