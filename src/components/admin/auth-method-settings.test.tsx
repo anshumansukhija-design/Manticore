@@ -5,6 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   AuthMethodRequestError,
   buildAuthMethodPatchPayload,
+  beginAuthMethodStepUp,
+  encodeStepUpDraft,
+  restoreStepUpDraft,
   getAuthMethodErrorMessage,
   AuthMethodSettings,
   getAuthMethodSettings,
@@ -223,4 +226,46 @@ test("HTTP errors map to safe, actionable messages", () => {
   assert.doesNotMatch(ambiguous503, /no changes were saved/i);
   assert.equal(getAuthMethodErrorMessage(400, "Invalid method order"), "Invalid method order");
   assert.match(getAuthMethodErrorMessage(500), /could not be completed/i);
+});
+
+
+test("step-up initiation posts the exact proposed change and only accepts the fixed Google destination", async () => {
+  const fixture = settingsFixture();
+  const payload = buildAuthMethodPatchPayload(9, fixture.methods, "Security settings review");
+  const authorizationUrl = "https://accounts.google.com/o/oauth2/v2/auth?state=test";
+  const destination = await beginAuthMethodStepUp(payload, mockedFetch([
+    jsonResponse({ data: { authorizationUrl } }),
+  ], (url, init) => {
+    assert.equal(url, "/api/admin/auth-methods/step-up");
+    assert.equal(init?.method, "POST");
+    assert.equal(init?.credentials, "same-origin");
+    assert.deepEqual(JSON.parse(String(init?.body)), payload);
+  }));
+  assert.equal(destination, authorizationUrl);
+  for (const invalid of ["https://evil.test/o/oauth2/v2/auth", "https://accounts.google.com/other", "https://accounts.google.com/o/oauth2/v2/auth#fragment"]) {
+    await assert.rejects(beginAuthMethodStepUp(payload, mockedFetch([
+      jsonResponse({ data: { authorizationUrl: invalid } }),
+    ])), /Invalid authorization destination/);
+  }
+});
+
+test("returning drafts must be unexpired, revision matched and allowed by current readiness", () => {
+  const fixture = settingsFixture();
+  const proposed = fixture.methods.map((entry) => ({ ...entry, enabled: false }));
+  const payload = buildAuthMethodPatchPayload(9, proposed, "Security settings review");
+  const now = 123456789;
+  const raw = encodeStepUpDraft(payload, now);
+  assert.deepEqual(restoreStepUpDraft(raw, fixture, now + 1000), {
+    settings: { revision: 9, methods: proposed }, changeReason: payload.changeReason,
+  });
+  assert.equal(restoreStepUpDraft(raw, fixture, now + 300000), null);
+  assert.equal(restoreStepUpDraft(raw, { ...fixture, revision: 10 }, now), null);
+  const blocked = { ...payload, methods: payload.methods.map((entry) =>
+    entry.methodId === "phone-otp" ? { ...entry, enabled: true } : entry) };
+  assert.equal(restoreStepUpDraft(encodeStepUpDraft(blocked, now), fixture, now), null);
+  const duplicate = { ...payload, methods: payload.methods.map((entry) => ({ ...entry, position: 0 })) };
+  assert.equal(restoreStepUpDraft(encodeStepUpDraft(duplicate, now), fixture, now), null);
+  assert.equal(restoreStepUpDraft("invalid", fixture, now), null);
+  assert.equal(raw.includes("readiness"), false);
+  assert.equal(raw.includes("stepUpProof"), false);
 });
