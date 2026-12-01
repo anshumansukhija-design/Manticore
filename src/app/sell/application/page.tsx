@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ApplicationProgress } from "@/components/seller/application-progress";
-import { readSellerVerificationProgress } from "@/lib/server/services/seller-verification-service";
-import { readSellerOnboardingProgress } from "@/lib/server/services/seller-application-service";
+import { readSellerOnboardingOverview } from "@/lib/server/services/seller-verification-service";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -12,11 +11,8 @@ export const metadata: Metadata = {
 };
 
 async function ApplicantProgress() {
-  const progress = await readSellerOnboardingProgress();
-  const verification = progress.ok && progress.application
-    ? await readSellerVerificationProgress(progress.application.applicationId)
-    : undefined;
-  return <ApplicationProgress progress={progress} verification={verification} />;
+  const progress = await readSellerOnboardingOverview();
+  return <ApplicationProgress progress={progress} verification={progress.ok ? progress.extension : undefined} />;
 }
 
 export default function SellerApplicationPage() {
