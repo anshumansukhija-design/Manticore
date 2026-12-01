@@ -3444,3 +3444,5 @@ Seller workspace follow-up batch: `src/lib/server/services/seller-application-se
 Resumable onboarding read batch (SEL-EXT-01): `src/lib/server/services/seller-application-service.ts` and `src/lib/server/services/seller-application-service.integration.test.ts`. Compose an owner-only progress read from the latest existing application, safe status feedback and current concurrency metadata. No new evidence rules, agreement terms, approval, appeals policy or public endpoint.
 
 Keyboard focus follow-up: `src/components/admin/seller-applications-focus.tsx` and `src/components/admin/seller-applications-view.tsx`. Restore focus to the requested detail/results section after in-app navigation, as Chromium showed that Next.js scrolling alone left focus on the body.
+
+Settings race verification batch: `src/lib/server/services/auth-method-settings-service.integration.test.ts`. Demonstrate that a concurrent account suspension aborts a stale settings transaction without consuming proof or writing settings/audit.
