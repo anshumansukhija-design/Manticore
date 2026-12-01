@@ -23,7 +23,9 @@ const methodRequirements: Record<
       "AUTH_GOOGLE_SECRET",
     ],
     integrationAvailable: true,
-    blockers: [],
+    blockers: [
+      "Verified callback/domain configuration, provider flow, recovery, abuse controls, monitoring and market/owner acceptance evidence are required.",
+    ],
   },
   "phone-otp": {
     environment: ["AUTH_SECRET", "AUTH_SMS_PROVIDER", "AUTH_SMS_API_KEY", "AUTH_SMS_FROM"],
@@ -47,7 +49,9 @@ const methodRequirements: Record<
       "AUTH_APPLE_SECRET",
     ],
     integrationAvailable: true,
-    blockers: [],
+    blockers: [
+      "Verified callback/domain configuration, provider flow, recovery, abuse controls, monitoring and market/owner acceptance evidence are required.",
+    ],
   },
 };
 
@@ -71,7 +75,8 @@ export function getAuthMethodReadiness(
       credentialsPresent,
       missingEnvironment,
       integrationAvailable: requirements.integrationAvailable,
-      canEnable: credentialsPresent && requirements.integrationAvailable,
+      // No trusted acceptance-evidence mechanism exists yet. Fail closed.
+      canEnable: false,
       blockers: [...requirements.blockers],
     };
   });
