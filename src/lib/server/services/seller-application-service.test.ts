@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ClientSession } from "mongoose";
-import { submitSellerApplication, createSellerApplicationDraft, readLatestSellerApplication, type SellerApplicationView, type SellerApplicationServiceRepository } from "./seller-application-service";
+import { editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, submitSellerApplication, createSellerApplicationDraft, readLatestSellerApplication, type SellerApplicationView, type SellerApplicationServiceRepository } from "./seller-application-service";
 
 const owner = "a".repeat(24);
 const id = "b".repeat(24);
@@ -156,4 +156,50 @@ test("withdrawal creates a new version; duplicate insert, malformed projection a
   assert.deepEqual(await createSellerApplicationDraft(draftInput, {
     ...empty, repository: { ...empty.repository, appendDraftAudit: async () => { throw new Error("private"); } },
   }), { ok: false, code: "unavailable" });
+});
+
+
+function mutationSetup(current: SellerApplicationView = draftView) {
+  const base = setup().dependencies.repository;
+  let writes = 0, audits = 0;
+  const repository: ReturnType<typeof createSellerApplicationMutationRepository> = {
+    connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
+    async findOwnedView() { return { ownerId: owner, application: current }; },
+    async mutate(view, actor, mutation, updatedAt) {
+      assert.equal(actor, owner); writes++;
+      return { ownerId: owner, application: { ...view,
+        ...(mutation.kind === "edit" ? mutation.data : { status: "withdrawn" as const }),
+        updatedAt: updatedAt.toISOString() } };
+    },
+    async appendMutationAudit(value) { assert.equal(value.userId, owner); audits++; },
+  };
+  return { repository, resolveUserId: async () => owner, now: () => timestamp, counts: () => ({ writes, audits }) };
+}
+const withdrawal = { applicationId: id, expectedUpdatedAt: timestamp.toISOString() };
+test("owned draft edit and submitted withdrawal advance token without changing version", async () => {
+  const deps = mutationSetup();
+  assert.deepEqual(await editSellerApplicationDraft({ ...input, businessName: "New shop" }, deps), {
+    ok: true, application: { ...draftView, businessName: "New shop", updatedAt: new Date(+timestamp + 1).toISOString() },
+  });
+  assert.deepEqual(deps.counts(), { writes: 1, audits: 1 });
+  const submitted = { ...draftView, status: "submitted" as const, submittedAt: timestamp.toISOString() };
+  const withdraw = mutationSetup(submitted);
+  assert.deepEqual(await withdrawSellerApplication(withdrawal, withdraw), {
+    ok: true, application: { ...submitted, status: "withdrawn", updatedAt: new Date(+timestamp + 1).toISOString() },
+  });
+  assert.deepEqual(withdraw.counts(), { writes: 1, audits: 1 });
+});
+test("applicant mutations reject injection, stale tokens, foreign owner, inactive actor and wrong state", async () => {
+  const deps = mutationSetup();
+  assert.deepEqual(await editSellerApplicationDraft({ ...input, status: "approved" }, deps), { ok: false, code: "invalid" });
+  assert.deepEqual(await withdrawSellerApplication({ ...withdrawal, userId: owner }, deps), { ok: false, code: "invalid" });
+  assert.deepEqual(await withdrawSellerApplication(withdrawal, deps), { ok: false, code: "conflict" });
+  assert.deepEqual(await editSellerApplicationDraft({ ...input, expectedUpdatedAt: new Date(+timestamp + 1).toISOString() }, deps), { ok: false, code: "conflict" });
+  assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, resolveUserId: async () => null }), { ok: false, code: "unauthenticated" });
+  assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, findAccountStatus: async () => "closed" } }), { ok: false, code: "forbidden" });
+  assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, findOwnedView: async () => ({ ownerId: id, application: draftView }) } }), { ok: false, code: "not_found" });
+  assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, mutate: async () => null } }), { ok: false, code: "conflict" });
+  assert.deepEqual(await withdrawSellerApplication(withdrawal, mutationSetup({ ...draftView, status: "underReview" })), { ok: false, code: "conflict" });
+  assert.deepEqual(deps.counts(), { writes: 0, audits: 0 });
+  assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, appendMutationAudit: async () => { throw new Error("private"); } } }), { ok: false, code: "unavailable" });
 });
