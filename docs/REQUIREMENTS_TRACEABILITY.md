@@ -1203,3 +1203,6 @@ MANTICORE-DIRECT-006A automated-test verified (CI 46687912368). MANTICORE-DIRECT
 
 
 MANTICORE-DIRECT-006B automated-test verified by CI 46688767436. MANTICORE-DIRECT-006C SEL-EXT-01 partial: internal policy publication and initial trusted market assignment with synthetic tests at b95e2129b6eee10798dc5e7163fb2018fccd5a2d; CI 46689627845 in_progress . No operational approval/configuration integration, artifact verification, activation or full acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006C automated-test verified by CI 46689627845. MANTICORE-DIRECT-006D SELLER-IDENTITY-01 / SHOP-IDENTITY-01 / SEL-01/03 / QA-01 / SEC-EXT-03 partial: owner profile and exact-grant shop detail/bounded list, implemented pending CI at 982cc41c320b14a1c6cd7ec13692400ed950566b. No write/lifecycle/approval/permission issuance, UI, performance or live acceptance. See MASTER_STATE.
