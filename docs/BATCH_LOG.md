@@ -1678,3 +1678,6 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Commit `5f4a1c9f374573a9e393db3ac42a0c161ae6a824`: package test script. Commit `1ac6465fc12f8adb648cd9988449caeaa46d78bb`: CI trigger and test step. Commit `d72cadc600b1146b627d25496716f123a78fae8b`: manifest scope.
 - Exact PR #11 head and CI are pending refresh after these commits. No local test command was run by the assistant; no test/build result is claimed yet.
 - No application code, authentication policy, provider credentials, bootstrap, production state, merge or deployment changed.
+
+- CI wiring audit correction: GitHub uses the workflow definition from the PR base branch for `pull_request` events. Updated `.github/workflows/ci.yml` on backend base branch `feature/account-a-platform` as well (commit `90cb8901abb6269bd897b43b1d81809ac790c521`), then guarded the admin UI test step on both branches so PR #9 safely skips it until the UI test file exists. Guard commits: backend base `64f3a7f04cd6685a8b37bcbf744986e38737da05`; full-stack `abee8a081f8a2dbc9d0fbcc4fdeb71867e36b4e`.
+- This changes only the approved CI workflow path on the backend branch; no auth application behavior changed. Exact-head CI must be refreshed for PR #9 and PR #11 after the final branch updates.
