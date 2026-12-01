@@ -94,6 +94,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     const dependencies = {
       resolveSessionUserId: async () => suffix,
       getReadiness: () => readyCatalogue,
+      verifyStepUp: async () => true,
     };
 
     const failingRepository = {
