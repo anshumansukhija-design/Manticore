@@ -287,7 +287,7 @@ test("review start denies missing, wrong-state, stale and racing applications", 
 });
 
 
-const decisionInput = { ...reviewInput, decision: "needsInformation", decisionNote: "Additional business evidence required" };
+const decisionInput = { ...reviewInput, decision: "needsInformation", feedbackCodes: ["businessNameCorrection"], decisionNote: "Additional business evidence required" };
 function decisionSetup(overrides: Partial<ReturnType<typeof createSellerReviewDecisionRepository>> = {}) {
   const base = reviewSetup().dependencies.repository;
   let writes = 0, audits = 0;
@@ -313,7 +313,13 @@ function decisionSetup(overrides: Partial<ReturnType<typeof createSellerReviewDe
 test("non-approval review decisions are actor-attributed and expose no internal rationale", async () => {
   for (const decision of ["needsInformation", "rejected"]) {
     const { dependencies, counts } = decisionSetup();
-    assert.deepEqual(await decideSellerApplicationReview({ ...decisionInput, decision }, dependencies), {
+    assert.deepEqual(await decideSellerApplicationReview({
+      ...decisionInput,
+      decision,
+      feedbackCodes: decision === "needsInformation"
+        ? decisionInput.feedbackCodes
+        : [],
+    }, dependencies), {
       ok: true, applicationId: id, status: decision, updatedAt: new Date(timestamp.getTime() + 1).toISOString(),
     });
     assert.deepEqual(counts(), { writes: 1, audits: 1 });
@@ -622,6 +628,103 @@ test("admin details safely handle missing records and storage failures", async (
         listApplications: async () => {
           throw new Error("Private database error");
         },
+      },
+    }),
+    { ok: false, code: "unavailable" },
+  );
+});
+
+
+import {
+  readSellerApplicationFeedback,
+} from "./seller-application-service";
+
+test("review commands require controlled feedback only for information requests", async () => {
+  const { dependencies, counts } = decisionSetup();
+
+  for (const invalid of [
+    { ...decisionInput, feedbackCodes: [] },
+    { ...decisionInput, feedbackCodes: ["unknown"] },
+    {
+      ...decisionInput,
+      feedbackCodes: [
+        "businessNameCorrection",
+        "businessNameCorrection",
+      ],
+    },
+    { ...decisionInput, decision: "rejected" },
+  ]) {
+    assert.deepEqual(
+      await decideSellerApplicationReview(invalid, dependencies),
+      { ok: false, code: "invalid" },
+    );
+  }
+
+  assert.deepEqual(counts(), { writes: 0, audits: 0 });
+});
+
+test("applicant feedback reads enforce ownership and strict safe output", async () => {
+  const base = setup().dependencies.repository;
+
+  const row = {
+    ownerId: owner,
+    applicationId: id,
+    updatedAt: timestamp.toISOString(),
+    feedbackCodes: ["businessNameCorrection"],
+  };
+
+  const repository = {
+    connect: base.connect,
+    runTransaction: base.runTransaction,
+    findAccountStatus: async () => "active",
+    findOwnedFeedback: async () => row,
+  };
+
+  const dependencies = {
+    repository,
+    resolveUserId: async () => owner,
+  };
+
+  const query = { applicationId: id };
+
+  assert.deepEqual(
+    await readSellerApplicationFeedback(query, dependencies),
+    {
+      ok: true,
+      applicationId: id,
+      updatedAt: timestamp.toISOString(),
+      feedbackCodes: ["businessNameCorrection"],
+    },
+  );
+
+  assert.deepEqual(
+    await readSellerApplicationFeedback(query, {
+      ...dependencies,
+      resolveUserId: async () => reviewerId,
+    }),
+    { ok: false, code: "not_found" },
+  );
+
+  assert.deepEqual(
+    await readSellerApplicationFeedback(query, {
+      ...dependencies,
+      repository: {
+        ...repository,
+        findAccountStatus: async () => "suspended",
+      },
+    }),
+    { ok: false, code: "forbidden" },
+  );
+
+  assert.deepEqual(
+    await readSellerApplicationFeedback(query, {
+      ...dependencies,
+      repository: {
+        ...repository,
+        findOwnedFeedback: async () => ({
+          ...row,
+          decisionNote: "Private reviewer rationale",
+        }),
       },
     }),
     { ok: false, code: "unavailable" },

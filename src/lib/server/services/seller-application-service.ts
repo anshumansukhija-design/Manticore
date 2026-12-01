@@ -3,7 +3,10 @@ import "server-only";
 import mongoose, { type ClientSession } from "mongoose";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { SellerApplication } from "../models/seller-application";
+import {
+  SellerApplication,
+  SELLER_APPLICATION_FEEDBACK_CODES,
+} from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
 import { AccessGrant } from "../models/access-grant";
@@ -494,14 +497,26 @@ export function createSellerReviewStartRepository(): ReviewStartRepository {
 }
 
 
+const feedbackCodeList = z.array(
+  z.enum(SELLER_APPLICATION_FEEDBACK_CODES),
+).max(SELLER_APPLICATION_FEEDBACK_CODES.length)
+  .refine(codes => new Set(codes).size === codes.length);
+
+type FeedbackCode = z.infer<typeof feedbackCodeList>[number];
+
 const reviewDecisionSchema = withdrawalSchema.extend({
+  feedbackCodes: feedbackCodeList.default([]),
   decision: z.enum(["needsInformation", "rejected"]),
   decisionNote: z.string().trim().min(8).max(500).refine(value => Array.from(value).every(char => char.charCodeAt(0) >= 32 && char.charCodeAt(0) !== 127)),
-}).strict();
+}).strict().refine(input =>
+  input.decision === "needsInformation"
+    ? input.feedbackCodes.length > 0
+    : input.feedbackCodes.length === 0,
+);
 type ReviewDecision = z.infer<typeof reviewDecisionSchema>["decision"];
 type ReviewDecisionRepository = Pick<ReviewStartRepository, "connect" | "runTransaction" | "findAccountStatus" | "listActiveGrants" | "findApplication"> & {
-  decide(snapshot: Snapshot, input: { decision: ReviewDecision; decisionNote: string; reviewerId: string; updatedAt: Date }, session: ClientSession): Promise<boolean>;
-  appendDecisionAudit(input: { applicationId: string; userId: string; decision: ReviewDecision; decisionNote: string; requestId: string }, session: ClientSession): Promise<void>;
+  decide(snapshot: Snapshot, input: { decision: ReviewDecision; decisionNote: string; feedbackCodes: FeedbackCode[]; reviewerId: string; updatedAt: Date }, session: ClientSession): Promise<boolean>;
+  appendDecisionAudit(input: { applicationId: string; userId: string; decision: ReviewDecision; decisionNote: string; feedbackCodes: FeedbackCode[]; requestId: string }, session: ClientSession): Promise<void>;
 };
 type ReviewDecisionDependencies = { repository?: ReviewDecisionRepository; resolveUserId?: () => Promise<unknown>; now?: () => Date };
 export type SellerReviewDecisionResult =
@@ -533,7 +548,7 @@ export async function decideSellerApplicationReview(
       if (!applicant.success || !(current.updatedAt instanceof Date) || !Number.isFinite(current.updatedAt.getTime()))
         throw new Error("Invalid application snapshot");
       if (applicant.data === userId) throw new SubmissionDenied("forbidden");
-      const { decision, decisionNote } = parsed.data;
+      const { decision, decisionNote, feedbackCodes } = parsed.data;
       if (current.updatedAt.toISOString() !== parsed.data.expectedUpdatedAt ||
           !canTransitionSellerApplication({
             accountStatus, actorType: "admin", actorUserId: userId, applicantUserId: current.userId,
@@ -543,9 +558,9 @@ export async function decideSellerApplicationReview(
       if (!(clock instanceof Date) || !Number.isFinite(clock.getTime())) throw new Error("Invalid server time");
       const updatedAt = new Date(Math.max(clock.getTime(), current.updatedAt.getTime() + 1));
       if (!Number.isFinite(updatedAt.getTime())) throw new Error("Invalid concurrency token");
-      if (!await repository.decide(current, { decision, decisionNote, reviewerId: userId, updatedAt }, session))
+      if (!await repository.decide(current, { decision, decisionNote, feedbackCodes, reviewerId: userId, updatedAt }, session))
         throw new SubmissionDenied("conflict");
-      await repository.appendDecisionAudit({ applicationId: current.id, userId, decision, decisionNote, requestId }, session);
+      await repository.appendDecisionAudit({ applicationId: current.id, userId, decision, decisionNote, feedbackCodes, requestId }, session);
       return { ok: true, applicationId: current.id, status: decision, updatedAt: updatedAt.toISOString() };
     });
   } catch (error) {
@@ -563,7 +578,9 @@ export function createSellerReviewDecisionRepository(): ReviewDecisionRepository
       const app = await SellerApplication.findOne(filter).session(session);
       if (!app) return false;
       const changes = { status: input.decision, reviewedBy: input.reviewerId, reviewedAt: input.updatedAt,
-        decisionNote: input.decisionNote, updatedAt: input.updatedAt };
+        decisionNote: input.decisionNote,
+        applicantFeedbackCodes: input.feedbackCodes,
+        updatedAt: input.updatedAt };
       app.set(changes);
       await app.validate();
       const result = await SellerApplication.updateOne(filter, { $set: changes }, { session, timestamps: false, runValidators: true });
@@ -575,7 +592,13 @@ export function createSellerReviewDecisionRepository(): ReviewDecisionRepository
         action: input.decision === "needsInformation" ? "seller.application.information_requested" : "seller.application.rejected",
         targetType: "seller_application", targetId: input.applicationId, outcome: "success",
         reason: input.decisionNote, requestId: input.requestId,
-        changedFields: ["status", "reviewedBy", "reviewedAt", "decisionNote", "updatedAt"],
+        ...(input.decision === "needsInformation"
+          ? { sellerFeedbackCodes: input.feedbackCodes }
+          : {}),
+        changedFields: [
+          "status", "reviewedBy", "reviewedAt", "decisionNote",
+          "applicantFeedbackCodes", "updatedAt",
+        ],
       }], { session });
     },
   };
@@ -829,4 +852,128 @@ export function createSellerAdminReadRepository():
       return row ? projectApplication(row).application : null;
     },
   };
+}
+
+
+const ownedFeedbackSchema = z.object({
+  ownerId: objectId,
+  applicationId: objectId,
+  updatedAt: isoTimestamp,
+  feedbackCodes: feedbackCodeList,
+}).strict();
+
+type FeedbackReadRepository = Pick<
+  SellerApplicationServiceRepository,
+  "connect" | "runTransaction" | "findAccountStatus"
+> & {
+  findOwnedFeedback(
+    applicationId: string,
+    userId: string,
+    session: ClientSession,
+  ): Promise<unknown | null>;
+};
+
+export function createSellerFeedbackReadRepository():
+  FeedbackReadRepository {
+  const base = createSellerApplicationServiceRepository();
+
+  return {
+    connect: base.connect,
+    runTransaction: base.runTransaction,
+    findAccountStatus: base.findAccountStatus,
+
+    async findOwnedFeedback(applicationId, userId, session) {
+      const row = await SellerApplication.findOne({
+        _id: applicationId,
+        userId,
+        status: "needsInformation",
+      }).select({
+        _id: 1,
+        userId: 1,
+        updatedAt: 1,
+        applicantFeedbackCodes: 1,
+      }).session(session);
+
+      return row ? {
+        ownerId: row.userId.toString(),
+        applicationId: row._id.toString(),
+        updatedAt: row.updatedAt.toISOString(),
+        feedbackCodes: row.applicantFeedbackCodes,
+      } : null;
+    },
+  };
+}
+
+export async function readSellerApplicationFeedback(
+  input: unknown,
+  dependencies: {
+    repository?: FeedbackReadRepository;
+    resolveUserId?: () => Promise<unknown>;
+  } = {},
+): Promise<
+  | {
+      ok: true;
+      applicationId: string;
+      updatedAt: string;
+      feedbackCodes: FeedbackCode[];
+    }
+  | { ok: false; code: Failure }
+> {
+  const parsed = adminDetailSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return { ok: false, code: "invalid" };
+  }
+
+  try {
+    const actor = objectId.safeParse(
+      await (dependencies.resolveUserId ?? resolveUserId)(),
+    );
+
+    if (!actor.success) {
+      return { ok: false, code: "unauthenticated" };
+    }
+
+    const repository =
+      dependencies.repository ?? createSellerFeedbackReadRepository();
+
+    await repository.connect();
+
+    return await repository.runTransaction(async session => {
+      if (await repository.findAccountStatus(actor.data, session) !== "active") {
+        throw new SubmissionDenied("forbidden");
+      }
+
+      const raw = await repository.findOwnedFeedback(
+        parsed.data.applicationId,
+        actor.data,
+        session,
+      );
+
+      if (!raw) {
+        throw new SubmissionDenied("not_found");
+      }
+
+      const feedback = ownedFeedbackSchema.parse(raw);
+
+      if (feedback.ownerId !== actor.data ||
+          feedback.applicationId !== parsed.data.applicationId) {
+        throw new SubmissionDenied("not_found");
+      }
+
+      return {
+        ok: true as const,
+        applicationId: feedback.applicationId,
+        updatedAt: feedback.updatedAt,
+        feedbackCodes: feedback.feedbackCodes,
+      };
+    });
+  } catch (error) {
+    return {
+      ok: false,
+      code: error instanceof SubmissionDenied
+        ? error.code
+        : "unavailable",
+    };
+  }
 }

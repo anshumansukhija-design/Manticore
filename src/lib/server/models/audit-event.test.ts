@@ -204,3 +204,36 @@ test("rollback audit metadata requires an older revision and a successful user u
     { ...entry, outcome: "denied" },
   ]) await assert.rejects(new AuditEvent(invalid).validate());
 });
+
+
+test("seller feedback audit history accepts only attributed controlled information requests", async () => {
+  const valid = eventInput({
+    action: "seller.application.information_requested",
+    targetType: "seller_application",
+    targetId: new Types.ObjectId().toHexString(),
+    reason: "Business name requires correction",
+    sellerFeedbackCodes: ["businessNameCorrection"],
+  });
+
+  await new AuditEvent(valid).validate();
+
+  for (const overrides of [
+    { sellerFeedbackCodes: [] },
+    { sellerFeedbackCodes: ["unknown"] },
+    {
+      sellerFeedbackCodes: [
+        "businessNameCorrection",
+        "businessNameCorrection",
+      ],
+    },
+    { action: "seller.application.rejected" },
+    { outcome: "failure" },
+    { targetType: "shop" },
+  ]) {
+    await assert.rejects(
+      new AuditEvent({ ...valid, ...overrides }).validate(),
+      (error: unknown) =>
+        hasValidationErrorAt(error, "sellerFeedbackCodes"),
+    );
+  }
+});

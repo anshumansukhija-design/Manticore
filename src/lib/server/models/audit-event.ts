@@ -3,6 +3,7 @@ import "server-only";
 import { model, models, Schema } from "mongoose";
 
 import { AUTH_METHOD_IDS } from "./auth-method-settings";
+import { SELLER_APPLICATION_FEEDBACK_CODES } from "./seller-application";
 
 const methodVersionSchema = new Schema({
   methodId: { type: String, enum: AUTH_METHOD_IDS, required: true },
@@ -117,6 +118,25 @@ const auditEventSchema = new Schema(
       default: undefined,
       immutable: true,
     },
+    sellerFeedbackCodes: {
+      type: [String],
+      enum: SELLER_APPLICATION_FEEDBACK_CODES,
+      default: undefined,
+      immutable: true,
+      validate: {
+        validator: (codes: string[]) =>
+          Array.isArray(codes) &&
+          codes.length > 0 &&
+          codes.length <= SELLER_APPLICATION_FEEDBACK_CODES.length &&
+          new Set(codes).size === codes.length &&
+          codes.every(code =>
+            SELLER_APPLICATION_FEEDBACK_CODES.some(
+              allowed => allowed === code,
+            ),
+          ),
+        message: "Invalid seller feedback history.",
+      },
+    },
     changedFields: {
       type: [String],
       default: [],
@@ -137,6 +157,20 @@ const auditEventSchema = new Schema(
 );
 
 auditEventSchema.pre("validate", function () {
+  if (this.sellerFeedbackCodes !== undefined &&
+      (this.action !== "seller.application.information_requested" ||
+       this.targetType !== "seller_application" ||
+       this.actorType !== "user" ||
+       this.outcome !== "success" ||
+       !this.reason ||
+       typeof this.targetId !== "string" ||
+       !/^[a-f0-9]{24}$/.test(this.targetId))) {
+    this.invalidate(
+      "sellerFeedbackCodes",
+      "Feedback history requires an attributed information request.",
+    );
+  }
+
   const transition = this.authSettingsTransition;
   const userSettingsUpdate = this.action === "auth.methods.updated" && this.actorType === "user";
   const bootstrapSettingsUpdate = this.action === "auth.methods.bootstrapped" &&

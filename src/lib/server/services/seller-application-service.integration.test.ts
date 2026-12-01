@@ -292,7 +292,7 @@ test("review decisions retain private rationale through resubmission and reject 
       status: "underReview", submittedAt: new Date(),
     });
     const input = { applicationId: target, expectedUpdatedAt: app.updatedAt.toISOString(),
-      decision: "needsInformation", decisionNote: "Additional business evidence required" };
+      decision: "needsInformation", feedbackCodes: ["businessNameCorrection"], decisionNote: "Additional business evidence required" };
     assert.deepEqual(await decideSellerApplicationReview(input, deps), { ok: false, code: "forbidden" });
     await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
     await AccessGrant.create({ userId: owner, role: "admin", grantedBy: reviewer });
@@ -306,6 +306,27 @@ test("review decisions retain private rationale through resubmission and reject 
     const first = await decideSellerApplicationReview(input, deps);
     assert.ok(first.ok);
     assert.equal(first.status, "needsInformation");
+
+    const feedback = await readSellerApplicationFeedback(
+      { applicationId: target }, applicant,
+    );
+
+    assert.deepEqual(feedback, {
+      ok: true,
+      applicationId: target,
+      updatedAt: first.updatedAt,
+      feedbackCodes: ["businessNameCorrection"],
+    });
+
+    assert.deepEqual(await readSellerApplicationFeedback(
+      { applicationId: target },
+      { resolveUserId: deps.resolveUserId },
+    ), { ok: false, code: "not_found" });
+
+    assert.deepEqual(
+      Array.from((await SellerApplication.findById(id))?.applicantFeedbackCodes ?? []),
+      ["businessNameCorrection"],
+    );
     assert.equal((await SellerApplication.findById(id))?.reviewedBy.toString(), reviewerId);
     assert.equal((await SellerApplication.findById(id))?.reviewedAt.toISOString(), first.updatedAt);
     const ownView = await readLatestSellerApplication(applicant);
@@ -318,6 +339,25 @@ test("review decisions retain private rationale through resubmission and reject 
     }, applicant);
     assert.ok(resubmitted.ok);
     assert.equal((await SellerApplication.findById(id))?.decisionNote, null);
+
+    assert.deepEqual(
+      Array.from((await SellerApplication.findById(id))?.applicantFeedbackCodes ?? []),
+      [],
+    );
+
+    assert.deepEqual(await readSellerApplicationFeedback(
+      { applicationId: target }, applicant,
+    ), { ok: false, code: "not_found" });
+
+    const history = await AuditEvent.findOne({
+      ...auditFilter,
+      action: "seller.application.information_requested",
+    });
+
+    assert.deepEqual(
+      Array.from(history?.sellerFeedbackCodes ?? []),
+      ["businessNameCorrection"],
+    );
     assert.equal((await AuditEvent.findOne({ ...auditFilter, action: "seller.application.information_requested" }))?.reason, input.decisionNote);
     const started = await startSellerApplicationReview(
       { applicationId: target, expectedUpdatedAt: resubmitted.updatedAt },
@@ -326,7 +366,7 @@ test("review decisions retain private rationale through resubmission and reject 
     assert.ok(started.ok, JSON.stringify(started));
     const next = { ...input, expectedUpdatedAt: started.updatedAt };
     const results = await Promise.all([decideSellerApplicationReview(next, deps),
-      decideSellerApplicationReview({ ...next, decision: "rejected", decisionNote: "Evidence does not meet review criteria" }, deps)]);
+      decideSellerApplicationReview({ ...next, decision: "rejected", feedbackCodes: [], decisionNote: "Evidence does not meet review criteria" }, deps)]);
     assert.equal(results.filter(result => result.ok).length, 1);
     assert.equal(results.filter(result => !result.ok && result.code === "conflict").length, 1);
     const final = await SellerApplication.findById(id);
@@ -659,3 +699,8 @@ test("administrator application reads enforce authorization, privacy and cursor 
     });
   }
 });
+
+
+import {
+  readSellerApplicationFeedback,
+} from "./seller-application-service";
