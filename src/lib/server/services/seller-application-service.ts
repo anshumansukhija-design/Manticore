@@ -6,6 +6,8 @@ import { z } from "zod";
 import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
+import { AccessGrant } from "../models/access-grant";
+import { canAccessPlatformRole, type TrustedAccessGrant } from "../auth/authorization-policy";
 import { buildSellerApplicationSubmissionCommand, type SellerApplicationSubmissionCommand } from "../auth/seller-application-submission-command";
 import { canTransitionSellerApplication } from "../auth/seller-application-policy";
 import { sellerApplicationInputSchema } from "../auth/seller-application-input";
@@ -388,6 +390,95 @@ export function createSellerApplicationMutationRepository(): ApplicantMutationRe
         action: input.kind === "edit" ? "seller.application.draft_edited" : "seller.application.withdrawn",
         targetType: "seller_application", targetId: input.applicationId, outcome: "success", requestId: input.requestId,
         changedFields: input.kind === "edit" ? ["businessName", "sellerType", "updatedAt"] : ["status", "updatedAt"],
+      }], { session });
+    },
+  };
+}
+
+
+type ReviewStartRepository = Pick<SellerApplicationServiceRepository, "connect" | "runTransaction" | "findAccountStatus"> & {
+  listActiveGrants(userId: string, session: ClientSession): Promise<TrustedAccessGrant[]>;
+  findApplication(applicationId: string, session: ClientSession): Promise<Snapshot | null>;
+  startReview(snapshot: Snapshot, updatedAt: Date, session: ClientSession): Promise<boolean>;
+  appendReviewStartAudit(input: { applicationId: string; userId: string; requestId: string }, session: ClientSession): Promise<void>;
+};
+type ReviewStartDependencies = { repository?: ReviewStartRepository; resolveUserId?: () => Promise<unknown>; now?: () => Date };
+export type SellerReviewStartResult =
+  | { ok: true; applicationId: string; status: "underReview"; updatedAt: string }
+  | { ok: false; code: Failure };
+
+/** Internal operation only. Review start is not approval or seller access. */
+export async function startSellerApplicationReview(
+  input: unknown, dependencies: ReviewStartDependencies = {},
+): Promise<SellerReviewStartResult> {
+  const parsed = withdrawalSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  try {
+    const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
+    if (!actor.success) return { ok: false, code: "unauthenticated" };
+    const userId = actor.data;
+    const repository = dependencies.repository ?? createSellerReviewStartRepository();
+    const requestId = randomUUID();
+    await repository.connect();
+    return await repository.runTransaction<SellerReviewStartResult>(async (session) => {
+      const accountStatus = await repository.findAccountStatus(userId, session);
+      if (accountStatus !== "active") throw new SubmissionDenied("forbidden");
+      const grants = await repository.listActiveGrants(userId, session);
+      if (!canAccessPlatformRole({ accountStatus, userId, requiredRole: "admin", grants }))
+        throw new SubmissionDenied("forbidden");
+      const current = await repository.findApplication(parsed.data.applicationId, session);
+      if (!current || current.id !== parsed.data.applicationId) throw new SubmissionDenied("not_found");
+      if (!(current.updatedAt instanceof Date) || !Number.isFinite(current.updatedAt.getTime()) ||
+          !objectId.safeParse(current.userId).success) throw new Error("Invalid application snapshot");
+      if (current.updatedAt.toISOString() !== parsed.data.expectedUpdatedAt ||
+          !canTransitionSellerApplication({
+            accountStatus, actorType: "admin", actorUserId: userId, applicantUserId: current.userId,
+            currentStatus: current.status, nextStatus: "underReview", grants,
+          })) throw new SubmissionDenied("conflict");
+      const clock = (dependencies.now ?? (() => new Date()))();
+      if (!(clock instanceof Date) || !Number.isFinite(clock.getTime())) throw new Error("Invalid server time");
+      const updatedAt = new Date(Math.max(clock.getTime(), current.updatedAt.getTime() + 1));
+      if (!Number.isFinite(updatedAt.getTime())) throw new Error("Invalid concurrency token");
+      if (!await repository.startReview(current, updatedAt, session)) throw new SubmissionDenied("conflict");
+      await repository.appendReviewStartAudit({ applicationId: current.id, userId, requestId }, session);
+      return { ok: true, applicationId: current.id, status: "underReview", updatedAt: updatedAt.toISOString() };
+    });
+  } catch (error) {
+    return { ok: false, code: error instanceof SubmissionDenied ? error.code : "unavailable" };
+  }
+}
+
+export function createSellerReviewStartRepository(): ReviewStartRepository {
+  const base = createSellerApplicationServiceRepository();
+  return {
+    connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
+    async listActiveGrants(userId, session) {
+      const grants = await AccessGrant.find({ userId, role: "admin", status: "active", scopeId: null })
+        .select({ userId: 1, role: 1, status: 1, scopeId: 1 }).session(session);
+      return grants.map(grant => ({
+        userId: grant.userId.toString(), role: grant.role, status: grant.status,
+        scopeId: grant.scopeId === null ? null : grant.scopeId?.toString() ?? "invalid",
+      }));
+    },
+    async findApplication(applicationId, session) {
+      const app = await SellerApplication.findById(applicationId).session(session);
+      return app ? { id: app._id.toString(), userId: app.userId.toString(), status: app.status, updatedAt: app.updatedAt } : null;
+    },
+    async startReview(snapshot, updatedAt, session) {
+      const filter = { _id: snapshot.id, userId: snapshot.userId, status: "submitted", updatedAt: snapshot.updatedAt };
+      const app = await SellerApplication.findOne(filter).session(session);
+      if (!app) return false;
+      const changes = { status: "underReview", updatedAt };
+      app.set(changes);
+      await app.validate();
+      const result = await SellerApplication.updateOne(filter, { $set: changes }, { session, timestamps: false, runValidators: true });
+      return result.matchedCount === 1 && result.modifiedCount === 1;
+    },
+    async appendReviewStartAudit(input, session) {
+      await AuditEvent.create([{
+        actorType: "user", actorUserId: input.userId, action: "seller.application.review_started",
+        targetType: "seller_application", targetId: input.applicationId, outcome: "success",
+        requestId: input.requestId, changedFields: ["status", "updatedAt"],
       }], { session });
     },
   };
