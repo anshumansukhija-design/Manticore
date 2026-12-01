@@ -78,3 +78,21 @@ test("callback rejects different session before exchange and only forwards valid
   assert.ok(await finishGoogleAdminStepUp(sealed, "synthetic", deps));
   assert.equal(calls, 1);
 });
+
+
+test("rollback step-up refuses missing or mismatched recorded history before challenge issuance", async () => {
+  const methods = AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, position, enabled: false }));
+  const input = { expectedRevision: 3, rollbackRevision: 1, methods, changeReason: "Restore recorded settings" };
+  let calls = 0;
+  const deps = { config: () => config, admin: async () => admin,
+    snapshot: async () => ({ ok: true as const, snapshot: { revision: 3, methods } }),
+    recorded: async () => ({ revision: 1, methods }),
+    challenge: async () => { calls++; return { state: attempt.state, nonce: attempt.nonce }; },
+  };
+  assert.equal(await beginGoogleAdminStepUp(input, { ...deps, recorded: async () => null }), null);
+  assert.equal(await beginGoogleAdminStepUp(input, { ...deps, recorded: async () => ({ revision: 2, methods }) }), null);
+  assert.equal(await beginGoogleAdminStepUp({ ...input, rollbackRevision: 3 }, deps), null);
+  assert.equal(calls, 0);
+  assert.ok(await beginGoogleAdminStepUp(input, deps));
+  assert.equal(calls, 1);
+});
