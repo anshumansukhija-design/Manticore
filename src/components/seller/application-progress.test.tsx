@@ -34,3 +34,24 @@ test("applicant view renders the receipt and safe dated history", () => {
   assert.match(html, /<time dateTime="2026-12-01T00:00:00.000Z"/i);
   assert.doesNotMatch(html, /decisionNote|reviewedBy|<form|<button/);
 });
+
+
+test("applicant requirements display neutral status without write controls", () => {
+  const date = "2026-12-01T00:00:00.000Z";
+  const id = "a".repeat(24);
+  const html = renderToStaticMarkup(<ApplicationProgress progress={{
+    ok: true,
+    application: { applicationId: id, applicationVersion: 1, businessName: "Synthetic",
+      sellerType: "business", status: "submitted", updatedAt: date, submittedAt: date },
+    nextStep: "await_review", feedback: null, history: [], hasMoreHistory: false,
+  }} verification={{
+    ok: true, applicationId: id, policyId: "b".repeat(24), eligible: false, requirementsMet: false,
+    blockers: ["evidence_incomplete", "agreement_incomplete", "operational_prerequisites"],
+    requirements: [{ key: "synthetic-evidence", label: "Synthetic requirement", required: true, state: "expired" }],
+    agreements: [{ key: "synthetic-agreement", version: 2, required: true, accepted: false }],
+  }} />);
+  assert.match(html, /Required · Expired/);
+  assert.match(html, /Version 2/);
+  assert.match(html, /Acceptance required/);
+  assert.doesNotMatch(html, /<form|<button|contentDigest|signerId/);
+});
