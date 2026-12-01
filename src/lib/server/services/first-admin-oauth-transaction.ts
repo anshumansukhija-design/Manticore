@@ -8,6 +8,7 @@ import { AuditEvent } from "../models/audit-event";
 import { AuthIdentity } from "../models/auth-identity";
 import { UserAccount } from "../models/user-account";
 import { getAuthMethodReadiness, type AuthMethodReadiness } from "../auth/auth-method-readiness";
+import { authorizedBootstrapSubject } from "../auth/first-admin-bootstrap-authorization";
 
 const inputSchema = z.object({
   provider: z.enum(["google", "apple"]),
@@ -91,6 +92,8 @@ export async function bootstrapFirstAdminOAuth(
   if (parsed.data.providerEmailVerified !== true) return { ok: false, code: "unverified" };
 
   const env = dependencies.environment ?? process.env;
+  const authorized = () => authorizedBootstrapSubject(env, parsed.data.provider) === parsed.data.providerAccountId;
+  if (!authorized()) return { ok: false, code: "not_ready" };
   const readiness = (dependencies.getReadiness ?? (() => getAuthMethodReadiness(env)))()
     .filter((item) => item.methodId === parsed.data.provider);
   if (readiness.length !== 1 || readiness[0]?.canEnable !== true ||
@@ -101,6 +104,7 @@ export async function bootstrapFirstAdminOAuth(
   try {
     await repository.connect();
     return await repository.runTransaction(async (session) => {
+      if (!authorized()) return { ok: false, code: "not_ready" };
       if (await repository.hasActivePlatformAdmin(session) ||
           await repository.hasPriorBootstrapAudit(session)) return { ok: false, code: "admin_exists" };
 
@@ -135,6 +139,7 @@ export async function bootstrapFirstAdminOAuth(
       );
       if (settingsRevision === null) throw new BootstrapAbort({ ok: false, code: "not_ready" });
 
+      if (!authorized()) throw new BootstrapAbort({ ok: false, code: "not_ready" });
       await repository.createAdminGrant(accountId, session);
       await repository.appendAudit(accountId, parsed.data.provider, session);
       return {
