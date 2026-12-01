@@ -3373,3 +3373,7 @@ Single-account development: consolidate the reviewed frontend source from `4adf4
 
 ### AUTH-SECURITY-CONSOLIDATED-REVIEW-1
 Exact paths: `docs/PROJECT_MANIFEST.md`, `docs/API_CONTRACTS.md`, `docs/MASTER_STATE.md`, `docs/BATCH_LOG.md`. Reconcile the now-verified combined authentication implementation and document outstanding live acceptance/security gates. Single active development branch and one milestone PR; preserve historical records as superseded rather than silently discard security evidence. No provider activation, bootstrap execution, main changes or merge. No code or dependency changes in this batch.
+
+
+### OWNER-DIRECTION-CONTINUITY-1 (2026-12-01)
+Owner wants the entire extensive Manticore marketplace delivered, without relying on their recollection of chats or requiring them to manage technical progress. Requirements are the minimum standard; proactively identify beneficial missing capabilities and improve implementation quality without silently changing approved business policies, commercial scope or security boundaries. Exact documentation paths: `AGENTS.md` (new concise repository entry point for future development sessions), `docs/MASTER_STATE.md` (continuity pointer). Preserve canonical requirements, manifest-first safety, traceability, verification and approval boundaries. Work in coherent milestones composed of authorized batches. No application, dependency, main, deployment or merge changes.
