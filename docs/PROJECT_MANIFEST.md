@@ -3300,3 +3300,7 @@ Owner instruction: continue the previously proposed verification-only batch. Thi
 | `docs/BATCH_LOG.md` | Record implementation commits and pending verification | Report CI only after exact-head result; do not claim local tests ran |
 
 Boundaries: no package dependencies/lockfile, application behavior, authentication policy, provider credentials, bootstrap, production settings, merge or deployment changes.
+
+
+### AUTH-SECURITY-STEPUP-UI-1
+Under owner-approved security hardening and single-account full-stack development, exact paths: `src/components/admin/auth-method-settings.tsx`, `src/components/admin/auth-method-settings.test.tsx`. Implement POST step-up initiation using exact proposed PATCH payload, validate Google authorization destination, preserve only a short-lived tab-local draft (revision, method choices and audit reason, no proof/token/credentials), restore after callback only if valid and current server revision/readiness match, lock draft during confirmation, explicit final save via secure-cookie PATCH. Never automatically submit after redirect; callback query is a UX hint only, server proof mandatory. Discard draft on cancel, refresh, failure, expiry or revision conflict; do not store secrets. Update tests. Backend reference PR #9 head f733f9843df6b912e85cd9b45d01dec57ffe8526; PR #11 branch has older backend, so standalone CI is not cross-branch acceptance. No merges, production access or provider activation.
