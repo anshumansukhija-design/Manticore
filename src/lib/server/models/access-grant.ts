@@ -25,10 +25,19 @@ const accessGrantSchema = new Schema(
       default: "active",
       required: true,
     },
+    grantOrigin: {
+      type: String,
+      enum: ["user", "first-admin-bootstrap"],
+      default: "user",
+      required: true,
+      immutable: true,
+    },
     grantedBy: {
       type: Schema.Types.ObjectId,
       ref: "UserAccount",
-      required: true,
+      default: null,
+      immutable: true,
+      required: function () { return this.grantOrigin !== "first-admin-bootstrap"; },
     },
     grantedAt: {
       type: Date,
@@ -52,6 +61,10 @@ const accessGrantSchema = new Schema(
 );
 
 accessGrantSchema.pre("validate", function () {
+  if (this.grantOrigin === "first-admin-bootstrap" &&
+      (this.role !== "admin" || this.scopeId || this.grantedBy)) {
+    this.invalidate("grantOrigin", "System bootstrap grants must be unscoped administrator grants without a user grantor.");
+  }
   if (this.role === "seller" && !this.scopeId) {
     this.invalidate("scopeId", "Seller grants require a shop scope.");
   }
