@@ -3671,3 +3671,48 @@ routes, dependencies, migrations, deployment or main merge.
 Future publication services must enforce genuine approval
 evidence, step-up, authorization, sequence concurrency,
 transactional audit and revocation ordering.
+
+
+### SELLER-VERIFICATION-POLICY-APPROVAL-1 — owner continuation
+
+Previous publication foundation:
+f504c6d87a4c5e1f42c434774688b63d5cdb95d7.
+CI 46704190271 verified before implementation.
+
+Canonical requirements: §§49.3, 49.7, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-verification-policy.ts
+- src/lib/server/auth/seller-verification-policy.test.ts
+- src/lib/server/models/seller-verification-policy.ts
+- src/lib/server/models/seller-verification-policy.test.ts
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement immutable approval evidence and separate append-only
+revocation records. Bind approval to exact policy identity,
+revision, market and seller type.
+
+Require accountable approver, governance decision reference,
+approval timestamp and explicit validity expiration.
+Use conservative separation of policy author and approver.
+
+Add structural approval checks for published policy selection.
+Reject missing, mismatched, expired, revoked, future-dated
+and self-approved evidence. Reject publication preceding approval.
+
+These records and structural checks do not independently
+establish genuine legal approval or actor authorization.
+Trusted evidence ingestion, authoritative repository reads,
+approval/revocation services, step-up, transaction ordering,
+audit and approved governance decisions remain required.
+
+No live approval creation, publication, activation, seller
+approval, routes, provider integration, migrations,
+new dependencies, bootstrap, deployment or main merge.

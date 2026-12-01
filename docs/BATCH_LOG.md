@@ -1811,3 +1811,16 @@ Manifest 9921eb205d136f92b139e288a579b946b14dddf0; service 658234fa95d6f42afc357
   authorization revocation ordering remain pre-live gates.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: publication records and structural revision selection.
+
+
+## SELLER-VERIFICATION-POLICY-PUBLICATION-1 — verified
+
+- Head: f504c6d87a4c5e1f42c434774688b63d5cdb95d7.
+- CI 46704190271 completed successfully.
+- 37 combined targeted local tests passed.
+- Append-only publication and withdrawal records implemented.
+- Exact published revision selection and no withdrawal fallback.
+- Approval reference alone does not establish authorization.
+- No active publication writer exists.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: approval evidence and revocation safeguards.
