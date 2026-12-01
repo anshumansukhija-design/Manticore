@@ -2,6 +2,30 @@ import "server-only";
 
 import { model, models, Schema } from "mongoose";
 
+import { AUTH_METHOD_IDS } from "./auth-method-settings";
+
+const methodVersionSchema = new Schema({
+  methodId: { type: String, enum: AUTH_METHOD_IDS, required: true },
+  enabled: { type: Boolean, required: true },
+  position: { type: Number, min: 0, max: 100, required: true, validate: Number.isInteger },
+}, { _id: false, strict: "throw" });
+
+const settingsVersionSchema = new Schema({
+  revision: { type: Number, required: true, min: 1, validate: Number.isSafeInteger },
+  methods: { type: [methodVersionSchema], required: true, validate: {
+    validator: (methods: Array<{ methodId: string; position: number }>) =>
+      methods.length === AUTH_METHOD_IDS.length &&
+      AUTH_METHOD_IDS.every((id) => methods.some((method) => method.methodId === id)) &&
+      new Set(methods.map((method) => method.position)).size === AUTH_METHOD_IDS.length,
+    message: "Version must contain the complete ordered authentication catalogue.",
+  } },
+}, { _id: false, strict: "throw" });
+
+const settingsTransitionSchema = new Schema({
+  before: { type: settingsVersionSchema, required: true },
+  after: { type: settingsVersionSchema, required: true },
+}, { _id: false, strict: "throw" });
+
 const identifierPattern = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+){1,5}$/;
 const changedFieldPattern = /^[A-Za-z][A-Za-z0-9_.]{0,79}$/;
 const requestIdPattern = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -85,6 +109,11 @@ const auditEventSchema = new Schema(
       default: null,
       immutable: true,
     },
+    authSettingsTransition: {
+      type: settingsTransitionSchema,
+      default: undefined,
+      immutable: true,
+    },
     changedFields: {
       type: [String],
       default: [],
@@ -105,6 +134,12 @@ const auditEventSchema = new Schema(
 );
 
 auditEventSchema.pre("validate", function () {
+  const transition = this.authSettingsTransition;
+  if (transition && (this.outcome !== "success" || this.action !== "auth.methods.updated" ||
+      this.targetType !== "auth_method_settings" || this.targetId !== "primary" || this.actorType !== "user" ||
+      !transition.before || !transition.after || transition.after.revision !== transition.before.revision + 1 || !this.reason)) {
+    this.invalidate("authSettingsTransition", "Settings history requires an attributed successful consecutive revision change.");
+  }
   if (this.actorType === "user" && !this.actorUserId) {
     this.invalidate("actorUserId", "User audit events require an actor account.");
   }
@@ -153,6 +188,9 @@ auditEventSchema.index({ actorUserId: 1, createdAt: -1 });
 auditEventSchema.index({ targetType: 1, targetId: 1, createdAt: -1 });
 auditEventSchema.index({ action: 1, createdAt: -1 });
 auditEventSchema.index({ requestId: 1 }, { sparse: true });
+auditEventSchema.index({ "authSettingsTransition.after.revision": 1 }, {
+  unique: true, partialFilterExpression: { "authSettingsTransition.after.revision": { $type: "number" } },
+});
 
 export const AuditEvent =
   models.AuditEvent ?? model("AuditEvent", auditEventSchema, "audit_events");
