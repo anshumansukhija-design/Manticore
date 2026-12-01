@@ -1173,3 +1173,7 @@ SEC-EXT-03 partial. Account/grant ordering verified in isolated MongoDB for sell
 
 
 Assignment 002 manager review: exact head 24de8319486bc9efba4effa8715d652fe4a81543, CI 46673086182 success. SEC-EXT-03, ADM-07/08 and SEL-EXT-01 remain partial: automated-tested account/grant ordering and read-only workspace/progress only; session invalidation, actionable feedback, agreements, verification, approval and pilot/live acceptance remain open. Not integrated into canonical branch.
+
+### MANTICORE-CODEX-003 — SEC-EXT-03 / SEL-EXT-01
+
+SEC-EXT-03 partial. Persistent authorities cover internal issuance, expiry, audited rotation and individual/account-wide revocation, and transaction-local settings authorization. The applicant read checks authority; legacy JWTs without a stored record are denied on participating paths. Dependency map records exact coverage and uncovered provider, lifecycle, seller mutation and administrator read paths. SEL-EXT-01 partial. Read-only applicant workspace displays the owned draft or lifecycle status, version, last submission and safe guidance. Evidence, agreements, full history, executable resumability, appeals and approval remain gated.

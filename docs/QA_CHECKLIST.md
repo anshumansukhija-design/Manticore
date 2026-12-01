@@ -828,3 +828,9 @@ Manager independently inspected GitHub CI 46669923868 (success on fd3bafdc50832a
 
 
 Assignment 002 manager review: exact-head CI 46673086182 passed; manager inspected source/tests and CI job, did not rerun local Chromium/query workload. Existing reported synthetic evidence does not substitute for pilot acceptance. Add same-page filter focus, read/write repository isolation, session invalidation across retries/reactivation/recovery, proof/session binding and search privacy checks. Keep pre-live gates in SECURITY_CHECKLIST and MASTER_STATE.
+
+### MANTICORE-CODEX-003
+
+- [x] Verify loopback session authority expiry, foreign ownership, digest-only storage, rotation and replay, revoked stale snapshot retry, rollback and paired account suspension/reactivation without revival.
+- [x] Smoke test applicant workspace with synthetic authorized, revoked and anonymous sessions, private no-store response and no reviewer rationale in output.
+- [ ] Complete cross-device session inventory, provider and recovery ordering, protected seller mutations and browser accessibility acceptance before live operation.
