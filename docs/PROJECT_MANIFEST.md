@@ -3325,3 +3325,7 @@ Exact paths: `src/lib/server/auth/admin-step-up-http.integration.test.ts`, `pack
 
 ### AUTH-SECURITY-STEPUP-ROUTES-1
 Exact implementation paths: `src/lib/server/auth/admin-step-up-route-handlers.ts`, `src/app/api/admin/auth-methods/step-up/route.ts`, `src/app/api/admin/auth-methods/step-up/callback/route.ts`. POST initiation requires canonical admin, configured HTTPS origin, bounded JSON, shared start rate limit; GET callback requires canonical admin, configured destination, original secure attempt cookie and callback rate limit. Use fixed Google authorization URL from internal flow, short-lived host-only HttpOnly cookies, fixed same-origin completion redirect, no proof or token in URL/JSON, no-store and no-referrer. Clear stale proof when starting and clear attempt on callback. Existing provider readiness remains fail-closed; no live activation. Subsequent exact-path test registration and PATCH consumption batch required before acceptance. No main changes or merge.
+
+
+### AUTH-SECURITY-STEPUP-ROUTE-TESTS-1
+Exact paths: `src/lib/server/auth/admin-step-up-route-handlers.test.ts`, `package.json` (test:models registration only). Exercise real NextRequest/NextResponse handlers with synthetic internal dependencies; test exact origin, admin authorization, rate limits, bounded body, fixed redirect, secure cookie creation/clearing, missing/expired proof and non-disclosure. No real provider calls or activation. Subsequent PATCH integration remains separately scoped. Exact-head CI required; no merge.
