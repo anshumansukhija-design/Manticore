@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { SellerApplicationsFocus } from "./seller-applications-focus";
 import type { listAdminSellerApplications, readAdminSellerApplication } from "@/lib/server/services/seller-application-service";
 
 const statusLabels = {
@@ -58,6 +59,7 @@ export function SellerApplicationsView({
       <h1 className="font-serif text-4xl">Seller applications</h1>
       {detail && (
         <section id="application-detail" aria-labelledby="detail-title" tabIndex={-1} className="space-y-4">
+          <SellerApplicationsFocus key={detail.ok ? detail.application.applicationId : detail.code} target="application-detail" />
           <Link className={button} href={queueHref(1)}>Open application queue</Link>
           <h2 id="detail-title" className="text-xl font-semibold">Application details</h2>
           {detail.ok ? (
@@ -106,6 +108,7 @@ export function SellerApplicationsView({
             <button className={button} type="submit">Filter applications</button>
           </form>
           <section id="application-results" aria-labelledby="results-title" tabIndex={-1} className="space-y-4">
+            <SellerApplicationsFocus key={result.ok ? result.page : result.code} target="application-results" />
             <h2 id="results-title" className="text-xl font-semibold">Application queue</h2>
             {!result.ok ? <ErrorNotice code={result.code} /> : (
               <>
