@@ -215,6 +215,8 @@ export function createFirstAdminOAuthTransactionRepository(): FirstAdminOAuthTra
       await AuthIdentity.create([{ provider, providerAccountId: subject, userId: new Types.ObjectId(userId) }], { session });
     },
     async enableProviderWithSerializationGuard(provider, userId, session) {
+      // System bootstrap, not a user-authored settings edit.
+      void userId;
       const initial = await AuthMethodSettings.findOneAndUpdate(
         { key: "primary" },
         { $setOnInsert: { key: "primary" } },
