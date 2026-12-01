@@ -631,3 +631,38 @@ outstanding.
 
 No HTTP endpoint, live provider, seller approval,
 profile creation or access grant is introduced.
+
+
+## Internal seller agreement structural matching
+
+Operation: matchSellerAgreementAcceptance.
+
+Accepts trusted currentAgreement, currentSubject,
+acceptance (nullable) and evaluatedAt records.
+
+Strictly binds market, entity, agreement revision,
+version, language, both content digests, effective date,
+application/version, current identity/subject revisions
+and ownership.
+
+Checks presentation/acceptance chronology and
+effective-date boundaries.
+
+Returns only exact revision/version, acceptance reference
+and effective date on structural success.
+
+No authorization or legal validity is established.
+Genuine publication, content integrity, authority to sign,
+applicable notice, acceptance evidence and concurrent
+revocation ordering require trusted transactional services.
+
+Conservative onboarding matching does not carry an
+old acceptance into a new version or identity revision.
+
+Advance acceptance is not automatically prohibited at
+this structural layer. Effective use remains blocked
+until the effective date and all applicable policy and
+authorization checks are satisfied.
+
+No endpoint, publication writer, acceptance writer,
+live legal terms or seller approval is introduced.

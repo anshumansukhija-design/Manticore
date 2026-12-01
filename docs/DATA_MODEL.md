@@ -506,3 +506,44 @@ before evidence submission and approval.
 Legacy defaults are intended for applications created
 before the subject writer. Production index/data readiness
 and legacy-data inspection remain pre-live requirements.
+
+
+## Versioned seller agreements
+
+SellerAgreementRevision stores an immutable candidate
+bundle of seller agreement and fee terms for one exact
+market/entity scope and version.
+
+Both content references and SHA-256 digests are required,
+with an explicit language, author, recorded date and
+proposed effective date.
+
+Unique scope: marketId, sellerType, agreementVersion.
+Language is bound to the version; multilingual variants
+and equivalence require a governed future design.
+
+SellerAgreementAcceptance binds the exact agreement
+revision, version, digests, language and effective date
+to an application, application version, subject revision,
+identity revision, applicant and signer.
+
+Opaque signer-authority and presentation evidence
+references are required. Notice reference is nullable
+for structural persistence only; applicability must
+be established by trusted future services.
+
+Unique acceptance scope is applicationId,
+applicationVersion, subjectRevision and
+agreementRevisionId. Presentation reference is unique
+to prevent ordinary duplicate receipt persistence.
+
+Records block ordinary mutation and deletion.
+Model middleware is not a database permission boundary.
+
+No candidate is automatically effective. No actual
+agreement content or fee schedules have been approved.
+
+Future orders, commission and financial records must
+retain the exact applicable agreement/acceptance
+references, not dynamically recalculate historical
+obligations from the latest agreement.
