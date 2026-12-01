@@ -861,5 +861,9 @@ Assignment 005 manager review: exact-head remote CI 46685363383 passed; local br
 
 
 ### MANTICORE-DIRECT-006A
-- [ ] Observe exact source CI 46687912368 on 746c52f0d78ff66a76fd0bcd5fd3691b434f9913; verify new assertions for admin draft denial, scope change and missing historical acceptance policy, preserving existing tests.
+- [x] Observe exact source CI 46687912368 on 746c52f0d78ff66a76fd0bcd5fd3691b434f9913; verify new assertions for admin draft denial, scope change and missing historical acceptance policy, preserving existing tests.
 - [ ] Resolve coherent applicant snapshot, policy publication and scoped reacceptance/retention before enabling applicant writes. No new live acceptance.
+
+
+### MANTICORE-DIRECT-006B
+- [ ] Confirm source CI for b9a40821abfaac5af6028bcaa9ba4dd8aa1a3f30; new integration assertions cover one owner snapshot under concurrent entity-type change, missing configuration, foreign and revoked access. Prior source 006A CI succeeded. No live acceptance.
