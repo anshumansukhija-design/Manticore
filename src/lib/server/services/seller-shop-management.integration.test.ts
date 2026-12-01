@@ -22,7 +22,7 @@ test("seller management reads require current sessions, exact shop grants and ap
   const [owner, staff, foreign, admin, seller, otherSeller, legacy] = Array.from({ length: 7 }, () => new Types.ObjectId());
   const users = [owner, staff, foreign, admin];
   const sellers = [seller, otherSeller, legacy];
-  const prefix = "mgmt-" + seller.toHexString();
+  const prefix = "mgmt-" + randomBytes(12).toString("hex");
   const shopIds = Array.from({ length: 24 }, () => new Types.ObjectId());
   const [first, second, foreignShop, legacyShop] = shopIds;
   const ownerId = owner.toHexString();
@@ -62,6 +62,7 @@ test("seller management reads require current sessions, exact shop grants and ap
     assert.equal(shop.shop.status, "draft");
     assert.ok(!JSON.stringify(shop).includes(ownerId));
     assert.ok(!JSON.stringify(shop).includes(seller.toHexString()));
+    assert.deepEqual(Object.keys(shop.shop).sort(), ["description", "name", "shopId", "slug", "status", "updatedAt"]);
     assert.deepEqual(await readManagedShop(second.toHexString(), staffSession), { ok: false, code: "not_found" });
     assert.deepEqual(await readManagedShop(first.toHexString(), foreignSession), { ok: false, code: "not_found" });
     assert.deepEqual(await readManagedShop(first.toHexString(), adminSession), { ok: false, code: "not_found" });
