@@ -1669,3 +1669,12 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Updated PR #11 description and active manifest to use the sole Account A workflow.
 - No code was discarded from the active Account A branch; no merge or provider activation occurred.
 - Historical Git commits may still contain former branch names/comments. The former remote branch remains to be deleted manually because this GitHub connection supports branch creation/ref updates but not branch deletion.
+
+
+## ACCOUNT-A-ADMIN-UI-CI-1 — component test registration and PR-target CI (2026-12-01)
+- Owner replied “continue” to the proposed verification-only batch; proceeded with exact scope.
+- Added `test:admin-ui` to `package.json`, running `src/components/admin/auth-method-settings.test.tsx` with Node's test runner and tsx; no dependency or lockfile changes.
+- Updated `.github/workflows/ci.yml` so pull requests targeting `feature/account-a-platform` also run the full CI workflow; added the dedicated admin UI regression test step.
+- Commit `5f4a1c9f374573a9e393db3ac42a0c161ae6a824`: package test script. Commit `1ac6465fc12f8adb648cd9988449caeaa46d78bb`: CI trigger and test step. Commit `d72cadc600b1146b627d25496716f123a78fae8b`: manifest scope.
+- Exact PR #11 head and CI are pending refresh after these commits. No local test command was run by the assistant; no test/build result is claimed yet.
+- No application code, authentication policy, provider credentials, bootstrap, production state, merge or deployment changed.
