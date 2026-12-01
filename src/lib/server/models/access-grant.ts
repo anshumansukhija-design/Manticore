@@ -19,6 +19,7 @@ const accessGrantSchema = new Schema(
       type: Schema.Types.ObjectId,
       default: null,
     },
+    authorizationWriteToken: { type: String, select: false },
     status: {
       type: String,
       enum: ["active", "revoked"],

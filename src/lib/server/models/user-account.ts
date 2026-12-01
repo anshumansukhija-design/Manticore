@@ -29,6 +29,7 @@ const userAccountSchema = new Schema(
       maxlength: 2048,
       default: null,
     },
+    authorizationWriteToken: { type: String, select: false },
     status: {
       type: String,
       enum: ["active", "suspended", "closed"],
