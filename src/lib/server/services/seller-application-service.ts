@@ -572,3 +572,253 @@ export function createSellerReviewDecisionRepository(): ReviewDecisionRepository
     },
   };
 }
+
+
+const adminReadStatus = z.enum([
+  "submitted",
+  "underReview",
+  "needsInformation",
+  "approved",
+  "rejected",
+  "withdrawn",
+]);
+
+const adminQueueSchema = z.object({
+  status: adminReadStatus.optional(),
+  before: objectId.optional(),
+  limit: z.number().int().min(1).max(50).default(20),
+}).strict();
+
+const adminDetailSchema = z.object({
+  applicationId: objectId,
+}).strict();
+
+type AdminQueueInput = z.infer<typeof adminQueueSchema>;
+
+type AdminReadRepository = Pick<
+  ReviewStartRepository,
+  "connect" | "runTransaction" |
+  "findAccountStatus" | "listActiveGrants"
+> & {
+  listApplications(
+    input: AdminQueueInput,
+    session: ClientSession,
+  ): Promise<unknown[]>;
+  findReadableApplication(
+    applicationId: string,
+    session: ClientSession,
+  ): Promise<unknown | null>;
+};
+
+type AdminReadDependencies = {
+  repository?: AdminReadRepository;
+  resolveUserId?: () => Promise<unknown>;
+};
+
+type AdminReadFailure = {
+  ok: false;
+  code: Failure;
+};
+
+export type SellerAdminQueueResult =
+  | {
+      ok: true;
+      applications: SellerApplicationView[];
+      nextCursor: string | null;
+    }
+  | AdminReadFailure;
+
+export type SellerAdminDetailResult =
+  | { ok: true; application: SellerApplicationView }
+  | AdminReadFailure;
+
+async function withSellerAdminRead<T>(
+  dependencies: AdminReadDependencies,
+  work: (
+    repository: AdminReadRepository,
+    session: ClientSession,
+  ) => Promise<T>,
+): Promise<T | AdminReadFailure> {
+  try {
+    const actor = objectId.safeParse(
+      await (dependencies.resolveUserId ?? resolveUserId)(),
+    );
+
+    if (!actor.success) {
+      return { ok: false, code: "unauthenticated" };
+    }
+
+    const repository =
+      dependencies.repository ?? createSellerAdminReadRepository();
+
+    await repository.connect();
+
+    return await repository.runTransaction(async session => {
+      const accountStatus =
+        await repository.findAccountStatus(actor.data, session);
+
+      if (accountStatus !== "active") {
+        throw new SubmissionDenied("forbidden");
+      }
+
+      const grants =
+        await repository.listActiveGrants(actor.data, session);
+
+      if (!canAccessPlatformRole({
+        accountStatus,
+        userId: actor.data,
+        requiredRole: "admin",
+        grants,
+      })) {
+        throw new SubmissionDenied("forbidden");
+      }
+
+      return work(repository, session);
+    });
+  } catch (error) {
+    return {
+      ok: false,
+      code: error instanceof SubmissionDenied
+        ? error.code
+        : "unavailable",
+    };
+  }
+}
+
+export async function listSellerApplicationsForAdmin(
+  input: unknown,
+  dependencies: AdminReadDependencies = {},
+): Promise<SellerAdminQueueResult> {
+  const parsed = adminQueueSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return { ok: false, code: "invalid" };
+  }
+
+  return withSellerAdminRead<
+    Extract<SellerAdminQueueResult, { ok: true }>
+  >(dependencies, async (repository, session) => {
+    const rows = await repository.listApplications(
+      parsed.data,
+      session,
+    );
+
+    if (rows.length > parsed.data.limit + 1) {
+      throw new Error("Unexpected queue size");
+    }
+
+    const applications = rows.map(row =>
+      applicantViewSchema.parse(row),
+    );
+
+    let previous = parsed.data.before;
+
+    for (const application of applications) {
+      const allowed = parsed.data.status
+        ? application.status === parsed.data.status
+        : application.status === "submitted" ||
+          application.status === "underReview";
+
+      if (!allowed ||
+          (previous && application.applicationId >= previous)) {
+        throw new Error("Invalid queue result");
+      }
+
+      previous = application.applicationId;
+    }
+
+    const hasMore = applications.length > parsed.data.limit;
+    const page = applications.slice(0, parsed.data.limit);
+
+    return {
+      ok: true,
+      applications: page,
+      nextCursor: hasMore
+        ? page[page.length - 1].applicationId
+        : null,
+    };
+  });
+}
+
+export async function readSellerApplicationForAdmin(
+  input: unknown,
+  dependencies: AdminReadDependencies = {},
+): Promise<SellerAdminDetailResult> {
+  const parsed = adminDetailSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return { ok: false, code: "invalid" };
+  }
+
+  return withSellerAdminRead<
+    Extract<SellerAdminDetailResult, { ok: true }>
+  >(dependencies, async (repository, session) => {
+    const row = await repository.findReadableApplication(
+      parsed.data.applicationId,
+      session,
+    );
+
+    if (!row) {
+      throw new SubmissionDenied("not_found");
+    }
+
+    const application = applicantViewSchema.parse(row);
+
+    if (application.applicationId !== parsed.data.applicationId ||
+        !adminReadStatus.safeParse(application.status).success) {
+      throw new Error("Invalid application result");
+    }
+
+    return { ok: true, application };
+  });
+}
+
+export function createSellerAdminReadRepository():
+  AdminReadRepository {
+  const base = createSellerReviewStartRepository();
+
+  return {
+    connect: base.connect,
+    runTransaction: base.runTransaction,
+    findAccountStatus: base.findAccountStatus,
+    listActiveGrants: base.listActiveGrants,
+
+    async listApplications(input, session) {
+      const filter = {
+        status: input.status ?? {
+          $in: ["submitted", "underReview"],
+        },
+        ...(input.before
+          ? { _id: { $lt: input.before } }
+          : {}),
+      };
+
+      const rows = await SellerApplication.find(filter)
+        .select(applicantProjection)
+        .sort({ _id: -1 })
+        .limit(input.limit + 1)
+        .maxTimeMS(5000)
+        .session(session);
+
+      const result: SellerApplicationView[] = [];
+
+      for (const row of rows) {
+        result.push(projectApplication(row).application);
+      }
+
+      return result;
+    },
+
+    async findReadableApplication(applicationId, session) {
+      const row = await SellerApplication.findOne({
+        _id: applicationId,
+        status: { $in: adminReadStatus.options },
+      })
+        .select(applicantProjection)
+        .maxTimeMS(5000)
+        .session(session);
+
+      return row ? projectApplication(row).application : null;
+    },
+  };
+}

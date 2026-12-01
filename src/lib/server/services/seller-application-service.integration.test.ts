@@ -344,3 +344,318 @@ test("review decisions retain private rationale through resubmission and reject 
     await UserAccount.collection.deleteMany({ _id: { $in: [owner, reviewer] } });
   }
 });
+
+
+import {
+  listSellerApplicationsForAdmin,
+  readSellerApplicationForAdmin,
+} from "./seller-application-service";
+
+test("administrator application reads enforce authorization, privacy and cursor pagination in MongoDB", async () => {
+  const uri = process.env.MONGODB_URI;
+  assert.ok(uri, "Integration test requires MONGODB_URI");
+
+  const parsed = new URL(uri);
+
+  assert.ok(
+    parsed.protocol === "mongodb:" &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname) &&
+    parsed.pathname === "/manticore_test",
+    "Only loopback manticore_test is allowed",
+  );
+
+  const { connectToDatabase } = await import("../db");
+
+  await connectToDatabase();
+
+  await Promise.all([
+    SellerApplication.init(),
+    UserAccount.init(),
+    AccessGrant.init(),
+    AuditEvent.init(),
+  ]);
+
+  const admin = new Types.ObjectId();
+
+  const owners = Array.from(
+    { length: 4 },
+    () => new Types.ObjectId(),
+  );
+
+  const draftId = new Types.ObjectId();
+  const submittedId = new Types.ObjectId();
+  const reviewId = new Types.ObjectId();
+  const informationId = new Types.ObjectId();
+  const upperBound = new Types.ObjectId();
+
+  const ids = [
+    draftId,
+    submittedId,
+    reviewId,
+    informationId,
+  ];
+
+  const adminId = admin.toHexString();
+
+  const deps = {
+    resolveUserId: async () => adminId,
+  };
+
+  const now = new Date();
+
+  try {
+    await UserAccount.create(
+      [admin, ...owners].map(userId => ({
+        _id: userId,
+        email: userId.toHexString() + "@example.test",
+        status: "active",
+      })),
+    );
+
+    await SellerApplication.create([
+      {
+        _id: draftId,
+        userId: owners[0],
+        businessName: "Private draft fixture",
+        sellerType: "business",
+      },
+      {
+        _id: submittedId,
+        userId: owners[1],
+        businessName: "Submitted fixture",
+        sellerType: "business",
+        status: "submitted",
+        submittedAt: now,
+      },
+      {
+        _id: reviewId,
+        userId: owners[2],
+        businessName: "Review fixture",
+        sellerType: "individual",
+        status: "underReview",
+        submittedAt: now,
+      },
+      {
+        _id: informationId,
+        userId: owners[3],
+        businessName: "Information fixture",
+        sellerType: "business",
+        status: "needsInformation",
+        submittedAt: now,
+        reviewedAt: now,
+        reviewedBy: admin,
+        decisionNote: "Restricted internal rationale",
+      },
+    ]);
+
+    const queue = {
+      before: upperBound.toHexString(),
+      limit: 1,
+    };
+
+    const detail = {
+      applicationId: informationId.toHexString(),
+    };
+
+    assert.deepEqual(
+      await listSellerApplicationsForAdmin(queue, deps),
+      { ok: false, code: "forbidden" },
+    );
+
+    await AccessGrant.create({
+      userId: admin,
+      role: "support",
+      grantedBy: owners[0],
+    });
+
+    assert.deepEqual(
+      await readSellerApplicationForAdmin(detail, deps),
+      { ok: false, code: "forbidden" },
+    );
+
+    const adminGrant = await AccessGrant.create({
+      userId: admin,
+      role: "admin",
+      grantedBy: owners[0],
+    });
+
+    const first = await listSellerApplicationsForAdmin(
+      queue,
+      deps,
+    );
+
+    assert.ok(first.ok, JSON.stringify(first));
+
+    assert.equal(first.applications.length, 1);
+
+    assert.equal(
+      first.applications[0].applicationId,
+      reviewId.toHexString(),
+    );
+
+    assert.equal(
+      first.nextCursor,
+      reviewId.toHexString(),
+    );
+
+    assert.ok(first.nextCursor);
+
+    const second = await listSellerApplicationsForAdmin(
+      { before: first.nextCursor, limit: 1 },
+      deps,
+    );
+
+    assert.ok(second.ok, JSON.stringify(second));
+
+    assert.equal(
+      second.applications[0].applicationId,
+      submittedId.toHexString(),
+    );
+
+    const filtered = await listSellerApplicationsForAdmin(
+      {
+        status: "needsInformation",
+        before: upperBound.toHexString(),
+        limit: 1,
+      },
+      deps,
+    );
+
+    assert.ok(filtered.ok, JSON.stringify(filtered));
+
+    assert.equal(
+      filtered.applications[0].applicationId,
+      informationId.toHexString(),
+    );
+
+    const found = await readSellerApplicationForAdmin(
+      detail,
+      deps,
+    );
+
+    assert.ok(found.ok, JSON.stringify(found));
+
+    assert.equal(
+      found.application.status,
+      "needsInformation",
+    );
+
+    assert.deepEqual(
+      Object.keys(found.application).sort(),
+      [
+        "applicationId",
+        "applicationVersion",
+        "businessName",
+        "sellerType",
+        "status",
+        "updatedAt",
+        "submittedAt",
+      ].sort(),
+    );
+
+    assert.equal(
+      JSON.stringify(found).includes(
+        "Restricted internal rationale",
+      ),
+      false,
+    );
+
+    assert.deepEqual(
+      await readSellerApplicationForAdmin(
+        { applicationId: draftId.toHexString() },
+        deps,
+      ),
+      { ok: false, code: "not_found" },
+    );
+
+    assert.deepEqual(
+      await readSellerApplicationForAdmin(
+        { applicationId: new Types.ObjectId().toHexString() },
+        deps,
+      ),
+      { ok: false, code: "not_found" },
+    );
+
+    assert.deepEqual(
+      await readSellerApplicationForAdmin(detail, {
+        resolveUserId: async () => owners[3].toHexString(),
+      }),
+      { ok: false, code: "forbidden" },
+    );
+
+    await UserAccount.updateOne(
+      { _id: admin },
+      { $set: { status: "suspended" } },
+    );
+
+    assert.deepEqual(
+      await listSellerApplicationsForAdmin(queue, deps),
+      { ok: false, code: "forbidden" },
+    );
+
+    await UserAccount.updateOne(
+      { _id: admin },
+      { $set: { status: "active" } },
+    );
+
+    await AccessGrant.updateOne(
+      { _id: adminGrant._id },
+      {
+        $set: {
+          status: "revoked",
+          revokedBy: owners[0],
+          revokedAt: new Date(),
+        },
+      },
+    );
+
+    assert.deepEqual(
+      await readSellerApplicationForAdmin(detail, deps),
+      { ok: false, code: "forbidden" },
+    );
+
+    assert.equal(
+      await SellerApplication.countDocuments({
+        _id: { $in: ids },
+      }),
+      4,
+    );
+
+    const unchanged = await SellerApplication.findById(
+      informationId,
+    );
+
+    assert.equal(
+      unchanged?.decisionNote,
+      "Restricted internal rationale",
+    );
+
+    assert.equal(
+      unchanged?.status,
+      "needsInformation",
+    );
+
+    assert.equal(
+      await AuditEvent.countDocuments({
+        targetType: "seller_application",
+        targetId: {
+          $in: ids.map(value => value.toHexString()),
+        },
+      }),
+      0,
+    );
+
+  } finally {
+    await SellerApplication.collection.deleteMany({
+      _id: { $in: ids },
+    });
+
+    await AccessGrant.collection.deleteMany({
+      userId: admin,
+    });
+
+    await UserAccount.collection.deleteMany({
+      _id: { $in: [admin, ...owners] },
+    });
+  }
+});

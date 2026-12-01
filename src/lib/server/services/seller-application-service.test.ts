@@ -360,3 +360,270 @@ test("review decision rejects stale, wrong-state and missing targets and fails c
   const failure = decisionSetup({ appendDecisionAudit: async () => { throw new Error("private failure"); } });
   assert.deepEqual(await decideSellerApplicationReview(decisionInput, failure.dependencies), { ok: false, code: "unavailable" });
 });
+
+
+import {
+  listSellerApplicationsForAdmin,
+  readSellerApplicationForAdmin,
+  createSellerAdminReadRepository,
+} from "./seller-application-service";
+
+function adminReadSetup() {
+  const base = setup().dependencies.repository;
+
+  const application: SellerApplicationView = {
+    ...draftView,
+    status: "submitted",
+    submittedAt: timestamp.toISOString(),
+  };
+
+  let reads = 0;
+
+  const repository: ReturnType<
+    typeof createSellerAdminReadRepository
+  > = {
+    connect: base.connect,
+    runTransaction: base.runTransaction,
+    findAccountStatus: async () => "active",
+
+    listActiveGrants: async () => [{
+      userId: owner,
+      role: "admin",
+      status: "active",
+      scopeId: null,
+    }],
+
+    async listApplications() {
+      reads++;
+      return [application];
+    },
+
+    async findReadableApplication() {
+      reads++;
+      return application;
+    },
+  };
+
+  return {
+    application,
+    dependencies: {
+      repository,
+      resolveUserId: async () => owner,
+    },
+    reads: () => reads,
+  };
+}
+
+test("admin reads expose only permitted application fields", async () => {
+  const { application, dependencies } = adminReadSetup();
+
+  assert.deepEqual(
+    await listSellerApplicationsForAdmin({}, dependencies),
+    {
+      ok: true,
+      applications: [application],
+      nextCursor: null,
+    },
+  );
+
+  assert.deepEqual(
+    await readSellerApplicationForAdmin(
+      { applicationId: id },
+      dependencies,
+    ),
+    { ok: true, application },
+  );
+});
+
+test("admin reads reject invalid input before querying", async () => {
+  const { dependencies, reads } = adminReadSetup();
+
+  for (const invalid of [
+    { limit: 0 },
+    { limit: 51 },
+    { limit: 1.5 },
+    { status: "draft" },
+    { status: "unknown" },
+    { before: "invalid" },
+    { role: "admin" },
+    { userId: owner },
+  ]) {
+    assert.deepEqual(
+      await listSellerApplicationsForAdmin(
+        invalid,
+        dependencies,
+      ),
+      { ok: false, code: "invalid" },
+    );
+  }
+
+  assert.equal(reads(), 0);
+});
+
+test("admin reads deny unauthorized accounts and grants", async () => {
+  const { dependencies, reads } = adminReadSetup();
+
+  const denied = [
+    {
+      ...dependencies,
+      resolveUserId: async () => null,
+    },
+    {
+      ...dependencies,
+      repository: {
+        ...dependencies.repository,
+        findAccountStatus: async () => "suspended",
+      },
+    },
+    {
+      ...dependencies,
+      repository: {
+        ...dependencies.repository,
+        listActiveGrants: async () => [],
+      },
+    },
+    {
+      ...dependencies,
+      repository: {
+        ...dependencies.repository,
+        listActiveGrants: async () => [{
+          userId: owner,
+          role: "support" as const,
+          status: "active" as const,
+          scopeId: null,
+        }],
+      },
+    },
+    {
+      ...dependencies,
+      repository: {
+        ...dependencies.repository,
+        listActiveGrants: async () => [{
+          userId: owner,
+          role: "admin" as const,
+          status: "active" as const,
+          scopeId: id,
+        }],
+      },
+    },
+  ];
+
+  for (const deps of denied) {
+    const list = await listSellerApplicationsForAdmin(
+      {},
+      deps,
+    );
+
+    const detail = await readSellerApplicationForAdmin(
+      { applicationId: id },
+      deps,
+    );
+
+    assert.equal(list.ok, false);
+    assert.equal(detail.ok, false);
+  }
+
+  assert.equal(reads(), 0);
+});
+
+test("admin pagination returns a bounded deterministic cursor", async () => {
+  const { application, dependencies } = adminReadSetup();
+
+  const newer = {
+    ...application,
+    applicationId: "f".repeat(24),
+  };
+
+  const older = {
+    ...application,
+    applicationId: "1".repeat(24),
+  };
+
+  const repository = {
+    ...dependencies.repository,
+    listApplications: async () => [newer, older],
+  };
+
+  assert.deepEqual(
+    await listSellerApplicationsForAdmin(
+      { limit: 1 },
+      { ...dependencies, repository },
+    ),
+    {
+      ok: true,
+      applications: [newer],
+      nextCursor: newer.applicationId,
+    },
+  );
+
+  assert.deepEqual(
+    await listSellerApplicationsForAdmin(
+      { before: older.applicationId },
+      { ...dependencies, repository },
+    ),
+    { ok: false, code: "unavailable" },
+  );
+});
+
+test("admin reads fail closed on private or malformed data", async () => {
+  const { application, dependencies } = adminReadSetup();
+
+  for (const row of [
+    { ...application, decisionNote: "Private rationale" },
+    { ...application, reviewedBy: owner },
+    { ...application, status: "draft" },
+  ]) {
+    const repository = {
+      ...dependencies.repository,
+      listApplications: async () => [row],
+      findReadableApplication: async () => row,
+    };
+
+    assert.deepEqual(
+      await listSellerApplicationsForAdmin(
+        {},
+        { ...dependencies, repository },
+      ),
+      { ok: false, code: "unavailable" },
+    );
+
+    assert.deepEqual(
+      await readSellerApplicationForAdmin(
+        { applicationId: id },
+        { ...dependencies, repository },
+      ),
+      { ok: false, code: "unavailable" },
+    );
+  }
+});
+
+test("admin details safely handle missing records and storage failures", async () => {
+  const { dependencies } = adminReadSetup();
+
+  assert.deepEqual(
+    await readSellerApplicationForAdmin(
+      { applicationId: id },
+      {
+        ...dependencies,
+        repository: {
+          ...dependencies.repository,
+          findReadableApplication: async () => null,
+        },
+      },
+    ),
+    { ok: false, code: "not_found" },
+  );
+
+  assert.deepEqual(
+    await listSellerApplicationsForAdmin({}, {
+      ...dependencies,
+      repository: {
+        ...dependencies.repository,
+        listApplications: async () => {
+          throw new Error("Private database error");
+        },
+      },
+    }),
+    { ok: false, code: "unavailable" },
+  );
+});
