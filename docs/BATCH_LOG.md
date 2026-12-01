@@ -1700,3 +1700,7 @@ Manifest scope 8cdf4ccffc1e55bb6cb22603a9ef09cc69d86651. Prior source CI 4666207
 
 ### SELLER-APPLICATION-REVIEW-START-1 — 2026-12-01
 Manifest scope commit 36c7f91ec294761c4df469b63733952150631022; source 6197b9baf97b6794064ceb469a76ffa1209af05e; unit tests 6236cb0f92b4e03c6cf873ac993dbfa834b43b8d; integration tests 2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86. Compared source range: only three approved service/test paths changed. Prior edit/withdraw CI 46663035872 success. New source exact-head CI pending observation; no local test execution claim. Implementation is internal review-start only, no grants/approval or live operation. Next inspect CI, then scope decisions and evidence retention. No merge or activation.
+
+
+### SELLER-APPLICATION-REVIEW-DECISION-1 — 2026-12-01
+Manifest 9921eb205d136f92b139e288a579b946b14dddf0; service 658234fa95d6f42afc357b0b2d8cadad46244edf; unit 23d81b684cd5bb9e2817dd130dbe64f43b06dcf8; integration dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731. Exact scope compared, three source/test paths. Previous review-start CI 46663728939 succeeded; new exact-head CI pending observation. Implemented non-approval decision with atomic reason history, self-review prevention, private projection, status/token CAS. Reason limited to existing audit schema 8–500 characters; no applicant feedback contract or KYC policy invented. Tests written for rollback, race, note persistence and no seller grant. No local run claim, merge or activation.
