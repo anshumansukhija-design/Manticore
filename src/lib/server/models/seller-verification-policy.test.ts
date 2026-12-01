@@ -359,3 +359,130 @@ test("normal publication mutation and deletion are blocked", async () => {
     /append-only/,
   );
 });
+
+
+import {
+  SellerVerificationPolicyApproval,
+  SellerVerificationPolicyApprovalRevocation,
+} from "./seller-verification-policy";
+
+function approvalModelFixture() {
+  return {
+    policyId,
+    policyRevision: 1,
+    revisionId: new Types.ObjectId(),
+    marketId: "test-market",
+    sellerType: "business",
+    approvedBy: actor,
+    governanceDecisionId: new Types.ObjectId(),
+    approvedAt: new Date("2026-11-30T00:00:00.000Z"),
+    expiresAt: new Date("2027-01-01T00:00:00.000Z"),
+  };
+}
+
+test("approval model validates bounded attributable evidence", async () => {
+  await new SellerVerificationPolicyApproval(
+    approvalModelFixture(),
+  ).validate();
+});
+
+test("approval model rejects missing identifiers and invalid validity periods", async () => {
+  const valid = approvalModelFixture();
+
+  for (const changes of [
+    { approvedBy: null },
+    { governanceDecisionId: null },
+    { revisionId: null },
+    { policyRevision: 0 },
+    { marketId: "../invalid" },
+    { approvedAt: null },
+    { expiresAt: null },
+    { expiresAt: valid.approvedAt },
+  ]) {
+    await assert.rejects(
+      new SellerVerificationPolicyApproval({
+        ...valid,
+        ...changes,
+      }).validate(),
+      validationError,
+    );
+  }
+});
+
+function revocationModelFixture() {
+  return {
+    approvalRecordId: new Types.ObjectId(),
+    revokedBy: actor,
+    recordedAt: new Date("2026-12-01T00:00:00.000Z"),
+    reasonCode: "approvalWithdrawn",
+  };
+}
+
+test("approval revocation model accepts only attributable controlled records", async () => {
+  const valid = revocationModelFixture();
+
+  await new SellerVerificationPolicyApprovalRevocation(
+    valid,
+  ).validate();
+
+  for (const changes of [
+    { approvalRecordId: null },
+    { revokedBy: null },
+    { recordedAt: null },
+    { reasonCode: "unknown" },
+  ]) {
+    await assert.rejects(
+      new SellerVerificationPolicyApprovalRevocation({
+        ...valid,
+        ...changes,
+      }).validate(),
+      validationError,
+    );
+  }
+});
+
+test("approval evidence cannot contain injected legal or privilege fields", () => {
+  for (const changes of [
+    { legallyApproved: true },
+    { role: "admin" },
+    { rawDocument: "private evidence" },
+  ]) {
+    assert.throws(
+      () => new SellerVerificationPolicyApproval({
+        ...approvalModelFixture(),
+        ...changes,
+      }),
+    );
+  }
+});
+
+test("revocation records have unique approval scope", () => {
+  assert.ok(
+    SellerVerificationPolicyApprovalRevocation.schema
+      .indexes()
+      .some(([keys, options]) =>
+        keys.approvalRecordId === 1 &&
+        options.unique === true,
+      ),
+  );
+});
+
+test("approval and revocation records block ordinary mutation and deletion", async () => {
+  for (const Model of [
+    SellerVerificationPolicyApproval,
+    SellerVerificationPolicyApprovalRevocation,
+  ]) {
+    await assert.rejects(
+      Model.updateOne(
+        {},
+        { $set: { recordedAt: new Date() } },
+      ).exec(),
+      /append-only/,
+    );
+
+    await assert.rejects(
+      Model.deleteMany({}).exec(),
+      /append-only/,
+    );
+  }
+});

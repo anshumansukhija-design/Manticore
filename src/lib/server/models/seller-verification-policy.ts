@@ -4,6 +4,8 @@ import { model, models, Schema } from "mongoose";
 import {
   sellerVerificationPolicySchema,
   sellerVerificationPublicationSchema,
+  sellerVerificationApprovalSchema,
+  sellerVerificationApprovalRevocationSchema,
 } from "../auth/seller-verification-policy";
 
 const identifierPattern =
@@ -372,4 +374,192 @@ export const SellerVerificationPolicyPublication =
   model(
     "SellerVerificationPolicyPublication",
     publicationSchema,
+  );
+
+
+const approvalSchema = new Schema({
+  policyId: {
+    type: Schema.Types.ObjectId,
+    ref: "SellerVerificationPolicyIdentity",
+    required: true,
+    immutable: true,
+  },
+
+  policyRevision: {
+    type: Number,
+    required: true,
+    min: 1,
+    max: Number.MAX_SAFE_INTEGER,
+    validate: Number.isSafeInteger,
+    immutable: true,
+  },
+
+  revisionId: {
+    type: Schema.Types.ObjectId,
+    ref: "SellerVerificationPolicyRevision",
+    required: true,
+    immutable: true,
+  },
+
+  marketId: {
+    type: String,
+    required: true,
+    maxlength: 80,
+    match: identifierPattern,
+    immutable: true,
+  },
+
+  sellerType: {
+    type: String,
+    enum: sellerTypes,
+    required: true,
+    immutable: true,
+  },
+
+  approvedBy: {
+    type: Schema.Types.ObjectId,
+    ref: "UserAccount",
+    required: true,
+    immutable: true,
+  },
+
+  governanceDecisionId: {
+    type: Schema.Types.ObjectId,
+    required: true,
+    immutable: true,
+  },
+
+  approvedAt: {
+    type: Date,
+    required: true,
+    immutable: true,
+  },
+
+  expiresAt: {
+    type: Date,
+    required: true,
+    immutable: true,
+  },
+}, {
+  timestamps: true,
+  strict: "throw",
+});
+
+function approvalTimestamp(value: unknown): string | null {
+  return value instanceof Date &&
+    Number.isFinite(value.getTime())
+    ? value.toISOString()
+    : null;
+}
+
+approvalSchema.pre("validate", function () {
+  const parsed =
+    sellerVerificationApprovalSchema.safeParse({
+      approvalRecordId: this._id.toString(),
+      policyId: this.policyId?.toString(),
+      policyRevision: this.policyRevision,
+      revisionId: this.revisionId?.toString(),
+      marketId: this.marketId,
+      sellerType: this.sellerType,
+      approvedBy: this.approvedBy?.toString(),
+      governanceDecisionId:
+        this.governanceDecisionId?.toString(),
+      approvedAt: approvalTimestamp(this.approvedAt),
+      expiresAt: approvalTimestamp(this.expiresAt),
+    });
+
+  if (!parsed.success) {
+    this.invalidate(
+      "approvedAt",
+      "Invalid verification approval evidence.",
+    );
+  }
+});
+
+approvalSchema.index({
+  policyId: 1,
+  policyRevision: 1,
+  approvedAt: -1,
+});
+
+protectAppendOnly(approvalSchema);
+
+const approvalRevocationSchema = new Schema({
+  approvalRecordId: {
+    type: Schema.Types.ObjectId,
+    ref: "SellerVerificationPolicyApproval",
+    required: true,
+    immutable: true,
+  },
+
+  revokedBy: {
+    type: Schema.Types.ObjectId,
+    ref: "UserAccount",
+    required: true,
+    immutable: true,
+  },
+
+  recordedAt: {
+    type: Date,
+    required: true,
+    immutable: true,
+  },
+
+  reasonCode: {
+    type: String,
+    enum: [
+      "approvalWithdrawn",
+      "governanceDecisionInvalidated",
+      "policyRequirementsChanged",
+      "securityOrIntegrityConcern",
+    ],
+    required: true,
+    immutable: true,
+  },
+}, {
+  timestamps: true,
+  strict: "throw",
+});
+
+approvalRevocationSchema.pre("validate", function () {
+  const parsed =
+    sellerVerificationApprovalRevocationSchema.safeParse({
+      approvalRecordId:
+        this.approvalRecordId?.toString(),
+      revokedBy: this.revokedBy?.toString(),
+      recordedAt: approvalTimestamp(this.recordedAt),
+      reasonCode: this.reasonCode,
+    });
+
+  if (!parsed.success) {
+    this.invalidate(
+      "reasonCode",
+      "Invalid verification approval revocation.",
+    );
+  }
+});
+
+approvalRevocationSchema.index(
+  { approvalRecordId: 1 },
+  { unique: true },
+);
+
+protectAppendOnly(approvalRevocationSchema);
+
+/**
+ * Evidence record only. No legal approval or trusted
+ * authorization is established by model validation.
+ */
+export const SellerVerificationPolicyApproval =
+  models.SellerVerificationPolicyApproval ??
+  model(
+    "SellerVerificationPolicyApproval",
+    approvalSchema,
+  );
+
+export const SellerVerificationPolicyApprovalRevocation =
+  models.SellerVerificationPolicyApprovalRevocation ??
+  model(
+    "SellerVerificationPolicyApprovalRevocation",
+    approvalRevocationSchema,
   );

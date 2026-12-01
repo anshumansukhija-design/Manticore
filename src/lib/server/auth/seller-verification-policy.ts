@@ -367,3 +367,165 @@ export function selectPublishedSellerVerificationRevision(
       publication.approvalRecordId,
   };
 }
+
+
+export const sellerVerificationApprovalSchema = z.object({
+  approvalRecordId: objectId,
+  policyId: objectId,
+  policyRevision: revision,
+  revisionId: objectId,
+  marketId: identifier,
+  sellerType,
+  approvedBy: objectId,
+  governanceDecisionId: objectId,
+  approvedAt: utcTimestamp,
+  expiresAt: utcTimestamp,
+}).strict().refine(record =>
+  Date.parse(record.expiresAt) >
+    Date.parse(record.approvedAt),
+);
+
+export const sellerVerificationApprovalRevocationSchema =
+  z.object({
+    approvalRecordId: objectId,
+    revokedBy: objectId,
+    recordedAt: utcTimestamp,
+    reasonCode: z.enum([
+      "approvalWithdrawn",
+      "governanceDecisionInvalidated",
+      "policyRequirementsChanged",
+      "securityOrIntegrityConcern",
+    ]),
+  }).strict();
+
+const approvedSelectionSchema = selectionSchema.extend({
+  approval: sellerVerificationApprovalSchema.nullable(),
+
+  revocation:
+    sellerVerificationApprovalRevocationSchema.nullable(),
+
+  candidateAuthorUserId: objectId.nullable(),
+  candidateCreatedAt: utcTimestamp.nullable(),
+}).strict();
+
+export type ApprovedSellerVerificationSelection =
+  | Extract<
+      SellerVerificationRevisionSelection,
+      { ok: true }
+    >
+  | {
+      ok: false;
+      code:
+        | Extract<
+            SellerVerificationRevisionSelection,
+            { ok: false }
+          >["code"]
+        | "approval_missing"
+        | "approval_mismatch"
+        | "approval_expired"
+        | "approval_revoked"
+        | "approval_conflict";
+    };
+
+/**
+ * Structural approval-evidence validation.
+ *
+ * Inputs must be loaded from trusted authoritative records.
+ * The caller must establish actual governance authorization,
+ * latest publication and revocation state, and data integrity.
+ *
+ * This is not a publication service or seller approval service.
+ */
+export function selectApprovedSellerVerificationRevision(
+  input: unknown,
+): ApprovedSellerVerificationSelection {
+  const parsed = approvedSelectionSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return { ok: false, code: "invalid" };
+  }
+
+  const {
+    scope,
+    latestPublication,
+    candidate,
+    evaluatedAt,
+    approval,
+    revocation,
+    candidateAuthorUserId,
+    candidateCreatedAt,
+  } = parsed.data;
+
+  const selected =
+    selectPublishedSellerVerificationRevision({
+      scope,
+      latestPublication,
+      candidate,
+      evaluatedAt,
+    });
+
+  if (!selected.ok) {
+    return selected;
+  }
+
+  if (!approval) {
+    return { ok: false, code: "approval_missing" };
+  }
+
+  if (
+    !latestPublication ||
+    !candidateAuthorUserId ||
+    !candidateCreatedAt ||
+    approval.approvalRecordId !==
+      selected.approvalRecordId ||
+    approval.policyId !== selected.policy.policyId ||
+    approval.policyRevision !==
+      selected.policy.policyRevision ||
+    approval.revisionId !== selected.revisionId ||
+    approval.marketId !== selected.policy.marketId ||
+    approval.sellerType !== selected.policy.sellerType
+  ) {
+    return { ok: false, code: "approval_mismatch" };
+  }
+
+  if (approval.approvedBy === candidateAuthorUserId) {
+    return { ok: false, code: "approval_conflict" };
+  }
+
+  const approvedAt = Date.parse(approval.approvedAt);
+  const expiresAt = Date.parse(approval.expiresAt);
+  const publishedAt =
+    Date.parse(latestPublication.recordedAt);
+  const now = Date.parse(evaluatedAt);
+
+  if (
+    approvedAt < Date.parse(candidateCreatedAt) ||
+    approvedAt > publishedAt ||
+    approvedAt > now ||
+    publishedAt >= expiresAt
+  ) {
+    return { ok: false, code: "approval_mismatch" };
+  }
+
+  if (revocation) {
+    if (
+      revocation.approvalRecordId !==
+        approval.approvalRecordId ||
+      Date.parse(revocation.recordedAt) < approvedAt ||
+      Date.parse(revocation.recordedAt) > now
+    ) {
+      return {
+        ok: false,
+        code: "approval_mismatch",
+      };
+    }
+
+    return { ok: false, code: "approval_revoked" };
+  }
+
+  if (expiresAt <= now) {
+    return { ok: false, code: "approval_expired" };
+  }
+
+  return selected;
+}

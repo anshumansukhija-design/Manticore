@@ -362,3 +362,30 @@ legal acceptance, step-up, consecutive sequence enforcement,
 audit and transactional authorization remain outstanding.
 
 No live writer or automatic publication is introduced.
+
+
+## Seller verification policy approval evidence
+
+SellerVerificationPolicyApproval:
+- Immutable exact policy/revision and market/entity binding.
+- Accountable approver and governance decision reference.
+- Explicit approval and expiry timestamps.
+- Multiple historical approvals can exist.
+
+SellerVerificationPolicyApprovalRevocation:
+- Append-only attributable revocation.
+- Unique approval record reference.
+- Controlled reason codes.
+
+Structural selection requires matching unexpired approval,
+valid chronology, distinct policy author and approver,
+and absence of a revocation record.
+
+No reference or model validation proves actual legal authority.
+No live approval writer, publication writer or authoritative
+effective-policy repository is introduced.
+
+Future services must authenticate governance decision evidence,
+derive all actor/revision metadata from trusted storage, enforce
+step-up and transaction ordering, and append immutable audit.
+Reapproval must create a new record rather than remove revocation.
