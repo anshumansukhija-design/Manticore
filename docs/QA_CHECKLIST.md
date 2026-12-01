@@ -799,3 +799,7 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 
 ### Seller application edit/withdraw QA (2026-12-01)
 Prior draft/read CI 46662072889 and documentation CI 46662294201 passed. New source head a8881340181e246e9b672960ac3af2c36f7b5634: unit and loopback integration cases added for ownership, input, state/token conflicts, concurrent edits/withdrawals, audit rollback and retained version/submission timestamp. Exact new CI verification outstanding until observed. Before live acceptance: concurrent revocation ordering, protected routes, review/verification/agreements and end-to-end browser/accessibility tests remain required.
+
+
+### Seller review start — new internal acceptance (2026-12-01)
+Source/test head `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86`. Written checks: canonical admin vs ordinary/support/revoked/scoped/foreign grant, inactive account, strict command, wrong state, missing target, stale CAS, monotonic token, audit failure rollback and real MongoDB concurrent applicant withdrawal vs administrator review (one winner, one audit). Exact-head CI not yet observed; do not mark passed until verified. Previous edit/withdraw CI 46663035872 success. Pre-live gaps remain as in MASTER_STATE, including concurrent revocation serialization; no exposed route or live activation.
