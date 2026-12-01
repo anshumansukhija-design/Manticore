@@ -4546,3 +4546,60 @@ approval, dependencies, deployment or main merge.
 
 Next: agreement workflow database integration and
 functional applicant/admin onboarding interfaces.
+
+
+### SELLER-AGREEMENTS-WORKFLOW-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+718c0c5cbb260f856726018f23dc786884cd2648.
+CI 46720664401 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-agreement-workflow.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify the connected agreement lifecycle using actual
+MongoDB repositories and transactions.
+
+Cover administrator candidate creation, independent
+publication, future effective dates, exact content
+verification, applicant preparation, express acceptance,
+bounded administrator history, stale versions, fresh
+acceptance of replacement terms, subject changes,
+withdrawal and preservation of historical acceptances.
+
+Exercise competing candidate/publication/acceptance
+requests and rollback after real audit writes.
+
+Verify that agreement acceptance never approves a
+seller or creates a profile or access grant.
+
+Use unique synthetic users, application, market,
+content and presentation references.
+
+Use test-only authorization and content fixtures.
+Synthetic presentation evidence is not an implementation
+of protected presentation-record storage.
+
+Require loopback manticore_test before connecting.
+Clean up only explicitly identified fixture records.
+
+No production service modification, actual legal terms,
+external storage, provider activation, live workflow,
+dependencies, deployment or main merge.
+
+Next: connect protected applicant/admin application
+interfaces using existing services, with unavailable
+verification/agreement dependencies remaining fail-closed.

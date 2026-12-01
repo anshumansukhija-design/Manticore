@@ -1716,3 +1716,24 @@ Next: subject lifecycle database integration.
   revocation safeguards remain outstanding.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: secure agreement preparation and acceptance.
+
+
+## SELLER-AGREEMENTS-ACCEPTANCE-1 — verified
+
+- Head: 718c0c5cbb260f856726018f23dc786884cd2648.
+- CI 46720664401 completed successfully.
+- Complete registered model/server unit suite:
+  560 passed, zero failures.
+- Targeted agreement suite: 69 passed.
+- 15 additional agreement preparation/acceptance tests.
+- Exact effective agreement selection and independent
+  content digest verification.
+- Mandatory trusted presentation and signer adapters.
+- Transactional acceptance, parent concurrency token
+  and attributable audit.
+- Bounded acceptance receipt.
+- Production presentation storage, legal governance,
+  notice delivery and concurrent revocation ordering
+  remain outstanding.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: connected agreement database integration.
