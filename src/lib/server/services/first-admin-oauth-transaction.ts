@@ -235,7 +235,7 @@ export function createFirstAdminOAuthTransactionRepository(): FirstAdminOAuthTra
           $set: {
             methods: nextMethods,
             revision: initial.revision + 1,
-            updatedBy: new Types.ObjectId(userId),
+            updatedBy: null,
             changeReason: "One-time first platform administrator OAuth callback",
           },
         },
@@ -248,20 +248,23 @@ export function createFirstAdminOAuthTransactionRepository(): FirstAdminOAuthTra
         userId: new Types.ObjectId(userId),
         role: "admin",
         scopeId: null,
-        grantedBy: new Types.ObjectId(userId),
+        grantOrigin: "first-admin-bootstrap",
+        grantedBy: null,
       }], { session });
     },
     async appendAudit(userId, provider, session) {
       await AuditEvent.create([{
-        actorType: "user",
-        actorUserId: new Types.ObjectId(userId),
+        actorType: "system",
+        actorUserId: null,
         action: "auth.first_admin.bootstrapped",
         targetType: "access_grant",
         targetId: userId,
+        scopeType: "provider",
+        scopeId: provider,
         outcome: "success",
         reason: "One-time verified owner OAuth callback bootstrap",
         requestId: null,
-        changedFields: ["role", "scopeId", "status", "auth_identity", "auth_method_settings.methods", "auth_method_settings.revision"],
+        changedFields: ["role", "scopeId", "status", "grantOrigin", "grantedBy", "auth_identity", "auth_method_settings.methods", "auth_method_settings.revision"],
       }], { session });
     },
   };
