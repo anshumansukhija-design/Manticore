@@ -389,3 +389,49 @@ Future services must authenticate governance decision evidence,
 derive all actor/revision metadata from trusted storage, enforce
 step-up and transaction ordering, and append immutable audit.
 Reapproval must create a new record rather than remove revocation.
+
+
+## Seller verification subject revisions
+
+SellerVerificationSubjectRevision is an immutable
+verification context linked to an existing seller
+application and account.
+
+Required fields:
+- applicationId and applicationVersion
+- subjectRevision
+- userId
+- marketId and sellerType
+- sourceApplicationUpdatedAt
+- createdBy
+
+Unique index: applicationId + subjectRevision.
+
+The strict evaluator projection contains only
+applicationId, applicationVersion, subjectRevision,
+marketId and sellerType.
+
+Raw identity documents, identity numbers, banking
+details, provider credentials, approval state and
+seller grants are deliberately excluded.
+
+Subject records do not establish identity verification
+or seller approval merely by existing.
+
+Future transactional services must validate ownership,
+application state, material identity changes, market
+authorization, consecutive revisions, current-subject
+selection, concurrency and attributed audit.
+
+The source application timestamp records provenance.
+A stable identity-specific revision mechanism must be
+established before automatic subject reuse, so ordinary
+workflow changes do not invalidate evidence unnecessarily.
+
+Historical subjects remain append-only through normal
+model operations. Database access controls, approved
+retention/deletion rules and deployed index verification
+remain required.
+
+No production subject writer, evidence upload or
+seller approval operation is introduced.
