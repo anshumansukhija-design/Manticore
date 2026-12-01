@@ -866,4 +866,9 @@ Assignment 005 manager review: exact-head remote CI 46685363383 passed; local br
 
 
 ### MANTICORE-DIRECT-006B
-- [ ] Confirm source CI for b9a40821abfaac5af6028bcaa9ba4dd8aa1a3f30; new integration assertions cover one owner snapshot under concurrent entity-type change, missing configuration, foreign and revoked access. Prior source 006A CI succeeded. No live acceptance.
+- [x] Confirm source CI for b9a40821abfaac5af6028bcaa9ba4dd8aa1a3f30; new integration assertions cover one owner snapshot under concurrent entity-type change, missing configuration, foreign and revoked access. Prior source 006A CI succeeded. No live acceptance.
+
+
+### MANTICORE-DIRECT-006C
+- [ ] Confirm exact source CI for b95e2129b6eee10798dc5e7163fb2018fccd5a2d (46689627845 in_progress ); verify synthetic approval gate, role/owner checks, strict contents, CAS, audit rollback, immutable market binding and revoked access.
+- [ ] Establish actual approved configuration records, agreement artifacts, publication safeguards and remaining verification gates before live onboarding.
