@@ -505,3 +505,65 @@ remain outstanding.
 
 No HTTP endpoint, upload, live provider or seller approval
 is introduced.
+
+
+## Internal transactional seller evidence review
+
+Operation: reviewSellerVerificationEvidence.
+
+Strict command fields:
+- applicationId and expectedUpdatedAt
+- expectedSubjectRevision
+- expectedPolicyId and expectedPolicyRevision
+- expectedPublicationSequence (null for revocation)
+- requirementId
+- evidenceId and expectedEvidenceRevision
+- expectedReviewSequence
+- status: accepted, rejected or revoked
+- sourceRecordId, sourceVersion and rationaleRecordId
+- expiresAt (nullable canonical UTC timestamp)
+
+Require an active authenticated platform-wide
+administrator, independent from the applicant and
+evidence submitter.
+
+Initial acceptance/rejection is restricted to an
+underReview application with an active applicant,
+current subject, current evidence and effective policy.
+
+Pending -> accepted or rejected.
+Accepted -> revoked.
+Rejected and revoked are terminal for that submission.
+Replacement evidence starts pending.
+
+Current accepted evidence may be revoked during
+underReview or needsInformation without requiring
+an active publication or active applicant account.
+
+Revocation of historical evidence and post-approval
+seller reverification are separate outstanding workflows.
+
+Require expiry for acceptance where policy requires it.
+Reject expired acceptance and backward server time.
+Nonaccepted decisions cannot carry acceptance expiry.
+
+Trusted authorization must independently validate the
+protected asset, exact source/version, rationale, market,
+reviewer authority, action-bound step-up and concurrent
+revocation ordering. There is no production default.
+
+The parent application write, immutable review and
+attributed audit must commit in one transaction.
+
+Success exposes evidenceId, reviewRecordId, reviewSequence,
+status, expiry and next application concurrency token.
+Private source, rationale and asset references are omitted.
+
+Evidence acceptance is not seller approval. It creates
+neither SellerProfile nor seller grant.
+
+Authoritative assessment, real protected storage,
+database integration, source governance and production
+security/operational acceptance remain outstanding.
+
+No HTTP endpoint, provider or seller approval is introduced.
