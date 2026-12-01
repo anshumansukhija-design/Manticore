@@ -2081,3 +2081,23 @@ Next: subject lifecycle database integration.
 - Concurrent revocation ordering remains a release gate.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: candidate creation and bounded admin history.
+
+
+## SELLER-AGREEMENTS-MANAGEMENT-1 — test correction
+
+Initial local verification: 544/545 passed.
+The bounded history privacy assertion failed because
+a synthetic ObjectId was a substring of an allowed
+SHA-256 fingerprint.
+
+Corrected assertions to check complete serialized
+values and exact response-field allowlists.
+
+No production implementation or authorization rule
+was changed to resolve the failed test.
+
+Targeted agreement regression suite, TypeScript,
+ESLint and the complete registered model/server
+unit suite passed after correction.
+
+Exact-head full CI verification remains required.

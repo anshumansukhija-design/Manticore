@@ -729,3 +729,73 @@ production authorization remain outstanding.
 
 No actual commercial/legal terms, fee rates,
 provider, HTTP route or live seller approval added.
+
+
+## Internal administrator seller agreement management
+
+Operation: createSellerAgreementRevision.
+
+Strict command:
+marketId, sellerType, expectedVersion, language,
+agreementContentId, feeTermsContentId, effectiveFrom
+and changeReason.
+
+Require active authenticated platform-wide admin.
+
+Read the latest version in the exact requested scope.
+Allocate the next consecutive version only when the
+expected version matches trusted storage.
+
+Mandatory authorizeContent adapter must verify actual
+immutable content records, both SHA-256 digests,
+market/entity applicability, authoring permission,
+action-bound step-up and concurrent revocation ordering.
+
+Return exact verified content references and digests
+with a bounded validUntil authorization horizon.
+No permissive production adapter exists.
+
+The server derives author identity, candidate ID,
+recorded date and both verified digests.
+
+Client-provided digests and publication claims are
+not accepted.
+
+Append candidate and attributed audit in one transaction.
+Duplicate version conflicts fail closed.
+
+Success exposes bounded revision metadata and candidate
+status. Candidate creation never publishes terms.
+
+Operation: listSellerAgreementRevisions.
+
+Strict input: marketId, sellerType, optional
+beforeVersion cursor and limit (1–50, default 20).
+
+Require an active authenticated platform-wide admin.
+
+Return descending revision metadata, nextBeforeVersion
+or null, and latestPublication metadata or null.
+
+Validate scope, strict ordering, unique revision IDs,
+page bounds, publication linkage and chronology.
+
+Latest publication metadata is not proof of current
+effectiveness. Use the separate effective resolver with
+genuine governance validation.
+
+No raw legal documents, content storage references,
+author identities or private governance references
+are returned by these projections.
+
+Remaining: protected content storage, actual governance,
+secure presentation and acceptance, receipts, notice
+delivery, scheduled publication, agreement integration
+tests, seller approval integration and functional UI/API.
+
+Before live acceptance, enforce concurrent revocation
+ordering, deployed indexes, actual legal/commercial
+approvals and database permission boundaries.
+
+No actual agreement terms, commission rates,
+provider activation or production access introduced.
