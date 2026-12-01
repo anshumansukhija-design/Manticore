@@ -3558,3 +3558,44 @@ live migration, deployment, bootstrap or main merge.
 
 Next: transactional policy creation/revision management,
 publication approval, effective-policy resolution and tests.
+
+
+### SELLER-VERIFICATION-POLICY-MANAGEMENT-1 — owner continuation
+
+Previous persistence head:
+15da6b750bcc39739cc30b27546b458623edf316.
+CI 46702292160 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized source paths:
+- src/lib/server/services/seller-verification-policy-service.ts
+- src/lib/server/services/seller-verification-policy-service.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal administrator-only candidate policy creation
+and append-only revision management.
+
+Use canonical server actor, active account, unscoped admin grant,
+strict input, market/entity scope validation, expected revision,
+unique database indexes and atomic attributed audit.
+
+Revision zero permits initial creation only.
+Existing policies require exact latest revision.
+Return safe policy/revision identifiers, not internal rationale.
+
+No publication, activation, provider integration, legal approval,
+seller approval, raw documents, routes, new dependencies,
+bootstrap, deployment or main merge.
+
+Concurrent authorization revocation ordering, sensitive-operation
+step-up, database permission enforcement and MongoDB integration
+verification remain mandatory before exposing this service.

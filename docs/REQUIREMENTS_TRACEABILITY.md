@@ -1204,3 +1204,17 @@ Prior review start automated CI 46663728939 passed. New decision service/test he
 - No authoritative policies or evidence providers activated.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: immutable policy identity and revision persistence.
+
+
+## SELLER-VERIFICATION-POLICY-PERSISTENCE-1 — verified
+
+- Code head: 15da6b750bcc39739cc30b27546b458623edf316.
+- CI 46702292160 completed successfully.
+- 18 targeted model/evaluator tests passed.
+- Immutable candidate policy identities and revisions implemented.
+- Unique market/entity and policy/revision indexes declared.
+- Shared evaluator validation and append-only model safeguards.
+- No effective or published policy exists by default.
+- Database-level permissions and integration coverage remain open.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: authorized transactional candidate policy management.
