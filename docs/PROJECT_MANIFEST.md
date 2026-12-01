@@ -3811,3 +3811,46 @@ new dependencies, migration, deployment or main merge.
 
 Next: MongoDB publication/resolution integration testing,
 then seller evidence lifecycle implementation.
+
+
+### SELLER-VERIFICATION-PUBLICATION-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+ca93579b838714fa500c1f8ec6d45fee0713ce2f.
+CI 46706486246 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-publication-service.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify actual MongoDB publication transactions, competing
+publication sequences, audit rollback, exact revision
+retrieval, withdrawal, approval expiration and revocation.
+
+Use uniquely scoped synthetic test fixtures exclusively.
+Require loopback manticore_test database.
+Clean up only test-owned records.
+
+Synthetic authorization and governance adapters are
+restricted to the integration test.
+
+No production service modifications, live approval,
+provider activation, migration, dependencies, routes,
+seller approval, deployment or main merge.
+
+After verified integration, advance to seller verification
+subject and evidence lifecycle.
+
+Production governance, step-up and concurrent authorization
+revocation ordering remain separate blocked acceptance gates.

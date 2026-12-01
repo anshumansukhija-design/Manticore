@@ -1856,3 +1856,24 @@ Manifest 9921eb205d136f92b139e288a579b946b14dddf0; service 658234fa95d6f42afc357
 - Publication-specific MongoDB integration coverage pending.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: effective-policy retrieval.
+
+
+## SELLER-VERIFICATION-EFFECTIVE-POLICY-1 — verified
+
+- Head: ca93579b838714fa500c1f8ec6d45fee0713ce2f.
+- CI 46706486246 completed successfully.
+- 74 combined targeted local tests passed.
+- Database-backed exact published revision retrieval.
+- Missing, withdrawn, expired and revoked policy denial.
+- Mandatory trusted governance validator.
+- Restricted policy snapshot without internal approval details.
+- Production governance validator remains unavailable.
+- Snapshot resolution is not seller approval authority.
+- Concurrent revocation ordering remains outstanding.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: publication and effective-policy integration testing.
+
+Maintenance observation:
+CI 46705691174 reported Node.js 20 deprecation warnings
+for actions/checkout@v4 and actions/setup-node@v4.
+Schedule workflow modernization as a separate verified batch.
