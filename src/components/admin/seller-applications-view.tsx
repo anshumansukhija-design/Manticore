@@ -96,13 +96,13 @@ export function SellerApplicationsView({
               Business name or application ID
               <input className="min-h-11 rounded-md border border-[var(--line)] bg-white px-3" name="search" type="search" minLength={2} maxLength={64} defaultValue={typeof search === "string" ? search.slice(0, 64) : ""} />
             </label>
-            <label className="grid gap-1">
-              Status
-              <select className="min-h-11 rounded-md border border-[var(--line)] bg-white px-3" name="status" defaultValue={typeof status === "string" ? status : ""}>
+            <div className="grid gap-1">
+              <label htmlFor="application-status">Status</label>
+              <select id="application-status" className="min-h-11 rounded-md border border-[var(--line)] bg-white px-3" name="status" defaultValue={typeof status === "string" ? status : ""}>
                 <option value="">All submitted statuses</option>
                 {Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
-            </label>
+            </div>
             <button className={button} type="submit">Filter applications</button>
           </form>
           <section id="application-results" aria-labelledby="results-title" tabIndex={-1} className="space-y-4">
