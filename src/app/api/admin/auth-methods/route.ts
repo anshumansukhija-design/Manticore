@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { boundedJson } from "@/lib/server/auth/admin-step-up-route-handlers";
+import { configuredStepUpOrigin, isSameOriginStepUpMutation, STEP_UP_PROOF_COOKIE, stepUpCookieOptions } from "@/lib/server/auth/admin-step-up-http";
 import { z } from "zod";
 import {
   AUTH_METHOD_IDS,
@@ -95,11 +97,13 @@ export function createAuthMethodSettingsHandlers(dependencies: {
   getSnapshot?: () => Promise<AuthMethodSettingsSnapshotResult>;
   updateSettings?: (input: unknown) => Promise<AuthMethodSettingsUpdateResult>;
   getReadiness?: () => AuthMethodReadiness[];
+  getOrigin?: typeof configuredStepUpOrigin;
 } = {}) {
   const getAccount = dependencies.getAccount ?? getCurrentAccount;
   const getSnapshot = dependencies.getSnapshot ?? (() => getAuthMethodSettingsSnapshot());
   const updateSettings = dependencies.updateSettings ?? updateAuthMethodSettings;
   const getReadiness = dependencies.getReadiness ?? getAuthMethodReadiness;
+  const getOrigin = dependencies.getOrigin ?? configuredStepUpOrigin;
 
   async function authorize(): Promise<{ account: CurrentAccount } | { response: NextResponse }> {
     const account = await getAccount().catch(() => null);
@@ -173,10 +177,16 @@ export function createAuthMethodSettingsHandlers(dependencies: {
   async function PATCH(request: Request) {
     const authorization = await authorize();
     if ("response" in authorization) return authorization.response;
+    const origin = getOrigin();
+    if (!origin || !isSameOriginStepUpMutation(request, origin)) {
+      return NextResponse.json({ error: "Invalid request origin." }, {
+        status: 403, headers: { "Cache-Control": "no-store" },
+      });
+    }
 
     let body: unknown;
     try {
-      body = await request.json();
+      body = await boundedJson(request);
     } catch {
       return NextResponse.json(
         { error: "Request body must be valid JSON." },
@@ -192,17 +202,31 @@ export function createAuthMethodSettingsHandlers(dependencies: {
       );
     }
 
+    // Reject ambiguous duplicate cookies rather than trusting the first value.
+    const proofs = (request.headers.get("cookie") ?? "").split(";")
+      .map((part) => part.trim()).filter((part) => part.startsWith(STEP_UP_PROOF_COOKIE + "="))
+      .map((part) => part.slice(STEP_UP_PROOF_COOKIE.length + 1));
+    const clearProof = (response: NextResponse) => {
+      response.cookies.set(STEP_UP_PROOF_COOKIE, "", stepUpCookieOptions(0));
+      return response;
+    };
+    if (proofs.length !== 1 || !/^[a-f0-9]{64}$/.test(proofs[0])) {
+      return clearProof(NextResponse.json({ error: "Fresh administrator authentication required." }, {
+        status: 403, headers: { "Cache-Control": "no-store" },
+      }));
+    }
     let result: AuthMethodSettingsUpdateResult;
     try {
       result = await updateSettings({
         ...parsed.data,
         requestId: randomUUID(),
+        stepUpProof: proofs[0],
       });
     } catch {
-      return NextResponse.json(
+      return clearProof(NextResponse.json(
         { error: "Authentication settings are temporarily unavailable." },
         { status: 503, headers: { "Cache-Control": "no-store" } },
-      );
+      ));
     }
 
     if (!result.ok) {
@@ -218,12 +242,12 @@ export function createAuthMethodSettingsHandlers(dependencies: {
           : result.code === "unauthenticated"
             ? "Authentication required."
             : result.code === "forbidden"
-              ? "Administrator access required."
+              ? "Administrator access or fresh authentication required."
               : "Invalid authentication settings request.";
-      return NextResponse.json(
+      return clearProof(NextResponse.json(
         { error: message },
         { status, headers: { "Cache-Control": "no-store" } },
-      );
+      ));
     }
 
     try {
@@ -231,14 +255,14 @@ export function createAuthMethodSettingsHandlers(dependencies: {
         revision: result.revision,
         methods: result.methods,
       };
-      return responseFrom(snapshot, getReadiness());
+      return clearProof(responseFrom(snapshot, getReadiness()));
     } catch {
       // The settings mutation is committed by the service; a response-generation
       // failure must not leak internals or suggest that the transaction rolled back.
-      return NextResponse.json(
+      return clearProof(NextResponse.json(
         { error: "Authentication settings were saved; refresh to verify the current state." },
         { status: 503, headers: { "Cache-Control": "no-store" } },
-      );
+      ));
     }
   }
 
