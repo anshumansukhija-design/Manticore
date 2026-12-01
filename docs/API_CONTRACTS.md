@@ -379,3 +379,41 @@ operational acceptance have been established.
 Unit tests use synthetic authorization and do not prove
 real governance authority, database rollback or
 production readiness.
+
+
+## Internal effective seller verification policy resolution
+
+Operation: resolveEffectiveSellerVerificationPolicy.
+
+Strict scope input: marketId and sellerType.
+
+Within the existing transactional repository boundary,
+retrieve identity, latest publication, exact candidate,
+referenced approval and revocation record.
+
+Reuse structural revision and approval checks.
+No newest-candidate substitution or historical fallback.
+
+A trusted governance validator is mandatory and must
+independently establish actual governance authority,
+scope, validity and absence of supersession.
+
+No production validator is installed.
+
+Success returns only policy, revisionId,
+publicationSequence and evaluatedAt.
+
+Failures: invalid, unpublished, withdrawn,
+approval_invalid, governance_required,
+governance_denied and unavailable.
+
+No approver identity, private rationale or governance
+decision identifier is returned.
+
+This is an internal point-in-time snapshot, not seller
+approval authority or permission to activate a market.
+Caller authorization, fresh mutation-time validation,
+concurrent revocation ordering, publication database
+integration tests and operational acceptance remain open.
+
+No HTTP endpoint or policy activation is introduced.
