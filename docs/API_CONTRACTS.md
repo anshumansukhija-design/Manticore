@@ -329,3 +329,8 @@ Server-only `readLatestSellerApplicationFeedback()` reuses the owner-only read a
 
 
 Internal `publishSellerVerificationPolicy` accepts market, sellerType, expectedPolicyId (null for first publication), and strict policy contents. Requires active admin authority and trusted server-only configuration approval; absent approval denies. Returns policyId/version after atomic version insertion, head CAS and audit. Internal `assignSellerVerificationMarket` accepts applicationId, market and expectedUpdatedAt; requires active draft owner, trusted approval and effective applicable policy, then atomically binds the initial market and audits. Neither command is publicly exposed; actual approval integration is absent. Both use existing failure vocabulary. No scheduled publication or market reassignment.
+
+
+### Internal seller management read foundation
+
+`readOwnedSellerProfile()` returns a minimal bound owner profile or null after active session check. `readManagedShop(shopId)` returns minimal shop metadata only for an exact active seller grant, approved bound seller and active owner. `listManagedShops({ after? })` uses a 20-candidate grant cursor and returns shops plus nextCursor (null at end); inaccessible relationships are omitted, short/empty pages may have a next cursor. No owner account ID, grant identity or private verification data. No administrator override, implicit owner grant, new public endpoint or mutation.
