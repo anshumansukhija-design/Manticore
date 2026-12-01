@@ -1454,3 +1454,20 @@ Previous review-start source CI [46663728939](https://github.com/anshumansukhija
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: transactional publication orchestration with a
   mandatory trusted authorization boundary.
+
+
+## SELLER-VERIFICATION-POLICY-PUBLICATION-SERVICE-1 — verified
+
+- Head: ee76db3ca54104fd3a73c0fc6ab13c27b16051a5.
+- CI 46705691174 completed successfully.
+- 63 combined targeted local tests passed.
+- Transactional publication and withdrawal orchestration.
+- Trusted authorization adapter is mandatory.
+- Exact revision, approval, revocation and sequence checks.
+- Publication and attributed audit share a transaction.
+- Production authorization adapter remains unavailable.
+- Genuine governance, action-specific step-up and concurrent
+  revocation ordering remain outstanding.
+- Publication-specific MongoDB integration coverage pending.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: effective-policy retrieval.

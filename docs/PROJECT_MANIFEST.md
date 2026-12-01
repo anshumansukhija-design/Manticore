@@ -3760,3 +3760,54 @@ approval, deployment, bootstrap or main merge.
 
 Synthetic tests exercise the transaction orchestration
 without claiming production governance acceptance.
+
+
+### SELLER-VERIFICATION-EFFECTIVE-POLICY-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+ee76db3ca54104fd3a73c0fc6ab13c27b16051a5.
+CI 46705691174 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-effective-policy.ts
+- src/lib/server/services/seller-verification-effective-policy.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal read-only effective-policy resolution
+using existing transactional repository infrastructure.
+
+Retrieve policy identity by exact market/entity scope.
+Retrieve latest publication sequence and its exact revision,
+approval evidence and revocation record.
+
+Reuse structural approval validation. Never fall back to
+older publications or unpublished candidate revisions.
+
+Require a trusted transaction-bound governance validator.
+No default permissive governance validator exists.
+
+Return a restricted policy snapshot without internal
+approver identity, governance evidence or private rationale.
+
+A resolved snapshot is not approval authorization.
+Sensitive mutations require fresh transactional validation
+and ordering against concurrent revocation/publication.
+
+No HTTP routes, real governance approval, production
+authorization adapter, policy activation, seller approval,
+new dependencies, migration, deployment or main merge.
+
+Next: MongoDB publication/resolution integration testing,
+then seller evidence lifecycle implementation.
