@@ -4420,3 +4420,61 @@ deployment or main merge.
 
 Next: governed candidate creation and transactional
 agreement presentation/acceptance, then integration.
+
+
+### SELLER-AGREEMENTS-MANAGEMENT-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+bf132bd662b0865d1e1eb4f6b2cdc690f9edde40.
+CI 46717026747 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-agreement-management-service.ts
+- src/lib/server/services/seller-agreement-management-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement administrator-controlled immutable candidate
+agreement creation and bounded revision history.
+
+Require an active authenticated platform-wide admin.
+Use exact market/entity scope and expected latest version.
+
+Require a trusted transaction-bound content authorization
+adapter for candidate creation. Derive both content
+digests from verified content references, not client
+claims.
+
+The adapter must validate content identity, integrity,
+applicable authoring permissions, scope, action-bound
+step-up and concurrent authorization revocation ordering.
+
+Candidate version allocation, insertion and attributed
+audit must commit atomically.
+
+List scoped revision metadata using descending version
+cursor pagination and bounded page size.
+
+Return latest publication metadata separately from the
+candidate list. Publication metadata must not be
+represented as proof of current legal effectiveness.
+
+No automatic publication, replacement of existing records,
+raw legal content exposure, actual fee rates, production
+adapter, provider activation, deployment or main merge.
+
+Next: secure seller agreement presentation and
+transactional acceptance, then database integration
+and connected applicant/admin interfaces.

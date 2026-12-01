@@ -1499,3 +1499,22 @@ Next: subject lifecycle database integration.
 - No live agreement or fee rates approved.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: governed agreement publication.
+
+
+## SELLER-AGREEMENTS-PUBLICATION-1 — verified
+
+- Head: bf132bd662b0865d1e1eb4f6b2cdc690f9edde40.
+- CI 46717026747 completed successfully.
+- Complete registered local model/server unit suite:
+  528 passed, zero failures.
+- 24 additional publication and resolution tests.
+- Exact-version publication, increasing versions,
+  independent administrator and withdrawal safeguards.
+- Mandatory trusted governance validation.
+- No live legal/commercial agreement or fee rate approved.
+- Actual content storage, candidate management,
+  acceptance, notice delivery, scheduling and production
+  authorization remain outstanding.
+- Concurrent revocation ordering remains a release gate.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: candidate creation and bounded admin history.
