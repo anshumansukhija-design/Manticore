@@ -220,8 +220,6 @@ export function createFirstAdminOAuthTransactionRepository(): FirstAdminOAuthTra
       await AuthIdentity.create([{ provider, providerAccountId: subject, userId: new Types.ObjectId(userId) }], { session });
     },
     async enableProviderWithSerializationGuard(provider, userId, session) {
-      // System bootstrap, not a user-authored settings edit.
-      void userId;
       const initial = await AuthMethodSettings.findOneAndUpdate(
         { key: "primary" },
         { $setOnInsert: { key: "primary" } },
@@ -248,7 +246,31 @@ export function createFirstAdminOAuthTransactionRepository(): FirstAdminOAuthTra
         },
         { new: true, runValidators: true, session },
       ).lean();
-      return updated?.revision ?? null;
+      if (!updated) return null;
+      if (updated.revision !== initial.revision + 1 ||
+          !validSettings(updated.methods) ||
+          JSON.stringify([...updated.methods].sort((a, b) => a.position - b.position)) !==
+            JSON.stringify([...nextMethods].sort((a, b) => a.position - b.position))) {
+        throw new Error("Invalid bootstrap settings version");
+      }
+      await AuditEvent.create([{
+        actorType: "system",
+        actorUserId: null,
+        action: "auth.methods.bootstrapped",
+        targetType: "auth_method_settings",
+        targetId: "primary",
+        scopeType: "bootstrap_owner",
+        scopeId: userId,
+        outcome: "success",
+        reason: "One-time controlled first administrator settings bootstrap",
+        requestId: null,
+        changedFields: ["methods", "revision", "updatedBy", "changeReason"],
+        authSettingsTransition: {
+          before: { revision: initial.revision, methods: initial.methods },
+          after: { revision: updated.revision, methods: updated.methods },
+        },
+      }], { session });
+      return updated.revision;
     },
     async createAdminGrant(userId, session) {
       await AccessGrant.create([{
