@@ -78,6 +78,8 @@ const shopSchema = new Schema(
       maxlength: 2000,
       default: "",
     },
+    // Serializes dependent listing mutations with shop lifecycle changes.
+    managementWriteToken: { type: String, select: false },
     status: {
       type: String,
       enum: ["draft", "pendingReview", "active", "paused", "suspended", "closed"],
