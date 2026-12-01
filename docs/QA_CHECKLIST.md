@@ -1166,3 +1166,23 @@ Next: subject lifecycle database integration.
 - Concurrent revocation ordering remains a release gate.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: candidate creation and bounded admin history.
+
+
+## SELLER-AGREEMENTS-MANAGEMENT-1 — verified
+
+- Head: 36a033ba5402e6214b6b06830957eae56c5dd55b.
+- CI 46719223773 completed successfully.
+- Complete registered model/server unit suite:
+  545 passed, zero failures.
+- Targeted agreement suite: 54 passed.
+- 17 additional agreement management tests.
+- Candidate creation, verified content fingerprints,
+  consecutive versions and bounded admin history.
+- Initial test fixture substring collision corrected
+  using exact value and field allowlists.
+- No security rule weakened.
+- Production content storage, legal governance,
+  acceptance, notice delivery and concurrent
+  revocation safeguards remain outstanding.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: secure agreement preparation and acceptance.

@@ -4478,3 +4478,71 @@ adapter, provider activation, deployment or main merge.
 Next: secure seller agreement presentation and
 transactional acceptance, then database integration
 and connected applicant/admin interfaces.
+
+
+### SELLER-AGREEMENTS-ACCEPTANCE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+36a033ba5402e6214b6b06830957eae56c5dd55b.
+CI 46719223773 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-agreement-acceptance-service.ts
+- src/lib/server/services/seller-agreement-acceptance-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Connect current owned seller application, verification
+subject and exact effective agreement inside one
+transaction.
+
+Implement applicant-safe agreement preparation with
+bounded plain-text documents and independent SHA-256
+content verification against the effective revision.
+
+Require a trusted content/presentation adapter.
+A prepared presentation reference alone is not proof
+that the applicant saw or accepted the documents.
+
+Implement express agreement acceptance by the active
+authenticated applicant, subject to independently
+verified signer authority, presentation and applicable
+notice evidence.
+
+Reject stale application tokens, stale subjects,
+wrong market/entity, superseded agreements, incorrect
+content fingerprints and duplicate acceptance.
+
+Reuse the existing effective agreement resolver
+within the parent transaction and refresh governance
+validation before returning content or accepting.
+
+Serialize acceptance against application mutations.
+Advance the application token, append immutable
+acceptance and attributed audit in one transaction.
+
+Return a bounded acceptance receipt.
+
+Conservatively restrict acceptance to draft and
+needsInformation onboarding applications.
+Delegated signing and post-approval reacceptance
+require separate governed workflows.
+
+No production authorization defaults, actual legal
+terms, external storage, public routes, live seller
+approval, dependencies, deployment or main merge.
+
+Next: agreement workflow database integration and
+functional applicant/admin onboarding interfaces.
