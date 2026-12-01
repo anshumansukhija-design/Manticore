@@ -1,8 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { auth } from "@/auth";
 import { ApplicationProgress } from "@/components/seller/application-progress";
-import { hasSessionAuthority } from "@/lib/server/auth/session-authority";
 import { readSellerOnboardingProgress } from "@/lib/server/services/seller-application-service";
 
 export const dynamic = "force-dynamic";
@@ -13,18 +11,7 @@ export const metadata: Metadata = {
 };
 
 async function ApplicantProgress() {
-  let progress: Awaited<ReturnType<typeof readSellerOnboardingProgress>>;
-  try {
-    const session = await auth();
-    const userId = session?.user?.id;
-    const binding = (session as { manticoreSessionId?: unknown } | null)?.manticoreSessionId;
-    progress = await hasSessionAuthority(userId, binding)
-      ? await readSellerOnboardingProgress({ resolveUserId: async () => userId })
-      : { ok: false, code: "unauthenticated" };
-  } catch {
-    progress = { ok: false, code: "unavailable" };
-  }
-  return <ApplicationProgress progress={progress} />;
+  return <ApplicationProgress progress={await readSellerOnboardingProgress()} />;
 }
 
 export default function SellerApplicationPage() {

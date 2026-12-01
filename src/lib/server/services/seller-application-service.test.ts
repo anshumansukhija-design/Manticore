@@ -36,7 +36,7 @@ function setup(overrides: Partial<SellerApplicationServiceRepository> = {}) {
     ...overrides,
   };
   return {
-    dependencies: { repository, resolveUserId: async () => owner, now: () => timestamp },
+    dependencies: { repository, resolveSession: async () => ({ userId: owner, sessionId: "a".repeat(64) }), now: () => timestamp },
     counts: () => ({ writes, audits }),
   };
 }
@@ -56,7 +56,7 @@ test("strict input rejects injected authority, invalid timestamp and invalid ide
     { ...input, expectedUpdatedAt: "2026-12-01" }, { ...input, applicationId: "bad" },
     { ...input, businessName: " " }, { ...input, sellerType: "unknown" },
   ]) assert.deepEqual(await submitSellerApplication(invalid, dependencies), { ok: false, code: "invalid" });
-  assert.deepEqual(await submitSellerApplication(input, { ...dependencies, resolveUserId: async () => null }),
+  assert.deepEqual(await submitSellerApplication(input, { ...dependencies, resolveSession: async () => null }),
     { ok: false, code: "unauthenticated" });
   assert.deepEqual(counts(), { writes: 0, audits: 0 });
 });
@@ -104,7 +104,7 @@ function draftSetup(current: SellerApplicationView | null = null) {
       assert.equal(value.userId, owner); assert.equal(value.applicationId, id); assert.ok(value.requestId); audits++;
     },
   };
-  return { repository, resolveUserId: async () => owner, counts: () => ({ inserts, audits }) };
+  return { repository, resolveSession: async () => ({ userId: owner, sessionId: "a".repeat(64) }), counts: () => ({ inserts, audits }) };
 }
 
 test("draft creation and owned retrieval expose only the applicant view", async () => {
@@ -126,7 +126,7 @@ test("draft creation denies injected fields, inactive actors, and nonwithdrawn e
   const inactive = { ...deps, repository: { ...deps.repository, findAccountStatus: async () => "suspended" } };
   assert.deepEqual(await createSellerApplicationDraft(draftInput, inactive), { ok: false, code: "forbidden" });
   assert.deepEqual(await readLatestSellerApplication(inactive), { ok: false, code: "forbidden" });
-  assert.deepEqual(await readLatestSellerApplication({ ...deps, resolveUserId: async () => "bad" }), { ok: false, code: "unauthenticated" });
+  assert.deepEqual(await readLatestSellerApplication({ ...deps, resolveSession: async () => "bad" }), { ok: false, code: "unauthenticated" });
   for (const status of ["draft", "submitted", "underReview", "needsInformation", "approved", "rejected"] as const) {
     const existing = draftSetup({ ...draftView, status });
     assert.deepEqual(await createSellerApplicationDraft(draftInput, existing), { ok: false, code: "conflict" });
@@ -173,7 +173,7 @@ function mutationSetup(current: SellerApplicationView = draftView) {
     },
     async appendMutationAudit(value) { assert.equal(value.userId, owner); audits++; },
   };
-  return { repository, resolveUserId: async () => owner, now: () => timestamp, counts: () => ({ writes, audits }) };
+  return { repository, resolveSession: async () => ({ userId: owner, sessionId: "a".repeat(64) }), now: () => timestamp, counts: () => ({ writes, audits }) };
 }
 const withdrawal = { applicationId: id, expectedUpdatedAt: timestamp.toISOString() };
 test("owned draft edit and submitted withdrawal advance token without changing version", async () => {
@@ -195,7 +195,7 @@ test("applicant mutations reject injection, stale tokens, foreign owner, inactiv
   assert.deepEqual(await withdrawSellerApplication({ ...withdrawal, userId: owner }, deps), { ok: false, code: "invalid" });
   assert.deepEqual(await withdrawSellerApplication(withdrawal, deps), { ok: false, code: "conflict" });
   assert.deepEqual(await editSellerApplicationDraft({ ...input, expectedUpdatedAt: new Date(+timestamp + 1).toISOString() }, deps), { ok: false, code: "conflict" });
-  assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, resolveUserId: async () => null }), { ok: false, code: "unauthenticated" });
+  assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, resolveSession: async () => null }), { ok: false, code: "unauthenticated" });
   assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, findAccountStatus: async () => "closed" } }), { ok: false, code: "forbidden" });
   assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, findOwnedView: async () => ({ ownerId: id, application: draftView }) } }), { ok: false, code: "not_found" });
   assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, repository: { ...deps.repository, mutate: async () => null } }), { ok: false, code: "conflict" });
@@ -233,7 +233,7 @@ function reviewSetup(overrides: Partial<ReturnType<typeof createSellerReviewStar
     },
     ...overrides,
   };
-  return { dependencies: { repository, resolveUserId: async () => reviewerId, now: () => timestamp },
+  return { dependencies: { repository, resolveSession: async () => ({ userId: reviewerId, sessionId: "a".repeat(64) }), now: () => timestamp },
     counts: () => ({ writes, audits }) };
 }
 
@@ -252,7 +252,7 @@ test("review start rejects injected authority, non-admin, revoked and scoped gra
     { ...reviewInput, reviewedBy: reviewerId }, { ...reviewInput, expectedUpdatedAt: "bad" }]) {
     assert.deepEqual(await startSellerApplicationReview(invalid, dependencies), { ok: false, code: "invalid" });
   }
-  assert.deepEqual(await startSellerApplicationReview(reviewInput, { ...dependencies, resolveUserId: async () => null }),
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, { ...dependencies, resolveSession: async () => null }),
     { ok: false, code: "unauthenticated" });
   for (const grants of [
     [],
@@ -306,7 +306,7 @@ function decisionSetup(overrides: Partial<ReturnType<typeof createSellerReviewDe
     },
     ...overrides,
   };
-  return { dependencies: { repository, resolveUserId: async () => reviewerId, now: () => timestamp },
+  return { dependencies: { repository, resolveSession: async () => ({ userId: reviewerId, sessionId: "a".repeat(64) }), now: () => timestamp },
     counts: () => ({ writes, audits }) };
 }
 
@@ -328,7 +328,7 @@ test("review decisions reject invalid input, approval, injected authority, and u
     { ...decisionInput, decisionNote: "Invalid\nreason" }, { ...decisionInput, reviewerId },
     { ...decisionInput, sellerProfileId: id }, { ...decisionInput, expectedUpdatedAt: "bad" },
   ]) assert.deepEqual(await decideSellerApplicationReview(invalid, dependencies), { ok: false, code: "invalid" });
-  assert.deepEqual(await decideSellerApplicationReview(decisionInput, { ...dependencies, resolveUserId: async () => null }),
+  assert.deepEqual(await decideSellerApplicationReview(decisionInput, { ...dependencies, resolveSession: async () => null }),
     { ok: false, code: "unauthenticated" });
   for (const override of [
     { findAccountStatus: async () => "suspended" },

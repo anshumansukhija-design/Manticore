@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
-import { test, after } from "node:test";
+import { test, after, afterEach } from "node:test";
+import { randomBytes } from "node:crypto";
 import mongoose, { Types } from "mongoose";
+import { registerSessionAuthority, revokeSessionAuthority } from "../auth/session-authority";
+import { SessionAuthority } from "../models/session-authority";
 import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
@@ -8,6 +11,36 @@ import { AccessGrant } from "../models/access-grant";
 import { fenceActiveAccount, fenceActiveGrant } from "../auth/transactional-authorization";
 import { listAdminSellerApplications, readAdminSellerApplication, readLatestSellerApplicationFeedback, readSellerOnboardingProgress } from "./seller-application-service";
 import { decideSellerApplicationReview, createSellerReviewDecisionRepository, startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
+
+const bindings = new Map<string, string>();
+
+async function createFixtureAccounts(input: { _id: Types.ObjectId; email: string; status?: string } | { _id: Types.ObjectId; email: string; status?: string }[]) {
+  const accounts = Array.isArray(input) ? input : [input];
+  await UserAccount.create(accounts);
+  await SessionAuthority.init();
+  for (const account of accounts) {
+    const userId = account._id.toHexString();
+    const sessionId = randomBytes(32).toString("hex");
+    bindings.set(userId, sessionId);
+    assert.equal(await mongoose.connection.transaction(session => registerSessionAuthority(
+      userId, sessionId, new Date(Date.now() + 120_000), session,
+    )), true);
+  }
+}
+
+function fixtureIdentity(userId: string) {
+  const sessionId = bindings.get(userId);
+  assert.ok(sessionId);
+  return { userId, sessionId };
+}
+
+afterEach(async () => {
+  if (!bindings.size) return;
+  const users = [...bindings.keys()];
+  await SessionAuthority.deleteMany({ userId: { $in: users } });
+  await AuditEvent.collection.deleteMany({ targetType: "session_authority", scopeId: { $in: users } });
+  bindings.clear();
+});
 
 test("seller submission transaction enforces ownership, stale tokens, concurrency and audit rollback", async () => {
   const uri = process.env.MONGODB_URI;
@@ -21,11 +54,11 @@ test("seller submission transaction enforces ownership, stale tokens, concurrenc
   const owner = new Types.ObjectId(), foreign = new Types.ObjectId(), id = new Types.ObjectId();
   const target = id.toHexString();
   const repository = createSellerApplicationServiceRepository();
-  const dependencies = { repository, resolveUserId: async () => owner.toHexString() };
+  const dependencies = { repository, resolveSession: async () => fixtureIdentity(owner.toHexString()) };
   const read = () => SellerApplication.findById(id);
   const auditCount = () => AuditEvent.countDocuments({ targetType: "seller_application", targetId: target });
   try {
-    await UserAccount.create([
+    await createFixtureAccounts([
       { _id: owner, email: owner.toHexString() + "@example.test", status: "active" },
       { _id: foreign, email: foreign.toHexString() + "@example.test", status: "active" },
     ]);
@@ -33,7 +66,7 @@ test("seller submission transaction enforces ownership, stale tokens, concurrenc
       _id: id, userId: owner, businessName: "Initial business", sellerType: "individual",
     });
     const input = { applicationId: target, expectedUpdatedAt: draft.updatedAt.toISOString(), businessName: "Updated business", sellerType: "business" };
-    assert.deepEqual(await submitSellerApplication(input, { ...dependencies, resolveUserId: async () => foreign.toHexString() }),
+    assert.deepEqual(await submitSellerApplication(input, { ...dependencies, resolveSession: async () => fixtureIdentity(foreign.toHexString()) }),
       { ok: false, code: "not_found" });
     await UserAccount.updateOne({ _id: owner }, { $set: { status: "suspended" } });
     assert.deepEqual(await submitSellerApplication(input, dependencies), { ok: false, code: "forbidden" });
@@ -70,6 +103,15 @@ test("seller submission transaction enforces ownership, stale tokens, concurrenc
     assert.equal(final?.sellerProfileId, null);
     assert.equal(final?.applicationVersion, 1);
     assert.equal(await auditCount(), 2);
+    const identity = fixtureIdentity(owner.toHexString());
+    assert.equal(await repository.runTransaction(session => revokeSessionAuthority(
+      identity.userId, identity.sessionId, { kind: "user", identity }, session,
+    )), true);
+    assert.deepEqual(await readLatestSellerApplication({ resolveSession: dependencies.resolveSession }), { ok: false, code: "forbidden" });
+    assert.deepEqual(await withdrawSellerApplication({
+      applicationId: target, expectedUpdatedAt: final!.updatedAt.toISOString(),
+    }, { resolveSession: dependencies.resolveSession }), { ok: false, code: "forbidden" });
+    assert.equal(await auditCount(), 2);
   } finally {
     await AuditEvent.collection.deleteMany({ targetType: "seller_application", targetId: target });
     await SellerApplication.collection.deleteOne({ _id: id });
@@ -92,12 +134,12 @@ test("draft creation, retrieval, version allocation and audit are isolated and t
   const owner = new Types.ObjectId(), foreign = new Types.ObjectId();
   const ownerId = owner.toHexString();
   const repository = createSellerApplicationDraftRepository();
-  const deps = { repository, resolveUserId: async () => ownerId };
+  const deps = { repository, resolveSession: async () => fixtureIdentity(ownerId) };
   const input = { businessName: "Test seller", sellerType: "business" };
   const count = () => SellerApplication.countDocuments({ userId: owner });
   const audits = () => AuditEvent.countDocuments({ actorUserId: owner, action: "seller.application.draft_created" });
   try {
-    await UserAccount.create([
+    await createFixtureAccounts([
       { _id: owner, email: ownerId + "@example.test", status: "active" },
       { _id: foreign, email: foreign.toHexString() + "@example.test", status: "active" },
     ]);
@@ -116,7 +158,7 @@ test("draft creation, retrieval, version allocation and audit are isolated and t
     assert.equal(first.application.status, "draft");
     assert.deepEqual(Object.keys(first.application).sort(),
       ["applicationId", "applicationVersion", "businessName", "sellerType", "status", "updatedAt", "submittedAt"].sort());
-    assert.deepEqual(await readLatestSellerApplication({ ...deps, resolveUserId: async () => foreign.toHexString() }),
+    assert.deepEqual(await readLatestSellerApplication({ ...deps, resolveSession: async () => fixtureIdentity(foreign.toHexString()) }),
       { ok: true, application: null });
     await UserAccount.updateOne({ _id: owner }, { $set: { status: "closed" } });
     assert.deepEqual(await readLatestSellerApplication(deps), { ok: false, code: "forbidden" });
@@ -162,16 +204,16 @@ test("draft edit and submitted withdrawal are transactional and reject concurren
   const owner = new Types.ObjectId(), foreign = new Types.ObjectId(), id = new Types.ObjectId();
   const target = id.toHexString();
   const repository = createSellerApplicationMutationRepository();
-  const deps = { repository, resolveUserId: async () => owner.toHexString() };
+  const deps = { repository, resolveSession: async () => fixtureIdentity(owner.toHexString()) };
   const audits = () => AuditEvent.countDocuments({ targetId: target });
   try {
-    await UserAccount.create([
+    await createFixtureAccounts([
       { _id: owner, email: owner.toHexString() + "@example.test", status: "active" },
       { _id: foreign, email: foreign.toHexString() + "@example.test", status: "active" },
     ]);
     const draft = await SellerApplication.create({ _id: id, userId: owner, businessName: "Initial shop", sellerType: "business" });
     const input = { applicationId: target, expectedUpdatedAt: draft.updatedAt.toISOString(), businessName: "Saved shop", sellerType: "business" };
-    assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, resolveUserId: async () => foreign.toHexString() }), { ok: false, code: "not_found" });
+    assert.deepEqual(await editSellerApplicationDraft(input, { ...deps, resolveSession: async () => fixtureIdentity(foreign.toHexString()) }), { ok: false, code: "not_found" });
     const failing = { ...deps, repository: { ...repository, appendMutationAudit: async () => { throw new Error("Injected failure"); } } };
     assert.deepEqual(await editSellerApplicationDraft(input, failing), { ok: false, code: "unavailable" });
     assert.equal((await SellerApplication.findById(id))?.businessName, "Initial shop");
@@ -181,7 +223,7 @@ test("draft edit and submitted withdrawal are transactional and reject concurren
     assert.equal(edits.filter(r => !r.ok && r.code === "conflict").length, 1);
     const saved = await SellerApplication.findById(id);
     assert.equal(saved?.businessName, "Saved shop"); assert.ok(saved);
-    const submission = await submitSellerApplication({ ...input, expectedUpdatedAt: saved.updatedAt.toISOString() }, { resolveUserId: deps.resolveUserId });
+    const submission = await submitSellerApplication({ ...input, expectedUpdatedAt: saved.updatedAt.toISOString() }, { resolveSession: deps.resolveSession });
     assert.ok(submission.ok);
     const withdrawal = { applicationId: target, expectedUpdatedAt: submission.updatedAt };
     assert.deepEqual(await withdrawSellerApplication(withdrawal, failing), { ok: false, code: "unavailable" });
@@ -213,11 +255,11 @@ test("review start requires active platform admin and atomically races applicant
   const owner = new Types.ObjectId(), reviewer = new Types.ObjectId(), id = new Types.ObjectId();
   const target = id.toHexString(), reviewerId = reviewer.toHexString();
   const repository = createSellerReviewStartRepository();
-  const deps = { repository, resolveUserId: async () => reviewerId };
+  const deps = { repository, resolveSession: async () => fixtureIdentity(reviewerId) };
   const read = () => SellerApplication.findById(id);
   const auditCount = () => AuditEvent.countDocuments({ targetType: "seller_application", targetId: target });
   try {
-    await UserAccount.create([
+    await createFixtureAccounts([
       { _id: owner, email: owner.toHexString() + "@example.test", status: "active" },
       { _id: reviewer, email: reviewerId + "@example.test", status: "active" },
     ]);
@@ -244,7 +286,7 @@ test("review start requires active platform admin and atomically races applicant
     assert.equal(await auditCount(), 0);
     const [started, withdrawn] = await Promise.all([
       startSellerApplicationReview(input, deps),
-      withdrawSellerApplication(input, { resolveUserId: async () => owner.toHexString() }),
+      withdrawSellerApplication(input, { resolveSession: async () => fixtureIdentity(owner.toHexString()) }),
     ]);
     assert.equal(Number(started.ok) + Number(withdrawn.ok), 1);
     const loser = started.ok ? withdrawn : started;
@@ -281,12 +323,12 @@ test("review decisions retain private rationale through resubmission and reject 
   const owner = new Types.ObjectId(), reviewer = new Types.ObjectId(), id = new Types.ObjectId();
   const target = id.toHexString(), reviewerId = reviewer.toHexString(), ownerId = owner.toHexString();
   const repository = createSellerReviewDecisionRepository();
-  const deps = { repository, resolveUserId: async () => reviewerId };
-  const startDeps = { repository: createSellerReviewStartRepository(), resolveUserId: deps.resolveUserId };
-  const applicant = { resolveUserId: async () => ownerId };
+  const deps = { repository, resolveSession: async () => fixtureIdentity(reviewerId) };
+  const startDeps = { repository: createSellerReviewStartRepository(), resolveSession: deps.resolveSession };
+  const applicant = { resolveSession: async () => fixtureIdentity(ownerId) };
   const auditFilter = { targetType: "seller_application", targetId: target };
   try {
-    await UserAccount.create([
+    await createFixtureAccounts([
       { _id: owner, email: ownerId + "@example.test", status: "active" },
       { _id: reviewer, email: reviewerId + "@example.test", status: "active" },
     ]);
@@ -320,11 +362,14 @@ test("review decisions retain private rationale through resubmission and reject 
       { ok: true, feedback: "more_information_requested" });
     assert.deepEqual(await readSellerOnboardingProgress(applicant), {
       ok: true, application: ownView.application, nextStep: "update_and_resubmit", feedback: "more_information_requested",
+      history: [{ kind: "information_requested", occurredAt: (await AuditEvent.findOne({
+        targetId: target, action: "seller.application.information_requested",
+      }).orFail()).createdAt.toISOString() }], hasMoreHistory: false,
     });
-    assert.deepEqual(await readSellerOnboardingProgress({ resolveUserId: deps.resolveUserId }), {
-      ok: true, application: null, nextStep: "start_new_draft", feedback: null,
+    assert.deepEqual(await readSellerOnboardingProgress({ resolveSession: deps.resolveSession }), {
+      ok: true, application: null, nextStep: "start_new_draft", feedback: null, history: [], hasMoreHistory: false,
     });
-    assert.deepEqual(await readLatestSellerApplicationFeedback({ resolveUserId: deps.resolveUserId }),
+    assert.deepEqual(await readLatestSellerApplicationFeedback({ resolveSession: deps.resolveSession }),
       { ok: true, feedback: null });
     const resubmitted = await submitSellerApplication({
       applicationId: target, expectedUpdatedAt: first.updatedAt, businessName: "Updated business", sellerType: "business",
@@ -373,14 +418,17 @@ test("seller administration reads bounded submitted data only for active unscope
   const peers = Array.from({ length: 22 }, () => new Types.ObjectId());
   const businessName = "Queue [literal] " + owner.toHexString();
   const submittedAt = new Date();
-  const dependencies = { resolveUserId: async () => reviewer.toHexString() };
+  const dependencies = { resolveSession: async () => fixtureIdentity(reviewer.toHexString()) };
   const query = { search: businessName.toLowerCase() };
   try {
-    await UserAccount.create({ _id: reviewer, email: reviewer.toHexString() + "@example.test", status: "active" });
-    assert.deepEqual(await listAdminSellerApplications(query, { resolveUserId: async () => null }),
+    await createFixtureAccounts({ _id: reviewer, email: reviewer.toHexString() + "@example.test", status: "active" });
+    assert.deepEqual(await listAdminSellerApplications(query, { resolveSession: async () => null }),
       { ok: false, code: "unauthenticated" });
     assert.deepEqual(await listAdminSellerApplications(query, dependencies), { ok: false, code: "forbidden" });
     const grant = await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
+    assert.deepEqual(await listAdminSellerApplications(query, {
+      resolveSession: async () => ({ userId: reviewer.toHexString(), sessionId: randomBytes(32).toString("hex") }),
+    }), { ok: false, code: "forbidden" });
     await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "suspended" } });
     assert.deepEqual(await listAdminSellerApplications(query, dependencies), { ok: false, code: "forbidden" });
     await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "active" } });
@@ -450,7 +498,7 @@ test("a stale authorization snapshot cannot commit after account or grant revoca
   const repository = createSellerReviewStartRepository();
   const audit = { targetType: "seller_application", targetId: appId };
   try {
-    await UserAccount.create({ _id: reviewer, email: reviewerId + "@example.test" });
+    await createFixtureAccounts({ _id: reviewer, email: reviewerId + "@example.test" });
     const grant = await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
     const seller = await AccessGrant.create({ userId: reviewer, role: "seller", scopeId: shop, grantedBy: owner });
     const application = await SellerApplication.create({
@@ -458,6 +506,7 @@ test("a stale authorization snapshot cannot commit after account or grant revoca
       status: "submitted", submittedAt: new Date(),
     });
     const revoke = { status: "revoked", revokedAt: new Date(), revokedBy: owner };
+    const originalToken = (await UserAccount.findById(reviewer).select("+authorizationWriteToken"))?.authorizationWriteToken;
     const cases = [
       async () => { await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "suspended" } }); },
       async () => { await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "closed" } }); },
@@ -468,7 +517,7 @@ test("a stale authorization snapshot cannot commit after account or grant revoca
       const result = await startSellerApplicationReview({
         applicationId: appId, expectedUpdatedAt: application.updatedAt.toISOString(),
       }, {
-        resolveUserId: async () => reviewerId,
+        resolveSession: async () => fixtureIdentity(reviewerId),
         repository: {
           ...repository,
           async runTransaction(work) {
@@ -487,7 +536,7 @@ test("a stale authorization snapshot cannot commit after account or grant revoca
       assert.ok(attempts >= 2);
       assert.equal((await SellerApplication.findById(app))?.status, "submitted");
       assert.equal(await AuditEvent.countDocuments(audit), 0);
-      assert.equal((await UserAccount.findById(reviewer).select("+authorizationWriteToken"))?.authorizationWriteToken, undefined);
+      assert.equal((await UserAccount.findById(reviewer).select("+authorizationWriteToken"))?.authorizationWriteToken, originalToken);
       await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "active" } });
     }
     let attempts = 0;

@@ -14,7 +14,7 @@
     "seed:demo-categories": "node --conditions=react-server --env-file-if-exists=.env --import=tsx src/lib/server/scripts/seed-demo-categories.ts",
     "test:integration": "node --conditions=react-server --env-file-if-exists=.env --import=tsx --test --test-concurrency=1 src/lib/server/auth/session-authority.integration.test.ts src/lib/server/services/category-service.integration.test.ts src/lib/server/services/public-catalogue.integration.test.ts src/lib/server/models/audit-event.integration.test.ts src/lib/server/auth/admin-step-up-proof.integration.test.ts src/lib/server/auth/admin-step-up-challenge.integration.test.ts src/lib/server/auth/admin-step-up-http.integration.test.ts src/lib/server/services/auth-method-settings-service.integration.test.ts src/lib/server/services/first-admin-bootstrap-service.integration.test.ts src/lib/server/services/first-admin-oauth-transaction.integration.test.ts src/lib/server/services/seller-application-service.integration.test.ts",
     "bootstrap:first-admin": "node --conditions=react-server --env-file-if-exists=.env --import=tsx src/lib/server/scripts/bootstrap-first-admin.ts",
-    "test:admin-ui": "node --import=tsx --test src/components/admin/auth-method-settings.test.tsx src/components/admin/seller-applications-view.test.tsx"
+    "test:admin-ui": "node --import=tsx --test src/components/admin/auth-method-settings.test.tsx src/components/admin/seller-applications-view.test.tsx src/components/seller/application-progress.test.tsx"
   },
   "dependencies": {
     "jose": "6.2.18",

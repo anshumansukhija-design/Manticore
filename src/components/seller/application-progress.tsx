@@ -1,3 +1,4 @@
+import React from "react";
 import type { readSellerOnboardingProgress } from "@/lib/server/services/seller-application-service";
 
 type Progress = Awaited<ReturnType<typeof readSellerOnboardingProgress>>;
@@ -18,6 +19,24 @@ const guidance = {
   decision_available: "A decision has been recorded.",
 };
 
+const historyLabels = {
+  draft_created: "Draft started",
+  draft_edited: "Draft saved",
+  submitted: "Application submitted",
+  withdrawn: "Application withdrawn",
+  review_started: "Review started",
+  information_requested: "More information requested",
+  rejected: "Application rejected",
+};
+
+const dateFormat = new Intl.DateTimeFormat("en", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "UTC",
+});
+
+function ApplicationTime({ value }: { value: string }) {
+  return <time dateTime={value}>{dateFormat.format(new Date(value))} UTC</time>;
+}
+
 export function ApplicationProgress({ progress }: { progress: Progress }) {
   if (!progress.ok) {
     return <p role="alert">{progress.code === "unauthenticated" || progress.code === "forbidden"
@@ -35,11 +54,22 @@ export function ApplicationProgress({ progress }: { progress: Progress }) {
           <dt>Application version</dt><dd>{application.applicationVersion}</dd>
           {application.submittedAt && <>
             <dt>Last submitted</dt>
-            <dd><time dateTime={application.submittedAt}>{new Intl.DateTimeFormat("en", {
-              dateStyle: "medium", timeStyle: "short", timeZone: "UTC",
-            }).format(new Date(application.submittedAt))} UTC</time></dd>
+            <dd><ApplicationTime value={application.submittedAt} /></dd>
           </>}
         </dl>
+      )}
+      {progress.history.length > 0 && (
+        <section aria-labelledby="application-history" className="space-y-2">
+          <h3 id="application-history" className="font-semibold">Application history</h3>
+          <ol className="space-y-2">
+            {progress.history.map(({ kind, occurredAt }, index) => (
+              <li key={`${occurredAt}:${kind}:${index}`} className="flex flex-wrap gap-x-3">
+                <span>{historyLabels[kind]}</span><ApplicationTime value={occurredAt} />
+              </li>
+            ))}
+          </ol>
+          {progress.hasMoreHistory && <p>Showing the 20 most recent events for this version.</p>}
+        </section>
       )}
     </section>
   );
