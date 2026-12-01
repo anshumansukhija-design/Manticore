@@ -3321,3 +3321,7 @@ Exact paths: `src/lib/server/models/admin-step-up-rate-limit.ts`, `src/lib/serve
 
 ### AUTH-SECURITY-STEPUP-HTTP-INTEGRATION-1
 Exact paths: `src/lib/server/auth/admin-step-up-http.integration.test.ts`, `package.json` (test:integration registration only). Verify real MongoDB concurrent per-actor/action rate limiting, persisted counts, new window and isolated actor behavior. Use fixed injected clock, random actors, loopback manticore_test only and targeted cleanup. No route exposure, activation, production data or merge. Exact-head CI required.
+
+
+### AUTH-SECURITY-STEPUP-ROUTES-1
+Exact implementation paths: `src/lib/server/auth/admin-step-up-route-handlers.ts`, `src/app/api/admin/auth-methods/step-up/route.ts`, `src/app/api/admin/auth-methods/step-up/callback/route.ts`. POST initiation requires canonical admin, configured HTTPS origin, bounded JSON, shared start rate limit; GET callback requires canonical admin, configured destination, original secure attempt cookie and callback rate limit. Use fixed Google authorization URL from internal flow, short-lived host-only HttpOnly cookies, fixed same-origin completion redirect, no proof or token in URL/JSON, no-store and no-referrer. Clear stale proof when starting and clear attempt on callback. Existing provider readiness remains fail-closed; no live activation. Subsequent exact-path test registration and PATCH consumption batch required before acceptance. No main changes or merge.
