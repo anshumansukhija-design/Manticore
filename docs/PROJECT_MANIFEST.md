@@ -3369,3 +3369,7 @@ Under the existing owner-approved security scope, add an optional explicit `roll
 
 ### AUTH-SECURITY-SINGLE-BRANCH-INTEGRATION-1
 Single-account development: consolidate the reviewed frontend source from `4adf42634b30558f9aeae63575990d44cd9801eb` into the current hardened backend branch, without merging either PR or changing main. Preserve backend test registration, dependencies and all security commits. Exact paths: `src/app/admin/page.tsx` (authentication navigation only), `src/app/admin/settings/authentication/page.tsx`, `src/components/admin/auth-method-settings.tsx`, `src/components/admin/auth-method-settings.test.tsx`, `package.json` (test:admin-ui script only). Existing CI workflow already runs the UI suite when present. The consolidated PR #9 becomes the full-stack review candidate; PR #11 remains intact as an archival source until combined verification and disposition. Verify exact changed paths and combined CI; no production configuration, provider activation, bootstrap execution or merge.
+
+
+### AUTH-SECURITY-CONSOLIDATED-REVIEW-1
+Exact paths: `docs/PROJECT_MANIFEST.md`, `docs/API_CONTRACTS.md`, `docs/MASTER_STATE.md`, `docs/BATCH_LOG.md`. Reconcile the now-verified combined authentication implementation and document outstanding live acceptance/security gates. Single active development branch and one milestone PR; preserve historical records as superseded rather than silently discard security evidence. No provider activation, bootstrap execution, main changes or merge. No code or dependency changes in this batch.
