@@ -884,3 +884,50 @@ connections remain required.
 
 No live seller approval, access grant or profile
 creation occurs in either operation.
+
+
+## Seller application interface — synthetic and isolated test
+
+Route: /seller/apply.
+
+Public navigation exposes the implemented seller
+application demonstration, not live seller registration.
+
+Default mode uses fictional applicant details and
+browser session storage. It supports explicit save,
+resume, simulated submission, simulated withdrawal
+and reset.
+
+No synthetic identifier or browser state establishes
+actual authenticated seller identity.
+
+The optional development test mode requires all of:
+
+- NODE_ENV=development
+- MANTICORE_SELLER_APPLICATION_TEST_UI=1
+- Exact loopback manticore_test direct-connection URI
+  enforced by the server-side test gate.
+
+Do not enable the test flag for normal storefront use.
+No flag or environment configuration is changed
+by this implementation.
+
+Test mode uses existing canonical authenticated
+latest-owned read, draft creation and draft editing
+services. Save uses strict command schemas,
+configured HTTPS Origin, existing service ownership
+and timestamp concurrency checks.
+
+Submission remains simulated in demo mode.
+No actual submission, acceptance, approval or
+verification upload mutation is exposed.
+
+Detailed reviewer feedback, live application status
+integration, protected documents, legal terms,
+authorization adapters and admin interface remain
+outstanding.
+
+Browser and accessibility acceptance still require
+actual responsive rendering and interaction checks.
+Production activation and concurrent authorization
+revocation safeguards remain release gates.

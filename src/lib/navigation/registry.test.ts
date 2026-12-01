@@ -33,7 +33,10 @@ test("planned account, seller and admin destinations stay hidden", () => {
 });
 
 test("footer utility destinations stay hidden until their pages are implemented", () => {
-  assert.equal(getNavigationItems("footer-sell").length, 0);
+  assert.deepEqual(
+    getNavigationItems("footer-sell").map(item => item.destination),
+    ["/seller/apply"],
+  );
   assert.equal(getNavigationItems("footer-support").length, 0);
   assert.equal(getNavigationItems("footer-legal").length, 0);
 });
@@ -57,7 +60,10 @@ test("current storefront navigation remains visible and duplicate desktop search
   assert.ok(header.some((item) => item.id === "EXP-HDR-004"));
   assert.ok(header.some((item) => item.id === "EXP-HDR-006"));
   assert.ok(!header.some((item) => item.id === "EXP-HDR-003"));
-  assert.ok(!header.some((item) => item.id === "EXP-HDR-007"));
+  assert.equal(
+    header.find(item => item.id === "EXP-HDR-007")?.destination,
+    "/seller/apply",
+  );
 
   const mobile = getNavigationItems("mobile-bottom");
   assert.deepEqual(mobile.map((item) => item.label), ["Home", "Categories", "Search"]);
@@ -115,4 +121,27 @@ test("mobile menus expose the complete five-item bottom bar and planned drawer i
   assert.ok(drawer.some((item) => item.label === "Orders" && !item.implemented));
   assert.ok(drawer.some((item) => item.label === "Market / delivery location" && !item.implemented));
   assert.ok(!drawer.some((item) => item.label === "Offers"), "offers stay hidden until active");
+});
+
+
+test("seller application links resolve consistently across storefront menus", () => {
+  for (const [surface, id] of [
+    ["header-top", "EXP-HDR-007"],
+    ["mobile-drawer", "EXP-DRAW-006"],
+    ["footer-sell", "FTR-SELL-001"],
+  ] as const) {
+    const item = getNavigationItems(surface)
+      .find(entry => entry.id === id);
+
+    assert.ok(item?.implemented);
+    assert.equal(item.destination, "/seller/apply");
+  }
+
+  assert.equal(
+    getNavigationItems("seller-portal", {
+      auth: "authenticated",
+      roles: ["seller"],
+    }).length,
+    0,
+  );
 });
