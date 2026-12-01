@@ -1184,3 +1184,6 @@ Assignment 003 manager review: exact submission a92dfd7c18461d4fb2e47197de65a8c5
 ### MANTICORE-CODEX-004 — SEC-EXT-03 / SEL-EXT-01
 
 SEC-EXT-03 partial. Persisted account/session authorization now participates in existing seller application transactions and administrator reads; step-up challenge/proof creation and settings changes fence authority and roll back denials. Revocation distinguishes actor and affected account. Internal lifecycle transitions invalidate session records atomically and preserve immutable evidence. Provider issuance, cross-device inventory, public recovery and credential changes, and accepted provider operations remain open. SEL-EXT-01 partial. Protected owner progress includes bounded audit-derived event labels and dates for the latest version. Executable onboarding, evidence/verification, agreements, appeals and pilot acceptance remain gated.
+
+
+Assignment 004 manager review: exact head fddabbdac5d60a5b6c0b084b52b3f3b6206c6259, CI 46679401457 succeeded. SEC-EXT-03 and SEL-EXT-01 partial: existing participating read/write boundaries and current-version safe history automated verified; no live issuance, executable onboarding, evidence/agreements or full acceptance. Neutral versioned evidence and agreement structure is within canonical SEL-EXT-01; legal and market configuration remain gated. See current MASTER_STATE.
