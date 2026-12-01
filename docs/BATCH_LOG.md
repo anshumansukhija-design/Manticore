@@ -1722,3 +1722,18 @@ Manifest 9921eb205d136f92b139e288a579b946b14dddf0; service 658234fa95d6f42afc357
   remain outstanding.
 - No provider activation, bootstrap execution, deployment
   or main merge.
+
+
+## SELLER-APPLICATION-ADMIN-READ-1 — verified
+
+- Code head: c4fd8ae8124a842262bf89a781bf8e665f6510d3.
+- CI 46698866216 completed successfully.
+- Evidence: https://github.com/anshumansukhija-design/Manticore/actions/runs/46698866216
+- Administrator-only internal queue and detail reads verified.
+- Strict projection, bounded cursor pagination, authorization
+  and private-draft exclusion.
+- Local unit tests: 21 passed, zero failed.
+- Production query-plan, privacy and live acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: controlled applicant feedback, verification evidence
+  and versioned agreements before approval.

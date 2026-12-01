@@ -807,3 +807,18 @@ Source/test head `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86`. Written checks: can
 
 ### Seller non-approval decisions — internal acceptance (2026-12-01)
 Source head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; written tests for strict input and no approval bypass, admin and direct self-review denial, invalid/stale state, atomic audit failure rollback, competing decisions, resubmission reason retention, safe applicant projection and absence of seller grants. Prior review-start CI 46663728939 success. New exact-head CI not yet observed. Free-text rationale is private, must exclude credentials/evidence documents/personal identifiers; enforce audit access/retention and safe applicant message contract before live exposure. No live routes or activation.
+
+
+## SELLER-APPLICATION-ADMIN-READ-1 — verified
+
+- Code head: c4fd8ae8124a842262bf89a781bf8e665f6510d3.
+- CI 46698866216 completed successfully.
+- Evidence: https://github.com/anshumansukhija-design/Manticore/actions/runs/46698866216
+- Administrator-only internal queue and detail reads verified.
+- Strict projection, bounded cursor pagination, authorization
+  and private-draft exclusion.
+- Local unit tests: 21 passed, zero failed.
+- Production query-plan, privacy and live acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: controlled applicant feedback, verification evidence
+  and versioned agreements before approval.

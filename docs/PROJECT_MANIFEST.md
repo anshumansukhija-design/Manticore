@@ -3441,3 +3441,23 @@ storage behavior. Do not expose internal rationale or reviewer identity.
 
 No approval, grant issuance, new routes, dependencies, deployment,
 provider activation, bootstrap or main merge.
+
+
+### SELLER-APPLICATION-FEEDBACK-1A — foundation
+
+Exact source paths:
+- src/lib/server/models/seller-application.ts
+- src/lib/server/models/seller-application.test.ts
+- src/lib/server/services/seller-application-service.ts
+
+Introduce bounded applicant feedback codes for existing
+businessName and sellerType fields only.
+Separate feedback from private decisionNote.
+Legacy records without feedback remain readable.
+Nonempty feedback permitted only in needsInformation.
+Clear current feedback atomically on resubmission.
+No invented KYC requirements, new routes, live activation,
+seller approval, deployment, bootstrap or merge.
+
+Subsequent batch: controlled review-command feedback writes,
+owned retrieval, integration tests and audit history.

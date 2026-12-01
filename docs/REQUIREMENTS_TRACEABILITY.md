@@ -1159,3 +1159,18 @@ Partial, implemented/unverified for new review-start code at `2a92d52a1ae488db6c
 
 ### SEL-01 / SEL-EXT-01 — non-approval review decision increment (2026-12-01)
 Prior review start automated CI 46663728939 passed. New decision service/test head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`: partial, implemented/unverified. Admin needs-information/rejection only, self-review denied, private reason retained in immutable attributed audit, no private reviewer data in applicant DTO. Existing resubmission behavior and rejection reapplication restriction preserved. Evidence: exact approved source paths and tests written; new CI pending. Actionable applicant-facing feedback remains unmet; separate controlled feedback/evidence contract required. Other pre-live dependencies: queue/read, assignment/conflict policy, evidence/agreements, approved seller profile/grants, revocation ordering SEC-EXT-03, audit access/retention, appeal/reapplication and protected UI/API. No live acceptance.
+
+
+## SELLER-APPLICATION-ADMIN-READ-1 — verified
+
+- Code head: c4fd8ae8124a842262bf89a781bf8e665f6510d3.
+- CI 46698866216 completed successfully.
+- Evidence: https://github.com/anshumansukhija-design/Manticore/actions/runs/46698866216
+- Administrator-only internal queue and detail reads verified.
+- Strict projection, bounded cursor pagination, authorization
+  and private-draft exclusion.
+- Local unit tests: 21 passed, zero failed.
+- Production query-plan, privacy and live acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: controlled applicant feedback, verification evidence
+  and versioned agreements before approval.
