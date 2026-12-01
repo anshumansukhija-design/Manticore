@@ -3446,3 +3446,9 @@ Resumable onboarding read batch (SEL-EXT-01): `src/lib/server/services/seller-ap
 Keyboard focus follow-up: `src/components/admin/seller-applications-focus.tsx` and `src/components/admin/seller-applications-view.tsx`. Restore focus to the requested detail/results section after in-app navigation, as Chromium showed that Next.js scrolling alone left focus on the body.
 
 Settings race verification batch: `src/lib/server/services/auth-method-settings-service.integration.test.ts`. Demonstrate that a concurrent account suspension aborts a stale settings transaction without consuming proof or writing settings/audit.
+
+## MANTICORE-CODEX-003 — durable session authority
+
+Continue draft PR #12 on `codex/manticore-001` from `fe617a61017378b1166bf19f62b713ea7f99ea70`. Authorize temporary `docs/CODEX_HANDOFF.md` and continuity updates in `docs/PROJECT_MANIFEST.md`, `docs/MASTER_STATE.md`, `docs/BATCH_LOG.md`, `docs/QA_CHECKLIST.md`, `docs/REQUIREMENTS_TRACEABILITY.md` and `docs/DEPENDENCY_MAP.md`.
+
+Session foundation batch: `src/lib/server/auth/session-authority.ts`, `src/lib/server/models/session-authority.ts`, `src/lib/server/auth/session-authority.integration.test.ts`. Store a digest of the authenticated JWT binding. Implement expiry, atomic rotation, individual/account-wide invalidation, account ordering and attributed audit. Register integration in `package.json`. Wiring batch: `src/lib/server/services/auth-method-settings-service.ts` and its integration test. Keep provider issuance and public revocation endpoints disabled. Workspace batch: `src/app/sell/application/page.tsx` and `src/components/seller/application-progress.tsx`, read-only with persisted session checks.
