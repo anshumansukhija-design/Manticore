@@ -280,3 +280,15 @@ test("PATCH rejects missing malformed or duplicate proof and cross-site mutation
   assert.equal((await api.PATCH(patchRequest(patchBody({ changeReason: "x".repeat(17000) })))).status, 400);
   assert.equal(calls, 0);
 });
+
+
+test("PATCH forwards rollback revision only through the existing proof-gated service", async () => {
+  let received: unknown;
+  const api = handlers({ onUpdate: (input) => { received = input; } });
+  assert.equal((await api.PATCH(patchRequest(patchBody({ rollbackRevision: 3 }), { cookie: "" }))).status, 403);
+  assert.equal(received, undefined);
+  assert.equal((await api.PATCH(patchRequest(patchBody({ rollbackRevision: 0 })))).status, 400);
+  assert.equal((await api.PATCH(patchRequest(patchBody({ rollbackRevision: 3 })))).status, 200);
+  assert.equal((received as Record<string, unknown>).rollbackRevision, 3);
+  assert.equal((received as Record<string, unknown>).stepUpProof, proof);
+});
