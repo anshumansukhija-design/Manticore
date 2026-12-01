@@ -3329,3 +3329,7 @@ Exact implementation paths: `src/lib/server/auth/admin-step-up-route-handlers.ts
 
 ### AUTH-SECURITY-STEPUP-ROUTE-TESTS-1
 Exact paths: `src/lib/server/auth/admin-step-up-route-handlers.test.ts`, `package.json` (test:models registration only). Exercise real NextRequest/NextResponse handlers with synthetic internal dependencies; test exact origin, admin authorization, rate limits, bounded body, fixed redirect, secure cookie creation/clearing, missing/expired proof and non-disclosure. No real provider calls or activation. Subsequent PATCH integration remains separately scoped. Exact-head CI required; no merge.
+
+
+### AUTH-SECURITY-STEPUP-PATCH-1
+Exact paths: `src/app/api/admin/auth-methods/route.ts`, `src/app/api/admin/auth-methods/route.test.ts`, `src/lib/server/auth/admin-step-up-route-handlers.ts` (export existing bounded JSON reader for reuse only). Require configured HTTPS origin and same-origin JSON request, current admin, bounded validated body, and exactly one syntactically valid proof from the secure cookie only; never accept proof via body or query. Pass proof to transaction-enforced service. Clear proof cookie after delegation regardless of service outcome; never echo proof. Preserve GET contract and status mapping. Add regression coverage for missing/malformed/duplicate proof, cross-origin, body injection, and cookie clearing on success/failure. No provider activation or merge; exact-head CI required.
