@@ -435,3 +435,46 @@ remain required.
 
 No production subject writer, evidence upload or
 seller approval operation is introduced.
+
+
+## Seller verification evidence persistence
+
+SellerVerificationEvidenceSubmission:
+- Immutable application, application version, subject revision,
+  policy identity, policy revision and requirement linkage.
+- Owner account, submitter and submission timestamp.
+- Positive evidence revision and opaque protected asset reference.
+
+Unique index:
+applicationId + applicationVersion + subjectRevision
++ policyId + policyRevision + requirementId + evidenceRevision.
+
+SellerVerificationEvidenceReview:
+- Immutable exact evidence reference and review sequence.
+- Accountable reviewer, source reference, source version
+  and protected rationale reference.
+- Accepted, rejected or revoked status.
+- Review timestamp and optional acceptance expiry.
+
+Unique index: evidenceId + reviewSequence.
+
+No review means pending. Replacement evidence cannot inherit
+an earlier submission's review. Projection rejects foreign
+review linkage, self-review and invalid chronology.
+
+The structural projection excludes protected actor, asset,
+source and rationale metadata.
+
+Future services must establish authoritative current-record
+selection, consecutive revisions, allowed review transitions,
+ownership, asset safety, source authenticity, transactional
+audit and concurrent authorization revocation ordering.
+
+Opaque references are not implemented secure storage or
+verification providers. Model validation is not authorization.
+
+Normal model operations preserve historical records.
+Database permissions, approved retention/deletion procedures
+and deployed index verification remain mandatory.
+
+No live evidence writer, upload, provider or seller approval.
