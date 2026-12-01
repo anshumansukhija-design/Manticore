@@ -789,3 +789,9 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Canonical scope §§1–84 and 40 distinct new extension IDs registered; §47.9/§72 exclusions preserved, targeted wording corrections applied.
 - [ ] Verify exact-head documentation CI and all changed paths. New extension acceptance criteria remain unevidenced until relevant implementation and checks.
 - [ ] Apply QA-EXT-01/02/03 to critical flows; SEC-EXT-01–04 to security and identity; REG-EXT to approved market/category. Retain all 17 mandatory QA gates. No candidate feature or legal compliance certified by this documentation batch.
+
+
+## Seller draft/read QA delta (2026-12-01)
+- [x] Requirements expansion exact-head CI 46661335574 passed.
+- [x] New seller create/read implementation and tests at `bb24a6469a932c2c964d4d064ce782d344295ba1`; changed scope verified.
+- [ ] Observe exact-head CI 46662072889 result; test one active draft under concurrency, atomic audit rollback, safe latest read, ownership, reapplication denial and version history. Before live, verify actual deployed unique indexes, account/grant revocation ordering, complete draft editing/withdrawal/review/evidence/agreements and UI/accessibility/provider acceptance.

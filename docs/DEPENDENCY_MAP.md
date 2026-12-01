@@ -494,3 +494,7 @@ Internal transactional submit/resubmit is implemented, new CI not observed. Next
 
 ## Requirements expansion dependency delta — 2026-12-01
 §§73–84 supplement §§1–72; §47.9 remains phase authority. Before seller onboarding live acceptance, incorporate SEL-EXT-01 resumable evidence/agreements and SEC-EXT-03 revocation ordering; next internal draft/read may proceed without credentials. Before catalogue/stock/checkout acceptance, apply relevant CAT-EXT, INV-EXT, CX-EXT-04, SHIP-EXT-01/03, FIN-EXT and applicable REG-EXT gates. Security and QA extensions are cross-cutting; AI-EXT gates precede AI activation. EXP-EXT-01, optional guest checkout/advanced convenience, new ads charging, special fulfillment and COM-EXT candidates stay decision-gated; no commercial or legal policy silently selected. GOV-EXT applies each session. Maintain the existing single active branch and exact-path process.
+
+
+## Seller onboarding dependency delta — draft/read (2026-12-01)
+Draft creation/latest-owned retrieval implemented; verify CI. Next add save/edit and withdrawal in the existing service with server-derived actor, active owned record, strict expectedUpdatedAt monotonic CAS and atomic audit; no direct status setters. Then admin review lifecycle with separate approved applicant-safe feedback and evidence/agreements, scoped grants/profile and protected UI/API. SEL-EXT-01 and SEC-EXT-03 remain full acceptance gates. Reject reapplication until governed policy; no additional commercial feature authorization.
