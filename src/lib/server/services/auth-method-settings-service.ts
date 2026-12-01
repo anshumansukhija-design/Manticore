@@ -8,8 +8,8 @@ import {
   AuthMethodSettings,
   type AuthMethodId,
 } from "../models/auth-method-settings";
-import { fenceSessionAuthority } from "../auth/session-authority";
-import { fenceActiveAccount, fenceActiveGrant } from "../auth/transactional-authorization";
+import { fenceActiveSession } from "../auth/session-authority";
+import { fenceActiveGrant } from "../auth/transactional-authorization";
 import { AuditEvent } from "../models/audit-event";
 import {
   buildAuthMethodSettingsCommand,
@@ -254,7 +254,7 @@ export async function updateAuthMethodSettings(
         accountStatus: admin.accountStatus, userId: actorId,
         requiredRole: "admin", grants: admin.grants,
       })) {
-        return { ok: false, code: "forbidden" };
+        throw new SettingsTransactionDenied("forbidden");
       }
 
       const current = await repository.ensureSettings(session);
@@ -348,8 +348,8 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
     },
 
     async findActiveAdmin(userId, session, sessionId) {
-      const accountStatus = await fenceActiveAccount(userId, session);
-      if (!accountStatus || !await fenceSessionAuthority(userId, sessionId, session)) return null;
+      const accountStatus = await fenceActiveSession(userId, session, sessionId);
+      if (!accountStatus) return null;
       const grants = await fenceActiveGrant(userId, { role: "admin", scopeId: null }, session);
       return { accountStatus, grants };
     },

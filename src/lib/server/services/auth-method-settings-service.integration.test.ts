@@ -85,7 +85,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
       emailVerified: new Date(),
       status: "active",
     });
-    await AccessGrant.create({
+    const grant = await AccessGrant.create({
       userId,
       role: "admin",
       scopeId: null,
@@ -130,6 +130,21 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
     assert.equal((await readProof())?.consumedAt, null);
 
+    const readTokens = async () => ({
+      account: (await UserAccount.findById(userId).select("+authorizationWriteToken"))?.authorizationWriteToken,
+      sessions: (await SessionAuthority.find({ userId }).sort({ _id: 1 }).select("+writeToken")).map(item => item.writeToken),
+    });
+    const beforeGrantDenied = await readTokens();
+    await AccessGrant.updateOne({ _id: grant._id }, { $set: {
+      status: "revoked", revokedBy: userId, revokedAt: new Date(),
+    } });
+    assert.deepEqual(await updateAuthMethodSettings(input, dependencies), { ok: false, code: "forbidden" });
+    assert.deepEqual(await readTokens(), beforeGrantDenied);
+    assert.equal((await readProof())?.consumedAt, null);
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.findOne({ requestId: successRequestId }).lean(), null);
+    await AccessGrant.create({ userId, role: "admin", scopeId: null, grantedBy: userId });
+
     let attempts = 0;
     const suspended = await updateAuthMethodSettings(input, {
       ...dependencies,
@@ -170,10 +185,28 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
       verifiedAt: now,
       expiresAt: new Date(now.getTime() + 240_000),
     });
-    assert.equal(await repository.runTransaction(session => revokeSessionAuthority(suffix, revokedBinding, session)), true);
+    const beforeSessionDenied = await readTokens();
+    let revocationAttempts = 0;
     assert.deepEqual(await updateAuthMethodSettings({ ...input, stepUpProof: revokedProof }, {
       ...dependencies, resolveSession: async () => ({ userId: suffix, sessionId: revokedBinding }),
+      repository: {
+        ...repository,
+        async runTransaction(work) {
+          return repository.runTransaction(async session => {
+            if (++revocationAttempts === 1) {
+              await SessionAuthority.findOne({ userId }).session(session).orFail();
+              assert.equal(await repository.runTransaction(revoker => revokeSessionAuthority(
+                suffix, revokedBinding, { kind: "system", purpose: "credential_change" }, revoker,
+              )), true);
+            }
+            return work(session);
+          });
+        },
+      },
     }), { ok: false, code: "forbidden" });
+    assert.ok(revocationAttempts >= 2);
+    assert.deepEqual(await readTokens(), beforeSessionDenied);
+    assert.equal(await AuditEvent.findOne({ requestId: successRequestId }).lean(), null);
     const deniedProof = await AdminStepUpProof.findOne({ proofHash: hashStepUpProof(revokedProof) }).lean();
     assert.equal(deniedProof?.consumedAt, null);
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
@@ -260,7 +293,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(await AuditEvent.countDocuments({ requestId: successRequestId }), 1);
   } finally {
     await SessionAuthority.collection.deleteMany({ userId });
-    await AuditEvent.collection.deleteMany({ actorUserId: userId, targetType: "session_authority" });
+    await AuditEvent.collection.deleteMany({ scopeId: suffix, targetType: "session_authority" });
     await AdminStepUpProof.deleteMany({ actorId: userId });
     await AccessGrant.collection.deleteMany({ userId });
     await UserAccount.collection.deleteOne({ _id: userId });

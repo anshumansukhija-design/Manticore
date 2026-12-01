@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import test from "node:test";
 import mongoose, { Types } from "mongoose";
+import { AccessGrant } from "../models/access-grant";
 import { AuditEvent } from "../models/audit-event";
 import { SessionAuthority } from "../models/session-authority";
 import { UserAccount } from "../models/user-account";
 import { fenceActiveAccount } from "./transactional-authorization";
-import { fenceSessionAuthority, hasSessionAuthority, registerSessionAuthority, revokeAllSessionAuthorities, revokeSessionAuthority, rotateSessionAuthority } from "./session-authority";
+import { fenceSessionAuthority, hasSessionAuthority, registerSessionAuthority, revokeAllSessionAuthorities, revokeSessionAuthority, rotateSessionAuthority, transitionSessionAccountStatus } from "./session-authority";
 
 test("session authority rotates, expires and revokes without accepting stale or foreign bindings", async () => {
   const uri = new URL(process.env.MONGODB_URI ?? "");
@@ -41,35 +42,83 @@ test("session authority rotates, expires and revokes without accepting stale or 
     const allowed = await transact(async session => {
       if (++attempts === 1) {
         await SessionAuthority.findOne({ userId: id }).session(session).orFail();
-        assert.equal(await transact(revoker => revokeSessionAuthority(user, replacement, revoker)), true);
+        assert.equal(await transact(revoker => revokeSessionAuthority(user, replacement, { kind: "system", purpose: "account_recovery" }, revoker)), true);
       }
       assert.equal(await fenceActiveAccount(user, session), "active");
       return fenceSessionAuthority(user, replacement, session);
     });
     assert.equal(allowed, false);
     assert.ok(attempts >= 2);
-    assert.equal(await transact(session => revokeSessionAuthority(user, replacement, session)), false);
+    assert.equal(await transact(session => revokeSessionAuthority(user, replacement, { kind: "system", purpose: "account_recovery" }, session)), false);
     await SessionAuthority.collection.updateOne({ userId: id, revokedAt: null }, { $set: { expiresAt: new Date(0) } });
     assert.equal(await hasSessionAuthority(user, second), false);
     assert.equal(await transact(session => fenceSessionAuthority(user, second, session)), false);
     assert.equal(await transact(session => registerSessionAuthority(user, live, expires, session)), true);
     assert.equal(await hasSessionAuthority(user, live), true);
-    assert.equal(await transact(async session => {
-      const count = await revokeAllSessionAuthorities(user, session);
-      await UserAccount.updateOne({ _id: id }, { $set: { status: "suspended" } }, { session });
-      return count;
-    }), 2);
-    await UserAccount.updateOne({ _id: id }, { $set: { status: "active" } });
+    await assert.rejects(transact(async session => {
+      assert.equal(await transitionSessionAccountStatus(user, "active", "suspended", session), true);
+      throw new Error("abort lifecycle");
+    }), /abort lifecycle/);
+    assert.equal((await UserAccount.findById(id))?.status, "active");
+    assert.equal(await hasSessionAuthority(user, live), true);
+    assert.equal(await transact(session => transitionSessionAccountStatus(user, "active", "suspended", session)), true);
+    assert.equal((await UserAccount.findById(id))?.status, "suspended");
+    assert.equal(await transact(session => transitionSessionAccountStatus(user, "active", "closed", session)), false);
+    assert.equal(await transact(session => transitionSessionAccountStatus(user, "suspended", "active", session)), true);
     assert.equal(await hasSessionAuthority(user, second), false);
     assert.equal(await hasSessionAuthority(user, live), false);
-    assert.equal(await transact(session => revokeAllSessionAuthorities(user, session)), 0);
-    assert.equal(await AuditEvent.countDocuments({ actorUserId: id, targetType: "session_authority" }), 6);
+    assert.equal(await transact(session => revokeAllSessionAuthorities(user, { kind: "system", purpose: "account_lifecycle" }, session)), 0);
+    assert.equal(await AuditEvent.countDocuments({ scopeId: user, targetType: "session_authority" }), 8);
+    const systemEvent = await AuditEvent.findOne({ scopeId: user, action: "session.authority.revoked_all" }).orFail();
+    assert.equal(systemEvent.actorType, "system");
+    assert.equal(systemEvent.actorUserId, null);
+    assert.equal(systemEvent.targetId, user);
     const records = await SessionAuthority.find({ userId: id }).select("+bindingHash").lean();
     assert.ok(records.every(record => ![first, replacement, second, aborted, live].includes(record.bindingHash)));
   } finally {
-    await AuditEvent.collection.deleteMany({ actorUserId: id, targetType: "session_authority" });
+    await AuditEvent.collection.deleteMany({ scopeId: user, targetType: "session_authority" });
     await SessionAuthority.collection.deleteMany({ userId: id });
     await UserAccount.collection.deleteOne({ _id: id });
+    await mongoose.disconnect();
+  }
+});
+
+test("cross-account revocation requires an active admin and attributes the actual actor", async () => {
+  const uri = new URL(process.env.MONGODB_URI ?? "");
+  assert.ok(uri.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(uri.hostname) && uri.pathname === "/manticore_test");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+  const [target, admin] = Array.from({ length: 2 }, () => new Types.ObjectId());
+  const targetId = target.toHexString();
+  const adminId = admin.toHexString();
+  const binding = randomBytes(32).toString("hex");
+  const adminBinding = randomBytes(32).toString("hex");
+  const actor = { kind: "user", identity: { userId: adminId, sessionId: adminBinding } } as const;
+  const transact = mongoose.connection.transaction.bind(mongoose.connection);
+  try {
+    await Promise.all([SessionAuthority.init(), AuditEvent.init(), AccessGrant.init(), UserAccount.init()]);
+    await UserAccount.create([{ _id: target, email: targetId + "@example.test" }, { _id: admin, email: adminId + "@example.test" }]);
+    const expiry = new Date(Date.now() + 120_000);
+    assert.equal(await transact(session => registerSessionAuthority(targetId, binding, expiry, session)), true);
+    assert.equal(await transact(session => registerSessionAuthority(adminId, adminBinding, expiry, session)), true);
+    const deny = () => transact(session => revokeSessionAuthority(targetId, binding, actor, session));
+    const token = (await UserAccount.findById(admin).select("+authorizationWriteToken"))?.authorizationWriteToken;
+    await assert.rejects(deny(), /actor denied/);
+    assert.equal((await UserAccount.findById(admin).select("+authorizationWriteToken"))?.authorizationWriteToken, token);
+    assert.equal(await hasSessionAuthority(targetId, binding), true);
+    await AccessGrant.create({ userId: admin, role: "admin", grantedBy: target });
+    assert.equal(await deny(), true);
+    assert.equal(await hasSessionAuthority(targetId, binding), false);
+    const event = await AuditEvent.findOne({ action: "session.authority.revoked", scopeId: targetId }).orFail();
+    assert.equal(event.actorType, "user");
+    assert.equal(event.actorUserId.toString(), adminId);
+    assert.notEqual(event.targetId, binding);
+    assert.equal(event.scopeType, "affected_account");
+  } finally {
+    await AuditEvent.collection.deleteMany({ scopeId: { $in: [targetId, adminId] }, targetType: "session_authority" });
+    await SessionAuthority.collection.deleteMany({ userId: { $in: [target, admin] } });
+    await AccessGrant.collection.deleteMany({ userId: admin });
+    await UserAccount.collection.deleteMany({ _id: { $in: [target, admin] } });
     await mongoose.disconnect();
   }
 });
