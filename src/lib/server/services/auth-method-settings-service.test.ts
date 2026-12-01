@@ -107,6 +107,7 @@ function dependencies(repository: AuthMethodSettingsServiceRepository, overrides
     resolveSessionUserId: async () => ("userId" in overrides ? overrides.userId : adminId),
     repository,
     getReadiness: () => overrides.readiness ?? readiness,
+    verifyStepUp: async () => true,
   };
 }
 
@@ -200,4 +201,16 @@ test("never returns credential values or accepts them in settings", async () => 
 
   assert.deepEqual(result, { ok: false, code: "invalid" });
   assert.equal(JSON.stringify(result).includes("should-not-be-accepted"), false);
+});
+
+
+test("denies settings writes without trusted step-up verification", async () => {
+  const fake = fakeRepository();
+  const deps = dependencies(fake.repository);
+  for (const verifyStepUp of [undefined, async () => false]) {
+    assert.deepEqual(await updateAuthMethodSettings(request(), { ...deps, verifyStepUp }),
+      { ok: false, code: "forbidden" });
+  }
+  assert.equal(fake.state().revision, 1);
+  assert.equal(fake.state().audit.length, 0);
 });
