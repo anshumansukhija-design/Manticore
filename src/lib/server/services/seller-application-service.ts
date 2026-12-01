@@ -107,26 +107,36 @@ async function resolveUserId(): Promise<unknown> {
   return (session?.user as { id?: unknown } | undefined)?.id;
 }
 
-export function createSellerApplicationServiceRepository(mode: "write" | "read" = "write"): SellerApplicationServiceRepository {
+const transactionRepository: Pick<SellerApplicationServiceRepository, "connect" | "runTransaction"> = {
+  async connect() {
+    const { connectToDatabase } = await import("../db");
+    await connectToDatabase();
+  },
+  async runTransaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T> {
+    const session = await mongoose.startSession();
+    try {
+      let result: T | undefined;
+      await session.withTransaction(async () => { result = await work(session); });
+      if (result === undefined) throw new Error("Transaction returned no result");
+      return result;
+    } finally { await session.endSession(); }
+  },
+};
+
+function createSellerReadRepository() {
   return {
-    async connect() {
-      const { connectToDatabase } = await import("../db");
-      await connectToDatabase();
-    },
-    async runTransaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T> {
-      const session = await mongoose.startSession();
-      try {
-        let result: T | undefined;
-        await session.withTransaction(async () => { result = await work(session); });
-        if (result === undefined) throw new Error("Transaction returned no result");
-        return result;
-      } finally { await session.endSession(); }
-    },
-    async findAccountStatus(userId, session) {
-      if (mode === "write") return fenceActiveAccount(userId, session);
+    ...transactionRepository,
+    async findAccountStatus(userId: string, session: ClientSession) {
       const account = await UserAccount.findById(userId).select({ status: 1 }).session(session);
       return account?.status ?? null;
     },
+  };
+}
+
+export function createSellerApplicationServiceRepository(): SellerApplicationServiceRepository {
+  return {
+    ...transactionRepository,
+    findAccountStatus: fenceActiveAccount,
     async findOwnedApplication(applicationId, userId, session) {
       const app = await SellerApplication.findOne({ _id: applicationId, userId }).session(session);
       if (!app) return null;
@@ -182,6 +192,10 @@ type DraftRepository = Pick<SellerApplicationServiceRepository, "connect" | "run
   appendDraftAudit(input: { applicationId: string; userId: string; requestId: string }, session: ClientSession): Promise<void>;
 };
 type DraftDependencies = { repository?: DraftRepository; resolveUserId?: () => Promise<unknown> };
+type DraftReadDependencies = {
+  repository?: Pick<DraftRepository, "connect" | "runTransaction" | "findAccountStatus" | "findLatestOwned">;
+  resolveUserId?: () => Promise<unknown>;
+};
 
 function safeOwnedView(value: OwnedView, ownerId: string): SellerApplicationView {
   if (value.ownerId !== ownerId) throw new Error("Invalid application ownership");
@@ -193,11 +207,11 @@ function isDuplicateKey(error: unknown): boolean {
 }
 
 /** Internal read for a resumable onboarding journey. No client-supplied account identity. */
-export async function readLatestSellerApplication(dependencies: DraftDependencies = {}): Promise<SellerApplicationViewResult> {
+export async function readLatestSellerApplication(dependencies: DraftReadDependencies = {}): Promise<SellerApplicationViewResult> {
   try {
     const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
     if (!actor.success) return { ok: false, code: "unauthenticated" };
-    const repository = dependencies.repository ?? createSellerApplicationDraftRepository("read");
+    const repository = dependencies.repository ?? { ...createSellerReadRepository(), findLatestOwned };
     await repository.connect();
     return await repository.runTransaction<SellerApplicationViewResult>(async (session) => {
       if (await repository.findAccountStatus(actor.data, session) !== "active") throw new SubmissionDenied("forbidden");
@@ -271,17 +285,17 @@ function projectApplication(doc: {
   };
 }
 
-export function createSellerApplicationDraftRepository(mode: "write" | "read" = "write"): DraftRepository {
-  const base = createSellerApplicationServiceRepository(mode);
+async function findLatestOwned(userId: string, session: ClientSession): Promise<OwnedView | null> {
+  const app = await SellerApplication.findOne({ userId }).sort({ applicationVersion: -1 })
+    .select(applicantProjection).session(session);
+  return app ? projectApplication(app) : null;
+}
+
+export function createSellerApplicationDraftRepository(): DraftRepository {
   return {
-    connect: base.connect,
-    runTransaction: base.runTransaction,
-    findAccountStatus: base.findAccountStatus,
-    async findLatestOwned(userId, session) {
-      const app = await SellerApplication.findOne({ userId }).sort({ applicationVersion: -1 })
-        .select(applicantProjection).session(session);
-      return app ? projectApplication(app) : null;
-    },
+    ...transactionRepository,
+    findAccountStatus: fenceActiveAccount,
+    findLatestOwned,
     async insertDraft(input, session) {
       const [app] = await SellerApplication.create([{
         userId: input.userId, businessName: input.businessName, sellerType: input.sellerType,
@@ -451,19 +465,20 @@ export async function startSellerApplicationReview(
   }
 }
 
-export function createSellerReviewStartRepository(mode: "write" | "read" = "write"): ReviewStartRepository {
-  const base = createSellerApplicationServiceRepository(mode);
+async function listReadOnlyAdminGrants(userId: string, session: ClientSession): Promise<TrustedAccessGrant[]> {
+  const grants = await AccessGrant.find({ userId, role: "admin", status: "active", scopeId: null })
+    .select({ userId: 1, role: 1, status: 1, scopeId: 1 }).session(session);
+  return grants.map(grant => ({
+    userId: grant.userId.toString(), role: grant.role, status: grant.status,
+    scopeId: grant.scopeId === null ? null : grant.scopeId?.toString() ?? "invalid",
+  }));
+}
+
+export function createSellerReviewStartRepository(): ReviewStartRepository {
   return {
-    connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
-    async listActiveGrants(userId, session) {
-      if (mode === "write") return fenceActiveGrant(userId, { role: "admin", scopeId: null }, session);
-      const grants = await AccessGrant.find({ userId, role: "admin", status: "active", scopeId: null })
-        .select({ userId: 1, role: 1, status: 1, scopeId: 1 }).session(session);
-      return grants.map(grant => ({
-        userId: grant.userId.toString(), role: grant.role, status: grant.status,
-        scopeId: grant.scopeId === null ? null : grant.scopeId?.toString() ?? "invalid",
-      }));
-    },
+    ...transactionRepository,
+    findAccountStatus: fenceActiveAccount,
+    listActiveGrants: (userId, session) => fenceActiveGrant(userId, { role: "admin", scopeId: null }, session),
     async findApplication(applicationId, session) {
       const app = await SellerApplication.findById(applicationId).session(session);
       return app ? { id: app._id.toString(), userId: app.userId.toString(), status: app.status, updatedAt: app.updatedAt } : null;
@@ -596,13 +611,13 @@ async function readAsApplicationAdmin<T extends object>(
   try {
     const actor = objectId.safeParse(await resolveActor());
     if (!actor.success) return { ok: false, code: "unauthenticated" };
-    const repository = createSellerReviewStartRepository("read");
+    const repository = createSellerReadRepository();
     await repository.connect();
     return await repository.runTransaction<AdminReadResult<T>>(async session => {
       const userId = actor.data;
       const accountStatus = await repository.findAccountStatus(userId, session);
       if (accountStatus !== "active") throw new SubmissionDenied("forbidden");
-      const grants = await repository.listActiveGrants(userId, session);
+      const grants = await listReadOnlyAdminGrants(userId, session);
       if (!canAccessPlatformRole({ accountStatus, userId, requiredRole: "admin", grants })) {
         throw new SubmissionDenied("forbidden");
       }
@@ -687,7 +702,7 @@ function feedbackForStatus(status: SellerApplicationView["status"] | undefined):
 }
 
 /** Read the applicant's resumable state in one owned snapshot. */
-export async function readSellerOnboardingProgress(dependencies: DraftDependencies = {}): Promise<
+export async function readSellerOnboardingProgress(dependencies: DraftReadDependencies = {}): Promise<
   | {
       ok: true;
       application: SellerApplicationView | null;
@@ -708,7 +723,7 @@ export async function readSellerOnboardingProgress(dependencies: DraftDependenci
 
 /** Applicant-visible status codes derived from the latest owned application. */
 export async function readLatestSellerApplicationFeedback(
-  dependencies: DraftDependencies = {},
+  dependencies: DraftReadDependencies = {},
 ): Promise<{ ok: true; feedback: ApplicantFeedback | null } | { ok: false; code: Failure }> {
   const result = await readLatestSellerApplication(dependencies);
   return result.ok ? { ok: true, feedback: feedbackForStatus(result.application?.status) } : result;
