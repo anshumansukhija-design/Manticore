@@ -890,5 +890,10 @@ Assignment 005 manager review: exact-head remote CI 46685363383 passed; local br
 
 
 ### MANTICORE-DIRECT-006G
-- [ ] Confirm exact source CI for 872f8bbd728eb198f17bfffb1d58357ab0bfcdda (46693386208 in_progress ); default-deny policy, ownership, quota race, unique slug, CAS, rollback, review transitions and revoked authority.
+- [x] Confirm exact source CI for 872f8bbd728eb198f17bfffb1d58357ab0bfcdda (46693386208 in_progress ); default-deny policy, ownership, quota race, unique slug, CAS, rollback, review transitions and revoked authority.
 - [ ] Before enabling: approve actual shop quota policy, transactional approval resolver, controlled grant provisioning/recovery, review assignment/moderation, lifecycle impact checks and public write security.
+
+
+### MANTICORE-DIRECT-007A
+- [ ] Confirm exact source CI for 4ea9f05fb5725dab947b78314f8a7e1d6bdea3c7 (46694551128 in_progress ); synthetic owner/tenant, policy denial, duplicate SKU, wrong variant, CAS, rollback, concurrent shop suspension/retry, pagination and revoked authority.
+- [ ] Before activation: full catalogue and market eligibility, moderation, catalogue-change concurrency, actual policy, query plans, idempotency and browser acceptance.
