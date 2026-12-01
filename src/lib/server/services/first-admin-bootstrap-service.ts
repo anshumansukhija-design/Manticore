@@ -245,7 +245,7 @@ export function createFirstAdminBootstrapRepository(): FirstAdminBootstrapReposi
           $set: {
             methods,
             revision: input.expectedRevision + 1,
-            updatedBy: new Types.ObjectId(input.userId),
+            updatedBy: null,
             changeReason: "One-time first platform administrator bootstrap",
           },
         },
@@ -259,21 +259,24 @@ export function createFirstAdminBootstrapRepository(): FirstAdminBootstrapReposi
         userId: new Types.ObjectId(userId),
         role: "admin",
         scopeId: null,
-        grantedBy: new Types.ObjectId(userId),
+        grantOrigin: "first-admin-bootstrap",
+        grantedBy: null,
       }], { session });
     },
 
     async appendAudit(session, input) {
       await AuditEvent.create([{
-        actorType: "user",
-        actorUserId: new Types.ObjectId(input.actorUserId),
+        actorType: "system",
+        actorUserId: null,
         action: "auth.first_admin.bootstrapped",
         targetType: "access_grant",
         targetId: input.actorUserId,
+        scopeType: "provider",
+        scopeId: input.provider,
         outcome: "success",
         reason: "One-time owner-configured first platform administrator bootstrap",
         requestId: null,
-        changedFields: ["role", "scopeId", "status", "auth_method_settings.methods", "auth_method_settings.revision"],
+        changedFields: ["role", "scopeId", "status", "grantOrigin", "grantedBy", "auth_method_settings.methods", "auth_method_settings.revision"],
       }], { session });
     },
   };
