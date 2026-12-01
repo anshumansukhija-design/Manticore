@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, feature/account-a-platform]
   workflow_dispatch:
 
 permissions:
@@ -73,6 +73,9 @@ jobs:
 
       - name: Test server-side models
         run: npm run test:models
+
+      - name: Test admin authentication settings UI
+        run: npm run test:admin-ui
 
       - name: Test MongoDB category persistence and service
         run: npm run test:integration
