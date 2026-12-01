@@ -87,6 +87,12 @@ function deps(repository: FirstAdminBootstrapRepository, overrides: Record<strin
   return {
     repository,
     configuredOwnerEmail: "Owner@example.com",
+    environment: {
+      MANTICORE_BOOTSTRAP_ARMED: "true",
+      MANTICORE_BOOTSTRAP_PROVIDER: "google",
+      MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT: "verified-google-subject",
+      MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() + 600_000).toISOString(),
+    },
     getReadiness: () => readiness,
     ...overrides,
   };
@@ -188,4 +194,17 @@ test("settings conflict and audit failure do not leave a partial bootstrap", asy
   assert.equal(auditFailure.state.grants.length, 0);
   assert.equal(auditFailure.state.enabledProvider, null);
   assert.equal(auditFailure.state.audits.length, 0);
+});
+
+test("CLI refuses unarmed or expired deployments and checks the pinned subject", async () => {
+  const fake = fakeRepository();
+  assert.deepEqual(await bootstrapFirstAdmin({ provider: "google" }, deps(fake.repository, { environment: {} })), { ok: false, code: "owner_not_ready" });
+  const valid = deps(fake.repository).environment;
+  assert.deepEqual(await bootstrapFirstAdmin({ provider: "google" }, deps(fake.repository, { environment: { ...valid, MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() - 1000).toISOString() } })), { ok: false, code: "owner_not_ready" });
+  const repository = { ...fake.repository, hasProviderIdentity: async (_id: string, _provider: string, subject: string) => {
+    assert.equal(subject, "wrong-subject");
+    return false;
+  }};
+  assert.deepEqual(await bootstrapFirstAdmin({ provider: "google" }, deps(repository, { environment: { ...valid, MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT: "wrong-subject" } })), { ok: false, code: "owner_not_ready" });
+  assert.equal(fake.state.grants.length, 0);
 });
