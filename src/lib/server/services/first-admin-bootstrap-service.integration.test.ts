@@ -38,6 +38,15 @@ const readyCatalogue: AuthMethodReadiness[] = AUTH_METHOD_IDS.map((methodId) => 
   blockers: [],
 }));
 
+function authorization(provider: "google" | "apple", subject: string) {
+  return {
+    MANTICORE_BOOTSTRAP_ARMED: "true",
+    MANTICORE_BOOTSTRAP_PROVIDER: provider,
+    MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT: subject,
+    MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() + 600_000).toISOString(),
+  };
+}
+
 test("first-admin grant, OAuth method and audit commit or abort together in MongoDB", async () => {
   const uri = process.env.MONGODB_URI;
   assert.ok(uri, "MONGODB_URI must be set for the integration test");
@@ -86,7 +95,7 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     };
     const failed = await bootstrapFirstAdmin(
       { provider: "apple" },
-      { repository: failingRepository, configuredOwnerEmail: secondEmail, getReadiness: () => readyCatalogue },
+      { repository: failingRepository, configuredOwnerEmail: secondEmail, environment: authorization("apple", "apple-" + secondOwnerId.toHexString()), getReadiness: () => readyCatalogue },
     );
     assert.deepEqual(failed, { ok: false, code: "unavailable" });
     assert.equal(
@@ -102,11 +111,11 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     const firstAttempts = await Promise.all([
       bootstrapFirstAdmin(
         { provider: "google" },
-        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
       ),
       bootstrapFirstAdmin(
         { provider: "google" },
-        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
       ),
     ]);
     assert.equal(firstAttempts.filter((result) => result.ok).length, 1);
@@ -144,7 +153,7 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     assert.deepEqual(
       await bootstrapFirstAdmin(
         { provider: "google" },
-        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
       ),
       { ok: false, code: "admin_exists" },
     );
@@ -153,7 +162,7 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     assert.deepEqual(
       await bootstrapFirstAdmin(
         { provider: "google" },
-        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
       ),
       { ok: false, code: "admin_exists" },
       "immutable bootstrap audit prevents re-use after grant revocation",
