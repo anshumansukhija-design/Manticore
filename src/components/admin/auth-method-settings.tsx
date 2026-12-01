@@ -69,7 +69,8 @@ export function buildAuthMethodPatchPayload(
 
 export function getAuthMethodErrorMessage(status: number, serverMessage?: string): string {
   if (status === 401) return "Your session has expired. Sign in again to continue.";
-  if (status === 403) return "Your account no longer has permission to manage authentication settings.";
+  if (status === 403) return "Administrator permission or fresh authentication is required. Start authentication again.";
+  if (status === 429) return "Too many authentication attempts. Try again later.";
   if (status === 409) return "These settings changed elsewhere. The latest settings have been reloaded; review them before saving again.";
   if (status === 503) return "The server could not confirm the result. Refresh authentication settings to verify the current state before trying again.";
   if (status === 400) return serverMessage || "The settings were not accepted. Review your changes and try again.";
@@ -183,6 +184,56 @@ export async function patchAuthMethodSettings(
   return payload.data;
 }
 
+const DRAFT_KEY = "manticore.auth-settings.draft.v1";
+const DRAFT_LIFETIME = 300_000;
+type DraftPayload = ReturnType<typeof buildAuthMethodPatchPayload>;
+
+export function encodeStepUpDraft(payload: DraftPayload, now = Date.now()): string {
+  return JSON.stringify({ payload, expiresAt: now + DRAFT_LIFETIME });
+}
+
+export function restoreStepUpDraft(raw: string, current: SettingsData, now = Date.now()) {
+  try {
+    if (raw.length > 8192) return null;
+    const draft = JSON.parse(raw);
+    if (!Number.isSafeInteger(draft.expiresAt) || draft.expiresAt <= now ||
+        draft.expiresAt > now + DRAFT_LIFETIME || !draft.payload) return null;
+    const { expectedRevision, methods, changeReason } = draft.payload;
+    if (expectedRevision !== current.revision || typeof changeReason !== "string" ||
+        !isValidChangeReason(changeReason) || !Array.isArray(methods) || methods.length !== METHOD_IDS.length) return null;
+    const restored: AuthMethodEntry[] = [];
+    for (const method of current.methods) {
+      const matches = methods.filter((entry: unknown) => entry && typeof entry === "object" &&
+        (entry as { methodId?: unknown }).methodId === method.methodId);
+      if (matches.length !== 1) return null;
+      const candidate = matches[0];
+      if (Object.keys(candidate).sort().join(",") !== "enabled,methodId,position" ||
+          typeof candidate.enabled !== "boolean" || !Number.isInteger(candidate.position) ||
+          candidate.position < 0 || candidate.position > 100 ||
+          (candidate.enabled && !method.readiness.canEnable)) return null;
+      restored.push({ ...method, enabled: candidate.enabled, position: candidate.position });
+    }
+    if (new Set(restored.map((method) => method.position)).size !== METHOD_IDS.length) return null;
+    return { settings: { revision: current.revision, methods: restored }, changeReason: changeReason.trim() };
+  } catch { return null; }
+}
+
+export async function beginAuthMethodStepUp(payload: DraftPayload, fetcher: typeof fetch = fetch): Promise<string> {
+  const response = await fetcher("/api/admin/auth-methods/step-up", {
+    method: "POST", cache: "no-store", credentials: "same-origin",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) throw new AuthMethodRequestError(response.status,
+    getAuthMethodErrorMessage(response.status, await readApiError(response)));
+  const result = await response.json();
+  if (typeof result?.data?.authorizationUrl !== "string") throw new Error("Invalid authorization destination");
+  const url = new URL(result.data.authorizationUrl);
+  if (url.origin !== "https://accounts.google.com" || url.pathname !== "/o/oauth2/v2/auth" ||
+      url.username || url.password || url.hash) throw new Error("Invalid authorization destination");
+  return url.toString();
+}
+
 export function isAuthMethodEditingDisabled(refreshing: boolean, saving: boolean): boolean {
   return refreshing || saving;
 }
@@ -224,8 +275,9 @@ export function AuthMethodSettings() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [confirming, setConfirming] = useState(false);
 
-  const loadSettings = useCallback(async (conflict = false) => {
+  const loadSettings = useCallback(async (conflict = false, returning = false) => {
     setLoading(true);
     setError("");
     try {
@@ -233,7 +285,31 @@ export function AuthMethodSettings() {
       setSettings(data);
       setOriginalSnapshot(JSON.stringify(data));
       setChangeReason("");
-      if (conflict) {
+      setConfirming(false);
+      const url = new URL(window.location.href);
+      const result = returning ? url.searchParams.get("stepUp") : null;
+      let raw: string | null = null;
+      try {
+        raw = window.sessionStorage.getItem(DRAFT_KEY);
+        window.sessionStorage.removeItem(DRAFT_KEY);
+      } catch { /* No storage means no restored draft. */ }
+      if (url.searchParams.has("stepUp")) {
+        url.searchParams.delete("stepUp");
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+      if (result === "success" && raw) {
+        const restored = restoreStepUpDraft(raw, data);
+        if (restored) {
+          setSettings(restored.settings);
+          setChangeReason(restored.changeReason);
+          setConfirming(true);
+          setNotice("Review the restored changes and confirm the save. The server will verify fresh authentication.");
+          return;
+        }
+      }
+      if (result !== null) {
+        setNotice("Authentication or draft restoration could not be confirmed. Review the current settings and start again.");
+      } else if (conflict) {
         setNotice("Latest settings loaded. Review the current values and make your changes again.");
       } else {
         setNotice("");
@@ -249,7 +325,7 @@ export function AuthMethodSettings() {
 
   useEffect(() => {
     const initialLoad = window.setTimeout(() => {
-      void loadSettings();
+      void loadSettings(false, true);
     }, 0);
     return () => window.clearTimeout(initialLoad);
   }, [loadSettings]);
@@ -260,6 +336,7 @@ export function AuthMethodSettings() {
   );
   const reasonValid = isValidChangeReason(changeReason);
   const editingDisabled = isAuthMethodEditingDisabled(loading, saving);
+  const draftLocked = editingDisabled || confirming;
 
   function updateMethod(methodId: AuthMethodId, update: Partial<Pick<AuthMethodEntry, "enabled">>) {
     setSettings((current) => current
@@ -290,16 +367,24 @@ export function AuthMethodSettings() {
   }
 
   async function saveSettings() {
-    if (!settings || !isDirty || !reasonValid || saving) return;
+    if (!settings || !isDirty || !reasonValid || editingDisabled) return;
     setSaving(true);
     setError("");
     setNotice("");
     try {
+      if (!confirming) {
+        const payload = buildAuthMethodPatchPayload(settings.revision, settings.methods, changeReason);
+        window.sessionStorage.setItem(DRAFT_KEY, encodeStepUpDraft(payload));
+        const destination = await beginAuthMethodStepUp(payload);
+        window.location.assign(destination);
+        return;
+      }
       const result = await saveAndRefreshAuthMethodSettings(
         settings.revision,
         settings.methods,
         changeReason,
       );
+      setConfirming(false);
       setSettings(result.settings);
       setOriginalSnapshot(JSON.stringify(result.settings));
       setChangeReason("");
@@ -309,9 +394,11 @@ export function AuthMethodSettings() {
         setNotice("Authentication settings saved. The server confirmed the new revision.");
       }
     } catch (caught) {
+      setConfirming(false);
+      try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* Ignore unavailable storage. */ }
       setError(caught instanceof AuthMethodRequestError
         ? caught.message
-        : "The save could not be confirmed. Reload settings before trying again.");
+        : "Authentication or the save could not be confirmed. Reload settings before trying again.");
     } finally {
       setSaving(false);
     }
@@ -361,7 +448,7 @@ export function AuthMethodSettings() {
           const details = METHOD_DETAILS[method.methodId];
           const blocked = !method.readiness.canEnable;
           const unavailable = !method.readiness.integrationAvailable;
-          const toggleDisabled = isAuthMethodToggleDisabled(method.enabled, method.readiness.canEnable, saving, loading);
+          const toggleDisabled = isAuthMethodToggleDisabled(method.enabled, method.readiness.canEnable, saving || confirming, loading);
           return (
             <article key={method.methodId} className="rounded-xl border border-[var(--line)] bg-white p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -415,8 +502,8 @@ export function AuthMethodSettings() {
               <div className="mt-4 flex items-center justify-between border-t border-[var(--line)] pt-3">
                 <span className="text-xs font-medium text-[var(--muted)]">Display order: {index + 1}</span>
                 <div className="flex gap-2">
-                  <button type="button" aria-label={`Move ${details.title} up`} disabled={editingDisabled || index === 0} onClick={() => moveMethod(method.methodId, -1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move up</button>
-                  <button type="button" aria-label={`Move ${details.title} down`} disabled={editingDisabled || index === orderedMethods.length - 1} onClick={() => moveMethod(method.methodId, 1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move down</button>
+                  <button type="button" aria-label={`Move ${details.title} up`} disabled={draftLocked || index === 0} onClick={() => moveMethod(method.methodId, -1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move up</button>
+                  <button type="button" aria-label={`Move ${details.title} down`} disabled={draftLocked || index === orderedMethods.length - 1} onClick={() => moveMethod(method.methodId, 1)} className="min-h-9 rounded-md border border-[var(--line)] px-3 text-sm text-[var(--green)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">Move down</button>
                 </div>
               </div>
             </article>
@@ -428,7 +515,7 @@ export function AuthMethodSettings() {
         <label htmlFor="auth-change-reason" className="block text-sm font-semibold text-[var(--ink)]">
           Reason for this change <span aria-hidden="true">*</span>
         </label>
-        <p className="mt-1 text-sm text-[var(--muted)]">Required for the administrative audit record (8–500 characters).</p>
+        <p className="mt-1 text-sm text-[var(--muted)]">Required for the administrative audit record (8–500 characters). Do not include passwords or secrets.</p>
         <textarea
           id="auth-change-reason"
           value={changeReason}
@@ -436,7 +523,7 @@ export function AuthMethodSettings() {
           rows={3}
           onChange={(event) => setChangeReason(event.target.value)}
           placeholder="Explain why these authentication settings are changing"
-          disabled={editingDisabled}
+          disabled={draftLocked}
           aria-describedby="auth-change-reason-help"
           className="mt-3 w-full rounded-md border border-[var(--line)] bg-white p-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--green)] focus:ring-2 focus:ring-[var(--sage)] disabled:opacity-60"
         />
@@ -448,6 +535,8 @@ export function AuthMethodSettings() {
           <p className="text-xs text-[var(--muted)]">{isDirty ? "Unsaved changes" : "No unsaved changes"}</p>
           <div className="flex gap-2">
             <button type="button" disabled={!isDirty || editingDisabled} onClick={() => {
+              setConfirming(false);
+              try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* Ignore unavailable storage. */ }
               setSettings(JSON.parse(originalSnapshot) as SettingsData);
               setChangeReason("");
               setError("");
@@ -456,13 +545,13 @@ export function AuthMethodSettings() {
               Cancel
             </button>
             <button type="button" disabled={!isDirty || !reasonValid || editingDisabled} onClick={() => void saveSettings()} className="min-h-11 rounded-md bg-[var(--green)] px-5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
-              {saving ? "Saving…" : "Save changes"}
+              {saving ? "Processing…" : confirming ? "Confirm and save" : "Verify identity to save"}
             </button>
           </div>
         </div>
       </div>
       <p className="text-xs leading-5 text-[var(--muted)]">
-        The server is authoritative for provider readiness and permission to enable a method. Phone and email OTP cannot be enabled until their delivery and verification integrations are implemented. Saving a setting does not configure provider credentials.
+        Sensitive changes require fresh Google authentication followed by explicit confirmation. If re-authentication is unavailable, settings cannot be saved. The server is authoritative for provider readiness and permission to enable a method. Phone and email OTP cannot be enabled until their delivery and verification integrations are implemented. Saving a setting does not configure provider credentials.
       </p>
     </section>
   );
