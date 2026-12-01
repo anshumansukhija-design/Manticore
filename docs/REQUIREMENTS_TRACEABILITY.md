@@ -1215,3 +1215,6 @@ MANTICORE-DIRECT-006D corrected and 006E automated-test verified (CI 46690992243
 
 
 MANTICORE-DIRECT-006F automated-test verified by CI 46692384762. MANTICORE-DIRECT-006G SEL-01/03, SHOP-IDENTITY-01, SELLER-IDENTITY-01, QA-01, SEC-EXT-03 and §§8,24,46.3,57.5–7 partial: gated internal draft shop creation and review submission/withdrawal at 872f8bbd728eb198f17bfffb1d58357ab0bfcdda. CI 46693386208 in_progress . No actual configuration, grant provisioning, shop approval/activation, public mutation or operational acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006G automated-test verified by CI 46693386208. MANTICORE-DIRECT-007A SEL-04 / LISTING-IDENTITY-01 / CAT-IDENTITY-01 / QA-01 / SEC-EXT-03 partial: internal owner-scoped listing pagination and governed draft creation/edit at 4ea9f05fb5725dab947b78314f8a7e1d6bdea3c7. CI 46694551128 in_progress . No complete catalogue matching, proposals, variant rules, review/publication, live market policy, bulk/import, UI or operational acceptance. See MASTER_STATE.
