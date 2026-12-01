@@ -3476,3 +3476,11 @@ SEL-EXT-01 storage/validation batch: `src/lib/server/models/seller-verification.
 Extend `src/lib/server/models/seller-application.ts` with a private verification write token. Its sole purpose is to order internal verification writes against concurrent application state changes while preserving the existing applicant update token.
 
 Bounded SEC-EXT-03 issuance batch: `src/lib/server/models/user-account.ts`, `src/lib/server/auth/session-authority.ts` and its integration test. Bind a trusted linked-account authentication attempt to the account generation before verification and reject it after lifecycle or account-wide invalidation. No provider callback, recovery route, credential collection or session activation.
+
+## MANTICORE-CODEX-006
+
+Draft PR #12, branch `codex/manticore-001`, baseline `8884b1d71f8d62c5aa5d1c0c01592ba370d1a018`. Authorize `docs/CODEX_HANDOFF.md`, this manifest, and continuity updates to `docs/MASTER_STATE.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/BATCH_LOG.md`, `docs/QA_CHECKLIST.md`, `docs/DEPENDENCY_MAP.md` and `docs/API_CONTRACTS.md`.
+
+SEL-EXT-01 verification corrections: `src/lib/server/services/seller-verification-service.ts`, its integration test, `src/lib/server/services/seller-application-service.ts` and `src/app/sell/application/page.tsx`. Require submitted admin visibility, immutable applicable acceptance evidence, and one authorized applicant snapshot. Configuration batch: `src/lib/server/services/seller-verification-configuration.ts` and the verification integration test. Internal trusted market assignment, version validation and audited CAS publication of synthetic configurations only.
+
+Seller management batch: `src/lib/server/services/seller-shop-management.ts`, `src/lib/server/services/seller-shop-management.integration.test.ts`, `src/app/sell/manage/page.tsx` and `package.json`. Use existing profiles, shops and grants. Protect reads and internal metadata edits with exact tenant and grant boundaries, concurrency tokens and audit. Read-only workspace, no real approval, grants, or activation.
