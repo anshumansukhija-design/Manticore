@@ -3285,3 +3285,7 @@ Under the explicit 2026-12-01 security approval, exact paths: `src/lib/server/se
 
 ### AUTH-SECURITY-STEPUP-PROOF-1
 Owner-approved security hardening, exact paths: `src/lib/server/models/admin-step-up-proof.ts`, `src/lib/server/auth/admin-step-up-proof.ts`, `src/lib/server/auth/admin-step-up-proof.test.ts`. Follow-up registration-only batch: `package.json` (test:models). Introduce hashed opaque one-time proof storage and atomic conditional consumption bound to canonical actor, trusted session identifier, action, proposed command digest, expiry and verified time. Maximum proof lifetime five minutes; expired proofs denied independently of TTL cleanup. No live proof issuer, provider activation, or wiring that bypasses the temporary service gate. Tests cover binding, malformed input, lifetime, replay and database filter semantics; real MongoDB concurrency/rollback acceptance remains a subsequent integration batch before production wiring. No merge or main changes.
+
+
+### AUTH-SECURITY-STEPUP-INTEGRATION-1
+Exact approved paths under the 2026-12-01 owner authorization: `src/lib/server/auth/admin-step-up-proof.integration.test.ts`, `package.json` (test:integration registration only). Exercise real MongoDB transactional conditional consumption, concurrency, rollback, expiry/freshness and binding mismatch on loopback manticore_test only. Random isolated fixtures and targeted cleanup. No live proof issuance, auth configuration or service wiring. Keep existing mutation gate closed. Verify exact-head CI before declaring acceptance.
