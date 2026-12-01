@@ -769,3 +769,9 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [ ] All applicable §17 QA gates, §69 release/restore/incident evidence, cross-tenant and own-record negative tests, seller-to-customer order journey and live financial controls remain unverified.
 - [ ] Domain-by-domain acceptance mapping for §§1–72 including all 31 admin modules, 30 dynamic storefront requirements and pilot/gated features. No percentage or production certification.
 - Proactively consider visual/route regression, dependency/supply-chain checks and failure simulation within existing requirements. Add measurable tests under manifest-approved scope, not unapproved production policies.
+
+
+## Callback cookie regression — 2026-12-01
+- [x] Prior documentation head `f363e4fdd211034e7913dce3410d9d203fe87599` CI [46655212377](https://github.com/anshumansukhija-design/Manticore/actions/runs/46655212377) success.
+- [ ] New code head `09a1443c9ed018baf1f0bdae21ce48d9f691f478`: observe exact-head CI for duplicate/malformed/oversized attempt-cookie denial and valid single-cookie flow.
+- [ ] Before activation: verify public sign-in advertises only effectively enabled ready providers, recovery and session revocation, lockout prevention and provider freshness; existing all-disabled gate remains mandatory.
