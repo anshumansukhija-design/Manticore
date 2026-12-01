@@ -5,6 +5,7 @@ import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
 import { AccessGrant } from "../models/access-grant";
+import { listAdminSellerApplications, readAdminSellerApplication, readLatestSellerApplicationFeedback } from "./seller-application-service";
 import { decideSellerApplicationReview, createSellerReviewDecisionRepository, startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
 
 test("seller submission transaction enforces ownership, stale tokens, concurrency and audit rollback", async () => {
@@ -314,10 +315,15 @@ test("review decisions retain private rationale through resubmission and reject 
     assert.equal(ownView.application.status, "needsInformation");
     assert.equal("decisionNote" in ownView.application, false);
     assert.equal("reviewedBy" in ownView.application, false);
+    assert.deepEqual(await readLatestSellerApplicationFeedback(applicant),
+      { ok: true, feedback: "more_information_requested" });
+    assert.deepEqual(await readLatestSellerApplicationFeedback({ resolveUserId: deps.resolveUserId }),
+      { ok: true, feedback: null });
     const resubmitted = await submitSellerApplication({
       applicationId: target, expectedUpdatedAt: first.updatedAt, businessName: "Updated business", sellerType: "business",
     }, applicant);
     assert.ok(resubmitted.ok);
+    assert.deepEqual(await readLatestSellerApplicationFeedback(applicant), { ok: true, feedback: null });
     assert.equal((await SellerApplication.findById(id))?.decisionNote, null);
     assert.equal((await AuditEvent.findOne({ ...auditFilter, action: "seller.application.information_requested" }))?.reason, input.decisionNote);
     const started = await startSellerApplicationReview({ applicationId: target, expectedUpdatedAt: resubmitted.updatedAt }, startDeps);
@@ -340,5 +346,81 @@ test("review decisions retain private rationale through resubmission and reject 
     await SellerApplication.collection.deleteOne({ _id: id });
     await AccessGrant.collection.deleteMany({ userId: { $in: [owner, reviewer] } });
     await UserAccount.collection.deleteMany({ _id: { $in: [owner, reviewer] } });
+  }
+});
+
+test("seller administration reads bounded submitted data only for active unscoped administrators", async () => {
+  const uri = new URL(process.env.MONGODB_URI ?? "");
+  assert.ok(uri.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(uri.hostname) &&
+    uri.pathname === "/manticore_test", "Only loopback manticore_test is allowed");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+  await Promise.all([SellerApplication.init(), UserAccount.init(), AccessGrant.init()]);
+  const reviewer = new Types.ObjectId();
+  const owner = new Types.ObjectId();
+  const peers = Array.from({ length: 22 }, () => new Types.ObjectId());
+  const businessName = "Queue [literal] " + owner.toHexString();
+  const submittedAt = new Date();
+  const dependencies = { resolveUserId: async () => reviewer.toHexString() };
+  const query = { search: businessName.toLowerCase() };
+  try {
+    await UserAccount.create({ _id: reviewer, email: reviewer.toHexString() + "@example.test", status: "active" });
+    assert.deepEqual(await listAdminSellerApplications(query, { resolveUserId: async () => null }),
+      { ok: false, code: "unauthenticated" });
+    assert.deepEqual(await listAdminSellerApplications(query, dependencies), { ok: false, code: "forbidden" });
+    const grant = await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
+    await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "suspended" } });
+    assert.deepEqual(await listAdminSellerApplications(query, dependencies), { ok: false, code: "forbidden" });
+    await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "active" } });
+    await AccessGrant.collection.updateOne({ _id: grant._id }, { $set: { scopeId: owner } });
+    assert.deepEqual(await listAdminSellerApplications(query, dependencies), { ok: false, code: "forbidden" });
+    await AccessGrant.collection.updateOne({ _id: grant._id }, { $set: { scopeId: null } });
+    await SellerApplication.create([
+      { userId: owner, businessName, sellerType: "business", status: "withdrawn", submittedAt },
+      { userId: owner, businessName, sellerType: "business", status: "rejected", submittedAt,
+        applicationVersion: 2, reviewedAt: submittedAt, reviewedBy: reviewer, decisionNote: "Confidential fixture note" },
+      ...peers.map((userId, index) => ({
+        userId, businessName, sellerType: "business", status: index === 0 ? "draft" : "submitted",
+        submittedAt: index === 0 ? null : submittedAt,
+      })),
+    ]);
+    const rejected = await SellerApplication.findOne({ userId: owner, status: "rejected" }).orFail();
+    const draft = await SellerApplication.findOne({ userId: peers[0] }).orFail();
+    const expected = (await SellerApplication.find({ businessName, status: { $ne: "draft" } }))
+      .map(record => record._id.toString()).sort().reverse();
+    assert.deepEqual(await listAdminSellerApplications({ page: 101 }, dependencies), { ok: false, code: "invalid" });
+    assert.deepEqual(await listAdminSellerApplications({ status: "draft" }, dependencies), { ok: false, code: "invalid" });
+    assert.deepEqual(await listAdminSellerApplications({ search: "x".repeat(65) }, dependencies), { ok: false, code: "invalid" });
+    const first = await listAdminSellerApplications(query, dependencies);
+    const second = await listAdminSellerApplications({ ...query, page: 2 }, dependencies);
+    assert.ok(first.ok && second.ok);
+    assert.equal(first.hasNext, true);
+    assert.equal(second.hasNext, false);
+    assert.deepEqual([...first.applications, ...second.applications].map(row => row.applicationId), expected);
+    const filtered = await listAdminSellerApplications({ ...query, status: "rejected" }, dependencies);
+    assert.ok(filtered.ok);
+    assert.deepEqual(filtered.applications.map(row => row.applicationId), [rejected._id.toString()]);
+    const exact = await listAdminSellerApplications({ search: rejected._id.toString().toUpperCase() }, dependencies);
+    assert.ok(exact.ok);
+    assert.deepEqual(exact.applications, filtered.applications);
+    assert.deepEqual(await readAdminSellerApplication(draft._id.toString(), dependencies), { ok: false, code: "not_found" });
+    const detail = await readAdminSellerApplication(rejected._id.toString(), dependencies);
+    assert.ok(detail.ok);
+    assert.equal(detail.application.applicationVersion, 2);
+    assert.equal(detail.application.updatedAt, rejected.updatedAt.toISOString());
+    assert.deepEqual(detail.priorVersions.map(row => row.status), ["withdrawn"]);
+    for (const key of ["decisionNote", "reviewedBy", "userId", "sellerProfileId"]) {
+      assert.equal(key in detail.application, false);
+    }
+    await SellerApplication.collection.updateOne({ _id: rejected._id }, { $set: { submittedAt: "invalid date" } });
+    assert.deepEqual(await readAdminSellerApplication(rejected._id.toString(), dependencies), { ok: false, code: "unavailable" });
+    await AccessGrant.updateOne({ _id: grant._id }, {
+      $set: { status: "revoked", revokedBy: owner, revokedAt: new Date() },
+    });
+    assert.deepEqual(await readAdminSellerApplication(rejected._id.toString(), dependencies), { ok: false, code: "forbidden" });
+  } finally {
+    await SellerApplication.collection.deleteMany({ userId: { $in: [owner, ...peers] } });
+    await AccessGrant.collection.deleteMany({ userId: reviewer });
+    await UserAccount.collection.deleteOne({ _id: reviewer });
   }
 });

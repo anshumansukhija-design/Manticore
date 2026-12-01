@@ -572,3 +572,110 @@ export function createSellerReviewDecisionRepository(): ReviewDecisionRepository
     },
   };
 }
+
+const adminQueueStatuses = ["submitted", "underReview", "needsInformation", "rejected", "approved", "withdrawn"] as const;
+const adminStatus = z.enum(adminQueueStatuses);
+const adminQueueInput = z.strictObject({
+  status: adminStatus.optional(),
+  search: z.string().max(64).trim().min(2).regex(/^[^\p{Cc}]+$/u).optional(),
+  page: z.number().int().min(1).max(100).default(1),
+});
+const queueSize = 20;
+const historySize = 20;
+const adminApplicationSchema = applicantViewSchema.extend({ status: adminStatus, submittedAt: isoTimestamp });
+type AdminApplication = z.infer<typeof adminApplicationSchema>;
+type AdminReadResult<T> = ({ ok: true } & T) | { ok: false; code: Failure };
+
+async function readAsApplicationAdmin<T extends object>(
+  work: (session: ClientSession) => Promise<T>,
+  resolveActor: () => Promise<unknown>,
+): Promise<AdminReadResult<T>> {
+  try {
+    const actor = objectId.safeParse(await resolveActor());
+    if (!actor.success) return { ok: false, code: "unauthenticated" };
+    const repository = createSellerReviewStartRepository();
+    await repository.connect();
+    return await repository.runTransaction<AdminReadResult<T>>(async session => {
+      const userId = actor.data;
+      const accountStatus = await repository.findAccountStatus(userId, session);
+      if (accountStatus !== "active") throw new SubmissionDenied("forbidden");
+      const grants = await repository.listActiveGrants(userId, session);
+      if (!canAccessPlatformRole({ accountStatus, userId, requiredRole: "admin", grants })) {
+        throw new SubmissionDenied("forbidden");
+      }
+      return { ...await work(session), ok: true };
+    });
+  } catch (error) {
+    return { ok: false, code: error instanceof SubmissionDenied ? error.code : "unavailable" };
+  }
+}
+
+function projectAdminApplication(doc: Parameters<typeof projectApplication>[0]): AdminApplication {
+  const { ownerId, application } = projectApplication(doc);
+  objectId.parse(ownerId);
+  return adminApplicationSchema.parse(application);
+}
+
+/** Read-only internal queue. Drafts are private to the applicant. */
+export async function listAdminSellerApplications(
+  input: unknown, dependencies: { resolveUserId?: () => Promise<unknown> } = {},
+): Promise<AdminReadResult<{ applications: AdminApplication[]; page: number; hasNext: boolean }>> {
+  const query = adminQueueInput.safeParse(input);
+  if (!query.success) return { ok: false, code: "invalid" };
+  const { status, search, page } = query.data;
+  const id = objectId.safeParse(search);
+  const prefix = search?.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return readAsApplicationAdmin(async session => {
+    const docs = await SellerApplication.find({
+      status: status ?? { $in: adminQueueStatuses },
+      ...(id.success ? { _id: id.data } : prefix ? { businessName: new RegExp(`^${prefix}`, "i") } : {}),
+    }).select(applicantProjection).sort({ submittedAt: -1, _id: -1 })
+      .skip((page - 1) * queueSize).limit(queueSize + 1).maxTimeMS(2500).lean().session(session);
+    return {
+      applications: docs.slice(0, queueSize).map(projectAdminApplication),
+      page,
+      hasNext: page < 100 && docs.length > queueSize,
+    };
+  }, dependencies.resolveUserId ?? resolveUserId);
+}
+
+/** A bounded summary of prior submitted versions, excluding actor and audit metadata. */
+export async function readAdminSellerApplication(
+  input: unknown, dependencies: { resolveUserId?: () => Promise<unknown> } = {},
+): Promise<AdminReadResult<{ application: AdminApplication; priorVersions: AdminApplication[]; hasMoreHistory: boolean }>> {
+  const id = objectId.safeParse(input);
+  if (!id.success) return { ok: false, code: "invalid" };
+  return readAsApplicationAdmin(async session => {
+    const doc = await SellerApplication.findOne({ _id: id.data, status: { $in: adminQueueStatuses } })
+      .select(applicantProjection).lean().session(session);
+    if (!doc) throw new SubmissionDenied("not_found");
+    const application = projectAdminApplication(doc);
+    const history = await SellerApplication.find({
+      userId: doc.userId, applicationVersion: { $lt: application.applicationVersion }, status: { $in: adminQueueStatuses },
+    }).select(applicantProjection).sort({ applicationVersion: -1 })
+      .limit(historySize + 1).maxTimeMS(2500).lean().session(session);
+    return {
+      application,
+      priorVersions: history.slice(0, historySize).map(projectAdminApplication),
+      hasMoreHistory: history.length > historySize,
+    };
+  }, dependencies.resolveUserId ?? resolveUserId);
+}
+
+type ApplicantFeedback = "more_information_requested" | "application_rejected";
+
+/** Applicant-visible status codes derived from the latest owned application. */
+export async function readLatestSellerApplicationFeedback(
+  dependencies: DraftDependencies = {},
+): Promise<{ ok: true; feedback: ApplicantFeedback | null } | { ok: false; code: Failure }> {
+  const result = await readLatestSellerApplication(dependencies);
+  if (!result.ok) return result;
+  switch (result.application?.status) {
+    case "needsInformation":
+      return { ok: true, feedback: "more_information_requested" };
+    case "rejected":
+      return { ok: true, feedback: "application_rejected" };
+    default:
+      return { ok: true, feedback: null };
+  }
+}
