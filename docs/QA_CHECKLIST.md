@@ -834,3 +834,6 @@ Assignment 002 manager review: exact-head CI 46673086182 passed; manager inspect
 - [x] Verify loopback session authority expiry, foreign ownership, digest-only storage, rotation and replay, revoked stale snapshot retry, rollback and paired account suspension/reactivation without revival.
 - [x] Smoke test applicant workspace with synthetic authorized, revoked and anonymous sessions, private no-store response and no reviewer rationale in output.
 - [ ] Complete cross-device session inventory, provider and recovery ordering, protected seller mutations and browser accessibility acceptance before live operation.
+
+
+Assignment 003 manager review: exact-head CI 46675385186 passed; manager reviewed source and tests, did not independently rerun local smoke. Add negative tests for settings denial rollback of authority tokens, explicit actor/target audit attribution, session checks on every protected read/write, account lifecycle atomic invalidation, expiry/replay, issuance/recovery/step-up and applicant UI/browser. Preserve release gates.
