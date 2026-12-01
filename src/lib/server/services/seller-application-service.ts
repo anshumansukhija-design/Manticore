@@ -428,6 +428,7 @@ export async function startSellerApplicationReview(
         throw new SubmissionDenied("forbidden");
       const current = await repository.findApplication(parsed.data.applicationId, session);
       if (!current || current.id !== parsed.data.applicationId) throw new SubmissionDenied("not_found");
+      if (current.userId.toLowerCase() === userId) throw new SubmissionDenied("forbidden");
       if (!(current.updatedAt instanceof Date) || !Number.isFinite(current.updatedAt.getTime()) ||
           !objectId.safeParse(current.userId).success) throw new Error("Invalid application snapshot");
       if (current.updatedAt.toISOString() !== parsed.data.expectedUpdatedAt ||
@@ -479,6 +480,94 @@ export function createSellerReviewStartRepository(): ReviewStartRepository {
         actorType: "user", actorUserId: input.userId, action: "seller.application.review_started",
         targetType: "seller_application", targetId: input.applicationId, outcome: "success",
         requestId: input.requestId, changedFields: ["status", "updatedAt"],
+      }], { session });
+    },
+  };
+}
+
+
+const reviewDecisionSchema = withdrawalSchema.extend({
+  decision: z.enum(["needsInformation", "rejected"]),
+  decisionNote: z.string().trim().min(8).max(500).refine(value => Array.from(value).every(char => char.charCodeAt(0) >= 32 && char.charCodeAt(0) !== 127)),
+}).strict();
+type ReviewDecision = z.infer<typeof reviewDecisionSchema>["decision"];
+type ReviewDecisionRepository = Pick<ReviewStartRepository, "connect" | "runTransaction" | "findAccountStatus" | "listActiveGrants" | "findApplication"> & {
+  decide(snapshot: Snapshot, input: { decision: ReviewDecision; decisionNote: string; reviewerId: string; updatedAt: Date }, session: ClientSession): Promise<boolean>;
+  appendDecisionAudit(input: { applicationId: string; userId: string; decision: ReviewDecision; decisionNote: string; requestId: string }, session: ClientSession): Promise<void>;
+};
+type ReviewDecisionDependencies = { repository?: ReviewDecisionRepository; resolveUserId?: () => Promise<unknown>; now?: () => Date };
+export type SellerReviewDecisionResult =
+  | { ok: true; applicationId: string; status: ReviewDecision; updatedAt: string }
+  | { ok: false; code: Failure };
+
+/** Internal non-approval decision. The note is restricted internal rationale, never applicant feedback. */
+export async function decideSellerApplicationReview(
+  input: unknown, dependencies: ReviewDecisionDependencies = {},
+): Promise<SellerReviewDecisionResult> {
+  const parsed = reviewDecisionSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  try {
+    const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
+    if (!actor.success) return { ok: false, code: "unauthenticated" };
+    const userId = actor.data;
+    const repository = dependencies.repository ?? createSellerReviewDecisionRepository();
+    const requestId = randomUUID();
+    await repository.connect();
+    return await repository.runTransaction<SellerReviewDecisionResult>(async session => {
+      const accountStatus = await repository.findAccountStatus(userId, session);
+      if (accountStatus !== "active") throw new SubmissionDenied("forbidden");
+      const grants = await repository.listActiveGrants(userId, session);
+      if (!canAccessPlatformRole({ accountStatus, userId, requiredRole: "admin", grants }))
+        throw new SubmissionDenied("forbidden");
+      const current = await repository.findApplication(parsed.data.applicationId, session);
+      if (!current || current.id !== parsed.data.applicationId) throw new SubmissionDenied("not_found");
+      const applicant = objectId.safeParse(current.userId);
+      if (!applicant.success || !(current.updatedAt instanceof Date) || !Number.isFinite(current.updatedAt.getTime()))
+        throw new Error("Invalid application snapshot");
+      if (applicant.data === userId) throw new SubmissionDenied("forbidden");
+      const { decision, decisionNote } = parsed.data;
+      if (current.updatedAt.toISOString() !== parsed.data.expectedUpdatedAt ||
+          !canTransitionSellerApplication({
+            accountStatus, actorType: "admin", actorUserId: userId, applicantUserId: current.userId,
+            currentStatus: current.status, nextStatus: decision, decisionNote, grants,
+          })) throw new SubmissionDenied("conflict");
+      const clock = (dependencies.now ?? (() => new Date()))();
+      if (!(clock instanceof Date) || !Number.isFinite(clock.getTime())) throw new Error("Invalid server time");
+      const updatedAt = new Date(Math.max(clock.getTime(), current.updatedAt.getTime() + 1));
+      if (!Number.isFinite(updatedAt.getTime())) throw new Error("Invalid concurrency token");
+      if (!await repository.decide(current, { decision, decisionNote, reviewerId: userId, updatedAt }, session))
+        throw new SubmissionDenied("conflict");
+      await repository.appendDecisionAudit({ applicationId: current.id, userId, decision, decisionNote, requestId }, session);
+      return { ok: true, applicationId: current.id, status: decision, updatedAt: updatedAt.toISOString() };
+    });
+  } catch (error) {
+    return { ok: false, code: error instanceof SubmissionDenied ? error.code : "unavailable" };
+  }
+}
+
+export function createSellerReviewDecisionRepository(): ReviewDecisionRepository {
+  const base = createSellerReviewStartRepository();
+  return {
+    connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
+    listActiveGrants: base.listActiveGrants, findApplication: base.findApplication,
+    async decide(snapshot, input, session) {
+      const filter = { _id: snapshot.id, userId: snapshot.userId, status: "underReview", updatedAt: snapshot.updatedAt };
+      const app = await SellerApplication.findOne(filter).session(session);
+      if (!app) return false;
+      const changes = { status: input.decision, reviewedBy: input.reviewerId, reviewedAt: input.updatedAt,
+        decisionNote: input.decisionNote, updatedAt: input.updatedAt };
+      app.set(changes);
+      await app.validate();
+      const result = await SellerApplication.updateOne(filter, { $set: changes }, { session, timestamps: false, runValidators: true });
+      return result.matchedCount === 1 && result.modifiedCount === 1;
+    },
+    async appendDecisionAudit(input, session) {
+      await AuditEvent.create([{
+        actorType: "user", actorUserId: input.userId,
+        action: input.decision === "needsInformation" ? "seller.application.information_requested" : "seller.application.rejected",
+        targetType: "seller_application", targetId: input.applicationId, outcome: "success",
+        reason: input.decisionNote, requestId: input.requestId,
+        changedFields: ["status", "reviewedBy", "reviewedAt", "decisionNote", "updatedAt"],
       }], { session });
     },
   };
