@@ -70,6 +70,7 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     assert.equal(await AuthIdentity.countDocuments({ provider: "google", providerAccountId: subject }), 0);
     assert.equal(await AccessGrant.countDocuments({ role: "admin", status: "active", scopeId: null }), 0);
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.countDocuments({ action: "auth.methods.bootstrapped", "authSettingsTransition.after.revision": 2 }), 0);
     assert.equal(await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: ownerId.toHexString() }), 0);
 
     // The selected Google method may already be enabled from the user's
@@ -104,6 +105,15 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     assert.equal(audit?.scopeId, "google");
     const settings = await AuthMethodSettings.findOne({ key: "primary" }).lean();
     assert.equal(settings?.revision, 2);
+    const version = await AuditEvent.findOne({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: account._id.toString() }).lean();
+    assert.ok(version);
+    assert.equal(version.actorType, "system");
+    assert.equal(version.actorUserId, null);
+    assert.deepEqual(version.authSettingsTransition, {
+      before: { revision: 1, methods: AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, position, enabled: methodId === "google" })) },
+      after: { revision: 2, methods: AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, position, enabled: methodId === "google" })) },
+    });
+    assert.equal(await AuditEvent.countDocuments({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: account._id.toString() }), 1);
     assert.equal(settings?.updatedBy, null);
     assert.equal(settings?.methods.filter((entry: { enabled: boolean }) => entry.enabled).length, 1);
     assert.equal(settings?.methods.find((entry: { methodId: string }) => entry.methodId === "google")?.enabled, true);
@@ -121,6 +131,7 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     if (createdAccount) await AccessGrant.collection.deleteMany({ userId: createdAccount._id });
     await AuthIdentity.collection.deleteMany({ providerAccountId: subject });
     await UserAccount.collection.deleteMany({ email });
+    await AuditEvent.collection.deleteMany({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: createdAccountId ?? ownerId.toHexString() });
     await AuditEvent.collection.deleteMany({
       action: "auth.first_admin.bootstrapped",
       targetId: createdAccountId ?? ownerId.toHexString(),
