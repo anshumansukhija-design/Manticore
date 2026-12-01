@@ -825,3 +825,6 @@ Manager independently inspected GitHub CI 46669923868 (success on fd3bafdc50832a
 - [x] Exercise authorized Chromium with isolated fixtures at 390px and 1366px. Verify keyboard filtering, page navigation, detail focus, absent reviewer rationale, anonymous access messaging and revoked-grant denial.
 - [ ] Verify pilot-volume and production index plans. Offset navigation can shift as records change. A stable cursor or snapshot design remains open.
 - [ ] Verify full session invalidation and authorized review mutation lifecycle before live use.
+
+
+Assignment 002 manager review: exact-head CI 46673086182 passed; manager inspected source/tests and CI job, did not rerun local Chromium/query workload. Existing reported synthetic evidence does not substitute for pilot acceptance. Add same-page filter focus, read/write repository isolation, session invalidation across retries/reactivation/recovery, proof/session binding and search privacy checks. Keep pre-live gates in SECURITY_CHECKLIST and MASTER_STATE.
