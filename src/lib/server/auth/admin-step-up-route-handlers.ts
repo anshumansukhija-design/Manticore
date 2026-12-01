@@ -11,7 +11,7 @@ import {
 const headers = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
 const BODY_LIMIT = 16384;
 
-async function boundedJson(request: Request): Promise<unknown> {
+export async function boundedJson(request: Request): Promise<unknown> {
   if (!request.body) throw new Error("Missing body");
   const reader = request.body.getReader();
   const decoder = new TextDecoder("utf-8", { fatal: true });
