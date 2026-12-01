@@ -3632,3 +3632,42 @@ publication, activation, approval, bootstrap, deployment or merge.
 Next: controlled publication contract and effective-policy
 resolution, with publication remaining fail-closed until
 required authorization and approval evidence exist.
+
+
+### SELLER-VERIFICATION-POLICY-PUBLICATION-1 — owner continuation
+
+Previous integration head:
+68a8bbb6364982a8c4b645a4be50cae5f177e555.
+CI 46703500337 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-verification-policy.ts
+- src/lib/server/auth/seller-verification-policy.test.ts
+- src/lib/server/models/seller-verification-policy.ts
+- src/lib/server/models/seller-verification-policy.test.ts
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement append-only publication and withdrawal records
+with consecutive-sequence contract and exact revision binding.
+
+Add a pure structural revision selector consuming trusted
+server records. Never substitute the newest candidate for an
+explicitly published revision.
+
+Approval references are identifiers only, not proof of approval.
+No write service, authoritative effective-policy repository,
+publication activation, real market rules, seller approval,
+routes, dependencies, migrations, deployment or main merge.
+
+Future publication services must enforce genuine approval
+evidence, step-up, authorization, sequence concurrency,
+transactional audit and revocation ordering.

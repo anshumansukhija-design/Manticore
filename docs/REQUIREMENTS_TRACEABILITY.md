@@ -1233,3 +1233,18 @@ Prior review start automated CI 46663728939 passed. New decision service/test he
   remain outstanding until the integration batch passes.
 - SEL-EXT-01 and §49.3 remain partially implemented.
 - Next: SELLER-VERIFICATION-POLICY-INTEGRATION-1.
+
+
+## SELLER-VERIFICATION-POLICY-INTEGRATION-1 — verified
+
+- Head: 68a8bbb6364982a8c4b645a4be50cae5f177e555.
+- CI 46703500337 completed successfully.
+- 26 targeted local regression tests passed.
+- Registered MongoDB integration coverage verifies candidate
+  creation, concurrent revisions, authorization, rollback,
+  immutable history and audit attribution.
+- All policies remain unpublished.
+- Database-level access restrictions, step-up and concurrent
+  authorization revocation ordering remain pre-live gates.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: publication records and structural revision selection.
