@@ -340,3 +340,6 @@ Internal `editOwnedDraftSellerProfile({profileId,expectedUpdatedAt,displayName})
 
 
 Internal `readSellerManagementOverview({after?})` composes owner profile and exact-grant shop page in one authorized snapshot. Existing standalone reads unchanged. Protected dynamic `/sell/manage` server route renders safe profile and shop status, bounded cursor navigation and honest unavailable operations; no mutation endpoints or new authority. Applicant route links after successful owner read. Planned global seller navigation remains gated.
+
+
+Internal `createOwnedDraftShop({profileId,expectedProfileUpdatedAt,name,slug,description})` requires active owner session, approved bound parent and a trusted server-only policy decision with maxShopRecords (all records, including closed). Returns draft projection after serialized quota check and atomic audit; no grant or activation. `transitionOwnedShopReview({shopId,expectedUpdatedAt,transition})` accepts submit/withdraw only; exact current grant and approved owned parent plus trusted review-policy approval, CAS and audit. Both default deny without configured approval; no public endpoints. Controlled grant provisioning remains a dependency, not implied by creation.
