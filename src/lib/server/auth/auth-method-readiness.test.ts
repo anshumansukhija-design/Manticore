@@ -133,7 +133,9 @@ test("signed provider acceptance is bound to deployment and never itself activat
   assert.equal(hasVerifiedGoogleAcceptance(accepted, now), true);
   const readiness = getAuthMethodReadiness(accepted);
   assert.ok(readiness.every((method) => !method.canEnable));
-  assert.match(readiness.find((method) => method.methodId === "google")?.blockers.join(" "), /Signed acceptance evidence verified/);
+  const google = readiness.find((method) => method.methodId === "google");
+  assert.ok(google);
+  assert.match(google.blockers.join(" "), /Signed acceptance evidence verified/);
   for (const secret of [environment.AUTH_SECRET, environment.AUTH_GOOGLE_SECRET, environment.AUTH_GOOGLE_ID, environment.AUTH_URL, "synthetic/", "PUBLIC KEY"]) {
     assert.equal(JSON.stringify(readiness).includes(secret), false);
   }
