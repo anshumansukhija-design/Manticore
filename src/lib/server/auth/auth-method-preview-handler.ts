@@ -6,7 +6,7 @@ import { AUTH_METHOD_IDS } from "../models/auth-method-settings";
 import { buildAuthMethodSettingsCommand } from "./auth-method-settings-command";
 import { getAuthMethodReadiness } from "./auth-method-readiness";
 import { getCurrentAccount, hasCurrentPlatformRole } from "./current-account";
-import { getAuthMethodSettingsSnapshot } from "../services/auth-method-settings-service";
+import { getAuthMethodSettingsSnapshot, matchesRecordedAuthMethodRevision, readRecordedAuthMethodRevision } from "../services/auth-method-settings-service";
 import { configuredStepUpOrigin, isSameOriginStepUpMutation } from "./admin-step-up-http";
 import { boundedJson } from "./admin-step-up-route-handlers";
 
@@ -14,6 +14,7 @@ const inputSchema = z.object({
   expectedRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
   methods: z.array(z.unknown()).length(AUTH_METHOD_IDS.length),
   changeReason: z.string().trim().min(8).max(500),
+  rollbackRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER).optional(),
 }).strict();
 
 const headers = { "Cache-Control": "no-store" };
@@ -24,6 +25,7 @@ function error(message: string, status: number) {
 type Dependencies = {
   account?: typeof getCurrentAccount;
   snapshot?: typeof getAuthMethodSettingsSnapshot;
+  recorded?: typeof readRecordedAuthMethodRevision;
   readiness?: typeof getAuthMethodReadiness;
   origin?: typeof configuredStepUpOrigin;
 };
@@ -53,6 +55,10 @@ export function createAuthMethodPreviewHandler(deps: Dependencies = {}) {
         grants: admin.grants, currentRevision: current.snapshot.revision, readiness,
       });
       if (!command) return error("Proposed changes violate settings or readiness requirements.", 400);
+      if (command.rollbackRevision !== undefined && !matchesRecordedAuthMethodRevision(command,
+        await (deps.recorded ?? readRecordedAuthMethodRevision)(command.rollbackRevision))) {
+        return error("Proposed rollback does not match a recorded revision.", 400);
+      }
       const changes = command.update.$set.methods.map((after) => {
         const before = current.snapshot.methods.find((method) => method.methodId === after.methodId);
         const ready = readiness.find((item) => item.methodId === after.methodId);
@@ -69,6 +75,7 @@ export function createAuthMethodPreviewHandler(deps: Dependencies = {}) {
         proposedRevision: command.update.$set.revision,
         changes,
         requiresFreshAuthentication: true,
+        ...(command.rollbackRevision !== undefined ? { rollbackRevision: command.rollbackRevision } : {}),
       } }, { headers });
     } catch { return error("Authentication settings are unavailable.", 503); }
   };
