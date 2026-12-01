@@ -1481,3 +1481,21 @@ Next: subject lifecycle database integration.
   revocation ordering remain outstanding.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: versioned agreement and acceptance foundations.
+
+
+## SELLER-AGREEMENTS-FOUNDATION-1 — verified
+
+- Head: d072d4a66cb6ca705ea0cb2702cabd629f1c679d.
+- CI 46715847354 completed successfully.
+- Complete registered local model/server unit suite:
+  504 passed, zero failures.
+- 13 additional agreement foundation tests.
+- Immutable versioned seller and fee-term bundles.
+- Exact-version, identity and signer acceptance records.
+- Structural acceptance matching and historical retention.
+- Publication, actual content storage, genuine legal
+  authority, notice delivery and acceptance services
+  remain outstanding.
+- No live agreement or fee rates approved.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: governed agreement publication.

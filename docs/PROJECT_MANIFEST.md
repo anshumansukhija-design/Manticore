@@ -4353,3 +4353,70 @@ order, commission and financial snapshots.
 
 Next: governed agreement publication and effective
 resolution, then transactional acceptance.
+
+
+### SELLER-AGREEMENTS-PUBLICATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+d072d4a66cb6ca705ea0cb2702cabd629f1c679d.
+CI 46715847354 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-agreement-policy.ts
+- src/lib/server/models/seller-agreement.ts
+- src/lib/server/services/seller-agreement-publication-service.ts
+- src/lib/server/services/seller-agreement-publication-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+- docs/API_CONTRACTS.md
+
+Create immutable agreement publication history with
+exact market/entity scope, revision reference,
+version, consecutive sequence, actor, governance
+decision and server-recorded timestamp.
+
+Require active platform-wide admin authority and
+a mandatory transaction-bound authorization adapter.
+
+The adapter must independently validate approved
+legal/commercial terms, both content digests,
+separation of duties, applicable notice evidence,
+effective date, step-up and concurrent revocation.
+
+No permissive production adapter.
+
+Support immediate publication of an eligible revision
+whose proposed effective date has arrived.
+Future-dated candidates must not displace the current
+agreement. Scheduled publication is deferred.
+
+A new publication must advance the agreement version.
+Withdrawal does not restore older versions.
+Restoration requires a new governed revision.
+
+Resolve only the latest publication and its exact
+candidate, with fresh governance validation.
+A newer candidate is not automatically effective.
+
+Persist publication and attributable audit atomically.
+Preserve all historical agreement and acceptance records.
+
+No real terms, fee rates, notice periods, candidate
+management writer, acceptance writer, scheduled
+activation, external storage, HTTP routes, dependencies,
+deployment or main merge.
+
+Next: governed candidate creation and transactional
+agreement presentation/acceptance, then integration.
