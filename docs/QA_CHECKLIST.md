@@ -885,5 +885,10 @@ Assignment 005 manager review: exact-head remote CI 46685363383 passed; local br
 
 
 ### MANTICORE-DIRECT-006F
-- [ ] Confirm exact source CI for 794ee5fea20dab716ecf3fba7e573f840ac52997 (46692384762 in_progress ); combined session/tenant isolation and view regression tests, no fake operational metrics.
+- [x] Confirm exact source CI for 794ee5fea20dab716ecf3fba7e573f840ac52997 (46692384762 in_progress ); combined session/tenant isolation and view regression tests, no fake operational metrics.
 - [ ] Test actual HTTP cache headers, browser keyboard/focus and mobile layouts, cursor privacy, query plans and approved live authentication before pilot.
+
+
+### MANTICORE-DIRECT-006G
+- [ ] Confirm exact source CI for 872f8bbd728eb198f17bfffb1d58357ab0bfcdda (46693386208 in_progress ); default-deny policy, ownership, quota race, unique slug, CAS, rollback, review transitions and revoked authority.
+- [ ] Before enabling: approve actual shop quota policy, transactional approval resolver, controlled grant provisioning/recovery, review assignment/moderation, lifecycle impact checks and public write security.
