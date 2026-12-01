@@ -1621,3 +1621,23 @@ Next: subject lifecycle database integration.
 - Concurrent authorization revocation ordering remains open.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: unified verification assessment.
+
+
+## SELLER-VERIFICATION-ASSESSMENT-1 — verified
+
+- Head: d7f5abc7248e18c6b0b4c06527c035bde91c0d89.
+- CI 46714130739 completed successfully.
+- Complete registered local model/server unit suite:
+  491 passed, zero failures.
+- 18 additional verification assessment tests.
+- Current identity, subject, policy, evidence and review
+  selection through trusted server repositories.
+- Restricted applicant/admin assessment projection.
+- Mandatory governance and evidence validity adapters.
+- Time-sensitive policy and evidence expiry evaluation.
+- Assessment is not seller approval authority.
+- Actual protected storage, production authorization,
+  historical review integrity and concurrent revocation
+  ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: connected evidence workflow database integration.

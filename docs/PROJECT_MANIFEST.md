@@ -4245,3 +4245,51 @@ deployment or main merge.
 Next: complete seller evidence workflow MongoDB
 integration, then versioned agreements and remaining
 seller onboarding dependencies.
+
+
+### SELLER-VERIFICATION-WORKFLOW-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+d7f5abc7248e18c6b0b4c06527c035bde91c0d89.
+CI 46714130739 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-workflow.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify the complete connected verification workflow using
+actual MongoDB repositories and transactions.
+
+Cover subject creation, approved policy publication,
+evidence submission, concurrent attempts, rollback after
+actual audit writes, independent review, rejection,
+replacement, authoritative assessment, policy withdrawal
+and evidence revocation.
+
+Confirm that historical acceptance cannot authorize a
+replacement and that no seller profile or grant is created.
+
+Use unique synthetic fixture users, application, market,
+approval, assets, sources and rationale identifiers.
+
+All authorization adapters are test-only. Require the
+loopback manticore_test database before connection.
+Clean up only explicitly scoped synthetic fixtures.
+
+No production service modifications, providers,
+document uploads, live policy approval, seller approval,
+migrations, dependencies, deployment or main merge.
+
+Next: versioned seller agreement requirements,
+acceptance records and transactional acceptance.
