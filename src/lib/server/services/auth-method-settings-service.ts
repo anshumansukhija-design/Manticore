@@ -50,6 +50,7 @@ type AuditInput = {
   actorUserId: string;
   reason: string;
   requestId: string | null;
+  authSettingsTransition: { before: AuthMethodSettingsSnapshot; after: AuthMethodSettingsSnapshot };
 };
 
 export interface AuthMethodSettingsServiceRepository {
@@ -220,6 +221,9 @@ export async function updateAuthMethodSettings(
         throw new SettingsTransactionDenied("conflict");
       }
 
+      const before = settingsSnapshotSchema.safeParse(current);
+      if (!before.success) throw new Error("Invalid prior settings snapshot");
+
       const command = buildAuthMethodSettingsCommand({
         accountStatus: admin.accountStatus,
         adminUserId: actorId,
@@ -240,11 +244,17 @@ export async function updateAuthMethodSettings(
 
       const updated = await repository.compareAndSet(session, command);
       if (!updated) throw new SettingsTransactionDenied("conflict");
+      const after = settingsSnapshotSchema.safeParse(updated);
+      if (!after.success || after.data.revision !== command.update.$set.revision ||
+          JSON.stringify([...after.data.methods].sort((a, b) => a.position - b.position)) !== JSON.stringify(command.update.$set.methods)) {
+        throw new Error("Invalid persisted settings version");
+      }
 
       await repository.appendAudit(session, {
         actorUserId: actorId,
         reason: parsed.data.changeReason,
         requestId: parsed.data.requestId ?? null,
+        authSettingsTransition: { before: before.data, after: after.data },
       });
 
       return { ok: true, revision: updated.revision, methods: updated.methods };
@@ -363,6 +373,7 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
         outcome: "success",
         reason: input.reason,
         requestId: input.requestId,
+        authSettingsTransition: input.authSettingsTransition,
         changedFields: ["methods", "revision", "updatedBy", "changeReason"],
       }], { session });
     },
