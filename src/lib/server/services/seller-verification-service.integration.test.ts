@@ -69,6 +69,7 @@ test("configured seller verification orders evidence, exact-version agreements a
         agreements: [] },
     ]);
     const head = await SellerVerificationPolicyHead.create({ market, sellerType: "business", policyId });
+    assert.deepEqual(await evaluateSellerEligibility(applicationId, admin), { ok: false, code: "not_found" });
     const overview = await readSellerVerificationProgress(applicationId, applicant);
     assert.ok(overview.ok);
     assert.equal(overview.eligible, false);
@@ -94,6 +95,28 @@ test("configured seller verification orders evidence, exact-version agreements a
     assert.ok(acceptance.ok);
     assert.deepEqual(await acceptSellerAgreement(agreementInput, applicant), { ok: false, code: "conflict" });
     assert.deepEqual(await acceptSellerAgreement(agreementInput, outsider), { ok: false, code: "not_found" });
+    // Even valid historical consent cannot silently cross an entity-type boundary.
+    const individualPolicy = await SellerVerificationPolicy.create({
+      market, sellerType: "individual", version: 1, effectiveAt, requirements: required,
+      agreements: [{ key, version: 1, required: true }],
+    });
+    await SellerVerificationPolicyHead.create({ market, sellerType: "individual", policyId: individualPolicy._id });
+    await SellerApplication.updateOne({ _id: app }, { $set: { sellerType: "individual" } });
+    const differentScope = await readSellerVerificationProgress(applicationId, applicant);
+    assert.ok(differentScope.ok);
+    assert.equal(differentScope.agreements[0].accepted, false);
+    await SellerApplication.updateOne({ _id: app }, { $set: { sellerType: "business" } });
+    const historical = await readSellerVerificationProgress(applicationId, applicant);
+    assert.ok(historical.ok);
+    assert.equal(historical.agreements[0].accepted, true);
+
+    // Simulate corruption bypassing model protections in the isolated fixture.
+    const acceptanceRecord = await SellerAgreementAcceptance.findOne({ applicationId, key, version: 1 }).orFail();
+    await SellerAgreementAcceptance.collection.updateOne({ _id: acceptanceRecord._id }, {
+      $set: { policyId: new Types.ObjectId() },
+    });
+    assert.deepEqual(await readSellerVerificationProgress(applicationId, applicant), { ok: false, code: "configuration" });
+    await SellerAgreementAcceptance.collection.updateOne({ _id: acceptanceRecord._id }, { $set: { policyId: v1 } });
 
     await SellerApplication.updateOne({ _id: app }, { $set: { status: "underReview", submittedAt: effectiveAt } });
     const review = {
