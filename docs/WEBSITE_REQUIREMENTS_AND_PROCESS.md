@@ -181,7 +181,7 @@ Manage integrations centrally, using official APIs/OAuth where available, consen
 
 Google candidates: Analytics 4, Search Console, Merchant Center, Ads, sign-in, reCAPTCHA, Maps/address service when required, and Tag Manager only if approved by tracking design.
 
-Meta candidates: Pixel, Conversions API, catalogue sync, advertising attribution, and Facebook/Instagram sign-in if supported.
+Meta candidates: Pixel, Conversions API, catalogue sync and advertising attribution; customer authentication is exclusively governed by Section 72.
 
 Other integration categories: payment gateways, email/SMS, WhatsApp Business, push, shipping/logistics, tax calculation, FX, ERP/PIM/WMS/accounting/CRM, affiliate tools, external product feeds, webhooks and marketplace APIs.
 
@@ -651,13 +651,13 @@ Any requirement change identifies impact on UX, routes, data/API, security, mani
 
 ---
 
-## 39. Current implementation vs target scope
+## 39. Historical implementation snapshot vs target scope
 
 **Snapshot rule:** implementation statements in this section are dated context only. Before making any current-state claim, verify the repository branch/commit, MASTER_STATE.md, actual files and relevant CI/test evidence. Update this snapshot when the verified state changes.
 
-This document is broad by design. The repository currently has a synthetic in-memory catalogue and demo storefront/directory work; it is not a production database-backed marketplace. Authentication, seller onboarding, shop profiles, admin operations, payments, real integrations, advertising, tax/shipping, settlements and international market activation remain unimplemented unless current MASTER_STATE evidence says otherwise.
+This document is broad by design. At the original snapshot, the repository had a synthetic in-memory catalogue and demo storefront/directory work; this is not a current implementation claim. Later evidence is maintained in MASTER_STATE and the traceability ledger. Authentication, seller onboarding, shop profiles, admin operations, payments, real integrations, advertising, tax/shipping, settlements and international market activation remain unimplemented unless current MASTER_STATE evidence says otherwise.
 
-Before every task, compare target requirements with current main, actual files and CI. Target requirements must never be reported as implemented features.
+Before every task, compare target requirements with the actual active development branch, main baseline, actual files and CI. Target requirements must never be reported as implemented features.
 
 ## 40. Source inventory and provenance — expanded
 
@@ -1110,7 +1110,7 @@ This section refines the broad Section 44 inventory into module-level acceptance
 18. **Search/AI Search:** provider/model, status, limits/cost, synonyms, mapping, relevance/ranking, query analytics, no-result/failure reports, fallback, test console, evaluation and abuse/rate controls; AI returns validated intent only, while deterministic search enforces permissions, eligibility and database truth.
 19. **Reviews/ratings/moderation:** reports, evidence, policy decisions, appeals, verified-purchase eligibility and rating aggregation; no fabricated reviews/ratings.
 20. **Content/SEO/media:** campaign/static/help pages, metadata, sitemap, redirects, structured metadata, media library, alt text and publication workflow; draft/publish versions.
-21. **Google/Meta/marketing:** approved GA4, Search Console, Merchant Center, Ads, sign-in, reCAPTCHA, Maps/address, Tag Manager only under approved tracking design; Meta Pixel, Conversions API, catalogue sync, attribution and supported FB/IG sign-in; consent-aware tracking and least-privilege OAuth.
+21. **Google/Meta/marketing:** approved GA4, Search Console, Merchant Center, Ads, sign-in, reCAPTCHA, Maps/address, Tag Manager only under approved tracking design; Meta Pixel, Conversions API, catalogue sync and attribution; authentication is exclusively governed by Section 72; consent-aware tracking and least-privilege OAuth.
 22. **Other integrations/API connections:** payment, email/SMS, WhatsApp Business, push, logistics, tax, FX, ERP/PIM/WMS/accounting/CRM, affiliate, feeds, webhooks and marketplace APIs; lifecycle connect/authorize/scopes/configure/test/status/logs/sync/health/disconnect/revoke/rotate with masked credentials.
 23. **Analytics/reports/exports:** sales, orders, customers, sellers, product/category/search/ad performance, revenue, commissions, payouts, refunds, inventory and geography; permissioned, audited exports with documented metric definitions and freshness.
 24. **Support/tickets/communication:** queues, assignment, escalation, SLA, templates, localization, retries and suppression; customer/seller communication history.
@@ -1371,7 +1371,7 @@ This section supplements Sections 41–47. It is requirements-only and does not 
 - Impersonation, if permitted at all, must be disabled by default, visibly marked, consent/approval and session-scoped, unable to perform financial/security-sensitive actions, and fully audited. Prefer support preview that does not create an authenticated customer session.
 
 ### 48.12 Abuse, scraping and AI cost controls
-- Apply layered rate limits and abuse detection to login, password reset, OTP send/verify, registration, checkout, coupon redemption, cart mutation, reviews, seller APIs, bulk import, catalogue endpoints and AI search. Use per-account, IP/network, device/session and risk signals with privacy/legal review; implement lockout/backoff, challenge, alert and recovery without enabling denial-of-service against legitimate users.
+- Apply layered rate limits and abuse detection to login, approved account recovery, OTP send/verify, registration, checkout, coupon redemption, cart mutation, reviews, seller APIs, bulk import, catalogue endpoints and AI search. Use per-account, IP/network, device/session and risk signals with privacy/legal review; implement lockout/backoff, challenge, alert and recovery without enabling denial-of-service against legitimate users.
 - Prevent credential stuffing/OTP brute force, coupon farming, payment/checkout retries, inventory hoarding, bot scraping and seller data enumeration. Use pagination ceilings, response minimization, cache controls, bot/WAF policy, API quotas and anomaly detection; protect legitimate search engine indexing through explicit policy.
 - AI search has payload/token/output caps, per-user and global budgets, concurrency/timeouts, circuit breaker, provider/model allowlist, prompt-injection-resistant data boundaries, abuse monitoring and deterministic search fallback. Cost/latency quotas must never permit AI to invent catalogue facts or bypass authorization/product eligibility.
 
@@ -1402,7 +1402,7 @@ This section supplements Sections 41–47. It is requirements-only and does not 
 
 
 ### 48.17 Requirements governance and acceptance evidence
-- This document is the canonical owner requirements source for Sections 1–65, subject to the source precedence in Section 20. Supporting documents (manifest, master state, architecture decisions, dependency map, data model, API contracts, security/QA/release checklists, traceability, roadmap, self-review and batch log) must reference and operationalize these requirements; they must not silently change or narrow owner-approved requirements. Implementation status remains determined by verified repository and test evidence, not by this document.
+- This document is the canonical owner requirements source for all numbered sections of this document (currently 1–84, subject to phase and decision status), subject to the source precedence in Section 20. Supporting documents (manifest, master state, architecture decisions, dependency map, data model, API contracts, security/QA/release checklists, traceability, roadmap, self-review and batch log) must reference and operationalize these requirements; they must not silently change or narrow owner-approved requirements. Implementation status remains determined by verified repository and test evidence, not by this document.
 - Every requirement selected for implementation must be mapped to an approved phase/market, responsible owner, exact manifest-approved file paths, dependencies, decision records, API/data contract where applicable, and observable acceptance evidence. Maintain a traceable status of **target / approved for implementation / implemented and verified / deferred / blocked**; never mark implemented from documentation edits or a passing documentation PR alone.
 - Acceptance criteria must cover applicable actor and authorization, preconditions, allowed state transitions, server-authoritative validation, idempotency/replay, audit evidence, privacy/security, failure and recovery paths, and accessible customer/seller/admin feedback. Include success, stale/conflict, duplicate/replay, unauthorized, partial failure and recovery cases where relevant.
 - If a supporting document identifies a requirement not yet stated here, add it to this canonical document first (with a unique subsection or requirement reference), then synchronize the affected supporting documents and traceability. Resolve contradictory wording explicitly; do not keep conflicting parallel rules.
@@ -1676,7 +1676,7 @@ This section defines Manticore's email infrastructure and admin-managed email te
 
 - Implement an event-to-notification catalog rather than sending email directly from page components or ad hoc business logic. Each event definition must identify the authoritative domain event, allowed recipient roles, template, locale selection, delivery class, required variables, suppression/consent policy, retry policy and audit/retention requirements.
 - Required template families include, subject to the corresponding feature being implemented:
-  - **Account and security:** email verification; password reset/OTP; password or email change confirmation; new/unknown sign-in or security alert where risk policy requires; account recovery and account-status notices. OTP/reset tokens must be short-lived, single-use, rate-limited, purpose-bound and never included in logs or analytics.
+  - **Account and security:** email verification; approved OTP/recovery events; verified contact or identity-change confirmation; new/unknown sign-in or security alert where risk policy requires; account recovery and account-status notices. OTP/recovery tokens must be short-lived, single-use, rate-limited, purpose-bound and never included in logs or analytics.
   - **Welcome and onboarding:** customer signup welcome; seller application received; seller approval/rejection or further-information request; seller/shop activation and onboarding steps. Signup bonus/perk copy must only be used when the promotion is real, approved and eligible.
   - **Visitor and support communication:** visitor/contact inquiry forwarded to authorized support/admin recipients; support ticket received, reply, assignment/escalation and resolution messages where supported. Do not forward unrestricted form content to arbitrary configured addresses.
   - **Seller/admin operations:** new seller/vendor registration notification; withdrawal/payout request received; payout/withdrawal status update with approved status and safe explanation; required seller account/compliance notices. Do not promise a payout date or amount unless the authoritative payout system supplies it.
@@ -1693,7 +1693,7 @@ This section defines Manticore's email infrastructure and admin-managed email te
 - Admins with the correct permission may edit subject, plain-text body and accessible HTML body; preview rendered content; select locale; view required/optional variables and example safe values; validate missing/unknown variables; send a test; save draft; publish/schedule; compare versions and roll back safely.
 - Use a documented, allowlisted template syntax with escaping and safe helper functions. Disallow arbitrary server-side code, template evaluation of user input, unsafe HTML/script, unrestricted file access, dynamic includes, arbitrary URL fetching or secret access. Sanitize or safely encode user-generated fields; prevent HTML injection, phishing links and header injection.
 - Define a versioned variable schema per event. Examples may include recipient display name, order/reference ID, safe order summary, status, approved action URL, support contact and localized date/amount. Variables must be sourced from authoritative event/domain data, validated, minimized by recipient role and escaped for the output context. Never expose passwords, OTPs after use, payment credentials, full internal notes, secret tokens, unrelated seller/customer data or raw database objects.
-- Use secure, purpose-specific, expiring signed action links for verification, password reset, tracking where private, return/refund actions and account management. Avoid embedding sensitive data in query strings; prevent open redirects; validate host/path against approved canonical origins. Links must have appropriate expiry and one-time semantics where required.
+- Use secure, purpose-specific, expiring signed action links for verification and approved non-sign-in recovery actions, tracking where private, return/refund actions and account management. Avoid embedding sensitive data in query strings; prevent open redirects; validate host/path against approved canonical origins. Links must have appropriate expiry and one-time semantics where required.
 - Provide fallback locale policy, translation status and versioning. Critical security, checkout, legal or market-specific messages must not silently fall back to an inaccurate translation; use an approved fallback or block the relevant workflow until required content is reviewed. Support RTL, text-only clients, accessible structure and mobile email rendering.
 - Template changes must be previewable against representative event fixtures, validated for required variables and reviewed/approved where high-risk. Record the template version used for each queued/sent message so later edits do not change already queued message content unexpectedly; define whether queued messages use a frozen rendered snapshot or a safely pinned template version.
 
@@ -2735,8 +2735,8 @@ Section 62 is the cross-cutting master blueprint for Sections 59–61. It establ
 This section records cross-document corrections needed to keep the large requirements set coherent. It does not delete the capabilities already specified. Where earlier wording conflicts with this section, this section controls until a dated owner-approved decision supersedes it.
 
 ### 63.1 Canonical requirements and implementation truth
-- This document is the canonical owner requirements source for Sections 1–65. PROJECT_MANIFEST.md controls exact paths that may be changed; PROJECT_SPEC.md, architecture/decision records, data/API contracts and dependency maps define technical contracts; MASTER_STATE.md and repository/test evidence define verified implementation status. No planning document or UI menu proves implementation.
-- Every requirement must have a stable requirement ID, owning domain, phase, dependency, decision status, acceptance evidence and implementation status. New requirements in Sections 63–65 must be added to the traceability matrix before implementation.
+- This document is the canonical owner requirements source for all numbered sections of this document (currently 1–84, subject to phase and decision status). PROJECT_MANIFEST.md controls exact paths that may be changed; PROJECT_SPEC.md, architecture/decision records, data/API contracts and dependency maps define technical contracts; MASTER_STATE.md and repository/test evidence define verified implementation status. No planning document or UI menu proves implementation.
+- Every requirement must have a stable requirement ID, owning domain, phase, dependency, decision status, acceptance evidence and implementation status. New requirements in every section must be added to the traceability matrix before implementation.
 - Use statuses: proposed, owner-approved, blocked-by-decision, deferred, implemented-unverified, verified, retired. “Implemented” requires code evidence; “verified” requires recorded test/acceptance evidence.
 
 ### 63.2 One authoritative phase and release roadmap
@@ -2800,10 +2800,10 @@ The following features are useful candidates for Manticore but are not represent
 - Acceptance: false-match prevention, incomplete identifiers, overlapping model years, regional variants, seller edits, data-source updates and product/variant mismatch.
 
 ### 64.4 Customer account security center
-- Customer account security page shows active sessions/devices, recent security events, session revoke and sign-out-all-devices; allow passkeys/WebAuthn where supported and approved.
+- Customer account security page shows active sessions/devices, recent security events, session revoke and sign-out-all-devices; use only Section 72-approved authentication methods.
 - Include safe account recovery, recovery-code lifecycle where applicable, verified contact changes, login/security notifications, step-up authentication for sensitive actions and protection against account enumeration.
 - Never expose password, secret recovery token or full authentication credential. Session/device labels must not overclaim precise identification; allow customer to report an unfamiliar session.
-- Acceptance: stolen/expired session, revoked session, contact-change takeover attempt, passkey fallback/recovery, rate limiting and notification failure cases.
+- Acceptance: stolen/expired session, revoked session, contact-change takeover attempt, approved-method fallback/recovery, rate limiting and notification failure cases.
 
 ### 64.5 Warranty and after-sales service center
 - Support product warranty terms, eligibility, duration, seller/manufacturer responsibility, proof of purchase, serial/lot validation where applicable and authorized manuals/service documents.
@@ -2933,8 +2933,8 @@ Implementation notes:
 This audit checks the existing marketplace offering and its release gates. It does not expand the product into unrelated domains and does not claim implementation. Its corrections are authoritative over earlier stale wording.
 
 ### 66.1 Canonical scope and traceability correction
-- Sections 1–65 are the current canonical owner-requirements scope. Any earlier narrower scope statement or traceability range is stale and must be corrected in this document and synchronized project-control docs.
-- Sections 63–65 must have stable requirement IDs, owner/domain, phase, dependency, decision state, acceptance test and evidence/status in the project traceability matrix. Section numbering alone is not a requirement ID.
+- All numbered sections of this document (currently 1–84) comprise the canonical requirements register, including explicitly gated candidates. Any earlier narrower scope statement or traceability range is stale and must be corrected in this document and synchronized project-control docs.
+- All numbered sections must have stable requirement IDs, owner/domain, phase, dependency, decision state, acceptance test and evidence/status in the project traceability matrix. Section numbering alone is not a requirement ID.
 - Section 47.9 remains the single phase authority. Section 65.9 clarifies the pilot minimum; Section 65.8 contains market-conditional India controls; optional PWA/native-app/advanced automation remains gated.
 
 ### 66.2 Pilot minimum versus unresolved owner decisions
@@ -3356,4 +3356,232 @@ All methods resolve to one canonical UserAccount through verified provider subje
 
 ### 72.4 Security and rollout gates
 
-Before any method is activated: define unique provider identity keys; CSRF/state/nonce and callback validation; session rotation/revocation; OTP/password attempt limits and progressive backoff; account enumeration resistance; recovery and factor-change alerts; audit and incident response; privacy/consent/retention; provider outage and fallback behavior; automated tests for linking, takeover and privilege escalation; and owner browser/mobile accessibility acceptance. Deploy initially disabled, test in non-production, then enable only through admin policy after all readiness gates pass. This section records product direction; exact code paths, providers, credentials and production activation require separate manifest approval and evidence.
+Before any method is activated: define unique provider identity keys; CSRF/state/nonce and callback validation; session rotation/revocation; provider sign-in and OTP send/verify attempt limits and progressive backoff; account enumeration resistance; recovery and factor-change alerts; audit and incident response; privacy/consent/retention; provider outage and fallback behavior; automated tests for linking, takeover and privilege escalation; and owner browser/mobile accessibility acceptance. Deploy initially disabled, test in non-production, then enable only through admin policy after all readiness gates pass. This section records product direction; exact code paths, providers, credentials and production activation require separate manifest approval and evidence.
+
+
+<!-- 2026-12-01: audit-derived additions; existing phase authority and owner decisions preserved. -->
+## 73. Advanced Customer Shopping and Order Experience (2026-12-01)
+
+### CX-EXT-01 — Guest checkout and order access
+- Phase/decision: Candidate; decision required under §47.12, not a pilot default.
+- Requirement and acceptance: If approved, guest orders use verified contact and expiring, purpose-bound access; conversion to an account requires verified ownership, explicit consent and conflict-safe linking. Prevent enumeration and cross-account access; test expired links, duplicate checkout and account collisions.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### CX-EXT-02 — Direct checkout and saved cart items
+- Phase/decision: Phase 2 candidate.
+- Requirement and acceptance: Buy Now uses the same authoritative quote, market, inventory, promotion and checkout validation as ordinary cart checkout; preserve existing cart unless explicitly changed. Save for later preserves selected variant and offer identity, revalidates eligibility and price on restoration. Test invalid stock, price change, duplicates and guest/account merge.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### CX-EXT-03 — Gift orders and shopping lists
+- Phase/decision: Phase 2 candidate.
+- Requirement and acceptance: Optional gifts include wrapping/message, itemized fees, gift receipt without inappropriate prices, recipient privacy and safe returns. Named private-by-default lists support organize/share/revoke; shared views expose only authorized public eligible data. Test consent, revocation, unavailable items and refunds.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### CX-EXT-04 — Order amendments
+- Phase/decision: Pilot: specify allowed address corrections; other amendments candidate.
+- Requirement and acceptance: Define per-state, per-line, per-actor allowed edits with preview, cutoff, carrier feasibility, fresh quote, stock reservation, financial delta and consent. Never rewrite original order/ledger snapshots; use versioned amendment/events. Test races with dispatch, price change, payment failure, tax recalculation and unauthorized changes.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### CX-EXT-05 — Sizing, custom items and advanced media
+- Phase/decision: Category-dependent candidate.
+- Requirement and acceptance: Provide validated measurement guides/units, seller-specific size charts, accessible captions/alternatives for optional product video/360-degree media. Custom orders require validated personalization, preview/proof acceptance, privacy, lead times and explicit cancellation/return policy; no arbitrary unsafe attachments. Test missing data, unsupported category, accessibility and media rights.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 74. Product Identification, Offer Selection and Catalogue Interoperability (2026-12-01)
+
+### CAT-EXT-01 — Standard product identifiers
+- Phase/decision: Pilot where applicable to activated categories; advanced external verification gated.
+- Requirement and acceptance: Store type, normalized value, provenance, issuer and category-specific exemptions for GTIN/EAN/UPC/ISBN and MPN/brand where relevant. Validate format/check digits where applicable; never fabricate IDs or treat unverified identifiers as authoritative matches. Reuse CANON-01 merge/split and seller offer isolation. Test leading zeros, invalid codes, exemptions, collisions and conflicting evidence.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### CAT-EXT-02 — Offer selection and comparison
+- Phase/decision: Pilot if multiple offers are displayed; enhanced comparison candidate.
+- Requirement and acceptance: Separate canonical product, variant and eligible seller offers. Define explainable default offer selection, eligibility and sorting using price/total cost, condition, fulfillment and other approved policy; distinguish paid placement and avoid hidden favoritism. Show seller identity, other eligible offers, warranty and delivery differences. Test ties, stale stock, market changes, suspended seller and paid/organic separation.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### CAT-EXT-03 — Condition grading and bundles
+- Phase/decision: Pilot where relevant; bundle composition gated.
+- Requirement and acceptance: Define controlled condition grades and required evidence/disclosures by category, including refurbishment and open-box distinctions. For approved bundles model component quantities, inventory availability, reservations, pricing and partial returns without double-selling components. Test condition mismatch, component shortage, concurrent purchases and recall.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### CAT-EXT-04 — Product feeds and interoperability
+- Phase/decision: Phase 2 candidate, or required for approved integration.
+- Requirement and acceptance: Version mappings, identifiers, locale/market/currency, ownership and eligibility for export/import feeds; support validation, incremental/full sync, rejected rows, last-success freshness, safe removal and reconciliation. No secrets in feeds. Test stale/deleted offers, retries, duplicate external IDs, restricted listings and cross-tenant leakage.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 75. Advanced Seller Operations and Inventory Management (2026-12-01)
+
+### SEL-EXT-01 — Resumable onboarding and agreements
+- Phase/decision: Pilot baseline.
+- Requirement and acceptance: Seller applicant sees required evidence by entity/market, progress and actionable non-sensitive missing-information feedback, save/resume, submission receipt, status and appeal path. Version seller agreements and fee terms with authorized signer, acceptance evidence and effective dates; material changes require applicable notice/acceptance. Preserve historic order and finance obligations. Test incomplete, stale, concurrent and foreign applications, rejection and resubmission.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### INV-EXT-01 — Physical stocktaking and discrepancies
+- Phase/decision: Pilot minimum controlled reconciliation; automation Phase 2.
+- Requirement and acceptance: Support authorized count sessions per SKU/location, expected versus counted quantity, reason, approval threshold and append-only adjustments. Respect outstanding reservations and custody; never directly overwrite stock around ledger. Test simultaneous sales, repeat counts, rejected adjustment and reconciliation.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### INV-EXT-02 — Expiry, serial/lot and allocation
+- Phase/decision: Mandatory when activated category requires it; advanced allocation gated.
+- Requirement and acceptance: Extend §49.4 and §67.9 with receiving/lot/serial, expiry date, quarantine, disposition, sale cutoff and affected order traceability. Select approved FIFO/FEFO only where appropriate; prevent unsafe/expired stock allocation. Test expired or recalled lots, returns, concurrent allocation, transfer and negative stock.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### SEL-EXT-02 — Seller procurement and profitability
+- Phase/decision: Phase 2 candidate.
+- Requirement and acceptance: Optional supplier purchase orders, receiving, replenishment and seller-private costs/margins; distinguish estimated and reconciled margin and exclude sensitive costs from public data/other sellers. Approval, currencies and correction policies versioned. Test partial receipt, duplicate import and tenant isolation.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### SEL-EXT-03 — Operating calendar and sales channels
+- Phase/decision: Calendar pilot where used for promise; multichannel candidate.
+- Requirement and acceptance: Configure timezone, holidays, handling time, order cutoffs and capacity. External sales-channel integration requires explicit inventory authority, idempotent updates, freshness limits, conflict handling and kill switch; never assume remote stock is current. Test DST, holiday cutoff, stale feed and oversell prevention.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 76. Extended Shipping, Collection and Fulfillment Experience (2026-12-01)
+
+### SHIP-EXT-01 — Delivery promise and packaging
+- Phase/decision: Pilot baseline for supported fulfillment.
+- Requirement and acceptance: Calculate estimate from verified serviceability, seller handling/cutoff, holidays, shipment dimensions/weight and carrier capabilities; show freshness and uncertainty. Preserve quote and shipment snapshots; communicate delay and avoid fabricated ETA. Test split packages, oversize, unsupported lane and provider outage.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### SHIP-EXT-02 — Delivery appointments and collection
+- Phase/decision: Phase 2 candidate; no own fleet implied.
+- Requirement and acceptance: Optional capacity-checked time slots, click-and-collect, pickup points and lockers use approved seller/carrier capability, verified pickup authority, collection expiry, rescheduling and noncollection handling. Protect delivery instructions and access codes. Test expired slot, cancellation, wrong recipient, no-show and refunds.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### SHIP-EXT-03 — Shipment claims and special handling
+- Phase/decision: Pilot safe manual exception handling; advanced automation gated.
+- Requirement and acceptance: Define lost/damaged parcel evidence, custody, claim deadlines, carrier compensation/insurance, customer remedy independent of carrier reimbursement where required, and finance reconciliation. Special handling (temperature, fragile, hazardous, oversized) enabled only with verified carrier/category eligibility and legally approved controls. Test missing scans, duplicate claims, damage, RTO and blocked lane.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 77. Financial Documentation and Commercial Agreement Governance (2026-12-01)
+
+### FIN-EXT-01 — Invoice and correction integrity
+- Phase/decision: Pilot where legally applicable.
+- Requirement and acceptance: Define document type, issuer, entity/market-specific sequence, uniqueness, timestamps, tax identity, currency/rounding, issue/void/correction rules, immutable source snapshots and access. E-invoice registration/submission, acknowledgments, credit/debit notes and tax exemptions only under applicable approved law/provider rules. Test duplicates, failed submission, partial refund, period lock, export and document isolation.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### FIN-EXT-02 — Contract and refund exceptions
+- Phase/decision: Pilot baseline; market/provider decisions required.
+- Requirement and acceptance: Version commission/fee agreements and approval limits; enforce finance separation of duties, reason/evidence and immutable audit. When original refund instrument unavailable, resolve via approved provider/legal procedure with beneficiary verification, anti-fraud review, reconciliation and customer notice; no discretionary redirection or double refund. Test stale contract, unauthorized approval and duplicate recovery.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### ADS-EXT-01 — Additional advertising charge formats
+- Phase/decision: Phase 2 candidate; no billing authorization.
+- Requirement and acceptance: Cost-per-view or performance charging requires approved creative format, qualifying view/conversion definition, viewability/attribution, deduplication, invalid traffic controls, budgets, advertiser terms, accounting and refund/credit policy. Preserve §41.5; do not enable until tested and approved. Test bots, duplicates, budget exhaustion, attribution corrections and spend-stop.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 78. AI Governance, Personalization and Model Lifecycle (2026-12-01)
+
+### AI-EXT-01 — Model and prompt change control
+- Phase/decision: Required before relevant AI activation.
+- Requirement and acceptance: Maintain approved model/provider/prompt/config registry, allowed input/output, owner, intended use, data and cost limits, evaluation set and versioned acceptance. Assess provider changes/retirement, regression, multilingual/transliteration/mixed-language input, latency, unsafe output and deterministic fallback. No model may invent facts or perform purchases/privileged mutations. Test model swap, outage and injection.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### AI-EXT-02 — AI data and feedback lifecycle
+- Phase/decision: Required before relevant AI activation.
+- Requirement and acceptance: Minimize/redact input; prohibit unnecessary personal data, secrets or private tenant records. Document vendor retention, processing locations and training-use policy; disallow unapproved secondary training use. Collect optional privacy-safe relevance feedback with deletion/retention and abuse controls; monitor drift and recurring errors. Test redaction, revoked consent, cross-tenant queries and degraded provider.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### AI-EXT-03 — Personalization and human oversight
+- Phase/decision: Required for activated personalization/AI suggestion flows.
+- Requirement and acceptance: Provide understandable personalization controls, clear/reset where applicable, stable nonpersonalized fallback and explanation without revealing sensitive inference. Distinguish AI-generated suggestions from approved records; human confirmation for consequential publication/config changes. Test opt-out propagation, insufficient data, stale recommendations and unauthorized edits. Preserve §1 exclusions and §71 eligibility.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 79. International Regulatory and Category Compliance (2026-12-01)
+
+### REG-EXT-01 — Market regulatory register
+- Phase/decision: Pilot for selected market; every later market before activation.
+- Requirement and acceptance: Maintain dated jurisdiction/category/entity/actor applicability, authoritative source, effective date, responsible owner, UI/API/data controls, evidence, review cadence and change impact. Assess consumer/platform obligations, product safety, accessibility, privacy/transfer, tax reporting and applicable environmental/packaging/producer responsibilities. No universal law or assumed legal conclusion; qualified review required. Test changed rule, missing mandatory disclosure, expired evidence and disabled market/category.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### REG-EXT-02 — Minor and age-restricted eligibility
+- Phase/decision: Mandatory where applicable; no unsupported categories.
+- Requirement and acceptance: Define approved account eligibility and child/minor privacy policy, age verification proportionate to law/category, minimal evidence, privacy-preserving provider and review/appeal. Prevent restricted access/purchase where verification missing or expired; no sensitive inference or unnecessary identity retention. Test unknown age, failed verification, consent and access/deletion.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### REG-EXT-03 — Agreement, accessibility and product responsibility
+- Phase/decision: Pilot where applicable.
+- Requirement and acceptance: Version localized customer/seller terms and policy notices; preserve acceptance and effective version, separate marketing consent, provide accessible legal/support and accessibility feedback. Require applicable responsible-party/importer/safety evidence, environmental claim substantiation and reporting/filing correction process. Test changed terms, revoked evidence, inaccessible notice and missing required product data.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 80. Enterprise Security and Identity Lifecycle (2026-12-01)
+
+### SEC-EXT-01 — Security standards and browser controls
+- Phase/decision: Pilot risk-based baseline.
+- Requirement and acceptance: Map applicable OWASP ASVS and NIST SSDF controls to evidence and accountable owners; choose versions at implementation. Define CSP, transport security/HSTS where appropriate, framing, secure cookies, CSRF, redirect and cache isolation; test configured origin, injection, secret leakage and browser behavior. No compliance claim based on mapping alone.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### SEC-EXT-02 — Supply chain, infrastructure and disclosure
+- Phase/decision: Pilot baseline proportional to risk.
+- Requirement and acceptance: Extend §49.1 with dependency provenance/integrity, SBOM or equivalent, risk-based static/dynamic analysis, verified build artifacts, scoped deployment identities and auditable infrastructure changes. Provide monitored vulnerability reporting and remediation workflow. Non-waivable authorization, secret, privacy and financial integrity controls cannot be exception-bypassed. Test tampered artifacts, vulnerable dependency, emergency patch/rollback and unauthorized deployment.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### SEC-EXT-03 — Identity and session lifecycle
+- Phase/decision: Pilot prerequisite; §72 four methods only.
+- Requirement and acceptance: Verified link/unlink and conflict resolution require recent authentication, identity proof, notifications and recovery; never silently merge accounts or remove last verified recovery path. Define session inventory, expiry, rotation, server-side revocation, sign-out-all, and ordering of revocation vs sensitive/tenant mutations including in-flight operations. Test race, replay, stolen session, suspended account and cross-provider takeover.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### SEC-EXT-04 — Administrator lockout prevention
+- Phase/decision: Required before auth activation.
+- Requirement and acceptance: Prevent unsafe removal of last effective administrator authentication/recovery path; require independent recovery plan, approved controlled out-of-band bootstrap and safe disabled-state transitions. Validate recovery, outage, policy rollback and monitoring; don't use bootstrap as recurring bypass or self-grant. Test last admin/method, revoked grants, provider outage, stale revision and break-glass audit.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 81. Automated Quality Assurance and Regression Protection (2026-12-01)
+
+### QA-EXT-01 — Visual, navigation and accessibility regression
+- Phase/decision: Pilot critical flows; expand per milestone.
+- Requirement and acceptance: Maintain approved browser/device and responsive matrix, deterministic visual baselines, accessible keyboard/screen reader/manual checks, route/deep-link and broken-link testing. Review intentional changes rather than blindly update snapshots. Test customer/seller/admin and loading/error/empty states; respect §33/49.6.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### QA-EXT-02 — Performance, resilience and synthetic journeys
+- Phase/decision: Pilot critical flows.
+- Requirement and acceptance: Define measured performance budgets and regressions for key pages/APIs/search; exercise load, provider/network failure, retries, transaction rollback and restore. Synthetic monitoring uses isolated authorized test records, never triggers live money or notifications; alert with owner and runbook. Test degraded flows and recovery without false success.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### QA-EXT-03 — Architecture, data and coverage verification
+- Phase/decision: Continuous from development.
+- Requirement and acceptance: Automate feasible checks for forbidden imports, tenant/ownership boundaries, orphaned/inconsistent records, schema migrations, machine-readable API compatibility and stable requirement-to-test/commit mapping. Record missing checks and follow-up; no fabricated percentage. Test negative access, stale data and dependency violation; preserve all existing 17 QA gates.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 82. Marketplace Experimentation and Experience Optimization (2026-12-01)
+
+### EXP-EXT-01 — Controlled experiments
+- Phase/decision: Phase 2 candidate; guardrails mandatory if enabled.
+- Requirement and acceptance: Version hypothesis, experiment owner, eligible cohort, stable assignment, consent, exposure events, metrics, sample-size/stop criteria and rollback. Exclude sensitive targeting, essential access, legal disclosures and safety controls; no manipulation or fake urgency. Test opt-out, inconsistent assignment, insufficient sample, fairness and kill switch.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### EXP-EXT-02 — Experience measurement and SEO consistency
+- Phase/decision: Pilot baseline for active experience; advanced analytics gated.
+- Requirement and acceptance: Use §70.8 event taxonomy for authorized funnels, search/no-result and experience quality; reconcile source, distinguish estimates, apply consent. Verify canonical URLs, structured data, redirects, sitemap and market/locale consistency on changes. Test consent withdrawal, stale publication, mismatched canonical URL and duplicate events.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 83. Advanced Commerce Models and Optional Business Expansion (2026-12-01)
+
+### COM-EXT-01 — Preorders, backorders and made-to-order
+- Phase/decision: Candidate only; no activation by this section.
+- Requirement and acceptance: Define separate availability, allocation priority, expected date and uncertainty, payment timing/authorization expiry, partial fulfillment, delay notification, cancellation/refund and seller obligations. Never present unavailable goods as immediately shippable. Test delays, insufficient allocation, partial fulfillment and refund.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### COM-EXT-02 — Digital products, recurring delivery and rentals
+- Phase/decision: Candidate only; separate legal, provider and commercial decisions.
+- Requirement and acceptance: If approved, define digital entitlement/licensing, secure delivery/revocation and refund; subscriptions require consent, renewal/notice, skip/pause/cancel and failed payment handling; rentals require availability calendar, custody, deposits, return inspection and liability. Separate service/local booking model already gated. Test duplicate entitlement, cancellation, failed renewals, overlapping rentals and privacy.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### COM-EXT-03 — Brand, B2B and partner ecosystems
+- Phase/decision: Candidate only; extend existing §64/70.5.
+- Requirement and acceptance: Optional brand-owner representation with verified authority, authorized reseller evidence and rights dispute process; advanced B2B approval hierarchies and procurement integrations; developer/partner portal, scoped machine credentials and omnichannel integration only with approved contracts. No new financing or credit authorization. Test role/tenant scope, revoked authorization and stale external data.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+## 84. Permanent Development Continuity and Requirements Verification (2026-12-01)
+
+### GOV-EXT-01 — Canonical continuity and evidence
+- Phase/decision: Continuous; existing AGENTS.md and project controls.
+- Requirement and acceptance: Read live branch/head, canonical requirements, manifest, master state, traceability and affected architecture/QA records each session. Use single active implementation branch and exact authorized batches; maintain stable requirement IDs, decision status, phase, dependencies, paths, tests, evidence, gaps and next task. Preserve historical entries and correct stale claims; never depend on owner memory of chat. Test duplicate IDs, stale pointers and missing evidence.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+### GOV-EXT-02 — Progress and controlled improvements
+- Phase/decision: Continuous.
+- Requirement and acceptance: Treat requirements as minimum quality target; proactively record missing edge cases and acceptance gaps, choose dependency-ready work, keep candidates distinct from authorized product scope. Report implementation, automated tests and actual operational acceptance separately. Do not silently choose commercial/legal/provider policy, merge main, activate providers or run live bootstrap. Verify each handoff against actual GitHub evidence; use concise owner requests only for necessary actions.
+- Status: target only; implementation and acceptance evidence must be recorded in REQUIREMENTS_TRACEABILITY.md.
+
+The additions above supplement, not replace, Sections 1–72. Section 47.9 remains the authoritative release phase boundary; Section 72 remains the exclusive authentication catalogue. Candidate requirements are recorded for future decisions and are not approved for implementation or live activation merely by inclusion. No launch readiness or legal compliance is claimed.
