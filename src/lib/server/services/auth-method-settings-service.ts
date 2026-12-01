@@ -1,5 +1,6 @@
 import "server-only";
 
+import { createHash } from "node:crypto";
 import mongoose, { Types, type ClientSession } from "mongoose";
 import { z } from "zod";
 import {
@@ -17,7 +18,8 @@ import {
 } from "../auth/auth-method-settings-command";
 import { getAuthMethodReadiness } from "../auth/auth-method-readiness";
 import type { AuthMethodReadiness } from "../auth/auth-method-readiness";
-import type { TrustedAccessGrant } from "../auth/authorization-policy";
+import { canAccessPlatformRole, type TrustedAccessGrant } from "../auth/authorization-policy";
+import { consumeAdminStepUpProof, type StepUpBinding } from "../auth/admin-step-up-proof";
 
 const objectIdPattern = /^[a-f0-9]{24}$/i;
 const requestIdPattern = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -27,6 +29,7 @@ const requestSchema = z.object({
   methods: z.array(z.unknown()).length(AUTH_METHOD_IDS.length),
   changeReason: z.string().trim().min(8).max(500),
   requestId: z.string().trim().min(1).max(128).regex(requestIdPattern).optional(),
+  stepUpProof: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 }).strict();
 
 export type AuthMethodSettingsUpdateResult =
@@ -150,32 +153,50 @@ function createAuthMethodSettingsSnapshotRepository(): AuthMethodSettingsSnapsho
   };
 }
 
+/** Digest the validated command, not the raw request or its property order. */
+export function digestAuthMethodSettingsCommand(command: AuthMethodSettingsCommand): string {
+  const { methods, updatedBy, changeReason } = command.update.$set;
+  return createHash("sha256").update(JSON.stringify([
+    "auth.methods.update.v1", command.expectedRevision, updatedBy, changeReason,
+    [...methods].sort((a, b) => a.position - b.position)
+      .map(({ methodId, enabled, position }) => [methodId, enabled, position]),
+  ])).digest("hex");
+}
+
+class SettingsTransactionDenied extends Error {
+  constructor(readonly code: "forbidden" | "conflict" | "invalid") { super(code); }
+}
+
+type SessionBinding = { userId: unknown; sessionId: unknown };
+
 export async function updateAuthMethodSettings(
   input: unknown,
   dependencies: {
-    resolveSessionUserId?: () => Promise<unknown>;
+    resolveSession?: () => Promise<SessionBinding>;
     repository?: AuthMethodSettingsServiceRepository;
     getReadiness?: () => AuthMethodReadiness[];
-    // Internal test seam only; no production proof issuer exists yet.
-    verifyStepUp?: (actorId: string, session: ClientSession) => Promise<boolean>;
+    consumeStepUp?: (binding: StepUpBinding, session: ClientSession) => Promise<boolean>;
   } = {},
 ): Promise<AuthMethodSettingsUpdateResult> {
   const parsed = requestSchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: "invalid" };
 
-  let sessionUserId: unknown;
+  let binding: SessionBinding;
   try {
-    sessionUserId = dependencies.resolveSessionUserId
-      ? await dependencies.resolveSessionUserId()
-      : await resolveAuthSessionUserId();
+    binding = await (dependencies.resolveSession ?? resolveAuthSessionBinding)();
   } catch {
     return { ok: false, code: "unauthenticated" };
   }
 
+  const { userId: sessionUserId, sessionId } = binding;
   if (typeof sessionUserId !== "string" || !objectIdPattern.test(sessionUserId.trim())) {
     return { ok: false, code: "unauthenticated" };
   }
   const actorId = sessionUserId.trim().toLowerCase();
+  const proof = parsed.data.stepUpProof;
+  if (!proof || typeof sessionId !== "string" || !/^[a-f0-9]{64}$/.test(sessionId)) {
+    return { ok: false, code: "forbidden" };
+  }
   const repository = dependencies.repository ?? createAuthMethodSettingsServiceRepository();
   const readiness = dependencies.getReadiness?.() ?? getAuthMethodReadiness();
 
@@ -183,13 +204,10 @@ export async function updateAuthMethodSettings(
     await repository.connect();
     return await repository.runTransaction(async (session) => {
       const admin = await repository.findActiveAdmin(actorId, session);
-      if (!admin || admin.accountStatus !== "active") {
-        return { ok: false, code: "forbidden" };
-      }
-
-      // Deny before any settings write until trusted step-up is implemented.
-      if (!dependencies.verifyStepUp ||
-          await dependencies.verifyStepUp(actorId, session) !== true) {
+      if (!admin || !canAccessPlatformRole({
+        accountStatus: admin.accountStatus, userId: actorId,
+        requiredRole: "admin", grants: admin.grants,
+      })) {
         return { ok: false, code: "forbidden" };
       }
 
@@ -199,7 +217,7 @@ export async function updateAuthMethodSettings(
         current.revision < 1 ||
         current.revision !== parsed.data.expectedRevision
       ) {
-        return { ok: false, code: "conflict" };
+        throw new SettingsTransactionDenied("conflict");
       }
 
       const command = buildAuthMethodSettingsCommand({
@@ -212,10 +230,16 @@ export async function updateAuthMethodSettings(
         readiness,
         changeReason: parsed.data.changeReason,
       });
-      if (!command) return { ok: false, code: "invalid" };
+      if (!command) throw new SettingsTransactionDenied("invalid");
+
+      const consumed = await (dependencies.consumeStepUp ?? consumeAdminStepUpProof)({
+        proof, actorId, sessionId, action: "auth.methods.update",
+        commandDigest: digestAuthMethodSettingsCommand(command),
+      }, session);
+      if (consumed !== true) throw new SettingsTransactionDenied("forbidden");
 
       const updated = await repository.compareAndSet(session, command);
-      if (!updated) return { ok: false, code: "conflict" };
+      if (!updated) throw new SettingsTransactionDenied("conflict");
 
       await repository.appendAudit(session, {
         actorUserId: actorId,
@@ -225,16 +249,20 @@ export async function updateAuthMethodSettings(
 
       return { ok: true, revision: updated.revision, methods: updated.methods };
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof SettingsTransactionDenied) return { ok: false, code: error.code };
     // A transaction failure (including audit failure) aborts the settings write.
     return { ok: false, code: "unavailable" };
   }
 }
 
-async function resolveAuthSessionUserId(): Promise<unknown> {
+async function resolveAuthSessionBinding(): Promise<SessionBinding> {
   const { auth } = await import("../../../auth");
   const session = await auth();
-  return (session?.user as { id?: unknown } | undefined)?.id;
+  return {
+    userId: (session?.user as { id?: unknown } | undefined)?.id,
+    sessionId: (session as { manticoreSessionId?: unknown } | null)?.manticoreSessionId,
+  };
 }
 
 export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsServiceRepository {
