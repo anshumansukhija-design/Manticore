@@ -257,7 +257,31 @@ export function createFirstAdminBootstrapRepository(): FirstAdminBootstrapReposi
         },
         { new: true, runValidators: true, session },
       ).lean();
-      return updated?.revision ?? null;
+      if (!updated) return null;
+      if (updated.revision !== current.revision + 1 ||
+          !validSettingsMethods(updated.methods) ||
+          JSON.stringify([...updated.methods].sort((a, b) => a.position - b.position)) !==
+            JSON.stringify([...methods].sort((a, b) => a.position - b.position))) {
+        throw new Error("Invalid bootstrap settings version");
+      }
+      await AuditEvent.create([{
+        actorType: "system",
+        actorUserId: null,
+        action: "auth.methods.bootstrapped",
+        targetType: "auth_method_settings",
+        targetId: "primary",
+        scopeType: "bootstrap_owner",
+        scopeId: input.userId,
+        outcome: "success",
+        reason: "One-time controlled first administrator settings bootstrap",
+        requestId: null,
+        changedFields: ["methods", "revision", "updatedBy", "changeReason"],
+        authSettingsTransition: {
+          before: { revision: current.revision, methods: current.methods },
+          after: { revision: updated.revision, methods: updated.methods },
+        },
+      }], { session });
+      return updated.revision;
     },
 
     async createAdminGrant(session, userId) {
