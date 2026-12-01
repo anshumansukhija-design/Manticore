@@ -299,3 +299,20 @@ These models do not implement OAuth callbacks, verified email/account linking, s
 
 ## OAuth account resolution service note — 2026-11-30
 `src/lib/server/services/oauth-account.ts` resolves provider subjects through `AuthIdentity` to an active `UserAccount`; new accounts require provider-verified email and no existing canonical email account. It uses unique indexes for race protection and performs scoped cleanup if identity creation fails. The service returns canonical account ID only and does not create Auth.js sessions or expose a route. Provider callback verification and production index deployment remain prerequisites.
+
+
+## Seller verification evidence — evaluator contract
+
+Policy revisions bind market, seller type, requirement identifiers
+and optional maximum evidence age/required expiry. The evaluator
+requires a nonempty explicit policy and rejects inconsistent scope,
+duplicates and malformed review metadata.
+
+Future persistence must establish authoritative application and
+subject revisions, policy publication approval, evidence version
+history, reviewer identity/authorization, source provenance,
+restricted audit, storage authorization and applicable retention.
+
+Only trusted server records may supply evaluation inputs.
+Evidence requirements being satisfied does not authorize seller
+approval, shop publication, payments or payouts.
