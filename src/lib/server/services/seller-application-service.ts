@@ -154,3 +154,145 @@ export function createSellerApplicationServiceRepository(): SellerApplicationSer
     },
   };
 }
+
+
+const applicantViewSchema = z.object({
+  applicationId: objectId,
+  applicationVersion: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+  businessName: sellerApplicationInputSchema.shape.businessName,
+  sellerType: sellerApplicationInputSchema.shape.sellerType,
+  status: z.enum(["draft", "submitted", "underReview", "needsInformation", "approved", "rejected", "withdrawn"]),
+  updatedAt: isoTimestamp,
+  submittedAt: isoTimestamp.nullable(),
+}).strict();
+
+export type SellerApplicationView = z.infer<typeof applicantViewSchema>;
+export type SellerApplicationViewResult =
+  | { ok: true; application: SellerApplicationView | null }
+  | { ok: false; code: Failure };
+type OwnedView = { ownerId: string; application: SellerApplicationView };
+type DraftInput = z.infer<typeof sellerApplicationInputSchema>;
+type DraftRepository = Pick<SellerApplicationServiceRepository, "connect" | "runTransaction" | "findAccountStatus"> & {
+  findLatestOwned(userId: string, session: ClientSession): Promise<OwnedView | null>;
+  insertDraft(input: DraftInput & { userId: string; applicationVersion: number }, session: ClientSession): Promise<OwnedView>;
+  appendDraftAudit(input: { applicationId: string; userId: string; requestId: string }, session: ClientSession): Promise<void>;
+};
+type DraftDependencies = { repository?: DraftRepository; resolveUserId?: () => Promise<unknown> };
+
+function safeOwnedView(value: OwnedView, ownerId: string): SellerApplicationView {
+  if (value.ownerId !== ownerId) throw new Error("Invalid application ownership");
+  return applicantViewSchema.parse(value.application);
+}
+
+function isDuplicateKey(error: unknown): boolean {
+  return typeof error === "object" && error !== null && "code" in error && error.code === 11000;
+}
+
+/** Internal read for a resumable onboarding journey. No client-supplied account identity. */
+export async function readLatestSellerApplication(dependencies: DraftDependencies = {}): Promise<SellerApplicationViewResult> {
+  try {
+    const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
+    if (!actor.success) return { ok: false, code: "unauthenticated" };
+    const repository = dependencies.repository ?? createSellerApplicationDraftRepository();
+    await repository.connect();
+    return await repository.runTransaction<SellerApplicationViewResult>(async (session) => {
+      if (await repository.findAccountStatus(actor.data, session) !== "active") throw new SubmissionDenied("forbidden");
+      const current = await repository.findLatestOwned(actor.data, session);
+      return { ok: true, application: current ? safeOwnedView(current, actor.data) : null };
+    });
+  } catch (error) {
+    return { ok: false, code: error instanceof SubmissionDenied ? error.code : "unavailable" };
+  }
+}
+
+/** First application or a fresh version following a withdrawn application only.
+ * Rejected/approved applications require their separate governed lifecycle.
+ */
+export async function createSellerApplicationDraft(input: unknown, dependencies: DraftDependencies = {}): Promise<SellerApplicationViewResult> {
+  const parsed = sellerApplicationInputSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, code: "invalid" };
+  try {
+    const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
+    if (!actor.success) return { ok: false, code: "unauthenticated" };
+    const userId = actor.data;
+    const repository = dependencies.repository ?? createSellerApplicationDraftRepository();
+    const requestId = randomUUID();
+    await repository.connect();
+    return await repository.runTransaction<SellerApplicationViewResult>(async (session) => {
+      if (await repository.findAccountStatus(userId, session) !== "active") throw new SubmissionDenied("forbidden");
+      const record = await repository.findLatestOwned(userId, session);
+      const current = record ? safeOwnedView(record, userId) : null;
+      if (current && current.status !== "withdrawn") throw new SubmissionDenied("conflict");
+      const applicationVersion = (current?.applicationVersion ?? 0) + 1;
+      if (!Number.isSafeInteger(applicationVersion)) throw new Error("Invalid next application version");
+      let inserted: OwnedView;
+      try {
+        inserted = await repository.insertDraft({ ...parsed.data, userId, applicationVersion }, session);
+      } catch (error) {
+        // A concurrent creator can win the unique version or active-application index.
+        // Throw out of the transaction so no audit or partial draft is committed.
+        if (isDuplicateKey(error)) throw new SubmissionDenied("conflict");
+        throw error;
+      }
+      const application = safeOwnedView(inserted, userId);
+      if (application.status !== "draft" || application.applicationVersion !== applicationVersion ||
+          application.submittedAt !== null || application.businessName !== parsed.data.businessName ||
+          application.sellerType !== parsed.data.sellerType) throw new Error("Invalid inserted draft");
+      await repository.appendDraftAudit({ applicationId: application.applicationId, userId, requestId }, session);
+      return { ok: true, application };
+    });
+  } catch (error) {
+    return { ok: false, code: error instanceof SubmissionDenied ? error.code : "unavailable" };
+  }
+}
+
+const applicantProjection = {
+  _id: 1, userId: 1, applicationVersion: 1, businessName: 1, sellerType: 1,
+  status: 1, updatedAt: 1, submittedAt: 1,
+} as const;
+
+function projectApplication(doc: {
+  _id: { toString(): string };
+  userId: { toString(): string };
+  applicationVersion: unknown; businessName: unknown; sellerType: unknown; status: unknown;
+  updatedAt: Date; submittedAt: Date | null;
+}): OwnedView {
+  return {
+    ownerId: doc.userId.toString(),
+    application: applicantViewSchema.parse({
+      applicationId: doc._id.toString(), applicationVersion: doc.applicationVersion,
+      businessName: doc.businessName, sellerType: doc.sellerType, status: doc.status,
+      updatedAt: doc.updatedAt.toISOString(), submittedAt: doc.submittedAt?.toISOString() ?? null,
+    }),
+  };
+}
+
+export function createSellerApplicationDraftRepository(): DraftRepository {
+  const base = createSellerApplicationServiceRepository();
+  return {
+    connect: base.connect,
+    runTransaction: base.runTransaction,
+    findAccountStatus: base.findAccountStatus,
+    async findLatestOwned(userId, session) {
+      const app = await SellerApplication.findOne({ userId }).sort({ applicationVersion: -1 })
+        .select(applicantProjection).session(session);
+      return app ? projectApplication(app) : null;
+    },
+    async insertDraft(input, session) {
+      const [app] = await SellerApplication.create([{
+        userId: input.userId, businessName: input.businessName, sellerType: input.sellerType,
+        applicationVersion: input.applicationVersion, status: "draft",
+      }], { session });
+      if (!app) throw new Error("Draft was not created");
+      return projectApplication(app);
+    },
+    async appendDraftAudit(input, session) {
+      await AuditEvent.create([{
+        actorType: "user", actorUserId: input.userId, action: "seller.application.draft_created",
+        targetType: "seller_application", targetId: input.applicationId, outcome: "success",
+        requestId: input.requestId,
+        changedFields: ["businessName", "sellerType", "applicationVersion", "status"],
+      }], { session });
+    },
+  };
+}

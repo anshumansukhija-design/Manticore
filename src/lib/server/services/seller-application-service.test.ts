@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ClientSession } from "mongoose";
-import { submitSellerApplication, type SellerApplicationServiceRepository } from "./seller-application-service";
+import { submitSellerApplication, createSellerApplicationDraft, readLatestSellerApplication, type SellerApplicationView, type SellerApplicationServiceRepository } from "./seller-application-service";
 
 const owner = "a".repeat(24);
 const id = "b".repeat(24);
@@ -79,4 +79,81 @@ test("inactive, foreign, missing and stale applications never write or audit", a
 test("audit failure is not returned as success", async () => {
   const { dependencies } = setup({ appendSubmissionAudit: async () => { throw new Error("private detail"); } });
   assert.deepEqual(await submitSellerApplication(input, dependencies), { ok: false, code: "unavailable" });
+});
+
+
+const draftInput = { businessName: "Example shop", sellerType: "business" };
+const draftView: SellerApplicationView = {
+  applicationId: id, applicationVersion: 1, businessName: "Example shop", sellerType: "business",
+  status: "draft", updatedAt: timestamp.toISOString(), submittedAt: null,
+};
+function draftSetup(current: SellerApplicationView | null = null) {
+  let inserts = 0, audits = 0;
+  const base = setup().dependencies.repository;
+  const repository = {
+    connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
+    async findLatestOwned(actor: string) {
+      assert.equal(actor, owner);
+      return current ? { ownerId: owner, application: current } : null;
+    },
+    async insertDraft(value: { userId: string; applicationVersion: number }) {
+      assert.equal(value.userId, owner); inserts++;
+      return { ownerId: owner, application: { ...draftView, applicationVersion: value.applicationVersion } };
+    },
+    async appendDraftAudit(value: { userId: string; applicationId: string; requestId: string }) {
+      assert.equal(value.userId, owner); assert.equal(value.applicationId, id); assert.ok(value.requestId); audits++;
+    },
+  };
+  return { repository, resolveUserId: async () => owner, counts: () => ({ inserts, audits }) };
+}
+
+test("draft creation and owned retrieval expose only the applicant view", async () => {
+  const deps = draftSetup();
+  assert.deepEqual(await readLatestSellerApplication(deps), { ok: true, application: null });
+  assert.deepEqual(await createSellerApplicationDraft(draftInput, deps), { ok: true, application: draftView });
+  assert.deepEqual(deps.counts(), { inserts: 1, audits: 1 });
+  const read = draftSetup(draftView);
+  assert.deepEqual(await readLatestSellerApplication(read), { ok: true, application: draftView });
+  assert.deepEqual(read.counts(), { inserts: 0, audits: 0 });
+});
+
+test("draft creation denies injected fields, inactive actors, and nonwithdrawn existing applications", async () => {
+  const deps = draftSetup();
+  for (const value of [{ ...draftInput, userId: owner }, { ...draftInput, applicationVersion: 2 },
+    { ...draftInput, status: "approved" }, { ...draftInput, sellerProfileId: id }]) {
+    assert.deepEqual(await createSellerApplicationDraft(value, deps), { ok: false, code: "invalid" });
+  }
+  const inactive = { ...deps, repository: { ...deps.repository, findAccountStatus: async () => "suspended" } };
+  assert.deepEqual(await createSellerApplicationDraft(draftInput, inactive), { ok: false, code: "forbidden" });
+  assert.deepEqual(await readLatestSellerApplication(inactive), { ok: false, code: "forbidden" });
+  assert.deepEqual(await readLatestSellerApplication({ ...deps, resolveUserId: async () => "bad" }), { ok: false, code: "unauthenticated" });
+  for (const status of ["draft", "submitted", "underReview", "needsInformation", "approved", "rejected"] as const) {
+    const existing = draftSetup({ ...draftView, status });
+    assert.deepEqual(await createSellerApplicationDraft(draftInput, existing), { ok: false, code: "conflict" });
+    assert.deepEqual(existing.counts(), { inserts: 0, audits: 0 });
+  }
+  assert.deepEqual(deps.counts(), { inserts: 0, audits: 0 });
+});
+
+test("withdrawal creates a new version; duplicate insert, malformed projection and audit errors fail closed", async () => {
+  const deps = draftSetup({ ...draftView, status: "withdrawn" });
+  assert.deepEqual(await createSellerApplicationDraft(draftInput, deps), {
+    ok: true, application: { ...draftView, applicationVersion: 2 },
+  });
+  const empty = draftSetup();
+  assert.deepEqual(await createSellerApplicationDraft(draftInput, {
+    ...empty, repository: { ...empty.repository, insertDraft: async () => { throw { code: 11000 }; } },
+  }), { ok: false, code: "conflict" });
+  assert.deepEqual(await readLatestSellerApplication({
+    ...empty, repository: { ...empty.repository, findLatestOwned: async () => ({ ownerId: id, application: draftView }) },
+  }), { ok: false, code: "unavailable" });
+  assert.deepEqual(await readLatestSellerApplication({
+    ...empty, repository: { ...empty.repository, findLatestOwned: async () => ({
+      ownerId: owner, application: { ...draftView, decisionNote: "internal" },
+    }) },
+  }), { ok: false, code: "unavailable" });
+  assert.deepEqual(empty.counts(), { inserts: 0, audits: 0 });
+  assert.deepEqual(await createSellerApplicationDraft(draftInput, {
+    ...empty, repository: { ...empty.repository, appendDraftAudit: async () => { throw new Error("private"); } },
+  }), { ok: false, code: "unavailable" });
 });

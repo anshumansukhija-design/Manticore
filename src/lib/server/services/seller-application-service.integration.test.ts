@@ -4,7 +4,7 @@ import mongoose, { Types } from "mongoose";
 import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
-import { createSellerApplicationServiceRepository, submitSellerApplication } from "./seller-application-service";
+import { createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
 
 test("seller submission transaction enforces ownership, stale tokens, concurrency and audit rollback", async () => {
   const uri = process.env.MONGODB_URI;
@@ -52,7 +52,7 @@ test("seller submission transaction enforces ownership, stale tokens, concurrenc
     assert.equal(await auditCount(), 1);
     assert.equal((await AuditEvent.findOne({ targetId: target }))?.actorUserId.toString(), owner.toHexString());
     // Simulate a later separately governed review transition to test resubmission and stale-token ABA denial.
-    const reviewedAt = new Date(Math.max(Date.now(), submitted?.updatedAt.getTime() ?? 0 + 1));
+    const reviewedAt = new Date(Math.max(Date.now(), (submitted?.updatedAt.getTime() ?? 0) + 1));
     await SellerApplication.updateOne({ _id: id }, {
       $set: { status: "needsInformation", reviewedBy: foreign, reviewedAt, decisionNote: "More evidence required", updatedAt: reviewedAt },
     }, { timestamps: false });
@@ -75,3 +75,74 @@ test("seller submission transaction enforces ownership, stale tokens, concurrenc
 });
 
 after(async () => { if (mongoose.connection.readyState !== 0) await mongoose.disconnect(); });
+
+
+test("draft creation, retrieval, version allocation and audit are isolated and transactional", async () => {
+  const uri = process.env.MONGODB_URI;
+  assert.ok(uri, "Integration test requires MONGODB_URI");
+  const parsed = new URL(uri);
+  assert.ok(parsed.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname) &&
+    parsed.pathname === "/manticore_test", "Only loopback manticore_test is allowed");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+  await Promise.all([SellerApplication.init(), UserAccount.init(), AuditEvent.init()]);
+  const owner = new Types.ObjectId(), foreign = new Types.ObjectId();
+  const ownerId = owner.toHexString();
+  const repository = createSellerApplicationDraftRepository();
+  const deps = { repository, resolveUserId: async () => ownerId };
+  const input = { businessName: "Test seller", sellerType: "business" };
+  const count = () => SellerApplication.countDocuments({ userId: owner });
+  const audits = () => AuditEvent.countDocuments({ actorUserId: owner, action: "seller.application.draft_created" });
+  try {
+    await UserAccount.create([
+      { _id: owner, email: ownerId + "@example.test", status: "active" },
+      { _id: foreign, email: foreign.toHexString() + "@example.test", status: "active" },
+    ]);
+    assert.deepEqual(await readLatestSellerApplication(deps), { ok: true, application: null });
+    assert.deepEqual(await createSellerApplicationDraft(input, {
+      ...deps, repository: { ...repository, appendDraftAudit: async () => { throw new Error("Injected audit failure"); } },
+    }), { ok: false, code: "unavailable" });
+    assert.equal(await count(), 0); assert.equal(await audits(), 0);
+    const results = await Promise.all([createSellerApplicationDraft(input, deps), createSellerApplicationDraft(input, deps)]);
+    assert.equal(results.filter(r => r.ok).length, 1);
+    assert.equal(results.filter(r => !r.ok && r.code === "conflict").length, 1);
+    assert.equal(await count(), 1); assert.equal(await audits(), 1);
+    const first = await readLatestSellerApplication(deps);
+    assert.ok(first.ok && first.application);
+    assert.equal(first.application.applicationVersion, 1);
+    assert.equal(first.application.status, "draft");
+    assert.deepEqual(Object.keys(first.application).sort(),
+      ["applicationId", "applicationVersion", "businessName", "sellerType", "status", "updatedAt", "submittedAt"].sort());
+    assert.deepEqual(await readLatestSellerApplication({ ...deps, resolveUserId: async () => foreign.toHexString() }),
+      { ok: true, application: null });
+    await UserAccount.updateOne({ _id: owner }, { $set: { status: "closed" } });
+    assert.deepEqual(await readLatestSellerApplication(deps), { ok: false, code: "forbidden" });
+    assert.deepEqual(await createSellerApplicationDraft(input, deps), { ok: false, code: "forbidden" });
+    await UserAccount.updateOne({ _id: owner }, { $set: { status: "active" } });
+    const id = first.application.applicationId;
+    // Test fixture only; actual withdrawal/review transitions are separate approved services.
+    const time = new Date();
+    await SellerApplication.updateOne({ _id: id }, { $set: { status: "rejected", submittedAt: time,
+      reviewedBy: foreign, reviewedAt: time, decisionNote: "Private review evidence" } });
+    const rejected = await readLatestSellerApplication(deps);
+    assert.ok(rejected.ok && rejected.application);
+    assert.equal(rejected.application.status, "rejected");
+    assert.equal("decisionNote" in rejected.application, false);
+    assert.deepEqual(await createSellerApplicationDraft(input, deps), { ok: false, code: "conflict" });
+    await SellerApplication.updateOne({ _id: id }, { $set: { status: "approved", sellerProfileId: new Types.ObjectId(), decisionNote: null } });
+    assert.deepEqual(await createSellerApplicationDraft(input, deps), { ok: false, code: "conflict" });
+    await SellerApplication.updateOne({ _id: id }, { $set: { status: "withdrawn", sellerProfileId: null,
+      reviewedBy: null, reviewedAt: null, decisionNote: null } });
+    const second = await createSellerApplicationDraft(input, deps);
+    assert.ok(second.ok && second.application);
+    assert.equal(second.application.applicationVersion, 2);
+    assert.notEqual(second.application.applicationId, id);
+    assert.equal(await count(), 2); assert.equal(await audits(), 2);
+    assert.equal((await SellerApplication.findById(id))?.status, "withdrawn");
+    assert.deepEqual(await readLatestSellerApplication(deps), second);
+  } finally {
+    await AuditEvent.collection.deleteMany({ actorUserId: owner, action: "seller.application.draft_created" });
+    await SellerApplication.collection.deleteMany({ userId: owner });
+    await UserAccount.collection.deleteMany({ _id: { $in: [owner, foreign] } });
+  }
+});
