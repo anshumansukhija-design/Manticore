@@ -448,3 +448,60 @@ and concurrent account revocation ordering remain open.
 
 No HTTP route, live market authorization, document upload
 or seller approval is introduced.
+
+
+## Internal transactional seller evidence submission
+
+Operation: submitSellerVerificationEvidence.
+
+Strict command:
+applicationId, expectedUpdatedAt, expectedSubjectRevision,
+expectedPolicyId, expectedPolicyRevision,
+expectedPublicationSequence, expectedEvidenceRevision,
+requirementId and assetRecordId.
+
+Require active authenticated ownership and an application
+in draft or needsInformation state.
+
+Derive current subject, entity type, identity revision
+and market from trusted application and subject records.
+
+Mandatory trusted submission authorization and governance
+validation have no permissive production defaults.
+
+The submission adapter must independently validate exact
+asset ownership, immutable content identity, safety and
+market authorization. Adapter writes, if any, must occur
+inside the supplied transaction, without irreversible
+external side effects.
+
+Resolve the effective policy using the parent transaction.
+Compare policy identity/revision/publication sequence
+and requirement against the command's expectations.
+
+Read the latest evidence in exact application, subject,
+policy and requirement scope. Reject stale revisions,
+foreign records and repeated latest asset references.
+
+Advance the parent application's monotonic updatedAt token,
+insert immutable evidence and attributed audit atomically.
+
+Success returns evidenceId, requirementId, evidenceRevision,
+pending status and the next application updatedAt token.
+
+Every replacement starts pending and requires its own
+review. No approval, protected asset reference or private
+review metadata is returned.
+
+The parent write orders against simultaneous application
+changes. Account, policy, governance and asset revocation
+ordering is not established merely by snapshot reads.
+These remain mandatory production authorization gates.
+
+Real protected storage, approved verification sources,
+review transitions, authoritative assessment, MongoDB
+integration coverage and legal/operational acceptance
+remain outstanding.
+
+No HTTP endpoint, upload, live provider or seller approval
+is introduced.
