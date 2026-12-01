@@ -135,10 +135,17 @@ const auditEventSchema = new Schema(
 
 auditEventSchema.pre("validate", function () {
   const transition = this.authSettingsTransition;
-  if (transition && (this.outcome !== "success" || this.action !== "auth.methods.updated" ||
-      this.targetType !== "auth_method_settings" || this.targetId !== "primary" || this.actorType !== "user" ||
+  const userSettingsUpdate = this.action === "auth.methods.updated" && this.actorType === "user";
+  const bootstrapSettingsUpdate = this.action === "auth.methods.bootstrapped" &&
+    this.actorType === "system" && this.scopeType === "bootstrap_owner" &&
+    typeof this.scopeId === "string" && /^[a-f0-9]{24}$/.test(this.scopeId);
+  if (transition && (this.outcome !== "success" || (!userSettingsUpdate && !bootstrapSettingsUpdate) ||
+      this.targetType !== "auth_method_settings" || this.targetId !== "primary" ||
       !transition.before || !transition.after || transition.after.revision !== transition.before.revision + 1 || !this.reason)) {
     this.invalidate("authSettingsTransition", "Settings history requires an attributed successful consecutive revision change.");
+  }
+  if (this.action === "auth.methods.bootstrapped" && (!transition || !bootstrapSettingsUpdate)) {
+    this.invalidate("authSettingsTransition", "Bootstrap settings history requires a system-attributed version and owner scope.");
   }
   if (this.actorType === "user" && !this.actorUserId) {
     this.invalidate("actorUserId", "User audit events require an actor account.");
