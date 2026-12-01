@@ -4186,3 +4186,62 @@ assessment and database integration remain outstanding.
 
 No HTTP routes, live approvals, providers, credentials,
 uploads, migration, deployment or main merge.
+
+
+### SELLER-VERIFICATION-ASSESSMENT-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+045dfbb92640984eeef076c8a26724b052eb0c12.
+CI 46713174719 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-assessment-service.ts
+- src/lib/server/services/seller-verification-assessment-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement read-only internal assessment for active
+applicants and authorized platform administrators.
+
+Reuse existing transaction-bound repositories, policy
+resolution, subject/evidence projections and evaluator.
+
+Select current records from trusted storage, not client
+assertions or historical acceptance.
+
+Require trusted assessment-scope authorization,
+governance validation and accepted-evidence validity
+validation. No permissive production defaults.
+
+Reject malformed ownership, identity revision,
+evidence scope and review linkage.
+
+Resolve effective policy again after evidence validation
+to recheck time-based governance validity before evaluation.
+
+Return bounded requirement statuses and concurrency
+metadata without private assets, actors or rationale.
+
+Assessment is a point-in-time snapshot, not seller
+approval or an authorization token. Approval must
+revalidate inside its own transaction with revocation
+ordering and all other required gates.
+
+No HTTP routes, storage provider, live authorization
+adapter, approval, grants, migration, dependencies,
+deployment or main merge.
+
+Next: complete seller evidence workflow MongoDB
+integration, then versioned agreements and remaining
+seller onboarding dependencies.

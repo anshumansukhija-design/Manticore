@@ -1072,3 +1072,22 @@ Next: subject lifecycle database integration.
 - Concurrent authorization revocation ordering remains open.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: transactional evidence review and revocation.
+
+
+## SELLER-VERIFICATION-EVIDENCE-REVIEW-1 — verified
+
+- Head: 045dfbb92640984eeef076c8a26724b052eb0c12.
+- CI 46713174719 completed successfully.
+- Complete registered local model/server unit suite:
+  473 passed, zero failures.
+- 20 additional evidence review tests.
+- Independent administrator authorization.
+- Controlled acceptance, rejection and revocation.
+- Current-record and expiry checks.
+- Attributed transactional review history and audit.
+- Protected storage and source validation adapters absent.
+- Historical/post-approval revocation remains outstanding.
+- Evidence workflow MongoDB integration remains pending.
+- Concurrent authorization revocation ordering remains open.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: unified verification assessment.
