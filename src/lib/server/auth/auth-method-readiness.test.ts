@@ -28,7 +28,7 @@ test("Google and Apple report missing environment names without exposing values"
   assert.equal(JSON.stringify(result).includes("https://example.test"), false);
 });
 
-test("OAuth integration is ready but credentials gate admin enablement", () => {
+test("OAuth credentials never substitute for verified provider acceptance", () => {
   const missing = getAuthMethodReadiness({});
   const missingGoogle = missing.find((item) => item.methodId === "google");
   const missingApple = missing.find((item) => item.methodId === "apple");
@@ -57,9 +57,12 @@ test("OAuth integration is ready but credentials gate admin enablement", () => {
   const apple = configured.find((item) => item.methodId === "apple");
 
   assert.equal(google?.credentialsPresent, true);
-  assert.equal(google?.canEnable, true);
+  assert.equal(google?.canEnable, false);
   assert.equal(apple?.credentialsPresent, true);
-  assert.equal(apple?.canEnable, true);
+  assert.equal(apple?.canEnable, false);
+  for (const method of [google, apple]) {
+    assert.match(method?.blockers.join(" "), /acceptance evidence/);
+  }
   assert.equal(JSON.stringify(configured).includes("dummy-secret"), false);
   assert.equal(JSON.stringify(configured).includes("https://example.test"), false);
 });
