@@ -9,7 +9,7 @@ import { SellerProfile, Shop } from "../models/seller-shop";
 import { SessionAuthority } from "../models/session-authority";
 import { UserAccount } from "../models/user-account";
 import { createSellerApplicationServiceRepository } from "./seller-application-service";
-import { editOwnedDraftSellerProfile, editOwnedDraftShop, listManagedShops, readManagedShop, readOwnedSellerProfile, readSellerManagementOverview } from "./seller-shop-management";
+import { createOwnedDraftShop, editOwnedDraftSellerProfile, editOwnedDraftShop, listManagedShops, readManagedShop, readOwnedSellerProfile, readSellerManagementOverview, transitionOwnedShopReview } from "./seller-shop-management";
 
 after(async () => { if (mongoose.connection.readyState !== 0) await mongoose.disconnect(); });
 
@@ -228,6 +228,115 @@ test("draft profile and shop edits are owner scoped, conflict safe and transacti
     await Shop.collection.deleteOne({ _id: shopId });
     await SellerProfile.collection.deleteOne({ _id: profileId });
     await AuditEvent.collection.deleteMany({ $or: [{ targetId: { $in: targetIds }, targetType: { $in: ["shop", "seller_profile"] } }, { targetType: "session_authority", scopeId: { $in: users.map(id => id.toHexString()) } }] });
+    await SessionAuthority.collection.deleteMany({ userId: { $in: users } });
+    await UserAccount.collection.deleteMany({ _id: { $in: users } });
+  }
+});
+
+
+test("governed shop draft creation and review never activate or grant access", async t => {
+  const uri = new URL(process.env.MONGODB_URI ?? "");
+  assert.ok(uri.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(uri.hostname) && uri.pathname === "/manticore_test");
+  const repo = createSellerApplicationServiceRepository();
+  await repo.connect();
+  await Promise.all([SellerProfile, Shop, AccessGrant, AuditEvent, SessionAuthority, UserAccount].map(model => model.init()));
+  const [owner, staff, admin, profileId] = Array.from({ length: 4 }, () => new Types.ObjectId());
+  const users = [owner, staff, admin];
+  const prefix = "create-" + randomBytes(12).toString("hex");
+  const scopeId = profileId.toHexString();
+  const approvedCreation = async () => ({ maxShopRecords: 2 });
+  const approvedReview = async () => true;
+  try {
+    await UserAccount.create(users.map(id => ({ _id: id, email: id + "@example.test" })));
+    const [sellerSession, staffSession, adminSession] = await Promise.all(users.map(async user => {
+      const identity = { userId: user.toHexString(), sessionId: randomBytes(32).toString("hex") };
+      assert.equal(await repo.runTransaction(session => registerSessionAuthority(
+        identity.userId, identity.sessionId, new Date(Date.now() + 120000), session,
+      )), true);
+      return { ...identity, resolveSession: async () => identity };
+    }));
+    const profile = await SellerProfile.create({ _id: profileId, ownerUserId: owner,
+      displayName: "Synthetic seller", slug: prefix, status: "approved" });
+    const command = { profileId: scopeId, expectedProfileUpdatedAt: profile.updatedAt.toISOString(),
+      name: "Draft shop", slug: prefix + "-shop", description: "Synthetic draft" };
+    const deps = { ...sellerSession, authorizeShopCreation: approvedCreation, authorizeShopReviewTransition: approvedReview };
+    await AccessGrant.create({ userId: admin, role: "admin", grantedBy: owner });
+    assert.deepEqual(await createOwnedDraftShop(command, sellerSession), { ok: false, code: "forbidden" });
+    assert.deepEqual(await createOwnedDraftShop(command, { ...deps, authorizeShopCreation: async () => null }), { ok: false, code: "forbidden" });
+    assert.deepEqual(await createOwnedDraftShop(command, { ...deps, authorizeShopCreation: async () => ({ maxShopRecords: NaN }) }), { ok: false, code: "forbidden" });
+    assert.deepEqual(await createOwnedDraftShop({ ...command, status: "active" }, deps), { ok: false, code: "invalid" });
+    assert.deepEqual(await createOwnedDraftShop({ ...command, slug: "Invalid Slug" }, deps), { ok: false, code: "invalid" });
+    assert.deepEqual(await createOwnedDraftShop({ ...command, expectedProfileUpdatedAt: new Date(0).toISOString() }, deps), { ok: false, code: "conflict" });
+    for (const actor of [staffSession, adminSession]) {
+      assert.deepEqual(await createOwnedDraftShop(command, { ...actor, authorizeShopCreation: approvedCreation }), { ok: false, code: "not_found" });
+    }
+    const failure = t.mock.method(AuditEvent, "create", async () => { throw new Error("Synthetic audit failure"); });
+    try {
+      assert.deepEqual(await createOwnedDraftShop(command, deps), { ok: false, code: "unavailable" });
+      assert.equal(await Shop.countDocuments({ sellerId: profileId }), 0);
+      assert.equal((await SellerProfile.findById(profileId).select("+managementWriteToken").orFail()).managementWriteToken, undefined);
+    } finally { failure.mock.restore(); }
+    const created = await createOwnedDraftShop(command, deps);
+    assert.ok(created.ok);
+    assert.equal(created.shop.status, "draft");
+    assert.equal(created.shop.slug, command.slug);
+    const shopId = created.shop.shopId;
+    assert.equal(await AccessGrant.countDocuments({ scopeId: shopId }), 0);
+    assert.deepEqual(await readManagedShop(shopId, sellerSession), { ok: false, code: "not_found" });
+    assert.deepEqual(await createOwnedDraftShop(command, deps), { ok: false, code: "conflict" });
+    const competing = await Promise.all([
+      createOwnedDraftShop({ ...command, slug: prefix + "-a" }, deps),
+      createOwnedDraftShop({ ...command, slug: prefix + "-b" }, deps),
+    ]);
+    assert.equal(competing.filter(result => result.ok).length, 1);
+    assert.equal(competing.filter(result => !result.ok && result.code === "conflict").length, 1);
+    assert.equal(await Shop.countDocuments({ sellerId: profileId }), 2);
+    assert.equal((await SellerProfile.findById(profileId).orFail()).updatedAt.toISOString(), command.expectedProfileUpdatedAt);
+
+    const submit = { shopId, expectedUpdatedAt: created.shop.updatedAt, transition: "submit" };
+    assert.deepEqual(await transitionOwnedShopReview(submit, deps), { ok: false, code: "not_found" });
+    // Simulate an independently approved grant using synthetic fixtures only.
+    await AccessGrant.create([
+      { userId: owner, role: "seller", scopeId: shopId, grantedBy: admin },
+      { userId: staff, role: "seller", scopeId: shopId, grantedBy: admin },
+    ]);
+    assert.deepEqual(await transitionOwnedShopReview(submit, sellerSession), { ok: false, code: "forbidden" });
+    assert.deepEqual(await transitionOwnedShopReview({ ...submit, transition: "activate" }, deps), { ok: false, code: "invalid" });
+    assert.deepEqual(await transitionOwnedShopReview(submit, { ...staffSession, authorizeShopReviewTransition: approvedReview }), { ok: false, code: "not_found" });
+    assert.deepEqual(await transitionOwnedShopReview(submit, { ...deps, authorizeShopReviewTransition: async () => false }), { ok: false, code: "forbidden" });
+    const failedReview = t.mock.method(AuditEvent, "create", async () => { throw new Error("Synthetic review audit failure"); });
+    try {
+      assert.deepEqual(await transitionOwnedShopReview(submit, deps), { ok: false, code: "unavailable" });
+      const unchanged = await Shop.findById(shopId).orFail();
+      assert.equal(unchanged.status, "draft");
+      assert.equal(unchanged.updatedAt.toISOString(), submit.expectedUpdatedAt);
+    } finally { failedReview.mock.restore(); }
+    const submitted = await transitionOwnedShopReview(submit, deps);
+    assert.ok(submitted.ok);
+    assert.equal(submitted.shop.status, "pendingReview");
+    assert.ok(submitted.shop.updatedAt > submit.expectedUpdatedAt);
+    assert.deepEqual(await transitionOwnedShopReview(submit, deps), { ok: false, code: "conflict" });
+    assert.deepEqual(await editOwnedDraftShop({ shopId, expectedUpdatedAt: submitted.shop.updatedAt, name: "Changed", description: "" }, sellerSession), { ok: false, code: "conflict" });
+    const withdrawn = await transitionOwnedShopReview({ shopId, expectedUpdatedAt: submitted.shop.updatedAt, transition: "withdraw" }, deps);
+    assert.ok(withdrawn.ok);
+    assert.equal(withdrawn.shop.status, "draft");
+    assert.equal(await Shop.countDocuments({ sellerId: profileId, status: "active" }), 0);
+    assert.equal(await AuditEvent.countDocuments({ targetType: "shop", scopeId, action: "seller.shop.draft_created" }), 2);
+    assert.equal(await AuditEvent.countDocuments({ targetType: "shop", scopeId, action: { $in: ["seller.shop.review_submitted", "seller.shop.review_withdrawn"] } }), 2);
+    await AccessGrant.updateOne({ userId: owner, scopeId: shopId }, { $set: { status: "revoked", revokedBy: admin, revokedAt: new Date() } });
+    assert.deepEqual(await transitionOwnedShopReview({ ...submit, expectedUpdatedAt: withdrawn.shop.updatedAt }, deps), { ok: false, code: "not_found" });
+    await SellerProfile.updateOne({ _id: profileId }, { $set: { status: "suspended" } });
+    const suspended = await SellerProfile.findById(profileId).orFail();
+    assert.deepEqual(await createOwnedDraftShop({ ...command, expectedProfileUpdatedAt: suspended.updatedAt.toISOString(), slug: prefix + "-c" }, deps), { ok: false, code: "conflict" });
+    assert.equal(await repo.runTransaction(session => revokeSessionAuthority(
+      sellerSession.userId, sellerSession.sessionId, { kind: "system", purpose: "account_lifecycle" }, session,
+    )), true);
+    assert.deepEqual(await createOwnedDraftShop(command, deps), { ok: false, code: "forbidden" });
+  } finally {
+    await AccessGrant.collection.deleteMany({ userId: { $in: users } });
+    await Shop.collection.deleteMany({ sellerId: profileId });
+    await SellerProfile.collection.deleteOne({ _id: profileId });
+    await AuditEvent.collection.deleteMany({ $or: [{ targetType: "shop", scopeId }, { targetType: "session_authority", scopeId: { $in: users.map(id => id.toHexString()) } }] });
     await SessionAuthority.collection.deleteMany({ userId: { $in: users } });
     await UserAccount.collection.deleteMany({ _id: { $in: users } });
   }
