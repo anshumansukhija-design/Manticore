@@ -1151,3 +1151,7 @@ Internal create and latest-owned retrieval implemented at `bb24a6469a932c2c964d4
 
 ### SEL-01 / SEL-EXT-01 edit and withdrawal delta
 Draft create/read verified at bb24a6469a932c2c964d4d064ce782d344295ba1 (CI 46662072889); subsequent docs CI 46662294201 success. Internal draft edit and submitted withdrawal implemented through a8881340181e246e9b672960ac3af2c36f7b5634; automated verification pending. Remaining: reviewer decisions, KYC/agreements, applicant-safe feedback, grant/profile linkage, revocation serialization, protected UI/API and live acceptance.
+
+
+### SEL-01 / SEL-EXT-01 — review-start increment (2026-12-01)
+Partial, implemented/unverified for new review-start code at `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86` in existing seller-application-service.ts and both test files. Prior edit/withdraw automated evidence: CI 46663035872 passed. Existing review policy enforced with active platform administrator, submitted state, timestamp CAS and attributed audit. New tests cover invalid/injected actor, stale state, withdrawal race and audit rollback; exact-head CI pending. No live acceptance. Review decisions, durable reason history, applicant-safe feedback, agreements/KYC, approved profile/grant linkage, protected routes/UI, conflict-of-interest/assignment policy and SEC-EXT-03 revocation ordering remain unmet. No additional requirement or commercial-policy change.
