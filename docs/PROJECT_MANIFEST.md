@@ -3412,3 +3412,7 @@ Owner continued after the requirements expansion and next milestone of seller ap
 
 ### SELLER-APPLICATION-DRAFT-READ-1 — implementation evidence
 Exact three source/test paths changed at `bb24a6469a932c2c964d4d064ce782d344295ba1`; existing registration reused, no dependencies/schema/routes. Source CI 46662072889 in progress at first check. Prior requirements baseline CI 46661335574 success. Supporting records updated. Next save/edit and withdrawal requires exact scope; no merge, activation, bootstrap or live approval.
+
+
+### SELLER-APPLICATION-EDIT-WITHDRAW-1 — owner continuation (2026-12-01)
+Existing three service/test paths from SELLER-APPLICATION-DRAFT-READ-1 only; supporting manifest, master state, batch log, traceability and QA records. Owner continued after the recorded next batch. Prior source CI 46662072889 and documentation head 4ea1a3113d4a5ee6b1dcb2b2a39bc7186768a57b CI 46662294201 succeeded. Internal edit of owned draft only (strict businessName/sellerType), withdrawal of submitted only per existing transition policy; do not change review or reapplication policy. Use trusted actor, active account, ownership, exact status/token CAS, strictly monotonic updatedAt, full document validation, atomic audit, safe DTO. Test malformed/foreign/inactive/stale/wrong-state, racing mutations and audit rollback. No new schema/routes/dependencies, approval/grant, live activation, bootstrap or merge. Concurrent revocation ordering remains pre-live blocker.
