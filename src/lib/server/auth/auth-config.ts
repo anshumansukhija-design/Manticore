@@ -1,9 +1,14 @@
+import { randomBytes } from "node:crypto";
 import Apple from "next-auth/providers/apple";
 import Google from "next-auth/providers/google";
 import type { NextAuthConfig } from "next-auth";
 import { resolveOAuthAccount } from "../services/oauth-account";
 
 type OAuthAccountResolver = typeof resolveOAuthAccount;
+
+function isSessionBinding(value: unknown): value is string {
+  return typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+}
 
 function isObjectId(value: unknown): value is string {
   return typeof value === "string" && /^[a-f0-9]{24}$/i.test(value.trim());
@@ -66,9 +71,15 @@ export function buildAuthConfig(
         return true;
       },
 
-      async jwt({ token, user }) {
+      async jwt({ token, user, account, trigger }) {
         if (user?.id && isObjectId(user.id)) {
           token.sub = user.id.trim().toLowerCase();
+          // Only a new canonical provider login creates a binding. A client
+          // session update or routine token refresh cannot replace it.
+          if ((trigger === "signIn" || trigger === "signUp") &&
+              (account?.provider === "google" || account?.provider === "apple")) {
+            token.manticoreSessionId = randomBytes(32).toString("hex");
+          }
         }
         return token;
       },
@@ -79,6 +90,13 @@ export function buildAuthConfig(
             id?: string;
           };
           sessionUser.id = token.sub.trim().toLowerCase();
+        }
+        // This identifier is not an authentication credential. Consumers must
+        // obtain it through server-side auth(), never from request JSON.
+        const boundSession = session as typeof session & { manticoreSessionId?: string };
+        delete boundSession.manticoreSessionId;
+        if (isObjectId(token.sub) && isSessionBinding(token.manticoreSessionId)) {
+          boundSession.manticoreSessionId = token.manticoreSessionId;
         }
         return session;
       },
