@@ -62,3 +62,17 @@ test("history rejects corrupt, untrusted or out-of-order records and handles emp
   const response = await createAuthMethodHistoryHandler({ account: async () => admin, read: async () => [] })(request());
   assert.deepEqual(await response.json(), { data: { items: [], nextBeforeRevision: null } });
 });
+
+
+test("history returns verified rollback provenance and rejects invalid source revisions", async () => {
+  const response = await createAuthMethodHistoryHandler({ account: async () => admin,
+    read: async () => [{ ...record(4), restoredFromRevision: 1 }],
+  })(request());
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).data.items[0].restoredFromRevision, 1);
+  for (const invalid of [
+    { ...record(4), restoredFromRevision: 3 },
+    { ...record(4), restoredFromRevision: 0 },
+    { ...record(4), action: "auth.methods.bootstrapped", actorType: "system", actorUserId: null, restoredFromRevision: 1 },
+  ]) assert.equal((await createAuthMethodHistoryHandler({ account: async () => admin, read: async () => [invalid] })(request())).status, 503);
+});
