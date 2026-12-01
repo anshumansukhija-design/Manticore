@@ -3424,3 +3424,20 @@ Owner continued after the explicit administrator-side review milestone. Existing
 
 ### SELLER-APPLICATION-REVIEW-DECISION-1 — owner continuation (2026-12-01)
 Owner continued after review decision milestone; previous source CI 46663728939 passed. Exact existing paths: src/lib/server/services/seller-application-service.ts and its .test.ts and .integration.test.ts. Internal underReview → needsInformation/rejected only; strict command and reason 8–500 trimmed characters to fit immutable audit reason, non-sensitive internal rationale only (no evidence documents, credentials or personal identifiers). Canonical session, active account and unscoped active admin grant rechecked in transaction; deny applicant reviewing own application at start and decision. Exact status/token CAS and monotonic timestamp, full document validation, actor/date/current decision reason and same-transaction immutable decision audit; preserve reason in audit when resubmission clears mutable metadata. Return status/token only; existing applicant projection remains private-safe. Actionable applicant-facing feedback requires separate explicit evidence categories and safe-message contract; do not expose raw internal note or invent KYC obligations. Test invalid/injected approvals, unauthorized/self review, wrong state/stale token, races, audit rollback, resubmission history, no profile/grant creation and no note leakage. No new routes, schema, dependencies, activation, merge or bootstrap. SEC-EXT-03 revocation ordering, reviewer assignment, evidence/agreements and reapplication/appeal policy remain pre-live gates. Supporting master/batch/traceability/QA records separately.
+
+
+### SELLER-APPLICATION-ADMIN-READ-1 — owner continuation
+
+Authorized existing paths:
+- src/lib/server/services/seller-application-service.ts
+- src/lib/server/services/seller-application-service.test.ts
+- src/lib/server/services/seller-application-service.integration.test.ts
+
+Internal administrator-only application queue and detail reads.
+Require canonical active account and unscoped active administrator
+grant. Exclude private drafts. Use strict input, explicit projections,
+bounded cursor pagination, deterministic ordering and fail-closed
+storage behavior. Do not expose internal rationale or reviewer identity.
+
+No approval, grant issuance, new routes, dependencies, deployment,
+provider activation, bootstrap or main merge.
