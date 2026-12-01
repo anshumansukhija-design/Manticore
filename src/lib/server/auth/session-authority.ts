@@ -1,7 +1,8 @@
 import "server-only";
 
-import { createHash, randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import mongoose, { Types, type ClientSession } from "mongoose";
+import { AuthIdentity } from "../models/auth-identity";
 import { AuditEvent } from "../models/audit-event";
 import { SessionAuthority } from "../models/session-authority";
 import { UserAccount } from "../models/user-account";
@@ -92,9 +93,66 @@ export async function registerSessionAuthority(userId: string, binding: unknown,
   const remaining = expiresAt instanceof Date ? expiresAt.getTime() - Date.now() : NaN;
   if (!accountId(userId) || !bindingHash || !Number.isFinite(remaining) || remaining <= 0 || remaining > maxLifetime ||
       !await fenceActiveAccount(userId, session)) return false;
+  await insertAuthority(userId, bindingHash, expiresAt, session);
+  return true;
+}
+
+async function insertAuthority(userId: string, bindingHash: string, expiresAt: Date, session: ClientSession) {
   const [authority] = await SessionAuthority.create([{ userId, bindingHash, expiresAt }], { session });
   await audit(userId, "session.authority.issued", authority._id.toString(), session);
-  return true;
+}
+
+type LinkedProvider = "google" | "apple";
+const attemptLifetime = 5 * 60 * 1000;
+const linkedAttempts = new WeakMap<object, {
+  userId: string; provider: LinkedProvider; subject: string; identityId: string;
+  generation: string | null; binding: string; validUntil: number;
+}>();
+
+/** Trusted, process-local context for a known linked account before provider verification. */
+export async function beginLinkedSessionAttempt(userId: string, provider: LinkedProvider, session: ClientSession) {
+  requireTransaction(session);
+  if (!accountId(userId) || (provider !== "google" && provider !== "apple")) return null;
+  const account = await UserAccount.findOne({ _id: userId, $expr: { $eq: ["$status", "active"] } })
+    .select("+sessionGeneration").session(session).lean();
+  if (!account || (account.sessionGeneration !== undefined &&
+      (typeof account.sessionGeneration !== "string" || !/^[a-f0-9-]{36}$/.test(account.sessionGeneration)))) return null;
+  const identity = await AuthIdentity.findOne({ userId, provider }).session(session).lean();
+  if (!identity || typeof identity.providerAccountId !== "string" || !identity.providerAccountId) return null;
+  const handle = {};
+  linkedAttempts.set(handle, {
+    userId, provider, subject: identity.providerAccountId, identityId: identity._id.toString(),
+    generation: account.sessionGeneration ?? null,
+    binding: randomBytes(32).toString("hex"), validUntil: Date.now() + attemptLifetime,
+  });
+  return handle;
+}
+
+/** Claims must come from the trusted provider verifier after successful authentication. */
+export async function finishLinkedSessionAttempt(
+  handle: object, verified: { provider: LinkedProvider; subject: string }, expiresAt: Date, session: ClientSession,
+) {
+  requireTransaction(session);
+  const attempt = linkedAttempts.get(handle);
+  const now = Date.now();
+  const remaining = expiresAt instanceof Date ? expiresAt.getTime() - now : NaN;
+  if (!attempt || attempt.validUntil <= now || attempt.provider !== verified.provider || attempt.subject !== verified.subject ||
+      !Number.isFinite(remaining) || remaining <= 0 || remaining > maxLifetime) return null;
+  const linked = await AuthIdentity.exists({
+    _id: attempt.identityId, userId: attempt.userId, provider: verified.provider, providerAccountId: verified.subject,
+  }).session(session);
+  if (!linked) return null;
+  const generation = attempt.generation === null
+    ? { $eq: [{ $type: "$sessionGeneration" }, "missing"] }
+    : { $eq: ["$sessionGeneration", attempt.generation] };
+  const account = await UserAccount.updateOne({
+    _id: attempt.userId, $expr: { $and: [{ $eq: ["$status", "active"] }, generation] },
+  }, { $set: { authorizationWriteToken: randomUUID() } }, { session, timestamps: false });
+  if (account.modifiedCount !== 1) return null;
+  const bindingHash = digest(attempt.binding);
+  if (!bindingHash) throw new Error("Invalid trusted session binding");
+  await insertAuthority(attempt.userId, bindingHash, expiresAt, session);
+  return { binding: attempt.binding };
 }
 
 /** Requires verified JWT identity; the binding alone grants no authentication. */
@@ -166,7 +224,7 @@ export async function revokeAllSessionAuthorities(userId: string, actor: Session
   // Match disabled accounts too, including during recovery. Updating this record
   // prevents a concurrent issuance or reactivation from escaping the sweep.
   const account = await UserAccount.updateOne({ _id: userId },
-    { $set: { authorizationWriteToken: randomUUID() } }, { session, timestamps: false });
+    { $set: { authorizationWriteToken: randomUUID(), sessionGeneration: randomUUID() } }, { session, timestamps: false });
   if (account.modifiedCount !== 1) throw new SessionActorDenied();
   return invalidateAccountSessions(userId, actor, session);
 }
@@ -194,7 +252,7 @@ export async function transitionSessionAccountStatus(
         (expectedStatus === "suspended" && (nextStatus === "active" || nextStatus === "closed")))) return false;
   const result = await UserAccount.updateOne(
     { _id: userId, $expr: { $eq: ["$status", expectedStatus] } },
-    { $set: { status: nextStatus, authorizationWriteToken: randomUUID() } },
+    { $set: { status: nextStatus, authorizationWriteToken: randomUUID(), sessionGeneration: randomUUID() } },
     { session, runValidators: true },
   );
   if (result.modifiedCount !== 1) return false;

@@ -3,11 +3,12 @@ import { randomBytes } from "node:crypto";
 import test, { after } from "node:test";
 import mongoose, { Types } from "mongoose";
 import { AccessGrant } from "../models/access-grant";
+import { AuthIdentity } from "../models/auth-identity";
 import { AuditEvent } from "../models/audit-event";
 import { SessionAuthority } from "../models/session-authority";
 import { UserAccount } from "../models/user-account";
 import { fenceActiveAccount } from "./transactional-authorization";
-import { fenceSessionAuthority, hasSessionAuthority, registerSessionAuthority, revokeAllSessionAuthorities, revokeSessionAuthority, rotateSessionAuthority, transitionSessionAccountStatus } from "./session-authority";
+import { beginLinkedSessionAttempt, finishLinkedSessionAttempt, fenceSessionAuthority, hasSessionAuthority, registerSessionAuthority, revokeAllSessionAuthorities, revokeSessionAuthority, rotateSessionAuthority, transitionSessionAccountStatus } from "./session-authority";
 
 test("session authority rotates, expires and revokes without accepting stale or foreign bindings", async () => {
   const uri = new URL(process.env.MONGODB_URI ?? "");
@@ -123,4 +124,42 @@ test("cross-account revocation requires an active admin and attributes the actua
 
 after(async () => {
   if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
+});
+
+
+test("linked authentication attempts cannot issue authority after account-wide recovery", async () => {
+  const uri = new URL(process.env.MONGODB_URI ?? "");
+  assert.ok(uri.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(uri.hostname) && uri.pathname === "/manticore_test");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+  await AuthIdentity.init();
+  const id = new Types.ObjectId();
+  const userId = id.toHexString();
+  const verified = { provider: "google", subject: "synthetic-" + userId } as const;
+  const transact = mongoose.connection.transaction.bind(mongoose.connection);
+  try {
+    await UserAccount.create({ _id: id, email: userId + "@example.test" });
+    await AuthIdentity.create({ userId: id, provider: verified.provider, providerAccountId: verified.subject });
+    const preRecovery = await transact(session => beginLinkedSessionAttempt(userId, verified.provider, session));
+    assert.ok(preRecovery);
+    assert.equal(await transact(session => revokeAllSessionAuthorities(
+      userId, { kind: "system", purpose: "account_recovery" }, session,
+    )), 0);
+    const expiry = new Date(Date.now() + 120000);
+    assert.equal(await transact(session => finishLinkedSessionAttempt(preRecovery, verified, expiry, session)), null);
+    assert.equal(await transact(session => finishLinkedSessionAttempt({}, verified, expiry, session)), null);
+    const current = await transact(session => beginLinkedSessionAttempt(userId, verified.provider, session));
+    assert.ok(current);
+    assert.equal(await transact(session => finishLinkedSessionAttempt(current, { ...verified, subject: "foreign" }, expiry, session)), null);
+    const issued = await transact(session => finishLinkedSessionAttempt(current, verified, expiry, session));
+    assert.ok(issued);
+    assert.equal(await hasSessionAuthority(userId, issued.binding), true);
+    await assert.rejects(transact(session => finishLinkedSessionAttempt(current, verified, expiry, session)), { code: 11000 });
+    assert.equal(await SessionAuthority.countDocuments({ userId }), 1);
+  } finally {
+    await AuditEvent.collection.deleteMany({ targetType: "session_authority", scopeId: userId });
+    await SessionAuthority.collection.deleteMany({ userId: id });
+    await AuthIdentity.collection.deleteMany({ userId: id });
+    await UserAccount.collection.deleteOne({ _id: id });
+  }
 });

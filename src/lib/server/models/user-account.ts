@@ -30,6 +30,7 @@ const userAccountSchema = new Schema(
       default: null,
     },
     authorizationWriteToken: { type: String, select: false },
+    sessionGeneration: { type: String, select: false },
     status: {
       type: String,
       enum: ["active", "suspended", "closed"],
