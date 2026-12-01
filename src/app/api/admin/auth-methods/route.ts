@@ -32,6 +32,7 @@ const patchInputSchema = z.object({
   expectedRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
   methods: z.array(methodInputSchema).length(AUTH_METHOD_IDS.length),
   changeReason: z.string().trim().min(8).max(500),
+  rollbackRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER).optional(),
 }).strict().superRefine((input, context) => {
   const ids = input.methods.map((entry) => entry.methodId);
   const positions = input.methods.map((entry) => entry.position);
