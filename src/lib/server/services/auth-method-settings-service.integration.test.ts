@@ -1,3 +1,5 @@
+import { registerSessionAuthority, revokeSessionAuthority } from "../auth/session-authority";
+import { SessionAuthority } from "../models/session-authority";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { after, test } from "node:test";
@@ -92,6 +94,10 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
 
     const repository = createAuthMethodSettingsServiceRepository();
     const sessionId = randomBytes(32).toString("hex");
+    await SessionAuthority.init();
+    assert.equal(await repository.runTransaction(session => registerSessionAuthority(
+      suffix, sessionId, new Date(Date.now() + 300_000), session,
+    )), true);
     const stepUpProof = randomBytes(32).toString("hex");
     const input = {
       expectedRevision: 1,
@@ -146,6 +152,31 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(await AuditEvent.findOne({ requestId: successRequestId }).lean(), null);
     assert.equal((await readProof())?.consumedAt, null);
     await UserAccount.updateOne({ _id: userId }, { $set: { status: "active" } });
+
+    const revokedBinding = randomBytes(32).toString("hex");
+    const revokedProof = randomBytes(32).toString("hex");
+    assert.equal(await repository.runTransaction(session => registerSessionAuthority(
+      suffix, revokedBinding, new Date(Date.now() + 300_000), session,
+    )), true);
+    await AdminStepUpProof.create({
+      actorId: userId,
+      proofHash: hashStepUpProof(revokedProof),
+      sessionHash: hashStepUpSession(revokedBinding),
+      action: "auth.methods.update",
+      commandDigest: digestAuthMethodSettingsCommand({
+        expectedRevision: 1,
+        update: { $set: { methods: enabledGoogleMethods, revision: 2, updatedBy: suffix, changeReason: input.changeReason } },
+      }),
+      verifiedAt: now,
+      expiresAt: new Date(now.getTime() + 240_000),
+    });
+    assert.equal(await repository.runTransaction(session => revokeSessionAuthority(suffix, revokedBinding, session)), true);
+    assert.deepEqual(await updateAuthMethodSettings({ ...input, stepUpProof: revokedProof }, {
+      ...dependencies, resolveSession: async () => ({ userId: suffix, sessionId: revokedBinding }),
+    }), { ok: false, code: "forbidden" });
+    const deniedProof = await AdminStepUpProof.findOne({ proofHash: hashStepUpProof(revokedProof) }).lean();
+    assert.equal(deniedProof?.consumedAt, null);
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
 
     const failingRepository = {
       ...repository,
@@ -228,6 +259,8 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     });
     assert.equal(await AuditEvent.countDocuments({ requestId: successRequestId }), 1);
   } finally {
+    await SessionAuthority.collection.deleteMany({ userId });
+    await AuditEvent.collection.deleteMany({ actorUserId: userId, targetType: "session_authority" });
     await AdminStepUpProof.deleteMany({ actorId: userId });
     await AccessGrant.collection.deleteMany({ userId });
     await UserAccount.collection.deleteOne({ _id: userId });

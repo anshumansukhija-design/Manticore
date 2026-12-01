@@ -8,6 +8,7 @@ import {
   AuthMethodSettings,
   type AuthMethodId,
 } from "../models/auth-method-settings";
+import { fenceSessionAuthority } from "../auth/session-authority";
 import { fenceActiveAccount, fenceActiveGrant } from "../auth/transactional-authorization";
 import { AuditEvent } from "../models/audit-event";
 import {
@@ -57,7 +58,7 @@ type AuditInput = {
 export interface AuthMethodSettingsServiceRepository {
   connect(): Promise<void>;
   runTransaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T>;
-  findActiveAdmin(userId: string, session: ClientSession): Promise<AdminContext | null>;
+  findActiveAdmin(userId: string, session: ClientSession, sessionId: string): Promise<AdminContext | null>;
   ensureSettings(session: ClientSession): Promise<SettingsSnapshot>;
   compareAndSet(
     session: ClientSession,
@@ -248,7 +249,7 @@ export async function updateAuthMethodSettings(
   try {
     await repository.connect();
     return await repository.runTransaction(async (session) => {
-      const admin = await repository.findActiveAdmin(actorId, session);
+      const admin = await repository.findActiveAdmin(actorId, session, sessionId);
       if (!admin || !canAccessPlatformRole({
         accountStatus: admin.accountStatus, userId: actorId,
         requiredRole: "admin", grants: admin.grants,
@@ -346,9 +347,9 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
       }
     },
 
-    async findActiveAdmin(userId, session) {
+    async findActiveAdmin(userId, session, sessionId) {
       const accountStatus = await fenceActiveAccount(userId, session);
-      if (!accountStatus) return null;
+      if (!accountStatus || !await fenceSessionAuthority(userId, sessionId, session)) return null;
       const grants = await fenceActiveGrant(userId, { role: "admin", scopeId: null }, session);
       return { accountStatus, grants };
     },
