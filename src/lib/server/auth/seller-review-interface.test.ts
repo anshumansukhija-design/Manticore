@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseReviewForm, reviewMutationAllowed } from "./seller-review-interface";
+import { parseSellerTestCommand, parseReviewForm, reviewMutationAllowed } from "./seller-review-interface";
 
 function form(action: string) {
   const value = new FormData();
@@ -40,4 +40,18 @@ test("review requests require the opt-in exact isolated URI and trusted HTTPS or
   assert.equal(reviewMutationAllowed(environment, uri, new Headers({ origin: "https://foreign.test" })), false);
   headers.set("sec-fetch-site", "cross-site");
   assert.equal(reviewMutationAllowed(environment, uri, headers), false);
+});
+
+
+test("applicant commands allow only lifecycle fields and ownership is never caller supplied", () => {
+  const target = { applicationId: "a".repeat(24), expectedUpdatedAt: "2026-12-01T00:00:00.000Z" };
+  const details = { businessName: "Synthetic seller", sellerType: "business" };
+  assert.equal(parseSellerTestCommand({ ...details, action: "create" }).success, true);
+  assert.equal(parseSellerTestCommand({ ...details, ...target, action: "edit" }).success, true);
+  assert.equal(parseSellerTestCommand({ ...details, ...target, action: "submit" }).success, true);
+  assert.equal(parseSellerTestCommand({ ...target, action: "withdraw" }).success, true);
+  assert.equal(parseSellerTestCommand({ ...target, ...details, action: "withdraw" }).success, false);
+  assert.equal(parseSellerTestCommand({ ...target, ...details, action: "submit", userId: "b".repeat(24) }).success, false);
+  assert.equal(parseSellerTestCommand({ ...target, action: "approve" }).success, false);
+  assert.equal(parseSellerTestCommand({ ...details, action: "submit" }).success, false);
 });

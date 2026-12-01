@@ -1,38 +1,12 @@
 "use server";
 
 import { headers } from "next/headers";
-import { z } from "zod";
-
-import {
-  sellerApplicationInputSchema,
-} from "@/lib/server/auth/seller-application-input";
+import { parseSellerTestCommand } from "@/lib/server/auth/seller-review-interface";
 
 import {
   isSellerApplicationTestEnabled,
   isSellerApplicationTestOriginAllowed,
 } from "@/lib/server/auth/seller-application-test-gate";
-
-const objectId = z.string().regex(/^[a-f0-9]{24}$/);
-
-const timestamp = z.string().refine(value => {
-  try {
-    return new Date(value).toISOString() === value;
-  } catch {
-    return false;
-  }
-});
-
-const saveSchema = z.discriminatedUnion("action", [
-  sellerApplicationInputSchema.extend({
-    action: z.literal("create"),
-  }).strict(),
-
-  sellerApplicationInputSchema.extend({
-    action: z.literal("edit"),
-    applicationId: objectId,
-    expectedUpdatedAt: timestamp,
-  }).strict(),
-]);
 
 export async function saveSellerApplicationTest(
   input: unknown,
@@ -57,7 +31,7 @@ export async function saveSellerApplicationTest(
       return { ok: false, code: "forbidden" };
     }
 
-    const parsed = saveSchema.safeParse(input);
+    const parsed = parseSellerTestCommand(input);
 
     if (!parsed.success) {
       return { ok: false, code: "invalid" };
@@ -74,18 +48,35 @@ export async function saveSellerApplicationTest(
     const {
       createSellerApplicationDraft,
       editSellerApplicationDraft,
+      readLatestSellerApplication,
+      submitSellerApplication,
+      withdrawSellerApplication,
     } = await import(
       "@/lib/server/services/seller-application-service"
     );
 
-    const { action, ...fields } = parsed.data;
-
-    // No caller-supplied actor or permission.
-    // Existing services resolve canonical session,
-    // ownership, lifecycle and concurrency.
-    return action === "create"
-      ? await createSellerApplicationDraft(fields)
-      : await editSellerApplicationDraft(fields);
+    const command = parsed.data;
+    switch (command.action) {
+      case "create":
+        return await createSellerApplicationDraft({ businessName: command.businessName, sellerType: command.sellerType });
+      case "edit":
+        return await editSellerApplicationDraft({
+          applicationId: command.applicationId, expectedUpdatedAt: command.expectedUpdatedAt,
+          businessName: command.businessName, sellerType: command.sellerType,
+        });
+      case "withdraw":
+        return await withdrawSellerApplication({ applicationId: command.applicationId, expectedUpdatedAt: command.expectedUpdatedAt });
+      case "submit": {
+        const result = await submitSellerApplication({
+          applicationId: command.applicationId, expectedUpdatedAt: command.expectedUpdatedAt,
+          businessName: command.businessName, sellerType: command.sellerType,
+        });
+        if (!result.ok) return result;
+        const receipt = await readLatestSellerApplication();
+        return receipt.ok && receipt.application?.applicationId === result.applicationId
+          ? receipt : { ok: false, code: "unavailable" };
+      }
+    }
   } catch {
     return { ok: false, code: "unavailable" };
   }

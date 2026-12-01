@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   getNavigationGroups,
   getNavigationItems,
+  getNavigationMenu,
   getRegisteredNavigationGroups,
   getRegisteredNavigationItems,
   isNavigationItemVisible,
@@ -28,8 +29,8 @@ test("admin registry contains the 31 core modules plus gated wallet administrati
 test("planned account, seller and admin destinations stay hidden", () => {
   assert.equal(getNavigationItems("customer-account", { auth: "authenticated" }).length, 0);
   assert.equal(getNavigationItems("seller-portal", { auth: "authenticated", roles: ["seller"] }).length, 0);
-  assert.equal(getNavigationItems("admin-control-center", { auth: "authenticated", roles: ["admin"] }).length, 0);
-  assert.equal(getNavigationGroups("admin-control-center", { auth: "authenticated", roles: ["admin"] }).length, 0);
+  assert.deepEqual(getNavigationItems("admin-control-center", { auth: "authenticated", roles: ["admin"] }).map(item => item.id), ["ADM-008"]);
+  assert.deepEqual(getNavigationGroups("admin-control-center", { auth: "authenticated", roles: ["admin"] }).map(group => group.id), ["ADM-GRP-02"]);
 });
 
 test("footer utility destinations stay hidden until their pages are implemented", () => {
@@ -144,4 +145,11 @@ test("seller application links resolve consistently across storefront menus", ()
     }).length,
     0,
   );
+});
+
+test("implemented seller review belongs to the implemented Users and Merchants group", () => {
+  const groups = getNavigationMenu("admin-control-center", { auth: "authenticated", roles: ["admin"] });
+  const group = groups.find(entry => entry.group?.id === "ADM-GRP-02");
+  assert.equal(group?.group?.implemented, true);
+  assert.equal(group?.items.find(item => item.id === "ADM-008")?.implemented, true);
 });

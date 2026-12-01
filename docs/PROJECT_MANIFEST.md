@@ -4676,3 +4676,11 @@ Baseline `b8dcba0239c266433a2356c691f1e836fe4ce259`, exact-head CI 46723203475 p
 Add `src/lib/server/services/seller-application-service.ts` to require an explicit BSON-null administrator scope in shared database authorization. Missing or malformed scope fields cannot confer platform-level authority.
 
 Authorize the existing `src/lib/server/services/seller-application-service.integration.test.ts` to regress malformed administrator scope denial.
+
+## SELLER-ONBOARDING-CONNECTED-WORKFLOW-1
+
+Baseline `2d401812d97ade5d6bf3049f6dcde4ae0ddaf558` passed 570 models/unit, 16 UI and 21 MongoDB tests plus lint, type-check and build. [CI 46726411252](https://github.com/anshumansukhija-design/Manticore/actions/runs/46726411252)
+
+The authorized source paths are `src/app/seller/apply/actions.ts`, `src/components/seller-application-form.tsx`, `src/app/admin/sellers/page.tsx`, `src/components/admin/seller-review-form.tsx`, `src/lib/server/auth/current-account.ts`, `src/lib/navigation/registry.ts`, its `.test.ts`, `src/lib/server/services/seller-agreement-workflow.integration.test.ts`, `src/lib/server/auth/seller-review-interface.test.ts` and `src/lib/server/services/seller-application-service.integration.test.ts`. Connect only isolated authenticated test lifecycle, preserve origin/database gates, safe correction codes, exact admin grants and production exclusions. Update the manifest, master state, batch log, traceability, API, QA and security records.
+
+Authorize extending `src/lib/server/auth/seller-review-interface.ts` with the shared strict test application command parser, using the existing registered interface test file.

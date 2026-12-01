@@ -1759,3 +1759,7 @@ Next: subject lifecycle database integration.
 ## CURRENT HANDOFF — ADMIN-SELLER-REVIEW-INTERFACE-1
 
 The consolidated branch adds gated `/admin/sellers` with queue cursor, filters, details and test-only review actions. Existing applicant-safe codes now display as correction guidance in `/seller/apply` when the read tokens match. Administrative authorization requires an exact persisted platform grant; a missing scope is denied. See the batch log and QA for verification. The next dependent work is test-environment interaction acceptance and approved workflow/verification readiness. No provider, live approval, resubmission or deployment was enabled.
+
+## CURRENT HANDOFF — SELLER-ONBOARDING-CONNECTED-WORKFLOW-1
+
+Exact predecessor `2d401812d97ade5d6bf3049f6dcde4ae0ddaf558` passed 570 unit/model, 16 UI and 21 integration tests plus lint, type-check and build. The connected applicant workflow uses existing strict lifecycle services inside the exact opted-in development gate. Seller review remains test-only. The earlier local agreement conflict was traced to an incompatible index retained by a reused cross-branch synthetic MongoDB. See the batch log for the fresh-database rerun and next acceptance work. Real approvals, provider activation, legal authorization and deployment remain gated. [CI 46726411252](https://github.com/anshumansukhija-design/Manticore/actions/runs/46726411252)

@@ -137,6 +137,21 @@ test(
       SellerAgreementAcceptance.init(),
     ]);
 
+    // A different development branch used this collection with a separate
+    // key/version schema. MongoDB retains indexes after fixture deletion.
+    const indexes = await SellerAgreementAcceptance.collection.indexes();
+    const incompatibleIndex = indexes.find(index =>
+      index.unique &&
+      Object.hasOwn(index.key, "applicationId") &&
+      Object.hasOwn(index.key, "key") &&
+      Object.hasOwn(index.key, "version"),
+    );
+    assert.equal(
+      incompatibleIndex?.name,
+      undefined,
+      "Use a fresh isolated database: an incompatible acceptance index is present.",
+    );
+
     const applicant = new Types.ObjectId();
     const author = new Types.ObjectId();
     const publisher = new Types.ObjectId();

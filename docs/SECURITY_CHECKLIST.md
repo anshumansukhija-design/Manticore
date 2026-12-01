@@ -227,3 +227,7 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [x] No public bootstrap endpoint, arbitrary user ID, client-supplied role, OTP enablement or secret logging is introduced; CLI requires an explicit confirmation flag.
 - [ ] Owner must configure private secrets and complete verified provider sign-in before manually invoking the CLI.
 - [ ] Production database topology, database-level least-privilege audit permissions, owner browser acceptance, route protection and recovery remain release gates.
+
+### Connected isolated seller onboarding
+
+Database-backed lifecycle actions require the existing explicit development opt-in, exact loopback test database, matching effective connection string, trusted HTTPS mutation origin and canonical owner/admin authorization. Missing platform grant scope is denied in the shared current-account loader. Existing service state and timestamp checks govern concurrency. The workflow exposes no approval, seller grants, provider activation, or live agreement acceptance.

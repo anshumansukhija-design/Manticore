@@ -1231,3 +1231,12 @@ Next: subject lifecycle database integration.
 - [x] Test permitted forms, required reason/confirmation, known corrections, rejected authority injection and cross-origin denial.
 - [x] Run focused MongoDB seller review suite, including private drafts, cursor/order, authorization, missing-scope denial, concurrency and feedback privacy.
 - [ ] Exercise the full authenticated HTTPS test workflow in a browser against the exact opted-in isolated database. No production activation.
+
+### SELLER-ONBOARDING-CONNECTED-WORKFLOW-1
+
+- [x] Verified predecessor CI at exact commit `2d401812d97ade5d6bf3049f6dcde4ae0ddaf558`.
+- [x] Inspected the incompatible acceptance index on the reused synthetic database. Repeated the agreement workflow three times and ran all 21 MongoDB integration tests on a fresh isolated replica set.
+- [x] Passed 572 registered unit/model tests, 16 UI tests, TypeScript, ESLint, a production build and scope/diff checks.
+- [x] Exercised the full isolated draft, submission, correction, resubmission, renewed review, rejection and withdrawal/new-version path in authenticated HTTPS Chromium with canonical server authorization. Verified keyboard access to review detail and that private reviewer rationale stayed out of the applicant view.
+- [x] Used HTTPS browser requests to verify stale-token recovery, duplicate submission denial, cross-origin denial and denial of a foreign application mutation. Checked administrator grant denial, empty and unavailable states, and applicant layout at 390, 768 and 1366 pixels.
+- [ ] Verify operational evidence assessment, protected storage, governing authority, approved agreement presentation, signer authorization, material-change notices and concurrent revocation ordering before enabling seller approval.

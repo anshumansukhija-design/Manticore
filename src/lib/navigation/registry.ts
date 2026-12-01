@@ -192,7 +192,7 @@ export const navigationGroups: readonly NavGroup[] = [
   { id: "SELL-GRP-04", surface: "seller-portal", order: 4, label: "Growth & Finance", visibility: sellerAccess, enabled: true, implemented: false },
   { id: "SELL-GRP-05", surface: "seller-portal", order: 5, label: "Settings", visibility: sellerAccess, enabled: true, implemented: false },
   { id: "ADM-GRP-01", surface: "admin-control-center", order: 1, label: "Experience & Catalogue", visibility: adminAccess, enabled: true, implemented: false },
-  { id: "ADM-GRP-02", surface: "admin-control-center", order: 2, label: "Users & Merchants", visibility: adminAccess, enabled: true, implemented: false },
+  { id: "ADM-GRP-02", surface: "admin-control-center", order: 2, label: "Users & Merchants", visibility: adminAccess, enabled: true, implemented: true },
   { id: "ADM-GRP-03", surface: "admin-control-center", order: 3, label: "Commerce & Operations", visibility: adminAccess, enabled: true, implemented: false },
   { id: "ADM-GRP-04", surface: "admin-control-center", order: 4, label: "Finance & Marketing", visibility: adminAccess, enabled: true, implemented: false },
   { id: "ADM-GRP-05", surface: "admin-control-center", order: 5, label: "Content & Integrations", visibility: adminAccess, enabled: true, implemented: false },

@@ -35,14 +35,14 @@ async function loadWorkspace({ searchParams }: { searchParams: Query }) {
       <Link href={back} className="underline">Back to application queue</Link>
       <h2 className="break-words text-xl font-semibold">{row.businessName}</h2>
       <dl className="grid gap-2 sm:grid-cols-[auto_1fr]">
-        <dt>Status</dt><dd>{statusLabels[row.status]}</dd>
+        <dt>Status</dt><dd role="status">{statusLabels[row.status]}</dd>
         <dt>Seller type</dt><dd className="capitalize">{row.sellerType}</dd>
         <dt>Version</dt><dd>{row.applicationVersion}</dd>
         {row.submittedAt && <><dt>Submitted</dt><dd><Time value={row.submittedAt} /></dd></>}
         <dt>Last updated</dt><dd><Time value={row.updatedAt} /></dd>
       </dl>
-      <p>Verification and agreement status are unavailable in this test workspace. Approval is disabled.</p>
-      <SellerReviewForm id={row.applicationId} updatedAt={row.updatedAt} status={row.status} />
+      <p>Verification unavailable. No authorized evidence assessment is connected to this workspace. Agreement unavailable. No presentation or signer authority is connected. Approval is blocked.</p>
+      <SellerReviewForm key={row.updatedAt} id={row.applicationId} updatedAt={row.updatedAt} status={row.status} />
     </section>;
   }
   const queue = await service.listSellerApplicationsForAdmin({ status: status === "" ? undefined : status, before, limit: 20 });
@@ -62,7 +62,7 @@ async function loadWorkspace({ searchParams }: { searchParams: Query }) {
     </form>
     {queue.applications.length ? <ul className="divide-y rounded-xl border border-neutral-300">
       {queue.applications.map(row => <li key={row.applicationId} className="grid gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_10rem_12rem]">
-        <Link prefetch={false} className="break-words font-semibold underline" href={`${back}?application=${row.applicationId}`}>{row.businessName}</Link>
+        <a className="break-words font-semibold underline" href={`${back}?application=${row.applicationId}`}>{row.businessName}</a>
         <span>{statusLabels[row.status]}</span>
         {row.submittedAt && <Time value={row.submittedAt} />}
       </li>)}
@@ -81,7 +81,7 @@ async function Workspace(props: { searchParams: Query }) {
   }
 }
 export default function SellersPage({ searchParams }: { searchParams: Query }) {
-  return <main className="container mx-auto max-w-5xl space-y-6 px-4 py-10">
+  return <main className="container mx-auto max-w-5xl space-y-6 px-4 pt-10 pb-28">
     <Link href="/admin" className="underline">Admin Control Center</Link>
     <h1 className="text-4xl font-semibold">Sellers &amp; Verification</h1>
     <Suspense fallback={<p role="status">Loading seller applications…</p>}><Workspace searchParams={searchParams} /></Suspense>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 import {
@@ -48,6 +48,10 @@ const fieldClass =
   "bg-white px-3 py-2 text-neutral-900 " +
   "focus-visible:outline-2 focus-visible:outline-[#315b45]";
 
+const subscribeToHydration = () => () => {};
+const hydratedSnapshot = () => true;
+const serverSnapshot = () => false;
+
 export function SellerApplicationForm({
   mode,
   initial,
@@ -81,7 +85,9 @@ export function SellerApplicationForm({
         : "business",
     );
 
-  const [busy, setBusy] = useState(false);
+  const [submitting, setBusy] = useState(false);
+  const hydrated = useSyncExternalStore(subscribeToHydration, hydratedSnapshot, serverSnapshot);
+  const busy = submitting || !hydrated;
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -100,6 +106,7 @@ export function SellerApplicationForm({
     available &&
     (!status ||
       status === "draft" ||
+      (!isDemo && status === "needsInformation") ||
       status === "withdrawn");
 
   const dirty = isDemo && demo?.status === "draft" &&
@@ -195,8 +202,8 @@ export function SellerApplicationForm({
     }
   }
 
-  async function save() {
-    if (busy || !editable) return;
+  async function save(operation: "save" | "submit" | "withdraw" = "save") {
+    if (busy || (operation === "withdraw" ? isDemo || status !== "submitted" : !editable)) return;
 
     const parsed =
       sellerApplicationInputSchema.safeParse({
@@ -204,7 +211,7 @@ export function SellerApplicationForm({
         sellerType,
       });
 
-    if (!parsed.success) {
+    if (!parsed.success && operation !== "withdraw") {
       reportError(
         "Enter a business name between 2 and 160 characters and select a seller type.",
       );
@@ -221,22 +228,19 @@ export function SellerApplicationForm({
     setMessage("");
 
     try {
-      const result =
-        await saveSellerApplicationTest(
-          application?.status === "draft"
-            ? {
-                action: "edit",
-                applicationId:
-                  application.applicationId,
-                expectedUpdatedAt:
-                  application.updatedAt,
-                ...parsed.data,
-              }
-            : {
-                action: "create",
-                ...parsed.data,
-              },
-        );
+      const target = application && {
+        applicationId: application.applicationId, expectedUpdatedAt: application.updatedAt,
+      };
+      const details = parsed.success ? parsed.data : undefined;
+      const command = operation === "withdraw"
+        ? target && { ...target, action: "withdraw" }
+        : operation === "submit" || status === "needsInformation"
+          ? target && { ...target, ...details, action: "submit" }
+          : status === "draft"
+            ? target && { ...target, ...details, action: "edit" }
+            : { ...details, action: "create" };
+      if (!command) return;
+      const result = await saveSellerApplicationTest(command);
 
       if (!result.ok) {
         reportError(
@@ -244,7 +248,7 @@ export function SellerApplicationForm({
             ? "The application changed. Reload before retrying."
             : result.code === "invalid"
               ? "Check the business details."
-              : "The test application could not be saved.",
+              : "The test operation could not be confirmed. Reload to check the current status.",
         );
 
         return;
@@ -259,7 +263,8 @@ export function SellerApplicationForm({
       setBusinessName(result.application.businessName);
       setSellerType(result.application.sellerType);
 
-      reportSuccess("Test database draft saved.");
+      reportSuccess(command.action === "submit" ? "Test application submitted."
+        : command.action === "withdraw" ? "Test application withdrawn." : "Test database draft saved.");
     } catch {
       reportError(
         "The save result could not be confirmed. Reload before retrying.",
@@ -305,7 +310,7 @@ export function SellerApplicationForm({
         <p className="mt-1 leading-6 text-neutral-800">
           {isDemo
             ? "Use fictional details only. This example stays in your browser tab and cannot create a real seller account, agreement, shop or payment obligation."
-            : "Only authenticated draft operations are available against the isolated test database. Actual submission and seller approval are disabled."}
+            : "Authenticated operations use only the isolated test database. Test submission does not register a marketplace seller. Approval is disabled."}
         </p>
       </section>
 
@@ -462,9 +467,20 @@ export function SellerApplicationForm({
                 </div>
               </fieldset>
 
+              {!isDemo && application && <section aria-label="Verification and agreements" className="space-y-1 text-sm">
+                <p>Verification unavailable in this test workflow.</p>
+                <p>Agreement unavailable. Test submission does not accept seller terms.</p>
+                <p>Approval is blocked.</p>
+              </section>}
+              {!isDemo && application && <dl className="grid gap-1 text-sm sm:grid-cols-[auto_1fr]">
+                <dt>Application version</dt><dd>{application.applicationVersion}</dd>
+                {application.submittedAt && <><dt>Last submitted</dt><dd><time dateTime={application.submittedAt}>{application.submittedAt}</time></dd></>}
+                <dt>Last updated</dt><dd><time dateTime={application.updatedAt}>{application.updatedAt}</time></dd>
+              </dl>}
+
               {status === "needsInformation" && (
                 <section aria-label="Requested corrections" className="rounded-lg bg-[#f3f2ec] p-3 leading-6">
-                  <p>Corrections are required. Resubmission is unavailable.</p>
+                  <p>Corrections are required before test resubmission.</p>
                   {feedback.length > 0 && <ul className="list-disc pl-5">
                     {feedback.map(code => <li key={code}>{code === "businessNameCorrection"
                       ? "Correct the business name on your application."
@@ -481,10 +497,10 @@ export function SellerApplicationForm({
                     disabled={busy}
                   >
                     {busy
-                      ? "Saving…"
+                      ? "Working…"
                       : status === "withdrawn"
                         ? "Start new draft"
-                        : "Save draft"}
+                        : status === "needsInformation" ? "Resubmit test application" : "Save draft"}
                   </button>
                 )}
 
@@ -498,6 +514,10 @@ export function SellerApplicationForm({
                   </button>
                 )}
 
+                {!isDemo && status === "draft" && <button type="button" className={buttonClass}
+                  disabled={busy} onClick={() => save("submit")}>Submit test application</button>}
+                {!isDemo && status === "submitted" && <button type="button" className={buttonClass}
+                  disabled={busy} onClick={() => save("withdraw")}>Withdraw test application</button>}
                 {isDemo && status === "draft" && (
                   <button
                     type="button"
@@ -557,7 +577,9 @@ export function SellerApplicationForm({
               role="alert"
               className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-red-900"
             >
-              {error}
+              {error}{" "}
+              {error.includes("Reload") && <button type="button" className="underline"
+                onClick={() => window.location.reload()}>Reload application</button>}
             </p>
           )}
         </section>

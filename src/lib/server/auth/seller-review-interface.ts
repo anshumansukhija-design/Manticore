@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { sellerApplicationInputSchema } from "./seller-application-input";
 import { SELLER_APPLICATION_FEEDBACK_CODES } from "../models/seller-application";
 import { isSellerApplicationTestEnabled, isSellerApplicationTestOriginAllowed } from "./seller-application-test-gate";
 
@@ -38,3 +39,39 @@ export function reviewMutationAllowed(environment: NodeJS.ProcessEnv, effectiveU
   return isSellerApplicationTestEnabled(environment) && effectiveUri === environment.MONGODB_URI &&
     isSellerApplicationTestOriginAllowed(environment.AUTH_URL, requestHeaders.get("origin"), requestHeaders.get("sec-fetch-site"));
 }
+
+const objectId = z.string().regex(/^[a-f0-9]{24}$/);
+
+const timestamp = z.string().refine(value => {
+  try {
+    return new Date(value).toISOString() === value;
+  } catch {
+    return false;
+  }
+});
+
+const saveSchema = z.discriminatedUnion("action", [
+  sellerApplicationInputSchema.extend({
+    action: z.literal("create"),
+  }).strict(),
+
+  sellerApplicationInputSchema.extend({
+    action: z.literal("edit"),
+    applicationId: objectId,
+    expectedUpdatedAt: timestamp,
+  }).strict(),
+
+  sellerApplicationInputSchema.extend({
+    action: z.literal("submit"),
+    applicationId: objectId,
+    expectedUpdatedAt: timestamp,
+  }).strict(),
+
+  z.strictObject({
+    action: z.literal("withdraw"),
+    applicationId: objectId,
+    expectedUpdatedAt: timestamp,
+  }),
+]);
+
+export function parseSellerTestCommand(input: unknown) { return saveSchema.safeParse(input); }

@@ -935,3 +935,7 @@ revocation safeguards remain release gates.
 ### Isolated administrator seller review interface
 
 `/admin/sellers` uses the existing administrator queue/detail contracts and their bounded ObjectId cursor, active platform-grant checks and private-draft exclusion. Server actions accept only start, request corrections or reject. Decisions require confirmation and private rationale; information requests also require existing allowlisted correction codes. Session/account/grant, current status and optimistic timestamp checks remain in the existing services. Exact development opt-in, effective loopback test URI and configured HTTPS origin are required. The owner-only applicant page displays correction codes only when the feedback token matches the rendered application version. No approval, submission, uploads, verification decisions or agreement operations are exposed.
+
+### Connected isolated seller applicant actions
+
+The existing gated applicant action accepts strict create, edit, submit and withdraw commands. Submit covers draft submission and allowed correction resubmission via the same service, with a current owner-bound ID and update token. Withdraw uses the existing lifecycle rules. A successful submit reads the canonical latest owner projection for receipt/status; an unavailable receipt requires reload before retry. The applicant and admin views do not infer verification or agreement outcomes in the absence of the mandatory trusted adapters. Owner correction codes remain version-matched and private rationale never crosses the boundary.
