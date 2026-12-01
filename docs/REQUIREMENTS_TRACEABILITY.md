@@ -1200,3 +1200,6 @@ MANTICORE-DIRECT-006A — SEL-EXT-01 partial, implemented pending verification a
 
 
 MANTICORE-DIRECT-006A automated-test verified (CI 46687912368). MANTICORE-DIRECT-006B SEL-EXT-01 remains partial: coherent owner snapshot with application/history and verification, source b9a40821abfaac5af6028bcaa9ba4dd8aa1a3f30, new CI pending confirmation. Publication, artifact verification, scope-specific reacceptance, evidence consistency, executable onboarding, shop management and operational acceptance remain open. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006B automated-test verified by CI 46688767436. MANTICORE-DIRECT-006C SEL-EXT-01 partial: internal policy publication and initial trusted market assignment with synthetic tests at b95e2129b6eee10798dc5e7163fb2018fccd5a2d; CI 46689627845 in_progress . No operational approval/configuration integration, artifact verification, activation or full acceptance. See MASTER_STATE.
