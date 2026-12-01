@@ -3,6 +3,7 @@ import "server-only";
 import { model, models, Schema } from "mongoose";
 import {
   sellerVerificationPolicySchema,
+  sellerVerificationPublicationSchema,
 } from "../auth/seller-verification-policy";
 
 const identifierPattern =
@@ -241,4 +242,134 @@ export const SellerVerificationPolicyRevision =
   model(
     "SellerVerificationPolicyRevision",
     revisionSchema,
+  );
+
+
+const publicationSchema = new Schema({
+  policyId: {
+    type: Schema.Types.ObjectId,
+    ref: "SellerVerificationPolicyIdentity",
+    required: true,
+    immutable: true,
+  },
+
+  policyRevision: {
+    type: Number,
+    required: true,
+    min: 1,
+    max: Number.MAX_SAFE_INTEGER,
+    validate: Number.isSafeInteger,
+    immutable: true,
+  },
+
+  revisionId: {
+    type: Schema.Types.ObjectId,
+    ref: "SellerVerificationPolicyRevision",
+    required: true,
+    immutable: true,
+  },
+
+  publicationSequence: {
+    type: Number,
+    required: true,
+    min: 1,
+    max: Number.MAX_SAFE_INTEGER,
+    validate: Number.isSafeInteger,
+    immutable: true,
+  },
+
+  marketId: {
+    type: String,
+    required: true,
+    maxlength: 80,
+    match: identifierPattern,
+    immutable: true,
+  },
+
+  sellerType: {
+    type: String,
+    enum: sellerTypes,
+    required: true,
+    immutable: true,
+  },
+
+  action: {
+    type: String,
+    enum: ["publish", "withdraw"],
+    required: true,
+    immutable: true,
+  },
+
+  actorUserId: {
+    type: Schema.Types.ObjectId,
+    ref: "UserAccount",
+    required: true,
+    immutable: true,
+  },
+
+  approvalRecordId: {
+    type: Schema.Types.ObjectId,
+    default: null,
+    immutable: true,
+  },
+
+  recordedAt: {
+    type: Date,
+    required: true,
+    immutable: true,
+  },
+}, {
+  timestamps: true,
+  strict: "throw",
+});
+
+publicationSchema.pre("validate", function () {
+  const recordedAt = this.recordedAt;
+
+  const parsed =
+    sellerVerificationPublicationSchema.safeParse({
+      policyId: this.policyId?.toString(),
+      policyRevision: this.policyRevision,
+      revisionId: this.revisionId?.toString(),
+      publicationSequence: this.publicationSequence,
+      marketId: this.marketId,
+      sellerType: this.sellerType,
+      action: this.action,
+      actorUserId: this.actorUserId?.toString(),
+      approvalRecordId:
+        this.approvalRecordId?.toString() ?? null,
+      recordedAt:
+        recordedAt instanceof Date &&
+        Number.isFinite(recordedAt.getTime())
+          ? recordedAt.toISOString()
+          : null,
+    });
+
+  if (!parsed.success) {
+    this.invalidate(
+      "action",
+      "Invalid verification publication record.",
+    );
+  }
+});
+
+publicationSchema.index(
+  { policyId: 1, publicationSequence: 1 },
+  { unique: true },
+);
+
+protectAppendOnly(publicationSchema);
+
+/**
+ * Append-only publication record foundation.
+ *
+ * Schema validity is not authorization. No live publication
+ * writer exists. A future service must verify referenced
+ * revisions, approval evidence and sequence transitions.
+ */
+export const SellerVerificationPolicyPublication =
+  models.SellerVerificationPolicyPublication ??
+  model(
+    "SellerVerificationPolicyPublication",
+    publicationSchema,
   );

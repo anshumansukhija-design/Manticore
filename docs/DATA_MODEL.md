@@ -342,3 +342,23 @@ audit evidence and effective-policy selection.
 Model middleware is defense in depth, not a database
 security boundary. Restricted database permissions,
 index deployment and direct-write prevention remain required.
+
+
+## Seller verification publication foundation
+
+SellerVerificationPolicyPublication stores immutable events
+binding policy identity, revision identity, revision number,
+market/entity scope, sequence, action, actor and recorded time.
+
+Publish events require an approval record reference.
+Withdraw events do not authorize fallback.
+
+The structural selector returns only the exact revision
+referenced by the supplied latest publication record.
+
+A reference alone does not prove approval. Trusted approval
+storage, evidence validity, effective-policy repository,
+legal acceptance, step-up, consecutive sequence enforcement,
+audit and transactional authorization remain outstanding.
+
+No live writer or automatic publication is introduced.

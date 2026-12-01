@@ -246,3 +246,116 @@ test("normal model updates and deletions are blocked", async () => {
     );
   }
 });
+
+
+import {
+  SellerVerificationPolicyPublication,
+} from "./seller-verification-policy";
+
+function publicationModelFixture() {
+  return {
+    policyId,
+    policyRevision: 1,
+    revisionId: new Types.ObjectId(),
+    publicationSequence: 1,
+    marketId: "test-market",
+    sellerType: "business",
+    action: "publish",
+    actorUserId: actor,
+    approvalRecordId: new Types.ObjectId(),
+    recordedAt: new Date("2026-12-01T00:00:00.000Z"),
+  };
+}
+
+test("publication model validates attributed revision references", async () => {
+  const valid = publicationModelFixture();
+
+  await new SellerVerificationPolicyPublication(
+    valid,
+  ).validate();
+
+  await new SellerVerificationPolicyPublication({
+    ...valid,
+    action: "withdraw",
+    publicationSequence: 2,
+    approvalRecordId: null,
+  }).validate();
+});
+
+test("publication model rejects inconsistent metadata", async () => {
+  const valid = publicationModelFixture();
+
+  for (const changes of [
+    { approvalRecordId: null },
+    { action: "withdraw" },
+    { actorUserId: null },
+    { revisionId: null },
+    { publicationSequence: 0 },
+    { policyRevision: 1.5 },
+    { marketId: "../invalid" },
+    { recordedAt: null },
+  ]) {
+    await assert.rejects(
+      new SellerVerificationPolicyPublication({
+        ...valid,
+        ...changes,
+      }).validate(),
+      validationError,
+    );
+  }
+});
+
+test("publication records reject unknown approval fields", () => {
+  assert.throws(
+    () => new SellerVerificationPolicyPublication({
+      ...publicationModelFixture(),
+      approved: true,
+    }),
+  );
+});
+
+test("publication sequences have a unique index and immutable fields", () => {
+  assert.ok(
+    SellerVerificationPolicyPublication.schema.indexes()
+      .some(([keys, options]) =>
+        keys.policyId === 1 &&
+        keys.publicationSequence === 1 &&
+        options.unique === true,
+      ),
+  );
+
+  for (const field of [
+    "policyId",
+    "policyRevision",
+    "revisionId",
+    "publicationSequence",
+    "marketId",
+    "sellerType",
+    "action",
+    "actorUserId",
+    "approvalRecordId",
+    "recordedAt",
+  ]) {
+    assert.equal(
+      SellerVerificationPolicyPublication.schema
+        .path(field).options.immutable,
+      true,
+    );
+  }
+});
+
+test("normal publication mutation and deletion are blocked", async () => {
+  await assert.rejects(
+    SellerVerificationPolicyPublication.updateOne(
+      {},
+      { $set: { action: "withdraw" } },
+    ).exec(),
+    /append-only/,
+  );
+
+  await assert.rejects(
+    SellerVerificationPolicyPublication.deleteMany({})
+      .exec(),
+    /append-only/,
+  );
+});

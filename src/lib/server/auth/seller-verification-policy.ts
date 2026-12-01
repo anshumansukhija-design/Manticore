@@ -237,3 +237,133 @@ export function evaluateSellerVerificationRequirements(
     requirements,
   };
 }
+
+
+export const sellerVerificationPublicationSchema =
+  z.object({
+    policyId: objectId,
+    policyRevision: revision,
+    revisionId: objectId,
+    publicationSequence: revision,
+    marketId: identifier,
+    sellerType,
+    action: z.enum(["publish", "withdraw"]),
+    actorUserId: objectId,
+    approvalRecordId: objectId.nullable(),
+    recordedAt: utcTimestamp,
+  }).strict().refine(record =>
+    record.action === "publish"
+      ? record.approvalRecordId !== null
+      : record.approvalRecordId === null,
+  );
+
+const selectionSchema = z.object({
+  scope: z.object({
+    policyId: objectId,
+    marketId: identifier,
+    sellerType,
+  }).strict(),
+
+  latestPublication:
+    sellerVerificationPublicationSchema.nullable(),
+
+  candidate: z.object({
+    revisionId: objectId,
+    policy: sellerVerificationPolicySchema,
+  }).strict().nullable(),
+
+  evaluatedAt: utcTimestamp,
+}).strict();
+
+export type SellerVerificationRevisionSelection =
+  | {
+      ok: true;
+      policy: z.infer<
+        typeof sellerVerificationPolicySchema
+      >;
+      revisionId: string;
+      publicationSequence: number;
+      approvalRecordId: string;
+    }
+  | {
+      ok: false;
+      code:
+        | "invalid"
+        | "unpublished"
+        | "withdrawn"
+        | "publication_mismatch";
+    };
+
+/**
+ * Structural selection only, not authorization.
+ *
+ * A future trusted repository must supply the actual latest
+ * publication record. Approval references must independently
+ * be authenticated and checked for scope, validity and revocation.
+ *
+ * Do not use this function alone to approve sellers or activate
+ * verification policies.
+ */
+export function selectPublishedSellerVerificationRevision(
+  input: unknown,
+): SellerVerificationRevisionSelection {
+  const parsed = selectionSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return { ok: false, code: "invalid" };
+  }
+
+  const {
+    scope,
+    latestPublication: publication,
+    candidate,
+    evaluatedAt,
+  } = parsed.data;
+
+  if (!publication) {
+    return { ok: false, code: "unpublished" };
+  }
+
+  if (
+    publication.policyId !== scope.policyId ||
+    publication.marketId !== scope.marketId ||
+    publication.sellerType !== scope.sellerType ||
+    Date.parse(publication.recordedAt) >
+      Date.parse(evaluatedAt)
+  ) {
+    return {
+      ok: false,
+      code: "publication_mismatch",
+    };
+  }
+
+  if (publication.action === "withdraw") {
+    return { ok: false, code: "withdrawn" };
+  }
+
+  if (
+    !candidate ||
+    candidate.revisionId !== publication.revisionId ||
+    candidate.policy.policyId !== publication.policyId ||
+    candidate.policy.policyRevision !==
+      publication.policyRevision ||
+    candidate.policy.marketId !== publication.marketId ||
+    candidate.policy.sellerType !== publication.sellerType ||
+    publication.approvalRecordId === null
+  ) {
+    return {
+      ok: false,
+      code: "publication_mismatch",
+    };
+  }
+
+  return {
+    ok: true,
+    policy: candidate.policy,
+    revisionId: candidate.revisionId,
+    publicationSequence:
+      publication.publicationSequence,
+    approvalRecordId:
+      publication.approvalRecordId,
+  };
+}

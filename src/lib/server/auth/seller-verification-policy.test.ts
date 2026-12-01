@@ -273,3 +273,165 @@ test("all required evidence must be satisfied", () => {
     },
   ]);
 });
+
+
+import {
+  selectPublishedSellerVerificationRevision,
+} from "./seller-verification-policy";
+
+function publicationFixture() {
+  const { policy } = fixture();
+
+  return {
+    scope: {
+      policyId: policy.policyId,
+      marketId: policy.marketId,
+      sellerType: policy.sellerType,
+    },
+
+    latestPublication: {
+      policyId: policy.policyId,
+      policyRevision: policy.policyRevision,
+      revisionId: "e".repeat(24),
+      publicationSequence: 1,
+      marketId: policy.marketId,
+      sellerType: policy.sellerType,
+      action: "publish",
+      actorUserId: "f".repeat(24),
+      approvalRecordId: "1".repeat(24),
+      recordedAt: "2026-11-30T00:00:00.000Z",
+    },
+
+    candidate: {
+      revisionId: "e".repeat(24),
+      policy,
+    },
+
+    evaluatedAt: "2026-12-01T00:00:00.000Z",
+  };
+}
+
+test("structural selection binds the exact published revision", () => {
+  const valid = publicationFixture();
+
+  assert.deepEqual(
+    selectPublishedSellerVerificationRevision(valid),
+    {
+      ok: true,
+      policy: valid.candidate.policy,
+      revisionId: valid.candidate.revisionId,
+      publicationSequence: 1,
+      approvalRecordId:
+        valid.latestPublication.approvalRecordId,
+    },
+  );
+});
+
+test("candidate existence does not establish publication", () => {
+  const valid = publicationFixture();
+
+  assert.deepEqual(
+    selectPublishedSellerVerificationRevision({
+      ...valid,
+      latestPublication: null,
+    }),
+    { ok: false, code: "unpublished" },
+  );
+});
+
+test("withdrawal never falls back to an older policy", () => {
+  const valid = publicationFixture();
+
+  assert.deepEqual(
+    selectPublishedSellerVerificationRevision({
+      ...valid,
+      latestPublication: {
+        ...valid.latestPublication,
+        action: "withdraw",
+        publicationSequence: 2,
+        approvalRecordId: null,
+      },
+    }),
+    { ok: false, code: "withdrawn" },
+  );
+});
+
+test("different candidate revisions cannot replace a publication", () => {
+  const valid = publicationFixture();
+
+  for (const candidate of [
+    null,
+    {
+      ...valid.candidate,
+      revisionId: "2".repeat(24),
+    },
+    {
+      ...valid.candidate,
+      policy: {
+        ...valid.candidate.policy,
+        policyRevision:
+          valid.candidate.policy.policyRevision + 1,
+      },
+    },
+    {
+      ...valid.candidate,
+      policy: {
+        ...valid.candidate.policy,
+        marketId: "foreign-market",
+      },
+    },
+  ]) {
+    assert.deepEqual(
+      selectPublishedSellerVerificationRevision({
+        ...valid,
+        candidate,
+      }),
+      { ok: false, code: "publication_mismatch" },
+    );
+  }
+});
+
+test("foreign scope and future publication are rejected", () => {
+  const valid = publicationFixture();
+
+  for (const changes of [
+    { policyId: "2".repeat(24) },
+    { marketId: "foreign-market" },
+    { sellerType: "individual" },
+    { recordedAt: "2026-12-02T00:00:00.000Z" },
+  ]) {
+    assert.deepEqual(
+      selectPublishedSellerVerificationRevision({
+        ...valid,
+        latestPublication: {
+          ...valid.latestPublication,
+          ...changes,
+        },
+      }),
+      { ok: false, code: "publication_mismatch" },
+    );
+  }
+});
+
+test("missing approval references and injected authority are invalid", () => {
+  const valid = publicationFixture();
+
+  for (const changes of [
+    { approvalRecordId: null },
+    { publicationSequence: 0 },
+    { actorUserId: null },
+    { approved: true },
+    { action: "unknown" },
+  ]) {
+    assert.deepEqual(
+      selectPublishedSellerVerificationRevision({
+        ...valid,
+        latestPublication: {
+          ...valid.latestPublication,
+          ...changes,
+        },
+      }),
+      { ok: false, code: "invalid" },
+    );
+  }
+});
