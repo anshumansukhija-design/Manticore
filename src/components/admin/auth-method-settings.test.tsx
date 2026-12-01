@@ -6,6 +6,9 @@ import {
   AuthMethodRequestError,
   buildAuthMethodPatchPayload,
   beginAuthMethodStepUp,
+  previewAuthMethodSettings,
+  getAuthMethodHistory,
+  selectRecordedVersion,
   encodeStepUpDraft,
   restoreStepUpDraft,
   getAuthMethodErrorMessage,
@@ -268,4 +271,59 @@ test("returning drafts must be unexpired, revision matched and allowed by curren
   assert.equal(restoreStepUpDraft("invalid", fixture, now), null);
   assert.equal(raw.includes("readiness"), false);
   assert.equal(raw.includes("stepUpProof"), false);
+});
+
+
+test("rollback source is preserved in the draft and exact PATCH payload", async () => {
+  const fixture = settingsFixture();
+  const methods = fixture.methods.map((entry) => ({ ...entry, enabled: false }));
+  const payload = buildAuthMethodPatchPayload(9, methods, "Restore recorded settings", 3);
+  const now = 123456789;
+  assert.equal(restoreStepUpDraft(encodeStepUpDraft(payload, now), fixture, now)?.rollbackRevision, 3);
+  assert.equal(restoreStepUpDraft(encodeStepUpDraft({ ...payload, rollbackRevision: 9 }, now), fixture, now), null);
+  await patchAuthMethodSettings(9, methods, payload.changeReason, mockedFetch([
+    jsonResponse({ data: { revision: 10, methods } }),
+  ], (_url, init) => assert.deepEqual(JSON.parse(String(init?.body)), payload)), 3);
+});
+
+test("preview rejects unexpected revisions, source or proposed settings", async () => {
+  const fixture = settingsFixture();
+  const proposed = fixture.methods.map((entry) => ({ ...entry, enabled: false }));
+  const payload = buildAuthMethodPatchPayload(9, proposed, "Restore recorded settings", 3);
+  const changes = fixture.methods.map((entry) => ({
+    methodId: entry.methodId,
+    before: { enabled: entry.enabled, position: entry.position, available: entry.enabled && entry.readiness.canEnable },
+    after: { enabled: false, position: entry.position, available: false },
+    changed: entry.enabled,
+  }));
+  const data = { currentRevision: 9, proposedRevision: 10, requiresFreshAuthentication: true, rollbackRevision: 3, changes };
+  assert.deepEqual(await previewAuthMethodSettings(payload, fixture, mockedFetch([jsonResponse({ data })], (url, init) => {
+    assert.equal(url, "/api/admin/auth-methods/preview");
+    assert.deepEqual(JSON.parse(String(init?.body)), payload);
+  })), data);
+  for (const invalid of [
+    { ...data, rollbackRevision: 4 },
+    { ...data, proposedRevision: 11 },
+    { ...data, changes: changes.map((entry) => ({ ...entry, after: { ...entry.after, available: true } })) },
+  ]) await assert.rejects(previewAuthMethodSettings(payload, fixture, mockedFetch([jsonResponse({ data: invalid })])));
+});
+
+test("recorded history is validated and cannot restore a blocked provider", async () => {
+  const fixture = settingsFixture();
+  const methods = buildAuthMethodPatchPayload(9, fixture.methods, "Restore recorded settings").methods;
+  const version = { revision: 3, methods };
+  const item = {
+    action: "auth.methods.updated", actorType: "user", actorUserId: "a".repeat(24),
+    reason: "Historical settings change", createdAt: "2026-01-01T00:00:00.000Z",
+    before: { ...version, revision: 2 }, after: version,
+  };
+  const data = { items: [item], nextBeforeRevision: null };
+  assert.deepEqual(await getAuthMethodHistory(5, mockedFetch([jsonResponse({ data })], (url) => {
+    assert.equal(url, "/api/admin/auth-methods/history?beforeRevision=5");
+  })), data);
+  assert.deepEqual(selectRecordedVersion(fixture, version), fixture);
+  assert.equal(selectRecordedVersion(fixture, { ...version, revision: 9 }), null);
+  assert.equal(selectRecordedVersion(fixture, { ...version, methods: methods.map((entry) => ({ ...entry, enabled: true })) }), null);
+  await assert.rejects(getAuthMethodHistory(3, mockedFetch([jsonResponse({ data })])));
+  await assert.rejects(getAuthMethodHistory(null, mockedFetch([jsonResponse({ data: { ...data, nextBeforeRevision: 3 } })])));
 });
