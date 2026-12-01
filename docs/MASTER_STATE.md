@@ -1319,3 +1319,21 @@ Previous edit/withdraw CI [46663035872](https://github.com/anshumansukhija-desig
 
 ## CURRENT HANDOFF — seller non-approval review decisions (2026-12-01)
 Previous review-start source CI [46663728939](https://github.com/anshumansukhija-design/Manticore/actions/runs/46663728939) succeeded. New needsInformation/rejected internal decisions and tests committed through `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; comparison from manifest 9921eb205d136f92b139e288a579b946b14dddf0 confirms exactly three approved service/test paths. Deny self-review at start and decision. Strict reason 8–500 trimmed characters, no control characters; existing audit model preserves non-sensitive internal rationale and actor when resubmission clears current review metadata. No raw note or reviewer identity in applicant view. Exact-head CI pending observation. NEXT: verify CI, then implement bounded protected administrator application queue/read and explicit applicant-facing safe feedback/evidence categories; do not expose internal notes, invent KYC requirements, or approve applicants yet. Outstanding: privacy/retention and restricted audit access, reviewer assignment/conflicts beyond direct self-review, SEC-EXT-03 concurrent account/grant revocation ordering, evidence/agreements, approval/profile/grant, appeal/reapplication policy, protected UI/API and operational acceptance. No merge, live activation, bootstrap or deployment; canonical §§1–84 remain authoritative.
+
+
+## SELLER-APPLICATION-REVIEW-DECISION-1 — CI correction verified
+
+- Verified code head: 207475561a1e826c786d2e492f4aa4a11190fbb6.
+- CI run 46696481567 completed successfully:
+  https://github.com/anshumansukhija-design/Manticore/actions/runs/46696481567
+- Fixed integration test dependency mismatch between
+  review-start and review-decision repositories.
+- No production authorization policy or assertion weakened.
+- Review decision and resubmission transaction coverage verified.
+- Canonical requirements Sections 1–84 remain authoritative.
+- Next: reconcile seller approval dependencies, evidence
+  requirements, profile creation and scoped access grants.
+- Concurrent account revocation ordering and live acceptance
+  remain outstanding.
+- No provider activation, bootstrap execution, deployment
+  or main merge.

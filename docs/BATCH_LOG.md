@@ -1704,3 +1704,21 @@ Manifest scope commit 36c7f91ec294761c4df469b63733952150631022; source 6197b9baf
 
 ### SELLER-APPLICATION-REVIEW-DECISION-1 — 2026-12-01
 Manifest 9921eb205d136f92b139e288a579b946b14dddf0; service 658234fa95d6f42afc357b0b2d8cadad46244edf; unit 23d81b684cd5bb9e2817dd130dbe64f43b06dcf8; integration dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731. Exact scope compared, three source/test paths. Previous review-start CI 46663728939 succeeded; new exact-head CI pending observation. Implemented non-approval decision with atomic reason history, self-review prevention, private projection, status/token CAS. Reason limited to existing audit schema 8–500 characters; no applicant feedback contract or KYC policy invented. Tests written for rollback, race, note persistence and no seller grant. No local run claim, merge or activation.
+
+
+## SELLER-APPLICATION-REVIEW-DECISION-1 — CI correction verified
+
+- Verified code head: 207475561a1e826c786d2e492f4aa4a11190fbb6.
+- CI run 46696481567 completed successfully:
+  https://github.com/anshumansukhija-design/Manticore/actions/runs/46696481567
+- Fixed integration test dependency mismatch between
+  review-start and review-decision repositories.
+- No production authorization policy or assertion weakened.
+- Review decision and resubmission transaction coverage verified.
+- Canonical requirements Sections 1–84 remain authoritative.
+- Next: reconcile seller approval dependencies, evidence
+  requirements, profile creation and scoped access grants.
+- Concurrent account revocation ordering and live acceptance
+  remain outstanding.
+- No provider activation, bootstrap execution, deployment
+  or main merge.
