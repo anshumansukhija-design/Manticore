@@ -25,9 +25,12 @@ const versionSchema = z.object({
   actorUserId: z.string().regex(/^[a-f0-9]{24}$/).nullable(),
   reason: z.string().min(8).max(500),
   createdAt: z.date(),
+  restoredFromRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER).optional(),
   authSettingsTransition: z.object({ before: snapshotSchema, after: snapshotSchema }).strict(),
 }).strict().refine((record) =>
   record.authSettingsTransition.after.revision === record.authSettingsTransition.before.revision + 1 &&
+  (record.restoredFromRevision === undefined || (record.action === "auth.methods.updated" &&
+    record.restoredFromRevision < record.authSettingsTransition.before.revision)) &&
   (record.action === "auth.methods.updated"
     ? record.actorType === "user" && record.actorUserId !== null
     : record.actorType === "system" && record.actorUserId === null));
@@ -48,7 +51,7 @@ async function readVersions(beforeRevision: number | null, limit: number): Promi
     action: { $in: ["auth.methods.updated", "auth.methods.bootstrapped"] },
     outcome: "success", targetType: "auth_method_settings", targetId: "primary",
     "authSettingsTransition.after.revision": revisionFilter,
-  }).select({ _id: 0, action: 1, actorType: 1, actorUserId: 1, reason: 1, createdAt: 1, authSettingsTransition: 1 })
+  }).select({ _id: 0, action: 1, actorType: 1, actorUserId: 1, reason: 1, createdAt: 1, restoredFromRevision: 1, authSettingsTransition: 1 })
     .sort({ "authSettingsTransition.after.revision": -1 }).limit(limit).lean();
   return records.map((record) => ({
     ...record, actorUserId: record.actorUserId == null ? null : record.actorUserId.toString(),
@@ -95,6 +98,7 @@ export function createAuthMethodHistoryHandler(deps: Dependencies = {}) {
         actorType: version.actorType,
         actorUserId: version.actorUserId,
         reason: version.reason,
+        ...(version.restoredFromRevision !== undefined ? { restoredFromRevision: version.restoredFromRevision } : {}),
         createdAt: version.createdAt.toISOString(),
         before: version.authSettingsTransition.before,
         after: version.authSettingsTransition.after,
