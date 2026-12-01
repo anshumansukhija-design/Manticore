@@ -1492,3 +1492,21 @@ Maintenance observation:
 CI 46705691174 reported Node.js 20 deprecation warnings
 for actions/checkout@v4 and actions/setup-node@v4.
 Schedule workflow modernization as a separate verified batch.
+
+
+## SELLER-VERIFICATION-PUBLICATION-INTEGRATION-1 — verified
+
+- Head: 4006355ab1b8db58cf10d0a4b4c9c7bc02ec8c65.
+- CI 46707174846 completed successfully.
+- 74 combined targeted local regression tests passed.
+- Publication and effective-policy MongoDB integration
+  coverage registered and included in successful CI.
+- Competing publication sequence protection.
+- Publication and audit rollback coverage.
+- Withdrawal, expiry, revocation and exact revision
+  retrieval coverage using synthetic governance fixtures.
+- Production authorization/governance adapters remain absent.
+- Step-up and concurrent authorization revocation ordering
+  remain mandatory pre-live acceptance gates.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: seller verification subject and evidence lifecycle.

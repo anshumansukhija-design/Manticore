@@ -3854,3 +3854,59 @@ subject and evidence lifecycle.
 
 Production governance, step-up and concurrent authorization
 revocation ordering remain separate blocked acceptance gates.
+
+
+### SELLER-VERIFICATION-SUBJECT-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+4006355ab1b8db58cf10d0a4b4c9c7bc02ec8c65.
+CI 46707174846 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-verification-subject.ts
+- src/lib/server/models/seller-verification-subject.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement an immutable, versioned verification subject
+linked to seller application, application version,
+owner account, market, seller type and source application
+modification timestamp.
+
+Retain historical subject revisions. Enforce positive
+safe integer versions and unique application/subject
+revision combinations.
+
+Keep subject records free of raw documents, personal
+identity numbers, bank details, credentials, approval
+flags and client privilege assertions.
+
+Provide a restricted projection compatible with the
+existing seller verification evaluator.
+
+The source application modification timestamp is
+conservative provenance, not a stable identity-specific
+revision. A later transactional lifecycle must establish
+which changes invalidate verification and distinguish
+material identity changes from ordinary workflow updates.
+
+Until that lifecycle exists, no subject is authoritative
+merely because a record passes model validation.
+
+No live writer, routes, seller approval, document upload,
+provider activation, dependency changes, migration,
+deployment or main merge.
+
+Next: immutable evidence submissions and review history,
+followed by transactional subject/evidence management.
