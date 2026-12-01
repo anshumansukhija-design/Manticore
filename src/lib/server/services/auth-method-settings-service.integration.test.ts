@@ -137,6 +137,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.deepEqual(failed, { ok: false, code: "unavailable" });
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
     assert.equal(await AuditEvent.findOne({ requestId: failedRequestId }).lean(), null);
+    assert.equal(await AuditEvent.countDocuments({ actorUserId: userId, "authSettingsTransition.after.revision": 2 }), 0);
     assert.equal((await readProof())?.consumedAt, null);
 
     const succeeded = await updateAuthMethodSettings(
@@ -168,6 +169,10 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.equal(audit.targetType, "auth_method_settings");
     assert.equal(audit.outcome, "success");
     assert.deepEqual(audit.changedFields, ["methods", "revision", "updatedBy", "changeReason"]);
+    assert.deepEqual(audit.authSettingsTransition, {
+      before: { revision: 1, methods: enabledGoogleMethods.map((entry) => ({ ...entry, enabled: false })) },
+      after: { revision: 2, methods: enabledGoogleMethods },
+    });
 
     const stale = await updateAuthMethodSettings(
       input,
