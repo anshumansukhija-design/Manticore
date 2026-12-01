@@ -12,8 +12,9 @@ import {
 } from "../models/seller-verification";
 import { SessionAuthority } from "../models/session-authority";
 import { UserAccount } from "../models/user-account";
-import { createSellerApplicationServiceRepository } from "./seller-application-service";
-import { acceptSellerAgreement, evaluateSellerEligibility, readSellerVerificationProgress, reviewSellerEvidence, submitSellerEvidence } from "./seller-verification-service";
+import { createSellerApplicationDraftRepository, createSellerApplicationServiceRepository } from "./seller-application-service";
+import { readActiveSession } from "../auth/session-authority";
+import { acceptSellerAgreement, evaluateSellerEligibility, readSellerOnboardingOverview, readSellerVerificationProgress, reviewSellerEvidence, submitSellerEvidence } from "./seller-verification-service";
 
 after(async () => { if (mongoose.connection.readyState !== 0) await mongoose.disconnect(); });
 
@@ -52,6 +53,14 @@ test("configured seller verification orders evidence, exact-version agreements a
     await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
     await SellerApplication.create({ _id: app, userId: owner, businessName: "Synthetic applicant", sellerType: "business" });
     assert.deepEqual(await readSellerVerificationProgress(applicationId, applicant), { ok: false, code: "configuration" });
+    const unconfigured = await readSellerOnboardingOverview(applicant);
+    assert.ok(unconfigured.ok);
+    assert.equal(unconfigured.application?.applicationId, applicationId);
+    assert.deepEqual(unconfigured.extension, { ok: false, code: "configuration" });
+    const foreignOverview = await readSellerOnboardingOverview(outsider);
+    assert.ok(foreignOverview.ok);
+    assert.equal(foreignOverview.application, null);
+    assert.equal(foreignOverview.extension, undefined);
     assert.deepEqual(await readSellerVerificationProgress(applicationId, outsider), { ok: false, code: "not_found" });
     assert.deepEqual(await submitSellerEvidence(evidenceInput, outsider), { ok: false, code: "not_found" });
     await SellerVerificationCase.create({ applicationId, market });
@@ -105,7 +114,30 @@ test("configured seller verification orders evidence, exact-version agreements a
     const differentScope = await readSellerVerificationProgress(applicationId, applicant);
     assert.ok(differentScope.ok);
     assert.equal(differentScope.agreements[0].accepted, false);
-    await SellerApplication.updateOne({ _id: app }, { $set: { sellerType: "business" } });
+    // A concurrent entity-type edit after the owner projection must not mix
+    // the old application with the new policy. Both reads share one snapshot.
+    const draftRepo = createSellerApplicationDraftRepository();
+    let reads = 0;
+    const coherent = await readSellerOnboardingOverview({
+      ...applicant,
+      repository: {
+        ...draftRepo,
+        findAccountStatus: readActiveSession,
+        async findLatestOwned(userId, session) {
+          const owned = await draftRepo.findLatestOwned(userId, session);
+          if (++reads === 1) {
+            await SellerApplication.updateOne({ _id: app }, { $set: { sellerType: "business" } });
+          }
+          return owned;
+        },
+      },
+    });
+    assert.ok(coherent.ok && coherent.extension?.ok);
+    assert.equal(reads, 1);
+    assert.equal(coherent.application?.sellerType, "individual");
+    assert.equal(coherent.extension.policyId, individualPolicy._id.toString());
+    assert.equal(coherent.extension.agreements[0].accepted, false);
+    assert.equal((await SellerApplication.findById(app))?.sellerType, "business");
     const historical = await readSellerVerificationProgress(applicationId, applicant);
     assert.ok(historical.ok);
     assert.equal(historical.agreements[0].accepted, true);
@@ -180,6 +212,7 @@ test("configured seller verification orders evidence, exact-version agreements a
       applicant.userId, applicant.sessionId, system, session,
     )), true);
     assert.deepEqual(await readSellerVerificationProgress(applicationId, applicant), { ok: false, code: "forbidden" });
+    assert.deepEqual(await readSellerOnboardingOverview(applicant), { ok: false, code: "forbidden" });
     assert.equal(await AuditEvent.countDocuments(audit), 5);
   } finally {
     const rows = await SellerEvidence.find({ applicationId }).select("_id").lean();
