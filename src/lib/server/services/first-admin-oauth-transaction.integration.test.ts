@@ -28,6 +28,15 @@ const ready: AuthMethodReadiness[] = AUTH_METHOD_IDS.map((methodId) => ({
   integrationAvailable: true, canEnable: true, blockers: [],
 }));
 
+function authorization(provider: "google" | "apple", subject: string) {
+  return {
+    MANTICORE_BOOTSTRAP_ARMED: "true",
+    MANTICORE_BOOTSTRAP_PROVIDER: provider,
+    MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT: subject,
+    MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() + 600_000).toISOString(),
+  };
+}
+
 test("first OAuth callback account, identity, admin grant, settings and audit are atomic and one-time", async () => {
   const uri = process.env.MONGODB_URI;
   assert.ok(uri, "MONGODB_URI must be set for integration tests");
@@ -54,7 +63,7 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     };
     const failed = await bootstrapFirstAdminOAuth(
       { provider: "google", providerAccountId: subject, providerEmail: email, providerEmailVerified: true },
-      { repository: failingRepository, configuredOwnerEmail: email, getReadiness: () => ready },
+      { repository: failingRepository, configuredOwnerEmail: email, environment: authorization("google", subject), getReadiness: () => ready },
     );
     assert.deepEqual(failed, { ok: false, code: "unavailable" });
     assert.equal(await UserAccount.countDocuments({ email }), 0);
@@ -76,8 +85,8 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     });
     const input = { provider: "google", providerAccountId: subject, providerEmail: email, providerEmailVerified: true };
     const results = await Promise.all([
-      bootstrapFirstAdminOAuth(input, { repository, configuredOwnerEmail: email, getReadiness: () => ready }),
-      bootstrapFirstAdminOAuth(input, { repository, configuredOwnerEmail: email, getReadiness: () => ready }),
+      bootstrapFirstAdminOAuth(input, { repository, configuredOwnerEmail: email, environment: authorization("google", subject), getReadiness: () => ready }),
+      bootstrapFirstAdminOAuth(input, { repository, configuredOwnerEmail: email, environment: authorization("google", subject), getReadiness: () => ready }),
     ]);
     assert.equal(results.filter((result) => result.ok).length, 1);
     assert.equal(await UserAccount.countDocuments({ email, status: "active", emailVerified: { $type: "date" } }), 1);
@@ -103,7 +112,7 @@ test("first OAuth callback account, identity, admin grant, settings and audit ar
     }), 1);
 
     const replay = await bootstrapFirstAdminOAuth(input, {
-      repository, configuredOwnerEmail: email, getReadiness: () => ready,
+      repository, configuredOwnerEmail: email, environment: authorization("google", subject), getReadiness: () => ready,
     });
     assert.deepEqual(replay, { ok: false, code: "admin_exists" });
   } finally {
