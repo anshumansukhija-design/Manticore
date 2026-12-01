@@ -25,6 +25,8 @@ const sellerProfileSchema = new Schema(
       ref: "UserAccount",
       default: null,
     },
+    // Orders shop writes against changes to the same parent seller record.
+    managementWriteToken: { type: String, select: false },
     status: {
       type: String,
       enum: ["draft", "pendingReview", "approved", "suspended", "closed"],
