@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ClientSession } from "mongoose";
-import { startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, submitSellerApplication, createSellerApplicationDraft, readLatestSellerApplication, type SellerApplicationView, type SellerApplicationServiceRepository } from "./seller-application-service";
+import { decideSellerApplicationReview, createSellerReviewDecisionRepository, startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, submitSellerApplication, createSellerApplicationDraft, readLatestSellerApplication, type SellerApplicationView, type SellerApplicationServiceRepository } from "./seller-application-service";
 
 const owner = "a".repeat(24);
 const id = "b".repeat(24);
@@ -284,4 +284,79 @@ test("review start denies missing, wrong-state, stale and racing applications", 
   assert.deepEqual(await startSellerApplicationReview(reviewInput, conflict.dependencies), { ok: false, code: "conflict" });
   const failed = reviewSetup({ appendReviewStartAudit: async () => { throw new Error("private failure"); } });
   assert.deepEqual(await startSellerApplicationReview(reviewInput, failed.dependencies), { ok: false, code: "unavailable" });
+});
+
+
+const decisionInput = { ...reviewInput, decision: "needsInformation", decisionNote: "Additional business evidence required" };
+function decisionSetup(overrides: Partial<ReturnType<typeof createSellerReviewDecisionRepository>> = {}) {
+  const base = reviewSetup().dependencies.repository;
+  let writes = 0, audits = 0;
+  const repository: ReturnType<typeof createSellerReviewDecisionRepository> = {
+    connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
+    listActiveGrants: base.listActiveGrants,
+    async findApplication() { return { id, userId: owner, status: "underReview", updatedAt: timestamp }; },
+    async decide(snapshot, command) {
+      assert.equal(snapshot.id, id); assert.equal(snapshot.status, "underReview");
+      assert.equal(command.reviewerId, reviewerId); assert.equal(command.decisionNote, decisionInput.decisionNote);
+      assert.equal(command.updatedAt.getTime(), timestamp.getTime() + 1); writes++; return true;
+    },
+    async appendDecisionAudit(value) {
+      assert.equal(value.applicationId, id); assert.equal(value.userId, reviewerId);
+      assert.equal(value.decisionNote, decisionInput.decisionNote); assert.ok(value.requestId); audits++;
+    },
+    ...overrides,
+  };
+  return { dependencies: { repository, resolveUserId: async () => reviewerId, now: () => timestamp },
+    counts: () => ({ writes, audits }) };
+}
+
+test("non-approval review decisions are actor-attributed and expose no internal rationale", async () => {
+  for (const decision of ["needsInformation", "rejected"]) {
+    const { dependencies, counts } = decisionSetup();
+    assert.deepEqual(await decideSellerApplicationReview({ ...decisionInput, decision }, dependencies), {
+      ok: true, applicationId: id, status: decision, updatedAt: new Date(timestamp.getTime() + 1).toISOString(),
+    });
+    assert.deepEqual(counts(), { writes: 1, audits: 1 });
+  }
+});
+
+test("review decisions reject invalid input, approval, injected authority, and unauthorized actors", async () => {
+  const { dependencies, counts } = decisionSetup();
+  for (const invalid of [
+    { ...decisionInput, decision: "approved" }, { ...decisionInput, decisionNote: " " },
+    { ...decisionInput, decisionNote: "x".repeat(501) }, { ...decisionInput, decisionNote: "short" },
+    { ...decisionInput, decisionNote: "Invalid\nreason" }, { ...decisionInput, reviewerId },
+    { ...decisionInput, sellerProfileId: id }, { ...decisionInput, expectedUpdatedAt: "bad" },
+  ]) assert.deepEqual(await decideSellerApplicationReview(invalid, dependencies), { ok: false, code: "invalid" });
+  assert.deepEqual(await decideSellerApplicationReview(decisionInput, { ...dependencies, resolveUserId: async () => null }),
+    { ok: false, code: "unauthenticated" });
+  for (const override of [
+    { findAccountStatus: async () => "suspended" },
+    { listActiveGrants: async () => [] },
+    { findApplication: async () => ({ id, userId: reviewerId, status: "underReview", updatedAt: timestamp }) },
+  ]) {
+    const denied = decisionSetup(override);
+    assert.deepEqual(await decideSellerApplicationReview(decisionInput, denied.dependencies), { ok: false, code: "forbidden" });
+    assert.deepEqual(denied.counts(), { writes: 0, audits: 0 });
+  }
+  const selfStart = reviewSetup({ findApplication: async () => ({ id, userId: reviewerId, status: "submitted", updatedAt: timestamp }) });
+  assert.deepEqual(await startSellerApplicationReview(reviewInput, selfStart.dependencies), { ok: false, code: "forbidden" });
+  assert.deepEqual(selfStart.counts(), { writes: 0, audits: 0 });
+  assert.deepEqual(counts(), { writes: 0, audits: 0 });
+});
+
+test("review decision rejects stale, wrong-state and missing targets and fails closed on audit failure", async () => {
+  for (const status of ["draft", "submitted", "needsInformation", "approved", "rejected", "withdrawn"]) {
+    const denied = decisionSetup({ findApplication: async () => ({ id, userId: owner, status, updatedAt: timestamp }) });
+    assert.deepEqual(await decideSellerApplicationReview(decisionInput, denied.dependencies), { ok: false, code: "conflict" });
+    assert.deepEqual(denied.counts(), { writes: 0, audits: 0 });
+  }
+  const missing = decisionSetup({ findApplication: async () => null });
+  assert.deepEqual(await decideSellerApplicationReview(decisionInput, missing.dependencies), { ok: false, code: "not_found" });
+  const stale = decisionSetup();
+  assert.deepEqual(await decideSellerApplicationReview({ ...decisionInput, expectedUpdatedAt: new Date(timestamp.getTime() - 1).toISOString() }, stale.dependencies), { ok: false, code: "conflict" });
+  const race = decisionSetup({ decide: async () => false });
+  assert.deepEqual(await decideSellerApplicationReview(decisionInput, race.dependencies), { ok: false, code: "conflict" });
+  const failure = decisionSetup({ appendDecisionAudit: async () => { throw new Error("private failure"); } });
+  assert.deepEqual(await decideSellerApplicationReview(decisionInput, failure.dependencies), { ok: false, code: "unavailable" });
 });
