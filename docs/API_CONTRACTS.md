@@ -342,3 +342,40 @@ No HTTP route exposed. Unit tests do not establish actual
 MongoDB rollback or concurrent uniqueness behavior.
 Integration testing, index deployment, step-up and concurrent
 authorization revocation ordering remain pre-live gates.
+
+
+## Internal seller verification publication orchestration
+
+Operation: changeSellerVerificationPublication.
+
+Publish input:
+marketId, sellerType, expectedSequence, action,
+revisionId, approvalRecordId, reason.
+
+Withdrawal input:
+marketId, sellerType, expectedSequence, action, reason.
+
+Identity, current publication, candidate, approval and
+revocation are loaded from trusted server storage.
+
+Active unscoped administrator authorization required.
+The next event uses expectedSequence + 1, protected
+by the unique policy/sequence index.
+
+A trusted transaction-bound authorization adapter is
+mandatory. No production adapter is installed.
+Missing adapter returns authorization_required.
+Existing authentication-method proofs cannot be reused.
+
+Publication and audit inserts share a transaction.
+Withdrawal is append-only and does not reactivate
+older policy revisions.
+
+This service is internal and must not be exposed until
+governance authority, command-bound step-up, concurrent
+revocation ordering, database integration tests and
+operational acceptance have been established.
+
+Unit tests use synthetic authorization and do not prove
+real governance authority, database rollback or
+production readiness.
