@@ -37,7 +37,6 @@ const accessGrantSchema = new Schema(
       ref: "UserAccount",
       default: null,
       immutable: true,
-      required: function () { return this.grantOrigin !== "first-admin-bootstrap"; },
     },
     grantedAt: {
       type: Date,
@@ -61,6 +60,9 @@ const accessGrantSchema = new Schema(
 );
 
 accessGrantSchema.pre("validate", function () {
+  if (this.grantOrigin !== "first-admin-bootstrap" && !this.grantedBy) {
+    this.invalidate("grantedBy", "Ordinary grants require a user grantor.");
+  }
   if (this.grantOrigin === "first-admin-bootstrap" &&
       (this.role !== "admin" || this.scopeId || this.grantedBy)) {
     this.invalidate("grantOrigin", "System bootstrap grants must be unscoped administrator grants without a user grantor.");
