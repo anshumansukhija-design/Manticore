@@ -146,3 +146,25 @@ test("AuditEvent immutable core fields and lookup indexes are declared", () => {
   assert.ok(indexes.some(([keys]) => keys.targetType === 1 && keys.targetId === 1));
   assert.ok(indexes.some(([keys]) => keys.action === 1 && keys.createdAt === -1));
 });
+
+
+test("authentication settings audit versions validate consecutive revisions and complete method catalogues", async () => {
+  const { AUTH_METHOD_IDS } = await import("./auth-method-settings");
+  const methods = AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, enabled: false, position }));
+  const data = {
+    actorType: "user", actorUserId: "a".repeat(24), action: "auth.methods.updated",
+    targetType: "auth_method_settings", targetId: "primary", outcome: "success",
+    reason: "Authentication settings review",
+    authSettingsTransition: { before: { revision: 1, methods }, after: { revision: 2, methods } },
+  };
+  await new AuditEvent(data).validate();
+  for (const invalid of [
+    { ...data, outcome: "failure" },
+    { ...data, action: "auth.other.changed" },
+    { ...data, authSettingsTransition: { ...data.authSettingsTransition, after: { revision: 3, methods } } },
+    { ...data, authSettingsTransition: { ...data.authSettingsTransition, after: { revision: 2, methods: methods.slice(1) } } },
+    { ...data, authSettingsTransition: { ...data.authSettingsTransition, after: { revision: 2, methods: methods.map((entry) => ({ ...entry, position: 1 })) } } },
+  ]) await assert.rejects(new AuditEvent(invalid).validate());
+  const index = AuditEvent.schema.indexes().find(([keys]) => keys["authSettingsTransition.after.revision"] === 1);
+  assert.equal(index?.[1].unique, true);
+});
