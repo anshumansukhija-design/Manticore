@@ -668,18 +668,48 @@ export async function readAdminSellerApplication(
 
 type ApplicantFeedback = "more_information_requested" | "application_rejected";
 
+const applicantProgress = {
+  draft: "resume_draft",
+  submitted: "await_review",
+  underReview: "await_review",
+  needsInformation: "update_and_resubmit",
+  rejected: "decision_available",
+  withdrawn: "start_new_draft",
+  approved: "decision_available",
+} as const satisfies Record<SellerApplicationView["status"], string>;
+
+function feedbackForStatus(status: SellerApplicationView["status"] | undefined): ApplicantFeedback | null {
+  switch (status) {
+    case "needsInformation": return "more_information_requested";
+    case "rejected": return "application_rejected";
+    default: return null;
+  }
+}
+
+/** Read the applicant's resumable state in one owned snapshot. */
+export async function readSellerOnboardingProgress(dependencies: DraftDependencies = {}): Promise<
+  | {
+      ok: true;
+      application: SellerApplicationView | null;
+      nextStep: typeof applicantProgress[keyof typeof applicantProgress];
+      feedback: ApplicantFeedback | null;
+    }
+  | { ok: false; code: Failure }
+> {
+  const result = await readLatestSellerApplication(dependencies);
+  if (!result.ok) return result;
+  const status = result.application?.status;
+  return {
+    ...result,
+    nextStep: status ? applicantProgress[status] : "start_new_draft",
+    feedback: feedbackForStatus(status),
+  };
+}
+
 /** Applicant-visible status codes derived from the latest owned application. */
 export async function readLatestSellerApplicationFeedback(
   dependencies: DraftDependencies = {},
 ): Promise<{ ok: true; feedback: ApplicantFeedback | null } | { ok: false; code: Failure }> {
   const result = await readLatestSellerApplication(dependencies);
-  if (!result.ok) return result;
-  switch (result.application?.status) {
-    case "needsInformation":
-      return { ok: true, feedback: "more_information_requested" };
-    case "rejected":
-      return { ok: true, feedback: "application_rejected" };
-    default:
-      return { ok: true, feedback: null };
-  }
+  return result.ok ? { ok: true, feedback: feedbackForStatus(result.application?.status) } : result;
 }

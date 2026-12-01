@@ -6,7 +6,7 @@ import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
 import { AccessGrant } from "../models/access-grant";
 import { fenceActiveAccount, fenceActiveGrant } from "../auth/transactional-authorization";
-import { listAdminSellerApplications, readAdminSellerApplication, readLatestSellerApplicationFeedback } from "./seller-application-service";
+import { listAdminSellerApplications, readAdminSellerApplication, readLatestSellerApplicationFeedback, readSellerOnboardingProgress } from "./seller-application-service";
 import { decideSellerApplicationReview, createSellerReviewDecisionRepository, startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
 
 test("seller submission transaction enforces ownership, stale tokens, concurrency and audit rollback", async () => {
@@ -318,6 +318,12 @@ test("review decisions retain private rationale through resubmission and reject 
     assert.equal("reviewedBy" in ownView.application, false);
     assert.deepEqual(await readLatestSellerApplicationFeedback(applicant),
       { ok: true, feedback: "more_information_requested" });
+    assert.deepEqual(await readSellerOnboardingProgress(applicant), {
+      ok: true, application: ownView.application, nextStep: "update_and_resubmit", feedback: "more_information_requested",
+    });
+    assert.deepEqual(await readSellerOnboardingProgress({ resolveUserId: deps.resolveUserId }), {
+      ok: true, application: null, nextStep: "start_new_draft", feedback: null,
+    });
     assert.deepEqual(await readLatestSellerApplicationFeedback({ resolveUserId: deps.resolveUserId }),
       { ok: true, feedback: null });
     const resubmitted = await submitSellerApplication({
@@ -325,6 +331,11 @@ test("review decisions retain private rationale through resubmission and reject 
     }, applicant);
     assert.ok(resubmitted.ok);
     assert.deepEqual(await readLatestSellerApplicationFeedback(applicant), { ok: true, feedback: null });
+    const progress = await readSellerOnboardingProgress(applicant);
+    assert.ok(progress.ok);
+    assert.equal(progress.nextStep, "await_review");
+    assert.equal(progress.application?.updatedAt, resubmitted.updatedAt);
+    assert.equal(progress.feedback, null);
     assert.equal((await SellerApplication.findById(id))?.decisionNote, null);
     assert.equal((await AuditEvent.findOne({ ...auditFilter, action: "seller.application.information_requested" }))?.reason, input.decisionNote);
     const started = await startSellerApplicationReview({ applicationId: target, expectedUpdatedAt: resubmitted.updatedAt }, startDeps);
