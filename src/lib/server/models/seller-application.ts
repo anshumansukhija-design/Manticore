@@ -15,6 +15,7 @@ const sellerApplicationSchema = new Schema({
     default: "draft",
     required: true,
   },
+  verificationWriteToken: { type: String, select: false },
   submittedAt: { type: Date, default: null },
   reviewedBy: { type: Schema.Types.ObjectId, ref: "UserAccount", default: null },
   reviewedAt: { type: Date, default: null },
