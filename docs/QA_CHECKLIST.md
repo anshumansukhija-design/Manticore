@@ -795,3 +795,7 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Requirements expansion exact-head CI 46661335574 passed.
 - [x] New seller create/read implementation and tests at `bb24a6469a932c2c964d4d064ce782d344295ba1`; changed scope verified.
 - [ ] Observe exact-head CI 46662072889 result; test one active draft under concurrency, atomic audit rollback, safe latest read, ownership, reapplication denial and version history. Before live, verify actual deployed unique indexes, account/grant revocation ordering, complete draft editing/withdrawal/review/evidence/agreements and UI/accessibility/provider acceptance.
+
+
+### Seller application edit/withdraw QA (2026-12-01)
+Prior draft/read CI 46662072889 and documentation CI 46662294201 passed. New source head a8881340181e246e9b672960ac3af2c36f7b5634: unit and loopback integration cases added for ownership, input, state/token conflicts, concurrent edits/withdrawals, audit rollback and retained version/submission timestamp. Exact new CI verification outstanding until observed. Before live acceptance: concurrent revocation ordering, protected routes, review/verification/agreements and end-to-end browser/accessibility tests remain required.
