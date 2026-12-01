@@ -567,3 +567,67 @@ database integration, source governance and production
 security/operational acceptance remain outstanding.
 
 No HTTP endpoint, provider or seller approval is introduced.
+
+
+## Internal unified seller verification assessment
+
+Operation: assessSellerVerification.
+
+Strict input: applicationId only.
+
+Require an active authenticated applicant or an active
+platform-wide administrator. Foreign ordinary accounts
+cannot inspect another applicant's assessment.
+
+Support draft, submitted, underReview and
+needsInformation onboarding states.
+
+Derive current identity, subject, effective policy,
+latest evidence per requirement and latest review from
+trusted database records inside one transaction.
+
+Mandatory read-only authorization adapters:
+- authorizeAssessment: exact actor and market/entity scope.
+- validateGovernance: genuine effective policy authority.
+- validateAcceptedEvidence: protected asset and review
+  source/rationale integrity, applicability and validity.
+
+No permissive production defaults.
+
+Reject inconsistent ownership, identity revision,
+application/subject/policy/requirement linkage,
+review chronology and unsupported review sequences.
+
+Reuse the existing projections and requirement evaluator.
+
+Refresh policy governance validation after evidence
+validation, before evaluating time-sensitive expiry
+and review-age requirements.
+
+Success returns application/version/subject metadata,
+policy identity/revision/publication sequence,
+application updatedAt, evaluatedAt,
+evidenceRequirementsMet and bounded requirement statuses.
+
+No protected document IDs, raw documents, review/source
+metadata, confidential rationale or approval authority
+are returned.
+
+A missing evidence record means missing requirement.
+A replacement without a review means pending.
+Expired, stale, rejected and revoked records cannot
+establish requirements satisfaction.
+
+This read-only snapshot does not guarantee ordering
+against concurrent policy, asset or account revocation.
+Accepted-evidence validation is point-in-time; later
+approval must independently revalidate all evidence
+inside its own authorized transaction.
+
+Historical review integrity, real protected storage,
+source governance, production adapters, post-approval
+reverification and full database integration remain
+outstanding.
+
+No HTTP endpoint, live provider, seller approval,
+profile creation or access grant is introduced.
