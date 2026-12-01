@@ -803,3 +803,7 @@ Prior draft/read CI 46662072889 and documentation CI 46662294201 passed. New sou
 
 ### Seller review start — new internal acceptance (2026-12-01)
 Source/test head `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86`. Written checks: canonical admin vs ordinary/support/revoked/scoped/foreign grant, inactive account, strict command, wrong state, missing target, stale CAS, monotonic token, audit failure rollback and real MongoDB concurrent applicant withdrawal vs administrator review (one winner, one audit). Exact-head CI not yet observed; do not mark passed until verified. Previous edit/withdraw CI 46663035872 success. Pre-live gaps remain as in MASTER_STATE, including concurrent revocation serialization; no exposed route or live activation.
+
+
+### Seller non-approval decisions — internal acceptance (2026-12-01)
+Source head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; written tests for strict input and no approval bypass, admin and direct self-review denial, invalid/stale state, atomic audit failure rollback, competing decisions, resubmission reason retention, safe applicant projection and absence of seller grants. Prior review-start CI 46663728939 success. New exact-head CI not yet observed. Free-text rationale is private, must exclude credentials/evidence documents/personal identifiers; enforce audit access/retention and safe applicant message contract before live exposure. No live routes or activation.
