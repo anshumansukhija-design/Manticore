@@ -1197,3 +1197,6 @@ Assignment 005 manager review: exact head 8023b02116625cff9012a72b2694902b8ec07d
 
 
 MANTICORE-DIRECT-006A — SEL-EXT-01 partial, implemented pending verification at 746c52f0d78ff66a76fd0bcd5fd3691b434f9913. Submitted-only administrator visibility and historical agreement scope checks with regression assertions. Source CI 46687912368 pending observation. Agreement acceptance uniqueness across changed scope, complete applicant snapshot, publication, artifact verification, operational configuration and acceptance remain open. No live activation. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006A automated-test verified (CI 46687912368). MANTICORE-DIRECT-006B SEL-EXT-01 remains partial: coherent owner snapshot with application/history and verification, source b9a40821abfaac5af6028bcaa9ba4dd8aa1a3f30, new CI pending confirmation. Publication, artifact verification, scope-specific reacceptance, evidence consistency, executable onboarding, shop management and operational acceptance remain open. See MASTER_STATE.
