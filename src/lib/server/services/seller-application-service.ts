@@ -201,7 +201,7 @@ type ApplicantReadResult<T> = ({ ok: true } & T) | { ok: false; code: Failure };
 
 async function readOwnedApplication<T extends object>(
   dependencies: DraftReadDependencies,
-  project: (application: SellerApplicationView | null, session: ClientSession) => T | Promise<T>,
+  project: (application: SellerApplicationView | null, session: ClientSession, ownerId: string) => T | Promise<T>,
 ): Promise<ApplicantReadResult<T>> {
   try {
     const actor = parseSessionIdentity(await (dependencies.resolveSession ?? resolveSessionIdentity)());
@@ -211,7 +211,7 @@ async function readOwnedApplication<T extends object>(
     return await repository.runTransaction<ApplicantReadResult<T>>(async (session) => {
       if (await repository.findAccountStatus(actor.userId, session, actor.sessionId) !== "active") throw new SubmissionDenied("forbidden");
       const current = await repository.findLatestOwned(actor.userId, session);
-      return { ...await project(current ? safeOwnedView(current, actor.userId) : null, session), ok: true };
+      return { ...await project(current ? safeOwnedView(current, actor.userId) : null, session, actor.userId), ok: true };
     });
   } catch (error) {
     return { ok: false, code: error instanceof SubmissionDenied ? error.code : "unavailable" };
@@ -720,9 +720,7 @@ const applicantHistoryActions = {
 const applicantHistoryAction = z.enum(Object.keys(applicantHistoryActions) as (keyof typeof applicantHistoryActions)[]);
 const applicantHistoryLimit = 20;
 
-/** Read resumable state and a bounded safe timeline in the owner's session snapshot. */
-export function readSellerOnboardingProgress(dependencies: DraftReadDependencies = {}) {
-  return readOwnedApplication(dependencies, async (application, session) => {
+async function projectOnboardingProgress(application: SellerApplicationView | null, session: ClientSession) {
     const events = application ? await AuditEvent.find({
       targetType: "seller_application", targetId: application.applicationId, outcome: "success",
       action: { $in: applicantHistoryAction.options },
@@ -738,7 +736,22 @@ export function readSellerOnboardingProgress(dependencies: DraftReadDependencies
       })),
       hasMoreHistory: events.length > applicantHistoryLimit,
     };
-  });
+}
+
+/** Read resumable state and a bounded safe timeline in the owner's session snapshot. */
+export function readSellerOnboardingProgress(dependencies: DraftReadDependencies = {}) {
+  return readOwnedApplication(dependencies, projectOnboardingProgress);
+}
+
+/** Server-only composition: the extension shares the authorized owner read transaction. */
+export function readSellerOnboardingProgressWith<T>(
+  project: (application: SellerApplicationView | null, session: ClientSession, ownerId: string) => Promise<T>,
+  dependencies: DraftReadDependencies = {},
+) {
+  return readOwnedApplication(dependencies, async (application, session, ownerId) => ({
+    ...await projectOnboardingProgress(application, session),
+    extension: await project(application, session, ownerId),
+  }));
 }
 
 /** Applicant-visible status codes derived from the latest owned application. */
