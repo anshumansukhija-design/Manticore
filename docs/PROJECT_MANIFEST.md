@@ -3317,3 +3317,7 @@ Exact paths: `src/lib/server/auth/google-step-up-flow.ts`, `src/lib/server/auth/
 
 ### AUTH-SECURITY-STEPUP-HTTP-GUARDS-1
 Exact paths: `src/lib/server/models/admin-step-up-rate-limit.ts`, `src/lib/server/auth/admin-step-up-http.ts`, `src/lib/server/auth/admin-step-up-http.test.ts`; registration-only `package.json`. Add internal HTTPS configured-origin validation for JSON mutations, exact same-origin request checks, secure HttpOnly SameSite=Lax host-only cookie options, fixed safe return path, and shared MongoDB-backed per-admin per-action fixed-window rate limits (start 5 and callback 10 per five minutes, fail closed on storage errors). No routes exposed yet. Unit tests plus subsequent real database concurrency tests. Do not enable providers or merge.
+
+
+### AUTH-SECURITY-STEPUP-HTTP-INTEGRATION-1
+Exact paths: `src/lib/server/auth/admin-step-up-http.integration.test.ts`, `package.json` (test:integration registration only). Verify real MongoDB concurrent per-actor/action rate limiting, persisted counts, new window and isolated actor behavior. Use fixed injected clock, random actors, loopback manticore_test only and targeted cleanup. No route exposure, activation, production data or merge. Exact-head CI required.
