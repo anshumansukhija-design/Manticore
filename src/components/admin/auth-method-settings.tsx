@@ -578,7 +578,7 @@ export function AuthMethodSettings() {
           <h2 id="auth-settings-title" className="text-xl font-semibold text-[var(--ink)]">Sign-in methods</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">Four supported methods · Settings revision {settings.revision}</p>
         </div>
-        <button type="button" onClick={() => void loadSettings()} disabled={loading || saving} className="min-h-10 rounded-md border border-[var(--line)] bg-white px-4 text-sm font-semibold text-[var(--green)] transition hover:border-[var(--green)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
+        <button type="button" onClick={() => void loadSettings()} disabled={editingDisabled} className="min-h-10 rounded-md border border-[var(--line)] bg-white px-4 text-sm font-semibold text-[var(--green)] transition hover:border-[var(--green)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
           {loading ? "Refreshing…" : "Refresh"}
         </button>
       </div>
