@@ -1737,3 +1737,21 @@ Next: subject lifecycle database integration.
   remain outstanding.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: connected agreement database integration.
+
+
+## SELLER-AGREEMENTS-WORKFLOW-INTEGRATION-1 — verified
+
+- Head: 62057182d07018abdb4f7c821c55f46d79aeca07.
+- CI 46721568712 completed successfully.
+- 69 targeted agreement regression tests passed locally.
+- Previous full registered unit suite: 560 passed.
+- Connected MongoDB agreement workflow CI passed.
+- Candidate creation, publication, acceptance,
+  rollback, concurrency, withdrawal and historical
+  preservation tested with synthetic fixtures.
+- No seller profile or access grant created.
+- Genuine legal authority, protected storage,
+  presentation evidence and concurrent revocation
+  ordering remain release blockers.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: visible seller application interface.

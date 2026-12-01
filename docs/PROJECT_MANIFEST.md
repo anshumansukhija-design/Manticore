@@ -4603,3 +4603,68 @@ dependencies, deployment or main merge.
 Next: connect protected applicant/admin application
 interfaces using existing services, with unavailable
 verification/agreement dependencies remaining fail-closed.
+
+
+### SELLER-APPLICATION-INTERFACE-1
+
+Owner continuation toward connected visible modules.
+
+Previous head:
+62057182d07018abdb4f7c821c55f46d79aeca07.
+CI 46721568712 verified successfully.
+
+Requirements: SEL-EXT-01, EXP navigation,
+accessibility, SEC-EXT-03 and §49.7.
+
+Authorized exact source paths:
+- src/app/seller/apply/page.tsx
+- src/app/seller/apply/actions.ts
+- src/components/seller-application-form.tsx
+- src/lib/seller-application-demo.ts
+- src/lib/seller-application-demo.test.ts
+- src/lib/server/auth/seller-application-test-gate.ts
+- src/lib/server/auth/seller-application-test-gate.test.ts
+- src/lib/navigation/registry.ts
+- src/lib/navigation/registry.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement responsive and accessible seller onboarding
+at the existing planned /seller/apply destination.
+
+Public interface is explicitly synthetic.
+Allow example business details, draft save/resume,
+simulated submission, simulated withdrawal and reset.
+Browser session storage only; no actual seller identity,
+document collection, agreement acceptance or submission.
+
+Reuse existing applicant field validation.
+
+Separately provide a fail-closed development-only
+test connection for authenticated draft creation,
+editing and latest-owned reads, including safe feedback.
+
+Require explicit server-side test flag and exact
+loopback manticore_test URI before service access.
+No test flag is enabled by this batch.
+
+Mutations require configured HTTPS origin and
+existing authenticated server-side service checks.
+No actual submission endpoint is exposed.
+
+Enable only navigation links to the implemented page.
+Other planned seller/admin destinations stay gated.
+
+Production seller workflow, approvals, real verification,
+real agreements, uploads, provider activation and
+deployment remain disabled.
+
+Next: protected administrator review interface and
+applicant/admin workflow status integration.
