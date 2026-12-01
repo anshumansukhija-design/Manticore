@@ -109,6 +109,9 @@ const auditEventSchema = new Schema(
       default: null,
       immutable: true,
     },
+    restoredFromRevision: {
+      type: Number, min: 1, validate: Number.isSafeInteger, immutable: true, default: undefined,
+    },
     authSettingsTransition: {
       type: settingsTransitionSchema,
       default: undefined,
@@ -143,6 +146,11 @@ auditEventSchema.pre("validate", function () {
       this.targetType !== "auth_method_settings" || this.targetId !== "primary" ||
       !transition.before || !transition.after || transition.after.revision !== transition.before.revision + 1 || !this.reason)) {
     this.invalidate("authSettingsTransition", "Settings history requires an attributed successful consecutive revision change.");
+  }
+  if (this.restoredFromRevision !== undefined && this.restoredFromRevision !== null &&
+      (!userSettingsUpdate || this.outcome !== "success" || !transition?.before ||
+       this.restoredFromRevision >= transition.before.revision)) {
+    this.invalidate("restoredFromRevision", "A rollback must restore an older recorded settings revision.");
   }
   if (this.action === "auth.methods.bootstrapped" && (!transition || !bootstrapSettingsUpdate)) {
     this.invalidate("authSettingsTransition", "Bootstrap settings history requires a system-attributed version and owner scope.");
