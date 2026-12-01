@@ -486,3 +486,7 @@ Supersedes outdated parallel-account sequencing and any assertion that the entir
 7. Continue complete approved scope in dependency order: admin-managed storefront, all §71 features, grounded AI, CMS, marketing/analytics, advanced seller/admin tools; release gates according to §47.9, not a blanket deferral of core functions.
 8. Post-pilot/enterprise international activation, wallet funding/transfers, advertising billing, B2B credit and other gated capabilities only after their own approvals. Track §64 candidates distinctly. No feature silently removed.
 This is sequencing, not new code authorization; exact manifest scope and approval boundaries remain in effect.
+
+
+## Seller onboarding next dependency delta (2026-12-01)
+Internal transactional submit/resubmit is implemented, new CI not observed. Next verify/fix exact head, then implement safe owned draft creation/read and version allocation under the single-active-application constraint. Subsequent reviewer start/decision/approved-profile-and-shop grant lifecycle must preserve ownership, monotonic CAS, same-transaction audit and explicit approved KYC/eligibility boundaries. All public/private routes require separate approved scope, canonical sessions and fail-closed authorization; actual provider acceptance and revocation ordering remain release gates, not prerequisites for isolated service tests.

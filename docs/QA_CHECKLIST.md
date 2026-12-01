@@ -775,3 +775,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Prior documentation head `f363e4fdd211034e7913dce3410d9d203fe87599` CI [46655212377](https://github.com/anshumansukhija-design/Manticore/actions/runs/46655212377) success.
 - [ ] New code head `09a1443c9ed018baf1f0bdae21ce48d9f691f478`: observe exact-head CI for duplicate/malformed/oversized attempt-cookie denial and valid single-cookie flow.
 - [ ] Before activation: verify public sign-in advertises only effectively enabled ready providers, recovery and session revocation, lockout prevention and provider freshness; existing all-disabled gate remains mandatory.
+
+
+## Seller application submission — acceptance progress (2026-12-01)
+- [x] Implementation and focused unit/integration tests authored; exact paths reviewed; test scripts registered at `990347d6bb3f1ef202ef4af317028be4b9fae144`.
+- [ ] Observe successful exact-head lint, model/unit, MongoDB integration, typecheck, build and admin UI tests.
+- [ ] Confirm actual loopback transaction rollback, concurrency, ownership and resubmission checks pass; before live use resolve account-revocation serialization, subsequent writer monotonic CAS, complete onboarding/approval/tenant isolation and provider/browser acceptance.
+- [x] Previous auth correction and documentation CI 46657031309 / 46657257814 passed; no provider enabled.
