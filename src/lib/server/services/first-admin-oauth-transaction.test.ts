@@ -120,6 +120,12 @@ function deps(repository: FirstAdminOAuthTransactionRepository, overrides: Recor
   return {
     repository,
     configuredOwnerEmail: "owner@example.com",
+    environment: {
+      MANTICORE_BOOTSTRAP_ARMED: "true",
+      MANTICORE_BOOTSTRAP_PROVIDER: "google",
+      MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT: subject,
+      MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() + 600_000).toISOString(),
+    },
     getReadiness: () => ready,
     ...overrides,
   };
@@ -283,4 +289,23 @@ test("concurrent callback attempts create exactly one first admin and audit", as
   assert.equal(results.filter((result) => !result.ok).length, 1);
   assert.equal(fake.state.grants.length, 1);
   assert.equal(fake.state.audits.length, 1);
+});
+
+test("bootstrap requires explicit unexpired deployment authorization of the exact provider subject", async () => {
+  const fake = fakeRepository();
+  const valid = deps(fake.repository).environment;
+  for (const environment of [
+    {},
+    { ...valid, MANTICORE_BOOTSTRAP_ARMED: "false" },
+    { ...valid, MANTICORE_BOOTSTRAP_PROVIDER: "apple" },
+    { ...valid, MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT: subject.toUpperCase() },
+    { ...valid, MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() - 1000).toISOString() },
+    { ...valid, MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() + 3600000).toISOString() },
+    { ...valid, MANTICORE_BOOTSTRAP_EXPIRES_AT: "invalid" },
+  ]) {
+    assert.deepEqual(await bootstrapFirstAdminOAuth(input(), deps(fake.repository, { environment })), { ok: false, code: "not_ready" });
+  }
+  assert.equal(fake.state.accounts.size, 0);
+  assert.equal(fake.state.grants.length, 0);
+  assert.equal(fake.state.audits.length, 0);
 });
