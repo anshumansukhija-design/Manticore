@@ -12,7 +12,7 @@ import {
   SellerAgreementAcceptance, SellerAgreementVersion, SellerEvidence, SellerEvidenceEvent, SellerVerificationCase,
   SellerVerificationPolicy, SellerVerificationPolicyHead,
 } from "../models/seller-verification";
-import { createSellerApplicationServiceRepository } from "./seller-application-service";
+import { createSellerApplicationServiceRepository, readSellerOnboardingProgressWith } from "./seller-application-service";
 import {
   agreementVersionContents, verificationDigest, verificationId, verificationKey, verificationMarket,
   verificationPolicyContents, verificationRevision, verificationSellerType,
@@ -241,7 +241,12 @@ export function evaluateSellerEligibility(applicationId: unknown, deps: Dependen
 }
 
 function evaluateSellerVerification(applicationId: unknown, deps: Dependencies, mode: "read" | "review_read") {
-  return withVerification(applicationId, mode, deps, async ({ session, ownerId, sellerType, status, applicationId }) => {
+  return withVerification(applicationId, mode, deps, evaluateVerificationSnapshot);
+}
+
+async function evaluateVerificationSnapshot({ session, ownerId, sellerType, status, applicationId }: {
+  session: ClientSession; ownerId: string; sellerType: string; status: string; applicationId: string;
+}) {
     const policy = await loadPolicy(applicationId, sellerType, session);
     const records = await SellerEvidence.find({ applicationId, policyId: policy.policyId,
       requirementKey: { $in: policy.requirements.map(item => item.key) } }).select("+contentDigest")
@@ -301,5 +306,26 @@ function evaluateSellerVerification(applicationId: unknown, deps: Dependencies, 
       eligible: false as const,
       blockers: [...blockers, "operational_prerequisites" as const],
     };
-  });
+}
+
+/** Applicant-facing overview: lifecycle, history and verification use the same owner snapshot. */
+export function readSellerOnboardingOverview(
+  dependencies: Parameters<typeof readSellerOnboardingProgressWith>[1] = {},
+) {
+  return readSellerOnboardingProgressWith(async (application, session, ownerId) => {
+    if (!application) return undefined;
+    try {
+      const verification = await evaluateVerificationSnapshot({
+        session, ownerId, applicationId: application.applicationId,
+        sellerType: application.sellerType, status: application.status,
+      });
+      return { ...verification, ok: true as const };
+    } catch (error) {
+      // Missing/invalid policy is an expected configuration state. Other failures
+      // must reach the transaction boundary, including retryable database errors.
+      if (error instanceof VerificationDenied && error.code === "configuration")
+        return { ok: false as const, code: "configuration" as const };
+      throw error;
+    }
+  }, dependencies);
 }
