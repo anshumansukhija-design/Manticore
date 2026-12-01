@@ -3272,3 +3272,8 @@ Purpose: fix the verified first-owner OAuth callback so it creates/resolves the 
 - Existing owner CLI remains guarded and is not invoked by the assistant. Do not run first-admin bootstrap manually.
 - No merge; PR #9 remains draft and owner-controlled.
 - Acceptance: focused tests, full model/unit suite, loopback MongoDB integration, lint, typecheck and production build on exact PR head; inspect changed paths/diff and latest exact-head CI before reporting.
+
+
+## AUTH-SECURITY-HARDENING-1 — owner approval 2026-12-01
+
+Owner explicitly approved all four security improvements and necessary manifest expansion, without merging or activating providers. First exact-path batch: `src/lib/server/auth/auth-method-readiness.ts` and `src/lib/server/auth/auth-method-readiness.test.ts`. Fail closed for all methods until verified provider/domain/callback, recovery, abuse controls, monitoring and market/owner acceptance evidence is implemented. Credential presence is diagnostic only. Preserve response shape and secret redaction. Subsequent step-up, controlled one-time bootstrap audit and preview/history/rollback batches require exact-path plans recorded before edits; owner has approved their scope in principle. No main changes, provider activation or bootstrap execution. Review dependent tests and exact-head CI before acceptance.
