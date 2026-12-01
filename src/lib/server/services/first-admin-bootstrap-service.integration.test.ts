@@ -132,7 +132,14 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
       targetId: firstOwnerId.toHexString(),
     }).lean();
     assert.ok(audit);
-    assert.equal(audit.actorUserId?.toString(), firstOwnerId.toHexString());
+    assert.equal(audit.actorType, "system");
+    assert.equal(audit.actorUserId, null);
+    assert.equal(audit.scopeType, "provider");
+    assert.equal(audit.scopeId, "google");
+    assert.equal(settings?.updatedBy, null);
+    const grant = await AccessGrant.findOne({ userId: firstOwnerId, role: "admin" }).lean();
+    assert.equal(grant?.grantOrigin, "first-admin-bootstrap");
+    assert.equal(grant?.grantedBy, null);
 
     assert.deepEqual(
       await bootstrapFirstAdmin(
