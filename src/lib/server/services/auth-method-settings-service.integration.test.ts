@@ -72,6 +72,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
   const email = "auth-settings-" + suffix + "@example.test";
   const failedRequestId = "auth-settings-fail-" + suffix;
   const successRequestId = "auth-settings-ok-" + suffix;
+  const rollbackRequestId = "auth-settings-rollback-" + suffix;
   const originalSettings = await AuthMethodSettings.collection.findOne({ key: "primary" });
 
   try {
@@ -180,12 +181,35 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     );
     assert.deepEqual(stale, { ok: false, code: "conflict" });
     assert.equal(await AuditEvent.countDocuments({ requestId: successRequestId }), 1);
+    const restoreMethods = enabledGoogleMethods.map((entry) => ({ ...entry, enabled: false }));
+    const restoreProof = randomBytes(32).toString("hex");
+    const restoreReason = "Restore recorded prior authentication settings";
+    const restoreInput = { expectedRevision: 2, rollbackRevision: 1, methods: restoreMethods,
+      changeReason: restoreReason, requestId: rollbackRequestId, stepUpProof: restoreProof };
+    await AdminStepUpProof.create({
+      actorId: userId, proofHash: hashStepUpProof(restoreProof), sessionHash: hashStepUpSession(sessionId),
+      action: "auth.methods.update", commandDigest: digestAuthMethodSettingsCommand({
+        expectedRevision: 2, rollbackRevision: 1,
+        update: { $set: { methods: restoreMethods, revision: 3, updatedBy: suffix, changeReason: restoreReason } },
+      }), verifiedAt: now, expiresAt: new Date(now.getTime() + 240_000),
+    });
+    assert.deepEqual(await updateAuthMethodSettings({ ...restoreInput, methods: enabledGoogleMethods }, dependencies),
+      { ok: false, code: "invalid" });
+    const restored = await updateAuthMethodSettings(restoreInput, dependencies);
+    assert.deepEqual(restored, { ok: true, revision: 3, methods: restoreMethods });
+    const rollbackAudit = await AuditEvent.findOne({ requestId: rollbackRequestId }).lean();
+    assert.equal(rollbackAudit?.restoredFromRevision, 1);
+    assert.deepEqual(rollbackAudit?.authSettingsTransition, {
+      before: { revision: 2, methods: enabledGoogleMethods },
+      after: { revision: 3, methods: restoreMethods },
+    });
+    assert.equal(await AuditEvent.countDocuments({ requestId: successRequestId }), 1);
   } finally {
     await AdminStepUpProof.deleteMany({ actorId: userId });
     await AccessGrant.collection.deleteMany({ userId });
     await UserAccount.collection.deleteOne({ _id: userId });
     await AuditEvent.collection.deleteMany({
-      requestId: { $in: [failedRequestId, successRequestId] },
+      requestId: { $in: [failedRequestId, successRequestId, rollbackRequestId] },
     });
     if (originalSettings) {
       await AuthMethodSettings.collection.replaceOne(
