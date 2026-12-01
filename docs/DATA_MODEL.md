@@ -299,3 +299,11 @@ These models do not implement OAuth callbacks, verified email/account linking, s
 
 ## OAuth account resolution service note — 2026-11-30
 `src/lib/server/services/oauth-account.ts` resolves provider subjects through `AuthIdentity` to an active `UserAccount`; new accounts require provider-verified email and no existing canonical email account. It uses unique indexes for race protection and performs scoped cleanup if identity creation fails. The service returns canonical account ID only and does not create Auth.js sessions or expose a route. Provider callback verification and production index deployment remain prerequisites.
+
+### Seller verification and agreement foundations
+
+A verification case binds an application to a trusted market. The market and application seller type select a unique policy head and an immutable effective policy snapshot. Snapshots contain bounded stable requirement keys and exact agreement display versions; a null effective date is a draft. The head is the transaction serialization record for policy changes. Trusted configuration writers must compare-and-set this same head and must never mutate a published snapshot or agreement version in place.
+
+Evidence is unique by application, policy snapshot and requirement. A revision CAS changes current metadata and creates a historical event with content digest, time, status, validity and actor. Pending digest reuse across revisions of a requirement record is rejected. Policy changes conservatively require evidence for the new snapshot. An acceptance is immutable and identifies application, policy snapshot, agreement version row, key/version, digest, signer and timestamp. Configured reacceptance floors determine whether a verified prior exact-version acceptance is still sufficient. No raw documents, locations, agreement text or legal defaults are stored.
+
+The account session generation is private and rotates on account-wide invalidation and status transitions. Trusted linked-authentication attempt handles are process-local and compare the captured generation, linked identity and verified subject before inserting authority. A production redirect requires a separately approved durable attempt binding.

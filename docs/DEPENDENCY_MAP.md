@@ -535,3 +535,11 @@ Legacy JWTs have no authority record. Participating paths deny them. No migratio
 | Internal revocation and account lifecycle | Authenticated self/admin or explicit trusted system actor is recorded separately from the affected account. Internal lifecycle CAS invalidates sessions and appends immutable audit in the same transaction. | Connect trusted recovery, credential changes and provider callbacks; define secure inventory, retirement and digest retention. |
 
 No authority is issued from old JWTs. Existing Auth.js client-visible binding remains an identifier, not a standalone credential; remove it from client-visible responses when provider integration can verify the separate server-only path. No live provider, account-lifecycle endpoint, applicant mutation endpoint, seller approval or grant activation was introduced.
+
+### MANTICORE-CODEX-005 dependencies
+
+Verification and agreement commands depend on a trusted market assignment, immutable validated policy versions, a single current head, and exact immutable agreement version records. Tests use synthetic fixtures. The applicant page reports unavailable configuration when these inputs do not exist. Add approved policy publication, artifact verification/storage, retention and delegated-signer decisions before allowing live collection or agreement acceptance. Approval, seller grants and shop activation remain downstream.
+
+For linked authentication, begin an attempt before verification and finish only with matching, trusted provider claims. The process-local attempt handle is a foundation for the same-process flow only. The provider callback, persistent redirect attempt transport, identity unlink/recovery entry points, binding privacy and inventory/retirement remain open. Any future unlink/recovery writer must advance the same account generation and revoke authority atomically; step-up is already gated by active authority.
+
+SellerProfile, Shop and shop-scoped grants already exist. The next shop-management batch can build owner/scoped read and edit boundaries on those models after separately approving profile creation, shop lifecycle transitions and activation rules. It must not derive grants from the structural eligibility result.

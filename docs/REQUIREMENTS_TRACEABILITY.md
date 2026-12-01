@@ -1187,3 +1187,7 @@ SEC-EXT-03 partial. Persisted account/session authorization now participates in 
 
 
 Assignment 004 manager review: exact head fddabbdac5d60a5b6c0b084b52b3f3b6206c6259, CI 46679401457 succeeded. SEC-EXT-03 and SEL-EXT-01 partial: existing participating read/write boundaries and current-version safe history automated verified; no live issuance, executable onboarding, evidence/agreements or full acceptance. Neutral versioned evidence and agreement structure is within canonical SEL-EXT-01; legal and market configuration remain gated. See current MASTER_STATE.
+
+### MANTICORE-CODEX-005 — SEL-EXT-01 / SEC-EXT-03
+
+SEL-EXT-01 partial. Added neutral policy versions with stable requirement keys, evidence metadata/validity/CAS and immutable review events, immutable exact agreement versions and digest-bound owner acceptances, material reacceptance floors and structured eligibility blockers. Applicant read-only projection shows safe status. Operational configuration, authorized document handling, delegated signer policy and live acceptance remain open. SEC-EXT-03 partial. Linked-account issuance context captures generation before verification; coordinated lifecycle/account-wide invalidation changes generation and stale attempts fail closed. No provider callback or recovery endpoint was connected.

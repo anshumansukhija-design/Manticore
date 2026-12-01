@@ -233,3 +233,10 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [x] Test actual MongoDB write conflicts and retries against account suspension/closure and administrator grant revocation. Verify the seller-scoped grant primitive and rollback on denied seller review.
 - [ ] Persist server-side session validity and coordinate single-session and all-session revocation with every exposed sensitive writer, including reactivation and cross-provider recovery.
 - [ ] Redact admin search terms and application IDs from application, proxy and analytics logs before pilot access. Detail links omit search terms; queue GET URLs still contain the filters needed for pagination.
+
+### MANTICORE-CODEX-005
+
+- [x] Fence verification writes by account/session, application state and current policy head. Verify stale retries and audit rollback without changing the applicant application update token.
+- [x] Limit applicant projection to approved labels/status and agreement version status, excluding evidence hashes, document data and signer/reviewer identifiers.
+- [ ] Verify policy publication controls, verified document ingestion and secure retention before configuration or collection is activated.
+- [ ] Connect durable trusted provider attempt transport and coordinated identity unlink/recovery. No existing JWT may issue authority.

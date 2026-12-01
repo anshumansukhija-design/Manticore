@@ -848,3 +848,10 @@ Assignment 003 manager review: exact-head CI 46675385186 passed; manager reviewe
 
 
 Assignment 004 manager review: remote CI 46679401457 verified; local Chromium and RAM-backed workload results agent-reported. Add stale pre-recovery authentication attempts, identity unlink vs challenge/issuance, authorized lifecycle attribution, digest retirement/inventory, neutral evidence/agreements validation, concurrent acceptance/version change and fail-closed eligibility tests. No live acceptance inferred.
+
+### MANTICORE-CODEX-005
+
+- [x] Verify missing/corrupt configuration, foreign applicants, unauthorized review/evaluation, expired evidence, stale and duplicate evidence/acceptance, material reacceptance, policy-change transaction retry, audit rollback, and revoked session denial on isolated MongoDB.
+- [x] Verify read-only applicant requirement and agreement rendering without sensitive metadata. Synthetic Chromium exercised 390px/1366px, cross-account access and revoked sessions.
+- [x] Verify a linked attempt captured before recovery cannot issue fresh authority, including when recovery finds no previously active session.
+- [ ] Live configuration, provider acceptance, full browser acceptance and real data collection remain deferred.
