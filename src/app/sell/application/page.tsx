@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ApplicationProgress } from "@/components/seller/application-progress";
 import { readSellerOnboardingOverview } from "@/lib/server/services/seller-verification-service";
@@ -12,7 +13,12 @@ export const metadata: Metadata = {
 
 async function ApplicantProgress() {
   const progress = await readSellerOnboardingOverview();
-  return <ApplicationProgress progress={progress} verification={progress.ok ? progress.extension : undefined} />;
+  return (
+    <div className="space-y-4">
+      <ApplicationProgress progress={progress} verification={progress.ok ? progress.extension : undefined} />
+      {progress.ok && <Link prefetch={false} href="/sell/manage" className="inline-flex min-h-11 items-center rounded-md border border-[var(--line)] px-4 font-semibold text-[var(--green)] focus-visible:outline-2 focus-visible:outline-offset-2">Open seller management</Link>}
+    </div>
+  );
 }
 
 export default function SellerApplicationPage() {
