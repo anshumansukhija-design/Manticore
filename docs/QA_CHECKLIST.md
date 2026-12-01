@@ -880,5 +880,10 @@ Assignment 005 manager review: exact-head remote CI 46685363383 passed; local br
 
 
 ### MANTICORE-DIRECT-006E
-- [ ] Confirm correction workflow 46690992243 final conclusion (all core checks passed at observation); original CI 46690416547 failed synthetic slug privacy assertion, retained and strengthened in correction.
-- [ ] Verify exact source CI for 219c7700b487dd262fd805d57ae6b33bf6d4c87d (46691307380 in_progress ); draft owner metadata CAS, strict inputs, staff/admin denial, audit rollback, concurrent parent suspension, revoked grant/session and no activation.
+- [x] Confirm correction workflow 46690992243 final conclusion (all core checks passed at observation); original CI 46690416547 failed synthetic slug privacy assertion, retained and strengthened in correction.
+- [x] Verify exact source CI for 219c7700b487dd262fd805d57ae6b33bf6d4c87d (46691307380 in_progress ); draft owner metadata CAS, strict inputs, staff/admin denial, audit rollback, concurrent parent suspension, revoked grant/session and no activation.
+
+
+### MANTICORE-DIRECT-006F
+- [ ] Confirm exact source CI for 794ee5fea20dab716ecf3fba7e573f840ac52997 (46692384762 in_progress ); combined session/tenant isolation and view regression tests, no fake operational metrics.
+- [ ] Test actual HTTP cache headers, browser keyboard/focus and mobile layouts, cursor privacy, query plans and approved live authentication before pilot.
