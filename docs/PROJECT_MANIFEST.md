@@ -4125,3 +4125,64 @@ migration, dependencies, deployment or main merge.
 
 Next: transactional evidence review and authoritative
 verification assessment, with database integration coverage.
+
+
+### SELLER-VERIFICATION-EVIDENCE-REVIEW-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+63a81937cc56f2d1216a24787ed4a94e2e49271b.
+CI 46712099947 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-evidence-review-service.ts
+- src/lib/server/services/seller-verification-evidence-review-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement transactional evidence acceptance, rejection
+and revocation with active platform-wide admin access,
+independent reviewer checks and current-record selection.
+
+Acceptance/rejection require an underReview application
+and the applicable effective verification policy.
+
+Revocation of current accepted evidence is permitted
+during underReview or needsInformation, even when its
+policy has been withdrawn. Require independent trusted
+authorization for every review or revocation.
+
+Pending evidence may be accepted or rejected.
+Accepted evidence may be revoked.
+Rejected and revoked evidence require replacement.
+
+Require protected source and rationale references.
+Require expiry when the applicable policy requires it.
+Never accept client-provided reviewer authority or time.
+
+Advance the parent application concurrency token,
+append immutable review and record audit atomically.
+
+Trusted authorization must verify source authenticity,
+protected asset identity, rationale, reviewer authority,
+action-bound step-up and concurrent revocation ordering.
+No permissive production adapter.
+
+This is a narrow onboarding review service, not a
+complete post-approval reverification/security incident
+workflow. Historical and post-approval revocation,
+approved source storage, escalation, authoritative
+assessment and database integration remain outstanding.
+
+No HTTP routes, live approvals, providers, credentials,
+uploads, migration, deployment or main merge.
