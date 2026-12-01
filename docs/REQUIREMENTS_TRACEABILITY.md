@@ -1218,3 +1218,18 @@ Prior review start automated CI 46663728939 passed. New decision service/test he
 - Database-level permissions and integration coverage remain open.
 - SEL-EXT-01 and §49.3 remain partially implemented.
 - Next: authorized transactional candidate policy management.
+
+
+## SELLER-VERIFICATION-POLICY-MANAGEMENT-1 — verified
+
+- Code head: 8a7b35260180b8aab862db35c9693efb08ad124f.
+- CI 46702920384 completed successfully.
+- 26 combined targeted local tests passed.
+- Administrator-only candidate creation and revision service.
+- Strict command, active-account and unscoped admin checks.
+- Expected revision, immutable history and atomic audit.
+- Candidate policies remain unpublished.
+- Actual database concurrency and rollback verification
+  remain outstanding until the integration batch passes.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: SELLER-VERIFICATION-POLICY-INTEGRATION-1.

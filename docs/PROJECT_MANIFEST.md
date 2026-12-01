@@ -3599,3 +3599,36 @@ bootstrap, deployment or main merge.
 Concurrent authorization revocation ordering, sensitive-operation
 step-up, database permission enforcement and MongoDB integration
 verification remain mandatory before exposing this service.
+
+
+### SELLER-VERIFICATION-POLICY-INTEGRATION-1 — owner continuation
+
+Previous management head:
+8a7b35260180b8aab862db35c9693efb08ad124f.
+CI 46702920384 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-policy-service.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify actual MongoDB policy transactions, concurrent creation,
+competing revisions, historical integrity, actor attribution,
+unauthorized access denial and atomic audit rollback.
+
+Use unique synthetic fixtures and loopback manticore_test only.
+Remove only test-owned fixtures during cleanup.
+No production service changes, dependencies, migrations,
+publication, activation, approval, bootstrap, deployment or merge.
+
+Next: controlled publication contract and effective-policy
+resolution, with publication remaining fail-closed until
+required authorization and approval evidence exist.
