@@ -5,7 +5,7 @@ import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
 import { AccessGrant } from "../models/access-grant";
-import { startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
+import { decideSellerApplicationReview, createSellerReviewDecisionRepository, startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
 
 test("seller submission transaction enforces ownership, stale tokens, concurrency and audit rollback", async () => {
   const uri = process.env.MONGODB_URI;
@@ -262,6 +262,82 @@ test("review start requires active platform admin and atomically races applicant
     await AuditEvent.collection.deleteMany({ targetType: "seller_application", targetId: target });
     await SellerApplication.collection.deleteOne({ _id: id });
     await AccessGrant.collection.deleteMany({ userId: reviewer });
+    await UserAccount.collection.deleteMany({ _id: { $in: [owner, reviewer] } });
+  }
+});
+
+
+test("review decisions retain private rationale through resubmission and reject conflicting decisions atomically", async () => {
+  const uri = process.env.MONGODB_URI;
+  assert.ok(uri, "Integration test requires MONGODB_URI");
+  const parsed = new URL(uri);
+  assert.ok(parsed.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname) &&
+    parsed.pathname === "/manticore_test", "Only loopback manticore_test is allowed");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+  await Promise.all([SellerApplication.init(), UserAccount.init(), AccessGrant.init(), AuditEvent.init()]);
+  const owner = new Types.ObjectId(), reviewer = new Types.ObjectId(), id = new Types.ObjectId();
+  const target = id.toHexString(), reviewerId = reviewer.toHexString(), ownerId = owner.toHexString();
+  const repository = createSellerReviewDecisionRepository();
+  const deps = { repository, resolveUserId: async () => reviewerId };
+  const applicant = { resolveUserId: async () => ownerId };
+  const auditFilter = { targetType: "seller_application", targetId: target };
+  try {
+    await UserAccount.create([
+      { _id: owner, email: ownerId + "@example.test", status: "active" },
+      { _id: reviewer, email: reviewerId + "@example.test", status: "active" },
+    ]);
+    const app = await SellerApplication.create({
+      _id: id, userId: owner, businessName: "Review history fixture", sellerType: "business",
+      status: "underReview", submittedAt: new Date(),
+    });
+    const input = { applicationId: target, expectedUpdatedAt: app.updatedAt.toISOString(),
+      decision: "needsInformation", decisionNote: "Additional business evidence required" };
+    assert.deepEqual(await decideSellerApplicationReview(input, deps), { ok: false, code: "forbidden" });
+    await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
+    await AccessGrant.create({ userId: owner, role: "admin", grantedBy: reviewer });
+    assert.deepEqual(await decideSellerApplicationReview(input, applicant), { ok: false, code: "forbidden" });
+    assert.deepEqual(await decideSellerApplicationReview(input, {
+      ...deps, repository: { ...repository, appendDecisionAudit: async () => { throw new Error("Injected audit failure"); } },
+    }), { ok: false, code: "unavailable" });
+    assert.equal((await SellerApplication.findById(id))?.status, "underReview");
+    assert.equal((await SellerApplication.findById(id))?.updatedAt.toISOString(), input.expectedUpdatedAt);
+    assert.equal(await AuditEvent.countDocuments(auditFilter), 0);
+    const first = await decideSellerApplicationReview(input, deps);
+    assert.ok(first.ok);
+    assert.equal(first.status, "needsInformation");
+    assert.equal((await SellerApplication.findById(id))?.reviewedBy.toString(), reviewerId);
+    assert.equal((await SellerApplication.findById(id))?.reviewedAt.toISOString(), first.updatedAt);
+    const ownView = await readLatestSellerApplication(applicant);
+    assert.ok(ownView.ok && ownView.application);
+    assert.equal(ownView.application.status, "needsInformation");
+    assert.equal("decisionNote" in ownView.application, false);
+    assert.equal("reviewedBy" in ownView.application, false);
+    const resubmitted = await submitSellerApplication({
+      applicationId: target, expectedUpdatedAt: first.updatedAt, businessName: "Updated business", sellerType: "business",
+    }, applicant);
+    assert.ok(resubmitted.ok);
+    assert.equal((await SellerApplication.findById(id))?.decisionNote, null);
+    assert.equal((await AuditEvent.findOne({ ...auditFilter, action: "seller.application.information_requested" }))?.reason, input.decisionNote);
+    const started = await startSellerApplicationReview({ applicationId: target, expectedUpdatedAt: resubmitted.updatedAt }, deps);
+    assert.ok(started.ok);
+    const next = { ...input, expectedUpdatedAt: started.updatedAt };
+    const results = await Promise.all([decideSellerApplicationReview(next, deps),
+      decideSellerApplicationReview({ ...next, decision: "rejected", decisionNote: "Evidence does not meet review criteria" }, deps)]);
+    assert.equal(results.filter(result => result.ok).length, 1);
+    assert.equal(results.filter(result => !result.ok && result.code === "conflict").length, 1);
+    const final = await SellerApplication.findById(id);
+    const winner = results.find(result => result.ok);
+    assert.ok(winner?.ok);
+    assert.equal(final?.status, winner.status);
+    assert.equal(final?.sellerProfileId, null);
+    assert.equal(await AuditEvent.countDocuments(auditFilter), 4);
+    assert.equal(await AccessGrant.countDocuments({ userId: owner }), 1);
+    assert.equal(await AccessGrant.countDocuments({ userId: owner, role: "seller" }), 0);
+  } finally {
+    await AuditEvent.collection.deleteMany(auditFilter);
+    await SellerApplication.collection.deleteOne({ _id: id });
+    await AccessGrant.collection.deleteMany({ userId: { $in: [owner, reviewer] } });
     await UserAccount.collection.deleteMany({ _id: { $in: [owner, reviewer] } });
   }
 });
