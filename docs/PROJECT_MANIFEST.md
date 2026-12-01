@@ -3289,3 +3289,7 @@ Owner-approved security hardening, exact paths: `src/lib/server/models/admin-ste
 
 ### AUTH-SECURITY-STEPUP-INTEGRATION-1
 Exact approved paths under the 2026-12-01 owner authorization: `src/lib/server/auth/admin-step-up-proof.integration.test.ts`, `package.json` (test:integration registration only). Exercise real MongoDB transactional conditional consumption, concurrency, rollback, expiry/freshness and binding mismatch on loopback manticore_test only. Random isolated fixtures and targeted cleanup. No live proof issuance, auth configuration or service wiring. Keep existing mutation gate closed. Verify exact-head CI before declaring acceptance.
+
+
+### AUTH-SECURITY-SESSION-BINDING-1
+Exact paths under owner security authorization: `src/lib/server/auth/auth-config.ts`, `src/lib/server/auth/auth-config.test.ts`, `package.json` (test:models registration). Generate random 256-bit non-authorizing session binding on successful canonical OAuth sign-in/sign-up JWT callback only. Preserve binding on ordinary JWT/session refresh; ignore client session update fields. Legacy sessions without binding are not silently upgraded. Expose only the non-secret identifier from authenticated token to session; future sensitive services must resolve it from server auth(), not request data. This is session identification, not fresh provider authentication or proof issuance. No activation or mutation gate changes. Test distinct logins, refresh/update, missing binding and invalid claim; exact-head CI required.
