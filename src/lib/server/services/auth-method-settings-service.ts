@@ -8,9 +8,8 @@ import {
   AuthMethodSettings,
   type AuthMethodId,
 } from "../models/auth-method-settings";
-import { AccessGrant } from "../models/access-grant";
+import { fenceActiveAccount, fenceActiveGrant } from "../auth/transactional-authorization";
 import { AuditEvent } from "../models/audit-event";
-import { UserAccount } from "../models/user-account";
 import {
   buildAuthMethodSettingsCommand,
   type AuthMethodSettingsCommand,
@@ -348,30 +347,10 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
     },
 
     async findActiveAdmin(userId, session) {
-      const account = await UserAccount.findById(userId)
-        .select({ status: 1 })
-        .session(session)
-        .lean();
-      if (!account || account.status !== "active") return null;
-
-      const grantDocs = await AccessGrant.find({
-        userId,
-        role: "admin",
-        status: "active",
-        scopeId: null,
-      })
-        .select({ userId: 1, role: 1, status: 1, scopeId: 1 })
-        .session(session)
-        .lean();
-
-      const grants: TrustedAccessGrant[] = grantDocs.map((grant) => ({
-        userId: grant.userId.toString(),
-        role: "admin",
-        status: "active",
-        scopeId: null,
-      }));
-
-      return { accountStatus: account.status, grants };
+      const accountStatus = await fenceActiveAccount(userId, session);
+      if (!accountStatus) return null;
+      const grants = await fenceActiveGrant(userId, { role: "admin", scopeId: null }, session);
+      return { accountStatus, grants };
     },
 
     async ensureSettings(session) {

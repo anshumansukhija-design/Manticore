@@ -5,6 +5,7 @@ import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
 import { AccessGrant } from "../models/access-grant";
+import { fenceActiveAccount, fenceActiveGrant } from "../auth/transactional-authorization";
 import { listAdminSellerApplications, readAdminSellerApplication, readLatestSellerApplicationFeedback } from "./seller-application-service";
 import { decideSellerApplicationReview, createSellerReviewDecisionRepository, startSellerApplicationReview, createSellerReviewStartRepository, editSellerApplicationDraft, withdrawSellerApplication, createSellerApplicationMutationRepository, createSellerApplicationServiceRepository, submitSellerApplication, createSellerApplicationDraftRepository, createSellerApplicationDraft, readLatestSellerApplication } from "./seller-application-service";
 
@@ -420,6 +421,78 @@ test("seller administration reads bounded submitted data only for active unscope
     assert.deepEqual(await readAdminSellerApplication(rejected._id.toString(), dependencies), { ok: false, code: "forbidden" });
   } finally {
     await SellerApplication.collection.deleteMany({ userId: { $in: [owner, ...peers] } });
+    await AccessGrant.collection.deleteMany({ userId: reviewer });
+    await UserAccount.collection.deleteOne({ _id: reviewer });
+  }
+});
+
+test("a stale authorization snapshot cannot commit after account or grant revocation", async () => {
+  const uri = new URL(process.env.MONGODB_URI ?? "");
+  assert.ok(uri.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(uri.hostname) &&
+    uri.pathname === "/manticore_test", "Only loopback manticore_test is allowed");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+  await Promise.all([SellerApplication.init(), UserAccount.init(), AccessGrant.init(), AuditEvent.init()]);
+  const [reviewer, owner, app, shop] = Array.from({ length: 4 }, () => new Types.ObjectId());
+  const reviewerId = reviewer.toHexString();
+  const appId = app.toHexString();
+  const repository = createSellerReviewStartRepository();
+  const audit = { targetType: "seller_application", targetId: appId };
+  try {
+    await UserAccount.create({ _id: reviewer, email: reviewerId + "@example.test" });
+    const grant = await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
+    const seller = await AccessGrant.create({ userId: reviewer, role: "seller", scopeId: shop, grantedBy: owner });
+    const application = await SellerApplication.create({
+      _id: app, userId: owner, businessName: "Revocation race fixture", sellerType: "business",
+      status: "submitted", submittedAt: new Date(),
+    });
+    const revoke = { status: "revoked", revokedAt: new Date(), revokedBy: owner };
+    const cases = [
+      async () => { await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "suspended" } }); },
+      async () => { await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "closed" } }); },
+      async () => { await AccessGrant.updateOne({ _id: grant._id }, { $set: revoke }); },
+    ];
+    for (const invalidate of cases) {
+      let attempts = 0;
+      const result = await startSellerApplicationReview({
+        applicationId: appId, expectedUpdatedAt: application.updatedAt.toISOString(),
+      }, {
+        resolveUserId: async () => reviewerId,
+        repository: {
+          ...repository,
+          async runTransaction(work) {
+            return repository.runTransaction(async session => {
+              if (++attempts === 1) {
+                await UserAccount.findById(reviewer).session(session).orFail();
+                await AccessGrant.findById(grant._id).session(session).orFail();
+                await invalidate();
+              }
+              return work(session);
+            });
+          },
+        },
+      });
+      assert.deepEqual(result, { ok: false, code: "forbidden" });
+      assert.ok(attempts >= 2);
+      assert.equal((await SellerApplication.findById(app))?.status, "submitted");
+      assert.equal(await AuditEvent.countDocuments(audit), 0);
+      assert.equal((await UserAccount.findById(reviewer).select("+authorizationWriteToken"))?.authorizationWriteToken, undefined);
+      await UserAccount.updateOne({ _id: reviewer }, { $set: { status: "active" } });
+    }
+    let attempts = 0;
+    const sellerGrant = await repository.runTransaction(async session => {
+      if (++attempts === 1) {
+        await AccessGrant.findById(seller._id).session(session).orFail();
+        await AccessGrant.updateOne({ _id: seller._id }, { $set: revoke });
+      }
+      assert.equal(await fenceActiveAccount(reviewerId, session), "active");
+      return fenceActiveGrant(reviewerId, { role: "seller", scopeId: shop.toHexString() }, session);
+    });
+    assert.deepEqual(sellerGrant, []);
+    assert.ok(attempts >= 2);
+  } finally {
+    await AuditEvent.collection.deleteMany(audit);
+    await SellerApplication.collection.deleteOne({ _id: app });
     await AccessGrant.collection.deleteMany({ userId: reviewer });
     await UserAccount.collection.deleteOne({ _id: reviewer });
   }

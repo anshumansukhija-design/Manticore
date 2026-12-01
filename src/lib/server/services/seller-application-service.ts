@@ -3,6 +3,7 @@ import "server-only";
 import mongoose, { type ClientSession } from "mongoose";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
+import { fenceActiveAccount, fenceActiveGrant } from "../auth/transactional-authorization";
 import { SellerApplication } from "../models/seller-application";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
@@ -106,7 +107,7 @@ async function resolveUserId(): Promise<unknown> {
   return (session?.user as { id?: unknown } | undefined)?.id;
 }
 
-export function createSellerApplicationServiceRepository(): SellerApplicationServiceRepository {
+export function createSellerApplicationServiceRepository(mode: "write" | "read" = "write"): SellerApplicationServiceRepository {
   return {
     async connect() {
       const { connectToDatabase } = await import("../db");
@@ -122,6 +123,7 @@ export function createSellerApplicationServiceRepository(): SellerApplicationSer
       } finally { await session.endSession(); }
     },
     async findAccountStatus(userId, session) {
+      if (mode === "write") return fenceActiveAccount(userId, session);
       const account = await UserAccount.findById(userId).select({ status: 1 }).session(session);
       return account?.status ?? null;
     },
@@ -195,7 +197,7 @@ export async function readLatestSellerApplication(dependencies: DraftDependencie
   try {
     const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
     if (!actor.success) return { ok: false, code: "unauthenticated" };
-    const repository = dependencies.repository ?? createSellerApplicationDraftRepository();
+    const repository = dependencies.repository ?? createSellerApplicationDraftRepository("read");
     await repository.connect();
     return await repository.runTransaction<SellerApplicationViewResult>(async (session) => {
       if (await repository.findAccountStatus(actor.data, session) !== "active") throw new SubmissionDenied("forbidden");
@@ -269,8 +271,8 @@ function projectApplication(doc: {
   };
 }
 
-export function createSellerApplicationDraftRepository(): DraftRepository {
-  const base = createSellerApplicationServiceRepository();
+export function createSellerApplicationDraftRepository(mode: "write" | "read" = "write"): DraftRepository {
+  const base = createSellerApplicationServiceRepository(mode);
   return {
     connect: base.connect,
     runTransaction: base.runTransaction,
@@ -449,11 +451,12 @@ export async function startSellerApplicationReview(
   }
 }
 
-export function createSellerReviewStartRepository(): ReviewStartRepository {
-  const base = createSellerApplicationServiceRepository();
+export function createSellerReviewStartRepository(mode: "write" | "read" = "write"): ReviewStartRepository {
+  const base = createSellerApplicationServiceRepository(mode);
   return {
     connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
     async listActiveGrants(userId, session) {
+      if (mode === "write") return fenceActiveGrant(userId, { role: "admin", scopeId: null }, session);
       const grants = await AccessGrant.find({ userId, role: "admin", status: "active", scopeId: null })
         .select({ userId: 1, role: 1, status: 1, scopeId: 1 }).session(session);
       return grants.map(grant => ({
@@ -593,7 +596,7 @@ async function readAsApplicationAdmin<T extends object>(
   try {
     const actor = objectId.safeParse(await resolveActor());
     if (!actor.success) return { ok: false, code: "unauthenticated" };
-    const repository = createSellerReviewStartRepository();
+    const repository = createSellerReviewStartRepository("read");
     await repository.connect();
     return await repository.runTransaction<AdminReadResult<T>>(async session => {
       const userId = actor.data;
@@ -619,7 +622,7 @@ function projectAdminApplication(doc: Parameters<typeof projectApplication>[0]):
 /** Read-only internal queue. Drafts are private to the applicant. */
 export async function listAdminSellerApplications(
   input: unknown, dependencies: { resolveUserId?: () => Promise<unknown> } = {},
-): Promise<AdminReadResult<{ applications: AdminApplication[]; page: number; hasNext: boolean }>> {
+): Promise<AdminReadResult<{ applications: AdminApplication[]; page: number; hasNext: boolean; atPageLimit: boolean }>> {
   const query = adminQueueInput.safeParse(input);
   if (!query.success) return { ok: false, code: "invalid" };
   const { status, search, page } = query.data;
@@ -635,6 +638,7 @@ export async function listAdminSellerApplications(
       applications: docs.slice(0, queueSize).map(projectAdminApplication),
       page,
       hasNext: page < 100 && docs.length > queueSize,
+      atPageLimit: page === 100 && docs.length > queueSize,
     };
   }, dependencies.resolveUserId ?? resolveUserId);
 }
