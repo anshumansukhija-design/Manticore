@@ -82,9 +82,15 @@ async function withVerification<T extends object>(
         _id: applicationId.data,
         ...(mode === "reviewer" || mode === "review_read" ? {} : { userId: actor.userId }),
       };
-      const app = await SellerApplication.findOne(filter).select({ userId: 1, status: 1, sellerType: 1 }).session(session).lean();
+      const app = await SellerApplication.findOne(filter).select({ userId: 1, status: 1, sellerType: 1, submittedAt: 1 }).session(session).lean();
       if (!app) throw new VerificationDenied("not_found");
       const status = applicationStates.parse(app.status);
+      // Match the administrator queue's submitted-only visibility boundary.
+      if ((mode === "review_read" || mode === "reviewer") && status === "draft")
+        throw new VerificationDenied("not_found");
+      if ((mode === "review_read" || mode === "reviewer") &&
+          (!(app.submittedAt instanceof Date) || !Number.isFinite(app.submittedAt.getTime())))
+        throw new VerificationDenied("configuration");
       const ownerId = verificationId.parse(app.userId.toString());
       if (mode === "reviewer" && ownerId === actor.userId) throw new VerificationDenied("forbidden");
       if (!isRead) {
@@ -129,7 +135,8 @@ async function loadPolicy(applicationId: string, sellerType: string, session: Cl
       !(policy?.effectiveAt instanceof Date) || !Number.isFinite(policy.effectiveAt.getTime()) || policy.effectiveAt > now) {
     throw new VerificationDenied("configuration");
   }
-  return { ...contents.data, policyId: policyId.data, now };
+  return { ...contents.data, policyId: policyId.data, market: market.data,
+    version: verificationRevision.parse(policy?.version), now };
 }
 
 async function readAgreement(key: string, version: number, now: Date, session: ClientSession) {
@@ -260,7 +267,26 @@ function evaluateSellerVerification(applicationId: unknown, deps: Dependencies, 
             acceptance.acceptedAt < historical.effectiveAt || acceptance.acceptedAt > policy.now) {
           throw new VerificationDenied("configuration");
         }
-        accepted = true;
+        // Verify the immutable policy under which consent was actually recorded.
+        const acceptedPolicyId = verificationId.safeParse(acceptance.policyId?.toString());
+        if (!acceptedPolicyId.success) throw new VerificationDenied("configuration");
+        const previousPolicy = await SellerVerificationPolicy.findById(acceptedPolicyId.data).session(session).lean();
+        const previousContents = verificationPolicyContents.safeParse(previousPolicy);
+        const previousVersion = verificationRevision.safeParse(previousPolicy?.version);
+        const previousMarket = verificationMarket.safeParse(previousPolicy?.market);
+        const previousType = verificationSellerType.safeParse(previousPolicy?.sellerType);
+        if (!previousContents.success || !previousVersion.success || !previousMarket.success ||
+            !previousType.success || !(previousPolicy?.effectiveAt instanceof Date) ||
+            !Number.isFinite(previousPolicy.effectiveAt.getTime()) ||
+            previousPolicy.effectiveAt > acceptance.acceptedAt ||
+            !previousContents.data.agreements.some(entry =>
+              entry.key === item.key && entry.version === acceptance.version)) {
+          throw new VerificationDenied("configuration");
+        }
+        // Carry-forward is permitted only within the same market/entity scope
+        // and never from a policy newer than the current head.
+        accepted = previousMarket.data === policy.market && previousType.data === sellerType &&
+          previousVersion.data <= policy.version;
       }
       agreements.push({ ...item, accepted });
     }
