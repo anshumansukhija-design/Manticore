@@ -1194,3 +1194,6 @@ SEL-EXT-01 partial. Added neutral policy versions with stable requirement keys, 
 
 
 Assignment 005 manager review: exact head 8023b02116625cff9012a72b2694902b8ec07d82, CI 46685363383 succeeded. SEL-EXT-01 and SEC-EXT-03 partial: tested neutral verification/acceptance structure and process-local linked attempt generation; publication, approved artifact/signer/scope, draft privacy, consistent applicant view, durable provider transport, actual collection/approval/live acceptance remain open. See MASTER_STATE. Not integrated into canonical branch.
+
+
+MANTICORE-DIRECT-006A — SEL-EXT-01 partial, implemented pending verification at 746c52f0d78ff66a76fd0bcd5fd3691b434f9913. Submitted-only administrator visibility and historical agreement scope checks with regression assertions. Source CI 46687912368 pending observation. Agreement acceptance uniqueness across changed scope, complete applicant snapshot, publication, artifact verification, operational configuration and acceptance remain open. No live activation. See MASTER_STATE.
