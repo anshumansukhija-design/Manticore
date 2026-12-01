@@ -123,6 +123,10 @@ test("updates settings and appends audit in the same transaction", async () => {
     actorUserId: adminId,
     reason: "Enable configured Google sign in",
     requestId: "auth-method-test-1",
+    authSettingsTransition: {
+      before: { revision: 1, methods: methods.map((entry) => ({ ...entry, enabled: false })) },
+      after: { revision: 2, methods },
+    },
   }]);
 });
 
