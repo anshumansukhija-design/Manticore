@@ -1,6 +1,11 @@
 import "server-only";
 import { model, models, Schema } from "mongoose";
 
+export const SELLER_APPLICATION_FEEDBACK_CODES = [
+  "businessNameCorrection",
+  "sellerTypeCorrection",
+] as const;
+
 const sellerApplicationSchema = new Schema({
   userId: { type: Schema.Types.ObjectId, ref: "UserAccount", required: true },
   businessName: { type: String, required: true, trim: true, minlength: 2, maxlength: 160 },
@@ -18,12 +23,36 @@ const sellerApplicationSchema = new Schema({
   submittedAt: { type: Date, default: null },
   reviewedBy: { type: Schema.Types.ObjectId, ref: "UserAccount", default: null },
   reviewedAt: { type: Date, default: null },
+  applicantFeedbackCodes: {
+    type: [String],
+    enum: SELLER_APPLICATION_FEEDBACK_CODES,
+    default: [],
+    validate: {
+      validator: (codes: string[]) =>
+        Array.isArray(codes) &&
+        codes.length <= SELLER_APPLICATION_FEEDBACK_CODES.length &&
+        new Set(codes).size === codes.length &&
+        codes.every(code =>
+          SELLER_APPLICATION_FEEDBACK_CODES.some(
+            allowed => allowed === code,
+          ),
+        ),
+      message: "Invalid applicant feedback codes.",
+    },
+  },
   // Internal review reason only; never expose through public seller DTOs.
   decisionNote: { type: String, trim: true, maxlength: 1000, default: null },
   sellerProfileId: { type: Schema.Types.ObjectId, ref: "SellerProfile", default: null },
 }, { timestamps: true, strict: "throw" });
 
 sellerApplicationSchema.pre("validate", function () {
+  if (this.applicantFeedbackCodes?.length &&
+      this.status !== "needsInformation") {
+    this.invalidate(
+      "applicantFeedbackCodes",
+      "Feedback requires an information-request state.",
+    );
+  }
   const submitted = ["submitted", "underReview", "needsInformation", "approved", "rejected", "withdrawn"];
   const reviewed = ["needsInformation", "approved", "rejected"];
   if (submitted.includes(this.status) && !this.submittedAt) {

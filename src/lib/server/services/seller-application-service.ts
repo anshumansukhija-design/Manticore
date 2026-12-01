@@ -138,10 +138,18 @@ export function createSellerApplicationServiceRepository(): SellerApplicationSer
       const app = await SellerApplication.findOne(filter).session(session);
       if (!app) return false;
       // Document validation is necessary: query validators alone do not check lifecycle invariants.
-      app.set({ ...command.update.$set, updatedAt });
+      app.set({
+        ...command.update.$set,
+        applicantFeedbackCodes: [],
+        updatedAt,
+      });
       await app.validate();
       const result = await SellerApplication.updateOne(filter, {
-        $set: { ...command.update.$set, updatedAt },
+        $set: {
+          ...command.update.$set,
+          applicantFeedbackCodes: [],
+          updatedAt,
+        },
       }, { session, timestamps: false, runValidators: true });
       return result.matchedCount === 1 && result.modifiedCount === 1;
     },
@@ -151,7 +159,7 @@ export function createSellerApplicationServiceRepository(): SellerApplicationSer
         targetType: "seller_application", targetId: input.applicationId,
         outcome: "success", requestId: input.requestId,
         changedFields: ["businessName", "sellerType", "status", "submittedAt", "reviewedBy",
-          "reviewedAt", "decisionNote", "sellerProfileId", "updatedAt"],
+          "reviewedAt", "decisionNote", "sellerProfileId", "applicantFeedbackCodes", "updatedAt"],
       }], { session });
     },
   };

@@ -117,3 +117,74 @@ test("indexes preserve application versions and enforce one active application",
     status: { $in: ["draft", "submitted", "underReview", "needsInformation"] },
   });
 });
+
+
+test("applicant feedback codes are bounded and separate from internal notes", async () => {
+  const reviewed = {
+    status: "needsInformation",
+    submittedAt,
+    reviewedAt,
+    reviewedBy: reviewer,
+    decisionNote: "Restricted internal rationale",
+  };
+
+  const app = new SellerApplication(input({
+    ...reviewed,
+    applicantFeedbackCodes: [
+      "businessNameCorrection",
+      "sellerTypeCorrection",
+    ],
+  }));
+
+  await app.validate();
+
+  assert.deepEqual(
+    Array.from(app.applicantFeedbackCodes),
+    ["businessNameCorrection", "sellerTypeCorrection"],
+  );
+
+  assert.equal(
+    app.decisionNote,
+    "Restricted internal rationale",
+  );
+
+  for (const codes of [
+    ["unapprovedEvidenceRequest"],
+    ["businessNameCorrection", "businessNameCorrection"],
+    ["<script>"],
+  ]) {
+    await assert.rejects(
+      new SellerApplication(input({
+        ...reviewed,
+        applicantFeedbackCodes: codes,
+      })).validate(),
+      (e: unknown) => hasError(e, "applicantFeedbackCodes"),
+    );
+  }
+});
+
+test("applicant feedback cannot persist outside information-request state", async () => {
+  await assert.rejects(
+    new SellerApplication(input({
+      status: "submitted",
+      submittedAt,
+      applicantFeedbackCodes: ["businessNameCorrection"],
+    })).validate(),
+    (e: unknown) => hasError(e, "applicantFeedbackCodes"),
+  );
+
+  const draft = new SellerApplication(input());
+  await draft.validate();
+
+  assert.equal(draft.applicantFeedbackCodes.length, 0);
+});
+
+test("legacy information requests without feedback remain valid", async () => {
+  await new SellerApplication(input({
+    status: "needsInformation",
+    submittedAt,
+    reviewedAt,
+    reviewedBy: reviewer,
+    decisionNote: "Historical review rationale",
+  })).validate();
+});
