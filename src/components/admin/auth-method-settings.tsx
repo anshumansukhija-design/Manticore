@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { z } from "zod";
 
 type AuthMethodId = "google" | "phone-otp" | "email-otp" | "apple";
 
@@ -57,6 +58,7 @@ export function buildAuthMethodPatchPayload(
   revision: number,
   methods: AuthMethodEntry[],
   changeReason: string,
+  rollbackRevision?: number,
 ) {
   return {
     expectedRevision: revision,
@@ -64,6 +66,7 @@ export function buildAuthMethodPatchPayload(
       .sort((left, right) => left.position - right.position)
       .map(({ methodId, enabled, position }) => ({ methodId, enabled, position })),
     changeReason: changeReason.trim(),
+    ...(rollbackRevision !== undefined ? { rollbackRevision } : {}),
   };
 }
 
@@ -158,6 +161,7 @@ export async function patchAuthMethodSettings(
   methods: AuthMethodEntry[],
   changeReason: string,
   fetcher: typeof fetch = fetch,
+  rollbackRevision?: number,
 ): Promise<SettingsData> {
   if (!isValidChangeReason(changeReason)) {
     throw new Error("Enter a change reason between 8 and 500 characters.");
@@ -169,7 +173,7 @@ export async function patchAuthMethodSettings(
       Accept: "application/json",
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(buildAuthMethodPatchPayload(revision, methods, changeReason)),
+    body: JSON.stringify(buildAuthMethodPatchPayload(revision, methods, changeReason, rollbackRevision)),
   });
   if (!response.ok) {
     throw new AuthMethodRequestError(
@@ -198,7 +202,8 @@ export function restoreStepUpDraft(raw: string, current: SettingsData, now = Dat
     const draft = JSON.parse(raw);
     if (!Number.isSafeInteger(draft.expiresAt) || draft.expiresAt <= now ||
         draft.expiresAt > now + DRAFT_LIFETIME || !draft.payload) return null;
-    const { expectedRevision, methods, changeReason } = draft.payload;
+    const { expectedRevision, methods, changeReason, rollbackRevision } = draft.payload;
+    if (rollbackRevision !== undefined && (!Number.isSafeInteger(rollbackRevision) || rollbackRevision < 1 || rollbackRevision >= current.revision)) return null;
     if (expectedRevision !== current.revision || typeof changeReason !== "string" ||
         !isValidChangeReason(changeReason) || !Array.isArray(methods) || methods.length !== METHOD_IDS.length) return null;
     const restored: AuthMethodEntry[] = [];
@@ -214,7 +219,7 @@ export function restoreStepUpDraft(raw: string, current: SettingsData, now = Dat
       restored.push({ ...method, enabled: candidate.enabled, position: candidate.position });
     }
     if (new Set(restored.map((method) => method.position)).size !== METHOD_IDS.length) return null;
-    return { settings: { revision: current.revision, methods: restored }, changeReason: changeReason.trim() };
+    return { settings: { revision: current.revision, methods: restored }, changeReason: changeReason.trim(), ...(rollbackRevision !== undefined ? { rollbackRevision: rollbackRevision as number } : {}) };
   } catch { return null; }
 }
 
@@ -232,6 +237,84 @@ export async function beginAuthMethodStepUp(payload: DraftPayload, fetcher: type
   if (url.origin !== "https://accounts.google.com" || url.pathname !== "/o/oauth2/v2/auth" ||
       url.username || url.password || url.hash) throw new Error("Invalid authorization destination");
   return url.toString();
+}
+
+const revisionSchema = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER);
+const positionSchema = z.number().int().min(0).max(100);
+const methodIdSchema = z.enum(["google", "phone-otp", "email-otp", "apple"]);
+const plainMethodSchema = z.object({ methodId: methodIdSchema, enabled: z.boolean(), position: positionSchema }).strict();
+const versionSchema = z.object({ revision: revisionSchema, methods: z.array(plainMethodSchema).length(4) }).strict()
+  .refine((version) => new Set(version.methods.map((m) => m.methodId)).size === 4 &&
+    new Set(version.methods.map((m) => m.position)).size === 4);
+const historyItemSchema = z.object({
+  action: z.enum(["auth.methods.updated", "auth.methods.bootstrapped"]),
+  actorType: z.enum(["user", "system"]), actorUserId: z.string().regex(/^[a-f0-9]{24}$/).nullable(),
+  reason: z.string().min(8).max(500), createdAt: z.iso.datetime(),
+  before: versionSchema, after: versionSchema, restoredFromRevision: revisionSchema.optional(),
+}).strict().refine((item) => item.after.revision === item.before.revision + 1 &&
+  (item.action === "auth.methods.updated" ? item.actorType === "user" && item.actorUserId !== null : item.actorType === "system" && item.actorUserId === null) &&
+  (item.restoredFromRevision === undefined || (item.action === "auth.methods.updated" && item.restoredFromRevision < item.before.revision)));
+const historySchema = z.object({ data: z.object({
+  items: z.array(historyItemSchema).max(20), nextBeforeRevision: revisionSchema.nullable(),
+}).strict() }).strict();
+type HistoryItem = z.infer<typeof historyItemSchema>;
+type RecordedVersion = z.infer<typeof versionSchema>;
+
+export async function getAuthMethodHistory(cursor: number | null = null, fetcher: typeof fetch = fetch) {
+  if (cursor !== null && (!Number.isSafeInteger(cursor) || cursor < 2)) throw new Error("Invalid history cursor");
+  const response = await fetcher("/api/admin/auth-methods/history" + (cursor === null ? "" : "?beforeRevision=" + cursor), {
+    method: "GET", credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" },
+  });
+  if (!response.ok) throw new AuthMethodRequestError(response.status, getAuthMethodErrorMessage(response.status));
+  const { data } = historySchema.parse(await response.json());
+  let previous = cursor ?? Infinity;
+  for (const item of data.items) {
+    if (item.after.revision >= previous) throw new Error("Invalid history order");
+    previous = item.after.revision;
+  }
+  if (data.nextBeforeRevision !== null && (data.items.length !== 20 || data.nextBeforeRevision !== previous)) throw new Error("Invalid history cursor");
+  return data;
+}
+
+export function selectRecordedVersion(current: SettingsData, version: RecordedVersion): SettingsData | null {
+  if (!versionSchema.safeParse(version).success || version.revision >= current.revision) return null;
+  const methods = current.methods.map((method) => {
+    const recorded = version.methods.find((item) => item.methodId === method.methodId);
+    if (!recorded || (recorded.enabled && !method.readiness.canEnable)) return null;
+    return { ...method, ...recorded };
+  });
+  if (methods.some((method) => method === null)) return null;
+  return { revision: current.revision, methods: methods as AuthMethodEntry[] };
+}
+
+const previewStateSchema = z.object({ enabled: z.boolean(), position: positionSchema, available: z.boolean() }).strict();
+const previewSchema = z.object({ data: z.object({
+  currentRevision: revisionSchema, proposedRevision: revisionSchema, requiresFreshAuthentication: z.literal(true),
+  rollbackRevision: revisionSchema.optional(),
+  changes: z.array(z.object({ methodId: methodIdSchema, before: previewStateSchema, after: previewStateSchema, changed: z.boolean() }).strict()).length(4),
+}).strict() }).strict();
+type Preview = z.infer<typeof previewSchema>["data"];
+
+export async function previewAuthMethodSettings(payload: DraftPayload, current: SettingsData, fetcher: typeof fetch = fetch): Promise<Preview> {
+  const response = await fetcher("/api/admin/auth-methods/preview", {
+    method: "POST", credentials: "same-origin", cache: "no-store",
+    headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  });
+  if (!response.ok) throw new AuthMethodRequestError(response.status, getAuthMethodErrorMessage(response.status, await readApiError(response)));
+  const { data } = previewSchema.parse(await response.json());
+  if (data.currentRevision !== current.revision || data.currentRevision !== payload.expectedRevision ||
+      data.proposedRevision !== data.currentRevision + 1 || data.rollbackRevision !== payload.rollbackRevision ||
+      new Set(data.changes.map((change) => change.methodId)).size !== 4) throw new Error("Unexpected preview revision");
+  for (const change of data.changes) {
+    const before = current.methods.find((method) => method.methodId === change.methodId);
+    const after = payload.methods.find((method) => method.methodId === change.methodId);
+    if (!before || !after || change.before.enabled !== before.enabled || change.before.position !== before.position ||
+      change.after.enabled !== after.enabled || change.after.position !== after.position ||
+      change.before.available !== (before.enabled && before.readiness.canEnable) ||
+      change.after.available !== (after.enabled && before.readiness.canEnable) ||
+      change.changed !== (before.enabled !== after.enabled || before.position !== after.position)) throw new Error("Unexpected preview changes");
+  }
+  return data;
 }
 
 export function isAuthMethodEditingDisabled(refreshing: boolean, saving: boolean): boolean {
@@ -252,10 +335,11 @@ export async function saveAndRefreshAuthMethodSettings(
   methods: AuthMethodEntry[],
   changeReason: string,
   fetcher: typeof fetch = fetch,
+  rollbackRevision?: number,
 ): Promise<{ settings: SettingsData; conflict: boolean }> {
   try {
     return {
-      settings: await patchAuthMethodSettings(revision, methods, changeReason, fetcher),
+      settings: await patchAuthMethodSettings(revision, methods, changeReason, fetcher, rollbackRevision),
       conflict: false,
     };
   } catch (error) {
@@ -276,9 +360,20 @@ export function AuthMethodSettings() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [confirming, setConfirming] = useState(false);
+  const [rollbackRevision, setRollbackRevision] = useState<number | undefined>();
+  const [preview, setPreview] = useState<{ key: string; data: Preview } | null>(null);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [historyCursor, setHistoryCursor] = useState<number | null>(null);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
 
   const loadSettings = useCallback(async (conflict = false, returning = false) => {
     setLoading(true);
+    setPreview(null);
+    setRollbackRevision(undefined);
+    setHistory([]);
+    setHistoryLoaded(false);
+    setHistoryCursor(null);
     setError("");
     try {
       const data = await getAuthMethodSettings();
@@ -300,6 +395,10 @@ export function AuthMethodSettings() {
       if (result === "success" && raw) {
         const restored = restoreStepUpDraft(raw, data);
         if (restored) {
+          const payload = buildAuthMethodPatchPayload(data.revision, restored.settings.methods, restored.changeReason, restored.rollbackRevision);
+          const checked = await previewAuthMethodSettings(payload, data);
+          setPreview({ key: JSON.stringify(payload), data: checked });
+          setRollbackRevision(restored.rollbackRevision);
           setSettings(restored.settings);
           setChangeReason(restored.changeReason);
           setConfirming(true);
@@ -335,8 +434,12 @@ export function AuthMethodSettings() {
     [settings, originalSnapshot],
   );
   const reasonValid = isValidChangeReason(changeReason);
-  const editingDisabled = isAuthMethodEditingDisabled(loading, saving);
-  const draftLocked = editingDisabled || confirming;
+  const editingDisabled = isAuthMethodEditingDisabled(loading, saving || historyLoading);
+  const draftLocked = editingDisabled || confirming || rollbackRevision !== undefined;
+  const command = settings ? buildAuthMethodPatchPayload(settings.revision, settings.methods, changeReason, rollbackRevision) : null;
+  const commandKey = JSON.stringify(command);
+  const validPreview = preview?.key === commandKey ? preview.data : null;
+  const hasChange = isDirty || rollbackRevision !== undefined;
 
   function updateMethod(methodId: AuthMethodId, update: Partial<Pick<AuthMethodEntry, "enabled">>) {
     setSettings((current) => current
@@ -366,14 +469,43 @@ export function AuthMethodSettings() {
     setNotice("");
   }
 
+  async function loadHistory(more = false) {
+    if (editingDisabled || confirming || (more && historyCursor === null)) return;
+    setHistoryLoading(true);
+    setError("");
+    try {
+      const page = await getAuthMethodHistory(more ? historyCursor : null);
+      setHistory((previous) => more ? [...previous, ...page.items] : page.items);
+      setHistoryCursor(page.nextBeforeRevision);
+      setHistoryLoaded(true);
+    } catch { setError("Could not load recorded authentication history."); }
+    finally { setHistoryLoading(false); }
+  }
+
+  function chooseVersion(version: RecordedVersion) {
+    if (!settings || editingDisabled || confirming || hasChange) return;
+    const restored = selectRecordedVersion(settings, version);
+    if (!restored) { setError("This historical version cannot be restored under current provider readiness."); return; }
+    setSettings(restored);
+    setRollbackRevision(version.revision);
+    setChangeReason("");
+    setPreview(null);
+    setError("");
+    setNotice("Review the selected historical settings, enter a reason and preview before restoring.");
+  }
+
   async function saveSettings() {
-    if (!settings || !isDirty || !reasonValid || editingDisabled) return;
+    if (!settings || !command || !hasChange || !reasonValid || editingDisabled) return;
     setSaving(true);
     setError("");
     setNotice("");
     try {
+      if (!validPreview) {
+        setPreview({ key: commandKey, data: await previewAuthMethodSettings(command, JSON.parse(originalSnapshot) as SettingsData) });
+        return;
+      }
       if (!confirming) {
-        const payload = buildAuthMethodPatchPayload(settings.revision, settings.methods, changeReason);
+        const payload = command;
         window.sessionStorage.setItem(DRAFT_KEY, encodeStepUpDraft(payload));
         const destination = await beginAuthMethodStepUp(payload);
         window.location.assign(destination);
@@ -383,8 +515,15 @@ export function AuthMethodSettings() {
         settings.revision,
         settings.methods,
         changeReason,
+        fetch,
+        rollbackRevision,
       );
       setConfirming(false);
+      setRollbackRevision(undefined);
+      setPreview(null);
+      setHistory([]);
+      setHistoryLoaded(false);
+      setHistoryCursor(null);
       setSettings(result.settings);
       setOriginalSnapshot(JSON.stringify(result.settings));
       setChangeReason("");
@@ -395,6 +534,11 @@ export function AuthMethodSettings() {
       }
     } catch (caught) {
       setConfirming(false);
+      setPreview(null);
+      if (caught instanceof AuthMethodRequestError && caught.status === 409) {
+        await loadSettings(true);
+        return;
+      }
       try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* Ignore unavailable storage. */ }
       setError(caught instanceof AuthMethodRequestError
         ? caught.message
@@ -448,7 +592,7 @@ export function AuthMethodSettings() {
           const details = METHOD_DETAILS[method.methodId];
           const blocked = !method.readiness.canEnable;
           const unavailable = !method.readiness.integrationAvailable;
-          const toggleDisabled = isAuthMethodToggleDisabled(method.enabled, method.readiness.canEnable, saving || confirming, loading);
+          const toggleDisabled = isAuthMethodToggleDisabled(method.enabled, method.readiness.canEnable, draftLocked, loading);
           return (
             <article key={method.methodId} className="rounded-xl border border-[var(--line)] bg-white p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -523,7 +667,7 @@ export function AuthMethodSettings() {
           rows={3}
           onChange={(event) => setChangeReason(event.target.value)}
           placeholder="Explain why these authentication settings are changing"
-          disabled={draftLocked}
+          disabled={editingDisabled || confirming}
           aria-describedby="auth-change-reason-help"
           className="mt-3 w-full rounded-md border border-[var(--line)] bg-white p-3 text-sm text-[var(--ink)] outline-none focus:border-[var(--green)] focus:ring-2 focus:ring-[var(--sage)] disabled:opacity-60"
         />
@@ -532,10 +676,12 @@ export function AuthMethodSettings() {
           <span>{changeReason.length}/500</span>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-[var(--muted)]">{isDirty ? "Unsaved changes" : "No unsaved changes"}</p>
+          <p className="text-xs text-[var(--muted)]">{hasChange ? "Unsaved changes" : "No unsaved changes"}</p>
           <div className="flex gap-2">
-            <button type="button" disabled={!isDirty || editingDisabled} onClick={() => {
+            <button type="button" disabled={!hasChange || editingDisabled} onClick={() => {
               setConfirming(false);
+              setRollbackRevision(undefined);
+              setPreview(null);
               try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* Ignore unavailable storage. */ }
               setSettings(JSON.parse(originalSnapshot) as SettingsData);
               setChangeReason("");
@@ -544,11 +690,36 @@ export function AuthMethodSettings() {
             }} className="min-h-11 rounded-md border border-[var(--line)] px-4 text-sm font-semibold text-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
               Cancel
             </button>
-            <button type="button" disabled={!isDirty || !reasonValid || editingDisabled} onClick={() => void saveSettings()} className="min-h-11 rounded-md bg-[var(--green)] px-5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
-              {saving ? "Processing…" : confirming ? "Confirm and save" : "Verify identity to save"}
+            <button type="button" disabled={!hasChange || !reasonValid || editingDisabled} onClick={() => void saveSettings()} className="min-h-11 rounded-md bg-[var(--green)] px-5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]">
+              {saving ? "Processing…" : !validPreview ? "Preview changes" : confirming ? "Confirm and save" : "Verify identity to save"}
             </button>
           </div>
         </div>
+      </div>
+      {rollbackRevision !== undefined && <p role="status" className="text-sm font-medium">Restoring recorded revision {rollbackRevision} as a new revision. Cancel to edit individual methods.</p>}
+      {validPreview && <div className="rounded-xl border border-[var(--line)] bg-white p-5 space-y-3" aria-label="Server-validated preview">
+        <h3 className="font-semibold">Preview: revision {validPreview.currentRevision} → {validPreview.proposedRevision}</h3>
+        <p className="text-sm">Review the proposed changes before confirming. Fresh authentication is required.</p>
+        {validPreview.changes.map((change) => <p key={change.methodId} className="text-sm">
+          {METHOD_DETAILS[change.methodId].title}: {change.before.enabled ? "Enabled" : "Disabled"} → {change.after.enabled ? "Enabled" : "Disabled"}; order {change.before.position} → {change.after.position}; available {change.after.available ? "Yes" : "No"}
+        </p>)}
+      </div>}
+      <div className="rounded-xl border border-[var(--line)] bg-white p-5 space-y-3">
+        <h3 className="font-semibold">Recorded version history</h3>
+        <p className="text-sm text-[var(--muted)]">Restore an older recorded configuration only after preview and fresh authentication. History is preserved.</p>
+        <button type="button" disabled={editingDisabled || confirming} onClick={() => void loadHistory()} className="min-h-10 rounded-md border px-4 text-sm">{historyLoading ? "Loading…" : "Load history"}</button>
+        {historyLoaded && history.length === 0 && <p className="text-sm">No recorded versions.</p>}
+        {history.map((item) => <article key={item.after.revision} className="border-t pt-3 space-y-2">
+          <p className="font-medium text-sm">Revision {item.before.revision} → {item.after.revision} · {item.actorType === "system" ? "System" : item.actorUserId}</p>
+          <p className="text-xs">{item.createdAt} · {item.reason}</p>
+          {item.restoredFromRevision !== undefined && <p className="text-xs">Restored from revision {item.restoredFromRevision}</p>}
+          <div className="flex flex-wrap gap-2">
+            {[item.before, item.after].map((version) => <button key={version.revision} type="button"
+              disabled={editingDisabled || confirming || hasChange || selectRecordedVersion(settings, version) === null}
+              onClick={() => chooseVersion(version)} className="min-h-10 rounded-md border px-3 text-sm disabled:opacity-40">Restore revision {version.revision}</button>)}
+          </div>
+        </article>)}
+        {historyCursor !== null && <button type="button" disabled={editingDisabled || confirming} onClick={() => void loadHistory(true)} className="min-h-10 rounded-md border px-4 text-sm">Load older versions</button>}
       </div>
       <p className="text-xs leading-5 text-[var(--muted)]">
         Sensitive changes require fresh Google authentication followed by explicit confirmation. If re-authentication is unavailable, settings cannot be saved. The server is authoritative for provider readiness and permission to enable a method. Phone and email OTP cannot be enabled until their delivery and verification integrations are implemented. Saving a setting does not configure provider credentials.
