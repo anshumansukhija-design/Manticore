@@ -1,4 +1,5 @@
 import { AUTH_METHOD_IDS } from "../models/auth-method-settings";
+import { hasVerifiedGoogleAcceptance } from "./auth-provider-acceptance";
 
 export type AuthMethodId = (typeof AUTH_METHOD_IDS)[number];
 
@@ -75,9 +76,12 @@ export function getAuthMethodReadiness(
       credentialsPresent,
       missingEnvironment,
       integrationAvailable: requirements.integrationAvailable,
-      // No trusted acceptance-evidence mechanism exists yet. Fail closed.
+      // Evidence verification alone does not authorize rollout. Keep disabled
+      // until the remaining security, rollback and deployment gates are accepted.
       canEnable: false,
-      blockers: [...requirements.blockers],
+      blockers: methodId === "google" && hasVerifiedGoogleAcceptance(environment)
+        ? ["Signed acceptance evidence verified; rollout remains blocked pending final security and deployment approval."]
+        : [...requirements.blockers],
     };
   });
 }
