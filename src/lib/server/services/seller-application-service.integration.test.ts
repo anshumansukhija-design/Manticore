@@ -319,8 +319,11 @@ test("review decisions retain private rationale through resubmission and reject 
     assert.ok(resubmitted.ok);
     assert.equal((await SellerApplication.findById(id))?.decisionNote, null);
     assert.equal((await AuditEvent.findOne({ ...auditFilter, action: "seller.application.information_requested" }))?.reason, input.decisionNote);
-    const started = await startSellerApplicationReview({ applicationId: target, expectedUpdatedAt: resubmitted.updatedAt }, deps);
-    assert.ok(started.ok);
+    const started = await startSellerApplicationReview(
+      { applicationId: target, expectedUpdatedAt: resubmitted.updatedAt },
+      { repository: createSellerReviewStartRepository(), resolveUserId: deps.resolveUserId },
+    );
+    assert.ok(started.ok, JSON.stringify(started));
     const next = { ...input, expectedUpdatedAt: started.updatedAt };
     const results = await Promise.all([decideSellerApplicationReview(next, deps),
       decideSellerApplicationReview({ ...next, decision: "rejected", decisionNote: "Evidence does not meet review criteria" }, deps)]);
