@@ -9,7 +9,7 @@ import { SellerProfile, Shop } from "../models/seller-shop";
 import { SessionAuthority } from "../models/session-authority";
 import { UserAccount } from "../models/user-account";
 import { createSellerApplicationServiceRepository } from "./seller-application-service";
-import { editOwnedDraftSellerProfile, editOwnedDraftShop, listManagedShops, readManagedShop, readOwnedSellerProfile } from "./seller-shop-management";
+import { editOwnedDraftSellerProfile, editOwnedDraftShop, listManagedShops, readManagedShop, readOwnedSellerProfile, readSellerManagementOverview } from "./seller-shop-management";
 
 after(async () => { if (mongoose.connection.readyState !== 0) await mongoose.disconnect(); });
 
@@ -82,6 +82,27 @@ test("seller management reads require current sessions, exact shop grants and ap
     const staffList = await listManagedShops({}, staffSession);
     assert.ok(staffList.ok);
     assert.deepEqual(staffList.shops.map(item => item.shopId), [first.toHexString()]);
+    let resolvedSessions = 0;
+    const overview = await readSellerManagementOverview({}, {
+      ...sellerSession,
+      resolveSession: async () => { resolvedSessions++; return sellerSession; },
+    });
+    assert.ok(overview.ok);
+    assert.equal(resolvedSessions, 1);
+    assert.deepEqual(overview.profile, profile.profile);
+    assert.deepEqual(overview.shops, page1.shops);
+    assert.equal(overview.nextCursor, page1.nextCursor);
+    const staffOverview = await readSellerManagementOverview({}, staffSession);
+    assert.ok(staffOverview.ok);
+    assert.equal(staffOverview.profile, null);
+    assert.deepEqual(staffOverview.shops, staffList.shops);
+    const otherOverview = await readSellerManagementOverview({}, foreignSession);
+    assert.ok(otherOverview.ok);
+    assert.equal(otherOverview.profile?.profileId, otherSeller.toHexString());
+    assert.deepEqual(otherOverview.shops.map(item => item.shopId), [foreignShop.toHexString()]);
+    assert.deepEqual(await readSellerManagementOverview({}, adminSession), { ok: true, profile: null, shops: [], nextCursor: null });
+    assert.deepEqual(await readSellerManagementOverview({ after: ["invalid"] }, sellerSession), { ok: false, code: "invalid" });
+    assert.deepEqual(await readSellerManagementOverview({}, { resolveSession: async () => null }), { ok: false, code: "unauthenticated" });
     await AccessGrant.updateOne({ userId: staff, scopeId: first }, { $set: { status: "revoked", revokedBy: admin, revokedAt: new Date() } });
     assert.deepEqual(await readManagedShop(first.toHexString(), staffSession), { ok: false, code: "not_found" });
     await SellerProfile.updateOne({ _id: seller }, { $set: { status: "suspended" } });
@@ -92,6 +113,7 @@ test("seller management reads require current sessions, exact shop grants and ap
     )), true);
     assert.deepEqual(await listManagedShops({}, sellerSession), { ok: false, code: "forbidden" });
     assert.deepEqual(await readOwnedSellerProfile(sellerSession), { ok: false, code: "forbidden" });
+    assert.deepEqual(await readSellerManagementOverview({}, sellerSession), { ok: false, code: "forbidden" });
     assert.equal(await repo.runTransaction(session => transitionSessionAccountStatus(
       foreignSession.userId, "active", "suspended", session,
     )), true);
