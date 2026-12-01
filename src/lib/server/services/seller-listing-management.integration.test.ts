@@ -135,7 +135,7 @@ test("listing drafts preserve shared catalogue identity and enforce owner/shop b
       } },
     });
     assert.deepEqual(suspended, { ok: false, code: "conflict" });
-    assert.ok(attempts >= 1);
+    assert.ok(attempts >= 2);
     assert.equal((await Listing.findById(listingId).orFail()).priceMinor, current.priceMinor);
     await Shop.updateOne({ _id: shop }, { $set: { status: "draft" } });
     await AccessGrant.updateOne({ userId: owner, scopeId: shop }, { $set: { status: "revoked", revokedBy: admin, revokedAt: new Date() } });
