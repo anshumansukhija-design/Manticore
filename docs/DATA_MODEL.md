@@ -316,3 +316,29 @@ restricted audit, storage authorization and applicable retention.
 Only trusted server records may supply evaluation inputs.
 Evidence requirements being satisfied does not authorize seller
 approval, shop publication, payments or payouts.
+
+
+## Seller verification policy persistence
+
+SellerVerificationPolicyIdentity:
+- Unique marketId and sellerType combination.
+- Stable policy identity and attributed creator.
+- Append-only application-level model.
+
+SellerVerificationPolicyRevision:
+- Unique policyId and positive policyRevision.
+- Explicit market/entity scope and controlled requirements.
+- Immutable revision content, creator and change rationale.
+- Shared validation with the verification evaluator.
+
+All stored revisions are unpublished candidates.
+No revision is authoritative merely because it exists.
+
+Future services must transactionally enforce parent identity
+and scope, consecutive revisions, active-account/admin
+authorization, step-up, legal approval, publication CAS,
+audit evidence and effective-policy selection.
+
+Model middleware is defense in depth, not a database
+security boundary. Restricted database permissions,
+index deployment and direct-write prevention remain required.

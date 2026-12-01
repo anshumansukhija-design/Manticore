@@ -29,7 +29,7 @@ const requirementSchema = z.object({
   maxAgeDays: z.number().int().min(1).max(36500).nullable(),
 }).strict();
 
-const policySchema = z.object({
+export const sellerVerificationPolicySchema = z.object({
   policyId: objectId,
   policyRevision: revision,
   marketId: identifier,
@@ -79,7 +79,7 @@ const evidenceSchema = z.object({
 });
 
 const evaluationSchema = z.object({
-  policy: policySchema,
+  policy: sellerVerificationPolicySchema,
   subject: subjectSchema,
   evidence: z.array(evidenceSchema).max(100),
   evaluatedAt: utcTimestamp,
