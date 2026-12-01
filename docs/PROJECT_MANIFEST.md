@@ -3286,3 +3286,17 @@ Owner direction: Account A is the sole development account for the complete Mant
 | `src/components/admin/auth-method-settings.test.tsx` | Mocked-fetch/component regression tests | No real credentials/network; exact-head tests and CI required |
 
 This is an implementation consolidation only. No merge, provider activation, bootstrap or production action is authorized.
+
+
+## ACCOUNT-A-ADMIN-UI-CI-1 — component test registration and PR-target CI (2026-12-01)
+
+Owner instruction: continue the previously proposed verification-only batch. This authorizes test/CI wiring only; no auth behavior or provider readiness/security policy changes.
+
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `package.json` | Add `test:admin-ui` script for the existing auth settings UI regression test | No dependency or lockfile change; test file is explicitly executed |
+| `.github/workflows/ci.yml` | Run CI for pull requests targeting `feature/account-a-platform` as well as `main`; add the admin UI test step | PR #11 receives normal lint, model tests, UI test, integration, typecheck and build checks |
+| `docs/PROJECT_MANIFEST.md` | Record exact approved scope and boundaries | No expansion beyond the two code/config paths and this documentation |
+| `docs/BATCH_LOG.md` | Record implementation commits and pending verification | Report CI only after exact-head result; do not claim local tests ran |
+
+Boundaries: no package dependencies/lockfile, application behavior, authentication policy, provider credentials, bootstrap, production settings, merge or deployment changes.
