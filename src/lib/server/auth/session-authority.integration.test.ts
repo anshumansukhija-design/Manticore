@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import test from "node:test";
+import test, { after } from "node:test";
 import mongoose, { Types } from "mongoose";
 import { AccessGrant } from "../models/access-grant";
 import { AuditEvent } from "../models/audit-event";
@@ -79,7 +79,6 @@ test("session authority rotates, expires and revokes without accepting stale or 
     await AuditEvent.collection.deleteMany({ scopeId: user, targetType: "session_authority" });
     await SessionAuthority.collection.deleteMany({ userId: id });
     await UserAccount.collection.deleteOne({ _id: id });
-    await mongoose.disconnect();
   }
 });
 
@@ -119,6 +118,9 @@ test("cross-account revocation requires an active admin and attributes the actua
     await SessionAuthority.collection.deleteMany({ userId: { $in: [target, admin] } });
     await AccessGrant.collection.deleteMany({ userId: admin });
     await UserAccount.collection.deleteMany({ _id: { $in: [target, admin] } });
-    await mongoose.disconnect();
   }
+});
+
+after(async () => {
+  if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
 });
