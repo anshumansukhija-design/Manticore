@@ -13,6 +13,7 @@ import {
 import { SessionAuthority } from "../models/session-authority";
 import { UserAccount } from "../models/user-account";
 import { createSellerApplicationDraftRepository, createSellerApplicationServiceRepository } from "./seller-application-service";
+import { assignSellerVerificationMarket, publishSellerVerificationPolicy } from "./seller-verification-configuration";
 import { readActiveSession } from "../auth/session-authority";
 import { acceptSellerAgreement, evaluateSellerEligibility, readSellerOnboardingOverview, readSellerVerificationProgress, reviewSellerEvidence, submitSellerEvidence } from "./seller-verification-service";
 
@@ -222,6 +223,92 @@ test("configured seller verification orders evidence, exact-version agreements a
     await SellerAgreementVersion.collection.deleteMany({ key });
     await SellerVerificationPolicyHead.collection.deleteMany({ market });
     await SellerVerificationPolicy.collection.deleteMany({ market });
+    await SellerVerificationCase.collection.deleteMany({ applicationId: app });
+    await SellerApplication.collection.deleteOne({ _id: app });
+    await AuditEvent.collection.deleteMany({ $or: [audit, { targetType: "session_authority", scopeId: { $in: users.map(id => id.toHexString()) } }] });
+    await AccessGrant.collection.deleteMany({ userId: { $in: users } });
+    await SessionAuthority.collection.deleteMany({ userId: { $in: users } });
+    await UserAccount.collection.deleteMany({ _id: { $in: users } });
+  }
+});
+
+
+test("trusted verification configuration is gated, versioned, atomic and owner scoped", async t => {
+  const uri = new URL(process.env.MONGODB_URI ?? "");
+  assert.ok(uri.protocol === "mongodb:" && ["localhost", "127.0.0.1", "[::1]"].includes(uri.hostname) && uri.pathname === "/manticore_test");
+  const repo = createSellerApplicationServiceRepository();
+  await repo.connect();
+  await Promise.all([SellerVerificationPolicy, SellerVerificationPolicyHead, SellerVerificationCase,
+    SellerAgreementVersion, SellerApplication, SessionAuthority, UserAccount, AccessGrant, AuditEvent].map(model => model.init()));
+  const [owner, reviewer, foreign, app] = Array.from({ length: 4 }, () => new Types.ObjectId());
+  const users = [owner, reviewer, foreign];
+  const applicationId = app.toHexString();
+  const market = "T" + applicationId.slice(-10).toUpperCase();
+  const key = "synthetic-" + applicationId;
+  const digest = randomBytes(32).toString("hex");
+  const contents = {
+    requirements: [{ key: "synthetic-document", label: "Synthetic document", required: true }],
+    agreements: [{ key, version: 1, required: true }],
+  };
+  const initial = { market, sellerType: "business", expectedPolicyId: null, contents };
+  const audit = { targetType: "seller_verification", $or: [{ scopeId: market }, { scopeId: applicationId }] };
+  try {
+    await UserAccount.create(users.map(id => ({ _id: id, email: id + "@example.test" })));
+    const [applicant, admin, outsider] = await Promise.all(users.map(async id => {
+      const identity = { userId: id.toHexString(), sessionId: randomBytes(32).toString("hex") };
+      assert.equal(await repo.runTransaction(session => registerSessionAuthority(
+        identity.userId, identity.sessionId, new Date(Date.now() + 120000), session,
+      )), true);
+      return { ...identity, resolveSession: async () => identity };
+    }));
+    await AccessGrant.create({ userId: reviewer, role: "admin", grantedBy: owner });
+    const draft = await SellerApplication.create({ _id: app, userId: owner, businessName: "Configuration fixture", sellerType: "business" });
+    const assignment = { applicationId, market, expectedUpdatedAt: draft.updatedAt.toISOString() };
+    const approvedAdmin = { ...admin, authorizeConfiguration: async () => true };
+    const approvedOwner = { ...applicant, authorizeConfiguration: async () => true };
+    assert.deepEqual(await publishSellerVerificationPolicy(initial, admin), { ok: false, code: "forbidden" });
+    assert.deepEqual(await publishSellerVerificationPolicy(initial, approvedOwner), { ok: false, code: "forbidden" });
+    assert.deepEqual(await publishSellerVerificationPolicy({ ...initial, contents: { ...contents, requirements: [...contents.requirements, ...contents.requirements] } }, approvedAdmin), { ok: false, code: "invalid" });
+    assert.deepEqual(await publishSellerVerificationPolicy(initial, approvedAdmin), { ok: false, code: "configuration" });
+    assert.deepEqual(await assignSellerVerificationMarket(assignment, approvedOwner), { ok: false, code: "configuration" });
+    await SellerAgreementVersion.create({ key, version: 1, reacceptFrom: 1, contentDigest: digest,
+      effectiveAt: new Date(Date.now() - 60000) });
+    const failure = t.mock.method(AuditEvent, "create", async () => { throw new Error("Synthetic publication audit failure"); });
+    try {
+      assert.deepEqual(await publishSellerVerificationPolicy(initial, approvedAdmin), { ok: false, code: "unavailable" });
+      assert.equal(await SellerVerificationPolicy.countDocuments({ market }), 0);
+      assert.equal(await SellerVerificationPolicyHead.countDocuments({ market }), 0);
+    } finally { failure.mock.restore(); }
+    const first = await publishSellerVerificationPolicy(initial, approvedAdmin);
+    assert.ok(first.ok);
+    assert.equal(first.version, 1);
+    assert.deepEqual(await publishSellerVerificationPolicy(initial, approvedAdmin), { ok: false, code: "conflict" });
+    assert.deepEqual(await assignSellerVerificationMarket(assignment, applicant), { ok: false, code: "forbidden" });
+    assert.deepEqual(await assignSellerVerificationMarket(assignment, { ...outsider, authorizeConfiguration: async () => true }), { ok: false, code: "not_found" });
+    assert.deepEqual(await assignSellerVerificationMarket({ ...assignment, expectedUpdatedAt: new Date(0).toISOString() }, approvedOwner), { ok: false, code: "conflict" });
+    assert.deepEqual(await assignSellerVerificationMarket(assignment, approvedOwner), { ok: true, market, policyId: first.policyId });
+    assert.deepEqual(await assignSellerVerificationMarket(assignment, approvedOwner), { ok: false, code: "conflict" });
+    const progress = await readSellerVerificationProgress(applicationId, applicant);
+    assert.ok(progress.ok);
+    assert.equal(progress.policyId, first.policyId);
+    assert.equal(progress.eligible, false);
+    const next = { ...initial, expectedPolicyId: first.policyId };
+    const competing = await Promise.all([
+      publishSellerVerificationPolicy(next, approvedAdmin),
+      publishSellerVerificationPolicy(next, approvedAdmin),
+    ]);
+    assert.equal(competing.filter(result => result.ok).length, 1);
+    assert.equal(competing.filter(result => !result.ok && result.code === "conflict").length, 1);
+    assert.deepEqual((await SellerVerificationPolicy.find({ market }).sort({ version: 1 }).lean()).map(row => row.version), [1, 2]);
+    assert.equal(await AuditEvent.countDocuments(audit), 3);
+    assert.equal(await repo.runTransaction(session => revokeSessionAuthority(
+      admin.userId, admin.sessionId, { kind: "system", purpose: "account_lifecycle" }, session,
+    )), true);
+    assert.deepEqual(await publishSellerVerificationPolicy(next, approvedAdmin), { ok: false, code: "forbidden" });
+  } finally {
+    await SellerVerificationPolicyHead.collection.deleteMany({ market });
+    await SellerVerificationPolicy.collection.deleteMany({ market });
+    await SellerAgreementVersion.collection.deleteMany({ key });
     await SellerVerificationCase.collection.deleteMany({ applicationId: app });
     await SellerApplication.collection.deleteOne({ _id: app });
     await AuditEvent.collection.deleteMany({ $or: [audit, { targetType: "session_authority", scopeId: { $in: users.map(id => id.toHexString()) } }] });
