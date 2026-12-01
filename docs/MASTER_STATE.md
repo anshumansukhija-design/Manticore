@@ -1526,3 +1526,18 @@ Schedule workflow modernization as a separate verified batch.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1.
 - Prior evaluator batch identifier retained unchanged.
+
+
+## SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1 — verified
+
+- Head: 4823f2b2c94e8a422ebf00ba09f7c005bcb6230b.
+- CI 46709187727 completed successfully.
+- 105 combined targeted local tests passed.
+- Immutable evidence submission and review records.
+- Exact revision binding, controlled review decisions,
+  replacement isolation, expiry and revocation checks.
+- Protected asset/source/rationale references are opaque.
+- Actual protected storage and authoritative evidence
+  selection remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional verification subject management.

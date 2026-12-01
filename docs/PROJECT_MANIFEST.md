@@ -3961,3 +3961,66 @@ belongs to the pure evaluator milestone. Preserve that
 historical record. This persistence batch uses a new
 unique identifier. The earlier duplicate-name guard
 stopped before implementation.
+
+
+### SELLER-VERIFICATION-SUBJECT-SERVICE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+4823f2b2c94e8a422ebf00ba09f7c005bcb6230b.
+CI 46709187727 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-application.ts
+- src/lib/server/auth/seller-application-input.ts
+- src/lib/server/services/seller-application-service.ts
+- src/lib/server/models/seller-verification-subject.ts
+- src/lib/server/models/seller-verification-subject.test.ts
+- src/lib/server/services/seller-verification-subject-service.ts
+- src/lib/server/services/seller-verification-subject-service.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+- docs/API_CONTRACTS.md
+
+Introduce a server-controlled application identity revision.
+Increment it when normalized business name or seller type
+changes through existing draft-edit or submission operations.
+Ordinary status and review changes do not increment it.
+
+Add a subject revision pointer to the application.
+Bind immutable subjects to the source identity revision.
+Use an application document write and expected subject
+revision for transactional subject creation.
+
+Restrict creation/replacement to owned active applications
+in draft or needsInformation state. Require trusted market
+authorization. Do not install a permissive default.
+
+Reuse the current subject only when application identity,
+market and seller type remain unchanged.
+
+Record subject creation and attributed audit atomically.
+Never accept client owner, seller type, approval or
+identity revision assertions.
+
+Legacy applications may initialize identity revision 1
+and subject revision 0 because this foundation has no
+prior production subject writer. Unbound historical subject
+records must fail closed, not be silently upgraded.
+
+No HTTP routes, live market authorization adapter,
+document upload, evidence acceptance, grants, migrations,
+deployment, provider activation or main merge.
+
+Database integration tests and concurrent account
+revocation ordering remain separate acceptance gates.
