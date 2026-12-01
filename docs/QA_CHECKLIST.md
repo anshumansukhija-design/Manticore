@@ -858,3 +858,8 @@ Assignment 004 manager review: remote CI 46679401457 verified; local Chromium an
 
 
 Assignment 005 manager review: exact-head remote CI 46685363383 passed; local browser and test counts agent-reported. Add private draft denial to reviewer eligibility, historical acceptance policy/scope/seller-type validation, monotonic concurrent publication and reacceptance, trusted artifact integrity and ingestion boundary, consistent applicant snapshot, lifecycle and durable redirect attempt coverage. Maintain operational gates.
+
+
+### MANTICORE-DIRECT-006A
+- [ ] Observe exact source CI 46687912368 on 746c52f0d78ff66a76fd0bcd5fd3691b434f9913; verify new assertions for admin draft denial, scope change and missing historical acceptance policy, preserving existing tests.
+- [ ] Resolve coherent applicant snapshot, policy publication and scoped reacceptance/retention before enabling applicant writes. No new live acceptance.
