@@ -845,3 +845,6 @@ Assignment 003 manager review: exact-head CI 46675385186 passed; manager reviewe
 - [x] Verify atomic lifecycle rollback/reactivation and that administrator and system revocation records identify the actual actor and affected account separately.
 - [x] Verify safe applicant history rendering, receipt time and permission/unavailable messages. Chromium synthetic coverage exercised privacy, narrow/wide layouts, administrator keyboard detail focus and revoked access.
 - [ ] Verify live-provider readiness, comprehensive browser accessibility and operational acceptance.
+
+
+Assignment 004 manager review: remote CI 46679401457 verified; local Chromium and RAM-backed workload results agent-reported. Add stale pre-recovery authentication attempts, identity unlink vs challenge/issuance, authorized lifecycle attribution, digest retirement/inventory, neutral evidence/agreements validation, concurrent acceptance/version change and fail-closed eligibility tests. No live acceptance inferred.
