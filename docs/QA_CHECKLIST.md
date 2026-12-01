@@ -782,3 +782,10 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [ ] Observe successful exact-head lint, model/unit, MongoDB integration, typecheck, build and admin UI tests.
 - [ ] Confirm actual loopback transaction rollback, concurrency, ownership and resubmission checks pass; before live use resolve account-revocation serialization, subsequent writer monotonic CAS, complete onboarding/approval/tenant isolation and provider/browser acceptance.
 - [x] Previous auth correction and documentation CI 46657031309 / 46657257814 passed; no provider enabled.
+
+
+## Requirements expansion QA delta — 2026-12-01
+- [x] Seller submit/resubmit registration head `990347d6bb3f1ef202ef4af317028be4b9fae144` CI 46657778726 and previous documentation head `1e35648cc066c23dd4abda53d400deff15899e2f` CI 46658003665 succeeded. This is automated evidence only.
+- [x] Canonical scope §§1–84 and 40 distinct new extension IDs registered; §47.9/§72 exclusions preserved, targeted wording corrections applied.
+- [ ] Verify exact-head documentation CI and all changed paths. New extension acceptance criteria remain unevidenced until relevant implementation and checks.
+- [ ] Apply QA-EXT-01/02/03 to critical flows; SEC-EXT-01–04 to security and identity; REG-EXT to approved market/category. Retain all 17 mandatory QA gates. No candidate feature or legal compliance certified by this documentation batch.
