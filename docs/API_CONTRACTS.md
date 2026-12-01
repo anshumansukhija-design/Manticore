@@ -309,3 +309,36 @@ No HTTP endpoint has been added. Server-only submitSellerApplication accepts exa
 
 ## Internal seller draft creation and latest-owned read (2026-12-01)
 No HTTP endpoint added. createSellerApplicationDraft(input) accepts strictly businessName and sellerType (individual/business), trusted server session only. First draft is version 1; after withdrawal only, previous version + 1; existing nonwithdrawn latest record conflicts. Rejected reapplication requires separate policy. Concurrent duplicate insert maps to conflict; recover by reading current application. readLatestSellerApplication() needs no client owner ID; active account and latest owned version checked within transaction; empty result application:null. Both return {ok:true,application:{applicationId,applicationVersion,businessName,sellerType,status,updatedAt,submittedAt}} (submittedAt nullable, timestamps canonical UTC ISO), or {ok:false,code} using existing failure codes. No reviewer note, internal reviewer ID, owner ID or grant/profile fields. Draft + audit atomic; no public access, KYC/approval, draft edit or withdrawal yet. Revocation serialization and deployed index verification required before live operation. Implementation `bb24a6469a932c2c964d4d064ce782d344295ba1`; CI pending observation.
+
+
+## Internal seller verification candidate management
+
+Operation: appendSellerVerificationPolicyRevision.
+
+Strict input:
+- marketId
+- sellerType
+- expectedRevision
+- requirements
+- changeReason
+
+Actor is derived from trusted server authentication.
+Active platform administrator required.
+
+Expected revision zero is initial creation only.
+Existing candidates require exact latest revision.
+
+Success returns policyId, revisionId, policyRevision and
+status candidate. No publication or seller approval.
+
+Identity/revision writes and attributed audit use one
+database transaction. Unique indexes prevent duplicate
+market/entity identities and competing revision numbers.
+
+Safe failures: invalid, unauthenticated, forbidden,
+conflict and unavailable.
+
+No HTTP route exposed. Unit tests do not establish actual
+MongoDB rollback or concurrent uniqueness behavior.
+Integration testing, index deployment, step-up and concurrent
+authorization revocation ordering remain pre-live gates.
