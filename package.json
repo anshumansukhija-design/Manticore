@@ -16,6 +16,7 @@
     "bootstrap:first-admin": "node --conditions=react-server --env-file-if-exists=.env --import=tsx src/lib/server/scripts/bootstrap-first-admin.ts"
   },
   "dependencies": {
+    "jose": "6.2.18",
     "mongoose": "^9.13.1",
     "next": "^16.4.6",
     "next-auth": "^5.0.0-beta.32",
