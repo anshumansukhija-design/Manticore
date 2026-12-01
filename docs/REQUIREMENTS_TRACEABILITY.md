@@ -1191,3 +1191,6 @@ Assignment 004 manager review: exact head fddabbdac5d60a5b6c0b084b52b3f3b6206c62
 ### MANTICORE-CODEX-005 — SEL-EXT-01 / SEC-EXT-03
 
 SEL-EXT-01 partial. Added neutral policy versions with stable requirement keys, evidence metadata/validity/CAS and immutable review events, immutable exact agreement versions and digest-bound owner acceptances, material reacceptance floors and structured eligibility blockers. Applicant read-only projection shows safe status. Operational configuration, authorized document handling, delegated signer policy and live acceptance remain open. SEC-EXT-03 partial. Linked-account issuance context captures generation before verification; coordinated lifecycle/account-wide invalidation changes generation and stale attempts fail closed. No provider callback or recovery endpoint was connected.
+
+
+Assignment 005 manager review: exact head 8023b02116625cff9012a72b2694902b8ec07d82, CI 46685363383 succeeded. SEL-EXT-01 and SEC-EXT-03 partial: tested neutral verification/acceptance structure and process-local linked attempt generation; publication, approved artifact/signer/scope, draft privacy, consistent applicant view, durable provider transport, actual collection/approval/live acceptance remain open. See MASTER_STATE. Not integrated into canonical branch.
