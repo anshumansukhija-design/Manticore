@@ -799,3 +799,88 @@ approvals and database permission boundaries.
 
 No actual agreement terms, commission rates,
 provider activation or production access introduced.
+
+
+## Internal seller agreement preparation and acceptance
+
+Operation: prepareSellerAgreement.
+
+Strict input: applicationId.
+
+Require an active authenticated owner with a current
+draft or needsInformation application and matching
+current identity/verification subject.
+
+Select exact applicable effective agreement using the
+existing resolver inside the parent transaction.
+
+Require mandatory governance validation and a trusted
+preparePresentation adapter that retrieves genuine
+immutable content and prepares an exact scoped
+presentation record.
+
+Verify SHA-256 of both UTF-8 documents independently.
+Each plain-text document is bounded to 256 KiB.
+The future UI must render escaped plain text, not HTML.
+
+Return permitted agreement metadata, content, application
+concurrency token and prepared presentation reference.
+
+A prepared reference does not prove delivery, reading,
+signer authority or assent.
+
+Operation: acceptSellerAgreement.
+
+Strict command contains applicationId,
+expectedUpdatedAt, expectedSubjectRevision,
+expectedAgreementRevisionId, expectedAgreementVersion,
+expectedPublicationSequence, expectedAgreementDigest,
+expectedFeeTermsDigest, presentationRecordId and
+explicit accept=true.
+
+All client-supplied versions and fingerprints are
+concurrency expectations, not authority.
+
+Mandatory authorizeAcceptance adapter verifies genuine
+presentation, exact document identity, authenticated
+signer authority, express acceptance, applicable notice,
+required authentication and concurrent revocation
+ordering. No production default exists.
+
+Accept only the authenticated application owner in
+editable onboarding states. Delegated signers and
+post-approval agreement changes are separately gated.
+
+Refresh governance validation and reject stale
+agreement identity or expired authorization.
+
+Reject duplicate acceptance in the same application,
+application version, subject and agreement scope.
+
+Advance application concurrency token and append
+immutable acceptance and attributed audit atomically.
+
+Success returns a bounded receipt with exact agreement,
+application, subject, acceptance timestamp and new token.
+
+No internal signer authority, notice, content storage
+or governance record identifiers appear in the receipt.
+
+Already-accepted denotes stored historical acceptance,
+not a new finding of legal validity.
+
+Production presentation and authorization adapters,
+actual approved terms, notice delivery, protected storage,
+scheduled publication and post-approval reacceptance
+remain outstanding.
+
+Snapshot reads and application CAS do not themselves
+serialize against concurrent publication or account
+revocation. Trusted authorization must establish
+that ordering before live use.
+
+Database integration and protected frontend/API
+connections remain required.
+
+No live seller approval, access grant or profile
+creation occurs in either operation.
