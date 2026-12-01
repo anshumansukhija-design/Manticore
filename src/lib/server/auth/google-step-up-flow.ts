@@ -6,7 +6,7 @@ import { z } from "zod";
 import { getCurrentAccount, hasCurrentPlatformRole } from "./current-account";
 import { getAuthMethodReadiness } from "./auth-method-readiness";
 import { buildAuthMethodSettingsCommand } from "./auth-method-settings-command";
-import { digestAuthMethodSettingsCommand, getAuthMethodSettingsSnapshot } from "../services/auth-method-settings-service";
+import { digestAuthMethodSettingsCommand, getAuthMethodSettingsSnapshot, matchesRecordedAuthMethodRevision, readRecordedAuthMethodRevision } from "../services/auth-method-settings-service";
 import { createAdminStepUpChallenge, completeAdminStepUpChallenge } from "./admin-step-up-challenge";
 import { buildGoogleStepUpAuthorizationUrl, verifyGoogleStepUpCallback } from "./google-step-up-adapter";
 
@@ -79,12 +79,14 @@ const commandSchema = z.object({
   expectedRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
   methods: z.array(z.unknown()),
   changeReason: z.string().trim().min(8).max(500),
+  rollbackRevision: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER).optional(),
 }).strict();
 
 type Dependencies = {
   config?: typeof acceptedConfig;
   admin?: typeof currentAdmin;
   snapshot?: typeof getAuthMethodSettingsSnapshot;
+  recorded?: typeof readRecordedAuthMethodRevision;
   readiness?: typeof getAuthMethodReadiness;
   challenge?: typeof createAdminStepUpChallenge;
   verify?: typeof verifyGoogleStepUpCallback;
@@ -108,6 +110,8 @@ export async function beginGoogleAdminStepUp(input: unknown, deps: Dependencies 
       readiness: (deps.readiness ?? getAuthMethodReadiness)(),
     });
     if (!command) return null;
+    if (command.rollbackRevision !== undefined && !matchesRecordedAuthMethodRevision(command,
+      await (deps.recorded ?? readRecordedAuthMethodRevision)(command.rollbackRevision))) return null;
     const challenge = await (deps.challenge ?? createAdminStepUpChallenge)({
       actorId: admin.account.id, sessionId: admin.sessionId, provider: "google",
       commandDigest: digestAuthMethodSettingsCommand(command),
