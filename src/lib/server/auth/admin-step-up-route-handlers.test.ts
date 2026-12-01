@@ -104,3 +104,28 @@ test("callback rejects missing attempt, non-admin, rate limit, failed verificati
   assert.equal((await createAdminStepUpRouteHandlers(deps).GET(callback(attempt, "https://foreign.test" + callbackPath))).status, 403);
   assert.equal(calls, 0);
 });
+
+
+test("callback rejects ambiguous or malformed attempt cookies before provider exchange", async () => {
+  let calls = 0;
+  const handlers = createAdminStepUpRouteHandlers({
+    ...defaults, finish: async () => { calls++; return defaults.finish(); },
+  });
+  for (const cookie of [
+    `${STEP_UP_ATTEMPT_COOKIE}=${attempt}; ${STEP_UP_ATTEMPT_COOKIE}=${attempt}`,
+    `${STEP_UP_ATTEMPT_COOKIE}=${attempt}; ${STEP_UP_ATTEMPT_COOKIE}=other`,
+    `${STEP_UP_ATTEMPT_COOKIE}=bad%20value`,
+    `${STEP_UP_ATTEMPT_COOKIE}=${"x".repeat(3801)}`,
+  ]) {
+    const result = await handlers.GET(new NextRequest(origin + callbackPath, { headers: { cookie } }));
+    assert.equal(result.headers.get("location"), origin + "/admin/settings/authentication?stepUp=failed");
+    assert.equal(result.cookies.get(STEP_UP_ATTEMPT_COOKIE)?.maxAge, 0);
+    assert.equal(result.cookies.get(STEP_UP_PROOF_COOKIE)?.maxAge, 0);
+  }
+  assert.equal(calls, 0);
+  const result = await handlers.GET(new NextRequest(origin + callbackPath, {
+    headers: { cookie: `other=unrelated; ${STEP_UP_ATTEMPT_COOKIE}=${attempt}` },
+  }));
+  assert.equal(result.headers.get("location"), origin + "/admin/settings/authentication?stepUp=success");
+  assert.equal(calls, 1);
+});

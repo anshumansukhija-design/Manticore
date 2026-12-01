@@ -89,9 +89,13 @@ export function createAdminStepUpRouteHandlers(deps: Dependencies = {}) {
     let maxAge = 0;
     try {
       const admin = await account();
-      const attempt = request.cookies.get(STEP_UP_ATTEMPT_COOKIE)?.value;
+      // Do not let cookie parsing collapse duplicate attempts into one value.
+      const attempts = (request.headers.get("cookie") ?? "").split(";")
+        .map((part) => part.trim()).filter((part) => part.startsWith(STEP_UP_ATTEMPT_COOKIE + "="))
+        .map((part) => part.slice(STEP_UP_ATTEMPT_COOKIE.length + 1));
+      const attempt = attempts.length === 1 ? attempts[0] : null;
       if (admin && hasCurrentPlatformRole(admin, "admin") && attempt &&
-          attempt.length <= 3800 && request.url.length <= 8192 &&
+          attempt.length <= 3800 && /^[A-Za-z0-9_.-]+$/.test(attempt) && request.url.length <= 8192 &&
           await allow(admin.id, "callback")) {
         const result = await finish(attempt, request.url);
         if (result && /^[a-f0-9]{64}$/.test(result.proof)) {
