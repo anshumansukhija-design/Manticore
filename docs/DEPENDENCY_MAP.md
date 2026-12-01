@@ -498,3 +498,48 @@ Internal transactional submit/resubmit is implemented, new CI not observed. Next
 
 ## Seller onboarding dependency delta — draft/read (2026-12-01)
 Draft creation/latest-owned retrieval implemented; verify CI. Next add save/edit and withdrawal in the existing service with server-derived actor, active owned record, strict expectedUpdatedAt monotonic CAS and atomic audit; no direct status setters. Then admin review lifecycle with separate approved applicant-safe feedback and evidence/agreements, scoped grants/profile and protected UI/API. SEL-EXT-01 and SEC-EXT-03 remain full acceptance gates. Reject reapplication until governed policy; no additional commercial feature authorization.
+
+## MANTICORE-CODEX-001 seller administration
+
+The read-only admin queue and details depend on canonical sessions and transaction-local authorization. The workspace exposes no seller-application writes. SEC-EXT-03 requires sensitive writers and account, session and grant revokers to share a transactional authorization fence or equivalent ordering mechanism. Snapshot reads of authorization records alone do not create a conflict with a concurrent revocation when the writer updates only the application and audit rows. Design and verify the shared ordering across all relevant writers before exposing review mutations.
+
+Before pilot access, verify query plans, index rollout and workload, and exercise authorized keyboard/mobile flows. Applicant feedback codes are status-only. Actionable evidence requests and provider-independent agreement workflows need approved evidence categories, template/version scope, acceptance and retention rules, and exact implementation paths.
+
+## MANTICORE-CODEX-002 authorization ordering
+
+Existing seller application writes and authentication-settings mutations now write an internal token on the active account and, for administrator writes, the exact active platform grant before changing business records. A suspension, closure, deletion or revocation on those same documents conflicts with a stale transaction. MongoDB retries the whole transaction, including authorization; command denials and audit failures roll back the touch. Scoped seller grant support is tested as a primitive. There is no live seller mutation using it.
+
+Remaining SEC-EXT-03 dependencies: stateless Auth.js sessions have no durable revocation/inventory record. Define per-session invalidation and account-wide invalidation, ensure reactivation cannot revive stale sessions, and put session authorization and revokers in the same ordering contract. Apply that contract to provider callbacks and proof issuance/consumption as appropriate, audit revocation and lifecycle writes, and test all exposed mutation paths before activation.
+
+## MANTICORE-CODEX-003 session authority coverage
+
+| Path | Persisted authority and ordering | Remaining gate |
+| --- | --- | --- |
+| Internal authenticated issuance, rotation, individual and account-wide revocation | The active account write serializes with issuance; session and audit records commit together. Rotation retires the old binding, preserves absolute expiry and rejects reuse through the unique digest index. | Provider/cookie lifecycle and authenticated revocation entry points are not wired. Establish retention for retired digests. |
+| Administrator authentication settings mutation | Account, session and grant writes occur before proof consumption, settings CAS and audit in the transaction. | Live readiness and scoped step-up issuance still gated. |
+| Applicant workspace read | Verified Auth.js session, matching persisted authority, active account and owner-only projection. | Existing applicant mutation commands still require a transactional session check before exposure. |
+| Seller write and administrator seller reads | Existing account/grant protection and explicit read/write repositories. | Session fence in every seller writer, and durable session checks for existing administrator read surfaces, remain open. |
+| Provider callbacks, recovery, credential change, suspension/reactivation workflows, step-up issuance | Existing gates and proof binding remain in place. | Wire trusted issuance after authentication acceptance, coordinate account-wide revocation in the same transaction as lifecycle changes, and deny stale session bindings before proof issuance. |
+
+Legacy JWTs have no authority record. Participating paths deny them. No migration may create records from legacy JWTs alone. Current Auth.js session callbacks still expose the existing binding identifier to the session consumer. It is not a bearer credential and never replaces verification of the encrypted JWT. Review removing it from client-visible responses when integrating issuance. Session revival after a status-only suspension/reactivation is still possible wherever a lifecycle writer skips account-wide invalidation.
+
+## MANTICORE-CODEX-004 session coverage
+
+| Operation | Participating boundary | Remaining prerequisite |
+| --- | --- | --- |
+| Authentication settings write | Account, session and grant fences precede command-bound proof consumption, settings CAS and audit. All denials abort. | Live providers and readiness remain gated. |
+| Applicant draft, edit, submit/resubmit and withdrawal | Existing internal transactions now fence account and matching persisted session before ownership and state changes. | Provider issuance, public route activation and approved lifecycle evidence remain gated. |
+| Seller review start and decision | Account, session and administrator grant fences precede review CAS and audit. | Public review write routes remain gated. |
+| Applicant status/history and administrator seller queue/detail | Snapshot-authorize account and persisted session before owner or administrator data access. Applicant history selects only allowlisted successful event types and dates. | Full cross-version workflow, cursor stability and search URL/log privacy. |
+| Shared current-account administrator surfaces and Google step-up | Snapshot-authorize account/session and grants; challenge and proof creation transaction fences account, session and administrator grant. | Trusted live issuance and provider identity lifecycle controls. |
+| Internal revocation and account lifecycle | Authenticated self/admin or explicit trusted system actor is recorded separately from the affected account. Internal lifecycle CAS invalidates sessions and appends immutable audit in the same transaction. | Connect trusted recovery, credential changes and provider callbacks; define secure inventory, retirement and digest retention. |
+
+No authority is issued from old JWTs. Existing Auth.js client-visible binding remains an identifier, not a standalone credential; remove it from client-visible responses when provider integration can verify the separate server-only path. No live provider, account-lifecycle endpoint, applicant mutation endpoint, seller approval or grant activation was introduced.
+
+### MANTICORE-CODEX-005 dependencies
+
+Verification and agreement commands depend on a trusted market assignment, immutable validated policy versions, a single current head, and exact immutable agreement version records. Tests use synthetic fixtures. The applicant page reports unavailable configuration when these inputs do not exist. Add approved policy publication, artifact verification/storage, retention and delegated-signer decisions before allowing live collection or agreement acceptance. Approval, seller grants and shop activation remain downstream.
+
+For linked authentication, begin an attempt before verification and finish only with matching, trusted provider claims. The process-local attempt handle is a foundation for the same-process flow only. The provider callback, persistent redirect attempt transport, identity unlink/recovery entry points, binding privacy and inventory/retirement remain open. Any future unlink/recovery writer must advance the same account generation and revoke authority atomically; step-up is already gated by active authority.
+
+SellerProfile, Shop and shop-scoped grants already exist. The next shop-management batch can build owner/scoped read and edit boundaries on those models after separately approving profile creation, shop lifecycle transitions and activation rules. It must not derive grants from the structural eligibility result.

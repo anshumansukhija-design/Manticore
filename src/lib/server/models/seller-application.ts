@@ -15,6 +15,7 @@ const sellerApplicationSchema = new Schema({
     default: "draft",
     required: true,
   },
+  verificationWriteToken: { type: String, select: false },
   submittedAt: { type: Date, default: null },
   reviewedBy: { type: Schema.Types.ObjectId, ref: "UserAccount", default: null },
   reviewedAt: { type: Date, default: null },
@@ -56,7 +57,8 @@ sellerApplicationSchema.index({ userId: 1 }, {
   unique: true,
   partialFilterExpression: { status: { $in: ["draft", "submitted", "underReview", "needsInformation"] } },
 });
-sellerApplicationSchema.index({ status: 1, submittedAt: -1 });
+sellerApplicationSchema.index({ status: 1, submittedAt: -1, _id: -1 });
+sellerApplicationSchema.index({ submittedAt: -1, _id: -1 });
 sellerApplicationSchema.index({ userId: 1, status: 1 });
 
 export const SellerApplication =

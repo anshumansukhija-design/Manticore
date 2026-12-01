@@ -1159,3 +1159,62 @@ Partial, implemented/unverified for new review-start code at `2a92d52a1ae488db6c
 
 ### SEL-01 / SEL-EXT-01 — non-approval review decision increment (2026-12-01)
 Prior review start automated CI 46663728939 passed. New decision service/test head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`: partial, implemented/unverified. Admin needs-information/rejection only, self-review denied, private reason retained in immutable attributed audit, no private reviewer data in applicant DTO. Existing resubmission behavior and rejection reapplication restriction preserved. Evidence: exact approved source paths and tests written; new CI pending. Actionable applicant-facing feedback remains unmet; separate controlled feedback/evidence contract required. Other pre-live dependencies: queue/read, assignment/conflict policy, evidence/agreements, approved seller profile/grants, revocation ordering SEC-EXT-03, audit access/retention, appeal/reapplication and protected UI/API. No live acceptance.
+
+### MANTICORE-CODEX-001 — SEL-01, SEL-10, SEL-EXT-01, ADM-07/08, SEC-EXT-03
+
+Partial. The internal read and status-only feedback slices passed local verification and implementation CI [46669500480](https://github.com/anshumansukhija-design/Manticore/actions/runs/46669500480) on `cde0338590ee99c2ac2f2fe113d3dc918bc01966`. The manifest scopes the admin read service, seller application model indexes, loopback integration tests and protected read-only admin workspace. Queue pages and history are bounded, drafts stay applicant-private, and the applicant feedback interface emits only status-derived codes. Approved evidence categories and controlled messages, revocation ordering for exposed mutations, restricted audit access, browser acceptance, verification and agreement workflows, final approval/profile/grants and live acceptance remain open. See the manager review in `MASTER_STATE.md` for assignment verification and checkpoints and `DEPENDENCY_MAP.md` for the mutation dependency.
+
+
+Manager-reviewed submission head fd3bafdc50832a491a736c976bae9a18750a9017: exact-head CI 46669923868 passed. Automated verification applies to read-only queue/detail and status feedback plus lifecycle regression; not integrated into canonical feature branch and not live accepted. SEC-EXT-03, browser/scale/privacy and controlled actionable feedback remain outstanding; see current master handoff.
+
+### MANTICORE-CODEX-002 — SEC-EXT-03, ADM-07/08, SEL-EXT-01
+
+SEC-EXT-03 partial. Account/grant ordering verified in isolated MongoDB for seller review, account lock/closure and competing grant revocation. Existing seller application mutations and authentication settings writes participate; session invalidation, live revocation routes and complete lifecycle ordering are open. ADM-07/08 partial. Added read-only seller workspace regressions, cap and empty-page recovery, detail URL search minimization and unavailable sign-in messaging. SEL-EXT-01 partial. The owner-only progress view exposes the existing application token and status-derived next step and feedback. Evidence requirements, document handling, agreement terms/acceptance, appeals, administrative verification and live acceptance remain gated. See the Assignment 002 manager review in MASTER_STATE.md for exact checkpoints and verification.
+
+
+Assignment 002 manager review: exact head 24de8319486bc9efba4effa8715d652fe4a81543, CI 46673086182 success. SEC-EXT-03, ADM-07/08 and SEL-EXT-01 remain partial: automated-tested account/grant ordering and read-only workspace/progress only; session invalidation, actionable feedback, agreements, verification, approval and pilot/live acceptance remain open. Not integrated into canonical branch.
+
+### MANTICORE-CODEX-003 — SEC-EXT-03 / SEL-EXT-01
+
+SEC-EXT-03 partial. Persistent authorities cover internal issuance, expiry, audited rotation and individual/account-wide revocation, and transaction-local settings authorization. The applicant read checks authority; legacy JWTs without a stored record are denied on participating paths. Dependency map records exact coverage and uncovered provider, lifecycle, seller mutation and administrator read paths. SEL-EXT-01 partial. Read-only applicant workspace displays the owned draft or lifecycle status, version, last submission and safe guidance. Evidence, agreements, full history, executable resumability, appeals and approval remain gated.
+
+
+Assignment 003 manager review: exact submission a92dfd7c18461d4fb2e47197de65a8c546c7d088, CI 46675385186 success. SEC-EXT-03 / SEL-EXT-01 remain partial, automated verified only for implemented authority primitives, settings fence and read-only applicant workspace. Full coverage, denial rollback, attribution, issuance/recovery, seller mutation integration, browser tests and evidence/agreements remain open. Not integrated or live accepted; see MASTER_STATE.
+
+### MANTICORE-CODEX-004 — SEC-EXT-03 / SEL-EXT-01
+
+SEC-EXT-03 partial. Persisted account/session authorization now participates in existing seller application transactions and administrator reads; step-up challenge/proof creation and settings changes fence authority and roll back denials. Revocation distinguishes actor and affected account. Internal lifecycle transitions invalidate session records atomically and preserve immutable evidence. Provider issuance, cross-device inventory, public recovery and credential changes, and accepted provider operations remain open. SEL-EXT-01 partial. Protected owner progress includes bounded audit-derived event labels and dates for the latest version. Executable onboarding, evidence/verification, agreements, appeals and pilot acceptance remain gated.
+
+
+Assignment 004 manager review: exact head fddabbdac5d60a5b6c0b084b52b3f3b6206c6259, CI 46679401457 succeeded. SEC-EXT-03 and SEL-EXT-01 partial: existing participating read/write boundaries and current-version safe history automated verified; no live issuance, executable onboarding, evidence/agreements or full acceptance. Neutral versioned evidence and agreement structure is within canonical SEL-EXT-01; legal and market configuration remain gated. See current MASTER_STATE.
+
+### MANTICORE-CODEX-005 — SEL-EXT-01 / SEC-EXT-03
+
+SEL-EXT-01 partial. Added neutral policy versions with stable requirement keys, evidence metadata/validity/CAS and immutable review events, immutable exact agreement versions and digest-bound owner acceptances, material reacceptance floors and structured eligibility blockers. Applicant read-only projection shows safe status. Operational configuration, authorized document handling, delegated signer policy and live acceptance remain open. SEC-EXT-03 partial. Linked-account issuance context captures generation before verification; coordinated lifecycle/account-wide invalidation changes generation and stale attempts fail closed. No provider callback or recovery endpoint was connected.
+
+
+Assignment 005 manager review: exact head 8023b02116625cff9012a72b2694902b8ec07d82, CI 46685363383 succeeded. SEL-EXT-01 and SEC-EXT-03 partial: tested neutral verification/acceptance structure and process-local linked attempt generation; publication, approved artifact/signer/scope, draft privacy, consistent applicant view, durable provider transport, actual collection/approval/live acceptance remain open. See MASTER_STATE. Not integrated into canonical branch.
+
+
+MANTICORE-DIRECT-006A — SEL-EXT-01 partial, implemented pending verification at 746c52f0d78ff66a76fd0bcd5fd3691b434f9913. Submitted-only administrator visibility and historical agreement scope checks with regression assertions. Source CI 46687912368 pending observation. Agreement acceptance uniqueness across changed scope, complete applicant snapshot, publication, artifact verification, operational configuration and acceptance remain open. No live activation. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006A automated-test verified (CI 46687912368). MANTICORE-DIRECT-006B SEL-EXT-01 remains partial: coherent owner snapshot with application/history and verification, source b9a40821abfaac5af6028bcaa9ba4dd8aa1a3f30, new CI pending confirmation. Publication, artifact verification, scope-specific reacceptance, evidence consistency, executable onboarding, shop management and operational acceptance remain open. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006B automated-test verified by CI 46688767436. MANTICORE-DIRECT-006C SEL-EXT-01 partial: internal policy publication and initial trusted market assignment with synthetic tests at b95e2129b6eee10798dc5e7163fb2018fccd5a2d; CI 46689627845 in_progress . No operational approval/configuration integration, artifact verification, activation or full acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006C automated-test verified by CI 46689627845. MANTICORE-DIRECT-006D SELLER-IDENTITY-01 / SHOP-IDENTITY-01 / SEL-01/03 / QA-01 / SEC-EXT-03 partial: owner profile and exact-grant shop detail/bounded list, implemented pending CI at 982cc41c320b14a1c6cd7ec13692400ed950566b. No write/lifecycle/approval/permission issuance, UI, performance or live acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006D original CI failed due to synthetic slug fixture; correction 12d13e124e3013168491e7c95bef40165802522c CI 46690992243 core checks passed at observation. MANTICORE-DIRECT-006E SELLER-IDENTITY-01 / SHOP-IDENTITY-01 / SEL-01/03 / QA-01 / SEC-EXT-03 partial: internal draft metadata edits with ownership, exact grant, session/parent fencing and atomic audit at 219c7700b487dd262fd805d57ae6b33bf6d4c87d; CI 46691307380 in_progress . No public mutations, staff write policy, approval/lifecycle, UI or live acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006D corrected and 006E automated-test verified (CI 46690992243 and 46691307380). MANTICORE-DIRECT-006F SEL-01/03, SELLER-IDENTITY-01, SHOP-IDENTITY-01, QA-01, SEC-EXT-03, §57.6 partial: protected read-only seller workspace, combined snapshot, scoped shop list and applicant navigation at 794ee5fea20dab716ecf3fba7e573f840ac52997. CI 46692384762 in_progress . No executable UI editing, creation/approval, actual commerce metrics, full browser or live acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006F automated-test verified by CI 46692384762. MANTICORE-DIRECT-006G SEL-01/03, SHOP-IDENTITY-01, SELLER-IDENTITY-01, QA-01, SEC-EXT-03 and §§8,24,46.3,57.5–7 partial: gated internal draft shop creation and review submission/withdrawal at 872f8bbd728eb198f17bfffb1d58357ab0bfcdda. CI 46693386208 in_progress . No actual configuration, grant provisioning, shop approval/activation, public mutation or operational acceptance. See MASTER_STATE.
+
+
+MANTICORE-DIRECT-006G automated-test verified by CI 46693386208. MANTICORE-DIRECT-007A SEL-04 / LISTING-IDENTITY-01 / CAT-IDENTITY-01 / QA-01 / SEC-EXT-03 partial: internal owner-scoped listing pagination and governed draft creation/edit at 4ea9f05fb5725dab947b78314f8a7e1d6bdea3c7. CI 46694551128 in_progress . No complete catalogue matching, proposals, variant rules, review/publication, live market policy, bulk/import, UI or operational acceptance. See MASTER_STATE.

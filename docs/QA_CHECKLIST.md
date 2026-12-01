@@ -807,3 +807,93 @@ Source/test head `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86`. Written checks: can
 
 ### Seller non-approval decisions — internal acceptance (2026-12-01)
 Source head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; written tests for strict input and no approval bypass, admin and direct self-review denial, invalid/stale state, atomic audit failure rollback, competing decisions, resubmission reason retention, safe applicant projection and absence of seller grants. Prior review-start CI 46663728939 success. New exact-head CI not yet observed. Free-text rationale is private, must exclude credentials/evidence documents/personal identifiers; enforce audit access/retention and safe applicant message contract before live exposure. No live routes or activation.
+
+### MANTICORE-CODEX-001 seller administration
+
+- [x] Keep the CI regression assertions for resubmission, rationale retention and competing decisions. The fixture now uses the review-start repository.
+- [ ] Complete authorized browser and accessibility acceptance for queue navigation, filter submission, pagination and detail focus at mobile and desktop widths.
+- [ ] Confirm pilot query plans and index rollout at realistic scale. The literal name prefix is bounded by query time, and offset pagination can shift under concurrent writes.
+- [ ] Verify revocation ordering before exposing any review mutation and confirm approved applicant guidance before exposing actionable feedback.
+
+
+Manager independently inspected GitHub CI 46669923868 (success on fd3bafdc50832a491a736c976bae9a18750a9017) and the submitted source/tests. Automated verification accepted for this draft candidate only. Codex HTTP smoke is reported, not manager-executed; no authorized interactive browser acceptance. Add checks for offset cap recovery, URL search data/log redaction and controlled sign-in method selection before pilot. Preserve remaining security and lifecycle gates.
+
+### MANTICORE-CODEX-002 seller workspace and authorization
+
+- [x] Verify seller-specific UI regression cases for filtered links, pagination cap, first-page recovery, permission/service errors and detail markup.
+- [x] Explain isolated synthetic queue workload. On 9,000 rows, filtered page 1 examined 21 keys and 21 documents, page 100 examined 2,001 keys and 21 documents, and one literal case-insensitive prefix examined 2,100 keys and documents to return 21. The compound status/submission/ID index won these plans.
+- [x] Exercise authorized Chromium with isolated fixtures at 390px and 1366px. Verify keyboard filtering, page navigation, detail focus, absent reviewer rationale, anonymous access messaging and revoked-grant denial.
+- [ ] Verify pilot-volume and production index plans. Offset navigation can shift as records change. A stable cursor or snapshot design remains open.
+- [ ] Verify full session invalidation and authorized review mutation lifecycle before live use.
+
+
+Assignment 002 manager review: exact-head CI 46673086182 passed; manager inspected source/tests and CI job, did not rerun local Chromium/query workload. Existing reported synthetic evidence does not substitute for pilot acceptance. Add same-page filter focus, read/write repository isolation, session invalidation across retries/reactivation/recovery, proof/session binding and search privacy checks. Keep pre-live gates in SECURITY_CHECKLIST and MASTER_STATE.
+
+### MANTICORE-CODEX-003
+
+- [x] Verify loopback session authority expiry, foreign ownership, digest-only storage, rotation and replay, revoked stale snapshot retry, rollback and paired account suspension/reactivation without revival.
+- [x] Smoke test applicant workspace with synthetic authorized, revoked and anonymous sessions, private no-store response and no reviewer rationale in output.
+- [ ] Complete cross-device session inventory, provider and recovery ordering, protected seller mutations and browser accessibility acceptance before live operation.
+
+
+Assignment 003 manager review: exact-head CI 46675385186 passed; manager reviewed source and tests, did not independently rerun local smoke. Add negative tests for settings denial rollback of authority tokens, explicit actor/target audit attribution, session checks on every protected read/write, account lifecycle atomic invalidation, expiry/replay, issuance/recovery/step-up and applicant UI/browser. Preserve release gates.
+
+### MANTICORE-CODEX-004
+
+- [x] Verify denied settings transactions leave account/session tokens, settings, proof and success audit unchanged, including a retry after concurrent revocation.
+- [x] Verify applicant and administrator seller reads and writes deny revoked or unknown authority; verify step-up completion leaves its challenge unconsumed after revocation.
+- [x] Verify atomic lifecycle rollback/reactivation and that administrator and system revocation records identify the actual actor and affected account separately.
+- [x] Verify safe applicant history rendering, receipt time and permission/unavailable messages. Chromium synthetic coverage exercised privacy, narrow/wide layouts, administrator keyboard detail focus and revoked access.
+- [ ] Verify live-provider readiness, comprehensive browser accessibility and operational acceptance.
+
+
+Assignment 004 manager review: remote CI 46679401457 verified; local Chromium and RAM-backed workload results agent-reported. Add stale pre-recovery authentication attempts, identity unlink vs challenge/issuance, authorized lifecycle attribution, digest retirement/inventory, neutral evidence/agreements validation, concurrent acceptance/version change and fail-closed eligibility tests. No live acceptance inferred.
+
+### MANTICORE-CODEX-005
+
+- [x] Verify missing/corrupt configuration, foreign applicants, unauthorized review/evaluation, expired evidence, stale and duplicate evidence/acceptance, material reacceptance, policy-change transaction retry, audit rollback, and revoked session denial on isolated MongoDB.
+- [x] Verify read-only applicant requirement and agreement rendering without sensitive metadata. Synthetic Chromium exercised 390px/1366px, cross-account access and revoked sessions.
+- [x] Verify a linked attempt captured before recovery cannot issue fresh authority, including when recovery finds no previously active session.
+- [ ] Live configuration, provider acceptance, full browser acceptance and real data collection remain deferred.
+
+
+Assignment 005 manager review: exact-head remote CI 46685363383 passed; local browser and test counts agent-reported. Add private draft denial to reviewer eligibility, historical acceptance policy/scope/seller-type validation, monotonic concurrent publication and reacceptance, trusted artifact integrity and ingestion boundary, consistent applicant snapshot, lifecycle and durable redirect attempt coverage. Maintain operational gates.
+
+
+### MANTICORE-DIRECT-006A
+- [x] Observe exact source CI 46687912368 on 746c52f0d78ff66a76fd0bcd5fd3691b434f9913; verify new assertions for admin draft denial, scope change and missing historical acceptance policy, preserving existing tests.
+- [ ] Resolve coherent applicant snapshot, policy publication and scoped reacceptance/retention before enabling applicant writes. No new live acceptance.
+
+
+### MANTICORE-DIRECT-006B
+- [x] Confirm source CI for b9a40821abfaac5af6028bcaa9ba4dd8aa1a3f30; new integration assertions cover one owner snapshot under concurrent entity-type change, missing configuration, foreign and revoked access. Prior source 006A CI succeeded. No live acceptance.
+
+
+### MANTICORE-DIRECT-006C
+- [x] Confirm exact source CI for b95e2129b6eee10798dc5e7163fb2018fccd5a2d (46689627845 in_progress ); verify synthetic approval gate, role/owner checks, strict contents, CAS, audit rollback, immutable market binding and revoked access.
+- [ ] Establish actual approved configuration records, agreement artifacts, publication safeguards and remaining verification gates before live onboarding.
+
+
+### MANTICORE-DIRECT-006D
+- [ ] Verify exact source CI for 982cc41c320b14a1c6cd7ec13692400ed950566b (46690416547 in_progress ); synthetic owner/staff/foreign/admin, legacy ownership, cursor, revoked grant/session and suspension checks.
+- [ ] Verify query plans, bounded join performance, stale/corrupt relationship handling, write ordering and browser acceptance before operational exposure.
+
+
+### MANTICORE-DIRECT-006E
+- [x] Confirm correction workflow 46690992243 final conclusion (all core checks passed at observation); original CI 46690416547 failed synthetic slug privacy assertion, retained and strengthened in correction.
+- [x] Verify exact source CI for 219c7700b487dd262fd805d57ae6b33bf6d4c87d (46691307380 in_progress ); draft owner metadata CAS, strict inputs, staff/admin denial, audit rollback, concurrent parent suspension, revoked grant/session and no activation.
+
+
+### MANTICORE-DIRECT-006F
+- [x] Confirm exact source CI for 794ee5fea20dab716ecf3fba7e573f840ac52997 (46692384762 in_progress ); combined session/tenant isolation and view regression tests, no fake operational metrics.
+- [ ] Test actual HTTP cache headers, browser keyboard/focus and mobile layouts, cursor privacy, query plans and approved live authentication before pilot.
+
+
+### MANTICORE-DIRECT-006G
+- [x] Confirm exact source CI for 872f8bbd728eb198f17bfffb1d58357ab0bfcdda (46693386208 in_progress ); default-deny policy, ownership, quota race, unique slug, CAS, rollback, review transitions and revoked authority.
+- [ ] Before enabling: approve actual shop quota policy, transactional approval resolver, controlled grant provisioning/recovery, review assignment/moderation, lifecycle impact checks and public write security.
+
+
+### MANTICORE-DIRECT-007A
+- [ ] Confirm exact source CI for 4ea9f05fb5725dab947b78314f8a7e1d6bdea3c7 (46694551128 in_progress ); synthetic owner/tenant, policy denial, duplicate SKU, wrong variant, CAS, rollback, concurrent shop suspension/retry, pagination and revoked authority.
+- [ ] Before activation: full catalogue and market eligibility, moderation, catalogue-change concurrency, actual policy, query plans, idempotency and browser acceptance.

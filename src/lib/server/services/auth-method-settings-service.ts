@@ -8,9 +8,9 @@ import {
   AuthMethodSettings,
   type AuthMethodId,
 } from "../models/auth-method-settings";
-import { AccessGrant } from "../models/access-grant";
+import { fenceActiveSession } from "../auth/session-authority";
+import { fenceActiveGrant } from "../auth/transactional-authorization";
 import { AuditEvent } from "../models/audit-event";
-import { UserAccount } from "../models/user-account";
 import {
   buildAuthMethodSettingsCommand,
   type AuthMethodSettingsCommand,
@@ -58,7 +58,7 @@ type AuditInput = {
 export interface AuthMethodSettingsServiceRepository {
   connect(): Promise<void>;
   runTransaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T>;
-  findActiveAdmin(userId: string, session: ClientSession): Promise<AdminContext | null>;
+  findActiveAdmin(userId: string, session: ClientSession, sessionId: string): Promise<AdminContext | null>;
   ensureSettings(session: ClientSession): Promise<SettingsSnapshot>;
   compareAndSet(
     session: ClientSession,
@@ -249,12 +249,12 @@ export async function updateAuthMethodSettings(
   try {
     await repository.connect();
     return await repository.runTransaction(async (session) => {
-      const admin = await repository.findActiveAdmin(actorId, session);
+      const admin = await repository.findActiveAdmin(actorId, session, sessionId);
       if (!admin || !canAccessPlatformRole({
         accountStatus: admin.accountStatus, userId: actorId,
         requiredRole: "admin", grants: admin.grants,
       })) {
-        return { ok: false, code: "forbidden" };
+        throw new SettingsTransactionDenied("forbidden");
       }
 
       const current = await repository.ensureSettings(session);
@@ -347,31 +347,11 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
       }
     },
 
-    async findActiveAdmin(userId, session) {
-      const account = await UserAccount.findById(userId)
-        .select({ status: 1 })
-        .session(session)
-        .lean();
-      if (!account || account.status !== "active") return null;
-
-      const grantDocs = await AccessGrant.find({
-        userId,
-        role: "admin",
-        status: "active",
-        scopeId: null,
-      })
-        .select({ userId: 1, role: 1, status: 1, scopeId: 1 })
-        .session(session)
-        .lean();
-
-      const grants: TrustedAccessGrant[] = grantDocs.map((grant) => ({
-        userId: grant.userId.toString(),
-        role: "admin",
-        status: "active",
-        scopeId: null,
-      }));
-
-      return { accountStatus: account.status, grants };
+    async findActiveAdmin(userId, session, sessionId) {
+      const accountStatus = await fenceActiveSession(userId, session, sessionId);
+      if (!accountStatus) return null;
+      const grants = await fenceActiveGrant(userId, { role: "admin", scopeId: null }, session);
+      return { accountStatus, grants };
     },
 
     async ensureSettings(session) {

@@ -10,10 +10,6 @@ export const metadata: Metadata = {
 
 const plannedModules = [
   {
-    title: "Sellers and shops",
-    description: "Seller applications, verification, shop status and ownership controls.",
-  },
-  {
     title: "Catalogue and taxonomy",
     description: "Categories, product moderation, listing eligibility and catalogue quality.",
   },
@@ -90,6 +86,12 @@ export default async function AdminPage() {
         >
           Manage authentication methods
         </Link>
+        <Link
+          href="/admin/seller-applications"
+          className="ml-0 mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--line)] px-4 text-sm font-semibold text-[var(--green)] focus-visible:outline-2 focus-visible:outline-offset-2 sm:ml-3"
+        >
+          View seller applications
+        </Link>
       </section>
 
       <section aria-labelledby="admin-modules-title">
@@ -126,7 +128,7 @@ export default async function AdminPage() {
       </section>
 
       <p className="mt-10 rounded-lg border border-dashed border-[var(--line)] bg-white/60 p-4 text-sm leading-6 text-[var(--muted)]">
-        No administrative actions are available on this page yet. Each module will be added only after its
+        Administrative tools are added after their
         server-side permissions, audit requirements and acceptance tests are implemented.
       </p>
     </main>

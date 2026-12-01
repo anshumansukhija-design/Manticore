@@ -3,6 +3,9 @@ import { randomBytes } from "node:crypto";
 import { after, test } from "node:test";
 import mongoose, { Types } from "mongoose";
 import { connectToDatabase } from "../db";
+import { registerSessionAuthority, revokeSessionAuthority } from "./session-authority";
+import { SessionAuthority } from "../models/session-authority";
+import { AuditEvent } from "../models/audit-event";
 import { UserAccount } from "../models/user-account";
 import { AccessGrant } from "../models/access-grant";
 import { AuthIdentity } from "../models/auth-identity";
@@ -30,6 +33,10 @@ test("challenge lifecycle issues exactly one proof for a fresh linked admin call
   const context = { actorId: id, sessionId: random(), provider: "google" as const, commandDigest: random() };
   try {
     await UserAccount.create({ _id: actorId, email: id + "@example.test", emailVerified: new Date(), status: "active" });
+    await SessionAuthority.init();
+    assert.equal(await mongoose.connection.transaction(session => registerSessionAuthority(
+      id, context.sessionId, new Date(Date.now() + 300_000), session,
+    )), true);
     await AuthIdentity.create({ userId: actorId, provider: "google", providerAccountId: subject });
     assert.equal(await createAdminStepUpChallenge(context), null);
     const grant = await AccessGrant.create({ userId: actorId, role: "admin", scopeId: null, grantedBy: actorId });
@@ -95,11 +102,28 @@ test("challenge lifecycle issues exactly one proof for a fresh linked admin call
     } finally {
       await session.endSession();
     }
+    const pending = await createAdminStepUpChallenge(context);
+    assert.ok(pending);
+    const pendingRecord = await AdminStepUpChallenge.findOne({ actorId, consumedAt: null }).orFail();
+    const nextSecond = Math.ceil(pendingRecord.issuedAt.getTime() / 1000) * 1000;
+    const remainingPending = nextSecond - Date.now();
+    if (remainingPending > 0) await new Promise(resolve => setTimeout(resolve, remainingPending + 10));
+    assert.equal(await mongoose.connection.transaction(tx => revokeSessionAuthority(
+      id, context.sessionId, { kind: "system", purpose: "credential_change" }, tx,
+    )), true);
+    assert.equal(await createAdminStepUpChallenge(context), null);
+    assert.equal(await completeAdminStepUpChallenge({
+      ...callback, ...pending, authTime: Math.floor(Date.now() / 1000),
+    }), null);
+    assert.equal((await AdminStepUpChallenge.findById(pendingRecord._id))?.consumedAt, null);
+    assert.equal(await AdminStepUpProof.countDocuments({ actorId }), 1);
   } finally {
     await AdminStepUpProof.deleteMany({ actorId });
     await AdminStepUpChallenge.deleteMany({ actorId });
     await AuthIdentity.deleteMany({ userId: actorId });
     await AccessGrant.deleteMany({ userId: actorId });
+    await SessionAuthority.deleteMany({ userId: actorId });
+    await AuditEvent.collection.deleteMany({ targetType: "session_authority", scopeId: id });
     await UserAccount.deleteOne({ _id: actorId });
   }
 });

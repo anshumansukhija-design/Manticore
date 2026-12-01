@@ -1,3 +1,5 @@
+import { registerSessionAuthority, revokeSessionAuthority } from "../auth/session-authority";
+import { SessionAuthority } from "../models/session-authority";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { after, test } from "node:test";
@@ -83,7 +85,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
       emailVerified: new Date(),
       status: "active",
     });
-    await AccessGrant.create({
+    const grant = await AccessGrant.create({
       userId,
       role: "admin",
       scopeId: null,
@@ -92,6 +94,10 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
 
     const repository = createAuthMethodSettingsServiceRepository();
     const sessionId = randomBytes(32).toString("hex");
+    await SessionAuthority.init();
+    assert.equal(await repository.runTransaction(session => registerSessionAuthority(
+      suffix, sessionId, new Date(Date.now() + 300_000), session,
+    )), true);
     const stepUpProof = randomBytes(32).toString("hex");
     const input = {
       expectedRevision: 1,
@@ -123,6 +129,87 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     assert.deepEqual(wrongCommand, { ok: false, code: "forbidden" });
     assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
     assert.equal((await readProof())?.consumedAt, null);
+
+    const readTokens = async () => ({
+      account: (await UserAccount.findById(userId).select("+authorizationWriteToken"))?.authorizationWriteToken,
+      sessions: (await SessionAuthority.find({ userId }).sort({ _id: 1 }).select("+writeToken")).map(item => item.writeToken),
+    });
+    const beforeGrantDenied = await readTokens();
+    await AccessGrant.updateOne({ _id: grant._id }, { $set: {
+      status: "revoked", revokedBy: userId, revokedAt: new Date(),
+    } });
+    assert.deepEqual(await updateAuthMethodSettings(input, dependencies), { ok: false, code: "forbidden" });
+    assert.deepEqual(await readTokens(), beforeGrantDenied);
+    assert.equal((await readProof())?.consumedAt, null);
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.findOne({ requestId: successRequestId }).lean(), null);
+    await AccessGrant.create({ userId, role: "admin", scopeId: null, grantedBy: userId });
+
+    let attempts = 0;
+    const suspended = await updateAuthMethodSettings(input, {
+      ...dependencies,
+      repository: {
+        ...repository,
+        async runTransaction(work) {
+          return repository.runTransaction(async session => {
+            if (++attempts === 1) {
+              await UserAccount.findById(userId).session(session).orFail();
+              await UserAccount.updateOne({ _id: userId }, { $set: { status: "suspended" } });
+            }
+            return work(session);
+          });
+        },
+      },
+    });
+    assert.deepEqual(suspended, { ok: false, code: "forbidden" });
+    assert.ok(attempts >= 2);
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.findOne({ requestId: successRequestId }).lean(), null);
+    assert.equal((await readProof())?.consumedAt, null);
+    await UserAccount.updateOne({ _id: userId }, { $set: { status: "active" } });
+
+    const revokedBinding = randomBytes(32).toString("hex");
+    const revokedProof = randomBytes(32).toString("hex");
+    assert.equal(await repository.runTransaction(session => registerSessionAuthority(
+      suffix, revokedBinding, new Date(Date.now() + 300_000), session,
+    )), true);
+    await AdminStepUpProof.create({
+      actorId: userId,
+      proofHash: hashStepUpProof(revokedProof),
+      sessionHash: hashStepUpSession(revokedBinding),
+      action: "auth.methods.update",
+      commandDigest: digestAuthMethodSettingsCommand({
+        expectedRevision: 1,
+        update: { $set: { methods: enabledGoogleMethods, revision: 2, updatedBy: suffix, changeReason: input.changeReason } },
+      }),
+      verifiedAt: now,
+      expiresAt: new Date(now.getTime() + 240_000),
+    });
+    const beforeSessionDenied = await readTokens();
+    let revocationAttempts = 0;
+    assert.deepEqual(await updateAuthMethodSettings({ ...input, stepUpProof: revokedProof }, {
+      ...dependencies, resolveSession: async () => ({ userId: suffix, sessionId: revokedBinding }),
+      repository: {
+        ...repository,
+        async runTransaction(work) {
+          return repository.runTransaction(async session => {
+            if (++revocationAttempts === 1) {
+              await SessionAuthority.findOne({ userId }).session(session).orFail();
+              assert.equal(await repository.runTransaction(revoker => revokeSessionAuthority(
+                suffix, revokedBinding, { kind: "system", purpose: "credential_change" }, revoker,
+              )), true);
+            }
+            return work(session);
+          });
+        },
+      },
+    }), { ok: false, code: "forbidden" });
+    assert.ok(revocationAttempts >= 2);
+    assert.deepEqual(await readTokens(), beforeSessionDenied);
+    assert.equal(await AuditEvent.findOne({ requestId: successRequestId }).lean(), null);
+    const deniedProof = await AdminStepUpProof.findOne({ proofHash: hashStepUpProof(revokedProof) }).lean();
+    assert.equal(deniedProof?.consumedAt, null);
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
 
     const failingRepository = {
       ...repository,
@@ -205,6 +292,8 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
     });
     assert.equal(await AuditEvent.countDocuments({ requestId: successRequestId }), 1);
   } finally {
+    await SessionAuthority.collection.deleteMany({ userId });
+    await AuditEvent.collection.deleteMany({ scopeId: suffix, targetType: "session_authority" });
     await AdminStepUpProof.deleteMany({ actorId: userId });
     await AccessGrant.collection.deleteMany({ userId });
     await UserAccount.collection.deleteOne({ _id: userId });
