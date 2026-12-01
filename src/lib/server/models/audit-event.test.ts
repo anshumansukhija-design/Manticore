@@ -168,3 +168,23 @@ test("authentication settings audit versions validate consecutive revisions and 
   const index = AuditEvent.schema.indexes().find(([keys]) => keys["authSettingsTransition.after.revision"] === 1);
   assert.equal(index?.[1].unique, true);
 });
+
+
+test("initial authentication settings history requires system attribution and canonical owner scope", async () => {
+  const { AUTH_METHOD_IDS } = await import("./auth-method-settings");
+  const methods = AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, enabled: false, position }));
+  const event = eventInput({
+    actorType: "system", actorUserId: null, action: "auth.methods.bootstrapped",
+    scopeType: "bootstrap_owner", scopeId: "a".repeat(24),
+    authSettingsTransition: { before: { revision: 1, methods }, after: {
+      revision: 2, methods: methods.map((entry) => ({ ...entry, enabled: entry.methodId === "google" })),
+    } },
+  });
+  await new AuditEvent(event).validate();
+  for (const invalid of [
+    { ...event, actorType: "user", actorUserId: new Types.ObjectId() },
+    { ...event, scopeId: "invalid" },
+    { ...event, authSettingsTransition: undefined },
+    { ...event, targetId: "other" },
+  ]) await assert.rejects(new AuditEvent(invalid).validate());
+});
