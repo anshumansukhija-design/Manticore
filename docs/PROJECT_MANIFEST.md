@@ -3910,3 +3910,54 @@ deployment or main merge.
 
 Next: immutable evidence submissions and review history,
 followed by transactional subject/evidence management.
+
+
+### SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+55da5ef1005efd23ed6071383fa03f247f9f0420.
+CI 46707923121 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-verification-evidence.ts
+- src/lib/server/models/seller-verification-evidence.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement immutable evidence submissions and separate
+attributable review records. Bind evidence to application,
+application version, subject revision, policy identity,
+policy revision and requirement scope.
+
+Use opaque protected asset, authoritative source and
+rationale references. Exclude raw sensitive data.
+
+Require unique submission revisions and review sequences.
+Reject foreign review linkage, self-review, invalid
+chronology and injected authority in structural projection.
+
+Preserve evaluator compatibility and historical evidence.
+Trusted current-record selection, authorization, asset
+safety, source authenticity, consecutive revisions and
+review transition enforcement remain service responsibilities.
+
+No live writers, uploads, routes, providers, seller approval,
+migration, dependencies, deployment or main merge.
+
+Batch identifier correction:
+The earlier SELLER-VERIFICATION-EVIDENCE-1 identifier
+belongs to the pure evaluator milestone. Preserve that
+historical record. This persistence batch uses a new
+unique identifier. The earlier duplicate-name guard
+stopped before implementation.

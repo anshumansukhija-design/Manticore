@@ -1332,3 +1332,19 @@ Schedule workflow modernization as a separate verified batch.
   remain mandatory pre-live acceptance gates.
 - SEL-EXT-01 and §49.3 remain partially implemented.
 - Next: seller verification subject and evidence lifecycle.
+
+
+## SELLER-VERIFICATION-SUBJECT-1 — verified
+
+- Head: 55da5ef1005efd23ed6071383fa03f247f9f0420.
+- CI 46707923121 completed successfully.
+- 87 combined targeted local tests passed.
+- Immutable subject revisions with application/account
+  linkage and market/entity scope.
+- Restricted evaluator projection and stale evidence denial.
+- Material identity revision lifecycle and transactional
+  ownership enforcement remain outstanding.
+- No live subject writer or seller approval.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1.
+- Prior evaluator batch identifier retained unchanged.
