@@ -1704,3 +1704,9 @@ Manifest scope commit 36c7f91ec294761c4df469b63733952150631022; source 6197b9baf
 
 ### SELLER-APPLICATION-REVIEW-DECISION-1 — 2026-12-01
 Manifest 9921eb205d136f92b139e288a579b946b14dddf0; service 658234fa95d6f42afc357b0b2d8cadad46244edf; unit 23d81b684cd5bb9e2817dd130dbe64f43b06dcf8; integration dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731. Exact scope compared, three source/test paths. Previous review-start CI 46663728939 succeeded; new exact-head CI pending observation. Implemented non-approval decision with atomic reason history, self-review prevention, private projection, status/token CAS. Reason limited to existing audit schema 8–500 characters; no applicant feedback contract or KYC policy invented. Tests written for rollback, race, note persistence and no seller grant. No local run claim, merge or activation.
+
+### MANTICORE-CODEX-001 — seller administration
+
+1. Repaired the review-start dependency in the lifecycle integration fixture, preserving audit, privacy and race assertions.
+2. Added the protected bounded queue and minimal detail/history reads, deterministic sorting and MongoDB indexes, plus loopback authorization and projection tests.
+3. Added the read-only admin workspace and owner-only status feedback foundation. Verification and exact implementation checkpoint are recorded in the temporary `CODEX_HANDOFF.md`. Draft PR #12 targets the canonical development branch.

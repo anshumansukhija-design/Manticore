@@ -498,3 +498,9 @@ Internal transactional submit/resubmit is implemented, new CI not observed. Next
 
 ## Seller onboarding dependency delta — draft/read (2026-12-01)
 Draft creation/latest-owned retrieval implemented; verify CI. Next add save/edit and withdrawal in the existing service with server-derived actor, active owned record, strict expectedUpdatedAt monotonic CAS and atomic audit; no direct status setters. Then admin review lifecycle with separate approved applicant-safe feedback and evidence/agreements, scoped grants/profile and protected UI/API. SEL-EXT-01 and SEC-EXT-03 remain full acceptance gates. Reject reapplication until governed policy; no additional commercial feature authorization.
+
+## MANTICORE-CODEX-001 seller administration
+
+The read-only admin queue and details depend on canonical sessions and transaction-local authorization. The workspace exposes no seller-application writes. SEC-EXT-03 requires sensitive writers and account, session and grant revokers to share a transactional authorization fence or equivalent ordering mechanism. Snapshot reads of authorization records alone do not create a conflict with a concurrent revocation when the writer updates only the application and audit rows. Design and verify the shared ordering across all relevant writers before exposing review mutations.
+
+Before pilot access, verify query plans, index rollout and workload, and exercise authorized keyboard/mobile flows. Applicant feedback codes are status-only. Actionable evidence requests and provider-independent agreement workflows need approved evidence categories, template/version scope, acceptance and retention rules, and exact implementation paths.

@@ -807,3 +807,10 @@ Source/test head `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86`. Written checks: can
 
 ### Seller non-approval decisions — internal acceptance (2026-12-01)
 Source head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; written tests for strict input and no approval bypass, admin and direct self-review denial, invalid/stale state, atomic audit failure rollback, competing decisions, resubmission reason retention, safe applicant projection and absence of seller grants. Prior review-start CI 46663728939 success. New exact-head CI not yet observed. Free-text rationale is private, must exclude credentials/evidence documents/personal identifiers; enforce audit access/retention and safe applicant message contract before live exposure. No live routes or activation.
+
+### MANTICORE-CODEX-001 seller administration
+
+- [x] Keep the CI regression assertions for resubmission, rationale retention and competing decisions. The fixture now uses the review-start repository.
+- [ ] Complete authorized browser and accessibility acceptance for queue navigation, filter submission, pagination and detail focus at mobile and desktop widths.
+- [ ] Confirm pilot query plans and index rollout at realistic scale. The literal name prefix is bounded by query time, and offset pagination can shift under concurrent writes.
+- [ ] Verify revocation ordering before exposing any review mutation and confirm approved applicant guidance before exposing actionable feedback.
