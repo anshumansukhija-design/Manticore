@@ -4293,3 +4293,63 @@ migrations, dependencies, deployment or main merge.
 
 Next: versioned seller agreement requirements,
 acceptance records and transactional acceptance.
+
+
+### SELLER-AGREEMENTS-FOUNDATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+41dbe57597054e0965e02ab5dee3e00622380012.
+CI 46714877707 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-agreement-policy.ts
+- src/lib/server/models/seller-agreement.ts
+- src/lib/server/models/seller-agreement.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+- docs/API_CONTRACTS.md
+
+Create immutable candidate agreement bundles for exact
+market/entity scope, with seller agreement and fee-term
+content references and SHA-256 digests, version, language,
+author, creation date and proposed effective date.
+
+Create immutable acceptance records bound to exact
+application, identity/subject revision, owner, signer,
+agreement version, content digests and effective date.
+
+Require opaque presentation and signer-authority evidence
+references and support applicable notice references.
+
+Provide a strict structural acceptance matching function.
+This function does not establish publication, legal
+validity, signer authority or actual notice delivery.
+
+Conservatively require exact-version acceptance for
+onboarding. No automatic inheritance across new versions.
+Allow advance acceptance only as structural history;
+future trusted services must authorize applicable notice,
+timing and signer authority.
+
+No actual commercial terms, fee rates, legal acceptance
+rules, approved market, publication writer, acceptance
+writer, external storage, HTTP routes, dependencies,
+live activation, deployment or main merge.
+
+Preserve historical agreement identifiers for later
+order, commission and financial snapshots.
+
+Next: governed agreement publication and effective
+resolution, then transactional acceptance.

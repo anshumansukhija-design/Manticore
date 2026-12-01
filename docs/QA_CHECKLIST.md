@@ -1111,3 +1111,21 @@ Next: subject lifecycle database integration.
   ordering remain outstanding.
 - SEL-EXT-01 and §49.3 remain partial.
 - Next: connected evidence workflow database integration.
+
+
+## SELLER-VERIFICATION-WORKFLOW-INTEGRATION-1 — verified
+
+- Head: 41dbe57597054e0965e02ab5dee3e00622380012.
+- CI 46714877707 completed successfully.
+- 122 targeted local regression tests passed.
+- Connected MongoDB verification workflow integration
+  passed through full CI.
+- Submission and review concurrency, rollback,
+  replacement, assessment, withdrawal and revocation
+  exercised with synthetic fixtures.
+- No seller approval or access grant created.
+- Production adapters, protected storage, historical
+  verification integrity and concurrent authorization
+  revocation ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: versioned agreement and acceptance foundations.
