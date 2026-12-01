@@ -8,6 +8,7 @@ import { AuditEvent } from "../models/audit-event";
 import { AuthIdentity } from "../models/auth-identity";
 import { UserAccount } from "../models/user-account";
 import { getAuthMethodReadiness, type AuthMethodReadiness } from "../auth/auth-method-readiness";
+import { authorizedBootstrapSubject } from "../auth/first-admin-bootstrap-authorization";
 
 const requestSchema = z.object({
   provider: z.enum(["google", "apple"]),
@@ -39,7 +40,7 @@ export interface FirstAdminBootstrapRepository {
   hasActivePlatformAdmin(session: ClientSession): Promise<boolean>;
   hasPriorBootstrapAudit(session: ClientSession): Promise<boolean>;
   findVerifiedOwner(email: string, session: ClientSession): Promise<OwnerAccount | null>;
-  hasProviderIdentity(userId: string, provider: "google" | "apple", session: ClientSession): Promise<boolean>;
+  hasProviderIdentity(userId: string, provider: "google" | "apple", subject: string, session: ClientSession): Promise<boolean>;
   ensureSettings(session: ClientSession): Promise<SettingsSnapshot>;
   enableOnlyMethod(
     session: ClientSession,
@@ -100,6 +101,9 @@ export async function bootstrapFirstAdmin(
   ) return { ok: false, code: "owner_not_ready" };
 
   const environment = dependencies.environment ?? process.env;
+  const subject = authorizedBootstrapSubject(environment, parsed.data.provider);
+  if (!subject) return { ok: false, code: "owner_not_ready" };
+  const authorized = () => authorizedBootstrapSubject(environment, parsed.data.provider) === subject;
   const readiness = dependencies.getReadiness?.() ?? getAuthMethodReadiness(environment);
   const selectedReadiness = readiness.filter((item) => item.methodId === parsed.data.provider);
   if (
@@ -114,6 +118,7 @@ export async function bootstrapFirstAdmin(
   try {
     await repository.connect();
     return await repository.runTransaction(async (session) => {
+      if (!authorized()) return { ok: false, code: "owner_not_ready" };
       if (await repository.hasActivePlatformAdmin(session) ||
           await repository.hasPriorBootstrapAudit(session)) {
         return { ok: false, code: "admin_exists" };
@@ -127,7 +132,7 @@ export async function bootstrapFirstAdmin(
         !objectIdPattern.test(owner.id)
       ) return { ok: false, code: "owner_not_ready" };
 
-      if (!(await repository.hasProviderIdentity(owner.id, parsed.data.provider, session))) {
+      if (!(await repository.hasProviderIdentity(owner.id, parsed.data.provider, subject, session))) {
         return { ok: false, code: "owner_not_ready" };
       }
 
@@ -147,6 +152,7 @@ export async function bootstrapFirstAdmin(
       });
       if (nextRevision === null) return { ok: false, code: "settings_conflict" };
 
+      if (!authorized()) throw new Error("Bootstrap authorization expired");
       await repository.createAdminGrant(session, owner.id);
       await repository.appendAudit(session, {
         actorUserId: owner.id,
@@ -214,8 +220,8 @@ export function createFirstAdminBootstrapRepository(): FirstAdminBootstrapReposi
         : null;
     },
 
-    async hasProviderIdentity(userId, provider, session) {
-      return (await AuthIdentity.exists({ userId, provider }).session(session)) !== null;
+    async hasProviderIdentity(userId, provider, subject, session) {
+      return (await AuthIdentity.exists({ userId, provider, providerAccountId: subject }).session(session)) !== null;
     },
 
     async ensureSettings(session) {
