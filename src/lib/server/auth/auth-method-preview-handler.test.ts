@@ -58,3 +58,15 @@ test("preview denies non-admins, invalid origin, stale revision, blocked methods
   assert.equal((await handler(request({ ...payload, changeReason: "x".repeat(17000) }))).status, 400);
   assert.equal((await createAuthMethodPreviewHandler({ ...defaults, snapshot: async () => ({ ok: false as const, code: "unavailable" as const }) })(request())).status, 503);
 });
+
+
+test("rollback preview requires exact recorded settings and returns the source revision", async () => {
+  const input = { ...payload, rollbackRevision: 2 };
+  const invalid = await createAuthMethodPreviewHandler({ ...defaults, recorded: async () => ({ revision: 2, methods }) })(request(input));
+  assert.equal(invalid.status, 400);
+  const valid = await createAuthMethodPreviewHandler({ ...defaults, recorded: async () => ({ revision: 2, methods: payload.methods }) })(request(input));
+  assert.equal(valid.status, 200);
+  const result = await valid.json();
+  assert.equal(result.data.rollbackRevision, 2);
+  assert.equal(result.data.requiresFreshAuthentication, true);
+});
