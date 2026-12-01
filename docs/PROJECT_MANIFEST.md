@@ -3461,3 +3461,25 @@ seller approval, deployment, bootstrap or merge.
 
 Subsequent batch: controlled review-command feedback writes,
 owned retrieval, integration tests and audit history.
+
+
+### SELLER-APPLICATION-FEEDBACK-1B — owner continuation
+
+Previous foundation head:
+96fadd843251f036aba1044e6568653526b8ccef.
+CI 46699788892 verified before implementation.
+
+Exact implementation and test paths:
+- src/lib/server/services/seller-application-service.ts
+- src/lib/server/services/seller-application-service.test.ts
+- src/lib/server/services/seller-application-service.integration.test.ts
+- src/lib/server/models/audit-event.ts
+- src/lib/server/models/audit-event.test.ts
+
+Require controlled nonempty feedback for new information requests.
+Reject feedback on rejection decisions.
+Persist feedback atomically with the review and audit record.
+Expose a separate applicant-owned, active-account-only feedback read.
+Retain legacy compatibility and private administrator rationale.
+No KYC approval, seller grants, new routes, live activation,
+bootstrap, deployment or main merge.
