@@ -814,3 +814,6 @@ Source head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; written tests for strict
 - [ ] Complete authorized browser and accessibility acceptance for queue navigation, filter submission, pagination and detail focus at mobile and desktop widths.
 - [ ] Confirm pilot query plans and index rollout at realistic scale. The literal name prefix is bounded by query time, and offset pagination can shift under concurrent writes.
 - [ ] Verify revocation ordering before exposing any review mutation and confirm approved applicant guidance before exposing actionable feedback.
+
+
+Manager independently inspected GitHub CI 46669923868 (success on fd3bafdc50832a491a736c976bae9a18750a9017) and the submitted source/tests. Automated verification accepted for this draft candidate only. Codex HTTP smoke is reported, not manager-executed; no authorized interactive browser acceptance. Add checks for offset cap recovery, URL search data/log redaction and controlled sign-in method selection before pilot. Preserve remaining security and lifecycle gates.
