@@ -870,5 +870,10 @@ Assignment 005 manager review: exact-head remote CI 46685363383 passed; local br
 
 
 ### MANTICORE-DIRECT-006C
-- [ ] Confirm exact source CI for b95e2129b6eee10798dc5e7163fb2018fccd5a2d (46689627845 in_progress ); verify synthetic approval gate, role/owner checks, strict contents, CAS, audit rollback, immutable market binding and revoked access.
+- [x] Confirm exact source CI for b95e2129b6eee10798dc5e7163fb2018fccd5a2d (46689627845 in_progress ); verify synthetic approval gate, role/owner checks, strict contents, CAS, audit rollback, immutable market binding and revoked access.
 - [ ] Establish actual approved configuration records, agreement artifacts, publication safeguards and remaining verification gates before live onboarding.
+
+
+### MANTICORE-DIRECT-006D
+- [ ] Verify exact source CI for 982cc41c320b14a1c6cd7ec13692400ed950566b (46690416547 in_progress ); synthetic owner/staff/foreign/admin, legacy ownership, cursor, revoked grant/session and suspension checks.
+- [ ] Verify query plans, bounded join performance, stale/corrupt relationship handling, write ordering and browser acceptance before operational exposure.
