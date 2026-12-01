@@ -289,6 +289,6 @@ test("PATCH forwards rollback revision only through the existing proof-gated ser
   assert.equal(received, undefined);
   assert.equal((await api.PATCH(patchRequest(patchBody({ rollbackRevision: 0 })))).status, 400);
   assert.equal((await api.PATCH(patchRequest(patchBody({ rollbackRevision: 3 })))).status, 200);
-  assert.equal((received as Record<string, unknown>).rollbackRevision, 3);
-  assert.equal((received as Record<string, unknown>).stepUpProof, proof);
+  assert.equal((received as unknown as Record<string, unknown>).rollbackRevision, 3);
+  assert.equal((received as unknown as Record<string, unknown>).stepUpProof, proof);
 });
