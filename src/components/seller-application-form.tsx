@@ -51,9 +51,11 @@ const fieldClass =
 export function SellerApplicationForm({
   mode,
   initial,
+  feedback = [],
 }: {
   mode: "demo" | "test";
   initial: SellerApplicationViewResult | null;
+  feedback?: readonly ("businessNameCorrection" | "sellerTypeCorrection")[];
 }) {
   const isDemo = mode === "demo";
 
@@ -461,12 +463,14 @@ export function SellerApplicationForm({
               </fieldset>
 
               {status === "needsInformation" && (
-                <p className="rounded-lg bg-[#f3f2ec] p-3 leading-6">
-                  Corrections are required. Controlled
-                  resubmission and detailed reviewer
-                  feedback will be connected in a later
-                  verified interface.
-                </p>
+                <section aria-label="Requested corrections" className="rounded-lg bg-[#f3f2ec] p-3 leading-6">
+                  <p>Corrections are required. Resubmission is unavailable.</p>
+                  {feedback.length > 0 && <ul className="list-disc pl-5">
+                    {feedback.map(code => <li key={code}>{code === "businessNameCorrection"
+                      ? "Correct the business name on your application."
+                      : "Correct the seller type on your application."}</li>)}
+                  </ul>}
+                </section>
               )}
 
               <div className="flex flex-wrap gap-3">

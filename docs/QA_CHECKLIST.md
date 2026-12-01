@@ -1225,3 +1225,9 @@ Next: subject lifecycle database integration.
   ordering remain release blockers.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: visible seller application interface.
+
+### ADMIN-SELLER-REVIEW-INTERFACE-1
+
+- [x] Test permitted forms, required reason/confirmation, known corrections, rejected authority injection and cross-origin denial.
+- [x] Run focused MongoDB seller review suite, including private drafts, cursor/order, authorization, missing-scope denial, concurrency and feedback privacy.
+- [ ] Exercise the full authenticated HTTPS test workflow in a browser against the exact opted-in isolated database. No production activation.

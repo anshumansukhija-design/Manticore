@@ -4668,3 +4668,11 @@ deployment remain disabled.
 
 Next: protected administrator review interface and
 applicant/admin workflow status integration.
+
+## ADMIN-SELLER-REVIEW-INTERFACE-1 implementation
+
+Baseline `b8dcba0239c266433a2356c691f1e836fe4ce259`, exact-head CI 46723203475 passed. Authorized paths: `src/app/admin/sellers/page.tsx`, `src/app/admin/sellers/actions.ts`, `src/components/admin/seller-review-form.tsx`, `src/app/admin/page.tsx`, `src/lib/navigation/registry.ts`, `src/lib/server/auth/seller-review-interface.ts`, its `.test.ts`, `src/app/seller/apply/page.tsx`, `src/components/seller-application-form.tsx`, and `package.json`. Reuse queue cursors, lifecycle and applicant-safe codes. Gate all workflow reads/writes by exact existing isolated-development database gate. No approval, real provider, or production operation. Continuity updates: `docs/MASTER_STATE.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/BATCH_LOG.md`, `docs/QA_CHECKLIST.md`, `docs/API_CONTRACTS.md`.
+
+Add `src/lib/server/services/seller-application-service.ts` to require an explicit BSON-null administrator scope in shared database authorization. Missing or malformed scope fields cannot confer platform-level authority.
+
+Authorize the existing `src/lib/server/services/seller-application-service.integration.test.ts` to regress malformed administrator scope denial.

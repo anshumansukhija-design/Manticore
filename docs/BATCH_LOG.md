@@ -2160,3 +2160,7 @@ Exact-head full CI verification remains required.
   ordering remain release blockers.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: visible seller application interface.
+
+### ADMIN-SELLER-REVIEW-INTERFACE-1
+
+Baseline `b8dcba0239c266433a2356c691f1e836fe4ce259` was green in exact-head CI [46723203475](https://github.com/anshumansukhija-design/Manticore/actions/runs/46723203475). Implemented the gated administrator queue, detail and validated decisions, and connected owner-safe correction codes in the applicant workspace. Changed paths are enumerated in the manifest entry. Local lint, TypeScript, production build, 570 model/unit tests, 16 UI tests, six focused seller MongoDB integration tests and diff checks passed. The full local MongoDB run passed 20/21: the agreement workflow returned a conflict at the second acceptance assertion (line 961). The identical focused failure reproduced on an untouched baseline checkout with the same isolated MongoDB. No agreement test or implementation was changed. Local Chromium verified the disabled-test-gate view with no mutation controls and no horizontal overflow at 390/768/1366px, and the applicant route. The first smoke script failed due to a timer name shadowing Node's global, corrected in the passing rerun. Full authenticated HTTPS browser acceptance and live activation remain open. Published-head CI is tracked on the consolidated branch.

@@ -492,7 +492,14 @@ export function createSellerReviewStartRepository(): ReviewStartRepository {
   return {
     connect: base.connect, runTransaction: base.runTransaction, findAccountStatus: base.findAccountStatus,
     async listActiveGrants(userId, session) {
-      const grants = await AccessGrant.find({ userId, role: "admin", status: "active", scopeId: null })
+      const grants = await AccessGrant.find({ userId, role: "admin", status: "active", scopeId: null,
+        $expr: { $and: [
+          { $eq: [{ $type: "$scopeId" }, "null"] },
+          { $eq: [{ $type: "$userId" }, "objectId"] },
+          { $eq: ["$role", "admin"] },
+          { $eq: ["$status", "active"] },
+        ] },
+      })
         .select({ userId: 1, role: 1, status: 1, scopeId: 1 }).session(session);
       return grants.map(grant => ({
         userId: grant.userId.toString(), role: grant.role, status: grant.status,

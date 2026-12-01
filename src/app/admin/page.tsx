@@ -10,10 +10,6 @@ export const metadata: Metadata = {
 
 const plannedModules = [
   {
-    title: "Sellers and shops",
-    description: "Seller applications, verification, shop status and ownership controls.",
-  },
-  {
     title: "Catalogue and taxonomy",
     description: "Categories, product moderation, listing eligibility and catalogue quality.",
   },
@@ -89,6 +85,9 @@ export default async function AdminPage() {
           className="mt-4 inline-flex min-h-10 items-center rounded-md border border-[var(--line)] px-4 text-sm font-semibold text-[var(--green)] transition hover:border-[var(--green)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green)]"
         >
           Manage authentication methods
+        </Link>
+        <Link href="/admin/sellers" className="mt-4 ml-4 inline-flex min-h-10 items-center underline">
+          Sellers &amp; Verification
         </Link>
       </section>
 

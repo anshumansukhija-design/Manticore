@@ -1577,3 +1577,7 @@ Next: subject lifecycle database integration.
   ordering remain release blockers.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: visible seller application interface.
+
+### ADMIN-SELLER-REVIEW-INTERFACE-1 — SEL-EXT-01 / ADM-07/08 / SEC-EXT-03
+
+Partial. The admin review interface connects the existing server-authorized cursor queue and actions under isolated development gating. Applicant guidance uses only owner-authorized correction codes. Approval, actual seller resubmission, verification/agreements display beyond an unavailable status, and live authorization/activation acceptance remain open.

@@ -519,6 +519,10 @@ test("administrator application reads enforce authorization, privacy and cursor 
       grantedBy: owners[0],
     });
 
+    await AccessGrant.collection.updateOne({ _id: adminGrant._id }, { $unset: { scopeId: "" } });
+    assert.deepEqual(await readSellerApplicationForAdmin(detail, deps), { ok: false, code: "forbidden" });
+    await AccessGrant.collection.updateOne({ _id: adminGrant._id }, { $set: { scopeId: null } });
+
     const first = await listSellerApplicationsForAdmin(
       queue,
       deps,

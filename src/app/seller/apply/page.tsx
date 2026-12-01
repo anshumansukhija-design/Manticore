@@ -26,6 +26,10 @@ export default async function SellerApplyPage() {
       ? await loadTestApplication()
       : null;
 
+  const feedback = initial?.ok && initial.application?.status === "needsInformation"
+    ? await loadFeedback(initial.application.applicationId, initial.application.updatedAt)
+    : [];
+
   return (
     <main className="container py-8 pb-28 md:py-12">
       <nav
@@ -59,6 +63,7 @@ export default async function SellerApplyPage() {
       <SellerApplicationForm
         mode={testMode ? "test" : "demo"}
         initial={initial}
+        feedback={feedback}
       />
     </main>
   );
@@ -84,4 +89,10 @@ async function loadTestApplication() {
       code: "unavailable" as const,
     };
   }
+}
+
+async function loadFeedback(applicationId: string, updatedAt: string) {
+  const { readSellerApplicationFeedback } = await import("@/lib/server/services/seller-application-service");
+  const result = await readSellerApplicationFeedback({ applicationId });
+  return result.ok && result.updatedAt === updatedAt ? result.feedbackCodes : [];
 }

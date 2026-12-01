@@ -1755,3 +1755,7 @@ Next: subject lifecycle database integration.
   ordering remain release blockers.
 - SEL-EXT-01 and FIN-EXT-02 remain partial.
 - Next: visible seller application interface.
+
+## CURRENT HANDOFF — ADMIN-SELLER-REVIEW-INTERFACE-1
+
+The consolidated branch adds gated `/admin/sellers` with queue cursor, filters, details and test-only review actions. Existing applicant-safe codes now display as correction guidance in `/seller/apply` when the read tokens match. Administrative authorization requires an exact persisted platform grant; a missing scope is denied. See the batch log and QA for verification. The next dependent work is test-environment interaction acceptance and approved workflow/verification readiness. No provider, live approval, resubmission or deployment was enabled.
