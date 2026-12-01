@@ -1352,3 +1352,20 @@ Previous review-start source CI [46663728939](https://github.com/anshumansukhija
 - SEL-01 and SEL-EXT-01 remain partially implemented.
 - Next: controlled applicant feedback, verification evidence
   and versioned agreements before approval.
+
+
+## SELLER-APPLICATION-FEEDBACK-1 — automated verification
+
+- Feedback foundation CI: 46699788892, success.
+- Feedback workflow head:
+  ee0d804bb5c45ab593b064d356a0f80bc3f2cd69.
+- Workflow CI: 46700670830, success.
+- 46 targeted local tests passed.
+- Controlled correction requests, applicant-owned retrieval,
+  atomic resubmission clearing and historical audit implemented.
+- Existing private reviewer rationale remains restricted.
+- Current feedback supports existing application fields only.
+- Evidence requirements, protected UI/API, reviewer assignment,
+  revocation ordering and operational acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: SELLER-VERIFICATION-EVIDENCE-1.

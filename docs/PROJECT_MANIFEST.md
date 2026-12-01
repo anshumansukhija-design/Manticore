@@ -3483,3 +3483,41 @@ Expose a separate applicant-owned, active-account-only feedback read.
 Retain legacy compatibility and private administrator rationale.
 No KYC approval, seller grants, new routes, live activation,
 bootstrap, deployment or main merge.
+
+
+### SELLER-VERIFICATION-EVIDENCE-1 — owner continuation
+
+Previous feedback workflow:
+ee0d804bb5c45ab593b064d356a0f80bc3f2cd69.
+Exact-head CI 46700670830 verified successfully.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact implementation paths:
+- src/lib/server/auth/seller-verification-policy.ts
+- src/lib/server/auth/seller-verification-policy.test.ts
+- package.json (existing test registration only)
+
+Supporting development records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement a pure server-side verification requirement evaluator.
+Require explicit market, seller type, policy identity/revision,
+application identity/version and verification subject revision.
+Reject malformed, foreign, duplicate and mismatched evidence.
+Evaluate missing, pending, rejected, revoked, expired and stale
+evidence using explicit server-supplied time.
+
+No assumed country-specific requirements or legal thresholds.
+No raw documents, uploads, external verification providers,
+database migrations, live approvals, grants, routes, dependencies,
+deployment, bootstrap or main merge.
+
+This evaluator is not approval authorization. Trusted policy
+publication, evidence persistence, subject-revision ownership,
+reviewer authorization, retention and secure storage are later gates.
