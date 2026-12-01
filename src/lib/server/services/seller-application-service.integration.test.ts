@@ -280,6 +280,7 @@ test("review decisions retain private rationale through resubmission and reject 
   const target = id.toHexString(), reviewerId = reviewer.toHexString(), ownerId = owner.toHexString();
   const repository = createSellerReviewDecisionRepository();
   const deps = { repository, resolveUserId: async () => reviewerId };
+  const startDeps = { repository: createSellerReviewStartRepository(), resolveUserId: deps.resolveUserId };
   const applicant = { resolveUserId: async () => ownerId };
   const auditFilter = { targetType: "seller_application", targetId: target };
   try {
@@ -319,7 +320,7 @@ test("review decisions retain private rationale through resubmission and reject 
     assert.ok(resubmitted.ok);
     assert.equal((await SellerApplication.findById(id))?.decisionNote, null);
     assert.equal((await AuditEvent.findOne({ ...auditFilter, action: "seller.application.information_requested" }))?.reason, input.decisionNote);
-    const started = await startSellerApplicationReview({ applicationId: target, expectedUpdatedAt: resubmitted.updatedAt }, deps);
+    const started = await startSellerApplicationReview({ applicationId: target, expectedUpdatedAt: resubmitted.updatedAt }, startDeps);
     assert.ok(started.ok);
     const next = { ...input, expectedUpdatedAt: started.updatedAt };
     const results = await Promise.all([decideSellerApplicationReview(next, deps),
