@@ -1654,3 +1654,11 @@ GitHub Actions run 46300450685 passed on code commit 50e6bbbd7e11587f2ff24093bad
 - Test-suite corrections were made after failed intermediate CI attempts: fake repositories now implement the audit-marker query; MongoDB CLI integration tests exercise audit failure before the first successful bootstrap and then test concurrent one-time attempts. The exact final code-head CI passed.
 - Final test cleanup removes the audit record using the actual canonical account ID returned by the database, not a separately generated test fixture ID.
 - No local Codespace commands were run by the assistant. No CLI bootstrap, credential changes, PR merge or owner browser acceptance occurred.
+
+
+## AUTH-SECURITY-SINGLE-BRANCH-INTEGRATION-1 — combined verification (2026-12-01)
+
+- Backend final rollback head `cf19887e0ac4f355ded471bf143a70e44a9e36cb` passed CI 46646880028. The prior failed type-check concerned two test assertion casts, not a runtime failure.
+- Frontend source `4adf42634b30558f9aeae63575990d44cd9801eb` was copied into the current backend branch without merging or rewriting either branch. Manifest `d3c2fa7329f232ee6e44ccd02cd54d03c4cf68c1` authorized precisely four UI files and the test:admin-ui script. Five changed files verified; all backend scripts/dependencies and security code preserved.
+- Combined SHA `1a258a049135346a174948b768c3a0b543b14a8b`, [CI 46647519535](https://github.com/anshumansukhija-design/Manticore/actions/runs/46647519535): lint, model/unit, admin UI regression, loopback MongoDB integration, type-check and production build all successful. No local commands, live provider tests, provider activation, bootstrap, production DB access or merge.
+- Single active branch, PR #9 draft/unmerged. PR #11 superseded; retain its source history. Remaining live security gates described in MASTER_STATE and API_CONTRACTS.
