@@ -417,3 +417,34 @@ concurrent revocation ordering, publication database
 integration tests and operational acceptance remain open.
 
 No HTTP endpoint or policy activation is introduced.
+
+
+## Internal transactional verification subject management
+
+Operation: ensureSellerVerificationSubject.
+
+Input: applicationId, marketId, expectedSubjectRevision,
+expectedUpdatedAt.
+
+Derive actor from server session and require an active
+account and owned application in draft or needsInformation.
+Require a trusted transaction-bound market authorization
+adapter. No production default exists.
+
+Read current application and latest subject. Validate
+the pointer, identity revision, ownership and provenance.
+Reuse only an unchanged identity and matching market.
+Otherwise advance the pointer and append the next immutable
+subject and attributed audit within the transaction.
+
+Success returns a restricted evaluator-compatible subject
+and created/reused disposition. No private owner metadata
+or grant/approval authority is returned.
+
+Creation serializes against changes to the parent
+application through its document write. Reuse is a
+point-in-time read. Database integration verification
+and concurrent account revocation ordering remain open.
+
+No HTTP route, live market authorization, document upload
+or seller approval is introduced.

@@ -478,3 +478,31 @@ Database permissions, approved retention/deletion procedures
 and deployed index verification remain mandatory.
 
 No live evidence writer, upload, provider or seller approval.
+
+
+## Transactional seller verification subject lifecycle
+
+SellerApplication gains server-controlled identityRevision
+(default 1) and verificationSubjectRevision (default 0).
+
+Draft edit and submission increment identityRevision only
+when businessName or sellerType materially changes.
+Future material identity fields must extend this contract.
+
+SellerVerificationSubjectRevision requires
+sourceIdentityRevision, alongside source timestamp provenance.
+
+Subject creation writes the parent application pointer,
+appends an immutable revision and records audit in one
+transaction. Existing identity and market may reuse a subject.
+A material identity or authorized market change creates a
+new subject revision without inheriting prior evidence.
+
+No historical unbound subject is silently upgraded.
+Normal application workflow changes do not change
+identityRevision. Current-subject checks remain mandatory
+before evidence submission and approval.
+
+Legacy defaults are intended for applications created
+before the subject writer. Production index/data readiness
+and legacy-data inspection remain pre-live requirements.

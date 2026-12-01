@@ -14,6 +14,14 @@ const sellerApplicationSchema = new Schema({
     type: Number, min: 1, default: 1, required: true,
     validate: { validator: Number.isSafeInteger, message: "Application version must be a positive integer." },
   },
+  identityRevision: {
+    type: Number, min: 1, max: Number.MAX_SAFE_INTEGER,
+    default: 1, required: true, validate: Number.isSafeInteger,
+  },
+  verificationSubjectRevision: {
+    type: Number, min: 0, max: Number.MAX_SAFE_INTEGER,
+    default: 0, required: true, validate: Number.isSafeInteger,
+  },
   status: {
     type: String,
     enum: ["draft", "submitted", "underReview", "needsInformation", "approved", "rejected", "withdrawn"],

@@ -28,6 +28,7 @@ function fixture() {
     marketId: "test-market",
     sellerType: "business",
     createdBy: actor,
+    sourceIdentityRevision: 1,
 
     sourceApplicationUpdatedAt:
       new Date("2026-12-01T00:00:00.000Z"),
@@ -190,6 +191,7 @@ test("subject ownership and revision metadata are immutable", () => {
     "marketId",
     "sellerType",
     "sourceApplicationUpdatedAt",
+    "sourceIdentityRevision",
     "createdBy",
   ]) {
     assert.equal(

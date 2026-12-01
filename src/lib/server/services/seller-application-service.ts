@@ -13,7 +13,10 @@ import { AccessGrant } from "../models/access-grant";
 import { canAccessPlatformRole, type TrustedAccessGrant } from "../auth/authorization-policy";
 import { buildSellerApplicationSubmissionCommand, type SellerApplicationSubmissionCommand } from "../auth/seller-application-submission-command";
 import { canTransitionSellerApplication } from "../auth/seller-application-policy";
-import { sellerApplicationInputSchema } from "../auth/seller-application-input";
+import {
+  sellerApplicationInputSchema,
+  nextSellerApplicationIdentityRevision,
+} from "../auth/seller-application-input";
 
 const objectId = z.string().regex(/^[a-f0-9]{24}$/i).transform((id) => id.toLowerCase());
 const isoTimestamp = z.string().refine((value) => {
@@ -140,9 +143,19 @@ export function createSellerApplicationServiceRepository(): SellerApplicationSer
       };
       const app = await SellerApplication.findOne(filter).session(session);
       if (!app) return false;
+      const identityRevision =
+        nextSellerApplicationIdentityRevision(
+          {
+            businessName: app.businessName,
+            sellerType: app.sellerType,
+            identityRevision: app.identityRevision,
+          },
+          command.update.$set,
+        );
       // Document validation is necessary: query validators alone do not check lifecycle invariants.
       app.set({
         ...command.update.$set,
+        identityRevision,
         applicantFeedbackCodes: [],
         updatedAt,
       });
@@ -150,6 +163,7 @@ export function createSellerApplicationServiceRepository(): SellerApplicationSer
       const result = await SellerApplication.updateOne(filter, {
         $set: {
           ...command.update.$set,
+          identityRevision,
           applicantFeedbackCodes: [],
           updatedAt,
         },
@@ -161,7 +175,7 @@ export function createSellerApplicationServiceRepository(): SellerApplicationSer
         actorType: "user", actorUserId: input.userId, action: "seller.application.submitted",
         targetType: "seller_application", targetId: input.applicationId,
         outcome: "success", requestId: input.requestId,
-        changedFields: ["businessName", "sellerType", "status", "submittedAt", "reviewedBy",
+        changedFields: ["businessName", "sellerType", "identityRevision", "status", "submittedAt", "reviewedBy",
           "reviewedAt", "decisionNote", "sellerProfileId", "applicantFeedbackCodes", "updatedAt"],
       }], { session });
     },
@@ -388,7 +402,20 @@ export function createSellerApplicationMutationRepository(): ApplicantMutationRe
       const filter = { _id: current.applicationId, userId, status: current.status, updatedAt: new Date(current.updatedAt) };
       const app = await SellerApplication.findOne(filter).session(session);
       if (!app) return null;
-      const changes = mutation.kind === "edit" ? { ...mutation.data, updatedAt } : { status: "withdrawn", updatedAt };
+      const changes = mutation.kind === "edit"
+        ? {
+            ...mutation.data,
+            updatedAt,
+            identityRevision: nextSellerApplicationIdentityRevision(
+              {
+                businessName: app.businessName,
+                sellerType: app.sellerType,
+                identityRevision: app.identityRevision,
+              },
+              mutation.data,
+            ),
+          }
+        : { status: "withdrawn", updatedAt };
       app.set(changes);
       await app.validate();
       const result = await SellerApplication.updateOne(filter, { $set: changes }, { session, timestamps: false, runValidators: true });
@@ -400,7 +427,7 @@ export function createSellerApplicationMutationRepository(): ApplicantMutationRe
         actorType: "user", actorUserId: input.userId,
         action: input.kind === "edit" ? "seller.application.draft_edited" : "seller.application.withdrawn",
         targetType: "seller_application", targetId: input.applicationId, outcome: "success", requestId: input.requestId,
-        changedFields: input.kind === "edit" ? ["businessName", "sellerType", "updatedAt"] : ["status", "updatedAt"],
+        changedFields: input.kind === "edit" ? ["businessName", "sellerType", "identityRevision", "updatedAt"] : ["status", "updatedAt"],
       }], { session });
     },
   };

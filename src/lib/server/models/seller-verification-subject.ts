@@ -45,6 +45,7 @@ export const sellerVerificationSubjectRecordSchema =
   sellerVerificationSubjectSchema.extend({
     userId: objectId,
     createdBy: objectId,
+    sourceIdentityRevision: revision,
     sourceApplicationUpdatedAt: utcTimestamp,
   }).strict();
 
@@ -138,6 +139,15 @@ const subjectSchema = new Schema({
     immutable: true,
   },
 
+  sourceIdentityRevision: {
+    type: Number,
+    required: true,
+    min: 1,
+    max: Number.MAX_SAFE_INTEGER,
+    validate: Number.isSafeInteger,
+    immutable: true,
+  },
+
   sourceApplicationUpdatedAt: {
     type: Date,
     required: true,
@@ -174,6 +184,9 @@ subjectSchema.pre("validate", function () {
 
       marketId: this.marketId,
       sellerType: this.sellerType,
+
+      sourceIdentityRevision:
+        this.sourceIdentityRevision,
 
       sourceApplicationUpdatedAt:
         sourceTimestamp instanceof Date &&
