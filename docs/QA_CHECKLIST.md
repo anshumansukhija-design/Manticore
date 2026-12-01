@@ -817,3 +817,11 @@ Source head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; written tests for strict
 
 
 Manager independently inspected GitHub CI 46669923868 (success on fd3bafdc50832a491a736c976bae9a18750a9017) and the submitted source/tests. Automated verification accepted for this draft candidate only. Codex HTTP smoke is reported, not manager-executed; no authorized interactive browser acceptance. Add checks for offset cap recovery, URL search data/log redaction and controlled sign-in method selection before pilot. Preserve remaining security and lifecycle gates.
+
+### MANTICORE-CODEX-002 seller workspace and authorization
+
+- [x] Verify seller-specific UI regression cases for filtered links, pagination cap, first-page recovery, permission/service errors and detail markup.
+- [x] Explain isolated synthetic queue workload. On 9,000 rows, filtered page 1 examined 21 keys and 21 documents, page 100 examined 2,001 keys and 21 documents, and one literal case-insensitive prefix examined 2,100 keys and documents to return 21. The compound status/submission/ID index won these plans.
+- [x] Exercise authorized Chromium with isolated fixtures at 390px and 1366px. Verify keyboard filtering, page navigation, detail focus, absent reviewer rationale, anonymous access messaging and revoked-grant denial.
+- [ ] Verify pilot-volume and production index plans. Offset navigation can shift as records change. A stable cursor or snapshot design remains open.
+- [ ] Verify full session invalidation and authorized review mutation lifecycle before live use.

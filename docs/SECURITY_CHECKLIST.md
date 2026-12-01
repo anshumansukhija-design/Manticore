@@ -227,3 +227,9 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [x] No public bootstrap endpoint, arbitrary user ID, client-supplied role, OTP enablement or secret logging is introduced; CLI requires an explicit confirmation flag.
 - [ ] Owner must configure private secrets and complete verified provider sign-in before manually invoking the CLI.
 - [ ] Production database topology, database-level least-privilege audit permissions, owner browser acceptance, route protection and recovery remain release gates.
+
+### MANTICORE-CODEX-002 authorization ordering
+
+- [x] Test actual MongoDB write conflicts and retries against account suspension/closure and administrator grant revocation. Verify the seller-scoped grant primitive and rollback on denied seller review.
+- [ ] Persist server-side session validity and coordinate single-session and all-session revocation with every exposed sensitive writer, including reactivation and cross-provider recovery.
+- [ ] Redact admin search terms and application IDs from application, proxy and analytics logs before pilot access. Detail links omit search terms; queue GET URLs still contain the filters needed for pagination.

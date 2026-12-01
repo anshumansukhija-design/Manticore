@@ -1166,3 +1166,7 @@ Partial. The internal read and status-only feedback slices passed local verifica
 
 
 Manager-reviewed submission head fd3bafdc50832a491a736c976bae9a18750a9017: exact-head CI 46669923868 passed. Automated verification applies to read-only queue/detail and status feedback plus lifecycle regression; not integrated into canonical feature branch and not live accepted. SEC-EXT-03, browser/scale/privacy and controlled actionable feedback remain outstanding; see current master handoff.
+
+### MANTICORE-CODEX-002 — SEC-EXT-03, ADM-07/08, SEL-EXT-01
+
+SEC-EXT-03 partial. Account/grant ordering verified in isolated MongoDB for seller review, account lock/closure and competing grant revocation. Existing seller application mutations and authentication settings writes participate; session invalidation, live revocation routes and complete lifecycle ordering are open. ADM-07/08 partial. Added read-only seller workspace regressions, cap and empty-page recovery, detail URL search minimization and unavailable sign-in messaging. SEL-EXT-01 partial. The owner-only progress view exposes the existing application token and status-derived next step and feedback. Evidence requirements, document handling, agreement terms/acceptance, appeals, administrative verification and live acceptance remain gated. See `docs/CODEX_HANDOFF.md` for exact checkpoints and verification.
