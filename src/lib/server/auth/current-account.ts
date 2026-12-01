@@ -1,5 +1,7 @@
 import "server-only";
 
+import mongoose, { type ClientSession } from "mongoose";
+import { readActiveSession, resolveSessionIdentity } from "./session-authority";
 import {
   canAccessPlatformRole,
   type PlatformRole,
@@ -103,16 +105,25 @@ export function hasCurrentPlatformRole(
   });
 }
 
-/** Resolve a verified Auth.js session into a fresh canonical account context. */
-export async function getCurrentAccount(): Promise<CurrentAccount | null> {
+/** Resolve and validate the verified binding and roles in one read snapshot. */
+export async function getCurrentSessionAccount(): Promise<{ account: CurrentAccount; sessionId: string } | null> {
   try {
-    const { auth } = await import("../../../auth");
-    const session = await auth();
-    const userId = (session?.user as { id?: unknown } | undefined)?.id;
-    return loadCurrentAccount(userId);
+    const identity = await resolveSessionIdentity();
+    if (!identity) return null;
+    const { connectToDatabase } = await import("../db");
+    await connectToDatabase();
+    return await mongoose.connection.transaction(async session => {
+      if (!await readActiveSession(identity.userId, session, identity.sessionId)) return null;
+      const account = await loadCurrentAccount(identity.userId, createCurrentAccountRepository(session));
+      return account ? { account, sessionId: identity.sessionId } : null;
+    }, { readConcern: { level: "snapshot" } });
   } catch {
     return null;
   }
+}
+
+export async function getCurrentAccount(): Promise<CurrentAccount | null> {
+  return (await getCurrentSessionAccount())?.account ?? null;
 }
 
 export async function getCurrentPlatformAccount(
@@ -122,7 +133,7 @@ export async function getCurrentPlatformAccount(
   return hasCurrentPlatformRole(account, requiredRole) ? account : null;
 }
 
-function createCurrentAccountRepository(): CurrentAccountRepository {
+function createCurrentAccountRepository(session?: ClientSession): CurrentAccountRepository {
   return {
     async connect() {
       const { connectToDatabase } = await import("../db");
@@ -133,7 +144,7 @@ function createCurrentAccountRepository(): CurrentAccountRepository {
       const { UserAccount } = await import("../models/user-account");
       const account = await UserAccount.findById(userId)
         .select({ email: 1, status: 1 })
-        .lean();
+        .session(session ?? null).lean();
       return account
         ? {
             id: account._id.toString(),
@@ -147,12 +158,12 @@ function createCurrentAccountRepository(): CurrentAccountRepository {
       const { AccessGrant } = await import("../models/access-grant");
       const grants = await AccessGrant.find({ userId, status: "active" })
         .select({ userId: 1, role: 1, status: 1, scopeId: 1 })
-        .lean();
+        .session(session ?? null).lean();
       return grants.map((grant) => ({
         userId: grant.userId.toString(),
         role: grant.role,
         status: grant.status,
-        scopeId: grant.scopeId?.toString() ?? null,
+        scopeId: grant.scopeId === null ? null : grant.scopeId?.toString() ?? "invalid",
       }));
     },
   };

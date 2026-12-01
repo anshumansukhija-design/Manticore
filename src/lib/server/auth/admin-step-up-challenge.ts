@@ -4,9 +4,9 @@ import { createHash, randomBytes } from "node:crypto";
 import mongoose, { type ClientSession } from "mongoose";
 import { AdminStepUpChallenge } from "../models/admin-step-up-challenge";
 import { AdminStepUpProof } from "../models/admin-step-up-proof";
-import { AccessGrant } from "../models/access-grant";
 import { AuthIdentity } from "../models/auth-identity";
-import { UserAccount } from "../models/user-account";
+import { fenceActiveSession } from "./session-authority";
+import { fenceActiveGrant } from "./transactional-authorization";
 import { hashStepUpProof, hashStepUpSession, STEP_UP_MAX_AGE_MS } from "./admin-step-up-proof";
 
 type Provider = "google" | "apple";
@@ -59,24 +59,27 @@ export function buildChallengeConsumptionFilter(input: ValidatedProviderCallback
 }
 
 async function linkedAdminSubject(context: Context, session: ClientSession): Promise<string | null> {
-  const active = await UserAccount.exists({ _id: context.actorId, status: "active" }).session(session);
-  if (!active) return null;
-  const grant = await AccessGrant.exists({
-    userId: context.actorId, role: "admin", status: "active", scopeId: null,
-  }).session(session);
-  if (!grant) return null;
+  if (!await fenceActiveSession(context.actorId, session, context.sessionId) ||
+      (await fenceActiveGrant(context.actorId, { role: "admin", scopeId: null }, session)).length !== 1) {
+    throw new ChallengeDenied();
+  }
   const identity = await AuthIdentity.findOne({
     userId: context.actorId, provider: context.provider,
   }).select({ providerAccountId: 1 }).session(session).lean();
   return identity?.providerAccountId ?? null;
 }
 
-async function transaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T> {
+class ChallengeDenied extends Error {}
+
+async function transaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T | null> {
   const { connectToDatabase } = await import("../db");
   await connectToDatabase();
   const session = await mongoose.startSession();
   try {
     return await session.withTransaction(() => work(session));
+  } catch (error) {
+    if (error instanceof ChallengeDenied) return null;
+    throw error;
   } finally {
     await session.endSession();
   }
@@ -90,7 +93,7 @@ export async function createAdminStepUpChallenge(input: ChallengeInput) {
   if (!validContext(input) || !hex.test(input.commandDigest)) return null;
   return transaction(async (session) => {
     const subject = await linkedAdminSubject(input, session);
-    if (!subject) return null;
+    if (!subject) throw new ChallengeDenied();
     const state = random();
     const nonce = random();
     const issuedAt = new Date();
@@ -120,12 +123,12 @@ export async function completeAdminStepUpChallenge(input: ValidatedProviderCallb
     const filter = buildChallengeConsumptionFilter(input, now);
     if (!filter) return null;
     const subject = await linkedAdminSubject(input, session);
-    if (!subject || subject !== input.subject) return null;
+    if (!subject || subject !== input.subject) throw new ChallengeDenied();
     const challenge = await AdminStepUpChallenge.findOneAndUpdate(
       filter, { $set: { consumedAt: now } },
       { session, new: true, runValidators: true },
     ).lean();
-    if (!challenge) return null;
+    if (!challenge) throw new ChallengeDenied();
     const proof = random();
     const verifiedAt = new Date(input.authTime * 1000);
     const expiresAt = new Date(Math.min(

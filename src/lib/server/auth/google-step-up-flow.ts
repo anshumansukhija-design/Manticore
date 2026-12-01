@@ -3,15 +3,15 @@ import "server-only";
 import { hkdfSync, randomBytes } from "node:crypto";
 import { EncryptJWT, jwtDecrypt } from "jose";
 import { z } from "zod";
-import { getCurrentAccount, hasCurrentPlatformRole } from "./current-account";
+import { getCurrentSessionAccount, hasCurrentPlatformRole } from "./current-account";
 import { getAuthMethodReadiness } from "./auth-method-readiness";
 import { buildAuthMethodSettingsCommand } from "./auth-method-settings-command";
 import { digestAuthMethodSettingsCommand, getAuthMethodSettingsSnapshot, matchesRecordedAuthMethodRevision, readRecordedAuthMethodRevision } from "../services/auth-method-settings-service";
 import { createAdminStepUpChallenge, completeAdminStepUpChallenge } from "./admin-step-up-challenge";
 import { buildGoogleStepUpAuthorizationUrl, verifyGoogleStepUpCallback } from "./google-step-up-adapter";
 
-const hex = z.string().regex(/^[a-f0-9]{64}$/);
 const actor = z.string().regex(/^[a-f0-9]{24}$/);
+const hex = z.string().regex(/^[a-f0-9]{64}$/);
 const attemptSchema = z.object({
   actorId: actor, sessionId: hex, state: hex, nonce: hex, verifier: hex,
   clientId: z.string().min(1), redirectUri: z.string().min(1),
@@ -65,14 +65,8 @@ function acceptedConfig(): Config | null {
 }
 
 async function currentAdmin() {
-  const { auth } = await import("../../../auth");
-  const session = await auth();
-  const userId = (session?.user as { id?: unknown } | undefined)?.id;
-  const sessionId = (session as { manticoreSessionId?: unknown } | null)?.manticoreSessionId;
-  const account = await getCurrentAccount();
-  if (!account || !hasCurrentPlatformRole(account, "admin") || account.id !== userId ||
-      !hex.safeParse(sessionId).success) return null;
-  return { account, sessionId: sessionId as string };
+  const current = await getCurrentSessionAccount();
+  return current && hasCurrentPlatformRole(current.account, "admin") ? current : null;
 }
 
 const commandSchema = z.object({
