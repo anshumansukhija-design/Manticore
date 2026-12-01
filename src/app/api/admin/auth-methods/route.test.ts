@@ -5,6 +5,10 @@ import type { CurrentAccount } from "@/lib/server/auth/current-account";
 import type { AuthMethodReadiness } from "@/lib/server/auth/auth-method-readiness";
 import { getAuthMethodSettingsSnapshot, type AuthMethodSettingsSnapshotRepository, type AuthMethodSettingsSnapshotResult, type AuthMethodSettingsUpdateResult } from "@/lib/server/services/auth-method-settings-service";
 import { createAuthMethodSettingsHandlers } from "./route";
+import { STEP_UP_PROOF_COOKIE } from "@/lib/server/auth/admin-step-up-http";
+
+const origin = "https://example.test";
+const proof = "b".repeat(64);
 
 const adminId = "aaaaaaaaaaaaaaaaaaaaaaaa";
 const adminAccount: CurrentAccount = {
@@ -65,13 +69,14 @@ function handlers(options: {
       return options.update ?? responseResult(8);
     },
     getReadiness: () => options.readiness ?? readiness,
+    getOrigin: () => origin,
   });
 }
 
-function patchRequest(body: unknown): Request {
-  return new Request("http://localhost/api/admin/auth-methods", {
+function patchRequest(body: unknown, headers: Record<string, string> = {}): Request {
+  return new Request(origin + "/api/admin/auth-methods", {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", origin, cookie: STEP_UP_PROOF_COOKIE + "=" + proof, ...headers },
     body: JSON.stringify(body),
   });
 }
@@ -128,8 +133,9 @@ test("GET fails closed for unavailable or invalid snapshot data", async () => {
 
 test("PATCH rejects malformed JSON, unknown keys and duplicate method IDs", async () => {
   const api = handlers();
-  const malformed = await api.PATCH(new Request("http://localhost/api/admin/auth-methods", {
+  const malformed = await api.PATCH(new Request(origin + "/api/admin/auth-methods", {
     method: "PATCH",
+    headers: { "Content-Type": "application/json", origin },
     body: "{not-json",
   }));
   assert.equal(malformed.status, 400);
@@ -155,6 +161,8 @@ test("PATCH delegates validated settings and returns the complete response", asy
   const request = received as Record<string, unknown>;
   assert.equal(request.expectedRevision, 7);
   assert.equal(typeof request.requestId, "string");
+  assert.equal(request.stepUpProof, proof);
+  assert.equal(response.cookies.get(STEP_UP_PROOF_COOKIE)?.maxAge, 0);
   assert.match(request.requestId as string, /^[0-9a-f-]{36}$/i);
   assert.equal("userId" in request, false);
   assert.equal("role" in request, false);
@@ -162,6 +170,7 @@ test("PATCH delegates validated settings and returns the complete response", asy
   const payload = await response.json() as { data: { revision: number; methods: unknown[] } };
   assert.equal(payload.data.revision, 8);
   assert.equal(payload.data.methods.length, 4);
+  assert.equal(JSON.stringify(payload).includes(proof), false);
 });
 
 test("PATCH maps revision conflicts and never bypasses the settings service", async () => {
@@ -169,11 +178,13 @@ test("PATCH maps revision conflicts and never bypasses the settings service", as
     update: { ok: false, code: "conflict" },
   }).PATCH(patchRequest(patchBody()));
   assert.equal(conflict.status, 409);
+  assert.equal(conflict.cookies.get(STEP_UP_PROOF_COOKIE)?.maxAge, 0);
 
   const forbidden = await handlers({
     update: { ok: false, code: "forbidden" },
   }).PATCH(patchRequest(patchBody()));
   assert.equal(forbidden.status, 403);
+  assert.equal(forbidden.cookies.get(STEP_UP_PROOF_COOKIE)?.maxAge, 0);
 });
 
 
@@ -249,4 +260,23 @@ test("PATCH rejects unauthenticated requests and maps service unavailability saf
   const payload = await unavailable.json() as { error: string };
   assert.deepEqual(Object.keys(payload), ["error"]);
   assert.equal(payload.error.includes("database"), false);
+});
+
+
+test("PATCH rejects missing malformed or duplicate proof and cross-site mutations before service", async () => {
+  let calls = 0;
+  const api = handlers({ onUpdate: () => { calls++; } });
+  for (const cookie of ["", STEP_UP_PROOF_COOKIE + "=invalid",
+    STEP_UP_PROOF_COOKIE + "=" + proof + "; " + STEP_UP_PROOF_COOKIE + "=" + proof]) {
+    const denied = await api.PATCH(patchRequest(patchBody(), { cookie }));
+    assert.equal(denied.status, 403);
+    assert.equal(denied.cookies.get(STEP_UP_PROOF_COOKIE)?.maxAge, 0);
+  }
+  const foreignHeaders: Record<string, string>[] = [{ origin: "https://foreign.test" }, { origin: "" }, { "sec-fetch-site": "cross-site" }];
+  for (const headers of foreignHeaders) {
+    assert.equal((await api.PATCH(patchRequest(patchBody(), headers))).status, 403);
+  }
+  assert.equal((await api.PATCH(patchRequest(patchBody({ stepUpProof: proof })))).status, 400);
+  assert.equal((await api.PATCH(patchRequest(patchBody({ changeReason: "x".repeat(17000) })))).status, 400);
+  assert.equal(calls, 0);
 });
