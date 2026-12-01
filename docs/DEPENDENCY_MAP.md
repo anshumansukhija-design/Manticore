@@ -473,3 +473,16 @@ This snapshot supersedes stale “next dependency” notes above where they desc
 ### Scope and verification guardrails
 - No endpoint, code path, dependency, provider activation or live-money operation is authorized by this documentation update.
 - Each implementation batch must cite exact manifest-approved paths, stay within the project batch limit, inspect the current branch and user changes, and record exact-head tests/CI. A passing build is not production or browser acceptance.
+
+
+## CURRENT EXECUTION ORDER — 2026-12-01
+Supersedes outdated parallel-account sequencing and any assertion that the entire catalogue is synthetic-only. Scope and phase authority: §§1–72, §47.9, §63, §69; use the current traceability baseline. Continue in coherent milestones, each decomposed into manifest-approved small batches, not a new branch per file.
+1. Auth/security integration review of consolidated PR #9; address demonstrable code defects within approved scope; track live acceptance, recovery/session controls and provider gates separately. Never enable providers to unblock unrelated development.
+2. Seller application submission/review, canonical account ownership and seller/tenant isolation; transactional audit, permissioned decisions, safe media/KYC boundary; admin review queue and seller-facing operations. Start from existing commands/models, not a replacement.
+3. Seller/shop/category/brand/product/variant/offer management, media/moderation, deterministic catalogue discovery, role-protected admin tools and demo/live separation.
+4. Inventory ledger, reservations and concurrency; customer account/address/privacy; cart/quote and order lifecycle/snapshots; safe handling of guest/account state and inventory expiry.
+5. Approved pilot market/legal/entity/payment rail; sandbox first, provider-confirmed payment, authenticated idempotent webhooks, reconciliation, refunds, immutable ledger and settlement/payout controls. Do not infer authorization to process funds.
+6. Shipping/returns/customer support/grievances/notifications, customer and seller dashboards and essential admin operations. Verify critical journeys, disclosure/consent, security/accessibility/performance, migration/restore, monitoring/incident runbooks, release/rollback and market-specific compliance evidence before pilot.
+7. Continue complete approved scope in dependency order: admin-managed storefront, all §71 features, grounded AI, CMS, marketing/analytics, advanced seller/admin tools; release gates according to §47.9, not a blanket deferral of core functions.
+8. Post-pilot/enterprise international activation, wallet funding/transfers, advertising billing, B2B credit and other gated capabilities only after their own approvals. Track §64 candidates distinctly. No feature silently removed.
+This is sequencing, not new code authorization; exact manifest scope and approval boundaries remain in effect.

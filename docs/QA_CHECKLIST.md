@@ -758,3 +758,14 @@ These supplemental checks map to OPS-04…OPS-09 and do not change the 17-gate c
 - [x] Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d.
 - [ ] Owner configures private environment and OAuth provider callback URI, completes first verified sign-in, and explicitly runs the command.
 - [ ] Public sign-in UI, protected routes, recovery, session revocation, OTP and production deployment acceptance remain pending.
+
+
+## Consolidated authentication and whole-site QA baseline — 2026-12-01
+- [x] Combined implementation CI [46647519535](https://github.com/anshumansukhija-design/Manticore/actions/runs/46647519535) passed on `1a258a049135346a174948b768c3a0b543b14a8b` (lint, model/unit, admin UI regression, loopback MongoDB integration, type-check, build).
+- [x] Latest audited baseline CI [46652779743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46652779743) success on `136452029bccc3f22ecf63664bb9d8f4dca88682`.
+- [x] Tree and selected source inspected: protected admin shell/auth settings, Google step-up, readiness fail-closed, preview/history/rollback, partial public read catalogue and seller model/command foundations.
+- [ ] Complete source-level auth security/integration review; test actual recovery/session revocation, provider-specific flows and abuse controls as applicable.
+- [ ] Real provider/domain/credential acceptance, signed evidence, non-production controlled bootstrap and browser/accessibility verification; no methods activated and no live bootstrap authorized.
+- [ ] All applicable §17 QA gates, §69 release/restore/incident evidence, cross-tenant and own-record negative tests, seller-to-customer order journey and live financial controls remain unverified.
+- [ ] Domain-by-domain acceptance mapping for §§1–72 including all 31 admin modules, 30 dynamic storefront requirements and pilot/gated features. No percentage or production certification.
+- Proactively consider visual/route regression, dependency/supply-chain checks and failure simulation within existing requirements. Add measurable tests under manifest-approved scope, not unapproved production policies.
