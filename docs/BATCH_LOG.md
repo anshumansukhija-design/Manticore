@@ -2397,3 +2397,10 @@ The existing creation service rechecks the chosen product and variant at save.
 The isolated integration suite checks product matching, variant scoping
 and foreign-owner denial. Model tests, admin UI tests, lint, typecheck,
 build and isolated database verification passed. Browser acceptance is open.
+
+## Public storefront navigation
+
+Desktop and mobile navigation link to Products, and the seller application
+links to the seller dashboard. Both shop directory layouts provide a main
+landmark. Chromium followed the public journeys against the production
+build at 390px and 1440px. Registry tests, TypeScript and ESLint passed.

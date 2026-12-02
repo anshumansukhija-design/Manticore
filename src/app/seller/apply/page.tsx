@@ -66,6 +66,10 @@ export default async function SellerApplyPage() {
           Start with your business details, review your
           application progress and prepare for verification.
         </p>
+        <Link href="/seller/dashboard"
+          className="mt-4 inline-flex min-h-11 items-center rounded-md border border-current px-4 font-medium text-[#315b45] underline-offset-4 hover:underline">
+          Seller dashboard
+        </Link>
       </header>
 
       <SellerApplicationForm

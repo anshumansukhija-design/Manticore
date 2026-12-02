@@ -1937,3 +1937,9 @@ The private draft form now supports product search, optional variant
 selection and paginated results. Next verification: use an isolated
 authenticated seller in a browser to select a product, save a listing
 and confirm the draft persists after reload.
+
+## Storefront preview
+
+The product-first homepage and public navigation passed mobile and desktop
+browser checks through the seller dashboard entry and wishlist. The next
+seller check is creating and reloading a draft as an isolated shop owner.

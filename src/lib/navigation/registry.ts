@@ -55,6 +55,7 @@ const walletAdminAccess: NavVisibility = { auth: "authenticated", roles: ["admin
 
 export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-HDR-001", surface: "header-top", order: 1, label: "Manticore home", type: "internal", destination: "/", accessibleName: "Manticore home", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-HDR-PRODUCTS", surface: "header-top", order: 1.5, label: "Products", type: "internal", destination: "/products", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-004", surface: "header-top", order: 2, label: "All Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-006", surface: "header-top", order: 3, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-HDR-013", surface: "header-top", order: 4, label: "Brands", type: "internal", destination: "/brands", visibility: anyUser, enabled: true, implemented: true },
@@ -75,6 +76,7 @@ export const storefrontNavigation: readonly NavItem[] = [
   { id: "EXP-MOB-005", surface: "mobile-bottom", order: 5, label: "Account", type: "action", destination: "openAccountMenu", visibility: anyUser, enabled: true, implemented: false },
 
   { id: "EXP-DRAW-001", surface: "mobile-drawer", order: 1, label: "Home", type: "internal", destination: "/", visibility: anyUser, enabled: true, implemented: true },
+  { id: "EXP-DRAW-PRODUCTS", surface: "mobile-drawer", order: 1.5, label: "Products", type: "internal", destination: "/products", visibility: anyUser, enabled: true, implemented: true },
   { id: "EXP-DRAW-002", surface: "mobile-drawer", order: 2, label: "All Categories", type: "internal", destination: "/categories", visibility: anyUser, enabled: true, implemented: true },
 
   { id: "EXP-DRAW-004", surface: "mobile-drawer", order: 4, label: "All Shops", type: "internal", destination: "/shops", visibility: anyUser, enabled: true, implemented: true },

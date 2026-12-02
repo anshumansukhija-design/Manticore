@@ -62,23 +62,10 @@ export default async function HomePage() {
 
   return (
     <main className="marketplace-home">
-      <section className="home-intro container">
-        <div className="home-intro-copy">
-          <span className="home-kicker">MANTICORE MARKETPLACE</span>
-          <h1>Find products.<br />Discover shops.</h1>
-          <p>Explore products and shop pages across one connected marketplace.</p>
-        </div>
-        <aside className="home-demo-note" role="note" aria-label="Demo storefront notice">
-          <strong>Demo storefront</strong>
-          <span>{process.env.MONGODB_URI ? "Public product and shop discovery use eligible database records; synthetic sections remain separate. Stock and checkout are not confirmed." : "Products, shops, brands and prices are synthetic test data—not live offers."}</span>
-        </aside>
-      </section>
-
       <section className="home-products-section container" id="products" aria-labelledby="home-products-title">
         <div className="home-section-heading">
           <div>
-            <span className="home-section-kicker">PRODUCT DISCOVERY</span>
-            <h2 id="home-products-title">Products to explore</h2>
+            <h1 id="home-products-title" className="font-serif text-3xl sm:text-4xl">Explore products</h1>
             <p>{process.env.MONGODB_URI ? "Eligible public listings from the persisted catalogue." : "Sample listings from the demo catalogue."}</p>
           </div>
           <Link href="/products">Browse catalogue <span aria-hidden="true">→</span></Link>
@@ -103,6 +90,13 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+
+      <div className="container">
+        <aside className="home-demo-note" role="note" aria-label="Demo storefront notice">
+          <strong>Demo storefront</strong>
+          <span>{process.env.MONGODB_URI ? "Public product and shop discovery use eligible database records; synthetic sections remain separate. Stock and checkout are not confirmed." : "Products, shops, brands and prices are synthetic test data—not live offers."}</span>
+        </aside>
+      </div>
 
       <RecentlyViewedProducts />
 

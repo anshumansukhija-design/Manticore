@@ -153,3 +153,12 @@ test("implemented seller review belongs to the implemented Users and Merchants g
   assert.equal(group?.group?.implemented, true);
   assert.equal(group?.items.find(item => item.id === "ADM-008")?.implemented, true);
 });
+
+test("visitors can open the product catalogue from desktop and mobile navigation", () => {
+  for (const surface of ["header-top", "mobile-drawer"] as const) {
+    const links = getNavigationItems(surface).filter(item => item.destination === "/products");
+    assert.equal(links.length, 1);
+    assert.equal(links[0].label, "Products");
+    assert.equal(links[0].type, "internal");
+  }
+});
