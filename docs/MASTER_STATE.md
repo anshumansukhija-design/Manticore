@@ -1930,3 +1930,10 @@ drafts and reading recent draft SKUs. The current form requires catalogue
 IDs. The next usability milestone is searchable product and variant
 selection, followed by an authenticated browser check from selection
 through saving and reloading the shop. Public listing publication remains gated.
+
+## Seller listing form — named product and variant selection
+
+The private draft form now supports product search, optional variant
+selection and paginated results. Next verification: use an isolated
+authenticated seller in a browser to select a product, save a listing
+and confirm the draft persists after reload.

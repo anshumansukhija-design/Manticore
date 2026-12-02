@@ -232,6 +232,26 @@ test("private seller workspace preserves ownership, draft isolation and concurre
         }, owner);
         assert.ok(withVariant.ok);
 
+        const matches = await readSellerDraftShop({
+          shopId: shop.id, query: "fictional catalogue item",
+        }, owner);
+        assert.ok(matches.ok);
+        assert.ok(matches.catalogue.options.some(item => item.id === otherProductId.toHexString()));
+
+        const variantQuery = { shopId: shop.id, product: otherProductId.toHexString(), query: "small" };
+        const variants = await readSellerDraftShop(variantQuery, owner);
+        assert.ok(variants.ok);
+        assert.equal(variants.catalogue.product?.id, otherProductId.toHexString());
+        assert.deepEqual(variants.catalogue.options.map(item => item.id), [variantId.toHexString()]);
+
+        const differentProduct = await readSellerDraftShop({
+          ...variantQuery, product: productId.toHexString(),
+        }, owner);
+        assert.ok(differentProduct.ok);
+        assert.deepEqual(differentProduct.catalogue.options, []);
+        assert.deepEqual(await readSellerDraftShop(variantQuery, foreign),
+          { ok: false, code: "forbidden" });
+
         const refreshed = await readSellerDraftShop({ shopId: shop.id }, owner);
         assert.ok(refreshed.ok);
         assert.deepEqual(refreshed.recentDraftSkus, ["DEMO-02", "DEMO-01"]);

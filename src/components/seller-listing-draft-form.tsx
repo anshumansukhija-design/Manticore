@@ -5,7 +5,11 @@ import { saveSellerWorkspace } from "@/app/seller/shop/actions";
 
 const inputClass = "mt-1 block w-full rounded-md border px-3 py-2";
 
-export function SellerListingDraftForm({ shopId }: { shopId: string }) {
+export function SellerListingDraftForm({ shopId, productId, variants }: {
+  shopId: string;
+  productId: string;
+  variants: { id: string; label: string; detail: string }[];
+}) {
   const [message, submit, pending] = useActionState(saveSellerWorkspace, "");
 
   return (
@@ -14,13 +18,14 @@ export function SellerListingDraftForm({ shopId }: { shopId: string }) {
       <input type="hidden" name="shopId" value={shopId} />
       <fieldset disabled={pending} className="grid gap-4 sm:grid-cols-2">
         <legend className="sr-only">Listing details</legend>
-        <label>Product ID
-          <input className={inputClass} name="productId" required
-            pattern="[a-fA-F0-9]{24}" title="24 hexadecimal characters" />
-        </label>
-        <label>Variant ID (optional)
-          <input className={inputClass} name="variantId"
-            pattern="[a-fA-F0-9]{24}" title="24 hexadecimal characters" />
+        <input type="hidden" name="productId" value={productId} />
+        <label>Variant
+          <select className={inputClass} name="variantId" defaultValue="">
+            <option value="">Base product</option>
+            {variants.map(variant => (
+              <option key={variant.id} value={variant.id}>{variant.label} ({variant.detail})</option>
+            ))}
+          </select>
         </label>
         <label>Seller SKU
           <input className={inputClass} name="sellerSku" required maxLength={80} />

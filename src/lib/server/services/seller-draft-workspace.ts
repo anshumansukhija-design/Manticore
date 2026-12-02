@@ -309,7 +309,12 @@ export async function readSellerDraftShop(
   input: unknown,
   dependencies: Dependencies = {},
 ) {
-  const parsed = z.strictObject({ shopId: id }).safeParse(input);
+  const parsed = z.strictObject({
+    shopId: id,
+    query: z.string().trim().max(80).optional(),
+    product: id.optional(),
+    after: id.optional(),
+  }).safeParse(input);
 
   if (!parsed.success) {
     return { ok: false as const, code: "invalid" as const };
@@ -325,6 +330,33 @@ export async function readSellerDraftShop(
       const profile = await ownedProfile(actor, session);
 
       const shop = await ownedDraftShop(parsed.data.shopId, profile._id, session);
+      const { query, product, after } = parsed.data;
+      const search = query ? { $regex: literalSearch(query), $options: "i" } : undefined;
+      const cursor = after ? { _id: { $gt: new Types.ObjectId(after) } } : {};
+      const selected = product
+        ? await Product.findOne({ _id: product, status: "approved" })
+            .select({ name: 1 }).session(session).lean()
+        : null;
+      const options: { id: string; label: string; detail: string }[] = [];
+      if (selected) {
+        const rows = await ProductVariant.find({
+          productId: selected._id, status: "approved", ...cursor,
+          ...(search ? { label: search } : {}),
+        }).select({ label: 1, variantKey: 1 }).sort({ _id: 1 }).limit(21)
+          .maxTimeMS(5000).session(session).lean();
+        for (const row of rows) {
+          options.push({ id: String(row._id), label: String(row.label), detail: String(row.variantKey) });
+        }
+      } else if (!product && query) {
+        const rows = await Product.find({
+          status: "approved", name: search, ...cursor,
+        }).select({ name: 1, slug: 1 }).sort({ _id: 1 }).limit(21)
+          .maxTimeMS(5000).session(session).lean();
+        for (const row of rows) {
+          options.push({ id: String(row._id), label: String(row.name), detail: String(row.slug) });
+        }
+      }
+
       const recentListings = await Listing.find({
         sellerId: profile._id,
         shopId: shop._id,
@@ -334,6 +366,11 @@ export async function readSellerDraftShop(
 
       return {
         ok: true as const,
+        catalogue: {
+          product: selected ? { id: String(selected._id), name: String(selected.name) } : null,
+          options: options.slice(0, 20),
+          next: options.length > 20 ? options[19].id : null,
+        },
         recentDraftSkus: recentListings.map(row => String(row.sellerSku)),
         shop: {
           id: shop._id.toHexString(),

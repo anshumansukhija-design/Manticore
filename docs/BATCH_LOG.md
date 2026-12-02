@@ -2388,3 +2388,12 @@ the registered model and UI suites, 24 standard database tests and four
 positive seller-workspace tests. Database coverage includes foreign-owner
 denial, mismatched variants, duplicate SKUs, rollback on audit failure
 and newest-first reads. Authenticated browser acceptance remains open.
+
+## Private seller catalogue picker
+
+Shop owners can search approved products by name and browse or filter
+approved variants of the selected product. Results use batches of 20.
+The existing creation service rechecks the chosen product and variant at save.
+The isolated integration suite checks product matching, variant scoping
+and foreign-owner denial. Model tests, admin UI tests, lint, typecheck,
+build and isolated database verification passed. Browser acceptance is open.
