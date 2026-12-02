@@ -4788,3 +4788,33 @@ Support documents:
 PROJECT_MANIFEST, MASTER_STATE, BATCH_LOG,
 REQUIREMENTS_TRACEABILITY, API_CONTRACTS,
 SECURITY_CHECKLIST, QA_CHECKLIST and DATA_MODEL.
+
+
+## CI-DEVELOPMENT-BRANCH-1
+
+Baseline: ffd6034e76b747dfa04599071c00f173997c2878.
+
+Local verification: 573 unit/model tests,
+16 UI tests, lint, TypeScript and build passed.
+
+Exact-head CI is not recorded. Manual workflow
+dispatch from Codespaces returned HTTP 403.
+
+Authorized correction:
+- .github/workflows/ci.yml
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+
+Enable automatic push-based CI for the consolidated
+development branch while preserving main and
+pull-request verification.
+
+Do not weaken any test, security gate, workflow
+permission or production restriction.
+
+No credentials, provider activation, main merge,
+deployment or production access authorized.
+
+Next: verify both CI jobs on the corrected head,
+then resume SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.

@@ -2,7 +2,7 @@ name: Manticore CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/account-a-platform]
   pull_request:
     branches: [main, feature/account-a-platform]
   workflow_dispatch:
