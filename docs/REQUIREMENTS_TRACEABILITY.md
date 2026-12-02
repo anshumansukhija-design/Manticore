@@ -1589,3 +1589,7 @@ Partial. Isolated test applicant draft, submit, correction/resubmit, withdrawal/
 ### SELLER-VERIFICATION-AGREEMENTS-CONNECTED-1 — SEL-EXT-01 / FIN-EXT-02 / ADM-07/08 / SEC-EXT-03
 
 Partial. The isolated workspace connects policy-backed subject creation, synthetic evidence and reassessment, scoped evidence decisions, independently published test agreement revisions, fingerprint-verified presentation, affirmative acceptance and bounded history. The acceptance history preserves prior versions. Production protected storage, governed eligibility and authority, material-change notice delivery, revocation ordering, seller approval and profile/access activation remain open. The batch log and QA identify the verification evidence.
+
+### SELLER-APPROVAL-GOVERNANCE-1 — SEL-EXT-01 / FIN-EXT-02 / ADM-07/08 / SEC-EXT-03
+
+Partial. The protected test workspaces expose readiness and correct exact-match acceptance and history. The shared authority fence orders enrolled publication changes. Evidence changes retain application-level contention. Approval, profile binding, action-bound approval step-up and unconnected governing revokers remain blocked. The existing SellerProfile and Shop models remain the next dashboard and shop dependencies.

@@ -96,3 +96,47 @@ jobs:
       - name: Stop local database
         if: always()
         run: docker compose --env-file .env.example down
+
+  isolated-seller-workspace:
+    name: Positive isolated seller workspace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Start the disposable loopback replica
+        shell: bash
+        run: |
+          docker run -d --name seller-workspace-mongo --network host --tmpfs /data/db mongo:8.0 \
+            mongod --bind_ip 127.0.0.1 --port 27017 --replSet rs0 --oplogSize 32
+          ready() {
+            local query="$1"
+            for attempt in $(seq 1 40); do
+              if docker exec seller-workspace-mongo mongosh --quiet --host 127.0.0.1 --eval "$query"; then
+                return 0
+              fi
+              sleep 2
+            done
+            docker logs seller-workspace-mongo
+            return 1
+          }
+          ready 'quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)'
+          docker exec seller-workspace-mongo mongosh --quiet --host 127.0.0.1 --eval \
+            'if (!rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]}).ok) quit(1)'
+          ready 'quit(db.hello().isWritablePrimary ? 0 : 1)'
+      - name: Exercise the positive workspace and authority contention
+        env:
+          NODE_ENV: development
+          MANTICORE_SELLER_APPLICATION_TEST_UI: '1'
+          MANTICORE_REQUIRE_POSITIVE_SELLER_WORKSPACE: '1'
+          MONGODB_URI: mongodb://127.0.0.1:27017/manticore_test?directConnection=true
+        run: >-
+          node --conditions=react-server --env-file=.env.example --import=tsx --test
+          --test-name-pattern='isolated workspace binds synthetic fixtures'
+          src/lib/server/services/seller-verification-workflow.integration.test.ts
+      - name: Stop the disposable replica
+        if: always()
+        run: docker rm -f seller-workspace-mongo

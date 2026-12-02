@@ -1022,6 +1022,31 @@ export async function acceptSellerAgreement(
   }
 }
 
+const storedObjectId = z.instanceof(Types.ObjectId).transform(value => value.toHexString());
+const storedDate = z.date().transform(value => value.toISOString());
+const storedAgreementAcceptanceSchema = z.object({
+  ...sellerAgreementAcceptanceSchema.shape,
+  acceptanceId: z.undefined().optional(),
+  _id: storedObjectId,
+  applicationId: storedObjectId,
+  userId: storedObjectId,
+  signerUserId: storedObjectId,
+  agreementRevisionId: storedObjectId,
+  signerAuthorityRecordId: storedObjectId,
+  presentationRecordId: storedObjectId,
+  noticeRecordId: storedObjectId.nullable(),
+  effectiveFrom: storedDate,
+  presentedAt: storedDate,
+  acceptedAt: storedDate,
+}).transform(({ _id, ...fields }) => ({ ...fields, acceptanceId: _id }));
+
+export function parseStoredSellerAgreementAcceptance(row: unknown) {
+  const stored = storedAgreementAcceptanceSchema.safeParse(row);
+  if (!stored.success) return null;
+  const parsed = sellerAgreementAcceptanceSchema.safeParse(stored.data);
+  return parsed.success ? parsed.data : null;
+}
+
 export function createAgreementAcceptanceRepository():
   AgreementAcceptanceRepository {
   const application =
@@ -1085,65 +1110,11 @@ export function createAgreementAcceptanceRepository():
     },
 
     async findAcceptance(scope, session) {
-      const row =
-        await SellerAgreementAcceptance
-          .findOne(scope)
-          .session(session);
-
-      return row ? {
-        acceptanceId: row._id.toString(),
-
-        applicationId:
-          row.applicationId.toString(),
-
-        applicationVersion:
-          row.applicationVersion,
-
-        subjectRevision:
-          row.subjectRevision,
-
-        identityRevision:
-          row.identityRevision,
-
-        userId: row.userId.toString(),
-
-        signerUserId:
-          row.signerUserId.toString(),
-
-        agreementRevisionId:
-          row.agreementRevisionId.toString(),
-
-        agreementVersion:
-          row.agreementVersion,
-
-        marketId: row.marketId,
-        sellerType: row.sellerType,
-        language: row.language,
-
-        agreementDigest:
-          row.agreementDigest,
-
-        feeTermsDigest:
-          row.feeTermsDigest,
-
-        effectiveFrom:
-          row.effectiveFrom.toISOString(),
-
-        signerAuthorityRecordId:
-          row.signerAuthorityRecordId.toString(),
-
-        presentationRecordId:
-          row.presentationRecordId.toString(),
-
-        noticeRecordId:
-          row.noticeRecordId?.toString() ?? null,
-
-        presentedAt:
-          row.presentedAt.toISOString(),
-
-        acceptedAt:
-          row.acceptedAt.toISOString(),
-      } : null;
+      const row = await SellerAgreementAcceptance.findOne(scope).session(session).lean();
+      if (row === null) return null;
+      const acceptance = parseStoredSellerAgreementAcceptance(row);
+      if (!acceptance) throw new Error("Invalid persisted agreement acceptance");
+      return acceptance;
     },
 
     async appendAcceptance(record, session) {

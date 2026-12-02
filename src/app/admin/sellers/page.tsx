@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SellerApprovalReadinessPanel } from "@/components/seller-approval-readiness-panel";
 import { SellerTestAgreementManagement, SellerTestAgreementPanel } from "@/components/seller-test-agreement-panel";
 import { SellerTestVerificationPanel } from "@/components/seller-test-verification-panel";
 import { SellerReviewForm } from "@/components/admin/seller-review-form";
@@ -33,12 +34,9 @@ async function loadWorkspace({ searchParams }: { searchParams: Query }) {
     const detail = await service.readSellerApplicationForAdmin({ applicationId: application });
     if (!detail.ok) return <p role="alert">{errorMessage(detail.code)} <Link href={back} className="underline">Open queue</Link></p>;
     const row = detail.application;
-    const { readTestVerificationWorkspace } = await import("@/lib/server/services/seller-test-verification-workspace");
-    const { readTestAgreementStatus } = await import("@/lib/server/services/seller-test-agreement-workspace");
-    const [verification, agreement] = await Promise.all([
-      readTestVerificationWorkspace(row.applicationId, "admin"),
-      readTestAgreementStatus(row.applicationId, "admin"),
-    ]);
+    const { readSellerApprovalWorkspace } = await import("@/lib/server/services/seller-approval-readiness");
+    const current = await readSellerApprovalWorkspace(row.applicationId, "admin");
+    const workspace = current?.readiness.updatedAt === row.updatedAt ? current : null;
     return <section className="space-y-4 rounded-xl border border-neutral-300 p-5">
       <Link href={back} className="underline">Back to application queue</Link>
       <h2 className="break-words text-xl font-semibold">{row.businessName}</h2>
@@ -49,10 +47,11 @@ async function loadWorkspace({ searchParams }: { searchParams: Query }) {
         {row.submittedAt && <><dt>Submitted</dt><dd><Time value={row.submittedAt} /></dd></>}
         <dt>Last updated</dt><dd><Time value={row.updatedAt} /></dd>
       </dl>
-      {verification?.updatedAt === row.updatedAt
-        ? <SellerTestVerificationPanel view={verification} />
+      <SellerApprovalReadinessPanel readiness={workspace?.readiness ?? null} administrator />
+      {workspace?.verification
+        ? <SellerTestVerificationPanel view={workspace.verification} />
         : <p role="status">Test verification is unavailable.</p>}
-      <SellerTestAgreementPanel applicationId={row.applicationId} status={agreement} />
+      <SellerTestAgreementPanel applicationId={row.applicationId} status={workspace?.agreement ?? null} />
       <SellerReviewForm key={row.updatedAt} id={row.applicationId} updatedAt={row.updatedAt} status={row.status} />
     </section>;
   }

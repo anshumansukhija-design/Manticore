@@ -1132,11 +1132,15 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
   const { changeTestVerification, readTestVerificationWorkspace } = await import("./seller-test-verification-workspace");
   const { changeTestAgreement, readTestAgreementStatus } = await import("./seller-test-agreement-workspace");
   const { verificationFixture, syntheticMarket } = await import("./seller-test-verification-fixture");
+  const { readSellerApprovalReadiness } = await import("./seller-approval-readiness");
 
   const [owner, author, publisher, other, missingScope] = Array.from({ length: 5 }, newId);
   const applicationId = newId();
   const actor = (id: string) => async () => id;
   if (!isSellerApplicationTestEnabled(process.env)) {
+    assert.notEqual(process.env.MANTICORE_REQUIRE_POSITIVE_SELLER_WORKSPACE, "1",
+      "The positive job requires the exact isolated seller test gate");
+    assert.equal(await readSellerApprovalReadiness(applicationId, "applicant", { resolveUserId: actor(owner) }), null);
     assert.equal(await readTestVerificationWorkspace(applicationId, "applicant", { resolveUserId: actor(owner) }), null);
     assert.deepEqual(await changeTestAgreement({ action: "prepare", applicationId }, actor(owner)), { ok: false, code: "forbidden" });
     await assert.rejects(seedSellerTestVerification([author, publisher]), /exact isolated seller test database/);
@@ -1145,10 +1149,19 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
 
   const { SellerAgreementAcceptance, SellerAgreementPublication, SellerAgreementRevision } = await import("../models/seller-agreement");
   const { SellerTestAgreementPresentation } = await import("../models/seller-test-agreement-presentation");
+  const { SellerProfile, Shop } = await import("../models/seller-shop");
+  const { getPublicShopBySlug } = await import("./public-catalogue");
+  const { claimSellerApprovalFence, readSellerApprovalFence } = await import("./seller-approval-fence");
+  const { changeSellerAgreementPublication, createAgreementPublicationRepository } = await import("./seller-agreement-publication-service");
   const { setTimeout: delay } = await import("node:timers/promises");
   const { connectToDatabase } = await import("../db");
   await connectToDatabase();
 
+  const scope = { marketId: syntheticMarket, sellerType: "business" as const };
+  const publicationRepo = createAgreementPublicationRepository();
+  const readiness = (id = publisher, role: "admin" | "applicant" = "admin") =>
+    readSellerApprovalReadiness(applicationId, role, { resolveUserId: actor(id) });
+  const status = () => readTestAgreementStatus(applicationId, "applicant", actor(owner));
   const subjects = () => readTestVerificationWorkspace(applicationId, "applicant", { resolveUserId: actor(owner) });
   const verification = (command: object, id = owner) => changeTestVerification(command, { resolveUserId: actor(id) });
   const agreement = (command: object, id = owner) => changeTestAgreement(command, actor(id));
@@ -1176,6 +1189,9 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
     await seedSellerTestVerification([author, publisher]);
 
     assert.equal((await subjects())?.canEstablish, true);
+    assert.equal((await readiness(owner, "applicant"))?.subject, "missing");
+    assert.equal(await readiness(publisher), null);
+
     const subject = { ...await target(), action: "subject", marketId: syntheticMarket };
     assert.deepEqual(await verification({ ...subject, marketId: "foreign-market" }), { ok: false, code: "invalid" });
     assert.deepEqual(await verification(subject, other), { ok: false, code: "forbidden" });
@@ -1187,6 +1203,8 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
     const competingSamples = await Promise.all([verification(firstSample), verification(firstSample)]);
     assert.equal(competingSamples.filter(result => result.ok).length, 1);
     assert.equal((await subjects())?.requirements[0]?.status, "pending");
+    assert.ok((await verification({ ...await sample("sample-a"), requirementId: "synthetic-business" })).ok);
+    assert.equal((await readiness(owner, "applicant"))?.agreement, "unavailable");
 
     const makeCandidate = async (sequence: string) => {
       const result = await agreement({ action: "create", sellerType: "business", sequence, confirm: "yes" }, author);
@@ -1200,15 +1218,44 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
     await delay(5100);
     assert.deepEqual(await publishVersion(candidate.agreementRevisionId, "0", author), { ok: false, code: "forbidden" });
     assert.ok((await publishVersion(candidate.agreementRevisionId, "0")).ok);
+    assert.equal((await readiness(owner, "applicant"))?.agreement, "unaccepted");
     const prepared = await agreement({ action: "prepare", applicationId });
     assert.ok(prepared.ok && "prepared" in prepared, JSON.stringify(prepared));
     const assent = { action: "accept", applicationId, presentationId: prepared.prepared.presentationRecordId, confirm: "yes" };
     assert.equal(await SellerAgreementAcceptance.countDocuments({ applicationId }), 0);
+    const issuance = await SellerTestAgreementPresentation.findById(assent.presentationId);
+    assert.ok(issuance);
+    await assert.rejects(issuance.save({ validateBeforeSave: false }), /append-only/);
+    const badIssuance = new SellerTestAgreementPresentation({
+      ...issuance.toObject(), validUntil: new Date(issuance.presentedAt.getTime() - 1),
+    });
+    await assert.rejects(badIssuance.save({ validateBeforeSave: false }), /Invalid synthetic presentation binding/);
     assert.deepEqual(await agreement(assent, other), { ok: false, code: "forbidden" });
     assert.deepEqual(await agreement({ ...assent, confirm: "no" }), { ok: false, code: "invalid" });
     assert.ok((await agreement(assent)).ok);
-    assert.equal((await readTestAgreementStatus(applicationId, "applicant", actor(owner)))?.history[0]?.current, true);
+    assert.equal((await status())?.history[0]?.current, true);
     assert.equal((await agreement(assent)).ok, false);
+
+    const canonical = await SellerAgreementAcceptance.findOne({ applicationId }).lean();
+    assert.ok(canonical);
+    await SellerAgreementAcceptance.collection.updateOne({ _id: canonical._id }, { $set: { signerUserId: new Types.ObjectId(other) } });
+    assert.equal((await status())?.state, "invalid");
+    assert.deepEqual((await status())?.history, []);
+    await SellerAgreementAcceptance.collection.updateOne({ _id: canonical._id }, { $set: { signerUserId: canonical.signerUserId } });
+    await SellerTestAgreementPresentation.collection.updateOne({ _id: issuance._id }, { $set: { feeTermsDigest: "0".repeat(64) } });
+    assert.equal((await status())?.state, "invalid");
+    await SellerTestAgreementPresentation.collection.updateOne({ _id: issuance._id }, { $set: { feeTermsDigest: issuance.feeTermsDigest } });
+
+    // Put ten corrupt receipts ahead of the valid receipt in display order.
+    // Exact current matching must never depend on the history page.
+    const noise = Array.from({ length: 10 }, (_, index) => {
+      return { ...canonical, _id: new Types.ObjectId(), subjectRevision: 100 + index,
+        presentationRecordId: new Types.ObjectId(), acceptedAt: new Date(Date.now() + 1_000) };
+    });
+    await SellerAgreementAcceptance.collection.insertMany(noise);
+    assert.equal((await status())?.state, "current");
+    assert.deepEqual((await status())?.history, []);
+    await SellerAgreementAcceptance.collection.deleteMany({ _id: { $in: noise.map(row => row._id) } });
 
     assert.ok((await submitSellerApplication({
       ...await target(), businessName: "Fictional Workspace", sellerType: "business",
@@ -1217,7 +1264,17 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
     const reject = { ...await target(), action: "review", requirementId: "synthetic-identity",
       decision: "rejected", reason: "replace-fixture", confirm: "yes" };
     assert.deepEqual(await verification(reject, missingScope), { ok: false, code: "forbidden" });
+    assert.equal(await readiness(missingScope), null);
+    await AccessGrant.collection.insertOne({
+      userId: new Types.ObjectId(other), role: "admin", status: "active",
+      scopeId: new Types.ObjectId(), grantedBy: new Types.ObjectId(author),
+    });
+    assert.equal(await readiness(other), null);
     assert.ok((await verification(reject, publisher)).ok);
+    const decideEvidence = async (requirementId: string, decision: "accepted" | "revoked") =>
+      verification({ ...await target(), action: "review", requirementId, decision,
+        reason: decision === "accepted" ? "fixture-matches" : "invalidate-fixture", confirm: "yes" }, publisher);
+    assert.ok((await decideEvidence("synthetic-business", "accepted")).ok);
     assert.ok((await decideSellerApplicationReview({
       ...await target(), decision: "needsInformation", decisionNote: "Replace the fictional identity sample",
       feedbackCodes: ["businessNameCorrection"],
@@ -1228,6 +1285,107 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
     assert.doesNotMatch(JSON.stringify(latest), /assetRecordId|rationaleRecordId|sourceRecordId|fictional identity sample/);
     assert.ok((await verification(await sample("sample-b"))).ok);
     assert.equal((await subjects())?.requirements[0]?.evidenceRevision, 2);
+
+    assert.ok((await submitSellerApplication({
+      ...await target(), businessName: "Fictional Workspace", sellerType: "business",
+    }, { resolveUserId: actor(owner) })).ok);
+    assert.ok((await startSellerApplicationReview(await target(), { resolveUserId: actor(publisher) })).ok);
+    assert.ok((await decideEvidence("synthetic-identity", "accepted")).ok);
+    const allTestCriteria = await readiness();
+    assert.ok(allTestCriteria?.underReview && allTestCriteria.independentAdmin && allTestCriteria.applicantActive);
+    assert.equal(allTestCriteria.subject, "current");
+    assert.equal(allTestCriteria.policy, true);
+    assert.equal(allTestCriteria.evidenceComplete, true);
+    assert.equal(allTestCriteria.agreement, "current");
+    assert.equal(allTestCriteria.approvalEnabled, false);
+    assert.ok(allTestCriteria.blockers.includes("approval_step_up_unavailable"));
+    assert.ok(allTestCriteria.blockers.includes("revocation_ordering_incomplete"));
+    assert.doesNotMatch(JSON.stringify(allTestCriteria), /assetRecordId|rationaleRecordId|sourceRecordId|signerAuthorityRecordId/);
+
+    await AccessGrant.create({ userId: owner, role: "admin", scopeId: null, grantedBy: author });
+    assert.equal((await readiness(owner))?.independentAdmin, false);
+    await AccessGrant.collection.updateOne({ userId: new Types.ObjectId(author) }, { $set: { status: "revoked" } });
+    assert.equal(await readiness(author), null);
+    await UserAccount.collection.updateOne({ _id: new Types.ObjectId(owner) }, { $set: { status: "suspended" } });
+    assert.equal(await readiness(owner, "applicant"), null);
+    assert.equal((await readiness())?.applicantActive, false);
+    await UserAccount.collection.updateOne({ _id: new Types.ObjectId(owner) }, { $set: { status: "active" } });
+
+    await SellerProfile.init();
+    const duplicate = await SellerProfile.create({ ownerUserId: owner, slug: "workspace-test-" + owner, displayName: "Fictional draft" });
+    assert.equal(duplicate.status, "draft");
+    assert.ok((await readiness())?.blockers.includes("profile_already_exists"));
+    await assert.rejects(
+      SellerProfile.create({ ownerUserId: owner, slug: "workspace-second-" + owner, displayName: "Second fictional draft" }),
+      { code: 11000 },
+    );
+    const privateShop = await Shop.create({ sellerId: duplicate._id, name: "Fictional draft shop", slug: "approval-test-" + owner });
+    assert.equal(await getPublicShopBySlug(privateShop.slug), null);
+    await Shop.collection.deleteOne({ _id: privateShop._id });
+    await SellerProfile.collection.deleteMany({ ownerUserId: new Types.ObjectId(owner) });
+
+    const applicationObjectId = new Types.ObjectId(applicationId);
+    await SellerApplication.collection.updateOne({ _id: applicationObjectId }, { $inc: { identityRevision: 1 } });
+    assert.equal((await readiness())?.subject, "stale");
+    assert.equal((await readiness())?.agreement, "unavailable");
+    await SellerApplication.collection.updateOne({ _id: applicationObjectId }, { $inc: { identityRevision: -1 } });
+
+    const latestEvidence = await SellerVerificationEvidenceSubmission.findOne({
+      applicationId, requirementId: "synthetic-identity",
+    }).sort({ evidenceRevision: -1 }).lean();
+    assert.ok(latestEvidence);
+    const identityReview = await SellerVerificationEvidenceReview.findOne({ evidenceId: latestEvidence._id }).lean();
+    assert.ok(identityReview);
+    await SellerVerificationEvidenceReview.collection.updateOne({ _id: identityReview._id }, {
+      $set: { expiresAt: new Date(identityReview.reviewedAt.getTime() + 1) },
+    });
+    await delay(5);
+    assert.equal((await readiness())?.evidence[0]?.status, "expired");
+    await SellerVerificationEvidenceReview.collection.updateOne({ _id: identityReview._id }, {
+      $set: { expiresAt: identityReview.expiresAt },
+    });
+    assert.ok((await decideEvidence("synthetic-business", "revoked")).ok);
+    assert.equal((await readiness())?.evidence[1]?.status, "revoked");
+
+    const beforeWithdrawal = await publicationRepo.runTransaction(session => readSellerApprovalFence(scope, session));
+    assert.ok(beforeWithdrawal);
+    const aborted = await changeSellerAgreementPublication({
+      ...scope, action: "withdraw", expectedSequence: 1, governanceDecisionId: newId(), reason: "Synthetic audit rollback check",
+    }, {
+      repository: { ...publicationRepo, appendAudit: async () => { throw new Error("Audit failure"); } },
+      resolveUserId: actor(publisher),
+      authorizeChange: async ({ publication }) => ({ validUntil: new Date(Date.parse(publication.recordedAt) + 60_000).toISOString() }),
+    });
+    assert.equal(aborted.ok, false);
+    assert.equal(await publicationRepo.runTransaction(session => readSellerApprovalFence(scope, session)), beforeWithdrawal);
+    assert.equal((await status())?.state, "current");
+
+    const observed = Promise.withResolvers<void>();
+    const resume = Promise.withResolvers<void>();
+    const concurrentClaim = publicationRepo.runTransaction(async session => {
+      if (await readSellerApprovalFence(scope, session) !== beforeWithdrawal) return false;
+      observed.resolve();
+      await resume.promise;
+      return claimSellerApprovalFence(scope, beforeWithdrawal, session);
+    });
+    try {
+      await Promise.race([observed.promise, concurrentClaim.then(() => {
+        throw new Error("The competing transaction did not observe the expected fence revision");
+      })]);
+      assert.ok((await agreement({ action: "withdraw", sellerType: "business", sequence: "1", confirm: "yes" }, publisher)).ok);
+    } finally {
+      resume.resolve();
+    }
+    assert.equal(await concurrentClaim, false);
+    const versionAfterWithdrawal = beforeWithdrawal + 1;
+    assert.equal(await publicationRepo.runTransaction(session => readSellerApprovalFence(scope, session)), versionAfterWithdrawal);
+    const competingClaims = await Promise.all([1, 2].map(() => publicationRepo.runTransaction(session =>
+      claimSellerApprovalFence(scope, versionAfterWithdrawal, session))));
+    assert.equal(competingClaims.filter(Boolean).length, 1);
+    assert.equal((await readiness())?.agreement, "withdrawn");
+    assert.equal((await status())?.history[0]?.current, false);
+    assert.equal(await SellerProfile.countDocuments({ ownerUserId: owner }), 0);
+    assert.equal(await AccessGrant.countDocuments({ userId: owner, role: "seller" }), 0);
   } finally {
     const app = new Types.ObjectId(applicationId);
     const users = [owner, author, publisher, other, missingScope].map(id => new Types.ObjectId(id));
@@ -1244,6 +1402,8 @@ test("isolated workspace binds synthetic fixtures, canonical actors and agreemen
     await SellerVerificationPolicyApproval.collection.deleteMany({ policyId: { $in: policyIds }, approvedBy: { $in: users } });
     await SellerVerificationPolicyRevision.collection.deleteMany({ policyId: { $in: policyIds }, createdBy: { $in: users } });
     await SellerVerificationPolicyIdentity.collection.deleteMany({ _id: { $in: policyIds }, createdBy: { $in: users } });
+    await Shop.collection.deleteOne({ slug: "approval-test-" + owner });
+    await SellerProfile.collection.deleteMany({ ownerUserId: new Types.ObjectId(owner) });
     await SellerApplication.collection.deleteMany({ _id: app });
     await AuditEvent.collection.deleteMany({ actorUserId: { $in: users } });
     await AccessGrant.collection.deleteMany({ userId: { $in: users } });

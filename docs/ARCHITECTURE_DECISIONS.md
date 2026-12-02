@@ -149,3 +149,9 @@ The requirements audit does not select providers, legal roles, market contacts, 
 ## Isolated seller verification and agreement workspace
 
 The opt-in development workspace uses one reserved fictional market, scope-bound evidence fixtures and immutable synthetic documents. Existing seller services remain the authority for lifecycle, revision checks, canonical roles and transactional audit. Agreement presentation issuance records the exact authenticated context and expires separately from the immutable acceptance. Applicant assent uses its own affirmative mutation. Release authorization, protected storage, live signer evidence, material-change notices and cross-record revocation ordering require separate governed implementation.
+
+## Governed seller readiness and authority contention
+
+Evaluate the authorized application, verification and exact agreement acceptance in one transaction snapshot. Independent current matching uses the full canonical acceptance contract and attributable presentation. Bounded receipt history is a separate projection. Issuance establishes an expiring synthetic presentation binding. Affirmative acceptance remains its own transaction.
+
+Use one monotonic write fence per market and seller type. The agreement and verification publication repositories advance it in the same transaction as the publication and audit. A future approval must re-evaluate its evidence inside its own transaction, conditionally advance the observed fence revision and contend on the application document using its current concurrency token. This can order the enrolled publication writers and an actual dependent transaction. Blocking approval until the other authoritative writers are enrolled prevents a partial fence from becoming approval authority.

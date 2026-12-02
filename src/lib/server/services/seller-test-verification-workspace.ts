@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ClientSession } from "mongoose";
 import { z } from "zod";
 import { canAccessPlatformRole } from "../auth/authorization-policy";
 import { isSellerApplicationTestEnabled } from "../auth/seller-application-test-gate";
@@ -47,8 +48,9 @@ const applicationSchema = z.strictObject({
   updatedAt: timestamp,
 });
 
-type WorkspaceRole = "applicant" | "admin";
+export type WorkspaceRole = "applicant" | "admin";
 type Dependencies = { resolveUserId?: () => Promise<unknown>; now?: () => Date };
+type ReadDependencies = Dependencies & { session?: ClientSession };
 const replaceable = new Set(["missing", "rejected", "revoked", "expired", "stale"]);
 
 async function resolveUserId() {
@@ -62,38 +64,61 @@ export async function verificationWorkspaceEnabled() {
   return env.MONGODB_URI === process.env.MONGODB_URI;
 }
 
-async function loadWorkspace(applicationId: string, role: WorkspaceRole, dependencies: Dependencies) {
+async function authorizedApplication(
+  applicationId: string, role: WorkspaceRole, userId: string,
+  repository: ReturnType<typeof createEvidenceReviewRepository>, session: ClientSession,
+) {
+  const accountStatus = await repository.findAccountStatus(userId, session);
+  if (accountStatus !== "active") return null;
+  if (role === "admin" && !canAccessPlatformRole({
+    accountStatus, userId, requiredRole: "admin",
+    grants: await repository.listActiveGrants(userId, session),
+  })) return null;
+
+  const raw = await repository.findReviewApplication(applicationId, session);
+  if (!raw) return null;
+  const application = applicationSchema.parse(raw);
+  if (application.applicationId !== applicationId ||
+    (role === "applicant" ? application.userId !== userId : application.status === "draft")) return null;
+
+  const record = await repository.findLatestSubject(applicationId, session);
+  const subject = record ? sellerVerificationSubjectRecordSchema.parse(record) : null;
+  if (subject && subject.marketId !== syntheticMarket) return null;
+  const current = subject && subject.userId === application.userId && subject.createdBy === application.userId &&
+    subject.applicationId === applicationId && subject.applicationVersion === application.applicationVersion &&
+    subject.sourceIdentityRevision === application.identityRevision && subject.sellerType === application.sellerType &&
+    subject.subjectRevision === application.verificationSubjectRevision &&
+    subject.sourceApplicationUpdatedAt <= application.updatedAt ? subject : null;
+
+  return { application, current, userId, subjectExists: subject !== null || application.verificationSubjectRevision > 0 };
+}
+
+export async function withAuthorizedSellerTestApplication<T>(
+  applicationId: string, role: WorkspaceRole, dependencies: ReadDependencies,
+  work: (data: NonNullable<Awaited<ReturnType<typeof authorizedApplication>>>, session: ClientSession,
+    repository: ReturnType<typeof createEvidenceReviewRepository>) => Promise<T>,
+): Promise<T | null> {
   if (!objectId.safeParse(applicationId).success || !await verificationWorkspaceEnabled()) return null;
   const actor = objectId.safeParse(await (dependencies.resolveUserId ?? resolveUserId)());
   if (!actor.success) return null;
-  const userId = actor.data;
   const repository = createEvidenceReviewRepository();
-  const validateGovernance = fixtureGovernance(createPublicationRepository());
+  const read = async (session: ClientSession) => {
+    const data = await authorizedApplication(applicationId, role, actor.data, repository, session);
+    return data ? work(data, session, repository) : null;
+  };
+  if (dependencies.session) {
+    if (!dependencies.session.inTransaction()) throw new Error("Transaction required");
+    return read(dependencies.session);
+  }
   await repository.connect();
+  return repository.runTransaction(read);
+}
 
-  const snapshot = await repository.runTransaction(async session => {
-    const accountStatus = await repository.findAccountStatus(userId, session);
-    if (accountStatus !== "active") return null;
-    if (role === "admin" && !canAccessPlatformRole({
-      accountStatus, userId, requiredRole: "admin",
-      grants: await repository.listActiveGrants(userId, session),
-    })) return null;
-
-    const raw = await repository.findReviewApplication(applicationId, session);
-    if (!raw) return null;
-    const application = applicationSchema.parse(raw);
-    if (application.applicationId !== applicationId ||
-      (role === "applicant" ? application.userId !== userId : application.status === "draft")) return null;
-
-    const record = await repository.findLatestSubject(applicationId, session);
-    const subject = record ? sellerVerificationSubjectRecordSchema.parse(record) : null;
-    if (subject && subject.marketId !== syntheticMarket) return null;
-    const current = subject && subject.userId === application.userId &&
-      subject.applicationId === applicationId && subject.applicationVersion === application.applicationVersion &&
-      subject.sourceIdentityRevision === application.identityRevision && subject.sellerType === application.sellerType &&
-      subject.subjectRevision === application.verificationSubjectRevision && subject.marketId === syntheticMarket &&
-      subject.sourceApplicationUpdatedAt <= application.updatedAt ? subject : null;
-
+async function loadWorkspace(applicationId: string, role: WorkspaceRole, dependencies: ReadDependencies) {
+  return withAuthorizedSellerTestApplication(applicationId, role, dependencies, async (snapshot, session, repository) => {
+    const { application, current, userId } = snapshot;
+    if (current && role === "admin" && application.userId === userId) return null;
+    const validateGovernance = fixtureGovernance(createPublicationRepository());
     const fixture = verificationFixture(application.sellerType);
     const requirements = [];
     if (current) {
@@ -119,37 +144,37 @@ async function loadWorkspace(applicationId: string, role: WorkspaceRole, depende
         requirements.push({ evidenceScope, evidence, review });
       }
     }
-    return { application, current, fixture, requirements };
+    const assessment = current ? await assessSellerVerification({ applicationId }, {
+      repository: {
+        ...repository,
+        connect: async () => {},
+        runTransaction: work => work(session),
+      },
+      resolveUserId: async () => userId,
+      validateGovernance,
+      authorizeAssessment: async context => context.actorUserId === userId &&
+        context.actorRole === role && context.subject.marketId === syntheticMarket &&
+        context.subject.applicationId === applicationId &&
+        context.subject.subjectRevision === current.subjectRevision,
+      validateAcceptedEvidence: async ({ subject, evidence, review, requirement }) => {
+        const refs = fixtureReviewReferences(evidence, "accepted");
+        return subject.marketId === syntheticMarket && evidence.applicationId === applicationId &&
+          evidence.requirementId === requirement.requirementId && recognizesFixtureAsset(evidence) &&
+          review.reviewerUserId !== evidence.userId && review.sourceRecordId === refs.sourceRecordId &&
+          review.sourceVersion === refs.sourceVersion && review.rationaleRecordId === refs.rationaleRecordId;
+      },
+    }) : null;
+
+    if (assessment?.ok && (assessment.updatedAt !== application.updatedAt ||
+      assessment.policyId !== fixture.policy.policyId ||
+      assessment.subjectRevision !== current?.subjectRevision)) return null;
+
+    return { ...snapshot, fixture, requirements, assessment, validateGovernance };
   });
-  if (!snapshot) return null;
-  const { application, current } = snapshot;
-  if (current && role === "admin" && application.userId === userId) return null;
-
-  const assessment = current ? await assessSellerVerification({ applicationId }, {
-    resolveUserId: async () => userId,
-    validateGovernance,
-    authorizeAssessment: async context => context.actorUserId === userId &&
-      context.actorRole === role && context.subject.marketId === syntheticMarket &&
-      context.subject.applicationId === applicationId &&
-      context.subject.subjectRevision === current.subjectRevision,
-    validateAcceptedEvidence: async ({ subject, evidence, review, requirement }) => {
-      const refs = fixtureReviewReferences(evidence, "accepted");
-      return subject.marketId === syntheticMarket && evidence.applicationId === applicationId &&
-        evidence.requirementId === requirement.requirementId && recognizesFixtureAsset(evidence) &&
-        review.reviewerUserId !== evidence.userId && review.sourceRecordId === refs.sourceRecordId &&
-        review.sourceVersion === refs.sourceVersion && review.rationaleRecordId === refs.rationaleRecordId;
-    },
-  }) : null;
-
-  if (assessment?.ok && (assessment.updatedAt !== application.updatedAt ||
-    assessment.policyId !== snapshot.fixture.policy.policyId ||
-    assessment.subjectRevision !== current?.subjectRevision)) return null;
-
-  return { ...snapshot, userId, assessment, validateGovernance };
 }
 
 export async function readTestVerificationWorkspace(
-  applicationId: string, role: WorkspaceRole, dependencies: Dependencies = {},
+  applicationId: string, role: WorkspaceRole, dependencies: ReadDependencies = {},
 ) {
   try {
     const data = await loadWorkspace(applicationId, role, dependencies);
@@ -164,6 +189,7 @@ export async function readTestVerificationWorkspace(
       canEstablish: role === "applicant" && editable && !current,
       editable,
       subjectRevision: current?.subjectRevision ?? null,
+      subjectStale: !current && data.subjectExists,
       policyRevision: assessment?.ok ? assessment.policyRevision : null,
       publicationSequence: assessment?.ok ? assessment.publicationSequence : null,
       evidenceRequirementsMet: assessment?.ok && assessment.evidenceRequirementsMet,

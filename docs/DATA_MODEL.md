@@ -577,3 +577,9 @@ remain mandatory before live acceptance.
 ### Synthetic agreement presentations
 
 The new internal presentation record is used only under the exact isolated development gate. It binds actor, application version and update token, identity and subject revisions, agreement revision/version, publication ID/sequence, document digests, issuance time and expiration. Reissuing the same binding within the same 15-minute window reuses the record. The append-only presentation remains available to substantiate historical synthetic acceptance even after its authorization window expires. It stores fingerprints and scope metadata only. The original agreement acceptance and audit models hold assent and receipt data.
+
+### Governed approval readiness data
+
+Synthetic presentation records remain compatible with their original deterministic IDs. Model-level validation recomputes the binding from BSON IDs, versions, document digests and issuance window. Expiration is exactly 15 minutes after issuance and issuance cannot precede the bound application token. Normal document save, update, delete, bulk and insert-many paths cannot mutate or bypass the append-only record.
+
+`sellerapprovalfences` uses the structured market and seller-type key as its unique document ID and stores a positive, monotonic revision. Both enrolled publication writers update it atomically with state and audit. No seller profile schema, public visibility or grant behavior changes. The existing unique owner link and draft profile state are preserved.

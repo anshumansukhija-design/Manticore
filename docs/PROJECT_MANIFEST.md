@@ -4704,3 +4704,16 @@ Continuity records are `docs/PROJECT_MANIFEST.md`, `docs/MASTER_STATE.md`, `docs
 Authorize `src/lib/server/models/seller-test-agreement-presentation.ts` and `src/lib/server/services/seller-test-agreement-workspace.ts` to bind a persisted, expiring test presentation to an already authenticated applicant and the exact published documents. Use the existing agreement services for authorization and writes. Authorize `src/app/seller/apply/agreement-actions.ts` and `src/components/seller-test-agreement-panel.tsx` for the strict controls and bounded history in the two approved pages. Add agreement-path regression in the already authorized verification workspace integration file and update the data model record in `docs/DATA_MODEL.md`.
 
 Authorize `src/lib/server/scripts/seed-seller-test-verification.ts` for repeatable opt-in QA provisioning of the known fictional policy records using existing active synthetic administrators and audited publication. The script never creates an account or access grant.
+
+## SELLER-APPROVAL-GOVERNANCE-1
+
+Predecessor `472e877c5af24b56b83a7dafce4dc2e97754b831` passed 572 unit/model, 16 UI and 22 MongoDB integration tests plus ESLint, TypeScript and production build. Counts were independently verified in the owner brief. The predecessor browser journey was locally verified. [CI 46886442361](https://github.com/anshumansukhija-design/Manticore/actions/runs/46886442361)
+
+Authorize these implementation increments:
+
+- Strengthen persistent presentation and strict acceptance projection in `src/lib/server/models/seller-test-agreement-presentation.ts`, `src/lib/server/services/seller-test-agreement-workspace.ts` and `src/lib/server/services/seller-agreement-acceptance-service.ts`.
+- Add a market/entity write fence in `src/lib/server/services/seller-approval-fence.ts` and participate through `src/lib/server/services/seller-agreement-publication-service.ts` and `src/lib/server/services/seller-verification-publication-service.ts`.
+- Add the readiness operation in `src/lib/server/services/seller-approval-readiness.ts`. Reuse internal session-scoped verification and application reads from `src/lib/server/services/seller-test-verification-workspace.ts`.
+- Connect protected readiness at `src/app/seller/apply/page.tsx` and `src/app/admin/sellers/page.tsx` using `src/components/seller-approval-readiness-panel.tsx`.
+- Expand `src/lib/server/services/seller-verification-workflow.integration.test.ts` and `.github/workflows/ci.yml` for the separate positive isolated database test, keeping default gate-denial coverage.
+- Update `docs/MASTER_STATE.md`, `docs/BATCH_LOG.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/DEPENDENCY_MAP.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/DATA_MODEL.md`, `docs/API_CONTRACTS.md`, `docs/SECURITY_CHECKLIST.md` and `docs/QA_CHECKLIST.md`. Keep the approval transition and profile creation absent while action-bound step-up, signer and material-change authority, or ordering writers remain unavailable.

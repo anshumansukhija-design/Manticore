@@ -1,5 +1,7 @@
 import "server-only";
 
+import { advanceSellerApprovalFence } from "./seller-approval-fence";
+
 import { randomUUID } from "node:crypto";
 import type { ClientSession } from "mongoose";
 import { z } from "zod";
@@ -534,6 +536,7 @@ export function createPublicationRepository():
     },
 
     async appendPublication(record, session) {
+      await advanceSellerApprovalFence(record, session);
       const [row] =
         await SellerVerificationPolicyPublication.create(
           [{

@@ -2196,3 +2196,27 @@ Local registered results were 572 unit/model, 16 UI and 22 MongoDB integration t
 Authenticated Chromium over loopback HTTPS verified independent agreement authorship/publication, evidence submission and attributable review, treated an expired synthetic fixture as requiring replacement, replaced rejected and expired samples, and exercised correction and resubmission. It verified both document fingerprints before assent, denied stale presentation acceptance after publication of a replacement, accepted the new version, retained historical receipts, and displayed agreement withdrawal without erasing history. It also checked denied foreign/application and cross-site requests, missing and revoked administrator grants, blocked seller approval, and applicant and administrator layouts at 390, 768 and 1366 pixels. The harness used ephemeral signed Auth.js test sessions and the real canonical server authorization. A focused authenticated browser run also exercised keyboard subject setup, a wrong-market form value and two simultaneous evidence mutations using the same token. Only one mutation persisted. Initial reruns identified a disk capacity problem and a verification decision label that was ambiguous in browser automation. Clearing disposable artifacts and explicitly associating labels resolved those issues.
 
 The next milestone is the governed approval boundary, followed by seller profile and seller dashboard/shop foundations. Before enabling that boundary, establish protected document storage and retention, actual market and policy governance, valid signer authority, material-change notice delivery, and transactional revocation ordering.
+
+### SELLER-APPROVAL-GOVERNANCE-1
+
+Baseline `472e877c5af24b56b83a7dafce4dc2e97754b831` passed 572 unit/model, 16 UI and 22 MongoDB tests, ESLint, TypeScript and production build. Counts were independently verified in the owner brief. The predecessor browser journey was locally verified. [Exact-head CI 46886442361](https://github.com/anshumansukhija-design/Manticore/actions/runs/46886442361)
+
+Hardened append-only presentation writes and persisted binding validation against existing issuance IDs, full dates and document fingerprints. Current agreement status checks an exact persisted acceptance independently of bounded history, then validates owner, subject, identity, agreement, publication, synthetic signer and attributable presentation. Valid history is retained through withdrawal. Both protected routes use a common bounded readiness snapshot and keep approval blocked after test data requirements are satisfied.
+
+The enrolled agreement and verification publication writers advance the same market/entity fence inside their state-and-audit transaction. The positive integration regression races a real agreement withdrawal with a stale conditional claim and checks that competing claims cannot both win. An injected publication audit failure rolls back the fence and leaves the agreement effective. These are contention and rollback checks for enrolled writers. Approval-specific step-up, authoritative signer and notice records, protected storage, and governed account/session, grant and policy-approval revocation paths are still missing. No approval transition or profile issuance path is exposed.
+
+The positive flow has a dedicated CI job on a separate runner with a disposable MongoDB replica bound to loopback. The existing authenticated integration job retains gate-denial coverage. The positive test explicitly fails if the expected isolated gate is absent. To reproduce against a fresh local replica listening only on port 27017:
+
+```sh
+NODE_ENV=development MANTICORE_SELLER_APPLICATION_TEST_UI=1 MANTICORE_REQUIRE_POSITIVE_SELLER_WORKSPACE=1 \
+MONGODB_URI='mongodb://127.0.0.1:27017/manticore_test?directConnection=true' \
+node --conditions=react-server --env-file=.env.example --import=tsx --test \
+  --test-name-pattern='isolated workspace binds synthetic fixtures' \
+  src/lib/server/services/seller-verification-workflow.integration.test.ts
+```
+
+Authenticated HTTPS Chromium verified the applicant and administrator readiness panels from incomplete to satisfied test evidence and a current agreement. Approval controls remained absent. It also exercised expired and rejected evidence replacement, stale agreement denial, historical acceptance, agreement withdrawal and grant denial. The first model run caught an eager database-environment import in the fence; the import is now deferred until the transactional operation. The cloud worker ran out of Docker layer storage during local container startup, so the local isolated integration verification used a native loopback replica instead.
+
+Local final verification passed 572 unit/model tests, 16 UI tests, 22 isolated MongoDB integration tests with the gate denied and the separate positive gated regression. ESLint, TypeScript, the production build and exact-path and diff checks passed. The production build was rerun after clearing the disposable test database and generated cache.
+
+Next dependency is the complete governed approval boundary, followed by `SELLER-DASHBOARD-SHOP-MANAGEMENT-1`. The existing SellerProfile owner uniqueness, Shop ownership link and shop-scoped seller grants remain the foundation. Public discovery requires an active shop and an approved seller.

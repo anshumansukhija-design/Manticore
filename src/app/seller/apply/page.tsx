@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SellerApprovalReadinessPanel } from "@/components/seller-approval-readiness-panel";
 import { SellerTestAgreementPanel } from "@/components/seller-test-agreement-panel";
 import { SellerTestVerificationPanel } from "@/components/seller-test-verification-panel";
 
@@ -33,12 +34,9 @@ export default async function SellerApplyPage() {
     : [];
 
   const testApplication = initial?.ok ? initial.application : null;
-  const [verification, agreement] = testApplication
-    ? await Promise.all([
-        loadVerification(testApplication.applicationId, testApplication.updatedAt),
-        loadAgreement(testApplication.applicationId),
-      ])
-    : [null, null];
+  const workspace = testApplication
+    ? await loadApprovalWorkspace(testApplication.applicationId, testApplication.updatedAt)
+    : null;
 
   return (
     <main className="container py-8 pb-28 md:py-12">
@@ -76,8 +74,11 @@ export default async function SellerApplyPage() {
         feedback={feedback}
       />
       {testApplication && <div className="mt-6 space-y-4">
-        {verification ? <SellerTestVerificationPanel view={verification} /> : <p role="status">Test verification is unavailable.</p>}
-        <SellerTestAgreementPanel applicationId={testApplication.applicationId} status={agreement} />
+        <SellerApprovalReadinessPanel readiness={workspace?.readiness ?? null} />
+        {workspace?.verification
+          ? <SellerTestVerificationPanel view={workspace.verification} />
+          : <p role="status">Test verification is unavailable.</p>}
+        <SellerTestAgreementPanel applicationId={testApplication.applicationId} status={workspace?.agreement ?? null} />
       </div>}
     </main>
   );
@@ -112,14 +113,8 @@ async function loadFeedback(applicationId: string, updatedAt: string) {
 }
 
 
-async function loadVerification(applicationId: string, expectedUpdatedAt: string) {
-  const { readTestVerificationWorkspace } = await import("@/lib/server/services/seller-test-verification-workspace");
-  const view = await readTestVerificationWorkspace(applicationId, "applicant");
-  return view?.updatedAt === expectedUpdatedAt ? view : null;
-}
-
-
-async function loadAgreement(applicationId: string) {
-  const { readTestAgreementStatus } = await import("@/lib/server/services/seller-test-agreement-workspace");
-  return readTestAgreementStatus(applicationId, "applicant");
+async function loadApprovalWorkspace(applicationId: string, expectedUpdatedAt: string) {
+  const { readSellerApprovalWorkspace } = await import("@/lib/server/services/seller-approval-readiness");
+  const workspace = await readSellerApprovalWorkspace(applicationId, "applicant");
+  return workspace?.readiness.updatedAt === expectedUpdatedAt ? workspace : null;
 }

@@ -1249,3 +1249,12 @@ Next: subject lifecycle database integration.
 - [x] Completed the authenticated HTTPS Chromium journey for draft, subject, fixture evidence, independent publication, document fingerprints, explicit agreement acceptance, review, corrections and resubmission.
 - [x] Verified expired and rejected sample replacement, stale agreement denial, historical acceptance and withdrawal, denied foreign and cross-site mutations, missing/revoked grants, mobile/tablet/desktop layouts and blocked final approval. Focused browser checks verified keyboard subject setup, wrong-market denial and serialization of simultaneous evidence mutations.
 - [ ] Verify release-governed document retention, evidence acquisition, actual market and signer authority, material-change notices and authority revocation ordering before enabling approval.
+
+### SELLER-APPROVAL-GOVERNANCE-1
+
+- [x] Verified exact predecessor CI and distinguished independently reviewed automated evidence from local browser evidence.
+- [x] Authenticated Chromium exercised both readiness views, verified reached test data requirements, and confirmed seller approval was still blocked. Also checked stale, replaced and withdrawn agreements, history and safe evidence corrections.
+- [x] Passed 572 unit/model tests, 16 UI tests, 22 isolated MongoDB integration tests, the explicitly opted-in positive workspace regression, ESLint, TypeScript, production build and exact-path diff checks.
+- [x] Tested append-only document saves, invalid chronology, corrupt acceptance or presentation, truncated history, incomplete and satisfied test-data readiness, inactive applicant and invalid administrator grants, self-approval blocking, stale identity, expired and revoked evidence, fixture profile uniqueness and non-public draft shop visibility.
+- [x] Exercised a real agreement withdrawal racing a conditional fence claim, two competing claims, and rollback of publication plus the authority fence on audit failure.
+- [ ] Before enabling approval, verify transactional revalidation and ordering with every governing revoker, action-bound step-up, real signer/notice authority, protected storage, atomic approval/profile/audit and public-visibility boundaries.

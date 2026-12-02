@@ -238,3 +238,18 @@ Database-backed lifecycle actions require the existing explicit development opt-
 - The fixture registry pins the reserved market, policy identity and revision, publication sequence and exact policy content. Sample choices resolve to server-derived scope-bound immutable identifiers. Review references are derived from the selected fixed test decision and exact evidence. Neither a submitted asset ID nor client-provided authority can establish evidence.
 - Synthetic agreement publication and acceptance verify both fixed document digests and current synthetic scope. The browser also verifies received fingerprints. A persisted, expiring presentation and an explicit confirmation are necessary for assent. The record establishes issuance of the scoped payload and an attributed test acceptance. Genuine signer authority, proof of notice delivery and proof of comprehension require separate controls.
 - Application compare-and-swap orders competing application, evidence and acceptance writes against the parent. Publication sequences order competing publications. Snapshot reads of accounts, access grants, policy approvals and agreement publication or withdrawal can still race writes to other records. Before activation, a revocation and every dependent mutation must both transactionally contend on or verify an up-to-date authority fence that the revoker advances. Cover account/grant revocation, policy approval revocation, agreement withdrawal or supersession, signer authority revocation and dependent seller approval in that protocol. The existing snapshot and application token alone cannot establish this ordering.
+
+### Seller approval authority coverage
+
+| Dependency | Ordering and remaining dependency |
+|---|---|
+| Verification policy publication or withdrawal | Default transactional writer advances the shared market/entity fence with its audit. |
+| Agreement publication, supersession or withdrawal | Default transactional writer advances the same fence with its audit. A competing claim from an older snapshot fails after withdrawal commits. |
+| Evidence decision or revocation and subject changes | Existing application compare-and-swap changes the parent document. Future approval must also write that exact document and revalidate inside its transaction. |
+| Account suspension and server-session revocation | Canonical status is checked for readiness. There is no governed suspension/session revocation writer enrolled for approval. |
+| Platform grant revocation | Active explicit BSON-null grants are checked. No governed grant-revocation writer participates in this fence. |
+| Verification policy approval revocation | The resolver reads the append-only revocation model. No authoritative revocation writer participates in this fence. |
+| Signer authority, notice delivery and evidence storage | Synthetic bindings provide test evidence only. Governing records, applicable notice delivery, protected storage and their invalidation ordering remain unavailable. |
+| Approval step-up | Existing one-use step-up covers authentication-settings changes. Approval has no action-bound issuer or transactional consumption contract. |
+
+Simultaneous claims from one fence revision cannot both win. This is a contention test for enrolled authority only. No approval operation consumes the partial fence or creates a seller profile, seller grant, or public shop.

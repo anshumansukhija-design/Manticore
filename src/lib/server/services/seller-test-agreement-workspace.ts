@@ -1,13 +1,21 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
+import { Types, type ClientSession } from "mongoose";
 import { z } from "zod";
 import { isSellerApplicationTestEnabled } from "../auth/seller-application-test-gate";
 import { canAccessPlatformRole } from "../auth/authorization-policy";
-import { SellerAgreementAcceptance } from "../models/seller-agreement";
-import { SellerTestAgreementPresentation } from "../models/seller-test-agreement-presentation";
 import {
-  acceptSellerAgreement, prepareSellerAgreement,
+  matchSellerAgreementAcceptance, sellerAgreementPublicationSchema, sellerAgreementRevisionSchema,
+  type SellerAgreementPublication, type SellerAgreementRevisionRecord,
+} from "../auth/seller-agreement-policy";
+import { SellerAgreementAcceptance, SellerAgreementPublication as PublicationModel } from "../models/seller-agreement";
+import { SellerVerificationSubjectRevision, sellerVerificationSubjectRecordSchema } from "../models/seller-verification-subject";
+import {
+  readTestAgreementPresentation, SellerTestAgreementPresentation, testAgreementPresentationId, TEST_PRESENTATION_VALIDITY_MS,
+} from "../models/seller-test-agreement-presentation";
+import {
+  acceptSellerAgreement, parseStoredSellerAgreementAcceptance, prepareSellerAgreement,
 } from "./seller-agreement-acceptance-service";
 import {
   createSellerAgreementRevision, listSellerAgreementRevisions,
@@ -15,7 +23,7 @@ import {
 import {
   changeSellerAgreementPublication, createAgreementPublicationRepository, resolveEffectiveSellerAgreement,
 } from "./seller-agreement-publication-service";
-import { readTestVerificationWorkspace, verificationWorkspaceEnabled } from "./seller-test-verification-workspace";
+import { withAuthorizedSellerTestApplication, verificationWorkspaceEnabled, type WorkspaceRole } from "./seller-test-verification-workspace";
 import { syntheticMarket } from "./seller-test-verification-fixture";
 
 const objectId = z.string().regex(/^[a-f0-9]{24}$/);
@@ -37,7 +45,7 @@ type Presentation = NonNullable<NonNullable<Parameters<typeof prepareSellerAgree
 type PresentationContext = Parameters<Presentation>[0];
 
 export type PreparedTestAgreement = Extract<Awaited<ReturnType<typeof prepareSellerAgreement>>, { ok: true }>;
-const validityPeriod = 15 * 60_000;
+
 
 function digest(text: string) {
   return createHash("sha256").update(text, "utf8").digest("hex");
@@ -132,54 +140,156 @@ export async function readTestAgreementManagement(
   };
 }
 
-export async function readTestAgreementStatus(applicationId: string, role: "applicant" | "admin", resolveUserId = resolveSessionActor) {
+type Acceptance = NonNullable<ReturnType<typeof parseStoredSellerAgreementAcceptance>>;
+type TestAgreementState = "current" | "unavailable" | "withdrawn" | "outdated" | "unaccepted" | "invalid";
+type Subject = z.infer<typeof sellerVerificationSubjectRecordSchema>;
+
+async function checkStoredAcceptance(
+  acceptance: Acceptance, subject: Subject, agreement: SellerAgreementRevisionRecord,
+  publication: SellerAgreementPublication, evaluatedAt: string, session: ClientSession,
+  applicationUpdatedAt: string,
+) {
+  const {
+    applicationId, applicationVersion, subjectRevision, userId, sourceApplicationUpdatedAt,
+    sourceIdentityRevision: identityRevision, marketId, sellerType,
+  } = subject;
+  const match = matchSellerAgreementAcceptance({
+    currentAgreement: agreement,
+    currentSubject: {
+      applicationId, applicationVersion, subjectRevision, userId, identityRevision, marketId, sellerType, sourceApplicationUpdatedAt,
+    },
+    acceptance, evaluatedAt,
+  });
+  if (!match.ok || subject.createdBy !== userId || !usesFixtureDocuments(agreement) || acceptance.signerUserId !== userId ||
+    acceptance.signerAuthorityRecordId !== syntheticId("test-owner-authority", userId, acceptance.presentationRecordId) ||
+    acceptance.noticeRecordId !== null || publication.action !== "publish" ||
+    publication.agreementRevisionId !== agreement.agreementRevisionId ||
+    publication.agreementVersion !== agreement.agreementVersion ||
+    publication.sellerType !== sellerType || publication.marketId !== marketId ||
+    publication.actorUserId === agreement.authorUserId ||
+    publication.governanceDecisionId !== decisionId(sellerType, "publish", publication.publicationSequence) ||
+    publication.recordedAt < agreement.effectiveFrom || acceptance.presentedAt < publication.recordedAt ||
+    acceptance.acceptedAt > applicationUpdatedAt) return false;
+
+  const proof = readTestAgreementPresentation(await SellerTestAgreementPresentation
+    .findById(acceptance.presentationRecordId).session(session).lean());
+  return proof !== null && proof.userId === userId && proof.applicationId === applicationId &&
+    proof.applicationVersion === applicationVersion && proof.identityRevision === identityRevision &&
+    proof.subjectRevision === subjectRevision && proof.agreementRevisionId === agreement.agreementRevisionId &&
+    proof.agreementVersion === agreement.agreementVersion && proof.publicationId === publication.publicationId &&
+    proof.publicationSequence === publication.publicationSequence && proof.agreementDigest === agreement.agreementDigest &&
+    proof.feeTermsDigest === agreement.feeTermsDigest && proof.presentedAt === acceptance.presentedAt &&
+    proof.applicationUpdatedAt >= sourceApplicationUpdatedAt && acceptance.acceptedAt < proof.validUntil;
+}
+
+const persistedId = z.instanceof(Types.ObjectId).transform(id => id.toHexString());
+const persistedDate = z.date().transform(date => date.toISOString());
+const historySubjectSchema = z.object({
+  ...sellerVerificationSubjectRecordSchema.shape,
+  applicationId: persistedId, userId: persistedId, createdBy: persistedId,
+  sourceApplicationUpdatedAt: persistedDate,
+});
+const storedPublicationSchema = z.object({
+  ...sellerAgreementPublicationSchema.shape, publicationId: z.undefined().optional(), _id: persistedId,
+  agreementRevisionId: persistedId, actorUserId: persistedId, governanceDecisionId: persistedId, recordedAt: persistedDate,
+}).transform(({ _id, ...fields }) => ({ ...fields, publicationId: _id }));
+
+async function checkHistoricalAcceptance(
+  acceptance: Acceptance, applicationUpdatedAt: string, evaluatedAt: string,
+  repository: ReturnType<typeof createAgreementPublicationRepository>, session: ClientSession,
+) {
+  const proof = readTestAgreementPresentation(await SellerTestAgreementPresentation
+    .findById(acceptance.presentationRecordId).session(session).lean());
+  if (!proof) return false;
+  const subject = historySubjectSchema.safeParse(await SellerVerificationSubjectRevision.findOne({
+    applicationId: acceptance.applicationId, subjectRevision: acceptance.subjectRevision,
+  }).session(session).lean());
+  const revision = sellerAgreementRevisionSchema.safeParse(await repository.findCandidate(acceptance.agreementRevisionId, session));
+  const publication = storedPublicationSchema.safeParse(await PublicationModel.findById(proof.publicationId).session(session).lean());
+  if (!subject.success || !revision.success || !publication.success) return false;
+  const record = sellerAgreementPublicationSchema.safeParse(publication.data);
+  if (!record.success || !await checkStoredAcceptance(
+    acceptance, subject.data, revision.data, record.data, evaluatedAt, session, applicationUpdatedAt,
+  )) return false;
+
+  // A later withdrawal or supersession must not invalidate an earlier valid receipt.
+  const successor = await PublicationModel.findOne({
+    marketId: acceptance.marketId, sellerType: acceptance.sellerType,
+    publicationSequence: { $gt: record.data.publicationSequence },
+  }).sort({ publicationSequence: 1 }).select({ recordedAt: 1 }).session(session).lean();
+  return !successor || (successor.recordedAt instanceof Date && acceptance.acceptedAt <= successor.recordedAt.toISOString());
+}
+
+export async function readTestAgreementStatus(
+  applicationId: string, role: WorkspaceRole, resolveUserId = resolveSessionActor as ResolveActor, transaction?: ClientSession,
+) {
   try {
-    const verification = await readTestVerificationWorkspace(applicationId, role, { resolveUserId });
-    if (!verification) return null;
-    const actor = objectId.safeParse(await resolveUserId());
-    if (!actor.success) return null;
-    const type = verification.sellerType;
-    const effective = verification.subjectRevision === null ? null : await resolveEffectiveSellerAgreement({
-      marketId: syntheticMarket, sellerType: type,
-    }, { validateGovernance });
+    return await withAuthorizedSellerTestApplication(applicationId, role, {
+      resolveUserId, session: transaction,
+    }, async ({ application, current }, session, accountRepository) => {
+      const repository = createAgreementPublicationRepository();
+      const scope = { marketId: syntheticMarket, sellerType: application.sellerType };
+      const ownerActive = await accountRepository.findAccountStatus(application.userId, session) === "active";
+      const effective = current && ownerActive ? await resolveEffectiveSellerAgreement(scope, {
+        validateGovernance,
+        repository: {
+          ...repository,
+          connect: async () => {},
+          runTransaction: work => work(session),
+        },
+      }) : null;
+      const evaluatedAt = effective?.ok ? effective.evaluatedAt : new Date().toISOString();
+      let accepted: Acceptance | null = null;
+      let corruptCurrent = false;
 
-    const rows = await SellerAgreementAcceptance.find({
-      applicationId,
-      marketId: syntheticMarket,
-      ...(role === "applicant" ? { userId: actor.data } : {}),
-    }).select({
-      _id: 1, sellerType: 1, agreementRevisionId: 1, agreementVersion: 1, agreementDigest: 1,
-      feeTermsDigest: 1, subjectRevision: 1, presentationRecordId: 1, acceptedAt: 1,
-    }).sort({ acceptedAt: -1, _id: -1 }).limit(10).maxTimeMS(5000).lean();
+      if (current && effective?.ok) {
+        const exact = await SellerAgreementAcceptance.findOne({
+          applicationId, applicationVersion: application.applicationVersion, subjectRevision: current.subjectRevision,
+          agreementRevisionId: effective.agreement.agreementRevisionId,
+        }).session(session).lean();
+        if (exact) {
+          const candidate = parseStoredSellerAgreementAcceptance(exact);
+          const publication = sellerAgreementPublicationSchema.safeParse(await repository.findLatestPublication(scope, session));
+          if (candidate && publication.success && publication.data.publicationSequence === effective.publicationSequence &&
+            await checkStoredAcceptance(candidate, current, effective.agreement, publication.data,
+              evaluatedAt, session, application.updatedAt)) {
+            accepted = candidate;
+          } else {
+            corruptCurrent = true;
+          }
+        }
+      }
 
-    const history = [];
-    for (const row of rows) {
-      const sellerType = sellerTypeSchema.safeParse(row.sellerType);
-      if (!sellerType.success) continue;
-      const fixture = fixtureDocuments(sellerType.data, row.agreementVersion);
-      if (row.agreementDigest !== fixture.agreementDigest || row.feeTermsDigest !== fixture.feeTermsDigest) continue;
-      const issued = await SellerTestAgreementPresentation.exists({
-        _id: row.presentationRecordId, applicationId, agreementRevisionId: row.agreementRevisionId,
-        agreementDigest: row.agreementDigest, feeTermsDigest: row.feeTermsDigest,
-        ...(role === "applicant" ? { userId: actor.data } : {}),
-      });
-      if (!issued) continue;
+      const rows = await SellerAgreementAcceptance.find({
+        applicationId, userId: application.userId, applicationVersion: application.applicationVersion, marketId: syntheticMarket,
+      }).sort({ acceptedAt: -1, _id: -1 }).limit(10).maxTimeMS(5000).session(session).lean();
 
-      history.push({
-        receipt: row._id.toString(), version: row.agreementVersion, acceptedAt: row.acceptedAt.toISOString(),
-        current: effective?.ok === true && row.agreementRevisionId.toString() === effective.agreement.agreementRevisionId &&
-          row.subjectRevision === verification.subjectRevision,
-      });
-    }
+      const history = [];
+      for (const row of rows) {
+        const candidate = parseStoredSellerAgreementAcceptance(row);
+        if (!candidate) continue;
+        const isCurrent = candidate.acceptanceId === accepted?.acceptanceId;
+        if (isCurrent || await checkHistoricalAcceptance(candidate, application.updatedAt, evaluatedAt, repository, session)) {
+          history.push({
+            receipt: candidate.acceptanceId, version: candidate.agreementVersion,
+            acceptedAt: candidate.acceptedAt, current: isCurrent,
+          });
+        }
+      }
 
-    const { editable, subjectRevision } = verification;
-    const required = effective?.ok === true && !history.some(row => row.current);
-    return {
-      version: effective?.ok ? effective.agreement.agreementVersion : null,
-      required,
-      canPrepare: role === "applicant" && required && editable && subjectRevision !== null,
-      history,
-    };
+      const state: TestAgreementState = corruptCurrent ? "invalid" : accepted ? "current" :
+        effective?.ok ? history.length ? "outdated" : "unaccepted" :
+        effective?.code === "withdrawn" ? "withdrawn" : "unavailable";
+      const required = state === "outdated" || state === "unaccepted";
+      const editable = application.status === "draft" || application.status === "needsInformation";
+      return {
+        state, updatedAt: application.updatedAt,
+        version: effective?.ok && !corruptCurrent ? effective.agreement.agreementVersion : null,
+        required,
+        canPrepare: role === "applicant" && required && editable,
+        history,
+      };
+    });
   } catch {
     return null;
   }
@@ -200,17 +310,19 @@ export async function changeTestAgreement(input: unknown, resolveUserId = resolv
             !usesFixtureDocuments(context.agreement)) return null;
           const values = binding(context);
           const issuedAt = Date.parse(context.evaluatedAt);
-          const presentationRecordId = syntheticId("presentation", JSON.stringify(values), Math.floor(issuedAt / validityPeriod));
+          const presentationRecordId = testAgreementPresentationId(values, issuedAt);
           const existing = await SellerTestAgreementPresentation.findOne({ _id: presentationRecordId, ...values }).session(session).lean();
-          const validUntil = existing?.validUntil ?? new Date(issuedAt + validityPeriod);
+          const persisted = existing ? readTestAgreementPresentation(existing) : null;
+          if (existing && !persisted) return null;
+          const validUntil = persisted?.validUntil ?? new Date(issuedAt + TEST_PRESENTATION_VALIDITY_MS).toISOString();
           if (!existing) {
             await SellerTestAgreementPresentation.create([{
-              _id: presentationRecordId, ...values, presentedAt: new Date(issuedAt), validUntil,
+              _id: presentationRecordId, ...values, presentedAt: new Date(issuedAt), validUntil: new Date(validUntil),
             }], { session });
           }
 
           const fixture = fixtureDocuments(context.agreement.sellerType, context.agreement.agreementVersion);
-          return { presentationRecordId, agreementText: fixture.agreementText, feeTermsText: fixture.feeTermsText, validUntil: validUntil.toISOString() };
+          return { presentationRecordId, agreementText: fixture.agreementText, feeTermsText: fixture.feeTermsText, validUntil };
         },
       });
       return prepared.ok ? { ok: true as const, prepared } : prepared;
@@ -221,15 +333,15 @@ export async function changeTestAgreement(input: unknown, resolveUserId = resolv
       if (!actor.success) return { ok: false as const, code: "unauthenticated" };
       const { connectToDatabase } = await import("../db");
       await connectToDatabase();
-      const row = await SellerTestAgreementPresentation.findOne({
+      const row = readTestAgreementPresentation(await SellerTestAgreementPresentation.findOne({
         _id: command.presentationId, userId: actor.data, applicationId: command.applicationId,
-      }).maxTimeMS(5000).lean();
+      }).maxTimeMS(5000).lean());
       if (!row) return { ok: false as const, code: "forbidden" };
 
       return await acceptSellerAgreement({
         applicationId: command.applicationId, accept: true,
-        expectedUpdatedAt: row.applicationUpdatedAt.toISOString(), expectedSubjectRevision: row.subjectRevision,
-        expectedAgreementRevisionId: row.agreementRevisionId.toString(), expectedAgreementVersion: row.agreementVersion,
+        expectedUpdatedAt: row.applicationUpdatedAt, expectedSubjectRevision: row.subjectRevision,
+        expectedAgreementRevisionId: row.agreementRevisionId, expectedAgreementVersion: row.agreementVersion,
         expectedPublicationSequence: row.publicationSequence, expectedAgreementDigest: row.agreementDigest,
         expectedFeeTermsDigest: row.feeTermsDigest, presentationRecordId: command.presentationId,
       }, {
@@ -239,15 +351,15 @@ export async function changeTestAgreement(input: unknown, resolveUserId = resolv
           if (context.subject.marketId !== syntheticMarket || context.application.userId !== actor.data ||
             !usesFixtureDocuments(context.agreement)) return null;
 
-          const presentation = await SellerTestAgreementPresentation.findOne({
+          const presentation = readTestAgreementPresentation(await SellerTestAgreementPresentation.findOne({
             _id: command.presentationId, ...binding(context), validUntil: { $gt: new Date(context.evaluatedAt) },
-          }).session(session).lean();
+          }).session(session).lean());
           if (!presentation) return null;
 
           return {
             presentationRecordId: command.presentationId, signerUserId: actor.data,
             signerAuthorityRecordId: syntheticId("test-owner-authority", actor.data, command.presentationId),
-            noticeRecordId: null, presentedAt: presentation.presentedAt.toISOString(), validUntil: presentation.validUntil.toISOString(),
+            noticeRecordId: null, presentedAt: presentation.presentedAt, validUntil: presentation.validUntil,
           };
         },
       });

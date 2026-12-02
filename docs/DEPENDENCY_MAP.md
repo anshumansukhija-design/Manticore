@@ -502,3 +502,7 @@ Draft creation/latest-owned retrieval implemented; verify CI. Next add save/edit
 ## Connected seller verification and agreement dependency delta
 
 The isolated workflow reuses the canonical services and synthetic fixtures. Production approval depends on trusted market eligibility, protected storage and retention, evidenced policy/contract governance, material-change notices, genuine signer authority and a shared authorization revocation ordering protocol. Do not allow a successful test assessment or acceptance to issue a seller grant. Follow the governed approval boundary before enabling seller profile and dashboard/shop operations.
+
+## Governed seller approval dependency delta
+
+Readiness is available in the isolated workspace. Enable approval only after authoritative account/session and grant revokers, policy-approval revocation, genuine signer authority, applicable notice delivery, protected storage and an approval-bound step-up proof are implemented and transactionally ordered against the approval commit. Apply the existing application CAS and market/entity fence when revalidating. Only then bind the application to one owner-linked SellerProfile and atomically audit. Seller dashboard and profile access follow that verified link. Shop creation and ownership, shop-scoped seller grants and staff management follow separately. Shop publication precedes public discovery, listing activation and inventory operations.
