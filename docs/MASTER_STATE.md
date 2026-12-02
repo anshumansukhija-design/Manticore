@@ -1832,3 +1832,38 @@ deployment or production access authorized.
 
 Next: verify both CI jobs on the corrected head,
 then resume SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1A — locally verified
+
+Baseline d27539d450a46ec6425faee55fbbfc2687eb0cf1.
+
+Implementation commit ffd6034e76b747dfa04599071c00f173997c2878:
+573 unit/model tests, 16 UI tests, lint, TypeScript
+and production build passed in Codespaces.
+
+At d27539d, the isolated Docker verification used
+committed source and fresh disposable MongoDB replica
+sets without the private development environment.
+
+Standard integration: 24/24 passed.
+Dedicated positive seller integration: 3/3 passed.
+Total registered test executions: 616 passing.
+
+The new private seller workspace positive case
+verified actual fixture provisioning, owner isolation,
+concurrent creation, multiple shops, stale updates,
+search and session invalidation.
+
+GitHub Actions remains unverified at this head.
+Manual dispatch was denied with HTTP 403.
+The development-branch push trigger is configured,
+but a new workflow execution has not been observed.
+
+Startup connection warnings recovered successfully.
+Mongoose deprecation warnings remain technical debt.
+
+No production database or external service used.
+Working directory clean; prior stash preserved.
+
+Next: SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.

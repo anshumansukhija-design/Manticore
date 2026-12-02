@@ -4818,3 +4818,44 @@ deployment or production access authorized.
 
 Next: verify both CI jobs on the corrected head,
 then resume SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1B
+
+Baseline d27539d450a46ec6425faee55fbbfc2687eb0cf1.
+Local verification evidence is recorded above.
+
+Requirements: SEL-01, SEL-03, SHOP-IDENTITY-01,
+SEC-EXT-03, QA-EXT-03 and Sections 8, 24, 57, 75, 80, 81.
+
+Authorized implementation paths:
+- src/lib/server/models/seller-shop.ts
+- src/lib/server/services/seller-draft-workspace.ts
+- src/lib/server/services/seller-draft-workspace.integration.test.ts
+- src/lib/server/services/governed-authority-service.integration.test.ts
+- src/app/seller/shop/page.tsx
+- src/app/seller/shop/[shopId]/page.tsx
+- src/app/seller/shop/actions.ts
+- src/app/seller/dashboard/page.tsx
+- src/components/seller-workspace-navigation.tsx
+- scripts/verify-isolated-mongo.sh
+
+Support records:
+MASTER_STATE, PROJECT_MANIFEST, BATCH_LOG,
+REQUIREMENTS_TRACEABILITY, API_CONTRACTS,
+DATA_MODEL, SECURITY_CHECKLIST, QA_CHECKLIST.
+
+Implement individual owner-scoped shop reads and
+detail routes, connected navigation, bounded
+pagination index, basic completion guidance,
+rollback verification, public exclusion despite
+fixture status corruption and governed session
+revocation versus shop mutation tests.
+
+Keep synthetic ownership separate from real seller
+roles. No actual approval, publication, role grant,
+provider activation, main merge or deployment.
+
+Reusable local verification runner must use archived
+Git source, independent disposable replicas, no
+existing database volumes and no private environment.
