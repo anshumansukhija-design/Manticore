@@ -632,11 +632,12 @@ export async function listPublicListings(options: {
 
   let effectiveShopId = shopId ? new Types.ObjectId(shopId) : null;
   if (shopSlug !== null) {
-    const shop = await Shop.findOne({ slug: shopSlug, status: "active" }).select("_id sellerId").lean();
+    const shop = await Shop.findOne({ slug: shopSlug, status: "active", syntheticWorkspace: { $ne: true } }).select("_id sellerId").lean();
     if (!shop) return emptyPage();
     const approvedSeller = await SellerProfile.findOne({
       _id: shop.sellerId,
       status: "approved",
+      syntheticWorkspace: { $ne: true },
     }).select("_id").lean();
     if (!approvedSeller) return emptyPage();
     if (effectiveShopId && !effectiveShopId.equals(shop._id)) return emptyPage();
@@ -756,12 +757,13 @@ export async function getPublicShopBySlug(rawSlug: string): Promise<PublicShopPr
   if (slug.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
 
   await connectToDatabase();
-  const shop = await Shop.findOne({ slug, status: "active" }).lean();
+  const shop = await Shop.findOne({ slug, status: "active", syntheticWorkspace: { $ne: true } }).lean();
   if (!shop) return null;
 
   const seller = await SellerProfile.findOne({
     _id: shop.sellerId,
     status: "approved",
+      syntheticWorkspace: { $ne: true },
   }).lean();
   if (!seller) return null;
 
@@ -841,10 +843,10 @@ export async function listPublicShops(options: {
   if (query.length > 80) return emptyPage();
 
   await connectToDatabase();
-  const shopFilter: Record<string, unknown> = { status: "active" };
+  const shopFilter: Record<string, unknown> = { status: "active", syntheticWorkspace: { $ne: true } };
   if (after !== null) shopFilter._id = { $gt: new Types.ObjectId(after) };
 
-  const sellerMatch: Record<string, unknown> = { "seller.status": "approved" };
+  const sellerMatch: Record<string, unknown> = { "seller.status": "approved", "seller.syntheticWorkspace": { $ne: true } };
   if (query) {
     const escapedQuery = escapeShopSearchQuery(query);
     const regex = { $regex: escapedQuery, $options: "i" };

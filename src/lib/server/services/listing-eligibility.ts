@@ -11,6 +11,7 @@ export type ListingEligibilityReason =
   | "listing-not-active"
   | "product-not-approved"
   | "category-inactive"
+  | "synthetic-workspace-excluded"
   | "seller-not-approved"
   | "shop-not-active"
   | "listing-product-mismatch"
@@ -55,8 +56,8 @@ export interface ListingEligibilityInput {
     status: string;
   } | null;
   category: { _id: unknown; isActive: boolean } | null;
-  seller: { _id: unknown; status: string } | null;
-  shop: { _id: unknown; sellerId: unknown; status: string } | null;
+  seller: { _id: unknown; status: string; syntheticWorkspace?: unknown } | null;
+  shop: { _id: unknown; sellerId: unknown; status: string; syntheticWorkspace?: unknown } | null;
   brand?: { _id: unknown; status: string; categoryIds?: unknown[] } | null;
   attributeSet?: {
     _id: unknown;
@@ -117,6 +118,10 @@ export function evaluateListingEligibility(
   if (listing.status !== "active") reasons.add("listing-not-active");
   if (product.status !== "approved") reasons.add("product-not-approved");
   if (category.isActive !== true) reasons.add("category-inactive");
+  if ((seller.syntheticWorkspace !== undefined && seller.syntheticWorkspace !== false) ||
+      (shop.syntheticWorkspace !== undefined && shop.syntheticWorkspace !== false)) {
+    reasons.add("synthetic-workspace-excluded");
+  }
   if (seller.status !== "approved") reasons.add("seller-not-approved");
   if (shop.status !== "active") reasons.add("shop-not-active");
 

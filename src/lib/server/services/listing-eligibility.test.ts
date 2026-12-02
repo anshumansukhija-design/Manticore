@@ -198,3 +198,14 @@ test("rejects a variant snapshot when the listing is not variant-linked", () => 
   };
   assert.ok(hasReason(input, "variant-unexpected"));
 });
+
+
+test("private synthetic workspace is never public listing authority", () => {
+  for (const field of ["seller", "shop"] as const) {
+    const input = eligibleInput();
+    input[field]!.syntheticWorkspace = true;
+    const result = evaluateListingEligibility(input);
+    assert.equal(result.eligible, false);
+    assert.ok(result.reasons.includes("synthetic-workspace-excluded"));
+  }
+});

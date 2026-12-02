@@ -135,9 +135,10 @@ jobs:
           MONGODB_URI: mongodb://127.0.0.1:27017/manticore_test?directConnection=true
         run: >-
           node --conditions=react-server --env-file=.env.example --import=tsx --test --test-concurrency=1
-          --test-name-pattern='isolated workspace binds synthetic fixtures|governed authority orders persisted'
+          --test-name-pattern='isolated workspace binds synthetic fixtures|governed authority orders persisted|private seller workspace preserves ownership'
           src/lib/server/services/seller-verification-workflow.integration.test.ts
           src/lib/server/services/governed-authority-service.integration.test.ts
+          src/lib/server/services/seller-draft-workspace.integration.test.ts
       - name: Stop the disposable replica
         if: always()
         run: docker rm -f seller-workspace-mongo
