@@ -1593,3 +1593,7 @@ Partial. The isolated workspace connects policy-backed subject creation, synthet
 ### SELLER-APPROVAL-GOVERNANCE-1 — SEL-EXT-01 / FIN-EXT-02 / ADM-07/08 / SEC-EXT-03
 
 Partial. The protected test workspaces expose readiness and correct exact-match acceptance and history. The shared authority fence orders enrolled publication changes. Evidence changes retain application-level contention. Approval, profile binding, action-bound approval step-up and unconnected governing revokers remain blocked. The existing SellerProfile and Shop models remain the next dashboard and shop dependencies.
+
+### SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — SEC-EXT-03 / SEC-EXT-04 / SEL-EXT-01 / ADM-07/08
+
+Partial. Auth.js now enforces persisted owner/session and epoch binding. Isolated, action-bound governed writers cover session invalidation, account suspension, eligible platform grant revocation and verification approval revocation. The verified platform and market contention boundaries cover the enrolled writers and the demonstrated dependent writes. A production issuer, proven administrator recovery, complete in-flight platform ordering for existing synthetic seller routes and actual signer/notice/storage governance are still required for activation. Seller approval and profile issuance remain blocked.

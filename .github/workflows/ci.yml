@@ -127,16 +127,17 @@ jobs:
           docker exec seller-workspace-mongo mongosh --quiet --host 127.0.0.1 --eval \
             'if (!rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27017"}]}).ok) quit(1)'
           ready 'quit(db.hello().isWritablePrimary ? 0 : 1)'
-      - name: Exercise the positive workspace and authority contention
+      - name: Exercise the positive workspace and governed authority contention
         env:
           NODE_ENV: development
           MANTICORE_SELLER_APPLICATION_TEST_UI: '1'
           MANTICORE_REQUIRE_POSITIVE_SELLER_WORKSPACE: '1'
           MONGODB_URI: mongodb://127.0.0.1:27017/manticore_test?directConnection=true
         run: >-
-          node --conditions=react-server --env-file=.env.example --import=tsx --test
-          --test-name-pattern='isolated workspace binds synthetic fixtures'
+          node --conditions=react-server --env-file=.env.example --import=tsx --test --test-concurrency=1
+          --test-name-pattern='isolated workspace binds synthetic fixtures|governed authority orders persisted'
           src/lib/server/services/seller-verification-workflow.integration.test.ts
+          src/lib/server/services/governed-authority-service.integration.test.ts
       - name: Stop the disposable replica
         if: always()
         run: docker rm -f seller-workspace-mongo

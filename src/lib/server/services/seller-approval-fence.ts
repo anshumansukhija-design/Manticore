@@ -12,23 +12,36 @@ type ApprovalScope = z.infer<typeof scopeSchema>;
 const revisionSchema = z.number().int().positive();
 type Fence = { _id: string; revision: number };
 
-async function accessFence(scope: ApprovalScope, session: ClientSession) {
-  if (!session.inTransaction()) throw new Error("Seller authority fence requires an active transaction");
+function marketFenceId(scope: ApprovalScope) {
   const { marketId, sellerType } = scopeSchema.parse(scope);
+  return JSON.stringify([marketId, sellerType]);
+}
+
+async function accessFence(id: string, session: ClientSession) {
+  if (!session.inTransaction()) throw new Error("Seller authority fence requires an active transaction");
   const { connectToDatabase } = await import("../db");
   const connection = await connectToDatabase();
-  return { collection: connection.connection.collection<Fence>("sellerapprovalfences"), id: JSON.stringify([marketId, sellerType]) };
+  return { collection: connection.connection.collection<Fence>("sellerapprovalfences"), id };
 }
 
 export async function readSellerApprovalFence(scope: ApprovalScope, session: ClientSession) {
-  const { collection, id } = await accessFence(scope, session);
+  const { collection, id } = await accessFence(marketFenceId(scope), session);
   const row = await collection.findOne({ _id: id }, { session });
   return row === null ? null : revisionSchema.parse(row.revision);
 }
 
 /** Call in the same transaction as the authority change and its audit. */
-export async function advanceSellerApprovalFence(scope: ApprovalScope, session: ClientSession) {
-  const { collection, id } = await accessFence(scope, session);
+export function advanceSellerApprovalFence(scope: ApprovalScope, session: ClientSession) {
+  return advanceFence(marketFenceId(scope), session);
+}
+
+/** Claim platform authority before market/entity or application contention. */
+export function advancePlatformAuthorityFence(session: ClientSession) {
+  return advanceFence(JSON.stringify(["platform-authority"]), session);
+}
+
+async function advanceFence(key: string, session: ClientSession) {
+  const { collection, id } = await accessFence(key, session);
   const row = await collection.findOneAndUpdate(
     { _id: id, revision: { $gte: 1, $lt: Number.MAX_SAFE_INTEGER } },
     { $inc: { revision: 1 } },
@@ -46,7 +59,7 @@ export async function claimSellerApprovalFence(scope: ApprovalScope, expectedRev
   const expected = revisionSchema.parse(expectedRevision);
   // Enforce the same safe integer contract for the next revision.
   revisionSchema.parse(expected + 1);
-  const { collection, id } = await accessFence(scope, session);
+  const { collection, id } = await accessFence(marketFenceId(scope), session);
   const result = await collection.updateOne({ _id: id, revision: expected }, { $inc: { revision: 1 } }, { session });
   return result.modifiedCount === 1;
 }

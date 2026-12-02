@@ -18,7 +18,9 @@ import {
 } from "../auth/auth-method-settings-command";
 import { getAuthMethodReadiness } from "../auth/auth-method-readiness";
 import type { AuthMethodReadiness } from "../auth/auth-method-readiness";
-import { canAccessPlatformRole, type TrustedAccessGrant } from "../auth/authorization-policy";
+import { exactPlatformGrantShape, canAccessPlatformRole, type TrustedAccessGrant } from "../auth/authorization-policy";
+import { isBoundAccountSessionActive } from "../auth/account-session-authority";
+import { advancePlatformAuthorityFence } from "./seller-approval-fence";
 import { consumeAdminStepUpProof, type StepUpBinding } from "../auth/admin-step-up-proof";
 
 const objectIdPattern = /^[a-f0-9]{24}$/i;
@@ -58,6 +60,7 @@ type AuditInput = {
 export interface AuthMethodSettingsServiceRepository {
   connect(): Promise<void>;
   runTransaction<T>(work: (session: ClientSession) => Promise<T>): Promise<T>;
+  checkBoundSession?(userId: string, sessionId: string, epoch: unknown, session: ClientSession): Promise<boolean>;
   findActiveAdmin(userId: string, session: ClientSession): Promise<AdminContext | null>;
   ensureSettings(session: ClientSession): Promise<SettingsSnapshot>;
   compareAndSet(
@@ -213,7 +216,7 @@ class SettingsTransactionDenied extends Error {
   constructor(readonly code: "forbidden" | "conflict" | "invalid") { super(code); }
 }
 
-type SessionBinding = { userId: unknown; sessionId: unknown };
+type SessionBinding = { userId: unknown; sessionId: unknown; epoch?: unknown };
 
 export async function updateAuthMethodSettings(
   input: unknown,
@@ -249,12 +252,15 @@ export async function updateAuthMethodSettings(
   try {
     await repository.connect();
     return await repository.runTransaction(async (session) => {
+      if (repository.checkBoundSession && !await repository.checkBoundSession(actorId, sessionId, binding.epoch, session)) {
+        throw new SettingsTransactionDenied("forbidden");
+      }
       const admin = await repository.findActiveAdmin(actorId, session);
       if (!admin || !canAccessPlatformRole({
         accountStatus: admin.accountStatus, userId: actorId,
         requiredRole: "admin", grants: admin.grants,
       })) {
-        return { ok: false, code: "forbidden" };
+        throw new SettingsTransactionDenied("forbidden");
       }
 
       const current = await repository.ensureSettings(session);
@@ -323,6 +329,7 @@ async function resolveAuthSessionBinding(): Promise<SessionBinding> {
   return {
     userId: (session?.user as { id?: unknown } | undefined)?.id,
     sessionId: (session as { manticoreSessionId?: unknown } | null)?.manticoreSessionId,
+    epoch: (session as { manticoreSessionEpoch?: unknown } | null)?.manticoreSessionEpoch,
   };
 }
 
@@ -347,6 +354,11 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
       }
     },
 
+    async checkBoundSession(userId, sessionId, epoch, session) {
+      await advancePlatformAuthorityFence(session);
+      return isBoundAccountSessionActive(userId, sessionId, epoch, session);
+    },
+
     async findActiveAdmin(userId, session) {
       const account = await UserAccount.findById(userId)
         .select({ status: 1 })
@@ -358,7 +370,7 @@ export function createAuthMethodSettingsServiceRepository(): AuthMethodSettingsS
         userId,
         role: "admin",
         status: "active",
-        scopeId: null,
+        ...exactPlatformGrantShape,
       })
         .select({ userId: 1, role: 1, status: 1, scopeId: 1 })
         .session(session)

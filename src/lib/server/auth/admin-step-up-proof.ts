@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import type { ClientSession } from "mongoose";
+import { isAdminStepUpAction, type AdminStepUpAction } from "./admin-step-up-actions";
 import { AdminStepUpProof } from "../models/admin-step-up-proof";
 
 export const STEP_UP_MAX_AGE_MS = 5 * 60 * 1000;
@@ -12,7 +13,7 @@ export type StepUpBinding = {
   proof: string;
   actorId: string;
   sessionId: string;
-  action: "auth.methods.update";
+  action: AdminStepUpAction;
   commandDigest: string;
 };
 
@@ -20,7 +21,7 @@ export type StepUpFilter = {
   proofHash: string;
   actorId: string;
   sessionHash: string;
-  action: "auth.methods.update";
+  action: AdminStepUpAction;
   commandDigest: string;
   consumedAt: null;
   verifiedAt: { $gte: Date; $lte: Date };
@@ -47,7 +48,7 @@ export function buildStepUpConsumptionFilter(
   if (!opaquePattern.test(binding.proof) ||
       !objectIdPattern.test(binding.actorId) ||
       !opaquePattern.test(binding.sessionId) ||
-      binding.action !== "auth.methods.update" ||
+      !isAdminStepUpAction(binding.action) ||
       !opaquePattern.test(binding.commandDigest) ||
       !Number.isFinite(now.getTime())) return null;
 
@@ -70,7 +71,7 @@ type Consume = (filter: StepUpFilter, now: Date, session: ClientSession) => Prom
 
 const consumeStoredProof: Consume = async (filter, now, session) => {
   const result = await AdminStepUpProof.findOneAndUpdate(
-    filter, { $set: { consumedAt: now } },
+    { ...filter, $expr: { $eq: [{ $type: "$consumedAt" }, "null"] } }, { $set: { consumedAt: now } },
     { session, new: true, runValidators: true },
   ).select({ _id: 1 }).lean();
   return result !== null;
@@ -78,7 +79,7 @@ const consumeStoredProof: Consume = async (filter, now, session) => {
 
 /**
  * Call only with a trusted server session binding inside the same transaction
- * as the authorized settings mutation. A false result must deny the action.
+ * as the authorized mutation. A false result must deny the action.
  * Storage failures propagate so callers can abort the transaction.
  * This primitive does not issue proofs or establish verified authentication.
  */

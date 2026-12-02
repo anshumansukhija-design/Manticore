@@ -583,3 +583,11 @@ The new internal presentation record is used only under the exact isolated devel
 Synthetic presentation records remain compatible with their original deterministic IDs. Model-level validation recomputes the binding from BSON IDs, versions, document digests and issuance window. Expiration is exactly 15 minutes after issuance and issuance cannot precede the bound application token. Normal document save, update, delete, bulk and insert-many paths cannot mutate or bypass the append-only record.
 
 `sellerapprovalfences` uses the structured market and seller-type key as its unique document ID and stores a positive, monotonic revision. Both enrolled publication writers update it atomically with state and audit. No seller profile schema, public visibility or grant behavior changes. The existing unique owner link and draft profile state are preserved.
+
+### Governed session and authority data
+
+`UserAccount.sessionEpoch` invalidates all prior bound sessions when advanced. `authorityRevision` is a safe-integer compare-and-set token for account and session commands. Legacy records with absent counters begin at zero. Malformed values and exhausted revisions fail closed. Suspension advances the epoch with the account state and audit.
+
+`account_sessions` stores only the hashed Auth.js binding, canonical owner, epoch, absolute issuance/expiration and optional revocation actor and time. Runtime authorization checks expiration independently of TTL cleanup. A missing record cannot be recreated by JWT refresh. The platform authority fence is a separate unique singleton key in `sellerapprovalfences`. Distinct market/entity records retain their own monotonic revisions.
+
+An existing immutable audit event records independent evidence for an exact governed command digest and target. Successful mutations create their own immutable audit event linked to that evidence. Grant revocation retains the original AccessGrant row with terminal revocation metadata and an immutable audit record. Verification revocation uses the established unique approval-record revocation model.

@@ -196,6 +196,7 @@ export type AgreementAcceptanceRepository = Pick<
   "findAccountStatus" |
   "findApplication" |
   "findLatestSubject" |
+  "contendMarket" |
   "advanceApplication"
 > & Pick<
   AgreementPublicationRepository,
@@ -969,6 +970,7 @@ export async function acceptSellerAgreement(
           throw new Error("Invalid concurrency token");
         }
 
+        await repository.contendMarket?.(current.scope, session);
         // Shared parent CAS serializes this write
         // against edits, subject changes and other
         // application mutations.
@@ -1070,6 +1072,7 @@ export function createAgreementAcceptanceRepository():
 
     advanceApplication:
       application.advanceApplication,
+    contendMarket: application.contendMarket,
 
     findLatestPublication:
       publication.findLatestPublication,

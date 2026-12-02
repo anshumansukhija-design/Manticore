@@ -7,6 +7,8 @@ import { AUTH_METHOD_IDS, AuthMethodSettings } from "../models/auth-method-setti
 import { AccessGrant } from "../models/access-grant";
 import { AuditEvent } from "../models/audit-event";
 import { UserAccount } from "../models/user-account";
+import { AccountSession } from "../models/account-session";
+import { registerBoundAccountSession } from "../auth/account-session-authority";
 import { AdminStepUpProof } from "../models/admin-step-up-proof";
 import { hashStepUpProof, hashStepUpSession } from "../auth/admin-step-up-proof";
 import {
@@ -92,6 +94,8 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
 
     const repository = createAuthMethodSettingsServiceRepository();
     const sessionId = randomBytes(32).toString("hex");
+    const epoch = await registerBoundAccountSession(suffix, sessionId);
+    assert.equal(epoch, 0);
     const stepUpProof = randomBytes(32).toString("hex");
     const input = {
       expectedRevision: 1,
@@ -101,7 +105,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
       stepUpProof,
     };
     const dependencies = {
-      resolveSession: async () => ({ userId: suffix, sessionId }),
+      resolveSession: async () => ({ userId: suffix, sessionId, epoch }),
       getReadiness: () => readyCatalogue,
     };
 
@@ -207,6 +211,7 @@ test("auth method settings update and audit commit/abort together in MongoDB", a
   } finally {
     await AdminStepUpProof.deleteMany({ actorId: userId });
     await AccessGrant.collection.deleteMany({ userId });
+    await AccountSession.collection.deleteMany({ userId });
     await UserAccount.collection.deleteOne({ _id: userId });
     await AuditEvent.collection.deleteMany({
       requestId: { $in: [failedRequestId, successRequestId, rollbackRequestId] },

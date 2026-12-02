@@ -1775,3 +1775,9 @@ The opted-in applicant and administrator workspaces connect the existing verific
 The independently verified predecessor `472e877c5af24b56b83a7dafce4dc2e97754b831` passed 572 unit/model, 16 UI, 22 MongoDB, ESLint, TypeScript and production build. Its browser evidence is local. [CI 46886442361](https://github.com/anshumansukhija-design/Manticore/actions/runs/46886442361)
 
 Both opted-in workspaces show protected seller approval readiness from a single transaction snapshot. Current agreement acceptance is verified independently from bounded history, using the full persisted contract and the expiring synthetic presentation. Agreement and verification publication writers advance one shared market/entity fence. See the batch log and security coverage table before attempting an approval transition. Approval and profile creation stay disabled while action-bound step-up, authority and notice dependencies and remaining revocation writers are unresolved.
+
+## CURRENT HANDOFF — SELLER-APPROVAL-AUTHORITY-COMPLETION-1
+
+Baseline `2a78e72036d7ade180eaf4b0984c24184ecd91bc` independently passed 572 unit/model, 16 UI, 22 MongoDB and one positive isolated workspace test, ESLint, TypeScript and build. Both exact-commit Actions jobs succeeded. [CI 46894738089](https://github.com/anshumansukhija-design/Manticore/actions/runs/46894738089)
+
+Auth.js now rejects unregistered, expired and revoked bindings and inactive accounts. Governed internal account/session, platform grant and policy revocation writers require independent exact-command decisions and transactional, one-use step-up. Existing auth-settings authorization keeps its original issuer contract. The coverage matrix identifies the verified ordering and remaining boundaries. Seller approval remains blocked by unavailable approval authority, notice, signer, storage and recovery dependencies. Advance private dashboard and draft shop development using isolated fixtures where safe.

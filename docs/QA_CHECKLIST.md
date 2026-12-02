@@ -1258,3 +1258,12 @@ Next: subject lifecycle database integration.
 - [x] Tested append-only document saves, invalid chronology, corrupt acceptance or presentation, truncated history, incomplete and satisfied test-data readiness, inactive applicant and invalid administrator grants, self-approval blocking, stale identity, expired and revoked evidence, fixture profile uniqueness and non-public draft shop visibility.
 - [x] Exercised a real agreement withdrawal racing a conditional fence claim, two competing claims, and rollback of publication plus the authority fence on audit failure.
 - [ ] Before enabling approval, verify transactional revalidation and ordering with every governing revoker, action-bound step-up, real signer/notice authority, protected storage, atomic approval/profile/audit and public-visibility boundaries.
+
+### SELLER-APPROVAL-AUTHORITY-COMPLETION-1
+
+- [x] Verified the predecessor branch and exact-commit CI evidence.
+- [x] Exercised persisted session and epoch binding, revoke-one, revoke-all, suspension and restoration, closed-account denial, proof expiration, replay and action/session/command substitution.
+- [x] Exercised malformed platform scopes and grant fields, governed support removal, administrator recovery protection, unique policy-approval revocation, competing transactions and proof/state/audit rollback.
+- [x] Authenticated HTTPS Chromium verified a persisted draft, authorized administration, denial of an identical revoked JWT and acceptance of a newly bound session.
+- [x] Passed 23 targeted regressions, 572 registered unit/model tests, 16 UI tests, 23 clean-replica MongoDB integrations, two positive isolated cases, ESLint, TypeScript, production build and exact-path diff checks.
+- [ ] Before approval activation, verify the new governed issuers, recoverable admin path, all remaining in-flight revocation writers, signer authority, material-change notice delivery, protected evidence and atomic approval/profile behavior.

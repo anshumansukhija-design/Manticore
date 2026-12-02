@@ -1,5 +1,7 @@
 import "server-only";
 
+import { advanceSellerApprovalFence } from "./seller-approval-fence";
+
 import { randomUUID } from "node:crypto";
 import { Types, type ClientSession } from "mongoose";
 import { z } from "zod";
@@ -157,6 +159,8 @@ export type EvidenceSubmissionRepository = Pick<
     validateGovernance: GovernanceValidator,
     session: ClientSession,
   ): Promise<EffectivePolicyResult>;
+
+  contendMarket?(scope: PolicyScope, session: ClientSession): Promise<number>;
 
   findLatestEvidence(
     scope: EvidenceScope,
@@ -476,6 +480,7 @@ export async function submitSellerVerificationEvidence(
             submittedAt: effective.evaluatedAt,
           });
 
+        await repository.contendMarket?.(subject, session);
         // Serialize against edits, subject changes and
         // competing evidence submissions on the parent.
         if (
@@ -532,6 +537,7 @@ export function createEvidenceSubmissionRepository():
     findAccountStatus: base.findAccountStatus,
     findApplication: base.findApplication,
     findLatestSubject: base.findLatestSubject,
+    contendMarket: advanceSellerApprovalFence,
 
     async resolvePolicy(
       scope,

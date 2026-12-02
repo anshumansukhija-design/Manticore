@@ -7,6 +7,7 @@ import { AdminStepUpProof } from "../models/admin-step-up-proof";
 import { AccessGrant } from "../models/access-grant";
 import { AuthIdentity } from "../models/auth-identity";
 import { UserAccount } from "../models/user-account";
+import { exactPlatformGrantShape } from "./authorization-policy";
 import { hashStepUpProof, hashStepUpSession, STEP_UP_MAX_AGE_MS } from "./admin-step-up-proof";
 
 type Provider = "google" | "apple";
@@ -62,7 +63,7 @@ async function linkedAdminSubject(context: Context, session: ClientSession): Pro
   const active = await UserAccount.exists({ _id: context.actorId, status: "active" }).session(session);
   if (!active) return null;
   const grant = await AccessGrant.exists({
-    userId: context.actorId, role: "admin", status: "active", scopeId: null,
+    userId: context.actorId, role: "admin", status: "active", ...exactPlatformGrantShape,
   }).session(session);
   if (!grant) return null;
   const identity = await AuthIdentity.findOne({

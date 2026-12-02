@@ -157,6 +157,7 @@ export type EvidenceReviewRepository = Pick<
   "findLatestSubject" |
   "findLatestEvidence" |
   "resolvePolicy" |
+  "contendMarket" |
   "advanceApplication"
 > & {
   listActiveGrants(
@@ -614,6 +615,7 @@ export async function reviewSellerVerificationEvidence(
           throw new Error("Invalid concurrency token");
         }
 
+        await repository.contendMarket?.(subject, session);
         // Serialize review with application edits,
         // resubmission, evidence replacement and other
         // review decisions.
@@ -678,6 +680,7 @@ export function createEvidenceReviewRepository():
     findLatestSubject: base.findLatestSubject,
     findLatestEvidence: base.findLatestEvidence,
     resolvePolicy: base.resolvePolicy,
+    contendMarket: base.contendMarket,
     advanceApplication: base.advanceApplication,
     listActiveGrants: admin.listActiveGrants,
 

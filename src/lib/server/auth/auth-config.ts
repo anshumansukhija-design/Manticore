@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import Apple from "next-auth/providers/apple";
 import Google from "next-auth/providers/google";
 import type { NextAuthConfig } from "next-auth";
+import { ACCOUNT_SESSION_MAX_AGE, isBoundAccountSessionActive, registerBoundAccountSession } from "./account-session-authority";
 import { resolveOAuthAccount } from "../services/oauth-account";
 
 type OAuthAccountResolver = typeof resolveOAuthAccount;
@@ -29,6 +30,7 @@ function isVerifiedEmailClaim(profile: unknown): boolean {
 export function buildAuthConfig(
   environment: Record<string, string | undefined>,
   resolveAccount: OAuthAccountResolver = resolveOAuthAccount,
+  authority = { register: registerBoundAccountSession, isActive: isBoundAccountSessionActive },
 ): NextAuthConfig {
   const secret = environment.AUTH_SECRET?.trim();
   const googleId = environment.AUTH_GOOGLE_ID?.trim();
@@ -48,7 +50,7 @@ export function buildAuthConfig(
   return {
     secret,
     providers,
-    session: { strategy: "jwt" },
+    session: { strategy: "jwt", maxAge: ACCOUNT_SESSION_MAX_AGE },
     callbacks: {
       async signIn({ user, account, profile }) {
         if (
@@ -72,31 +74,41 @@ export function buildAuthConfig(
       },
 
       async jwt({ token, user, account, trigger }) {
-        if (user?.id && isObjectId(user.id)) {
-          token.sub = user.id.trim().toLowerCase();
-          // Only a new canonical provider login creates a binding. A client
-          // session update or routine token refresh cannot replace it.
+        try {
           if ((trigger === "signIn" || trigger === "signUp") &&
-              (account?.provider === "google" || account?.provider === "apple")) {
-            token.manticoreSessionId = randomBytes(32).toString("hex");
+              (account?.provider === "google" || account?.provider === "apple") && isObjectId(user?.id)) {
+            const userId = user.id.trim().toLowerCase();
+            const binding = randomBytes(32).toString("hex");
+            const epoch = await authority.register(userId, binding);
+            if (epoch === null) return null;
+            token.sub = userId;
+            token.manticoreSessionId = binding;
+            token.manticoreSessionEpoch = epoch;
+            return token;
           }
+          if (!isObjectId(token.sub) || !isSessionBinding(token.manticoreSessionId) ||
+              typeof token.manticoreSessionEpoch !== "number" || !Number.isSafeInteger(token.manticoreSessionEpoch) ||
+              token.manticoreSessionEpoch < 0 ||
+              !await authority.isActive(token.sub.trim().toLowerCase(), token.manticoreSessionId, token.manticoreSessionEpoch)) return null;
+          return token;
+        } catch {
+          return null;
         }
-        return token;
       },
 
       async session({ session, token }) {
-        if (session.user && isObjectId(token.sub)) {
-          const sessionUser = session.user as typeof session.user & {
-            id?: string;
-          };
-          sessionUser.id = token.sub.trim().toLowerCase();
-        }
-        // This identifier is not an authentication credential. Consumers must
-        // obtain it through server-side auth(), never from request JSON.
-        const boundSession = session as typeof session & { manticoreSessionId?: string };
+        // Consumers obtain the binding only through server-side auth().
+        const boundSession = session as typeof session & { manticoreSessionId?: string; manticoreSessionEpoch?: number };
+        const sessionUser = session.user as { id?: string } | undefined;
         delete boundSession.manticoreSessionId;
-        if (isObjectId(token.sub) && isSessionBinding(token.manticoreSessionId)) {
+        delete boundSession.manticoreSessionEpoch;
+        if (sessionUser) delete sessionUser.id;
+        const epoch = token.manticoreSessionEpoch;
+        if (sessionUser && isObjectId(token.sub) && isSessionBinding(token.manticoreSessionId) &&
+          typeof epoch === "number" && Number.isSafeInteger(epoch) && epoch >= 0) {
+          sessionUser.id = token.sub.trim().toLowerCase();
           boundSession.manticoreSessionId = token.manticoreSessionId;
+          boundSession.manticoreSessionEpoch = epoch;
         }
         return session;
       },

@@ -29,6 +29,9 @@ test("consumption binds hashed proof and session, actor, action, command and tim
   assert.notEqual(filter.sessionHash, binding.sessionId);
   assert.equal(filter.actorId, binding.actorId);
   assert.equal(filter.action, binding.action);
+  const revocation = buildStepUpConsumptionFilter({ ...binding, action: "account.session.revoke" }, now);
+  assert.equal(revocation?.action, "account.session.revoke");
+  assert.notEqual(revocation?.action, filter.action);
   assert.equal(filter.commandDigest, binding.commandDigest);
   assert.equal(filter.consumedAt, null);
   assert.equal(filter.verifiedAt.$gte.getTime(), now.getTime() - STEP_UP_MAX_AGE_MS);

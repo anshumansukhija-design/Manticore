@@ -4717,3 +4717,19 @@ Authorize these implementation increments:
 - Connect protected readiness at `src/app/seller/apply/page.tsx` and `src/app/admin/sellers/page.tsx` using `src/components/seller-approval-readiness-panel.tsx`.
 - Expand `src/lib/server/services/seller-verification-workflow.integration.test.ts` and `.github/workflows/ci.yml` for the separate positive isolated database test, keeping default gate-denial coverage.
 - Update `docs/MASTER_STATE.md`, `docs/BATCH_LOG.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/DEPENDENCY_MAP.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/DATA_MODEL.md`, `docs/API_CONTRACTS.md`, `docs/SECURITY_CHECKLIST.md` and `docs/QA_CHECKLIST.md`. Keep the approval transition and profile creation absent while action-bound step-up, signer and material-change authority, or ordering writers remain unavailable.
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1
+
+Verified predecessor `2a78e72036d7ade180eaf4b0984c24184ecd91bc`. The owner's independent review verified 572 unit/model, 16 UI, 22 integration and one positive isolated workspace test, plus ESLint, TypeScript and build. Both exact-head Actions jobs succeeded. [CI 46894738089](https://github.com/anshumansukhija-design/Manticore/actions/runs/46894738089)
+
+Authorize increments at these exact paths:
+
+- Persisted canonical session binding in `src/lib/server/models/user-account.ts`, `src/lib/server/models/account-session.ts`, `src/lib/server/auth/account-session-authority.ts`, and Auth.js integration and regressions in `src/lib/server/auth/auth-config.ts`, `src/lib/server/auth/auth-config.test.ts`.
+- Reusable action-bound proof consumption in `src/lib/server/auth/admin-step-up-actions.ts`, `src/lib/server/auth/admin-step-up-proof.ts`, `src/lib/server/models/admin-step-up-proof.ts`, and `src/lib/server/auth/admin-step-up-proof.test.ts`. Keep the existing provider challenge and callback settings-only. Harden its null-scope authority read in `src/lib/server/auth/admin-step-up-challenge.ts`.
+- Governed internal writer in `src/lib/server/services/governed-authority-service.ts`, platform and market ordering in `src/lib/server/services/seller-approval-fence.ts`, and the existing settings mutation integration in `src/lib/server/services/auth-method-settings-service.ts`.
+- Authority integration coverage in `src/lib/server/services/governed-authority-service.integration.test.ts`, test registration in `package.json` and `.github/workflows/ci.yml`. Additional settings regressions may use the existing registered `src/lib/server/services/auth-method-settings-service.test.ts` and `src/lib/server/services/auth-method-settings-service.integration.test.ts`.
+- Update `docs/MASTER_STATE.md`, `docs/PROJECT_MANIFEST.md`, `docs/BATCH_LOG.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/DEPENDENCY_MAP.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/DATA_MODEL.md`, `docs/API_CONTRACTS.md`, `docs/SECURITY_CHECKLIST.md` and `docs/QA_CHECKLIST.md`. Keep seller approval and profile creation blocked if governing dependencies remain unavailable. No public privilege or suspension endpoint is authorized.
+
+Enroll existing evidence submission/review and agreement acceptance writers in market/entity contention via `src/lib/server/services/seller-verification-evidence-submission-service.ts`, `src/lib/server/services/seller-verification-evidence-review-service.ts` and `src/lib/server/services/seller-agreement-acceptance-service.ts`. Use their existing transaction repositories and application compare-and-swap.
+
+Share the exact BSON platform-grant query shape in `src/lib/server/auth/authorization-policy.ts` for the governed writer, authentication-settings service and step-up challenge.

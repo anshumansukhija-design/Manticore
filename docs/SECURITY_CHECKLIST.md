@@ -253,3 +253,18 @@ Database-backed lifecycle actions require the existing explicit development opt-
 | Approval step-up | Existing one-use step-up covers authentication-settings changes. Approval has no action-bound issuer or transactional consumption contract. |
 
 Simultaneous claims from one fence revision cannot both win. This is a contention test for enrolled authority only. No approval operation consumes the partial fence or creates a seller profile, seller grant, or public shop.
+
+### Governed authorization coverage
+
+| Control | Transaction participation and activation status |
+|---|---|
+| Account suspension and revoke-all | The internal writer changes the account epoch through a revision CAS under the platform fence. Previously signed sessions fail after suspension and after restoration. The exact isolated gate is required. |
+| Individual session revocation | A bound session must match the exact account and current epoch. Revocation is terminal in the writer. The Auth.js callback checks persisted status, expiry, epoch and revocation on subsequent requests. |
+| Platform grant revocation | Exact scalar grant fields and BSON null scope, fresh action proof, independent decision and terminal CAS. Admin targets and bootstrap recovery remain protected when no eligible recovery method is available. |
+| Verification approval revocation | Exact revision, independent actors, unique append-only revocation, market fence and audit. The effective resolver denies the revoked approval without falling back. |
+| Publication, evidence and agreement | Existing publication writers and new approval revocation participate in the market fence. Evidence and acceptance writes contend there before the parent application CAS. CI exercises policy revocation racing an actual evidence submission. |
+| Platform authority versus other seller actions | The governed and default auth-settings writers revalidate the persisted session under the shared platform fence. Existing synthetic seller routes check a live Auth.js binding at request entry. Their remaining in-flight platform/session boundaries need enrollment before live activation. |
+| Step-up | Existing auth-settings challenge and issuer stay settings-only. The consumer binds action, digest, actor, hashed session, issuance horizon and one-time use. Other commands use isolated fixture proofs in tests. |
+| Governance and seller approval | Genuine signer and notice authority, protected storage, external identity/session and recovery writers, and a governed issuer for new actions remain unavailable. Seller approval, profile issuance and public eligibility remain blocked. |
+
+Platform contention is acquired before market/entity contention, then the application CAS. Initialization uses the unique fence key and conditional writes. The driver retries write conflicts. Duplicate initial writes, malformed counters and revision exhaustion fail closed. Failed audit writes roll back proof consumption, authority changes and fence claims.

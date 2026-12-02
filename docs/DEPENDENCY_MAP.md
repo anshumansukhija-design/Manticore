@@ -506,3 +506,7 @@ The isolated workflow reuses the canonical services and synthetic fixtures. Prod
 ## Governed seller approval dependency delta
 
 Readiness is available in the isolated workspace. Enable approval only after authoritative account/session and grant revokers, policy-approval revocation, genuine signer authority, applicable notice delivery, protected storage and an approval-bound step-up proof are implemented and transactionally ordered against the approval commit. Apply the existing application CAS and market/entity fence when revalidating. Only then bind the application to one owner-linked SellerProfile and atomically audit. Seller dashboard and profile access follow that verified link. Shop creation and ownership, shop-scoped seller grants and staff management follow separately. Shop publication precedes public discovery, listing activation and inventory operations.
+
+## Governed authority dependency delta
+
+The isolated account/session, platform grant and verification approval writers and exact-action proof consumer are verified prerequisites for seller approval. Remaining approval dependencies include issuer and independent governance readiness, verified administrator recovery, genuine signer and applicable notice authority, protected evidence storage and complete in-flight ordering for affected seller routes and external invalidators. Continue with `SELLER-DASHBOARD-SHOP-MANAGEMENT-1` through an isolated owner fixture and nonpublic draft shop boundary where it can advance without activating approval, publishing shops or issuing seller grants.
