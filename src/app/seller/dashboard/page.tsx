@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SellerDraftForm } from "@/components/seller-draft-workspace";
+import { SellerWorkspaceNavigation } from "@/components/seller-workspace-navigation";
 import { readSellerDraftWorkspace } from "@/lib/server/services/seller-draft-workspace";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +35,8 @@ export default async function SellerDashboardPage() {
         </section>
       ) : (
         <>
+          <SellerWorkspaceNavigation current="dashboard" />
+
           <p className="rounded-xl border border-[#a9baad] bg-[#e8eee5] p-4">
             Private synthetic workspace. No actual seller approval,
             public shop or commercial privileges.

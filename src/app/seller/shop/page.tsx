@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SellerDraftForm } from "@/components/seller-draft-workspace";
+import { SellerWorkspaceNavigation } from "@/components/seller-workspace-navigation";
 import { readSellerDraftWorkspace } from "@/lib/server/services/seller-draft-workspace";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +46,8 @@ export default async function SellerShopPage({
         </section>
       ) : (
         <>
+          <SellerWorkspaceNavigation current="shops" />
+
           <p className="rounded-xl border border-[#a9baad] bg-[#e8eee5] p-4">
             Fictional draft shops only. Shops cannot be published
             or used for actual sales.
@@ -108,14 +111,13 @@ export default async function SellerShopPage({
                     : "Add a description to complete basic shop details."}
                 </p>
 
-                <SellerDraftForm
-                  key={`${shop.id}-${shop.updatedAt}`}
-                  action="edit"
-                  updatedAt={shop.updatedAt}
-                  shopId={shop.id}
-                  initialName={shop.name}
-                  initialDescription={shop.description}
-                />
+                <Link
+                  href={`/seller/shop/${shop.id}`}
+                  className="inline-flex min-h-11 items-center rounded-md border px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  Manage shop
+                  <span className="sr-only">: {shop.name}</span>
+                </Link>
               </article>
             ))}
 

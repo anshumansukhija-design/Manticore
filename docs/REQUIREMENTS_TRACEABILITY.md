@@ -1653,3 +1653,58 @@ No production database or external service used.
 Working directory clean; prior stash preserved.
 
 Next: SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1B — locally verified
+
+Implemented:
+- Individual owner-scoped shop detail and editing.
+- Connected private seller workspace navigation.
+- Basic shop completion guidance.
+- Compound ownership/status/pagination index.
+- Foreign shop access denial.
+- Transactional audit failure rollback regression.
+- Bounded pagination regression.
+- Public fixture exclusion despite corrupted status.
+- Governed session revocation racing shop creation.
+
+Verification:
+- 573/573 registered unit and model tests passed.
+- 16/16 registered UI tests passed.
+- TypeScript and ESLint passed.
+- Production build passed.
+- Standard isolated MongoDB integration passed.
+- Positive isolated seller workspace integration passed.
+
+The first two database verification attempts failed
+before test execution because of Docker snapshot
+storage errors, including with caching disabled.
+
+The reusable verification runner now bypasses
+Docker image construction entirely. Archived staged
+source and clean npm dependencies are placed in a
+unique temporary Docker volume. Tests execute
+against independent disposable loopback replicas
+without access to the existing development database
+or private environment.
+
+Only temporary verification resources are removed.
+
+The governed concurrency regression accepts either
+valid serialized ordering. Deterministically forcing
+both orderings remains additional test coverage.
+
+Outstanding:
+- Exact-head GitHub Actions verification.
+- Authenticated browser acceptance.
+- Full shop business information and protected media.
+- Seller staff and scoped permissions.
+- Genuine seller approval and lifecycle governance.
+- Session metadata minimization.
+
+No main merge, production database access, actual
+seller approval, provider activation, role issuance
+or public shop publication occurred.
+
+Next:
+SELLER-CATALOGUE-LISTING-MANAGEMENT-1.

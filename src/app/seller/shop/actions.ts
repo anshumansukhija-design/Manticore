@@ -59,6 +59,11 @@ export async function saveSellerWorkspace(
     revalidatePath("/seller/dashboard");
     revalidatePath("/seller/shop");
 
+    if (command.action === "edit" &&
+        /^[a-f0-9]{24}$/.test(command.shopId ?? "")) {
+      revalidatePath(`/seller/shop/${command.shopId}`);
+    }
+
     return "Synthetic draft saved.";
   } catch {
     return "The operation could not be confirmed. Reload before retrying.";

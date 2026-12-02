@@ -11,6 +11,12 @@ import { AccessGrant } from "../models/access-grant";
 import { AdminStepUpProof } from "../models/admin-step-up-proof";
 import { AuditEvent } from "../models/audit-event";
 import { UserAccount } from "../models/user-account";
+import { SellerProfile, Shop } from "../models/seller-shop";
+import {
+  provisionSellerDraftFixture,
+  readSellerDraftWorkspace,
+  changeSellerDraftWorkspace,
+} from "./seller-draft-workspace";
 import { SellerApplication } from "../models/seller-application";
 import { SellerVerificationSubjectRevision } from "../models/seller-verification-subject";
 import { SellerVerificationEvidenceSubmission } from "../models/seller-verification-evidence";
@@ -56,6 +62,7 @@ test("governed authority orders persisted session, grant and policy invalidation
   function objectIdFrom(value: string) { return new Types.ObjectId(value); }
   const bindings = new Map<string, { userId: string; sessionId: string; epoch: number }>();
   const proofRecordIds: string[] = [];
+  let draftProfileId: Types.ObjectId | undefined;
 
   async function bind(user: Types.ObjectId) {
     const userId = user.toHexString();
@@ -130,7 +137,50 @@ test("governed authority orders persisted session, grant and policy invalidation
     const targeted = await authorize(targetSession, { existingDecision: true });
     assert.deepEqual(await targeted.execute({ ...targetSession, reasonCode: "accountPolicyViolation" } as typeof targetSession),
       { ok: false, code: "forbidden" });
-    assert.deepEqual(await targeted.execute(), { ok: true });
+    draftProfileId = new Types.ObjectId(
+      await provisionSellerDraftFixture(owner.toHexString()),
+    );
+
+    const draftOwner = { resolveSession: async () => first };
+    const workspace = await readSellerDraftWorkspace({}, draftOwner);
+    assert.ok(workspace.ok);
+
+    const draftCommand = {
+      action: "create",
+      expectedUpdatedAt: workspace.profile.updatedAt,
+      name: "Concurrent fictional shop",
+      description: "Governed session revocation race",
+    };
+
+    // Both actual writers contend on the platform authority
+    // fence. Either serial ordering is valid.
+    const [revocation, draftMutation] = await Promise.all([
+      targeted.execute(),
+      changeSellerDraftWorkspace(draftCommand, draftOwner),
+    ]);
+
+    assert.deepEqual(revocation, { ok: true });
+
+    if (!draftMutation.ok) {
+      assert.equal(draftMutation.code, "forbidden");
+    }
+
+    assert.equal(
+      await Shop.countDocuments({ sellerId: draftProfileId }),
+      draftMutation.ok ? 1 : 0,
+    );
+
+    assert.equal(await AuditEvent.countDocuments({
+      actorUserId: owner,
+      action: "seller.workspace.create",
+    }), draftMutation.ok ? 1 : 0);
+
+    // Once revoked, no replay may create another draft.
+    assert.deepEqual(
+      await changeSellerDraftWorkspace(draftCommand, draftOwner),
+      { ok: false, code: "forbidden" },
+    );
+
     assert.equal(await validToken(first), null);
     assert.deepEqual(await targeted.execute(), { ok: false, code: "forbidden" });
 
@@ -251,6 +301,25 @@ test("governed authority orders persisted session, grant and policy invalidation
     assert.equal((await resolveEffectiveSellerVerificationPolicy(scope, { validateGovernance })).ok, false);
     assert.equal(await SellerVerificationPolicyApprovalRevocation.countDocuments({ approvalRecordId: fixture.approvalId }), 1);
   } finally {
+    if (draftProfileId) {
+      await Shop.collection.deleteMany({
+        sellerId: draftProfileId,
+        syntheticWorkspace: true,
+      });
+
+      await SellerProfile.collection.deleteOne({
+        _id: draftProfileId,
+        ownerUserId: owner,
+        syntheticWorkspace: true,
+      });
+
+      await AuditEvent.collection.deleteMany({
+        action: "seller.workspace.provisioned",
+        targetId: draftProfileId.toHexString(),
+        scopeId: owner.toHexString(),
+      });
+    }
+
     await SellerVerificationEvidenceSubmission.collection.deleteMany({ applicationId });
     await SellerVerificationSubjectRevision.collection.deleteMany({ applicationId });
     await SellerApplication.collection.deleteMany({ _id: applicationId });

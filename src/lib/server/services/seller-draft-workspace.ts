@@ -276,6 +276,61 @@ export async function readSellerDraftWorkspace(
   }
 }
 
+/**
+ * Exact owner-scoped private shop detail.
+ * No public or administrator ownership override.
+ */
+export async function readSellerDraftShop(
+  input: unknown,
+  dependencies: Dependencies = {},
+) {
+  const parsed = z.strictObject({ shopId: id }).safeParse(input);
+
+  if (!parsed.success) {
+    return { ok: false as const, code: "invalid" as const };
+  }
+
+  try {
+    const actor = await resolveActor(dependencies);
+    const { connectToDatabase } = await import("../db");
+    const database = await connectToDatabase();
+
+    return await database.connection.transaction(async session => {
+      await assertActor(actor, session);
+      const profile = await ownedProfile(actor, session);
+
+      const raw = await Shop.findOne({
+        _id: parsed.data.shopId,
+        sellerId: profile._id,
+        status: "draft",
+        syntheticWorkspace: true,
+      }).session(session).lean();
+
+      if (!raw) throw new Denied("forbidden");
+
+      const shop = shopSchema.parse(raw);
+
+      if (!shop.sellerId.equals(profile._id) ||
+          shop.slug !== `synthetic-workspace-${shop._id.toHexString()}`) {
+        throw new Denied("forbidden");
+      }
+
+      return {
+        ok: true as const,
+        shop: {
+          id: shop._id.toHexString(),
+          name: shop.name,
+          description: shop.description,
+          status: shop.status,
+          updatedAt: shop.updatedAt.toISOString(),
+        },
+      };
+    });
+  } catch (error) {
+    return failure(error);
+  }
+}
+
 export async function changeSellerDraftWorkspace(
   input: unknown,
   dependencies: Dependencies = {},

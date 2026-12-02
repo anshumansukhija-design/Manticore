@@ -119,6 +119,12 @@ shopSchema.pre("validate", function () {
 
 shopSchema.index({ slug: 1 }, { unique: true });
 shopSchema.index({ sellerId: 1, status: 1, createdAt: -1 });
+shopSchema.index({
+  sellerId: 1,
+  syntheticWorkspace: 1,
+  status: 1,
+  _id: -1,
+});
 
 export const SellerProfile =
   models.SellerProfile ?? model("SellerProfile", sellerProfileSchema);

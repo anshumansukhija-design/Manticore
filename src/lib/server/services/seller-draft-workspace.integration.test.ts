@@ -16,6 +16,7 @@ import {
   sellerDraftWorkspaceEnabled,
   provisionSellerDraftFixture,
   readSellerDraftWorkspace,
+  readSellerDraftShop,
   changeSellerDraftWorkspace,
 } from "./seller-draft-workspace";
 
@@ -25,7 +26,7 @@ after(async () => {
   }
 });
 
-test("private seller workspace preserves ownership, draft isolation and concurrency", async () => {
+test("private seller workspace preserves ownership, draft isolation and concurrency", async t => {
   const uri = new URL(process.env.MONGODB_URI ?? "");
 
   assert.equal(uri.protocol, "mongodb:");
@@ -133,6 +134,28 @@ test("private seller workspace preserves ownership, draft isolation and concurre
 
     const shop = current.shops[0];
 
+    const detail = await readSellerDraftShop({ shopId: shop.id }, owner);
+    assert.ok(detail.ok);
+    assert.deepEqual(detail.shop, shop);
+
+    assert.deepEqual(
+      await readSellerDraftShop({ shopId: shop.id }, foreign),
+      { ok: false, code: "forbidden" },
+    );
+
+    assert.deepEqual(
+      await readSellerDraftShop({ shopId: "invalid" }, owner),
+      { ok: false, code: "invalid" },
+    );
+
+    assert.deepEqual(
+      await readSellerDraftShop({
+        shopId: shop.id, ownerUserId: users[0].toHexString(),
+      }, owner),
+      { ok: false, code: "invalid" },
+    );
+
+
     const edit = {
       action: "edit",
       shopId: shop.id,
@@ -144,6 +167,27 @@ test("private seller workspace preserves ownership, draft isolation and concurre
     assert.deepEqual(
       await changeSellerDraftWorkspace(edit, foreign),
       { ok: false, code: "forbidden" },
+    );
+
+
+    const failAudit = t.mock.method(
+      AuditEvent, "create", async () => {
+        throw new Error("Isolated shop audit failure");
+      },
+    );
+
+    try {
+      assert.deepEqual(
+        await changeSellerDraftWorkspace(edit, owner),
+        { ok: false, code: "unavailable" },
+      );
+    } finally {
+      failAudit.mock.restore();
+    }
+
+    assert.deepEqual(
+      await readSellerDraftShop({ shopId: shop.id }, owner),
+      detail,
     );
 
     assert.ok((await changeSellerDraftWorkspace(edit, owner)).ok);
@@ -200,6 +244,76 @@ test("private seller workspace preserves ownership, draft isolation and concurre
       action: "seller.workspace.create",
     }), 2);
 
+
+    // Public discovery must still deny fixture provenance
+    // when a corrupt raw record falsely claims active status.
+    const { listPublicShops } = await import("./public-catalogue");
+
+    try {
+      await SellerProfile.collection.updateOne(
+        { _id: profiles[0] },
+        { $set: { status: "approved" } },
+      );
+
+      await Shop.collection.updateOne(
+        { _id: stored._id },
+        { $set: { status: "active" } },
+      );
+
+      assert.equal(await getPublicShopBySlug(stored.slug), null);
+
+      const publicPage = await listPublicShops({ query: stored.slug });
+      assert.equal(publicPage.items.length, 0);
+    } finally {
+      await SellerProfile.collection.updateOne(
+        { _id: profiles[0] },
+        { $set: { status: "draft" } },
+      );
+
+      await Shop.collection.updateOne(
+        { _id: stored._id },
+        { $set: { status: "draft" } },
+      );
+    }
+
+    // Add isolated pagination fixtures without altering
+    // the earlier mutation audit assertions.
+    await Shop.create(Array.from({ length: 23 }, (_, index) => {
+      const _id = new Types.ObjectId();
+
+      return {
+        _id,
+        sellerId: profiles[0],
+        name: `Fictional pagination shop ${index}`,
+        description: "Pagination test fixture",
+        slug: `synthetic-workspace-${_id.toHexString()}`,
+        status: "draft",
+        syntheticWorkspace: true,
+      };
+    }));
+
+    const firstPage = await readSellerDraftWorkspace({
+      q: "Fictional pagination shop",
+    }, owner);
+
+    assert.ok(firstPage.ok);
+    assert.equal(firstPage.shops.length, 20);
+    assert.ok(firstPage.nextBefore);
+
+    const nextPage = await readSellerDraftWorkspace({
+      q: "Fictional pagination shop",
+      before: firstPage.nextBefore,
+    }, owner);
+
+    assert.ok(nextPage.ok);
+    assert.equal(nextPage.shops.length, 3);
+    assert.equal(nextPage.nextBefore, null);
+
+    assert.equal(new Set([
+      ...firstPage.shops,
+      ...nextPage.shops,
+    ].map(row => row.id)).size, 23);
+
     // Simulate an authority writer advancing the existing account epoch.
     // Fixture-only mutation; the governed writer has independent race tests.
     await UserAccount.updateOne(
@@ -216,6 +330,12 @@ test("private seller workspace preserves ownership, draft isolation and concurre
       await changeSellerDraftWorkspace(edit, owner),
       { ok: false, code: "forbidden" },
     );
+
+    assert.deepEqual(
+      await readSellerDraftShop({ shopId: shop.id }, owner),
+      { ok: false, code: "forbidden" },
+    );
+
   } finally {
     await Shop.collection.deleteMany({
       sellerId: { $in: profiles },
