@@ -1597,3 +1597,24 @@ Partial. The protected test workspaces expose readiness and correct exact-match 
 ### SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — SEC-EXT-03 / SEC-EXT-04 / SEL-EXT-01 / ADM-07/08
 
 Partial. Auth.js now enforces persisted owner/session and epoch binding. Isolated, action-bound governed writers cover session invalidation, account suspension, eligible platform grant revocation and verification approval revocation. The verified platform and market contention boundaries cover the enrolled writers and the demonstrated dependent writes. A production issuer, proven administrator recovery, complete in-flight platform ordering for existing synthetic seller routes and actual signer/notice/storage governance are still required for activation. Seller approval and profile issuance remain blocked.
+
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — verified
+
+- Head: e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+- CI 46898814170: both jobs successful.
+- 572 model/unit, 16 UI, 23 MongoDB integration
+  and two positive isolated integration cases passed.
+- Persistent session authority, governed revocation,
+  action-bound proof consumption and transactional
+  contention implemented.
+- Production proof issuance, recovery acceptance,
+  genuine signer authority, protected storage,
+  governance and remaining in-flight authority
+  enrollment are still release blockers.
+- Seller approval and real role issuance remain blocked.
+- Codex development credit exhausted; resume through
+  ChatGPT and Codespaces on the same branch.
+- Existing stash preserved.
+- Earlier divergent branch is reference material only.
+- Next: isolated seller dashboard and draft shops.

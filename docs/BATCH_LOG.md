@@ -2234,3 +2234,24 @@ The positive isolated MongoDB job runs the existing workspace and governed autho
 Local verification passed 23 targeted regressions, 572 registered unit/model tests, 16 UI tests, 23 clean-replica MongoDB integrations and both positive isolated cases, along with ESLint, TypeScript, production build and exact-path diff checks.
 
 Production proof and decision issuance for these new actions, verified administrator recovery, actual signer and notice authority, protected storage, and remaining in-flight authority ordering are still required. Approval, linked profile creation and public eligibility remain blocked. The next milestone can advance the private seller dashboard and draft shop workflow with isolated owner fixtures and separate visibility controls.
+
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — verified
+
+- Head: e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+- CI 46898814170: both jobs successful.
+- 572 model/unit, 16 UI, 23 MongoDB integration
+  and two positive isolated integration cases passed.
+- Persistent session authority, governed revocation,
+  action-bound proof consumption and transactional
+  contention implemented.
+- Production proof issuance, recovery acceptance,
+  genuine signer authority, protected storage,
+  governance and remaining in-flight authority
+  enrollment are still release blockers.
+- Seller approval and real role issuance remain blocked.
+- Codex development credit exhausted; resume through
+  ChatGPT and Codespaces on the same branch.
+- Existing stash preserved.
+- Earlier divergent branch is reference material only.
+- Next: isolated seller dashboard and draft shops.

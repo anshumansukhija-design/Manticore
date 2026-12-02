@@ -1781,3 +1781,24 @@ Both opted-in workspaces show protected seller approval readiness from a single 
 Baseline `2a78e72036d7ade180eaf4b0984c24184ecd91bc` independently passed 572 unit/model, 16 UI, 22 MongoDB and one positive isolated workspace test, ESLint, TypeScript and build. Both exact-commit Actions jobs succeeded. [CI 46894738089](https://github.com/anshumansukhija-design/Manticore/actions/runs/46894738089)
 
 Auth.js now rejects unregistered, expired and revoked bindings and inactive accounts. Governed internal account/session, platform grant and policy revocation writers require independent exact-command decisions and transactional, one-use step-up. Existing auth-settings authorization keeps its original issuer contract. The coverage matrix identifies the verified ordering and remaining boundaries. Seller approval remains blocked by unavailable approval authority, notice, signer, storage and recovery dependencies. Advance private dashboard and draft shop development using isolated fixtures where safe.
+
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — verified
+
+- Head: e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+- CI 46898814170: both jobs successful.
+- 572 model/unit, 16 UI, 23 MongoDB integration
+  and two positive isolated integration cases passed.
+- Persistent session authority, governed revocation,
+  action-bound proof consumption and transactional
+  contention implemented.
+- Production proof issuance, recovery acceptance,
+  genuine signer authority, protected storage,
+  governance and remaining in-flight authority
+  enrollment are still release blockers.
+- Seller approval and real role issuance remain blocked.
+- Codex development credit exhausted; resume through
+  ChatGPT and Codespaces on the same branch.
+- Existing stash preserved.
+- Earlier divergent branch is reference material only.
+- Next: isolated seller dashboard and draft shops.

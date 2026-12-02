@@ -4733,3 +4733,58 @@ Authorize increments at these exact paths:
 Enroll existing evidence submission/review and agreement acceptance writers in market/entity contention via `src/lib/server/services/seller-verification-evidence-submission-service.ts`, `src/lib/server/services/seller-verification-evidence-review-service.ts` and `src/lib/server/services/seller-agreement-acceptance-service.ts`. Use their existing transaction repositories and application compare-and-swap.
 
 Share the exact BSON platform-grant query shape in `src/lib/server/auth/authorization-policy.ts` for the governed writer, authentication-settings service and step-up challenge.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1A
+
+Baseline e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+Exact-head CI 46898814170 passed both jobs.
+
+Authorized source paths:
+- src/lib/server/services/seller-draft-workspace.ts
+- src/lib/server/services/seller-draft-workspace.integration.test.ts
+- src/lib/server/scripts/seed-seller-draft-workspace.ts
+- src/app/seller/dashboard/page.tsx
+- src/app/seller/shop/page.tsx
+- src/app/seller/shop/actions.ts
+- src/components/seller-draft-workspace.tsx
+- src/lib/server/models/seller-shop.ts
+- src/lib/server/services/listing-eligibility.ts
+- src/lib/server/services/listing-eligibility.test.ts
+- src/lib/server/services/public-catalogue.ts
+- package.json
+- .github/workflows/ci.yml
+
+Requirements: seller identity, multi-shop ownership,
+SEL-01, SEL-03, SEC-EXT-03, QA and accessibility.
+
+Implement an isolated synthetic owner workspace
+using existing SellerProfile and Shop models.
+Use immutable synthetic provenance and draft-only
+status. Add public discovery denial as defense in depth.
+
+Provision fixtures only through an explicit internal
+command for existing fictional example.test accounts.
+Do not create accounts, grant roles, or approve sellers.
+
+Require the established development-only exact database
+gate, canonical persisted session, platform authority
+contention, owner scope, strict commands, timestamp
+CAS and atomic audit for mutations.
+
+Implement profile editing, owned shop listing, search,
+bounded cursor pagination, draft creation and editing.
+
+Use stable server-generated fixture slugs.
+Do not activate real seller navigation or grant a
+synthetic account seller-role authority.
+
+Public seller activation, shop publication, closure,
+staff permissions, actual media/contact collection,
+production governance and provider integration
+remain unavailable.
+
+Support documents:
+PROJECT_MANIFEST, MASTER_STATE, BATCH_LOG,
+REQUIREMENTS_TRACEABILITY, API_CONTRACTS,
+SECURITY_CHECKLIST, QA_CHECKLIST and DATA_MODEL.

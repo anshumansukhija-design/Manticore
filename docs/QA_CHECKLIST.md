@@ -1267,3 +1267,24 @@ Next: subject lifecycle database integration.
 - [x] Authenticated HTTPS Chromium verified a persisted draft, authorized administration, denial of an identical revoked JWT and acceptance of a newly bound session.
 - [x] Passed 23 targeted regressions, 572 registered unit/model tests, 16 UI tests, 23 clean-replica MongoDB integrations, two positive isolated cases, ESLint, TypeScript, production build and exact-path diff checks.
 - [ ] Before approval activation, verify the new governed issuers, recoverable admin path, all remaining in-flight revocation writers, signer authority, material-change notice delivery, protected evidence and atomic approval/profile behavior.
+
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — verified
+
+- Head: e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+- CI 46898814170: both jobs successful.
+- 572 model/unit, 16 UI, 23 MongoDB integration
+  and two positive isolated integration cases passed.
+- Persistent session authority, governed revocation,
+  action-bound proof consumption and transactional
+  contention implemented.
+- Production proof issuance, recovery acceptance,
+  genuine signer authority, protected storage,
+  governance and remaining in-flight authority
+  enrollment are still release blockers.
+- Seller approval and real role issuance remain blocked.
+- Codex development credit exhausted; resume through
+  ChatGPT and Codespaces on the same branch.
+- Existing stash preserved.
+- Earlier divergent branch is reference material only.
+- Next: isolated seller dashboard and draft shops.
