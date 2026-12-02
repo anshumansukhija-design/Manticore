@@ -2404,3 +2404,9 @@ Desktop and mobile navigation link to Products, and the seller application
 links to the seller dashboard. Both shop directory layouts provide a main
 landmark. Chromium followed the public journeys against the production
 build at 390px and 1440px. Registry tests, TypeScript and ESLint passed.
+
+## Seller dashboard sample listing preview
+
+The public dashboard fallback displays fictional listing details. Chromium
+verified product selection, variant selection and reset at 390px and 1440px
+against the production build. TypeScript, lint and build passed.

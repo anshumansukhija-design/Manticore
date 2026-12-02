@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { publishedDemoListings } from "@/lib/sample-products";
+import { SellerListingPreview } from "@/components/seller-listing-preview";
 import { SellerDraftForm } from "@/components/seller-draft-workspace";
 import { SellerWorkspaceNavigation } from "@/components/seller-workspace-navigation";
 import { readSellerDraftWorkspace } from "@/lib/server/services/seller-draft-workspace";
@@ -29,6 +31,14 @@ export default async function SellerDashboardPage() {
             explicitly provisioned synthetic owner in isolated development
             test mode. Live seller management is not enabled.
           </p>
+          <SellerListingPreview products={publishedDemoListings.slice(0, 8).map(item => ({
+            id: item.id,
+            name: item.name,
+            sku: item.sku,
+            shop: item.shop,
+            condition: item.condition,
+            variants: item.variantOptions,
+          }))} />
           <Link href="/seller/apply" className="inline-block py-3 underline">
             Seller application
           </Link>

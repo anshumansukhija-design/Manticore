@@ -1943,3 +1943,8 @@ and confirm the draft persists after reload.
 The product-first homepage and public navigation passed mobile and desktop
 browser checks through the seller dashboard entry and wishlist. The next
 seller check is creating and reloading a draft as an isolated shop owner.
+
+## Seller dashboard preview
+
+The sample listing preview passed mobile and desktop browser checks.
+Authenticated seller draft creation and persistence after reload remain open.
