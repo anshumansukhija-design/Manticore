@@ -6,6 +6,7 @@ import mongoose, { Types } from "mongoose";
 import { UserAccount } from "../models/user-account";
 import { AccountSession } from "../models/account-session";
 import { SellerProfile, Shop } from "../models/seller-shop";
+import { Listing, Product, ProductVariant } from "../models/catalogue";
 import { AuditEvent } from "../models/audit-event";
 
 import {
@@ -17,6 +18,7 @@ import {
   provisionSellerDraftFixture,
   readSellerDraftWorkspace,
   readSellerDraftShop,
+  createSellerListingDraft,
   changeSellerDraftWorkspace,
 } from "./seller-draft-workspace";
 
@@ -155,6 +157,93 @@ test("private seller workspace preserves ownership, draft isolation and concurre
       { ok: false, code: "invalid" },
     );
 
+
+    await t.test("private listing creation enforces ownership, catalogue links and atomic audit", async () => {
+      const productId = new Types.ObjectId();
+      const otherProductId = new Types.ObjectId();
+      const variantId = new Types.ObjectId();
+      const draft = {
+        productId: productId.toHexString(),
+        sellerSku: "demo-01",
+        priceMinor: 12500,
+        currency: "inr",
+        condition: "new",
+      };
+      const command = { shopId: shop.id, draft };
+
+      try {
+        await Product.create([productId, otherProductId].map(_id => ({
+          _id,
+          name: "Fictional catalogue item",
+          slug: `fixture-${_id.toHexString()}`,
+          categoryId: new Types.ObjectId(),
+          status: "approved",
+        })));
+        await ProductVariant.create({
+          _id: variantId,
+          productId: otherProductId,
+          label: "Small",
+          variantKey: "small",
+          attributes: [{ key: "size", value: "small" }],
+          status: "approved",
+        });
+
+        assert.deepEqual(await createSellerListingDraft(command, foreign),
+          { ok: false, code: "forbidden" });
+        for (const patch of [
+          { productId: new Types.ObjectId().toHexString() },
+          { variantId: variantId.toHexString() },
+          { currency: "ZZZ" },
+        ]) {
+          assert.deepEqual(await createSellerListingDraft({
+            ...command, draft: { ...draft, ...patch },
+          }, owner), { ok: false, code: "invalid" });
+        }
+
+        const failAudit = t.mock.method(AuditEvent, "create", async () => {
+          throw new Error("Isolated listing audit failure");
+        });
+        try {
+          assert.deepEqual(await createSellerListingDraft(command, owner),
+            { ok: false, code: "unavailable" });
+        } finally {
+          failAudit.mock.restore();
+        }
+        assert.equal(await Listing.countDocuments({ shopId: shop.id }), 0);
+
+        const created = await createSellerListingDraft(command, owner);
+        assert.ok(created.ok);
+        assert.equal(await Listing.countDocuments({
+          _id: created.listingId, shopId: shop.id, sellerId: profiles[0],
+          status: "draft", sellerSku: "DEMO-01", currency: "INR",
+        }), 1);
+        assert.deepEqual(await createSellerListingDraft(command, owner),
+          { ok: false, code: "conflict" });
+        assert.equal(await AuditEvent.countDocuments({
+          action: "seller.workspace.listing.create", targetId: created.listingId,
+        }), 1);
+
+        const withVariant = await createSellerListingDraft({
+          shopId: shop.id,
+          draft: {
+            ...draft, sellerSku: "demo-02",
+            productId: otherProductId.toHexString(), variantId: variantId.toHexString(),
+          },
+        }, owner);
+        assert.ok(withVariant.ok);
+
+        const refreshed = await readSellerDraftShop({ shopId: shop.id }, owner);
+        assert.ok(refreshed.ok);
+        assert.deepEqual(refreshed.recentDraftSkus, ["DEMO-02", "DEMO-01"]);
+
+        assert.deepEqual(await readSellerDraftShop({ shopId: shop.id }, foreign),
+          { ok: false, code: "forbidden" });
+      } finally {
+        await Listing.deleteMany({ shopId: shop.id });
+        await ProductVariant.deleteOne({ _id: variantId });
+        await Product.deleteMany({ _id: { $in: [productId, otherProductId] } });
+      }
+    });
 
     const edit = {
       action: "edit",

@@ -38,6 +38,34 @@ export async function saveSellerWorkspace(
       command[key] = value;
     }
 
+    if (command.action === "createListing") {
+      const { action, shopId, priceMinor, variantId, ...fields } = command;
+      if (action !== "createListing" || !/^(0|[1-9]\\d*)$/.test(priceMinor ?? "")) {
+        return "Enter a whole, non-negative price in minor units.";
+      }
+
+      const { createSellerListingDraft } = await import(
+        "@/lib/server/services/seller-draft-workspace"
+      );
+      const result = await createSellerListingDraft({
+        shopId,
+        draft: {
+          ...fields,
+          priceMinor: Number(priceMinor),
+          ...(variantId ? { variantId } : {}),
+        },
+      });
+
+      if (!result.ok) {
+        if (result.code === "conflict") return "This shop already uses that SKU.";
+        if (result.code === "invalid") return "Check the catalogue IDs, SKU, price and currency.";
+        return "The draft could not be confirmed. Reload the shop before retrying.";
+      }
+
+      revalidatePath(`/seller/shop/${shopId}`);
+      return "Listing draft saved.";
+    }
+
     const { changeSellerDraftWorkspace } = await import(
       "@/lib/server/services/seller-draft-workspace"
     );

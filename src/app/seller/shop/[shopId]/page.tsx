@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SellerListingDraftForm } from "@/components/seller-listing-draft-form";
 import { SellerDraftForm } from "@/components/seller-draft-workspace";
 import { SellerWorkspaceNavigation } from "@/components/seller-workspace-navigation";
 import { readSellerDraftShop } from "@/lib/server/services/seller-draft-workspace";
@@ -114,6 +115,20 @@ export default async function SellerShopDetailPage({
           </p>
         </aside>
       </div>
+
+      <section className="space-y-4 rounded-xl border bg-white p-5">
+        <h2 className="text-xl font-semibold">Create a listing draft</h2>
+        <SellerListingDraftForm shopId={shop.id} />
+      </section>
+
+      <section className="space-y-3 rounded-xl border bg-white p-5">
+        <h2 className="text-xl font-semibold">Recent listing drafts</h2>
+        {result.recentDraftSkus.length > 0 ? (
+          <ul aria-label="Up to ten most recent draft SKUs" className="space-y-2">
+            {result.recentDraftSkus.map(sku => <li key={sku}>{sku}</li>)}
+          </ul>
+        ) : <p>This shop has no listing drafts yet.</p>}
+      </section>
     </main>
   );
 }

@@ -2375,3 +2375,16 @@ or public shop publication occurred.
 
 Next:
 SELLER-CATALOGUE-LISTING-MANAGEMENT-1.
+
+## SELLER-CATALOGUE-LISTING-MANAGEMENT-1 — private draft creation
+
+The private shop page accepts a product ID, optional variant ID, SKU, price
+in minor units, currency and condition. The server derives ownership from
+the governed session and writes the draft listing and audit event in one
+transaction. The shop page reads its ten most recent draft SKUs.
+
+Codespaces verification passed TypeScript, ESLint, the production build,
+the registered model and UI suites, 24 standard database tests and four
+positive seller-workspace tests. Database coverage includes foreign-owner
+denial, mismatched variants, duplicate SKUs, rollback on audit failure
+and newest-first reads. Authenticated browser acceptance remains open.

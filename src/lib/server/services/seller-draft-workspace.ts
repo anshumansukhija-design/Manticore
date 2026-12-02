@@ -13,6 +13,8 @@ import {
 } from "../auth/account-session-authority";
 
 import { SellerProfile, Shop } from "../models/seller-shop";
+import { Listing, Product, ProductVariant } from "../models/catalogue";
+import { sellerListingDraftInput } from "./seller-listing-draft-input";
 import { UserAccount } from "../models/user-account";
 import { AuditEvent } from "../models/audit-event";
 
@@ -182,6 +184,29 @@ async function ownedProfile(actor: Actor, session: ClientSession) {
   return profile;
 }
 
+async function ownedDraftShop(
+  shopId: string,
+  sellerId: Types.ObjectId,
+  session: ClientSession,
+) {
+  const raw = await Shop.findOne({
+    _id: shopId,
+    sellerId: sellerId,
+    status: "draft",
+    syntheticWorkspace: true,
+  }).session(session).lean();
+
+  if (!raw) throw new Denied("forbidden");
+
+  const shop = shopSchema.parse(raw);
+
+  if (!shop.sellerId.equals(sellerId) ||
+      shop.slug !== `synthetic-workspace-${shop._id.toHexString()}`) {
+    throw new Denied("forbidden");
+  }
+  return shop;
+}
+
 function nextTime(previous: Date) {
   return new Date(Math.max(Date.now(), previous.getTime() + 1));
 }
@@ -299,24 +324,17 @@ export async function readSellerDraftShop(
       await assertActor(actor, session);
       const profile = await ownedProfile(actor, session);
 
-      const raw = await Shop.findOne({
-        _id: parsed.data.shopId,
+      const shop = await ownedDraftShop(parsed.data.shopId, profile._id, session);
+      const recentListings = await Listing.find({
         sellerId: profile._id,
+        shopId: shop._id,
         status: "draft",
-        syntheticWorkspace: true,
-      }).session(session).lean();
-
-      if (!raw) throw new Denied("forbidden");
-
-      const shop = shopSchema.parse(raw);
-
-      if (!shop.sellerId.equals(profile._id) ||
-          shop.slug !== `synthetic-workspace-${shop._id.toHexString()}`) {
-        throw new Denied("forbidden");
-      }
+      }).select({ sellerSku: 1 }).sort({ _id: -1 }).limit(10)
+        .maxTimeMS(5000).session(session).lean();
 
       return {
         ok: true as const,
+        recentDraftSkus: recentListings.map(row => String(row.sellerSku)),
         shop: {
           id: shop._id.toHexString(),
           name: shop.name,
@@ -544,4 +562,78 @@ export async function provisionSellerDraftFixture(ownerId: string) {
 
     return profileId.toHexString();
   });
+}
+
+
+const listingDraftCommand = z.strictObject({
+  shopId: id,
+  draft: sellerListingDraftInput,
+});
+
+const draftCurrencyCodes = new Set<string>(Intl.supportedValuesOf("currency"));
+
+export async function createSellerListingDraft(
+  input: unknown,
+  dependencies: Dependencies = {},
+) {
+  const parsed = listingDraftCommand.safeParse(input);
+  if (!parsed.success || !draftCurrencyCodes.has(parsed.data.draft.currency)) {
+    return { ok: false as const, code: "invalid" as const };
+  }
+
+  try {
+    const actor = await resolveActor(dependencies);
+    const { connectToDatabase } = await import("../db");
+    const database = await connectToDatabase();
+    await Promise.all([Listing.init(), AuditEvent.init()]);
+
+    const { shopId, draft } = parsed.data;
+    return await database.connection.transaction(async session => {
+      await advancePlatformAuthorityFence(session);
+      await assertActor(actor, session);
+      const profile = await ownedProfile(actor, session);
+      const shop = await ownedDraftShop(shopId, profile._id, session);
+
+      const product = await Product.exists({
+        _id: draft.productId,
+        status: "approved",
+      }).session(session);
+      if (!product) throw new Denied("invalid");
+
+      if (draft.variantId) {
+        const variant = await ProductVariant.exists({
+          _id: draft.variantId,
+          productId: draft.productId,
+          status: "approved",
+        }).session(session);
+        if (!variant) throw new Denied("invalid");
+      }
+
+      const listingId = new Types.ObjectId();
+      await Listing.create([{
+        ...draft,
+        _id: listingId,
+        sellerId: profile._id,
+        shopId: shop._id,
+        status: "draft",
+      }], { session });
+
+      await AuditEvent.create([{
+        actorType: "user",
+        actorUserId: actor.userId,
+        action: "seller.workspace.listing.create",
+        targetType: "listing",
+        targetId: listingId.toHexString(),
+        scopeType: "seller_profile",
+        scopeId: profile._id.toHexString(),
+        outcome: "success",
+        requestId: randomUUID(),
+        changedFields: Object.keys(draft).concat("sellerId", "shopId", "status"),
+      }], { session });
+
+      return { ok: true as const, listingId: listingId.toHexString() };
+    });
+  } catch (error) {
+    return failure(error);
+  }
 }

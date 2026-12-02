@@ -1922,3 +1922,11 @@ or public shop publication occurred.
 
 Next:
 SELLER-CATALOGUE-LISTING-MANAGEMENT-1.
+
+## Seller catalogue — private listing drafts
+
+The synthetic seller shop workspace supports creating private listing
+drafts and reading recent draft SKUs. The current form requires catalogue
+IDs. The next usability milestone is searchable product and variant
+selection, followed by an authenticated browser check from selection
+through saving and reloading the shop. Public listing publication remains gated.
