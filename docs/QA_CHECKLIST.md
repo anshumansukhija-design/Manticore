@@ -1240,3 +1240,12 @@ Next: subject lifecycle database integration.
 - [x] Exercised the full isolated draft, submission, correction, resubmission, renewed review, rejection and withdrawal/new-version path in authenticated HTTPS Chromium with canonical server authorization. Verified keyboard access to review detail and that private reviewer rationale stayed out of the applicant view.
 - [x] Used HTTPS browser requests to verify stale-token recovery, duplicate submission denial, cross-origin denial and denial of a foreign application mutation. Checked administrator grant denial, empty and unavailable states, and applicant layout at 390, 768 and 1366 pixels.
 - [ ] Verify operational evidence assessment, protected storage, governing authority, approved agreement presentation, signer authorization, material-change notices and concurrent revocation ordering before enabling seller approval.
+
+### SELLER-VERIFICATION-AGREEMENTS-CONNECTED-1
+
+- [x] Verified the predecessor commit and exact-head Actions result. Browser evidence for the predecessor was local.
+- [x] Passed 572 registered unit/model tests, 16 UI tests and 22 MongoDB integration tests. The regular integration configuration verifies fail-closed behavior. The separate opted-in run verified the positive connected service path on an exact isolated loopback replica set. Targeted regressions, ESLint, TypeScript, the production build and exact-path diff checks passed.
+- [x] Rejected a foreign market, arbitrary asset identifiers, foreign application mutations, a grant without explicit null scope, concurrent duplicate evidence writes, author self-publication and unconfirmed assent in the connected regression.
+- [x] Completed the authenticated HTTPS Chromium journey for draft, subject, fixture evidence, independent publication, document fingerprints, explicit agreement acceptance, review, corrections and resubmission.
+- [x] Verified expired and rejected sample replacement, stale agreement denial, historical acceptance and withdrawal, denied foreign and cross-site mutations, missing/revoked grants, mobile/tablet/desktop layouts and blocked final approval. Focused browser checks verified keyboard subject setup, wrong-market denial and serialization of simultaneous evidence mutations.
+- [ ] Verify release-governed document retention, evidence acquisition, actual market and signer authority, material-change notices and authority revocation ordering before enabling approval.

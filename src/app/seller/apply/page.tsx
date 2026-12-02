@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SellerTestAgreementPanel } from "@/components/seller-test-agreement-panel";
+import { SellerTestVerificationPanel } from "@/components/seller-test-verification-panel";
 
 import {
   SellerApplicationForm,
@@ -29,6 +31,14 @@ export default async function SellerApplyPage() {
   const feedback = initial?.ok && initial.application?.status === "needsInformation"
     ? await loadFeedback(initial.application.applicationId, initial.application.updatedAt)
     : [];
+
+  const testApplication = initial?.ok ? initial.application : null;
+  const [verification, agreement] = testApplication
+    ? await Promise.all([
+        loadVerification(testApplication.applicationId, testApplication.updatedAt),
+        loadAgreement(testApplication.applicationId),
+      ])
+    : [null, null];
 
   return (
     <main className="container py-8 pb-28 md:py-12">
@@ -65,6 +75,10 @@ export default async function SellerApplyPage() {
         initial={initial}
         feedback={feedback}
       />
+      {testApplication && <div className="mt-6 space-y-4">
+        {verification ? <SellerTestVerificationPanel view={verification} /> : <p role="status">Test verification is unavailable.</p>}
+        <SellerTestAgreementPanel applicationId={testApplication.applicationId} status={agreement} />
+      </div>}
     </main>
   );
 }
@@ -95,4 +109,17 @@ async function loadFeedback(applicationId: string, updatedAt: string) {
   const { readSellerApplicationFeedback } = await import("@/lib/server/services/seller-application-service");
   const result = await readSellerApplicationFeedback({ applicationId });
   return result.ok && result.updatedAt === updatedAt ? result.feedbackCodes : [];
+}
+
+
+async function loadVerification(applicationId: string, expectedUpdatedAt: string) {
+  const { readTestVerificationWorkspace } = await import("@/lib/server/services/seller-test-verification-workspace");
+  const view = await readTestVerificationWorkspace(applicationId, "applicant");
+  return view?.updatedAt === expectedUpdatedAt ? view : null;
+}
+
+
+async function loadAgreement(applicationId: string) {
+  const { readTestAgreementStatus } = await import("@/lib/server/services/seller-test-agreement-workspace");
+  return readTestAgreementStatus(applicationId, "applicant");
 }

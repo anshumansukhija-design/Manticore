@@ -1124,3 +1124,129 @@ after(async () => {
     await mongoose.disconnect();
   }
 });
+
+test("isolated workspace binds synthetic fixtures, canonical actors and agreement presentations", async () => {
+  assertSafeDatabase();
+  const { isSellerApplicationTestEnabled } = await import("../auth/seller-application-test-gate");
+  const { seedSellerTestVerification } = await import("../scripts/seed-seller-test-verification");
+  const { changeTestVerification, readTestVerificationWorkspace } = await import("./seller-test-verification-workspace");
+  const { changeTestAgreement, readTestAgreementStatus } = await import("./seller-test-agreement-workspace");
+  const { verificationFixture, syntheticMarket } = await import("./seller-test-verification-fixture");
+
+  const [owner, author, publisher, other, missingScope] = Array.from({ length: 5 }, newId);
+  const applicationId = newId();
+  const actor = (id: string) => async () => id;
+  if (!isSellerApplicationTestEnabled(process.env)) {
+    assert.equal(await readTestVerificationWorkspace(applicationId, "applicant", { resolveUserId: actor(owner) }), null);
+    assert.deepEqual(await changeTestAgreement({ action: "prepare", applicationId }, actor(owner)), { ok: false, code: "forbidden" });
+    await assert.rejects(seedSellerTestVerification([author, publisher]), /exact isolated seller test database/);
+    return;
+  }
+
+  const { SellerAgreementAcceptance, SellerAgreementPublication, SellerAgreementRevision } = await import("../models/seller-agreement");
+  const { SellerTestAgreementPresentation } = await import("../models/seller-test-agreement-presentation");
+  const { setTimeout: delay } = await import("node:timers/promises");
+  const { connectToDatabase } = await import("../db");
+  await connectToDatabase();
+
+  const subjects = () => readTestVerificationWorkspace(applicationId, "applicant", { resolveUserId: actor(owner) });
+  const verification = (command: object, id = owner) => changeTestVerification(command, { resolveUserId: actor(id) });
+  const agreement = (command: object, id = owner) => changeTestAgreement(command, actor(id));
+  const token = async () => {
+    const row = await SellerApplication.findById(applicationId);
+    assert.ok(row);
+    return row.updatedAt.toISOString();
+  };
+  const target = async () => ({ applicationId, expectedUpdatedAt: await token() });
+  const sample = async (key: "sample-a" | "sample-b") => ({
+    ...await target(), action: "evidence", requirementId: "synthetic-identity", fixture: key,
+  });
+  const fixtures = ["business", "individual"].map(sellerType => verificationFixture(sellerType as "business" | "individual"));
+
+  try {
+    await UserAccount.create([owner, author, publisher, other, missingScope].map(_id => ({
+      _id, email: _id + "@example.test", status: "active",
+    })));
+    await AccessGrant.create([author, publisher].map(userId => ({ userId, role: "admin", scopeId: null, grantedBy: author })));
+    await AccessGrant.collection.insertOne({
+      userId: new Types.ObjectId(missingScope), role: "admin", status: "active", grantedBy: new Types.ObjectId(author),
+    });
+    await SellerApplication.create({ _id: applicationId, userId: owner, businessName: "Fictional Workspace", sellerType: "business" });
+    await seedSellerTestVerification([author, publisher]);
+    await seedSellerTestVerification([author, publisher]);
+
+    assert.equal((await subjects())?.canEstablish, true);
+    const subject = { ...await target(), action: "subject", marketId: syntheticMarket };
+    assert.deepEqual(await verification({ ...subject, marketId: "foreign-market" }), { ok: false, code: "invalid" });
+    assert.deepEqual(await verification(subject, other), { ok: false, code: "forbidden" });
+    assert.ok((await verification(subject)).ok);
+    assert.equal((await subjects())?.policyRevision, 1);
+    assert.deepEqual(await verification({ ...await sample("sample-a"), assetRecordId: newId() }), { ok: false, code: "invalid" });
+
+    const firstSample = await sample("sample-a");
+    const competingSamples = await Promise.all([verification(firstSample), verification(firstSample)]);
+    assert.equal(competingSamples.filter(result => result.ok).length, 1);
+    assert.equal((await subjects())?.requirements[0]?.status, "pending");
+
+    const makeCandidate = async (sequence: string) => {
+      const result = await agreement({ action: "create", sellerType: "business", sequence, confirm: "yes" }, author);
+      assert.ok(result.ok && "revision" in result, JSON.stringify(result));
+      return result.revision;
+    };
+    const publishVersion = async (revisionId: string, sequence: string, id = publisher) =>
+      agreement({ action: "publish", sellerType: "business", revisionId, sequence, confirm: "yes" }, id);
+
+    const candidate = await makeCandidate("0");
+    await delay(5100);
+    assert.deepEqual(await publishVersion(candidate.agreementRevisionId, "0", author), { ok: false, code: "forbidden" });
+    assert.ok((await publishVersion(candidate.agreementRevisionId, "0")).ok);
+    const prepared = await agreement({ action: "prepare", applicationId });
+    assert.ok(prepared.ok && "prepared" in prepared, JSON.stringify(prepared));
+    const assent = { action: "accept", applicationId, presentationId: prepared.prepared.presentationRecordId, confirm: "yes" };
+    assert.equal(await SellerAgreementAcceptance.countDocuments({ applicationId }), 0);
+    assert.deepEqual(await agreement(assent, other), { ok: false, code: "forbidden" });
+    assert.deepEqual(await agreement({ ...assent, confirm: "no" }), { ok: false, code: "invalid" });
+    assert.ok((await agreement(assent)).ok);
+    assert.equal((await readTestAgreementStatus(applicationId, "applicant", actor(owner)))?.history[0]?.current, true);
+    assert.equal((await agreement(assent)).ok, false);
+
+    assert.ok((await submitSellerApplication({
+      ...await target(), businessName: "Fictional Workspace", sellerType: "business",
+    }, { resolveUserId: actor(owner) })).ok);
+    assert.ok((await startSellerApplicationReview(await target(), { resolveUserId: actor(publisher) })).ok);
+    const reject = { ...await target(), action: "review", requirementId: "synthetic-identity",
+      decision: "rejected", reason: "replace-fixture", confirm: "yes" };
+    assert.deepEqual(await verification(reject, missingScope), { ok: false, code: "forbidden" });
+    assert.ok((await verification(reject, publisher)).ok);
+    assert.ok((await decideSellerApplicationReview({
+      ...await target(), decision: "needsInformation", decisionNote: "Replace the fictional identity sample",
+      feedbackCodes: ["businessNameCorrection"],
+    }, { resolveUserId: actor(publisher) })).ok);
+    const latest = await subjects();
+    assert.equal(latest?.requirements[0]?.status, "rejected");
+    assert.deepEqual(latest?.requirements[0]?.fixtures, ["sample-b"]);
+    assert.doesNotMatch(JSON.stringify(latest), /assetRecordId|rationaleRecordId|sourceRecordId|fictional identity sample/);
+    assert.ok((await verification(await sample("sample-b"))).ok);
+    assert.equal((await subjects())?.requirements[0]?.evidenceRevision, 2);
+  } finally {
+    const app = new Types.ObjectId(applicationId);
+    const users = [owner, author, publisher, other, missingScope].map(id => new Types.ObjectId(id));
+    const policyIds = fixtures.map(item => new Types.ObjectId(item.policy.policyId));
+    const evidence = await SellerVerificationEvidenceSubmission.find({ applicationId }).select({ _id: 1 }).lean();
+    await SellerVerificationEvidenceReview.collection.deleteMany({ evidenceId: { $in: evidence.map(row => row._id) } });
+    await SellerVerificationEvidenceSubmission.collection.deleteMany({ applicationId: app });
+    await SellerVerificationSubjectRevision.collection.deleteMany({ applicationId: app });
+    await SellerAgreementAcceptance.collection.deleteMany({ applicationId: app });
+    await SellerTestAgreementPresentation.collection.deleteMany({ applicationId: app });
+    await SellerAgreementPublication.collection.deleteMany({ marketId: syntheticMarket, actorUserId: { $in: users } });
+    await SellerAgreementRevision.collection.deleteMany({ marketId: syntheticMarket, authorUserId: { $in: users } });
+    await SellerVerificationPolicyPublication.collection.deleteMany({ policyId: { $in: policyIds }, actorUserId: { $in: users } });
+    await SellerVerificationPolicyApproval.collection.deleteMany({ policyId: { $in: policyIds }, approvedBy: { $in: users } });
+    await SellerVerificationPolicyRevision.collection.deleteMany({ policyId: { $in: policyIds }, createdBy: { $in: users } });
+    await SellerVerificationPolicyIdentity.collection.deleteMany({ _id: { $in: policyIds }, createdBy: { $in: users } });
+    await SellerApplication.collection.deleteMany({ _id: app });
+    await AuditEvent.collection.deleteMany({ actorUserId: { $in: users } });
+    await AccessGrant.collection.deleteMany({ userId: { $in: users } });
+    await UserAccount.collection.deleteMany({ _id: { $in: users } });
+  }
+});

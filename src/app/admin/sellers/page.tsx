@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SellerTestAgreementManagement, SellerTestAgreementPanel } from "@/components/seller-test-agreement-panel";
+import { SellerTestVerificationPanel } from "@/components/seller-test-verification-panel";
 import { SellerReviewForm } from "@/components/admin/seller-review-form";
 import { isSellerApplicationTestEnabled } from "@/lib/server/auth/seller-application-test-gate";
 
@@ -25,12 +27,18 @@ async function loadWorkspace({ searchParams }: { searchParams: Query }) {
   if (!isSellerApplicationTestEnabled(process.env)) return <p role="status">Seller review is available only in explicitly enabled isolated development test mode.</p>;
   const { env } = await import("@/lib/server/env");
   if (env.MONGODB_URI !== process.env.MONGODB_URI) return <p role="alert">The isolated test database is unavailable.</p>;
-  const { application, status, before } = await searchParams;
+  const { application, status, before, agreementType, agreementBefore } = await searchParams;
   const service = await import("@/lib/server/services/seller-application-service");
   if (application !== undefined) {
     const detail = await service.readSellerApplicationForAdmin({ applicationId: application });
     if (!detail.ok) return <p role="alert">{errorMessage(detail.code)} <Link href={back} className="underline">Open queue</Link></p>;
     const row = detail.application;
+    const { readTestVerificationWorkspace } = await import("@/lib/server/services/seller-test-verification-workspace");
+    const { readTestAgreementStatus } = await import("@/lib/server/services/seller-test-agreement-workspace");
+    const [verification, agreement] = await Promise.all([
+      readTestVerificationWorkspace(row.applicationId, "admin"),
+      readTestAgreementStatus(row.applicationId, "admin"),
+    ]);
     return <section className="space-y-4 rounded-xl border border-neutral-300 p-5">
       <Link href={back} className="underline">Back to application queue</Link>
       <h2 className="break-words text-xl font-semibold">{row.businessName}</h2>
@@ -41,16 +49,30 @@ async function loadWorkspace({ searchParams }: { searchParams: Query }) {
         {row.submittedAt && <><dt>Submitted</dt><dd><Time value={row.submittedAt} /></dd></>}
         <dt>Last updated</dt><dd><Time value={row.updatedAt} /></dd>
       </dl>
-      <p>Verification unavailable. No authorized evidence assessment is connected to this workspace. Agreement unavailable. No presentation or signer authority is connected. Approval is blocked.</p>
+      {verification?.updatedAt === row.updatedAt
+        ? <SellerTestVerificationPanel view={verification} />
+        : <p role="status">Test verification is unavailable.</p>}
+      <SellerTestAgreementPanel applicationId={row.applicationId} status={agreement} />
       <SellerReviewForm key={row.updatedAt} id={row.applicationId} updatedAt={row.updatedAt} status={row.status} />
     </section>;
   }
   const queue = await service.listSellerApplicationsForAdmin({ status: status === "" ? undefined : status, before, limit: 20 });
   if (!queue.ok) return <p role="alert">{errorMessage(queue.code)} <Link href={back} className="underline">Reset queue</Link></p>;
+  const validType = agreementType === "business" || agreementType === "individual";
+  const parsedBefore = typeof agreementBefore === "string" && /^[1-9][0-9]{0,15}$/.test(agreementBefore)
+    ? Number(agreementBefore) : undefined;
+  const validCursor = agreementBefore === undefined || Number.isSafeInteger(parsedBefore);
+  const management = validType && validCursor ? await loadAgreementManagement(agreementType, parsedBefore) : null;
   const next = new URLSearchParams();
   if (typeof status === "string" && status) next.set("status", status);
   if (queue.nextCursor) next.set("before", queue.nextCursor);
   return <section className="space-y-4">
+    <nav aria-label="Synthetic agreement management" className="flex flex-wrap gap-4">
+      <a href={`${back}?agreementType=business`} className="underline">Business test agreements</a>
+      <a href={`${back}?agreementType=individual`} className="underline">Individual test agreements</a>
+    </nav>
+    {management && <SellerTestAgreementManagement view={management} firstPage={parsedBefore === undefined} />}
+    {agreementType !== undefined && !management && <p role="status">Test agreement history is unavailable.</p>}
     <form action={back} className="flex flex-wrap items-end gap-3">
       <label className="grid gap-1">Application status
         <select name="status" defaultValue={typeof status === "string" ? status : ""} className="rounded border border-neutral-400 p-2">
@@ -86,4 +108,10 @@ export default function SellersPage({ searchParams }: { searchParams: Query }) {
     <h1 className="text-4xl font-semibold">Sellers &amp; Verification</h1>
     <Suspense fallback={<p role="status">Loading seller applications…</p>}><Workspace searchParams={searchParams} /></Suspense>
   </main>;
+}
+
+
+async function loadAgreementManagement(sellerType: "business" | "individual", beforeVersion?: number) {
+  const { readTestAgreementManagement } = await import("@/lib/server/services/seller-test-agreement-workspace");
+  return readTestAgreementManagement(sellerType, undefined, beforeVersion);
 }

@@ -573,3 +573,7 @@ Candidate storage does not establish publication.
 All production database permissions, deployed indexes,
 genuine governance records and retention controls
 remain mandatory before live acceptance.
+
+### Synthetic agreement presentations
+
+The new internal presentation record is used only under the exact isolated development gate. It binds actor, application version and update token, identity and subject revisions, agreement revision/version, publication ID/sequence, document digests, issuance time and expiration. Reissuing the same binding within the same 15-minute window reuses the record. The append-only presentation remains available to substantiate historical synthetic acceptance even after its authorization window expires. It stores fingerprints and scope metadata only. The original agreement acceptance and audit models hold assent and receipt data.

@@ -4684,3 +4684,23 @@ Baseline `2d401812d97ade5d6bf3049f6dcde4ae0ddaf558` passed 570 models/unit, 16 U
 The authorized source paths are `src/app/seller/apply/actions.ts`, `src/components/seller-application-form.tsx`, `src/app/admin/sellers/page.tsx`, `src/components/admin/seller-review-form.tsx`, `src/lib/server/auth/current-account.ts`, `src/lib/navigation/registry.ts`, its `.test.ts`, `src/lib/server/services/seller-agreement-workflow.integration.test.ts`, `src/lib/server/auth/seller-review-interface.test.ts` and `src/lib/server/services/seller-application-service.integration.test.ts`. Connect only isolated authenticated test lifecycle, preserve origin/database gates, safe correction codes, exact admin grants and production exclusions. Update the manifest, master state, batch log, traceability, API, QA and security records.
 
 Authorize extending `src/lib/server/auth/seller-review-interface.ts` with the shared strict test application command parser, using the existing registered interface test file.
+
+## SELLER-VERIFICATION-AGREEMENTS-CONNECTED-1
+
+Verified baseline `40cac34406f24de767f03a35f4488a88be96a826`. The owner brief independently verified 572 registered unit/model tests, 16 UI tests, 21 MongoDB integration tests, TypeScript, ESLint and production build. Exact-head Actions confirms success. The authenticated Chromium lifecycle and legacy test index diagnosis were locally reported in the previous batch. [CI 46730687447](https://github.com/anshumansukhija-design/Manticore/actions/runs/46730687447)
+
+Authorized exact source paths by implementation increment:
+
+- Scoped synthetic verification fixture and existing-service orchestration in `src/lib/server/services/seller-test-verification-fixture.ts` and `src/lib/server/services/seller-test-verification-workspace.ts`.
+- Verification controls and validated mutation entry in `src/components/seller-test-verification-panel.tsx` and `src/app/seller/apply/verification-actions.ts`.
+- Route integration in `src/app/seller/apply/page.tsx`, `src/app/admin/sellers/page.tsx` and `src/components/seller-application-form.tsx`.
+- Connected regression in the registered `src/lib/server/services/seller-verification-workflow.integration.test.ts`.
+- Existing agreement service integration may be scoped separately if its presentation and authorization dependencies can be safely satisfied. Seller approval remains disabled.
+
+Continuity records are `docs/PROJECT_MANIFEST.md`, `docs/MASTER_STATE.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/BATCH_LOG.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/API_CONTRACTS.md`, `docs/QA_CHECKLIST.md`, `docs/SECURITY_CHECKLIST.md` and `docs/DEPENDENCY_MAP.md`. Use the exact existing test environment gate and never admit genuine verification documents or contract terms.
+
+### Synthetic agreement increment
+
+Authorize `src/lib/server/models/seller-test-agreement-presentation.ts` and `src/lib/server/services/seller-test-agreement-workspace.ts` to bind a persisted, expiring test presentation to an already authenticated applicant and the exact published documents. Use the existing agreement services for authorization and writes. Authorize `src/app/seller/apply/agreement-actions.ts` and `src/components/seller-test-agreement-panel.tsx` for the strict controls and bounded history in the two approved pages. Add agreement-path regression in the already authorized verification workspace integration file and update the data model record in `docs/DATA_MODEL.md`.
+
+Authorize `src/lib/server/scripts/seed-seller-test-verification.ts` for repeatable opt-in QA provisioning of the known fictional policy records using existing active synthetic administrators and audited publication. The script never creates an account or access grant.

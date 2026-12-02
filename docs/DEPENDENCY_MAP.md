@@ -498,3 +498,7 @@ Internal transactional submit/resubmit is implemented, new CI not observed. Next
 
 ## Seller onboarding dependency delta — draft/read (2026-12-01)
 Draft creation/latest-owned retrieval implemented; verify CI. Next add save/edit and withdrawal in the existing service with server-derived actor, active owned record, strict expectedUpdatedAt monotonic CAS and atomic audit; no direct status setters. Then admin review lifecycle with separate approved applicant-safe feedback and evidence/agreements, scoped grants/profile and protected UI/API. SEL-EXT-01 and SEC-EXT-03 remain full acceptance gates. Reject reapplication until governed policy; no additional commercial feature authorization.
+
+## Connected seller verification and agreement dependency delta
+
+The isolated workflow reuses the canonical services and synthetic fixtures. Production approval depends on trusted market eligibility, protected storage and retention, evidenced policy/contract governance, material-change notices, genuine signer authority and a shared authorization revocation ordering protocol. Do not allow a successful test assessment or acceptance to issue a seller grant. Follow the governed approval boundary before enabling seller profile and dashboard/shop operations.

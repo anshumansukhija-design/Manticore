@@ -145,3 +145,7 @@ The requirements audit does not select providers, legal roles, market contacts, 
 - A provider is not available merely because it appears in the catalogue. Require verified callback/domain, credentials, email/SMS delivery, verification/recovery, rate limits, abuse monitoring, outage behavior and tests before enabling it.
 - Canonical UserAccount linking must use stable provider subject and verified contact rules; never silently merge on unverified email/phone. Authentication does not grant seller/admin roles.
 - This decision authorizes documentation and architecture planning only. Provider packages, integrations, credentials, admin UI, account linking endpoints and production activation require exact manifest paths and independent test evidence.
+
+## Isolated seller verification and agreement workspace
+
+The opt-in development workspace uses one reserved fictional market, scope-bound evidence fixtures and immutable synthetic documents. Existing seller services remain the authority for lifecycle, revision checks, canonical roles and transactional audit. Agreement presentation issuance records the exact authenticated context and expires separately from the immutable acceptance. Applicant assent uses its own affirmative mutation. Release authorization, protected storage, live signer evidence, material-change notices and cross-record revocation ordering require separate governed implementation.

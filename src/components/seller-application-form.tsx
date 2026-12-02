@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import {
   saveSellerApplicationTest,
@@ -62,6 +63,8 @@ export function SellerApplicationForm({
   feedback?: readonly ("businessNameCorrection" | "sellerTypeCorrection")[];
 }) {
   const isDemo = mode === "demo";
+  const router = useRouter();
+  const serverApplication = initial?.ok ? initial.application : null;
 
   const [demo, setDemo] =
     useState<DemoSellerApplication | null>(null);
@@ -84,6 +87,15 @@ export function SellerApplicationForm({
         ? initial.application.sellerType
         : "business",
     );
+
+  const serverVersion = serverApplication ? `${serverApplication.applicationId}:${serverApplication.updatedAt}` : null;
+  const [lastServerVersion, setLastServerVersion] = useState(serverVersion);
+  if (!isDemo && serverVersion !== lastServerVersion) {
+    setLastServerVersion(serverVersion);
+    setApplication(serverApplication);
+    setBusinessName(serverApplication?.businessName ?? "");
+    setSellerType(serverApplication?.sellerType ?? "business");
+  }
 
   const [submitting, setBusy] = useState(false);
   const hydrated = useSyncExternalStore(subscribeToHydration, hydratedSnapshot, serverSnapshot);
@@ -262,6 +274,7 @@ export function SellerApplicationForm({
       setApplication(result.application);
       setBusinessName(result.application.businessName);
       setSellerType(result.application.sellerType);
+      router.refresh();
 
       reportSuccess(command.action === "submit" ? "Test application submitted."
         : command.action === "withdraw" ? "Test application withdrawn." : "Test database draft saved.");
@@ -467,11 +480,6 @@ export function SellerApplicationForm({
                 </div>
               </fieldset>
 
-              {!isDemo && application && <section aria-label="Verification and agreements" className="space-y-1 text-sm">
-                <p>Verification unavailable in this test workflow.</p>
-                <p>Agreement unavailable. Test submission does not accept seller terms.</p>
-                <p>Approval is blocked.</p>
-              </section>}
               {!isDemo && application && <dl className="grid gap-1 text-sm sm:grid-cols-[auto_1fr]">
                 <dt>Application version</dt><dd>{application.applicationVersion}</dd>
                 {application.submittedAt && <><dt>Last submitted</dt><dd><time dateTime={application.submittedAt}>{application.submittedAt}</time></dd></>}

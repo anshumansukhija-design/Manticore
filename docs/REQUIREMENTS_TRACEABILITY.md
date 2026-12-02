@@ -1585,3 +1585,7 @@ Partial. The admin review interface connects the existing server-authorized curs
 ### SELLER-ONBOARDING-CONNECTED-WORKFLOW-1 — SEL-EXT-01 / ADM-07/08 / SEC-EXT-03
 
 Partial. Isolated test applicant draft, submit, correction/resubmit, withdrawal/new-version and review/rejection are connected using existing services. Explicit platform scope and test database/origin gates remain enforced. Operational verification, agreement presentation/signing, genuine authorization, concurrent revocation ordering, production document storage and seller approval are still release prerequisites.
+
+### SELLER-VERIFICATION-AGREEMENTS-CONNECTED-1 — SEL-EXT-01 / FIN-EXT-02 / ADM-07/08 / SEC-EXT-03
+
+Partial. The isolated workspace connects policy-backed subject creation, synthetic evidence and reassessment, scoped evidence decisions, independently published test agreement revisions, fingerprint-verified presentation, affirmative acceptance and bounded history. The acceptance history preserves prior versions. Production protected storage, governed eligibility and authority, material-change notice delivery, revocation ordering, seller approval and profile/access activation remain open. The batch log and QA identify the verification evidence.
