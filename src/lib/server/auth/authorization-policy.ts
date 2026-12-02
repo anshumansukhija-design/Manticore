@@ -14,6 +14,16 @@ export interface TrustedAccessGrant {
   scopeId: string | null;
 }
 
+/** Platform grants require scalar canonical fields and an explicit BSON null scope. */
+export const exactPlatformGrantShape = {
+  $expr: { $and: [
+    { $eq: [{ $type: "$userId" }, "objectId"] },
+    { $eq: [{ $type: "$role" }, "string"] },
+    { $eq: [{ $type: "$status" }, "string"] },
+    { $eq: [{ $type: "$scopeId" }, "null"] },
+  ] },
+};
+
 function normalizedId(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const normalized = value.trim().toLowerCase();

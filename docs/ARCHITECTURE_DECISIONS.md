@@ -145,3 +145,19 @@ The requirements audit does not select providers, legal roles, market contacts, 
 - A provider is not available merely because it appears in the catalogue. Require verified callback/domain, credentials, email/SMS delivery, verification/recovery, rate limits, abuse monitoring, outage behavior and tests before enabling it.
 - Canonical UserAccount linking must use stable provider subject and verified contact rules; never silently merge on unverified email/phone. Authentication does not grant seller/admin roles.
 - This decision authorizes documentation and architecture planning only. Provider packages, integrations, credentials, admin UI, account linking endpoints and production activation require exact manifest paths and independent test evidence.
+
+## Isolated seller verification and agreement workspace
+
+The opt-in development workspace uses one reserved fictional market, scope-bound evidence fixtures and immutable synthetic documents. Existing seller services remain the authority for lifecycle, revision checks, canonical roles and transactional audit. Agreement presentation issuance records the exact authenticated context and expires separately from the immutable acceptance. Applicant assent uses its own affirmative mutation. Release authorization, protected storage, live signer evidence, material-change notices and cross-record revocation ordering require separate governed implementation.
+
+## Governed seller readiness and authority contention
+
+Evaluate the authorized application, verification and exact agreement acceptance in one transaction snapshot. Independent current matching uses the full canonical acceptance contract and attributable presentation. Bounded receipt history is a separate projection. Issuance establishes an expiring synthetic presentation binding. Affirmative acceptance remains its own transaction.
+
+Use one monotonic write fence per market and seller type. The agreement and verification publication repositories advance it in the same transaction as the publication and audit. A future approval must re-evaluate its evidence inside its own transaction, conditionally advance the observed fence revision and contend on the application document using its current concurrency token. This can order the enrolled publication writers and an actual dependent transaction. Blocking approval until the other authoritative writers are enrolled prevents a partial fence from becoming approval authority.
+
+## Persisted Auth.js sessions and governed invalidation ordering
+
+Keep Auth.js as the credential and identity boundary. Fresh canonical provider login registers a hashed session binding with an absolute expiry and the account's current session epoch. Auth.js validates that record and the canonical account on protected session resolution. Routine JWT refresh cannot register or extend the absolute lifetime. Tokens without a registered binding require a fresh login.
+
+Use the existing fence storage for a separate platform-authority singleton. Governed writers and the default authentication-settings writer claim it before reading active accounts, grants or bound sessions. Recovery checks are protected by the same platform contention because concurrent removals affect a shared administrator set. Policy approval revocation claims the market/entity fence after platform contention. Evidence submission, evidence decisions and agreement acceptance contend on that market/entity fence before the application CAS. This is the required acquisition order for a future approval transaction.

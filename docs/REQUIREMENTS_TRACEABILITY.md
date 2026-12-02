@@ -1023,3 +1023,688 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - MongoDB integration verifies success, audit-failure rollback, repeat-call denial and concurrent double invocation resulting in exactly one grant and one audit event. CLI tests reject missing confirmation, invalid provider and extra arguments without DB access.
 - Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d.
 - Not verified/implemented: owner-side provider credentials and callback-console setup, actual first OAuth sign-in, execution of the owner CLI, public login UI, recovery/OTP, protected admin/customer/seller routes, production DB transaction topology and production least-privilege audit database permissions.
+
+
+## Sections 1–72 reconciliation — current snapshot (2026-11-30)
+
+Source of truth: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 1–72. Older entries in this traceability file that cite Sections 1–40, 1–66, 1–68 or 1–70 are historical snapshots, not the current range. This update does not alter the canonical requirements file or promote a requirement to implemented.
+
+### Status rule
+A requirement is implemented only when exact source paths and acceptance evidence support it. CI verifies only the checks included in the named run/commit. A passing build does not establish production deployment, browser acceptance, legal readiness, provider activation or real marketplace operation. The current implementation is a synthetic demo storefront plus partial server/backend foundations.
+
+### Sections 1–72 high-level map
+- §§1–5: architecture, platform scope, governance and operating principles.
+- §§6–8: seller/shop/business, brand, product/variant/offer and taxonomy foundations.
+- §§9–15: admin/CMS/integrations/ads, finance and market operations.
+- §§16–20: dependencies, security, QA and source/change governance.
+- §§21–30: customer, seller, admin, search and commerce journeys.
+- §§31–38: API/event/data contracts, accessibility, reliability, internationalization and acceptance.
+- §§39–49: current-state provenance, domain/state contracts, finance/wallet boundaries, capability inventory, phase and operational assurance.
+- §§50–58: SEO, recursive taxonomy, configuration, notification providers, CMS/merchandising, dashboards and supporting operations.
+- §§59–63: payment governance, ledger/reconciliation and normalization/requirements corrections.
+- §§64–66: future candidates, consumer protection/India market readiness, closure and activation gates.
+- §§67–70: international operating requirements, documentation reconciliation, pilot readiness and identity/bulk/pricing/B2B/support/feature governance.
+- §71: 30 dynamic storefront features backed by versioned/auditable configuration; requirement recorded, not complete.
+- §72: admin-governed authentication methods and readiness/privilege rules; policy/backend foundations exist, but owner provider setup and activation are pending.
+
+### Evidence-backed current areas
+- Auth identity/current-account/RBAC and OAuth resolver: source and tests documented in the corresponding exact-head records; CI [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050) and [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970).
+- Auth-method settings transaction/audit: CI [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389).
+- First-admin bootstrap service and owner CLI: CI [46399771365](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399771365) and [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213); owner activation remains pending.
+- Admin route: protected landing shell only; no full admin operations.
+- Public routes/catalogue/shop/brand/category: synthetic/demo content; no production inventory or checkout.
+
+### Not implemented / not production-verified
+Customer and seller operational account flows; complete admin modules; SMS/email OTP; seller tenant isolation and customer own-record privacy across all domains; live inventory/reservation; cart/checkout/order; payment/webhook/refund/settlement/payout; shipping/returns/support/grievance; production AI search; dynamic storefront feature settings; international activation; wallet/live money; ad billing; B2B credit; fleet operations; production migrations/deployment/restore and complete security/accessibility/performance/pilot evidence.
+
+### Phase and market gates
+Section 47.9 governs phase boundaries; Section 65.8 governs the market-readiness register. Resolve owner/legal/provider/operational decisions only when they block the next batch, record deferred features with triggers, and do not silently treat deferred scope as approved. Phase 1 launch requires a defined market/entity/marketplace role, secure identity/authorization/tenant boundaries, real seller/catalogue moderation, inventory and reservation integrity, deterministic search, customer/cart/checkout/order/payment reconciliation, support/compliance processes and operational/security/recovery/release evidence.
+
+### Documentation follow-up
+The next documentation batches should reconcile `docs/BUILD_START_CHECKLIST.md`, `docs/API_CONTRACTS.md`, `docs/DEPENDENCY_MAP.md`, then `docs/BATCH_LOG.md` and QA/release docs. The first Account B contract should describe only existing Auth.js and search-suggest behavior until a public auth-method endpoint or customer-account API is separately approved, implemented and tested. Do not invent endpoints or expose roles in client/session claims.
+
+
+## CURRENT WHOLE-SITE BASELINE — 2026-12-01
+Supersedes historical snapshots where inconsistent. Canonical scope is §§1–72; §47.9 controls pilot/post-pilot/enterprise phases, not deletion of scope. Audit anchor: `136452029bccc3f22ecf63664bb9d8f4dca88682`, recursive tree (220 entries, not truncated), CI run [46652779743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46652779743) success. Combined auth implementation `1a258a049135346a174948b768c3a0b543b14a8b`, CI [46647519535](https://github.com/anshumansukhija-design/Manticore/actions/runs/46647519535). Single active branch `feature/account-a-platform`, PR #9 draft/unmerged; #10 and #11 closed unmerged. Main not changed. Evidence is module-level tree, selected source, existing ledger and CI, not full line-by-line acceptance verification.
+
+| Domain / existing requirement references | Current development status | Outstanding evidence / work |
+|---|---|---|
+| FND-01, FND-06, FND-08; §§2–3, 19, 31, 37, 63, 68 | Database/transaction, CI, manifest, continuity foundation implemented and automated checks passed | Production migrations, deployment and restore; stable requirement-level IDs, test mapping and current status across all remaining criteria; no measured completion percentage yet |
+| CUS-01–04; §§6–8, 21–23, 25–26, 50–51, 56 | Demo plus partial database-backed public read routes/services for category, product/offer, shop and brand; basic text/filter/sort/suggestions | Seller-managed authoritative catalogue, complete filters and counts, media, moderation and visibility, recursive taxonomy admin, accessibility/browser acceptance; isolate demo from live mode and do not use demo fallback in live commerce |
+| FND-02, ADM-29/31; §72 | Partial consolidated account/identity/RBAC and admin authentication policy UI/API, step-up, preview, immutable history/rollback, one-time controlled bootstrap implementation and automated evidence | All methods remain non-enableable; actual Google fresh verification and signed acceptance, Apple step-up, phone/email OTP adapters, recovery, session revocation, abuse and monitoring, provider/domain configuration, live acceptance; no bootstrap or activation |
+| SEL-01, SEL-03, ADM-07/08; §§8, 24, 46.3 | Model and seller application submission/review command foundations | Authenticated transactional submission/review and tenant-safe ownership/grants; protected KYC/media, eligibility and appeals, shop editing, staff and seller operational pages |
+| ADM-01–31; §§9–15, 27–28, 46.1–2, 52–62 | Protected landing shell and auth settings only; some underlying auth, audit, catalogue models | Real operational queues/actions, dashboards, roles, taxonomy, CMS, menu/theme, configuration, integrations, finances, trust/safety and all remaining admin modules; each with permission, audit, state and acceptance |
+| SEL-02, SEL-04–10; §§24, 46.3, 47–48, 57–58, 67, 70 | Seller portal missing operational workflows | Listings, media/bulk import, inventory/reservations, orders/fulfillment, promotions, analytics, statements/payouts, disputes, staff, tenant isolation negative tests |
+| CUS-05–07; §§21, 29, 41–43, 46.4 | Browser-local demo wishlist/history/variant interactions only; no complete transactional journey | Account/address/privacy/security; persistent cart, pricing/stock validation, checkout/order snapshots, payments, tracking, returns/refunds, reviews, invoices; wallet funding and live funds gated |
+| ADM-10–16/24/28; §§29, 31, 41–43, 47–49, 59–62, 67, 70 | No complete commerce/financial/logistics/communications service | Inventory ledger, idempotent reservations, order transitions, payment/webhook/reconciliation, balanced ledger, refunds/settlement/payout, carrier/return/support/notification operations; legal/provider gates |
+| ADM-18; §§14, 30, 63.5 | Deterministic partial catalogue search/suggestions; no production AI | Search quality, attribute/facet/index/ranking, validated AI intent, fallback, evaluation, cost/security and no invented facts |
+| §71 features 1–30; ADM-02–04/16–20 | Partial search, local wishlist counter, category browsing, recently viewed, demo related items; not full dynamic storefront | All 30 must individually meet §71 acceptance; versioned admin experience manager, consent, eligibility, genuine events, personalization and campaigns; no fabricated social proof |
+| INT-01–11; §§35, 46.5, 47.9, 65, 67 | International operational modules not complete | Single approved pilot market first; localization/market configuration/tax/FX/addresses/policies; gated cross-border and additional market activation; legal/financial decisions |
+| FND-03–07, QA-01–17; §§17, 32–34, 49, 65, 69–70 | Partial validation, audit and test foundations | Jobs/outbox, media security, monitoring, retention, backup/restore, incident and release controls, browser/accessibility/performance, tenant isolation, supply-chain and end-to-end evidence; no production QA certification |
+| §64 and gated extensions | Candidate scope, not all pilot blockers | Comparison/Q&A/fitment/warranty/loyalty/subscriptions/alerts etc. retain phase/decision gates; do not reintroduce authentication methods removed in §72 |
+
+Next audit method: use existing stable IDs and add subcriteria IDs only where missing; map source section/actor/preconditions/action/failure/permission, phase, exact paths and test evidence, status, dependency and owner decision. Reconcile domain-by-domain alongside implementation rather than pause all product work for a giant duplicate register. Never mark a feature verified just because a route exists, a model is present, or CI is green. Production/demo separation and full user journeys are acceptance requirements, not cosmetic polish.
+
+
+## §72 / SEL-01 focused review delta — 2026-12-01
+- §72.2–4: new callback cookie ambiguity regression correction `09a1443c9ed018baf1f0bdae21ce48d9f691f478` (CI pending at first check); no promotion of live readiness. Credentials-only default Auth.js provider discovery is not compliant customer method-selection UX. Required before rollout: effective allowed-method selector, verified fresh authentication, recovery/lockout safety and session revocation, provider-specific acceptance and all other current gates.
+- SEL-01 / SEL-10: existing strict input, status model and pure submit/review policies confirmed. No authenticated transactional persistence or operational seller portal. Proposed SELLER-APPLICATION-TRANSACTION-1 advances owned draft/resubmission with atomic audit, negative ownership and concurrency/rollback tests; later separate milestone for review/approval, seller access grant/profile and protected UI/API. No KYC/live readiness claim.
+
+
+## SEL-01 / SEL-10 — transactional submission delta (2026-12-01)
+Internal provider-independent owned draft/resubmission mutation and tests implemented at `5b6c949762f7d9605bb235c5d2a5cade065397f9`, registered at `990347d6bb3f1ef202ef4af317028be4b9fae144`; CI pending observation. Reuses strict input/transition/command, active-account snapshot, owner-scoped CAS with monotonic updatedAt, full lifecycle validation and atomic immutable audit. Existing model applicationVersion is not incremented or claimed as history. Not an operational onboarding journey: draft creation/read, review/approval, profile/shop grants, KYC evidence and protected UI/API, concurrent revocation serialization and live auth remain outstanding. No promotion to fully verified SEL-01 or SEL-10.
+
+
+## CURRENT SCOPE — §§1–84 expansion (2026-12-01)
+Canonical requirements revision `58cfb3bcb010364b51e35c5d5957361b6af087af` adds 12 sections and 40 unique extension requirement IDs, with 16 targeted wording corrections. Supersedes earlier fixed scope counts; historical observations remain intact. §47.9 remains release authority; §72 excludes email/password, magic link, passkeys, Microsoft and Facebook. Candidate slices remain gated, and applicable legal/safety controls remain mandatory. No existing requirement is retired by this register. Each row maps to the canonical requirement and acceptance clause; implementation paths, tests and exact evidence are to be appended when work occurs. No overall completion percentage.
+
+| ID | Canonical reference | Owning domain | Phase / decision | Dependencies | Status / acceptance reference |
+|---|---|---|---|---|---|
+| CX-EXT-01 | §73 Guest checkout and order access | Customer/commerce | Candidate; decision required under §47.12, not a pilot default. | §§21,41,47,48 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §73/CX-EXT-01 |
+| CX-EXT-02 | §73 Direct checkout and saved cart items | Customer/commerce | Phase 2 candidate. | §§21,41,47,48 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §73/CX-EXT-02 |
+| CX-EXT-03 | §73 Gift orders and shopping lists | Customer/commerce | Phase 2 candidate. | §§21,41,47,48 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §73/CX-EXT-03 |
+| CX-EXT-04 | §73 Order amendments | Customer/commerce | Pilot: specify allowed address corrections; other amendments candidate. | §§21,41,47,48 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §73/CX-EXT-04 |
+| CX-EXT-05 | §73 Sizing, custom items and advanced media | Customer/commerce | Category-dependent candidate. | §§21,41,47,48 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §73/CX-EXT-05 |
+| CAT-EXT-01 | §74 Standard product identifiers | Catalogue/search | Pilot where applicable to activated categories; advanced external verification gated. | §§22–24,30,49,70 | Target; new criteria not yet evidenced; acceptance: canonical §74/CAT-EXT-01 |
+| CAT-EXT-02 | §74 Offer selection and comparison | Catalogue/search | Pilot if multiple offers are displayed; enhanced comparison candidate. | §§22–24,30,49,70 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §74/CAT-EXT-02 |
+| CAT-EXT-03 | §74 Condition grading and bundles | Catalogue/search | Pilot where relevant; bundle composition gated. | §§22–24,30,49,70 | Target; new criteria not yet evidenced; acceptance: canonical §74/CAT-EXT-03 |
+| CAT-EXT-04 | §74 Product feeds and interoperability | Catalogue/search | Phase 2 candidate, or required for approved integration. | §§22–24,30,49,70 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §74/CAT-EXT-04 |
+| SEL-EXT-01 | §75 Resumable onboarding and agreements | Seller/onboarding | Pilot baseline. | §§24,45–49,57,67 | Target; new criteria not yet evidenced; acceptance: canonical §75/SEL-EXT-01 |
+| INV-EXT-01 | §75 Physical stocktaking and discrepancies | Inventory | Pilot minimum controlled reconciliation; automation Phase 2. | §§23–24,41,47–49,67 | Target; new criteria not yet evidenced; acceptance: canonical §75/INV-EXT-01 |
+| INV-EXT-02 | §75 Expiry, serial/lot and allocation | Inventory | Mandatory when activated category requires it; advanced allocation gated. | §§23–24,41,47–49,67 | Target; new criteria not yet evidenced; acceptance: canonical §75/INV-EXT-02 |
+| SEL-EXT-02 | §75 Seller procurement and profitability | Seller/onboarding | Phase 2 candidate. | §§24,45–49,57,67 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §75/SEL-EXT-02 |
+| SEL-EXT-03 | §75 Operating calendar and sales channels | Seller/onboarding | Calendar pilot where used for promise; multichannel candidate. | §§24,45–49,57,67 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §75/SEL-EXT-03 |
+| SHIP-EXT-01 | §76 Delivery promise and packaging | Fulfillment | Pilot baseline for supported fulfillment. | §§41,47–48,67 | Target; new criteria not yet evidenced; acceptance: canonical §76/SHIP-EXT-01 |
+| SHIP-EXT-02 | §76 Delivery appointments and collection | Fulfillment | Phase 2 candidate; no own fleet implied. | §§41,47–48,67 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §76/SHIP-EXT-02 |
+| SHIP-EXT-03 | §76 Shipment claims and special handling | Fulfillment | Pilot safe manual exception handling; advanced automation gated. | §§41,47–48,67 | Target; new criteria not yet evidenced; acceptance: canonical §76/SHIP-EXT-03 |
+| FIN-EXT-01 | §77 Invoice and correction integrity | Finance | Pilot where legally applicable. | §§29,41,43,59–62,67 | Target; new criteria not yet evidenced; acceptance: canonical §77/FIN-EXT-01 |
+| FIN-EXT-02 | §77 Contract and refund exceptions | Finance | Pilot baseline; market/provider decisions required. | §§29,41,43,59–62,67 | Target; new criteria not yet evidenced; acceptance: canonical §77/FIN-EXT-02 |
+| ADS-EXT-01 | §77 Additional advertising charge formats | Advertising/finance | Phase 2 candidate; no billing authorization. | §§12,41.5,55,70.8 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §77/ADS-EXT-01 |
+| AI-EXT-01 | §78 Model and prompt change control | AI/search/privacy | Required before relevant AI activation. | §§1,14,30,41.7,49.5,56,71 | Target; new criteria not yet evidenced; acceptance: canonical §78/AI-EXT-01 |
+| AI-EXT-02 | §78 AI data and feedback lifecycle | AI/search/privacy | Required before relevant AI activation. | §§1,14,30,41.7,49.5,56,71 | Target; new criteria not yet evidenced; acceptance: canonical §78/AI-EXT-02 |
+| AI-EXT-03 | §78 Personalization and human oversight | AI/search/privacy | Required for activated personalization/AI suggestion flows. | §§1,14,30,41.7,49.5,56,71 | Target; new criteria not yet evidenced; acceptance: canonical §78/AI-EXT-03 |
+| REG-EXT-01 | §79 Market regulatory register | Market/legal/compliance | Pilot for selected market; every later market before activation. | §§35,47,49,65,67 | Target; new criteria not yet evidenced; acceptance: canonical §79/REG-EXT-01 |
+| REG-EXT-02 | §79 Minor and age-restricted eligibility | Market/legal/compliance | Mandatory where applicable; no unsupported categories. | §§35,47,49,65,67 | Target; new criteria not yet evidenced; acceptance: canonical §79/REG-EXT-02 |
+| REG-EXT-03 | §79 Agreement, accessibility and product responsibility | Market/legal/compliance | Pilot where applicable. | §§35,47,49,65,67 | Target; new criteria not yet evidenced; acceptance: canonical §79/REG-EXT-03 |
+| SEC-EXT-01 | §80 Security standards and browser controls | Security/identity/platform | Pilot risk-based baseline. | §§17,32,49,69,72 | Target; new criteria not yet evidenced; acceptance: canonical §80/SEC-EXT-01 |
+| SEC-EXT-02 | §80 Supply chain, infrastructure and disclosure | Security/identity/platform | Pilot baseline proportional to risk. | §§17,32,49,69,72 | Target; new criteria not yet evidenced; acceptance: canonical §80/SEC-EXT-02 |
+| SEC-EXT-03 | §80 Identity and session lifecycle | Security/identity/platform | Pilot prerequisite; §72 four methods only. | §§17,32,49,69,72 | Target; new criteria not yet evidenced; acceptance: canonical §80/SEC-EXT-03 |
+| SEC-EXT-04 | §80 Administrator lockout prevention | Security/identity/platform | Required before auth activation. | §§17,32,49,69,72 | Target; new criteria not yet evidenced; acceptance: canonical §80/SEC-EXT-04 |
+| QA-EXT-01 | §81 Visual, navigation and accessibility regression | Engineering/QA | Pilot critical flows; expand per milestone. | §§17,33,36–37,49,69 | Target; new criteria not yet evidenced; acceptance: canonical §81/QA-EXT-01 |
+| QA-EXT-02 | §81 Performance, resilience and synthetic journeys | Engineering/QA | Pilot critical flows. | §§17,33,36–37,49,69 | Target; new criteria not yet evidenced; acceptance: canonical §81/QA-EXT-02 |
+| QA-EXT-03 | §81 Architecture, data and coverage verification | Engineering/QA | Continuous from development. | §§17,33,36–37,49,69 | Target; new criteria not yet evidenced; acceptance: canonical §81/QA-EXT-03 |
+| EXP-EXT-01 | §82 Controlled experiments | Experience/analytics | Phase 2 candidate; guardrails mandatory if enabled. | §§10,30,55,70.8,71 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §82/EXP-EXT-01 |
+| EXP-EXT-02 | §82 Experience measurement and SEO consistency | Experience/analytics | Pilot baseline for active experience; advanced analytics gated. | §§10,30,55,70.8,71 | Target; new criteria not yet evidenced; acceptance: canonical §82/EXP-EXT-02 |
+| COM-EXT-01 | §83 Preorders, backorders and made-to-order | Product/commerce | Candidate only; no activation by this section. | §§22,35,41,47.9,64,70 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §83/COM-EXT-01 |
+| COM-EXT-02 | §83 Digital products, recurring delivery and rentals | Product/commerce | Candidate only; separate legal, provider and commercial decisions. | §§22,35,41,47.9,64,70 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §83/COM-EXT-02 |
+| COM-EXT-03 | §83 Brand, B2B and partner ecosystems | Product/commerce | Candidate only; extend existing §64/70.5. | §§22,35,41,47.9,64,70 | Target; candidate slices decision-gated; no new implementation claimed; acceptance: canonical §83/COM-EXT-03 |
+| GOV-EXT-01 | §84 Canonical continuity and evidence | Project governance | Continuous; existing AGENTS.md and project controls. | §§3,19–20,36–37,63,68,AGENTS.md | Target; new criteria not yet evidenced; acceptance: canonical §84/GOV-EXT-01 |
+| GOV-EXT-02 | §84 Progress and controlled improvements | Project governance | Continuous. | §§3,19–20,36–37,63,68,AGENTS.md | Target; new criteria not yet evidenced; acceptance: canonical §84/GOV-EXT-02 |
+
+### Seller submission verification update
+Exact registered implementation head `990347d6bb3f1ef202ef4af317028be4b9fae144` CI [46657778726](https://github.com/anshumansukhija-design/Manticore/actions/runs/46657778726) completed success; documentation baseline `1e35648cc066c23dd4abda53d400deff15899e2f` CI [46658003665](https://github.com/anshumansukhija-design/Manticore/actions/runs/46658003665) completed success. SEL-01/SEL-10 internal submit/resubmit slice automated-test verified, not full seller onboarding or live acceptance. Draft creation/read, reviewer decisions, KYC, ownership/grants, revocation ordering and protected UI/API remain open. SEL-EXT-01 and SEC-EXT-03 supplement this milestone, not replacements.
+
+
+## SEL-01 / SEL-EXT-01 draft/read delta (2026-12-01)
+Internal create and latest-owned retrieval implemented at `bb24a6469a932c2c964d4d064ce782d344295ba1`; automated verification pending observation. Existing submit/resubmit remains automated verified on prior head. Unique version/active indexes and transaction audit protect duplicate creation; only first/withdrawn-new-version drafts, rejection reapplication and approval changes remain gated. Read returns applicant-safe summary, not reviewer note, profile or identity internals. Remaining: saved draft edits and withdrawal, review/decision, evidence and agreements, applicant-safe feedback, grants, protected routes/UI, index deployment evidence and SEC-EXT-03 revocation serialization. No full seller onboarding or live acceptance.
+
+
+### SEL-01 / SEL-EXT-01 edit and withdrawal delta
+Draft create/read verified at bb24a6469a932c2c964d4d064ce782d344295ba1 (CI 46662072889); subsequent docs CI 46662294201 success. Internal draft edit and submitted withdrawal implemented through a8881340181e246e9b672960ac3af2c36f7b5634; automated verification pending. Remaining: reviewer decisions, KYC/agreements, applicant-safe feedback, grant/profile linkage, revocation serialization, protected UI/API and live acceptance.
+
+
+### SEL-01 / SEL-EXT-01 — review-start increment (2026-12-01)
+Partial, implemented/unverified for new review-start code at `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86` in existing seller-application-service.ts and both test files. Prior edit/withdraw automated evidence: CI 46663035872 passed. Existing review policy enforced with active platform administrator, submitted state, timestamp CAS and attributed audit. New tests cover invalid/injected actor, stale state, withdrawal race and audit rollback; exact-head CI pending. No live acceptance. Review decisions, durable reason history, applicant-safe feedback, agreements/KYC, approved profile/grant linkage, protected routes/UI, conflict-of-interest/assignment policy and SEC-EXT-03 revocation ordering remain unmet. No additional requirement or commercial-policy change.
+
+
+### SEL-01 / SEL-EXT-01 — non-approval review decision increment (2026-12-01)
+Prior review start automated CI 46663728939 passed. New decision service/test head `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`: partial, implemented/unverified. Admin needs-information/rejection only, self-review denied, private reason retained in immutable attributed audit, no private reviewer data in applicant DTO. Existing resubmission behavior and rejection reapplication restriction preserved. Evidence: exact approved source paths and tests written; new CI pending. Actionable applicant-facing feedback remains unmet; separate controlled feedback/evidence contract required. Other pre-live dependencies: queue/read, assignment/conflict policy, evidence/agreements, approved seller profile/grants, revocation ordering SEC-EXT-03, audit access/retention, appeal/reapplication and protected UI/API. No live acceptance.
+
+
+## SELLER-APPLICATION-ADMIN-READ-1 — verified
+
+- Code head: c4fd8ae8124a842262bf89a781bf8e665f6510d3.
+- CI 46698866216 completed successfully.
+- Evidence: https://github.com/anshumansukhija-design/Manticore/actions/runs/46698866216
+- Administrator-only internal queue and detail reads verified.
+- Strict projection, bounded cursor pagination, authorization
+  and private-draft exclusion.
+- Local unit tests: 21 passed, zero failed.
+- Production query-plan, privacy and live acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: controlled applicant feedback, verification evidence
+  and versioned agreements before approval.
+
+
+## SELLER-APPLICATION-FEEDBACK-1 — automated verification
+
+- Feedback foundation CI: 46699788892, success.
+- Feedback workflow head:
+  ee0d804bb5c45ab593b064d356a0f80bc3f2cd69.
+- Workflow CI: 46700670830, success.
+- 46 targeted local tests passed.
+- Controlled correction requests, applicant-owned retrieval,
+  atomic resubmission clearing and historical audit implemented.
+- Existing private reviewer rationale remains restricted.
+- Current feedback supports existing application fields only.
+- Evidence requirements, protected UI/API, reviewer assignment,
+  revocation ordering and operational acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: SELLER-VERIFICATION-EVIDENCE-1.
+
+
+## SELLER-VERIFICATION-EVIDENCE-1 — verified evaluator
+
+- Source: 1f07cc9a0083c7080017e1b92101ed41b21bb1c8.
+- CI 46701389534 completed successfully.
+- Nine targeted evaluator tests passed locally.
+- Market/entity scope, version binding, duplicate prevention,
+  missing evidence, expiry and reverification implemented.
+- Evaluator is not seller approval authorization.
+- No authoritative policies or evidence providers activated.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: immutable policy identity and revision persistence.
+
+
+## SELLER-VERIFICATION-POLICY-PERSISTENCE-1 — verified
+
+- Code head: 15da6b750bcc39739cc30b27546b458623edf316.
+- CI 46702292160 completed successfully.
+- 18 targeted model/evaluator tests passed.
+- Immutable candidate policy identities and revisions implemented.
+- Unique market/entity and policy/revision indexes declared.
+- Shared evaluator validation and append-only model safeguards.
+- No effective or published policy exists by default.
+- Database-level permissions and integration coverage remain open.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: authorized transactional candidate policy management.
+
+
+## SELLER-VERIFICATION-POLICY-MANAGEMENT-1 — verified
+
+- Code head: 8a7b35260180b8aab862db35c9693efb08ad124f.
+- CI 46702920384 completed successfully.
+- 26 combined targeted local tests passed.
+- Administrator-only candidate creation and revision service.
+- Strict command, active-account and unscoped admin checks.
+- Expected revision, immutable history and atomic audit.
+- Candidate policies remain unpublished.
+- Actual database concurrency and rollback verification
+  remain outstanding until the integration batch passes.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: SELLER-VERIFICATION-POLICY-INTEGRATION-1.
+
+
+## SELLER-VERIFICATION-POLICY-INTEGRATION-1 — verified
+
+- Head: 68a8bbb6364982a8c4b645a4be50cae5f177e555.
+- CI 46703500337 completed successfully.
+- 26 targeted local regression tests passed.
+- Registered MongoDB integration coverage verifies candidate
+  creation, concurrent revisions, authorization, rollback,
+  immutable history and audit attribution.
+- All policies remain unpublished.
+- Database-level access restrictions, step-up and concurrent
+  authorization revocation ordering remain pre-live gates.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: publication records and structural revision selection.
+
+
+## SELLER-VERIFICATION-POLICY-PUBLICATION-1 — verified
+
+- Head: f504c6d87a4c5e1f42c434774688b63d5cdb95d7.
+- CI 46704190271 completed successfully.
+- 37 combined targeted local tests passed.
+- Append-only publication and withdrawal records implemented.
+- Exact published revision selection and no withdrawal fallback.
+- Approval reference alone does not establish authorization.
+- No active publication writer exists.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: approval evidence and revocation safeguards.
+
+
+## SELLER-VERIFICATION-POLICY-APPROVAL-1 — verified
+
+- Head: 8dbc2390978d8cc56491d9f56581a48496e8e908.
+- CI 46704894415 completed successfully.
+- 52 combined targeted local tests passed.
+- Immutable approval and revocation evidence models.
+- Exact revision binding, chronology, expiry, revocation
+  and author/approver separation checks.
+- Genuine governance approval remains unestablished.
+- No live publication service or activation.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional publication orchestration with a
+  mandatory trusted authorization boundary.
+
+
+## SELLER-VERIFICATION-POLICY-PUBLICATION-SERVICE-1 — verified
+
+- Head: ee76db3ca54104fd3a73c0fc6ab13c27b16051a5.
+- CI 46705691174 completed successfully.
+- 63 combined targeted local tests passed.
+- Transactional publication and withdrawal orchestration.
+- Trusted authorization adapter is mandatory.
+- Exact revision, approval, revocation and sequence checks.
+- Publication and attributed audit share a transaction.
+- Production authorization adapter remains unavailable.
+- Genuine governance, action-specific step-up and concurrent
+  revocation ordering remain outstanding.
+- Publication-specific MongoDB integration coverage pending.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: effective-policy retrieval.
+
+
+## SELLER-VERIFICATION-EFFECTIVE-POLICY-1 — verified
+
+- Head: ca93579b838714fa500c1f8ec6d45fee0713ce2f.
+- CI 46706486246 completed successfully.
+- 74 combined targeted local tests passed.
+- Database-backed exact published revision retrieval.
+- Missing, withdrawn, expired and revoked policy denial.
+- Mandatory trusted governance validator.
+- Restricted policy snapshot without internal approval details.
+- Production governance validator remains unavailable.
+- Snapshot resolution is not seller approval authority.
+- Concurrent revocation ordering remains outstanding.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: publication and effective-policy integration testing.
+
+Maintenance observation:
+CI 46705691174 reported Node.js 20 deprecation warnings
+for actions/checkout@v4 and actions/setup-node@v4.
+Schedule workflow modernization as a separate verified batch.
+
+
+## SELLER-VERIFICATION-PUBLICATION-INTEGRATION-1 — verified
+
+- Head: 4006355ab1b8db58cf10d0a4b4c9c7bc02ec8c65.
+- CI 46707174846 completed successfully.
+- 74 combined targeted local regression tests passed.
+- Publication and effective-policy MongoDB integration
+  coverage registered and included in successful CI.
+- Competing publication sequence protection.
+- Publication and audit rollback coverage.
+- Withdrawal, expiry, revocation and exact revision
+  retrieval coverage using synthetic governance fixtures.
+- Production authorization/governance adapters remain absent.
+- Step-up and concurrent authorization revocation ordering
+  remain mandatory pre-live acceptance gates.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: seller verification subject and evidence lifecycle.
+
+
+## SELLER-VERIFICATION-SUBJECT-1 — verified
+
+- Head: 55da5ef1005efd23ed6071383fa03f247f9f0420.
+- CI 46707923121 completed successfully.
+- 87 combined targeted local tests passed.
+- Immutable subject revisions with application/account
+  linkage and market/entity scope.
+- Restricted evaluator projection and stale evidence denial.
+- Material identity revision lifecycle and transactional
+  ownership enforcement remain outstanding.
+- No live subject writer or seller approval.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1.
+- Prior evaluator batch identifier retained unchanged.
+
+
+## SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1 — verified
+
+- Head: 4823f2b2c94e8a422ebf00ba09f7c005bcb6230b.
+- CI 46709187727 completed successfully.
+- 105 combined targeted local tests passed.
+- Immutable evidence submission and review records.
+- Exact revision binding, controlled review decisions,
+  replacement isolation, expiry and revocation checks.
+- Protected asset/source/rationale references are opaque.
+- Actual protected storage and authoritative evidence
+  selection remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional verification subject management.
+
+
+## SELLER-VERIFICATION-SUBJECT-SERVICE-1 — verified
+
+- Head: 586fcc5c5979d13bf31dd74175ac0a46c3587afb.
+- CI 46710333302 completed successfully.
+- Complete registered local model/server unit suite:
+  437 passed, zero failures.
+- Server-controlled application identity revisions.
+- Transactional verification subject pointer advancement.
+- Ownership and market authorization checks.
+- Material identity changes invalidate prior subject context.
+- Ordinary workflow changes preserve identity revision.
+- Attributed subject creation audit.
+- Production market authorization adapter remains absent.
+- Subject-specific MongoDB integration coverage pending.
+- Concurrent account revocation ordering remains outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+
+Maintenance observation:
+Mongoose validateSync() deprecation warnings were
+observed in the complete local model suite.
+Modernize affected tests separately without changing
+runtime validation behavior.
+
+Next: subject lifecycle database integration.
+
+
+## SELLER-VERIFICATION-SUBJECT-INTEGRATION-1 — verified
+
+- Head: 811a481e8122bacf363fa04d8dce40a5eba3b491.
+- CI 46711082383 completed successfully.
+- 79 targeted local regression tests passed.
+- Subject-specific MongoDB integration coverage passed.
+- Pointer, subject and audit transaction rollback.
+- Competing subject creation and ownership isolation.
+- Material identity revision tracking through real services.
+- Subject reuse after ordinary workflow changes.
+- Market replacement and legacy initialization.
+- Production market authorization and concurrent account
+  revocation ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional evidence submission.
+
+
+## SELLER-VERIFICATION-EVIDENCE-SUBMISSION-1 — verified
+
+- Head: 63a81937cc56f2d1216a24787ed4a94e2e49271b.
+- CI 46712099947 completed successfully.
+- Complete registered model/server unit suite:
+  453 passed, zero failures.
+- 16 new evidence submission tests passed.
+- Current subject and effective policy validation.
+- Transaction-bound asset and governance adapters.
+- Consecutive evidence revisions and pending replacement.
+- Parent application concurrency and attributed audit.
+- Production adapters and protected storage remain absent.
+- Evidence-specific MongoDB integration remains pending.
+- Concurrent authorization revocation ordering remains open.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional evidence review and revocation.
+
+
+## SELLER-VERIFICATION-EVIDENCE-REVIEW-1 — verified
+
+- Head: 045dfbb92640984eeef076c8a26724b052eb0c12.
+- CI 46713174719 completed successfully.
+- Complete registered local model/server unit suite:
+  473 passed, zero failures.
+- 20 additional evidence review tests.
+- Independent administrator authorization.
+- Controlled acceptance, rejection and revocation.
+- Current-record and expiry checks.
+- Attributed transactional review history and audit.
+- Protected storage and source validation adapters absent.
+- Historical/post-approval revocation remains outstanding.
+- Evidence workflow MongoDB integration remains pending.
+- Concurrent authorization revocation ordering remains open.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: unified verification assessment.
+
+
+## SELLER-VERIFICATION-ASSESSMENT-1 — verified
+
+- Head: d7f5abc7248e18c6b0b4c06527c035bde91c0d89.
+- CI 46714130739 completed successfully.
+- Complete registered local model/server unit suite:
+  491 passed, zero failures.
+- 18 additional verification assessment tests.
+- Current identity, subject, policy, evidence and review
+  selection through trusted server repositories.
+- Restricted applicant/admin assessment projection.
+- Mandatory governance and evidence validity adapters.
+- Time-sensitive policy and evidence expiry evaluation.
+- Assessment is not seller approval authority.
+- Actual protected storage, production authorization,
+  historical review integrity and concurrent revocation
+  ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: connected evidence workflow database integration.
+
+
+## SELLER-VERIFICATION-WORKFLOW-INTEGRATION-1 — verified
+
+- Head: 41dbe57597054e0965e02ab5dee3e00622380012.
+- CI 46714877707 completed successfully.
+- 122 targeted local regression tests passed.
+- Connected MongoDB verification workflow integration
+  passed through full CI.
+- Submission and review concurrency, rollback,
+  replacement, assessment, withdrawal and revocation
+  exercised with synthetic fixtures.
+- No seller approval or access grant created.
+- Production adapters, protected storage, historical
+  verification integrity and concurrent authorization
+  revocation ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: versioned agreement and acceptance foundations.
+
+
+## SELLER-AGREEMENTS-FOUNDATION-1 — verified
+
+- Head: d072d4a66cb6ca705ea0cb2702cabd629f1c679d.
+- CI 46715847354 completed successfully.
+- Complete registered local model/server unit suite:
+  504 passed, zero failures.
+- 13 additional agreement foundation tests.
+- Immutable versioned seller and fee-term bundles.
+- Exact-version, identity and signer acceptance records.
+- Structural acceptance matching and historical retention.
+- Publication, actual content storage, genuine legal
+  authority, notice delivery and acceptance services
+  remain outstanding.
+- No live agreement or fee rates approved.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: governed agreement publication.
+
+
+## SELLER-AGREEMENTS-PUBLICATION-1 — verified
+
+- Head: bf132bd662b0865d1e1eb4f6b2cdc690f9edde40.
+- CI 46717026747 completed successfully.
+- Complete registered local model/server unit suite:
+  528 passed, zero failures.
+- 24 additional publication and resolution tests.
+- Exact-version publication, increasing versions,
+  independent administrator and withdrawal safeguards.
+- Mandatory trusted governance validation.
+- No live legal/commercial agreement or fee rate approved.
+- Actual content storage, candidate management,
+  acceptance, notice delivery, scheduling and production
+  authorization remain outstanding.
+- Concurrent revocation ordering remains a release gate.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: candidate creation and bounded admin history.
+
+
+## SELLER-AGREEMENTS-MANAGEMENT-1 — verified
+
+- Head: 36a033ba5402e6214b6b06830957eae56c5dd55b.
+- CI 46719223773 completed successfully.
+- Complete registered model/server unit suite:
+  545 passed, zero failures.
+- Targeted agreement suite: 54 passed.
+- 17 additional agreement management tests.
+- Candidate creation, verified content fingerprints,
+  consecutive versions and bounded admin history.
+- Initial test fixture substring collision corrected
+  using exact value and field allowlists.
+- No security rule weakened.
+- Production content storage, legal governance,
+  acceptance, notice delivery and concurrent
+  revocation safeguards remain outstanding.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: secure agreement preparation and acceptance.
+
+
+## SELLER-AGREEMENTS-ACCEPTANCE-1 — verified
+
+- Head: 718c0c5cbb260f856726018f23dc786884cd2648.
+- CI 46720664401 completed successfully.
+- Complete registered model/server unit suite:
+  560 passed, zero failures.
+- Targeted agreement suite: 69 passed.
+- 15 additional agreement preparation/acceptance tests.
+- Exact effective agreement selection and independent
+  content digest verification.
+- Mandatory trusted presentation and signer adapters.
+- Transactional acceptance, parent concurrency token
+  and attributable audit.
+- Bounded acceptance receipt.
+- Production presentation storage, legal governance,
+  notice delivery and concurrent revocation ordering
+  remain outstanding.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: connected agreement database integration.
+
+
+## SELLER-AGREEMENTS-WORKFLOW-INTEGRATION-1 — verified
+
+- Head: 62057182d07018abdb4f7c821c55f46d79aeca07.
+- CI 46721568712 completed successfully.
+- 69 targeted agreement regression tests passed locally.
+- Previous full registered unit suite: 560 passed.
+- Connected MongoDB agreement workflow CI passed.
+- Candidate creation, publication, acceptance,
+  rollback, concurrency, withdrawal and historical
+  preservation tested with synthetic fixtures.
+- No seller profile or access grant created.
+- Genuine legal authority, protected storage,
+  presentation evidence and concurrent revocation
+  ordering remain release blockers.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: visible seller application interface.
+
+### ADMIN-SELLER-REVIEW-INTERFACE-1 — SEL-EXT-01 / ADM-07/08 / SEC-EXT-03
+
+Partial. The admin review interface connects the existing server-authorized cursor queue and actions under isolated development gating. Applicant guidance uses only owner-authorized correction codes. Approval, actual seller resubmission, verification/agreements display beyond an unavailable status, and live authorization/activation acceptance remain open.
+
+### SELLER-ONBOARDING-CONNECTED-WORKFLOW-1 — SEL-EXT-01 / ADM-07/08 / SEC-EXT-03
+
+Partial. Isolated test applicant draft, submit, correction/resubmit, withdrawal/new-version and review/rejection are connected using existing services. Explicit platform scope and test database/origin gates remain enforced. Operational verification, agreement presentation/signing, genuine authorization, concurrent revocation ordering, production document storage and seller approval are still release prerequisites.
+
+### SELLER-VERIFICATION-AGREEMENTS-CONNECTED-1 — SEL-EXT-01 / FIN-EXT-02 / ADM-07/08 / SEC-EXT-03
+
+Partial. The isolated workspace connects policy-backed subject creation, synthetic evidence and reassessment, scoped evidence decisions, independently published test agreement revisions, fingerprint-verified presentation, affirmative acceptance and bounded history. The acceptance history preserves prior versions. Production protected storage, governed eligibility and authority, material-change notice delivery, revocation ordering, seller approval and profile/access activation remain open. The batch log and QA identify the verification evidence.
+
+### SELLER-APPROVAL-GOVERNANCE-1 — SEL-EXT-01 / FIN-EXT-02 / ADM-07/08 / SEC-EXT-03
+
+Partial. The protected test workspaces expose readiness and correct exact-match acceptance and history. The shared authority fence orders enrolled publication changes. Evidence changes retain application-level contention. Approval, profile binding, action-bound approval step-up and unconnected governing revokers remain blocked. The existing SellerProfile and Shop models remain the next dashboard and shop dependencies.
+
+### SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — SEC-EXT-03 / SEC-EXT-04 / SEL-EXT-01 / ADM-07/08
+
+Partial. Auth.js now enforces persisted owner/session and epoch binding. Isolated, action-bound governed writers cover session invalidation, account suspension, eligible platform grant revocation and verification approval revocation. The verified platform and market contention boundaries cover the enrolled writers and the demonstrated dependent writes. A production issuer, proven administrator recovery, complete in-flight platform ordering for existing synthetic seller routes and actual signer/notice/storage governance are still required for activation. Seller approval and profile issuance remain blocked.
+
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — verified
+
+- Head: e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+- CI 46898814170: both jobs successful.
+- 572 model/unit, 16 UI, 23 MongoDB integration
+  and two positive isolated integration cases passed.
+- Persistent session authority, governed revocation,
+  action-bound proof consumption and transactional
+  contention implemented.
+- Production proof issuance, recovery acceptance,
+  genuine signer authority, protected storage,
+  governance and remaining in-flight authority
+  enrollment are still release blockers.
+- Seller approval and real role issuance remain blocked.
+- Codex development credit exhausted; resume through
+  ChatGPT and Codespaces on the same branch.
+- Existing stash preserved.
+- Earlier divergent branch is reference material only.
+- Next: isolated seller dashboard and draft shops.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1A — locally verified
+
+Baseline d27539d450a46ec6425faee55fbbfc2687eb0cf1.
+
+Implementation commit ffd6034e76b747dfa04599071c00f173997c2878:
+573 unit/model tests, 16 UI tests, lint, TypeScript
+and production build passed in Codespaces.
+
+At d27539d, the isolated Docker verification used
+committed source and fresh disposable MongoDB replica
+sets without the private development environment.
+
+Standard integration: 24/24 passed.
+Dedicated positive seller integration: 3/3 passed.
+Total registered test executions: 616 passing.
+
+The new private seller workspace positive case
+verified actual fixture provisioning, owner isolation,
+concurrent creation, multiple shops, stale updates,
+search and session invalidation.
+
+GitHub Actions remains unverified at this head.
+Manual dispatch was denied with HTTP 403.
+The development-branch push trigger is configured,
+but a new workflow execution has not been observed.
+
+Startup connection warnings recovered successfully.
+Mongoose deprecation warnings remain technical debt.
+
+No production database or external service used.
+Working directory clean; prior stash preserved.
+
+Next: SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1B — locally verified
+
+Implemented:
+- Individual owner-scoped shop detail and editing.
+- Connected private seller workspace navigation.
+- Basic shop completion guidance.
+- Compound ownership/status/pagination index.
+- Foreign shop access denial.
+- Transactional audit failure rollback regression.
+- Bounded pagination regression.
+- Public fixture exclusion despite corrupted status.
+- Governed session revocation racing shop creation.
+
+Verification:
+- 573/573 registered unit and model tests passed.
+- 16/16 registered UI tests passed.
+- TypeScript and ESLint passed.
+- Production build passed.
+- Standard isolated MongoDB integration passed.
+- Positive isolated seller workspace integration passed.
+
+The first two database verification attempts failed
+before test execution because of Docker snapshot
+storage errors, including with caching disabled.
+
+The reusable verification runner now bypasses
+Docker image construction entirely. Archived staged
+source and clean npm dependencies are placed in a
+unique temporary Docker volume. Tests execute
+against independent disposable loopback replicas
+without access to the existing development database
+or private environment.
+
+Only temporary verification resources are removed.
+
+The governed concurrency regression accepts either
+valid serialized ordering. Deterministically forcing
+both orderings remains additional test coverage.
+
+Outstanding:
+- Exact-head GitHub Actions verification.
+- Authenticated browser acceptance.
+- Full shop business information and protected media.
+- Seller staff and scoped permissions.
+- Genuine seller approval and lifecycle governance.
+- Session metadata minimization.
+
+No main merge, production database access, actual
+seller approval, provider activation, role issuance
+or public shop publication occurred.
+
+Next:
+SELLER-CATALOGUE-LISTING-MANAGEMENT-1.

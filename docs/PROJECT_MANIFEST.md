@@ -3129,3 +3129,1733 @@ Purpose: establish the first protected Admin Control Center route without exposi
 - No admin actions, grant management, auth-method settings UI, seller moderation, financial operation or data export is implemented by this shell.
 - No dependency, schema, route handler or provider changes.
 - Acceptance: exact diff review, lint, model/unit tests, type-check and production build on exact head; owner browser verification requires the owner-run first-admin bootstrap and valid provider environment.
+
+
+
+### Existing implementation verification (2026-11-30)
+- The approved exact path `src/app/admin/page.tsx` is already implemented on this branch (file blob `ec87d72b11a84e694d9756d0e7ee4efbf71e6340`). It calls `getCurrentPlatformAccount("admin")` server-side and redirects denied/unknown access to the fixed local sign-in callback `/admin`; only the authorized account email and a non-interactive planned-module roadmap are rendered.
+- The canonical loader `src/lib/server/auth/current-account.ts` (blob `f031aa425e5d6ae86be356ab98cd41b7e4b39489`) reloads the active account and persisted active grants; session ID is only an identity pointer. Loader/database failures return no account and therefore deny access.
+- Exact-head CI [46409531148](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409531148) passed on `e227a0b0236822cc466913777f86f15f2a1cede0`: lint, model/unit tests, MongoDB integration, TypeScript type-check and production build. This verifies automated acceptance; owner browser/first-admin bootstrap remains pending.
+- No admin action, settings UI, grant management or other operational functionality is implemented by this route.
+
+## DOC-RECON-72-1 — superseding current-state reconciliation (2026-11-30)
+
+Owner-approved documentation-only batch. This entry supersedes conflicting historical snapshots above; older entries are retained as history and must not be read as current status. Canonical requirements are `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–72. Do not modify that canonical file in this batch.
+
+### Current main baseline
+- Main baseline audited in the project handoff: `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; latest main CI run [46400821233](https://github.com/anshumansukhija-design/Manticore/actions/runs/46400821233) passed.
+- Account A branch `feature/account-a-platform` created from main for this batch. Account B branch `feature/account-b-experience` was not present at audit time.
+- PR #8 remains open/draft and is not merged. Do not merge without owner approval.
+- Main branch protection was reported disabled at audit. Owner policy still prohibits direct commits to main; use reviewed PRs.
+- Owner Codespace currently has uncommitted changes to `package.json` and `next-env.d.ts`; these are local-only and are not part of this remote docs commit. Preserve them.
+
+### Actual implemented backend foundation (not production launch readiness)
+- MongoDB/Mongoose lifecycle and environment validation; local/CI replica-set integration.
+- Canonical UserAccount/AuthIdentity/AccessGrant identity and current-account platform-role checks; server authorization policy foundation.
+- Auth-method settings/readiness/revision/audit services; Google/Apple OAuth callback identity resolution; OTP methods remain unavailable.
+- First-admin bootstrap service, transactional audit, owner CLI and tests exist. Owner has not yet configured provider credentials, completed verified OAuth sign-in or explicitly run the CLI. No active admin is assumed.
+- Append-only AuditEvent protections/writer; seller application/profile/shop foundation; brand/product/variant/SKU/listing/category/attribute models; listing eligibility, public catalogue/category tree/shop directory services; deterministic search suggestions.
+- Protected server-rendered `/admin` landing page is a roadmap shell only, not a functional Admin Control Center.
+
+### Current public surface and limitations
+Routes present on the audited main include `/`, `/categories`, `/products`, `/products/[slug]`, `/shops`, `/brands`, `/brands/[slug]`, `/wishlist`, `/admin`, Auth.js `/api/auth/*` and `/api/search/suggest`. Public demo catalogue/shop content remains synthetic. The database-backed production catalogue and seller storefronts, customer/seller/admin workflows, operational OTP, cart/checkout/orders/inventory/payment/refund/settlement/shipping/returns/support, production AI search, deployment/migrations and production privacy/tenant-isolation evidence are incomplete.
+
+### Requirements range and phase status
+Sections 1–72 are the current canonical requirement range. Sections 71 (30 configurable storefront features) and 72 (admin-governed auth methods) are requirements, not a declaration that all capabilities are implemented. Section 47.9 is the authoritative phase boundary; Section 65.8 is the market-readiness register. Phase 1 launch remains gated by owner market/entity/operating decisions, production identity/tenant security, real catalogue and seller approval, inventory/reservation, deterministic search, customer/cart/checkout/order/payment reconciliation, support/compliance operations and security/restore/release evidence. Wallet, international activation, ads billing, B2B credit, fleet and other explicitly deferred capabilities remain gated.
+
+### Documentation conflicts to resolve in follow-up batches
+This file contains historical entries that contradict later evidence (for example, category route absent/present snapshots and multiple requirement ranges). The current status above supersedes them; do not delete history. Follow-up approved documentation batches should reconcile `BUILD_START_CHECKLIST.md`, `API_CONTRACTS.md`, `DEPENDENCY_MAP.md` and `BATCH_LOG.md` separately.
+
+
+## DOC-RECON-SUPPORT-1 — supporting control-document reconciliation (owner continuation 2026-11-30)
+
+Exact-path authorization for a documentation-only follow-up on `feature/account-a-platform`. This batch reconciles current branch/PR workflow and implementation evidence to canonical `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md` Sections 1–72; it does not modify that canonical requirements file or application code.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `docs/BUILD_START_CHECKLIST.md` | Correct stale route/PR/requirements snapshots and safe branch-aware Codespaces instructions; preserve local changes and existing dev server | Clearly distinguish local working tree, feature branch and PR; no destructive/reset commands; report owner-only bootstrap as pending | approved |
+| `docs/API_CONTRACTS.md` | Reconcile implemented Auth.js/search-suggest surface with future contract families | State only evidenced endpoints are implemented; list current API surface and security boundaries; future paths remain unauthorized until manifest approval | approved |
+| `docs/DEPENDENCY_MAP.md` | Supersede stale next-step notes with current verified backend and safe next dependencies | Align with current-account/RBAC, auth settings, bootstrap and catalogue foundations; keep provider activation, production and commerce gates explicit | approved |
+
+### DOC-RECON-SUPPORT-1 boundaries
+- Documentation only; no dependencies, schema, application routes, credentials, OAuth activation or first-admin bootstrap.
+- Preserve historical notes and supersede them with dated current snapshots rather than deleting audit history.
+- Review exact changed paths/diffs and run the repository's documentation-compatible CI checks on the exact PR head. Do not claim owner browser or production acceptance.
+- The existing PR #9 remains draft and unmerged; this follow-up may be added to the same review branch. Merge remains owner-controlled.
+
+
+## DOC-RECON-BATCHLOG-1 — record completed documentation batches (2026-11-30)
+
+Exact-path authorization for one documentation-only batch on `feature/account-a-platform`.
+
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `docs/BATCH_LOG.md` | Append auditable records for DOC-RECON-72-1 and DOC-RECON-SUPPORT-1, including exact files, commit/CI status and scope boundaries | Records match repository history; distinguish previous successful CI from latest pending exact-head CI; no claim of merge or production readiness | approved |
+
+Boundaries: append-only historical log update; do not alter application code, canonical requirements, provider settings, bootstrap state, or merge PR #9. Preserve prior entries.
+
+
+## AUTH-METHOD-ADMIN-API-1 — Admin auth-method settings API (approved implementation)
+
+Status: **approved, implemented and verified on 2026-11-30**. Exact-head CI run [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) succeeded on code/documentation head `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`. This current implementation record supersedes the initial proposed-status table below. Approval is limited to the exact paths, two batches, API contract, acceptance criteria and security boundaries; no additional scope is approved.
+
+### Verified prerequisites
+- Canonical requirements: `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`, Sections 72.2–72.4 (four owner-approved methods, readiness, identity/privilege and rollout gates).
+- Existing foundations: `src/lib/server/services/auth-method-settings-service.ts` (transactional PATCH, active-admin recheck, revision CAS and audit); `src/lib/server/auth/auth-method-readiness.ts`; `src/lib/server/auth/auth-method-settings-command.ts`; `src/lib/server/auth/current-account.ts`; `src/lib/server/models/auth-method-settings.ts`; and the existing `/admin` protected landing page.
+- Latest inspected remote main is `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; Account A branch is ahead 10 commits and 0 behind at the time of proposal. Existing exact-head docs CI passed at `d1ac8e2e912e71544b846b5b9ed24fed401fbc22`; this is not code acceptance evidence.
+- Historical proposal note: the route directory was absent during the initial pre-approval inspection. The owner subsequently approved these exact paths and the implementation is now present on this branch.
+
+### Exact approved paths and batch limit
+| Exact path | Purpose | Acceptance | Status |
+|---|---|---|---|
+| `src/lib/server/services/auth-method-settings-service.ts` | Add a read-only settings snapshot query for GET, returning persisted revision/methods or safe revision-1 defaults without mutating settings | Strictly validate persisted four-method catalogue; fail closed on corrupt state; never return internal model fields or secrets | verified |
+| `src/app/api/admin/auth-methods/route.ts` | Implement GET and PATCH handlers with strict input/output schemas and HTTP error mapping | Server-side canonical account/admin check; GET read-only; PATCH calls existing transaction-backed update service only | verified |
+| `src/app/api/admin/auth-methods/route.test.ts` | Route-level tests using controlled dependencies/fakes; no production credentials or owner bootstrap | Cover auth, schema, four-method response, readiness redaction, revision conflict and service delegation | verified |
+| `package.json` | Register route tests in existing test script only; no dependencies | Test command includes route test and existing suites; package lock unchanged unless a dependency change is separately approved (none expected) | verified |
+
+Keep the implementation within 1–3 files per code batch:
+- **Batch A (3 files):** settings service read-only snapshot, route handler and route tests. Run the route test directly during this batch if not yet registered.
+- **Batch B (1 file):** `package.json` test registration only; rerun the full test script and CI.
+No other path is authorized by this proposal.
+
+### Implemented API contract (see `docs/API_CONTRACTS.md`)
+- `GET /api/admin/auth-methods`: 200 success envelope with `data.revision` and all four `data.methods` entries (`methodId`, `enabled`, `position`, `readiness`); readiness contains only booleans, missing environment-variable names and safe blocker strings, never values.
+- `PATCH /api/admin/auth-methods`: strict JSON body `{ expectedRevision, methods, changeReason }`. Each method entry allows exactly `methodId`, `enabled`, `position`; IDs are exactly `google`, `phone-otp`, `email-otp`, `apple`. Server generates the audit request ID and computes readiness.
+- 200 returns the updated revision and complete four-method response. Map unauthenticated to 401, authenticated non-admin to 403, invalid input to 400, revision/CAS conflict to 409, and storage/transaction failure to 503. Use the existing project error envelope and strict response validation; no stack/database details.
+
+### Security boundaries
+- Never accept client roles, user IDs, grant data, readiness or credential state as authoritative.
+- Resolve identity through Auth.js and canonical active account/AccessGrant records. PATCH must retain the settings service's in-transaction admin check, compare-and-set revision, and same-transaction audit write; route authorization is an additional boundary, not a replacement.
+- GET must not create/update the settings singleton or audit a mutation. PATCH audit failure must roll back settings.
+- Do not expose OAuth/SMS/email secret values, provider URLs, environment values, raw database documents or stack traces. Missing variable *names* and safe readiness flags/blockers may be returned.
+- All four methods remain disabled by default. Phone/email OTP stay unenableable while their adapters/verification flows are unavailable. This API does not activate providers, configure credentials, grant roles or perform first-admin bootstrap.
+- No frontend, Account B files, new methods, dependencies, production activation or live-money behavior.
+
+### Acceptance and verification
+- Route tests: unauthenticated 401; non-admin 403; admin GET returns current revision and all four IDs; strict extra/missing/duplicate/invalid entries rejected; response contains no secret values; readiness is server-derived; PATCH delegates only validated settings to the existing service; stale revision returns 409; unavailable service maps safely.
+- Existing service unit and loopback-only MongoDB integration tests continue to verify transaction/audit atomicity, CAS conflict and rollback.
+- Code and contract exact-head CI [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) passed on `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`: model/unit tests including route tests, MongoDB integration, lint, type-check and production build. Latest documentation-only branch head `9162df0fc42d8473966c1fbef57b7c637cc34fb5` is checked by [run 46409345028](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409345028); that run was in progress when this manifest update was prepared. Owner browser acceptance requires separately completed owner OAuth/bootstrap and is not claimed here.
+
+
+### Implementation evidence (2026-11-30)
+- Batch A source: snapshot service commit `60f2bae9e0e0d226c93f41acfa616aa9b30ac912`; route implementation `11e2ba3fc1c11dec84008503b7a2d5c2fb16b598`; route tests `13ed68edcb949fe3d053608014b8cb4f9ab489a3`; strict output validation and safe failure handling `8513c6932dca0dcb1a55f0975f4754c49b0d3054`.
+- Batch B package test registration: `d09816220ff36dad2b2243801180ad5d0eddeb97`. No package lock or dependency change.
+- Additional test hardening and snapshot-service coverage: `7155c239e5abf69f5fc5e0e68b2ddb789c7034cf`.
+- Contract published in `docs/API_CONTRACTS.md` at `a92cf1c8818e78d256e4bf16fadea63976e2b6c9`.
+- Source review confirms only the four approved implementation files changed across code batches. Exact-head GitHub Actions run [46409081684](https://github.com/anshumansukhija-design/Manticore/actions/runs/46409081684) succeeded on `f5bdb8b7ea14dd823f936dbea4b993825c6b78cd`: install, lint, model/unit tests (including `route.test.ts`), serialized MongoDB integration tests, TypeScript type-check and production build. The final documentation update is still subject to its own exact-head CI.
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — owner-approved callback bootstrap (2026-11-30)
+
+Purpose: fix the verified first-owner OAuth callback so it creates/resolves the canonical account and provider identity and grants the first active platform-admin role in one MongoDB transaction. This supersedes the earlier resolver boundary that deliberately returned a normal account only. The owner explicitly requested this callback behavior; no PR merge or production activation is authorized.
+
+### Exact paths and batches
+| Exact path | Purpose | Acceptance |
+|---|---|---|
+| `src/lib/server/services/first-admin-oauth-transaction.ts` | New transaction-backed callback bootstrap repository/service | Require provider-verified email exactly matching normalized `MANTICORE_BOOTSTRAP_ADMIN_EMAIL`; recheck no active platform admin and no prior immutable bootstrap audit inside transaction; create or resolve only the canonical owner account and provider identity; atomically create active platform-wide admin AccessGrant and immutable audit event; serialize concurrent callbacks through a shared transactional singleton/CAS; deny replay permanently even after later grant revocation and fail closed on unknown/error states; enable only the selected readiness-approved OAuth method so future sign-ins work |
+| `src/lib/server/services/first-admin-oauth-transaction.test.ts` | Unit tests for transaction service with injected repository | Success; configured-email mismatch; unverified email; existing active admin; replay; readiness/settings conflict; audit/transaction failure; two simultaneous attempts yield exactly one admin and audit |
+| `src/lib/server/services/first-admin-oauth-transaction.integration.test.ts` | Real MongoDB rs0 integration tests | Loopback-only `manticore_test`; prove account/identity/grant/settings/audit commit together; rollback on injected failure; concurrent callbacks yield exactly one active admin/audit; replay denied; clean only test-owned records and restore singleton |
+| `src/lib/server/services/oauth-account.ts` | Route eligible first-owner callback through the atomic service, including existing canonical owner identity created by an earlier callback | Never grant based on session/request data; retain normal OAuth policy and active-account checks; return canonical owner ID only after transaction success; all failures return null/fail closed |
+| `src/lib/server/services/oauth-account.test.ts` | Resolver integration tests | Verify callback bootstrap grants admin atomically through service; mismatch/unverified/existing-admin fail; existing owner identity is upgraded safely; ordinary enabled-method login/race behavior remains unchanged |
+| `src/lib/server/services/first-admin-bootstrap-service.ts` | Keep the existing guarded owner CLI bootstrap consistent with the permanent one-time marker | Refuse bootstrap if an immutable prior bootstrap audit exists, even if the admin grant was later revoked |
+| `src/lib/server/services/first-admin-bootstrap-service.test.ts` | Unit test permanent replay denial for the owner CLI service | Prior bootstrap audit prevents a new grant |
+| `src/lib/server/services/first-admin-bootstrap-service.integration.test.ts` | MongoDB integration coverage for the CLI service's permanent replay guard | Revoke test grant but retain audit; subsequent bootstrap remains denied |
+| `package.json` | Register focused unit and integration tests in existing scripts | No new dependencies; no package-lock change |
+| `docs/PROJECT_MANIFEST.md` | Record this explicit owner-approved scope | Exact paths, acceptance and boundaries preserved |
+| `docs/BATCH_LOG.md` | Append implementation/verification evidence after completion | Record exact commits, paths, test/CI status and limitations; do not claim local commands were run unless actually executed |
+| `docs/MASTER_STATE.md` | Update first-admin status after exact-head verification | Distinguish callback bootstrap implementation/CI from owner live-provider/browser acceptance |
+
+### Boundaries
+- Code batches remain 1–3 files; review full diff after each batch.
+- No Account B/frontend changes, new public endpoint, new dependencies, schema migration, arbitrary role/user input, provider credential changes, or enabling any other method.
+- Preserve canonical AccessGrant authorization and all existing OAuth checks. Audit and privilege mutation must share the transaction.
+- Existing owner CLI remains guarded and is not invoked by the assistant. Do not run first-admin bootstrap manually.
+- No merge; PR #9 remains draft and owner-controlled.
+- Acceptance: focused tests, full model/unit suite, loopback MongoDB integration, lint, typecheck and production build on exact PR head; inspect changed paths/diff and latest exact-head CI before reporting.
+
+
+## AUTH-SECURITY-HARDENING-1 — owner approval 2026-12-01
+
+Owner explicitly approved all four security improvements and necessary manifest expansion, without merging or activating providers. First exact-path batch: `src/lib/server/auth/auth-method-readiness.ts` and `src/lib/server/auth/auth-method-readiness.test.ts`. Fail closed for all methods until verified provider/domain/callback, recovery, abuse controls, monitoring and market/owner acceptance evidence is implemented. Credential presence is diagnostic only. Preserve response shape and secret redaction. Subsequent step-up, controlled one-time bootstrap audit and preview/history/rollback batches require exact-path plans recorded before edits; owner has approved their scope in principle. No main changes, provider activation or bootstrap execution. Review dependent tests and exact-head CI before acceptance.
+
+
+### AUTH-SECURITY-STEPUP-GATE-1
+Under the explicit 2026-12-01 security approval, exact paths: `src/lib/server/services/auth-method-settings-service.ts`, `src/lib/server/services/auth-method-settings-service.test.ts`, `src/lib/server/services/auth-method-settings-service.integration.test.ts`. Temporary fail-closed service gate before settings writes, including inside the transaction. Test-only dependency injection may exercise existing transaction behavior; production default must deny until trusted session/action-bound single-use proof consumption is implemented. No client-supplied proof accepted, no provider activation, no merge. This is a containment batch, not completed step-up authentication.
+
+
+### AUTH-SECURITY-STEPUP-PROOF-1
+Owner-approved security hardening, exact paths: `src/lib/server/models/admin-step-up-proof.ts`, `src/lib/server/auth/admin-step-up-proof.ts`, `src/lib/server/auth/admin-step-up-proof.test.ts`. Follow-up registration-only batch: `package.json` (test:models). Introduce hashed opaque one-time proof storage and atomic conditional consumption bound to canonical actor, trusted session identifier, action, proposed command digest, expiry and verified time. Maximum proof lifetime five minutes; expired proofs denied independently of TTL cleanup. No live proof issuer, provider activation, or wiring that bypasses the temporary service gate. Tests cover binding, malformed input, lifetime, replay and database filter semantics; real MongoDB concurrency/rollback acceptance remains a subsequent integration batch before production wiring. No merge or main changes.
+
+
+### AUTH-SECURITY-STEPUP-INTEGRATION-1
+Exact approved paths under the 2026-12-01 owner authorization: `src/lib/server/auth/admin-step-up-proof.integration.test.ts`, `package.json` (test:integration registration only). Exercise real MongoDB transactional conditional consumption, concurrency, rollback, expiry/freshness and binding mismatch on loopback manticore_test only. Random isolated fixtures and targeted cleanup. No live proof issuance, auth configuration or service wiring. Keep existing mutation gate closed. Verify exact-head CI before declaring acceptance.
+
+
+### AUTH-SECURITY-SESSION-BINDING-1
+Exact paths under owner security authorization: `src/lib/server/auth/auth-config.ts`, `src/lib/server/auth/auth-config.test.ts`, `package.json` (test:models registration). Generate random 256-bit non-authorizing session binding on successful canonical OAuth sign-in/sign-up JWT callback only. Preserve binding on ordinary JWT/session refresh; ignore client session update fields. Legacy sessions without binding are not silently upgraded. Expose only the non-secret identifier from authenticated token to session; future sensitive services must resolve it from server auth(), not request data. This is session identification, not fresh provider authentication or proof issuance. No activation or mutation gate changes. Test distinct logins, refresh/update, missing binding and invalid claim; exact-head CI required.
+
+
+### AUTH-SECURITY-STEPUP-CONSUMPTION-1
+Exact paths: `src/lib/server/services/auth-method-settings-service.ts`, `src/lib/server/services/auth-method-settings-service.test.ts`, `src/lib/server/services/auth-method-settings-service.integration.test.ts`. Replace temporary boolean verifier with validated session/action/command-bound proof consumption in the mutation transaction. Resolve actor and session binding together from server auth; optional opaque internal proof input, denied when absent; no public route accepts proof in this batch. Canonical command digest includes revision, sorted methods, actor and reason. Abort transaction on proof denial, CAS failure or audit failure after writes. Unit tests may inject consumption; integration must exercise real persisted proof. No issuer, provider activation, merge or main changes. Exact-head CI required.
+
+
+### AUTH-SECURITY-STEPUP-CHALLENGE-1
+Exact paths: `src/lib/server/models/admin-step-up-challenge.ts`, `src/lib/server/auth/admin-step-up-challenge.ts`, `src/lib/server/auth/admin-step-up-challenge.test.ts`; registration-only `package.json`. Internal challenge and proof-issuance foundation only. Store hashes of random state and nonce, bind to canonical admin/session/provider subject/command, require active canonical admin and linked provider identity, require validated provider auth_time after challenge initiation (second precision) and within five minutes, consume challenge and persist opaque proof in same transaction. The trusted callback input is not a public request contract: only a future server-side OIDC adapter may provide claims after token signature/issuer/audience/expiry, state, nonce and PKCE verification. No routes, provider activation, live issuer, merge or main changes. Reference OpenID Connect Core 1.0 sections 3.1.2.1 and 3.1.3.7 (https://openid.net/specs/openid-connect-core-1_0.html). Unit tests verify freshness and binding filters; integration and adapter acceptance remain required.
+
+
+### AUTH-SECURITY-STEPUP-CHALLENGE-INTEGRATION-1
+Exact paths: `src/lib/server/auth/admin-step-up-challenge.integration.test.ts`, `package.json` (test:integration registration only). Test real challenge creation and atomic proof issuance using synthetic validated callback claims on loopback manticore_test only. Cover linked identity, mismatched actor/session/provider/subject/state/nonce, stale auth_time, revoked grants, concurrent callback replay, hashed storage and proof consumption. Use isolated random fixtures and targeted cleanup. No provider calls, live issuer, bootstrap, main changes or merges. Exact-head CI required. Synthetic claims do not establish live OIDC adapter acceptance.
+
+
+### AUTH-SECURITY-GOOGLE-STEPUP-ADAPTER-1
+Owner-authorized security scope: first batch `package.json`, `package-lock.json` (promote existing locked transitive jose 6.2.18 to exact direct dependency, no new downloaded package/version); second batch `src/lib/server/auth/google-step-up-adapter.ts`, `src/lib/server/auth/google-step-up-adapter.test.ts`, `package.json` (test registration). Implement internal Google authorization-code/PKCE adapter with fixed Google endpoints, trusted configured redirect, random state/nonce supplied by challenge, callback issuer/state validation, code exchange, JOSE RS256 signature/JWKS, issuer/audience/authorized party/expiry/nonce/auth_time checks. Request essential auth_time; Google documents select_account rather than guaranteed forced login, so reject stale/missing authentication rather than infer freshness. Apple remains unsupported for step-up pending separately verified provider capability. No public routes, provider requests in tests, real credential configuration, activation or merge. References: https://developers.google.com/identity/openid-connect/reference and https://openid.net/specs/openid-connect-core-1_0.html. Synthetic signed-token tests required; live provider acceptance remains separate.
+
+
+### AUTH-SECURITY-GOOGLE-STEPUP-FLOW-1
+Exact paths: `src/lib/server/auth/google-step-up-flow.ts`, `src/lib/server/auth/google-step-up-flow.test.ts`, `package.json` (test registration only). Internal orchestrator connects accepted Google configuration, authenticated canonical admin session, validated settings command, database challenge, encrypted expiring browser attempt and verified callback. Derive a dedicated AES-256 key with HKDF from AUTH_SECRET; authenticated JWE binds actor/session/state/nonce/PKCE verifier to client and fixed callback; reject malformed/expired/changed-session attempts before exchange. Resolve real session/admin/settings and readiness on server; deny start and completion by default while provider readiness is false. No public endpoint, cookie wiring, activation, real provider calls or merge. Test via isolated internal dependencies; no raw credentials or proof in URLs. A subsequent route batch must implement secure HttpOnly SameSite cookie transport and CSRF/rate limiting before external exposure.
+
+
+### AUTH-SECURITY-STEPUP-HTTP-GUARDS-1
+Exact paths: `src/lib/server/models/admin-step-up-rate-limit.ts`, `src/lib/server/auth/admin-step-up-http.ts`, `src/lib/server/auth/admin-step-up-http.test.ts`; registration-only `package.json`. Add internal HTTPS configured-origin validation for JSON mutations, exact same-origin request checks, secure HttpOnly SameSite=Lax host-only cookie options, fixed safe return path, and shared MongoDB-backed per-admin per-action fixed-window rate limits (start 5 and callback 10 per five minutes, fail closed on storage errors). No routes exposed yet. Unit tests plus subsequent real database concurrency tests. Do not enable providers or merge.
+
+
+### AUTH-SECURITY-STEPUP-HTTP-INTEGRATION-1
+Exact paths: `src/lib/server/auth/admin-step-up-http.integration.test.ts`, `package.json` (test:integration registration only). Verify real MongoDB concurrent per-actor/action rate limiting, persisted counts, new window and isolated actor behavior. Use fixed injected clock, random actors, loopback manticore_test only and targeted cleanup. No route exposure, activation, production data or merge. Exact-head CI required.
+
+
+### AUTH-SECURITY-STEPUP-ROUTES-1
+Exact implementation paths: `src/lib/server/auth/admin-step-up-route-handlers.ts`, `src/app/api/admin/auth-methods/step-up/route.ts`, `src/app/api/admin/auth-methods/step-up/callback/route.ts`. POST initiation requires canonical admin, configured HTTPS origin, bounded JSON, shared start rate limit; GET callback requires canonical admin, configured destination, original secure attempt cookie and callback rate limit. Use fixed Google authorization URL from internal flow, short-lived host-only HttpOnly cookies, fixed same-origin completion redirect, no proof or token in URL/JSON, no-store and no-referrer. Clear stale proof when starting and clear attempt on callback. Existing provider readiness remains fail-closed; no live activation. Subsequent exact-path test registration and PATCH consumption batch required before acceptance. No main changes or merge.
+
+
+### AUTH-SECURITY-STEPUP-ROUTE-TESTS-1
+Exact paths: `src/lib/server/auth/admin-step-up-route-handlers.test.ts`, `package.json` (test:models registration only). Exercise real NextRequest/NextResponse handlers with synthetic internal dependencies; test exact origin, admin authorization, rate limits, bounded body, fixed redirect, secure cookie creation/clearing, missing/expired proof and non-disclosure. No real provider calls or activation. Subsequent PATCH integration remains separately scoped. Exact-head CI required; no merge.
+
+
+### AUTH-SECURITY-STEPUP-PATCH-1
+Exact paths: `src/app/api/admin/auth-methods/route.ts`, `src/app/api/admin/auth-methods/route.test.ts`, `src/lib/server/auth/admin-step-up-route-handlers.ts` (export existing bounded JSON reader for reuse only). Require configured HTTPS origin and same-origin JSON request, current admin, bounded validated body, and exactly one syntactically valid proof from the secure cookie only; never accept proof via body or query. Pass proof to transaction-enforced service. Clear proof cookie after delegation regardless of service outcome; never echo proof. Preserve GET contract and status mapping. Add regression coverage for missing/malformed/duplicate proof, cross-origin, body injection, and cookie clearing on success/failure. No provider activation or merge; exact-head CI required.
+
+
+### AUTH-SECURITY-BOOTSTRAP-ATTRIBUTION-1
+Owner-approved controlled one-time exception to section 72.3: the initial admin assignment is authorized out of band by the deployment owner; the verified OAuth callback is only the execution boundary, not a user self-grant. Exact paths: `src/lib/server/models/access-grant.ts`, `src/lib/server/services/first-admin-oauth-transaction.ts`, `src/lib/server/services/first-admin-bootstrap-service.ts`. Record grant origin `first-admin-bootstrap` with null user grantor and system audit actor; ordinary grants retain a required user grantor. Settings updatedBy is null for system bootstrap; target identifies the recipient and audit scope identifies provider. Keep replay and readiness controls. Follow-up exact paths `src/lib/server/models/access-grant.test.ts`, `src/lib/server/services/first-admin-oauth-transaction.integration.test.ts`, `src/lib/server/services/first-admin-bootstrap-service.integration.test.ts` to assert attribution and rollback. Separate explicit deployment arming gate and identity binding still required; no live bootstrap, activation or merge.
+
+
+### AUTH-SECURITY-BOOTSTRAP-ARMING-1
+Under owner-approved controlled bootstrap hardening, exact implementation paths: `src/lib/server/auth/first-admin-bootstrap-authorization.ts`, `src/lib/server/services/first-admin-oauth-transaction.ts`, `src/lib/server/services/first-admin-bootstrap-service.ts`. Require explicit server deployment authorization (`MANTICORE_BOOTSTRAP_ARMED=true`, `MANTICORE_BOOTSTRAP_PROVIDER`, `MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT`, `MANTICORE_BOOTSTRAP_EXPIRES_AT` as canonical UTC ISO timestamp no more than 30 minutes ahead), exact case-sensitive verified provider subject, configured verified owner email, existing readiness gates and permanent database replay protection. CLI checks the exact pinned linked provider identity. Recheck expiry/authorization inside transaction and immediately before privileged writes; abort on expiry after writes. No secret or subject output. Exact test batches: `src/lib/server/services/first-admin-oauth-transaction.test.ts`, `src/lib/server/services/first-admin-bootstrap-service.test.ts`, then both corresponding `.integration.test.ts` files; synthetic isolated arming environment only. No real environment values, activation, bootstrap execution, main or merges. Exact-head CI required. Deployment owner must independently obtain verified provider subject and authorize a short-lived window, not use a user-provided claim or email alone.
+
+
+### AUTH-SECURITY-READINESS-EVIDENCE-1
+Exact paths: `src/lib/server/auth/auth-provider-acceptance.ts`, `src/lib/server/auth/auth-method-readiness.ts`, `src/lib/server/auth/auth-method-readiness.test.ts`. Implement strict server-only verification of an externally Ed25519-signed Google acceptance record from trusted deployment configuration, bound to deployment ID, release SHA, configuration revision, HTTPS origin and Google client ID fingerprint; explicit bounded validity (max 30 days), complete unique required gate evidence references and verification timestamps. Reject absent, expired, malformed, mismatched or tampered evidence; never return raw evidence, key, subject, origin, client ID, signature or credentials in readiness output. Deployment owner must maintain independent signing custody and reissue evidence on deployment/configuration change. No generated acceptance, signing private key, credentials, live provider calls, environment changes or activation. This batch validates evidence and reports diagnostics only: retain canEnable false until explicit rollout acceptance and outstanding security/rollback/combined verification are completed. Apple and OTP remain blocked. Synthetic ephemeral signing keys in tests only; exact-head CI required. No merges.
+
+
+### AUTH-SECURITY-SETTINGS-PREVIEW-1
+Exact paths: `src/lib/server/auth/auth-method-preview-handler.ts`, `src/app/api/admin/auth-methods/preview/route.ts`, `src/lib/server/auth/auth-method-preview-handler.test.ts`; `package.json` registration of preview test only. Implement read-only canonical-admin same-origin bounded JSON POST preview using existing snapshot and command validator; strict proposed command, revision conflict, readiness enforcement and before/after enabled/order/effective availability, no mutation or proof issuance. Return no secrets or provider evidence; no-store. Preview is advisory, never authorization to save; PATCH must still independently validate current revision/readiness and consume fresh proof. Synthetic handler tests for authorization, origin, validation, readiness, conflicts and exact diff. Version history and rollback are separate batches. No activation, bootstrap execution, merge or main change.
+
+
+### AUTH-SECURITY-SETTINGS-HISTORY-1
+Exact implementation paths: `src/lib/server/models/audit-event.ts`, `src/lib/server/services/auth-method-settings-service.ts`; test batch `src/lib/server/services/auth-method-settings-service.test.ts`, `src/lib/server/services/auth-method-settings-service.integration.test.ts`, `src/lib/server/models/audit-event.test.ts`. Store strict before/after settings snapshots in the existing append-only audit event atomically with proof consumption and revision CAS. Validate complete four-method catalogue, unique positions, consecutive safe revisions and successful auth settings audit attribution. Unique partial index on resulting revision for versioned records; legacy audit events without snapshots remain readable but are not invented or restorable. No credentials, evidence, sessions or proofs stored in snapshots. Bootstrap writers, history read API and rollback workflow will be separately scoped; no activation, production migration, bootstrap execution or merge. Exact-head CI required.
+
+
+### AUTH-SECURITY-BOOTSTRAP-HISTORY-1
+Exact implementation paths: `src/lib/server/models/audit-event.ts`, `src/lib/server/services/first-admin-oauth-transaction.ts`, `src/lib/server/services/first-admin-bootstrap-service.ts`. Record a separate system-attributed `auth.methods.bootstrapped` version event with target auth_method_settings/primary, bootstrap_owner scope and canonical recipient ID, strict before/after consecutive revisions, within the same transaction as settings, grant and permanent bootstrap marker. Keep the existing marker unchanged. Verify CAS result revision and catalogue before recording. Exact test paths: `src/lib/server/models/audit-event.test.ts`, both first-admin service `.integration.test.ts` files. Test rollback, attribution, concurrency and target-specific cleanup in loopback manticore_test. No history fabrication, actual bootstrap execution, provider activation, migration, merge or main changes. Exact-head CI required.
+
+
+### AUTH-SECURITY-HISTORY-READ-1
+Exact paths: `src/lib/server/auth/auth-method-history-handler.ts`, `src/app/api/admin/auth-methods/history/route.ts`, `src/lib/server/auth/auth-method-history-handler.test.ts`; `package.json` test:models registration only. Canonical active-admin-only GET, bounded descending revision cursor (20 transitions maximum per page), exact query validation, projected immutable version records only, strict validation of revisions, method catalogue, actors, timestamps and reasons; reject corrupt records and unknown query fields. No raw audit dump, secrets, identity subjects, proofs or provider acceptance artifacts. Legacy records without snapshots are excluded; do not invent history. Read-only repository also supports future restoration from validated recorded snapshots, but no mutation in this batch. No-store; test authorization, cursor, projection/validation and failure handling. No activation, bootstrap execution, merge or main changes. Exact-head CI required.
+
+
+### AUTH-SECURITY-SETTINGS-ROLLBACK-1
+Under the existing owner-approved security scope, add an optional explicit `rollbackRevision` to the validated settings command, require an older recorded revision, bind it to the exact fresh step-up command digest, and validate supplied methods against canonical immutable history within the same transaction before consuming proof or modifying settings. Restore as a new consecutive revision; no rewinding/deleting history, no readiness bypass, no implicit rollback from a reason string. Record the source revision in immutable audit metadata, only on successful user settings updates. Exact foundation paths: `src/lib/server/auth/auth-method-settings-command.ts`, `src/lib/server/services/auth-method-settings-service.ts`, `src/lib/server/models/audit-event.ts`; tests `src/lib/server/services/auth-method-settings-service.test.ts`, `src/lib/server/services/auth-method-settings-service.integration.test.ts`, `src/lib/server/models/audit-event.test.ts`. Subsequent exact contract paths: `src/app/api/admin/auth-methods/route.ts`, `src/lib/server/auth/google-step-up-flow.ts`, `src/lib/server/auth/auth-method-preview-handler.ts`, `src/lib/server/auth/auth-method-history-handler.ts` and respective existing tests. Preview and step-up must check recorded snapshot before proceeding; PATCH independently rechecks inside transaction. Legacy records without snapshots cannot be restored. No activation, live bootstrap, main or merge. Exact-head CI required.
+
+
+### AUTH-SECURITY-SINGLE-BRANCH-INTEGRATION-1
+Single-account development: consolidate the reviewed frontend source from `4adf42634b30558f9aeae63575990d44cd9801eb` into the current hardened backend branch, without merging either PR or changing main. Preserve backend test registration, dependencies and all security commits. Exact paths: `src/app/admin/page.tsx` (authentication navigation only), `src/app/admin/settings/authentication/page.tsx`, `src/components/admin/auth-method-settings.tsx`, `src/components/admin/auth-method-settings.test.tsx`, `package.json` (test:admin-ui script only). Existing CI workflow already runs the UI suite when present. The consolidated PR #9 becomes the full-stack review candidate; PR #11 remains intact as an archival source until combined verification and disposition. Verify exact changed paths and combined CI; no production configuration, provider activation, bootstrap execution or merge.
+
+
+### AUTH-SECURITY-CONSOLIDATED-REVIEW-1
+Exact paths: `docs/PROJECT_MANIFEST.md`, `docs/API_CONTRACTS.md`, `docs/MASTER_STATE.md`, `docs/BATCH_LOG.md`. Reconcile the now-verified combined authentication implementation and document outstanding live acceptance/security gates. Single active development branch and one milestone PR; preserve historical records as superseded rather than silently discard security evidence. No provider activation, bootstrap execution, main changes or merge. No code or dependency changes in this batch.
+
+
+### OWNER-DIRECTION-CONTINUITY-1 (2026-12-01)
+Owner wants the entire extensive Manticore marketplace delivered, without relying on their recollection of chats or requiring them to manage technical progress. Requirements are the minimum standard; proactively identify beneficial missing capabilities and improve implementation quality without silently changing approved business policies, commercial scope or security boundaries. Exact documentation paths: `AGENTS.md` (new concise repository entry point for future development sessions), `docs/MASTER_STATE.md` (continuity pointer). Preserve canonical requirements, manifest-first safety, traceability, verification and approval boundaries. Work in coherent milestones composed of authorized batches. No application, dependency, main, deployment or merge changes.
+
+
+### WHOLE-SITE-BASELINE-RECONCILIATION-1 (2026-12-01)
+Owner directed a complete requirements audit and continuation of its findings. Documentation-only scope on the single active branch: `docs/PROJECT_MANIFEST.md` (this scope record), `docs/REQUIREMENTS_TRACEABILITY.md` (current cross-domain gap baseline and next requirement-level work), `docs/MASTER_STATE.md` (current handoff), `docs/DEPENDENCY_MAP.md` (reconcile dependency-ready work with §47.9), `docs/QA_CHECKLIST.md` (combined authentication automated evidence and remaining acceptance), `docs/BATCH_LOG.md` (audit evidence and limitations). Preserve historical records; clearly supersede stale statements and distinguish actual source, automated test, live acceptance and gated scope. No new product policy, source code, dependencies, secrets, provider activation, bootstrap, main integration or deployment. Do not assert every individual requirement is audited or invent a completion percentage. Acceptance: all six paths only; cross-document alignment; exact reference baseline and CI evidence; explicit next action and unverified gates. This authorization does not approve subsequent application code paths; propose the smallest dependency-ready batch after source review.
+
+
+### AUTH-SECURITY-CALLBACK-COOKIE-REVIEW-1 (2026-12-01)
+Corrective work within AUTH-SECURITY-STEPUP-ROUTES-1 and AUTH-SECURITY-STEPUP-ROUTE-TESTS-1: exact source paths `src/lib/server/auth/admin-step-up-route-handlers.ts` and its existing `.test.ts` only. Deny duplicate, malformed and oversized attempt cookies before exchange; preserve secure cookie clearing and valid single-cookie flow. No changes to readiness, authorization, providers, bootstrap or dependencies. Code commit `09a1443c9ed018baf1f0bdae21ce48d9f691f478`; exact-head CI not yet observed at the first check. Documentation follow-up uses existing whole-site reconciliation and consolidated review records.
+
+### SELLER-APPLICATION-TRANSACTION-1 — proposed next batch, not yet approved
+Proposed exact paths: `src/lib/server/services/seller-application-service.ts`, `src/lib/server/services/seller-application-service.test.ts`, `src/lib/server/services/seller-application-service.integration.test.ts`; separate `package.json` test-registration-only batch. Reuse existing SellerApplication model, strict applicant input, transition policy, submission command and AuditEvent model. Start with submit/resubmit of an existing owned draft or needsInformation application: obtain trusted session account, recheck active account and owner in transaction, compare expected status plus document revision/updatedAt or equivalent concurrency token (avoid ABA), validate full resulting document, write application and immutable audit atomically; fail closed on conflicts, malformed inputs and audit/storage failures. No new application creation, approvals, profile/grant issuance, KYC claims, endpoints or live provider activation in this initial batch. Test cross-owner, inactive account, invalid states, stale concurrent submissions, audit rollback and safe results; integration loopback only. A complete onboarding milestone additionally requires safe draft creation, reviewer start/review, approved evidence policy, tenant-scoped seller grant/profile linkage and protected UI/API. Preserve owner approval for new exact paths and no live activation.
+
+
+### SELLER-APPLICATION-TRANSACTION-1 — approved continuation (2026-12-01)
+Owner's "Continue" immediately following the specific proposed batch authorizes those three service/test paths and separate package.json test registration. Internal provider-independent service only; no new routes or activation. Strict input: applicationId, expectedUpdatedAt (canonical UTC ISO timestamp from previously read application), businessName and sellerType. Actor is derived from server session; in-transaction active-account and owned application lookup. Use exact owner/status/updatedAt CAS, monotonically advance updatedAt (including equal-millisecond updates), validate the complete resulting document before persistence and append actor-attributed audit in the same transaction. The timestamp is a concurrency token, not immutable applicationVersion history; subsequent writers must preserve its monotonicity. Do not return reviewer metadata or audit internals. Scope excludes concurrent account revocation serialization beyond active-account snapshot check, to be addressed before live acceptance. Existing approval and no-merge/no-provider-activation boundaries remain. Supporting records: master state, batch log, traceability, QA, dependency map and API contracts where relevant.
+
+
+### SELLER-APPLICATION-TRANSACTION-1 — implementation evidence
+Three authorized source/test files committed at `5b6c949762f7d9605bb235c5d2a5cade065397f9`; separate test registration `990347d6bb3f1ef202ef4af317028be4b9fae144`. Changed paths compared and scope preserved. CI not yet observed at time of entry; status implemented, unverified. No new dependencies or lockfile changes. Follow current handoff before proposing additional paths.
+
+
+### WHOLE-SITE-REQUIREMENTS-EXPANSION-1 — owner continuation (2026-12-01)
+Owner said Continue immediately after the §1–72 missing-requirements audit and proposed §§73–84. Authorize documentation incorporation and correction only; do not infer authorization for optional commercial features, new providers, new legal commitments or production rollout. Exact paths: docs/PROJECT_MANIFEST.md (scope/evidence), docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md (correct contradictions and add §§73–84 with individually identifiable requirements, phase and acceptance), docs/REQUIREMENTS_TRACEABILITY.md (register new IDs and verified seller CI), docs/MASTER_STATE.md, docs/DEPENDENCY_MAP.md, docs/QA_CHECKLIST.md, docs/BATCH_LOG.md (continuity/evidence). Preserve §47.9, §72 exclusions, prior source evidence, all existing requirements and no-merge/no-activation/no-live-bootstrap boundaries. Optional business extensions remain candidates pending separate decisions; mandatory safety and applicable legal controls are not optional. No application or dependency changes in this batch. Verify exact path scope, unique new IDs, headings, conflict corrections, unchanged historical content outside targeted replacements, and exact-head CI when available. Resume seller draft creation/read after this documentation batch without re-auditing completed work.
+
+
+### WHOLE-SITE-REQUIREMENTS-EXPANSION-1 — implementation record
+Canonical revision `58cfb3bcb010364b51e35c5d5957361b6af087af` contains 84 consecutive numbered sections and 40 distinct extension IDs, checked programmatically; 16 targeted replacements correct obsolete authentication workflows, stale scope references and historical status language. Supporting six records synchronized in follow-up documentation commit. Seller submission prior exact-head CI 46657778726 and 46658003665 succeeded. New documentation CI pending observation. Optional commercial features are recorded candidates, not authorized implementation; new code paths require separate manifest scope. No application/dependency changes or live activation.
+
+
+### SELLER-APPLICATION-DRAFT-READ-1 — approved dependency-ready continuation (2026-12-01)
+Owner continued after the requirements expansion and next milestone of seller application creation/retrieval. Exact source/test paths: existing src/lib/server/services/seller-application-service.ts, seller-application-service.test.ts and seller-application-service.integration.test.ts (same directory). Supporting records: docs/PROJECT_MANIFEST.md, docs/MASTER_STATE.md, docs/BATCH_LOG.md, docs/REQUIREMENTS_TRACEABILITY.md, docs/QA_CHECKLIST.md, docs/API_CONTRACTS.md and docs/DEPENDENCY_MAP.md. No routes, schema or dependency changes. Implement internal create and latest-owned read with strict applicant input, canonical session ID, transaction-local active account, explicit applicant-safe DTO, one-active and unique version indexes, atomic draft + audit, safe conflict on duplicate inserts, and no reviewer notes/identity/grants in response. Permit first draft and new version after withdrawal only; rejected/approved/other active states block new draft (rejection reapplication/appeal policy not yet decided; no approval bypass). Preserve historical application versions and submission CAS. Require integration tests for ownership, concurrency, audit rollback, withdrawal version increment, rejected/approved denial and safe output. Correct test-only monotonic timestamp fixture if needed. No live provider/operation activation, no bootstrap, no main merge. SEC-EXT-03 concurrent revocation ordering and full guided onboarding/agreements/KYC remain pre-live gaps.
+
+
+### SELLER-APPLICATION-DRAFT-READ-1 — implementation evidence
+Exact three source/test paths changed at `bb24a6469a932c2c964d4d064ce782d344295ba1`; existing registration reused, no dependencies/schema/routes. Source CI 46662072889 in progress at first check. Prior requirements baseline CI 46661335574 success. Supporting records updated. Next save/edit and withdrawal requires exact scope; no merge, activation, bootstrap or live approval.
+
+
+### SELLER-APPLICATION-EDIT-WITHDRAW-1 — owner continuation (2026-12-01)
+Existing three service/test paths from SELLER-APPLICATION-DRAFT-READ-1 only; supporting manifest, master state, batch log, traceability and QA records. Owner continued after the recorded next batch. Prior source CI 46662072889 and documentation head 4ea1a3113d4a5ee6b1dcb2b2a39bc7186768a57b CI 46662294201 succeeded. Internal edit of owned draft only (strict businessName/sellerType), withdrawal of submitted only per existing transition policy; do not change review or reapplication policy. Use trusted actor, active account, ownership, exact status/token CAS, strictly monotonic updatedAt, full document validation, atomic audit, safe DTO. Test malformed/foreign/inactive/stale/wrong-state, racing mutations and audit rollback. No new schema/routes/dependencies, approval/grant, live activation, bootstrap or merge. Concurrent revocation ordering remains pre-live blocker.
+
+
+### SELLER-APPLICATION-REVIEW-START-1 — owner continuation (2026-12-01)
+Owner continued after the explicit administrator-side review milestone. Existing exact source paths only: `src/lib/server/services/seller-application-service.ts`, its `.test.ts` and `.integration.test.ts`. Prior edit/withdraw CI 46663035872 completed successfully. Implement internal submitted → underReview only, using canonical session ID, transaction-local active account and unscoped active admin grant, existing transition policy, exact target/status/updatedAt CAS, strictly monotonic token, full document validation and atomic attributed audit. Do not set reviewedBy/reviewedAt until a decision, consistent with existing model; audit identifies start actor. Return safe status/token only. Test malformed inputs, ordinary/support/scoped/revoked actors, invalid states, stale token, concurrent applicant withdrawal vs review, and audit rollback. No new routes, decisions, approval, grant issuance, KYC or provider activation. Concurrent revocation serialization remains pre-live SEC-EXT-03; do not expose this internal service to live operations. Supporting continuity/traceability/QA records in separate batches; no merge, deployment or bootstrap.
+
+
+### SELLER-APPLICATION-REVIEW-DECISION-1 — owner continuation (2026-12-01)
+Owner continued after review decision milestone; previous source CI 46663728939 passed. Exact existing paths: src/lib/server/services/seller-application-service.ts and its .test.ts and .integration.test.ts. Internal underReview → needsInformation/rejected only; strict command and reason 8–500 trimmed characters to fit immutable audit reason, non-sensitive internal rationale only (no evidence documents, credentials or personal identifiers). Canonical session, active account and unscoped active admin grant rechecked in transaction; deny applicant reviewing own application at start and decision. Exact status/token CAS and monotonic timestamp, full document validation, actor/date/current decision reason and same-transaction immutable decision audit; preserve reason in audit when resubmission clears mutable metadata. Return status/token only; existing applicant projection remains private-safe. Actionable applicant-facing feedback requires separate explicit evidence categories and safe-message contract; do not expose raw internal note or invent KYC obligations. Test invalid/injected approvals, unauthorized/self review, wrong state/stale token, races, audit rollback, resubmission history, no profile/grant creation and no note leakage. No new routes, schema, dependencies, activation, merge or bootstrap. SEC-EXT-03 revocation ordering, reviewer assignment, evidence/agreements and reapplication/appeal policy remain pre-live gates. Supporting master/batch/traceability/QA records separately.
+
+
+### SELLER-APPLICATION-ADMIN-READ-1 — owner continuation
+
+Authorized existing paths:
+- src/lib/server/services/seller-application-service.ts
+- src/lib/server/services/seller-application-service.test.ts
+- src/lib/server/services/seller-application-service.integration.test.ts
+
+Internal administrator-only application queue and detail reads.
+Require canonical active account and unscoped active administrator
+grant. Exclude private drafts. Use strict input, explicit projections,
+bounded cursor pagination, deterministic ordering and fail-closed
+storage behavior. Do not expose internal rationale or reviewer identity.
+
+No approval, grant issuance, new routes, dependencies, deployment,
+provider activation, bootstrap or main merge.
+
+
+### SELLER-APPLICATION-FEEDBACK-1A — foundation
+
+Exact source paths:
+- src/lib/server/models/seller-application.ts
+- src/lib/server/models/seller-application.test.ts
+- src/lib/server/services/seller-application-service.ts
+
+Introduce bounded applicant feedback codes for existing
+businessName and sellerType fields only.
+Separate feedback from private decisionNote.
+Legacy records without feedback remain readable.
+Nonempty feedback permitted only in needsInformation.
+Clear current feedback atomically on resubmission.
+No invented KYC requirements, new routes, live activation,
+seller approval, deployment, bootstrap or merge.
+
+Subsequent batch: controlled review-command feedback writes,
+owned retrieval, integration tests and audit history.
+
+
+### SELLER-APPLICATION-FEEDBACK-1B — owner continuation
+
+Previous foundation head:
+96fadd843251f036aba1044e6568653526b8ccef.
+CI 46699788892 verified before implementation.
+
+Exact implementation and test paths:
+- src/lib/server/services/seller-application-service.ts
+- src/lib/server/services/seller-application-service.test.ts
+- src/lib/server/services/seller-application-service.integration.test.ts
+- src/lib/server/models/audit-event.ts
+- src/lib/server/models/audit-event.test.ts
+
+Require controlled nonempty feedback for new information requests.
+Reject feedback on rejection decisions.
+Persist feedback atomically with the review and audit record.
+Expose a separate applicant-owned, active-account-only feedback read.
+Retain legacy compatibility and private administrator rationale.
+No KYC approval, seller grants, new routes, live activation,
+bootstrap, deployment or main merge.
+
+
+### SELLER-VERIFICATION-EVIDENCE-1 — owner continuation
+
+Previous feedback workflow:
+ee0d804bb5c45ab593b064d356a0f80bc3f2cd69.
+Exact-head CI 46700670830 verified successfully.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact implementation paths:
+- src/lib/server/auth/seller-verification-policy.ts
+- src/lib/server/auth/seller-verification-policy.test.ts
+- package.json (existing test registration only)
+
+Supporting development records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement a pure server-side verification requirement evaluator.
+Require explicit market, seller type, policy identity/revision,
+application identity/version and verification subject revision.
+Reject malformed, foreign, duplicate and mismatched evidence.
+Evaluate missing, pending, rejected, revoked, expired and stale
+evidence using explicit server-supplied time.
+
+No assumed country-specific requirements or legal thresholds.
+No raw documents, uploads, external verification providers,
+database migrations, live approvals, grants, routes, dependencies,
+deployment, bootstrap or main merge.
+
+This evaluator is not approval authorization. Trusted policy
+publication, evidence persistence, subject-revision ownership,
+reviewer authorization, retention and secure storage are later gates.
+
+
+### SELLER-VERIFICATION-POLICY-PERSISTENCE-1 — owner continuation
+
+Previous evaluator:
+1f07cc9a0083c7080017e1b92101ed41b21bb1c8.
+CI 46701389534 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-verification-policy.ts
+- src/lib/server/models/seller-verification-policy.test.ts
+- src/lib/server/auth/seller-verification-policy.ts
+  (export existing shared validation schema only)
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Create immutable market/seller-type policy identities and
+append-only policy revision records. Reuse evaluator validation.
+Require author attribution and bounded change rationale.
+Enforce unique identity scope and unique revision per policy.
+
+Every stored revision remains unpublished in this batch.
+No active-policy pointer, publication service, real legal rules,
+provider integration, sensitive documents, approval, grants,
+live migration, deployment, bootstrap or main merge.
+
+Next: transactional policy creation/revision management,
+publication approval, effective-policy resolution and tests.
+
+
+### SELLER-VERIFICATION-POLICY-MANAGEMENT-1 — owner continuation
+
+Previous persistence head:
+15da6b750bcc39739cc30b27546b458623edf316.
+CI 46702292160 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized source paths:
+- src/lib/server/services/seller-verification-policy-service.ts
+- src/lib/server/services/seller-verification-policy-service.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal administrator-only candidate policy creation
+and append-only revision management.
+
+Use canonical server actor, active account, unscoped admin grant,
+strict input, market/entity scope validation, expected revision,
+unique database indexes and atomic attributed audit.
+
+Revision zero permits initial creation only.
+Existing policies require exact latest revision.
+Return safe policy/revision identifiers, not internal rationale.
+
+No publication, activation, provider integration, legal approval,
+seller approval, raw documents, routes, new dependencies,
+bootstrap, deployment or main merge.
+
+Concurrent authorization revocation ordering, sensitive-operation
+step-up, database permission enforcement and MongoDB integration
+verification remain mandatory before exposing this service.
+
+
+### SELLER-VERIFICATION-POLICY-INTEGRATION-1 — owner continuation
+
+Previous management head:
+8a7b35260180b8aab862db35c9693efb08ad124f.
+CI 46702920384 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-policy-service.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify actual MongoDB policy transactions, concurrent creation,
+competing revisions, historical integrity, actor attribution,
+unauthorized access denial and atomic audit rollback.
+
+Use unique synthetic fixtures and loopback manticore_test only.
+Remove only test-owned fixtures during cleanup.
+No production service changes, dependencies, migrations,
+publication, activation, approval, bootstrap, deployment or merge.
+
+Next: controlled publication contract and effective-policy
+resolution, with publication remaining fail-closed until
+required authorization and approval evidence exist.
+
+
+### SELLER-VERIFICATION-POLICY-PUBLICATION-1 — owner continuation
+
+Previous integration head:
+68a8bbb6364982a8c4b645a4be50cae5f177e555.
+CI 46703500337 verified before implementation.
+
+Canonical requirements: §§49.3, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-verification-policy.ts
+- src/lib/server/auth/seller-verification-policy.test.ts
+- src/lib/server/models/seller-verification-policy.ts
+- src/lib/server/models/seller-verification-policy.test.ts
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement append-only publication and withdrawal records
+with consecutive-sequence contract and exact revision binding.
+
+Add a pure structural revision selector consuming trusted
+server records. Never substitute the newest candidate for an
+explicitly published revision.
+
+Approval references are identifiers only, not proof of approval.
+No write service, authoritative effective-policy repository,
+publication activation, real market rules, seller approval,
+routes, dependencies, migrations, deployment or main merge.
+
+Future publication services must enforce genuine approval
+evidence, step-up, authorization, sequence concurrency,
+transactional audit and revocation ordering.
+
+
+### SELLER-VERIFICATION-POLICY-APPROVAL-1 — owner continuation
+
+Previous publication foundation:
+f504c6d87a4c5e1f42c434774688b63d5cdb95d7.
+CI 46704190271 verified before implementation.
+
+Canonical requirements: §§49.3, 49.7, 75/SEL-EXT-01.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-verification-policy.ts
+- src/lib/server/auth/seller-verification-policy.test.ts
+- src/lib/server/models/seller-verification-policy.ts
+- src/lib/server/models/seller-verification-policy.test.ts
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement immutable approval evidence and separate append-only
+revocation records. Bind approval to exact policy identity,
+revision, market and seller type.
+
+Require accountable approver, governance decision reference,
+approval timestamp and explicit validity expiration.
+Use conservative separation of policy author and approver.
+
+Add structural approval checks for published policy selection.
+Reject missing, mismatched, expired, revoked, future-dated
+and self-approved evidence. Reject publication preceding approval.
+
+These records and structural checks do not independently
+establish genuine legal approval or actor authorization.
+Trusted evidence ingestion, authoritative repository reads,
+approval/revocation services, step-up, transaction ordering,
+audit and approved governance decisions remain required.
+
+No live approval creation, publication, activation, seller
+approval, routes, provider integration, migrations,
+new dependencies, bootstrap, deployment or main merge.
+
+
+### SELLER-VERIFICATION-POLICY-PUBLICATION-SERVICE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+8dbc2390978d8cc56491d9f56581a48496e8e908.
+CI 46704894415 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-publication-service.ts
+- src/lib/server/services/seller-verification-publication-service.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal transactional publication and withdrawal
+with exact scope, expected sequence, trusted actor, active
+admin grant, approval and revocation reads, structural
+approval validation, append-only history and atomic audit.
+
+A mandatory trusted authorization adapter must enforce
+action-bound step-up, governance authorization and ordering
+against concurrent account/grant/approval revocation.
+No default permissive adapter exists.
+
+Existing auth.methods.update proofs cannot authorize
+seller verification publication.
+
+No HTTP routes, live authorization adapter, provider
+activation, real governance approval, migrations, seller
+approval, deployment, bootstrap or main merge.
+
+Synthetic tests exercise the transaction orchestration
+without claiming production governance acceptance.
+
+
+### SELLER-VERIFICATION-EFFECTIVE-POLICY-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+ee76db3ca54104fd3a73c0fc6ab13c27b16051a5.
+CI 46705691174 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-effective-policy.ts
+- src/lib/server/services/seller-verification-effective-policy.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal read-only effective-policy resolution
+using existing transactional repository infrastructure.
+
+Retrieve policy identity by exact market/entity scope.
+Retrieve latest publication sequence and its exact revision,
+approval evidence and revocation record.
+
+Reuse structural approval validation. Never fall back to
+older publications or unpublished candidate revisions.
+
+Require a trusted transaction-bound governance validator.
+No default permissive governance validator exists.
+
+Return a restricted policy snapshot without internal
+approver identity, governance evidence or private rationale.
+
+A resolved snapshot is not approval authorization.
+Sensitive mutations require fresh transactional validation
+and ordering against concurrent revocation/publication.
+
+No HTTP routes, real governance approval, production
+authorization adapter, policy activation, seller approval,
+new dependencies, migration, deployment or main merge.
+
+Next: MongoDB publication/resolution integration testing,
+then seller evidence lifecycle implementation.
+
+
+### SELLER-VERIFICATION-PUBLICATION-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+ca93579b838714fa500c1f8ec6d45fee0713ce2f.
+CI 46706486246 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-publication-service.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify actual MongoDB publication transactions, competing
+publication sequences, audit rollback, exact revision
+retrieval, withdrawal, approval expiration and revocation.
+
+Use uniquely scoped synthetic test fixtures exclusively.
+Require loopback manticore_test database.
+Clean up only test-owned records.
+
+Synthetic authorization and governance adapters are
+restricted to the integration test.
+
+No production service modifications, live approval,
+provider activation, migration, dependencies, routes,
+seller approval, deployment or main merge.
+
+After verified integration, advance to seller verification
+subject and evidence lifecycle.
+
+Production governance, step-up and concurrent authorization
+revocation ordering remain separate blocked acceptance gates.
+
+
+### SELLER-VERIFICATION-SUBJECT-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+4006355ab1b8db58cf10d0a4b4c9c7bc02ec8c65.
+CI 46707174846 verified before implementation.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-verification-subject.ts
+- src/lib/server/models/seller-verification-subject.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement an immutable, versioned verification subject
+linked to seller application, application version,
+owner account, market, seller type and source application
+modification timestamp.
+
+Retain historical subject revisions. Enforce positive
+safe integer versions and unique application/subject
+revision combinations.
+
+Keep subject records free of raw documents, personal
+identity numbers, bank details, credentials, approval
+flags and client privilege assertions.
+
+Provide a restricted projection compatible with the
+existing seller verification evaluator.
+
+The source application modification timestamp is
+conservative provenance, not a stable identity-specific
+revision. A later transactional lifecycle must establish
+which changes invalidate verification and distinguish
+material identity changes from ordinary workflow updates.
+
+Until that lifecycle exists, no subject is authoritative
+merely because a record passes model validation.
+
+No live writer, routes, seller approval, document upload,
+provider activation, dependency changes, migration,
+deployment or main merge.
+
+Next: immutable evidence submissions and review history,
+followed by transactional subject/evidence management.
+
+
+### SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+55da5ef1005efd23ed6071383fa03f247f9f0420.
+CI 46707923121 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-verification-evidence.ts
+- src/lib/server/models/seller-verification-evidence.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+
+Implement immutable evidence submissions and separate
+attributable review records. Bind evidence to application,
+application version, subject revision, policy identity,
+policy revision and requirement scope.
+
+Use opaque protected asset, authoritative source and
+rationale references. Exclude raw sensitive data.
+
+Require unique submission revisions and review sequences.
+Reject foreign review linkage, self-review, invalid
+chronology and injected authority in structural projection.
+
+Preserve evaluator compatibility and historical evidence.
+Trusted current-record selection, authorization, asset
+safety, source authenticity, consecutive revisions and
+review transition enforcement remain service responsibilities.
+
+No live writers, uploads, routes, providers, seller approval,
+migration, dependencies, deployment or main merge.
+
+Batch identifier correction:
+The earlier SELLER-VERIFICATION-EVIDENCE-1 identifier
+belongs to the pure evaluator milestone. Preserve that
+historical record. This persistence batch uses a new
+unique identifier. The earlier duplicate-name guard
+stopped before implementation.
+
+
+### SELLER-VERIFICATION-SUBJECT-SERVICE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+4823f2b2c94e8a422ebf00ba09f7c005bcb6230b.
+CI 46709187727 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/models/seller-application.ts
+- src/lib/server/auth/seller-application-input.ts
+- src/lib/server/services/seller-application-service.ts
+- src/lib/server/models/seller-verification-subject.ts
+- src/lib/server/models/seller-verification-subject.test.ts
+- src/lib/server/services/seller-verification-subject-service.ts
+- src/lib/server/services/seller-verification-subject-service.test.ts
+- package.json (test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+- docs/API_CONTRACTS.md
+
+Introduce a server-controlled application identity revision.
+Increment it when normalized business name or seller type
+changes through existing draft-edit or submission operations.
+Ordinary status and review changes do not increment it.
+
+Add a subject revision pointer to the application.
+Bind immutable subjects to the source identity revision.
+Use an application document write and expected subject
+revision for transactional subject creation.
+
+Restrict creation/replacement to owned active applications
+in draft or needsInformation state. Require trusted market
+authorization. Do not install a permissive default.
+
+Reuse the current subject only when application identity,
+market and seller type remain unchanged.
+
+Record subject creation and attributed audit atomically.
+Never accept client owner, seller type, approval or
+identity revision assertions.
+
+Legacy applications may initialize identity revision 1
+and subject revision 0 because this foundation has no
+prior production subject writer. Unbound historical subject
+records must fail closed, not be silently upgraded.
+
+No HTTP routes, live market authorization adapter,
+document upload, evidence acceptance, grants, migrations,
+deployment, provider activation or main merge.
+
+Database integration tests and concurrent account
+revocation ordering remain separate acceptance gates.
+
+
+### SELLER-VERIFICATION-SUBJECT-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+586fcc5c5979d13bf31dd74175ac0a46c3587afb.
+CI 46710333302 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-subject-service.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify actual MongoDB subject creation, concurrent
+requests, application ownership, material identity changes,
+ordinary workflow updates, subject reuse, market changes,
+audit rollback, immutable history and legacy initialization.
+
+Exercise the existing applicant edit, submission and
+administrator review services rather than replacing
+their behavior with synthetic implementations.
+
+Use only uniquely scoped synthetic fixtures in a
+loopback manticore_test database.
+
+Trusted market authorization is synthetic and restricted
+to the integration test.
+
+No production service modifications, providers, routes,
+uploads, approvals, migrations, dependencies, deployment
+or main merge.
+
+Next: transactional evidence submission and replacement.
+
+
+### SELLER-VERIFICATION-EVIDENCE-SUBMISSION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+811a481e8122bacf363fa04d8dce40a5eba3b491.
+CI 46711082383 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-evidence-submission-service.ts
+- src/lib/server/services/seller-verification-evidence-submission-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement internal transactional evidence submission and
+replacement with active applicant ownership, current
+subject identity revision and application lifecycle checks.
+
+Reuse the effective-policy resolver within the existing
+MongoDB transaction. Compare client expectations against
+trusted policy identity, revision and publication sequence.
+
+Require transaction-bound asset and market authorization
+and genuine governance validation. No permissive production
+default may be installed.
+
+Use latest evidence revision for the exact requirement and
+subject/policy scope. Reject stale versions and duplicate
+latest asset submissions.
+
+Advance the application's monotonic updatedAt token,
+append evidence and record attributed audit atomically.
+
+Every replacement starts pending. Never copy historical
+review status. Do not expose protected asset identifiers
+or reviewer/source metadata in the success projection.
+
+Authorization adapters must establish asset ownership,
+immutable content identity, safety, approved market scope
+and concurrent revocation ordering before production use.
+
+No upload, storage provider, live authorization adapter,
+HTTP endpoint, evidence acceptance, seller approval,
+migration, dependencies, deployment or main merge.
+
+Next: transactional evidence review and authoritative
+verification assessment, with database integration coverage.
+
+
+### SELLER-VERIFICATION-EVIDENCE-REVIEW-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+63a81937cc56f2d1216a24787ed4a94e2e49271b.
+CI 46712099947 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-evidence-review-service.ts
+- src/lib/server/services/seller-verification-evidence-review-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement transactional evidence acceptance, rejection
+and revocation with active platform-wide admin access,
+independent reviewer checks and current-record selection.
+
+Acceptance/rejection require an underReview application
+and the applicable effective verification policy.
+
+Revocation of current accepted evidence is permitted
+during underReview or needsInformation, even when its
+policy has been withdrawn. Require independent trusted
+authorization for every review or revocation.
+
+Pending evidence may be accepted or rejected.
+Accepted evidence may be revoked.
+Rejected and revoked evidence require replacement.
+
+Require protected source and rationale references.
+Require expiry when the applicable policy requires it.
+Never accept client-provided reviewer authority or time.
+
+Advance the parent application concurrency token,
+append immutable review and record audit atomically.
+
+Trusted authorization must verify source authenticity,
+protected asset identity, rationale, reviewer authority,
+action-bound step-up and concurrent revocation ordering.
+No permissive production adapter.
+
+This is a narrow onboarding review service, not a
+complete post-approval reverification/security incident
+workflow. Historical and post-approval revocation,
+approved source storage, escalation, authoritative
+assessment and database integration remain outstanding.
+
+No HTTP routes, live approvals, providers, credentials,
+uploads, migration, deployment or main merge.
+
+
+### SELLER-VERIFICATION-ASSESSMENT-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+045dfbb92640984eeef076c8a26724b052eb0c12.
+CI 46713174719 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-assessment-service.ts
+- src/lib/server/services/seller-verification-assessment-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement read-only internal assessment for active
+applicants and authorized platform administrators.
+
+Reuse existing transaction-bound repositories, policy
+resolution, subject/evidence projections and evaluator.
+
+Select current records from trusted storage, not client
+assertions or historical acceptance.
+
+Require trusted assessment-scope authorization,
+governance validation and accepted-evidence validity
+validation. No permissive production defaults.
+
+Reject malformed ownership, identity revision,
+evidence scope and review linkage.
+
+Resolve effective policy again after evidence validation
+to recheck time-based governance validity before evaluation.
+
+Return bounded requirement statuses and concurrency
+metadata without private assets, actors or rationale.
+
+Assessment is a point-in-time snapshot, not seller
+approval or an authorization token. Approval must
+revalidate inside its own transaction with revocation
+ordering and all other required gates.
+
+No HTTP routes, storage provider, live authorization
+adapter, approval, grants, migration, dependencies,
+deployment or main merge.
+
+Next: complete seller evidence workflow MongoDB
+integration, then versioned agreements and remaining
+seller onboarding dependencies.
+
+
+### SELLER-VERIFICATION-WORKFLOW-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+d7f5abc7248e18c6b0b4c06527c035bde91c0d89.
+CI 46714130739 verified successfully.
+
+Requirements: §§49.3, 49.7, SEL-EXT-01, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-verification-workflow.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify the complete connected verification workflow using
+actual MongoDB repositories and transactions.
+
+Cover subject creation, approved policy publication,
+evidence submission, concurrent attempts, rollback after
+actual audit writes, independent review, rejection,
+replacement, authoritative assessment, policy withdrawal
+and evidence revocation.
+
+Confirm that historical acceptance cannot authorize a
+replacement and that no seller profile or grant is created.
+
+Use unique synthetic fixture users, application, market,
+approval, assets, sources and rationale identifiers.
+
+All authorization adapters are test-only. Require the
+loopback manticore_test database before connection.
+Clean up only explicitly scoped synthetic fixtures.
+
+No production service modifications, providers,
+document uploads, live policy approval, seller approval,
+migrations, dependencies, deployment or main merge.
+
+Next: versioned seller agreement requirements,
+acceptance records and transactional acceptance.
+
+
+### SELLER-AGREEMENTS-FOUNDATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+41dbe57597054e0965e02ab5dee3e00622380012.
+CI 46714877707 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7, SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-agreement-policy.ts
+- src/lib/server/models/seller-agreement.ts
+- src/lib/server/models/seller-agreement.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+- docs/API_CONTRACTS.md
+
+Create immutable candidate agreement bundles for exact
+market/entity scope, with seller agreement and fee-term
+content references and SHA-256 digests, version, language,
+author, creation date and proposed effective date.
+
+Create immutable acceptance records bound to exact
+application, identity/subject revision, owner, signer,
+agreement version, content digests and effective date.
+
+Require opaque presentation and signer-authority evidence
+references and support applicable notice references.
+
+Provide a strict structural acceptance matching function.
+This function does not establish publication, legal
+validity, signer authority or actual notice delivery.
+
+Conservatively require exact-version acceptance for
+onboarding. No automatic inheritance across new versions.
+Allow advance acceptance only as structural history;
+future trusted services must authorize applicable notice,
+timing and signer authority.
+
+No actual commercial terms, fee rates, legal acceptance
+rules, approved market, publication writer, acceptance
+writer, external storage, HTTP routes, dependencies,
+live activation, deployment or main merge.
+
+Preserve historical agreement identifiers for later
+order, commission and financial snapshots.
+
+Next: governed agreement publication and effective
+resolution, then transactional acceptance.
+
+
+### SELLER-AGREEMENTS-PUBLICATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+d072d4a66cb6ca705ea0cb2702cabd629f1c679d.
+CI 46715847354 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/auth/seller-agreement-policy.ts
+- src/lib/server/models/seller-agreement.ts
+- src/lib/server/services/seller-agreement-publication-service.ts
+- src/lib/server/services/seller-agreement-publication-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/DATA_MODEL.md
+- docs/API_CONTRACTS.md
+
+Create immutable agreement publication history with
+exact market/entity scope, revision reference,
+version, consecutive sequence, actor, governance
+decision and server-recorded timestamp.
+
+Require active platform-wide admin authority and
+a mandatory transaction-bound authorization adapter.
+
+The adapter must independently validate approved
+legal/commercial terms, both content digests,
+separation of duties, applicable notice evidence,
+effective date, step-up and concurrent revocation.
+
+No permissive production adapter.
+
+Support immediate publication of an eligible revision
+whose proposed effective date has arrived.
+Future-dated candidates must not displace the current
+agreement. Scheduled publication is deferred.
+
+A new publication must advance the agreement version.
+Withdrawal does not restore older versions.
+Restoration requires a new governed revision.
+
+Resolve only the latest publication and its exact
+candidate, with fresh governance validation.
+A newer candidate is not automatically effective.
+
+Persist publication and attributable audit atomically.
+Preserve all historical agreement and acceptance records.
+
+No real terms, fee rates, notice periods, candidate
+management writer, acceptance writer, scheduled
+activation, external storage, HTTP routes, dependencies,
+deployment or main merge.
+
+Next: governed candidate creation and transactional
+agreement presentation/acceptance, then integration.
+
+
+### SELLER-AGREEMENTS-MANAGEMENT-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+bf132bd662b0865d1e1eb4f6b2cdc690f9edde40.
+CI 46717026747 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-agreement-management-service.ts
+- src/lib/server/services/seller-agreement-management-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement administrator-controlled immutable candidate
+agreement creation and bounded revision history.
+
+Require an active authenticated platform-wide admin.
+Use exact market/entity scope and expected latest version.
+
+Require a trusted transaction-bound content authorization
+adapter for candidate creation. Derive both content
+digests from verified content references, not client
+claims.
+
+The adapter must validate content identity, integrity,
+applicable authoring permissions, scope, action-bound
+step-up and concurrent authorization revocation ordering.
+
+Candidate version allocation, insertion and attributed
+audit must commit atomically.
+
+List scoped revision metadata using descending version
+cursor pagination and bounded page size.
+
+Return latest publication metadata separately from the
+candidate list. Publication metadata must not be
+represented as proof of current legal effectiveness.
+
+No automatic publication, replacement of existing records,
+raw legal content exposure, actual fee rates, production
+adapter, provider activation, deployment or main merge.
+
+Next: secure seller agreement presentation and
+transactional acceptance, then database integration
+and connected applicant/admin interfaces.
+
+
+### SELLER-AGREEMENTS-ACCEPTANCE-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+36a033ba5402e6214b6b06830957eae56c5dd55b.
+CI 46719223773 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-agreement-acceptance-service.ts
+- src/lib/server/services/seller-agreement-acceptance-service.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Connect current owned seller application, verification
+subject and exact effective agreement inside one
+transaction.
+
+Implement applicant-safe agreement preparation with
+bounded plain-text documents and independent SHA-256
+content verification against the effective revision.
+
+Require a trusted content/presentation adapter.
+A prepared presentation reference alone is not proof
+that the applicant saw or accepted the documents.
+
+Implement express agreement acceptance by the active
+authenticated applicant, subject to independently
+verified signer authority, presentation and applicable
+notice evidence.
+
+Reject stale application tokens, stale subjects,
+wrong market/entity, superseded agreements, incorrect
+content fingerprints and duplicate acceptance.
+
+Reuse the existing effective agreement resolver
+within the parent transaction and refresh governance
+validation before returning content or accepting.
+
+Serialize acceptance against application mutations.
+Advance the application token, append immutable
+acceptance and attributed audit in one transaction.
+
+Return a bounded acceptance receipt.
+
+Conservatively restrict acceptance to draft and
+needsInformation onboarding applications.
+Delegated signing and post-approval reacceptance
+require separate governed workflows.
+
+No production authorization defaults, actual legal
+terms, external storage, public routes, live seller
+approval, dependencies, deployment or main merge.
+
+Next: agreement workflow database integration and
+functional applicant/admin onboarding interfaces.
+
+
+### SELLER-AGREEMENTS-WORKFLOW-INTEGRATION-1
+
+Owner continuation of seller onboarding.
+
+Previous head:
+718c0c5cbb260f856726018f23dc786884cd2648.
+CI 46720664401 verified successfully.
+
+Requirements: §75 SEL-EXT-01, §77 FIN-EXT-02,
+§49.7 and SEC-EXT-03.
+
+Authorized exact source paths:
+- src/lib/server/services/seller-agreement-workflow.integration.test.ts
+- package.json (integration test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+
+Verify the connected agreement lifecycle using actual
+MongoDB repositories and transactions.
+
+Cover administrator candidate creation, independent
+publication, future effective dates, exact content
+verification, applicant preparation, express acceptance,
+bounded administrator history, stale versions, fresh
+acceptance of replacement terms, subject changes,
+withdrawal and preservation of historical acceptances.
+
+Exercise competing candidate/publication/acceptance
+requests and rollback after real audit writes.
+
+Verify that agreement acceptance never approves a
+seller or creates a profile or access grant.
+
+Use unique synthetic users, application, market,
+content and presentation references.
+
+Use test-only authorization and content fixtures.
+Synthetic presentation evidence is not an implementation
+of protected presentation-record storage.
+
+Require loopback manticore_test before connecting.
+Clean up only explicitly identified fixture records.
+
+No production service modification, actual legal terms,
+external storage, provider activation, live workflow,
+dependencies, deployment or main merge.
+
+Next: connect protected applicant/admin application
+interfaces using existing services, with unavailable
+verification/agreement dependencies remaining fail-closed.
+
+
+### SELLER-APPLICATION-INTERFACE-1
+
+Owner continuation toward connected visible modules.
+
+Previous head:
+62057182d07018abdb4f7c821c55f46d79aeca07.
+CI 46721568712 verified successfully.
+
+Requirements: SEL-EXT-01, EXP navigation,
+accessibility, SEC-EXT-03 and §49.7.
+
+Authorized exact source paths:
+- src/app/seller/apply/page.tsx
+- src/app/seller/apply/actions.ts
+- src/components/seller-application-form.tsx
+- src/lib/seller-application-demo.ts
+- src/lib/seller-application-demo.test.ts
+- src/lib/server/auth/seller-application-test-gate.ts
+- src/lib/server/auth/seller-application-test-gate.test.ts
+- src/lib/navigation/registry.ts
+- src/lib/navigation/registry.test.ts
+- package.json (unit test registration only)
+
+Supporting records:
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/QA_CHECKLIST.md
+- docs/API_CONTRACTS.md
+
+Implement responsive and accessible seller onboarding
+at the existing planned /seller/apply destination.
+
+Public interface is explicitly synthetic.
+Allow example business details, draft save/resume,
+simulated submission, simulated withdrawal and reset.
+Browser session storage only; no actual seller identity,
+document collection, agreement acceptance or submission.
+
+Reuse existing applicant field validation.
+
+Separately provide a fail-closed development-only
+test connection for authenticated draft creation,
+editing and latest-owned reads, including safe feedback.
+
+Require explicit server-side test flag and exact
+loopback manticore_test URI before service access.
+No test flag is enabled by this batch.
+
+Mutations require configured HTTPS origin and
+existing authenticated server-side service checks.
+No actual submission endpoint is exposed.
+
+Enable only navigation links to the implemented page.
+Other planned seller/admin destinations stay gated.
+
+Production seller workflow, approvals, real verification,
+real agreements, uploads, provider activation and
+deployment remain disabled.
+
+Next: protected administrator review interface and
+applicant/admin workflow status integration.
+
+## ADMIN-SELLER-REVIEW-INTERFACE-1 implementation
+
+Baseline `b8dcba0239c266433a2356c691f1e836fe4ce259`, exact-head CI 46723203475 passed. Authorized paths: `src/app/admin/sellers/page.tsx`, `src/app/admin/sellers/actions.ts`, `src/components/admin/seller-review-form.tsx`, `src/app/admin/page.tsx`, `src/lib/navigation/registry.ts`, `src/lib/server/auth/seller-review-interface.ts`, its `.test.ts`, `src/app/seller/apply/page.tsx`, `src/components/seller-application-form.tsx`, and `package.json`. Reuse queue cursors, lifecycle and applicant-safe codes. Gate all workflow reads/writes by exact existing isolated-development database gate. No approval, real provider, or production operation. Continuity updates: `docs/MASTER_STATE.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/BATCH_LOG.md`, `docs/QA_CHECKLIST.md`, `docs/API_CONTRACTS.md`.
+
+Add `src/lib/server/services/seller-application-service.ts` to require an explicit BSON-null administrator scope in shared database authorization. Missing or malformed scope fields cannot confer platform-level authority.
+
+Authorize the existing `src/lib/server/services/seller-application-service.integration.test.ts` to regress malformed administrator scope denial.
+
+## SELLER-ONBOARDING-CONNECTED-WORKFLOW-1
+
+Baseline `2d401812d97ade5d6bf3049f6dcde4ae0ddaf558` passed 570 models/unit, 16 UI and 21 MongoDB tests plus lint, type-check and build. [CI 46726411252](https://github.com/anshumansukhija-design/Manticore/actions/runs/46726411252)
+
+The authorized source paths are `src/app/seller/apply/actions.ts`, `src/components/seller-application-form.tsx`, `src/app/admin/sellers/page.tsx`, `src/components/admin/seller-review-form.tsx`, `src/lib/server/auth/current-account.ts`, `src/lib/navigation/registry.ts`, its `.test.ts`, `src/lib/server/services/seller-agreement-workflow.integration.test.ts`, `src/lib/server/auth/seller-review-interface.test.ts` and `src/lib/server/services/seller-application-service.integration.test.ts`. Connect only isolated authenticated test lifecycle, preserve origin/database gates, safe correction codes, exact admin grants and production exclusions. Update the manifest, master state, batch log, traceability, API, QA and security records.
+
+Authorize extending `src/lib/server/auth/seller-review-interface.ts` with the shared strict test application command parser, using the existing registered interface test file.
+
+## SELLER-VERIFICATION-AGREEMENTS-CONNECTED-1
+
+Verified baseline `40cac34406f24de767f03a35f4488a88be96a826`. The owner brief independently verified 572 registered unit/model tests, 16 UI tests, 21 MongoDB integration tests, TypeScript, ESLint and production build. Exact-head Actions confirms success. The authenticated Chromium lifecycle and legacy test index diagnosis were locally reported in the previous batch. [CI 46730687447](https://github.com/anshumansukhija-design/Manticore/actions/runs/46730687447)
+
+Authorized exact source paths by implementation increment:
+
+- Scoped synthetic verification fixture and existing-service orchestration in `src/lib/server/services/seller-test-verification-fixture.ts` and `src/lib/server/services/seller-test-verification-workspace.ts`.
+- Verification controls and validated mutation entry in `src/components/seller-test-verification-panel.tsx` and `src/app/seller/apply/verification-actions.ts`.
+- Route integration in `src/app/seller/apply/page.tsx`, `src/app/admin/sellers/page.tsx` and `src/components/seller-application-form.tsx`.
+- Connected regression in the registered `src/lib/server/services/seller-verification-workflow.integration.test.ts`.
+- Existing agreement service integration may be scoped separately if its presentation and authorization dependencies can be safely satisfied. Seller approval remains disabled.
+
+Continuity records are `docs/PROJECT_MANIFEST.md`, `docs/MASTER_STATE.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/BATCH_LOG.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/API_CONTRACTS.md`, `docs/QA_CHECKLIST.md`, `docs/SECURITY_CHECKLIST.md` and `docs/DEPENDENCY_MAP.md`. Use the exact existing test environment gate and never admit genuine verification documents or contract terms.
+
+### Synthetic agreement increment
+
+Authorize `src/lib/server/models/seller-test-agreement-presentation.ts` and `src/lib/server/services/seller-test-agreement-workspace.ts` to bind a persisted, expiring test presentation to an already authenticated applicant and the exact published documents. Use the existing agreement services for authorization and writes. Authorize `src/app/seller/apply/agreement-actions.ts` and `src/components/seller-test-agreement-panel.tsx` for the strict controls and bounded history in the two approved pages. Add agreement-path regression in the already authorized verification workspace integration file and update the data model record in `docs/DATA_MODEL.md`.
+
+Authorize `src/lib/server/scripts/seed-seller-test-verification.ts` for repeatable opt-in QA provisioning of the known fictional policy records using existing active synthetic administrators and audited publication. The script never creates an account or access grant.
+
+## SELLER-APPROVAL-GOVERNANCE-1
+
+Predecessor `472e877c5af24b56b83a7dafce4dc2e97754b831` passed 572 unit/model, 16 UI and 22 MongoDB integration tests plus ESLint, TypeScript and production build. Counts were independently verified in the owner brief. The predecessor browser journey was locally verified. [CI 46886442361](https://github.com/anshumansukhija-design/Manticore/actions/runs/46886442361)
+
+Authorize these implementation increments:
+
+- Strengthen persistent presentation and strict acceptance projection in `src/lib/server/models/seller-test-agreement-presentation.ts`, `src/lib/server/services/seller-test-agreement-workspace.ts` and `src/lib/server/services/seller-agreement-acceptance-service.ts`.
+- Add a market/entity write fence in `src/lib/server/services/seller-approval-fence.ts` and participate through `src/lib/server/services/seller-agreement-publication-service.ts` and `src/lib/server/services/seller-verification-publication-service.ts`.
+- Add the readiness operation in `src/lib/server/services/seller-approval-readiness.ts`. Reuse internal session-scoped verification and application reads from `src/lib/server/services/seller-test-verification-workspace.ts`.
+- Connect protected readiness at `src/app/seller/apply/page.tsx` and `src/app/admin/sellers/page.tsx` using `src/components/seller-approval-readiness-panel.tsx`.
+- Expand `src/lib/server/services/seller-verification-workflow.integration.test.ts` and `.github/workflows/ci.yml` for the separate positive isolated database test, keeping default gate-denial coverage.
+- Update `docs/MASTER_STATE.md`, `docs/BATCH_LOG.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/DEPENDENCY_MAP.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/DATA_MODEL.md`, `docs/API_CONTRACTS.md`, `docs/SECURITY_CHECKLIST.md` and `docs/QA_CHECKLIST.md`. Keep the approval transition and profile creation absent while action-bound step-up, signer and material-change authority, or ordering writers remain unavailable.
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1
+
+Verified predecessor `2a78e72036d7ade180eaf4b0984c24184ecd91bc`. The owner's independent review verified 572 unit/model, 16 UI, 22 integration and one positive isolated workspace test, plus ESLint, TypeScript and build. Both exact-head Actions jobs succeeded. [CI 46894738089](https://github.com/anshumansukhija-design/Manticore/actions/runs/46894738089)
+
+Authorize increments at these exact paths:
+
+- Persisted canonical session binding in `src/lib/server/models/user-account.ts`, `src/lib/server/models/account-session.ts`, `src/lib/server/auth/account-session-authority.ts`, and Auth.js integration and regressions in `src/lib/server/auth/auth-config.ts`, `src/lib/server/auth/auth-config.test.ts`.
+- Reusable action-bound proof consumption in `src/lib/server/auth/admin-step-up-actions.ts`, `src/lib/server/auth/admin-step-up-proof.ts`, `src/lib/server/models/admin-step-up-proof.ts`, and `src/lib/server/auth/admin-step-up-proof.test.ts`. Keep the existing provider challenge and callback settings-only. Harden its null-scope authority read in `src/lib/server/auth/admin-step-up-challenge.ts`.
+- Governed internal writer in `src/lib/server/services/governed-authority-service.ts`, platform and market ordering in `src/lib/server/services/seller-approval-fence.ts`, and the existing settings mutation integration in `src/lib/server/services/auth-method-settings-service.ts`.
+- Authority integration coverage in `src/lib/server/services/governed-authority-service.integration.test.ts`, test registration in `package.json` and `.github/workflows/ci.yml`. Additional settings regressions may use the existing registered `src/lib/server/services/auth-method-settings-service.test.ts` and `src/lib/server/services/auth-method-settings-service.integration.test.ts`.
+- Update `docs/MASTER_STATE.md`, `docs/PROJECT_MANIFEST.md`, `docs/BATCH_LOG.md`, `docs/REQUIREMENTS_TRACEABILITY.md`, `docs/DEPENDENCY_MAP.md`, `docs/ARCHITECTURE_DECISIONS.md`, `docs/DATA_MODEL.md`, `docs/API_CONTRACTS.md`, `docs/SECURITY_CHECKLIST.md` and `docs/QA_CHECKLIST.md`. Keep seller approval and profile creation blocked if governing dependencies remain unavailable. No public privilege or suspension endpoint is authorized.
+
+Enroll existing evidence submission/review and agreement acceptance writers in market/entity contention via `src/lib/server/services/seller-verification-evidence-submission-service.ts`, `src/lib/server/services/seller-verification-evidence-review-service.ts` and `src/lib/server/services/seller-agreement-acceptance-service.ts`. Use their existing transaction repositories and application compare-and-swap.
+
+Share the exact BSON platform-grant query shape in `src/lib/server/auth/authorization-policy.ts` for the governed writer, authentication-settings service and step-up challenge.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1A
+
+Baseline e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+Exact-head CI 46898814170 passed both jobs.
+
+Authorized source paths:
+- src/lib/server/services/seller-draft-workspace.ts
+- src/lib/server/services/seller-draft-workspace.integration.test.ts
+- src/lib/server/scripts/seed-seller-draft-workspace.ts
+- src/app/seller/dashboard/page.tsx
+- src/app/seller/shop/page.tsx
+- src/app/seller/shop/actions.ts
+- src/components/seller-draft-workspace.tsx
+- src/lib/server/models/seller-shop.ts
+- src/lib/server/services/listing-eligibility.ts
+- src/lib/server/services/listing-eligibility.test.ts
+- src/lib/server/services/public-catalogue.ts
+- package.json
+- .github/workflows/ci.yml
+
+Requirements: seller identity, multi-shop ownership,
+SEL-01, SEL-03, SEC-EXT-03, QA and accessibility.
+
+Implement an isolated synthetic owner workspace
+using existing SellerProfile and Shop models.
+Use immutable synthetic provenance and draft-only
+status. Add public discovery denial as defense in depth.
+
+Provision fixtures only through an explicit internal
+command for existing fictional example.test accounts.
+Do not create accounts, grant roles, or approve sellers.
+
+Require the established development-only exact database
+gate, canonical persisted session, platform authority
+contention, owner scope, strict commands, timestamp
+CAS and atomic audit for mutations.
+
+Implement profile editing, owned shop listing, search,
+bounded cursor pagination, draft creation and editing.
+
+Use stable server-generated fixture slugs.
+Do not activate real seller navigation or grant a
+synthetic account seller-role authority.
+
+Public seller activation, shop publication, closure,
+staff permissions, actual media/contact collection,
+production governance and provider integration
+remain unavailable.
+
+Support documents:
+PROJECT_MANIFEST, MASTER_STATE, BATCH_LOG,
+REQUIREMENTS_TRACEABILITY, API_CONTRACTS,
+SECURITY_CHECKLIST, QA_CHECKLIST and DATA_MODEL.
+
+
+## CI-DEVELOPMENT-BRANCH-1
+
+Baseline: ffd6034e76b747dfa04599071c00f173997c2878.
+
+Local verification: 573 unit/model tests,
+16 UI tests, lint, TypeScript and build passed.
+
+Exact-head CI is not recorded. Manual workflow
+dispatch from Codespaces returned HTTP 403.
+
+Authorized correction:
+- .github/workflows/ci.yml
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+
+Enable automatic push-based CI for the consolidated
+development branch while preserving main and
+pull-request verification.
+
+Do not weaken any test, security gate, workflow
+permission or production restriction.
+
+No credentials, provider activation, main merge,
+deployment or production access authorized.
+
+Next: verify both CI jobs on the corrected head,
+then resume SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1B
+
+Baseline d27539d450a46ec6425faee55fbbfc2687eb0cf1.
+Local verification evidence is recorded above.
+
+Requirements: SEL-01, SEL-03, SHOP-IDENTITY-01,
+SEC-EXT-03, QA-EXT-03 and Sections 8, 24, 57, 75, 80, 81.
+
+Authorized implementation paths:
+- src/lib/server/models/seller-shop.ts
+- src/lib/server/services/seller-draft-workspace.ts
+- src/lib/server/services/seller-draft-workspace.integration.test.ts
+- src/lib/server/services/governed-authority-service.integration.test.ts
+- src/app/seller/shop/page.tsx
+- src/app/seller/shop/[shopId]/page.tsx
+- src/app/seller/shop/actions.ts
+- src/app/seller/dashboard/page.tsx
+- src/components/seller-workspace-navigation.tsx
+- scripts/verify-isolated-mongo.sh
+
+Support records:
+MASTER_STATE, PROJECT_MANIFEST, BATCH_LOG,
+REQUIREMENTS_TRACEABILITY, API_CONTRACTS,
+DATA_MODEL, SECURITY_CHECKLIST, QA_CHECKLIST.
+
+Implement individual owner-scoped shop reads and
+detail routes, connected navigation, bounded
+pagination index, basic completion guidance,
+rollback verification, public exclusion despite
+fixture status corruption and governed session
+revocation versus shop mutation tests.
+
+Keep synthetic ownership separate from real seller
+roles. No actual approval, publication, role grant,
+provider activation, main merge or deployment.
+
+Reusable local verification runner must use archived
+Git source, independent disposable replicas, no
+existing database volumes and no private environment.

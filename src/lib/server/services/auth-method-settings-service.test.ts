@@ -5,6 +5,7 @@ import type { AuthMethodReadiness } from "../auth/auth-method-readiness";
 import type { TrustedAccessGrant } from "../auth/authorization-policy";
 import {
   updateAuthMethodSettings,
+  digestAuthMethodSettingsCommand,
   type AuthMethodSettingsServiceRepository,
 } from "./auth-method-settings-service";
 import type { AuthMethodSettingsCommand, AuthMethodSettingsEntry } from "../auth/auth-method-settings-command";
@@ -95,6 +96,7 @@ function request(overrides: Record<string, unknown> = {}) {
     methods,
     changeReason: "Enable configured Google sign in",
     requestId: "auth-method-test-1",
+    stepUpProof: "b".repeat(64),
     ...overrides,
   };
 }
@@ -104,9 +106,10 @@ function dependencies(repository: AuthMethodSettingsServiceRepository, overrides
   readiness?: AuthMethodReadiness[];
 } = {}) {
   return {
-    resolveSessionUserId: async () => ("userId" in overrides ? overrides.userId : adminId),
+    resolveSession: async () => ({ userId: "userId" in overrides ? overrides.userId : adminId, sessionId: "c".repeat(64) }),
     repository,
     getReadiness: () => overrides.readiness ?? readiness,
+    consumeStepUp: async () => true,
   };
 }
 
@@ -120,6 +123,10 @@ test("updates settings and appends audit in the same transaction", async () => {
     actorUserId: adminId,
     reason: "Enable configured Google sign in",
     requestId: "auth-method-test-1",
+    authSettingsTransition: {
+      before: { revision: 1, methods: methods.map((entry) => ({ ...entry, enabled: false })) },
+      after: { revision: 2, methods },
+    },
   }]);
 });
 
@@ -200,4 +207,82 @@ test("never returns credential values or accepts them in settings", async () => 
 
   assert.deepEqual(result, { ok: false, code: "invalid" });
   assert.equal(JSON.stringify(result).includes("should-not-be-accepted"), false);
+});
+
+
+test("denies settings writes without trusted step-up verification", async () => {
+  const fake = fakeRepository();
+  const deps = dependencies(fake.repository);
+  assert.deepEqual(await updateAuthMethodSettings(request({ stepUpProof: undefined }), deps),
+    { ok: false, code: "forbidden" });
+  assert.deepEqual(await updateAuthMethodSettings(request(), { ...deps, consumeStepUp: async () => false }),
+    { ok: false, code: "forbidden" });
+  assert.deepEqual(await updateAuthMethodSettings(request(), {
+    ...deps, resolveSession: async () => ({ userId: adminId, sessionId: null }),
+  }), { ok: false, code: "forbidden" });
+  assert.equal(fake.state().revision, 1);
+  assert.equal(fake.state().audit.length, 0);
+});
+
+
+test("proof consumption binds the exact normalized command to the trusted session", async () => {
+  const fake = fakeRepository();
+  const command: AuthMethodSettingsCommand = {
+    expectedRevision: 1,
+    update: { $set: { methods, revision: 2, updatedBy: adminId, changeReason: "Enable configured Google sign in" } },
+  };
+  const digest = digestAuthMethodSettingsCommand(command);
+  assert.match(digest, /^[a-f0-9]{64}$/);
+  assert.equal(digest, digestAuthMethodSettingsCommand({
+    ...command, update: { $set: { ...command.update.$set, methods: [...methods].reverse() } },
+  }));
+  assert.notEqual(digest, digestAuthMethodSettingsCommand({ ...command, expectedRevision: 2 }));
+  assert.notEqual(digest, digestAuthMethodSettingsCommand({
+    ...command, update: { $set: { ...command.update.$set, changeReason: "A different reason" } },
+  }));
+  const result = await updateAuthMethodSettings(request(), {
+    ...dependencies(fake.repository),
+    consumeStepUp: async (binding) => {
+      assert.deepEqual(binding, {
+        actorId: adminId, sessionId: "c".repeat(64), proof: "b".repeat(64),
+        action: "auth.methods.update", commandDigest: digest,
+      });
+      return true;
+    },
+  });
+  assert.equal(result.ok, true);
+});
+
+
+test("rollback requires the exact recorded older snapshot and binds its source to the step-up digest", async () => {
+  const fake = fakeRepository({ revision: 3 });
+  const recorded = { revision: 1, methods: methods.map((entry) => ({ ...entry, enabled: false })) };
+  const repo = { ...fake.repository, readRecordedRevision: async () => recorded };
+  const input = request({ expectedRevision: 3, rollbackRevision: 1, methods: recorded.methods });
+  const deps = dependencies(repo);
+  for (const invalid of [
+    { ...input, rollbackRevision: 3 },
+    { ...input, rollbackRevision: 2 },
+    { ...input, methods },
+  ]) {
+    assert.deepEqual(await updateAuthMethodSettings(invalid, {
+      ...deps, consumeStepUp: async () => { throw new Error("invalid rollback must not consume proof"); },
+    }), { ok: false, code: "invalid" });
+  }
+  assert.deepEqual(await updateAuthMethodSettings(input, dependencies(fake.repository)), { ok: false, code: "invalid" });
+  const command: AuthMethodSettingsCommand = { expectedRevision: 3, rollbackRevision: 1, update: {
+    $set: { methods: recorded.methods, revision: 4, updatedBy: adminId, changeReason: input.changeReason },
+  }};
+  const { rollbackRevision: _source, ...ordinary } = command;
+  void _source;
+  assert.notEqual(digestAuthMethodSettingsCommand(command), digestAuthMethodSettingsCommand(ordinary));
+  assert.deepEqual(await updateAuthMethodSettings(input, { ...deps, consumeStepUp: async () => false }), { ok: false, code: "forbidden" });
+  assert.equal(fake.state().revision, 3);
+  const result = await updateAuthMethodSettings(input, { ...deps, consumeStepUp: async (binding) => {
+    assert.equal(binding.commandDigest, digestAuthMethodSettingsCommand(command));
+    return true;
+  }});
+  assert.equal(result.ok, true);
+  assert.equal(fake.state().revision, 4);
+  assert.equal((fake.state().audit[0] as { restoredFromRevision?: number }).restoredFromRevision, 1);
 });

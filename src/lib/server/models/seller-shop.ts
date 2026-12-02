@@ -25,6 +25,12 @@ const sellerProfileSchema = new Schema(
       ref: "UserAccount",
       default: null,
     },
+    syntheticWorkspace: {
+      type: Boolean,
+      default: false,
+      required: true,
+      immutable: true,
+    },
     status: {
       type: String,
       enum: ["draft", "pendingReview", "approved", "suspended", "closed"],
@@ -37,6 +43,14 @@ const sellerProfileSchema = new Schema(
     strict: "throw",
   },
 );
+
+sellerProfileSchema.pre("validate", function () {
+  if (this.syntheticWorkspace &&
+      (this.status !== "draft" || !this.ownerUserId ||
+       this.slug !== `synthetic-workspace-${this.ownerUserId.toString()}`)) {
+    this.invalidate("syntheticWorkspace", "Invalid private synthetic seller.");
+  }
+});
 
 sellerProfileSchema.index({ slug: 1 }, { unique: true });
 sellerProfileSchema.index(
@@ -76,6 +90,12 @@ const shopSchema = new Schema(
       maxlength: 2000,
       default: "",
     },
+    syntheticWorkspace: {
+      type: Boolean,
+      default: false,
+      required: true,
+      immutable: true,
+    },
     status: {
       type: String,
       enum: ["draft", "pendingReview", "active", "paused", "suspended", "closed"],
@@ -89,8 +109,22 @@ const shopSchema = new Schema(
   },
 );
 
+shopSchema.pre("validate", function () {
+  if (this.syntheticWorkspace &&
+      (this.status !== "draft" ||
+       this.slug !== `synthetic-workspace-${this._id.toString()}`)) {
+    this.invalidate("syntheticWorkspace", "Invalid private synthetic shop.");
+  }
+});
+
 shopSchema.index({ slug: 1 }, { unique: true });
 shopSchema.index({ sellerId: 1, status: 1, createdAt: -1 });
+shopSchema.index({
+  sellerId: 1,
+  syntheticWorkspace: 1,
+  status: 1,
+  _id: -1,
+});
 
 export const SellerProfile =
   models.SellerProfile ?? model("SellerProfile", sellerProfileSchema);

@@ -38,6 +38,15 @@ const readyCatalogue: AuthMethodReadiness[] = AUTH_METHOD_IDS.map((methodId) => 
   blockers: [],
 }));
 
+function authorization(provider: "google" | "apple", subject: string) {
+  return {
+    MANTICORE_BOOTSTRAP_ARMED: "true",
+    MANTICORE_BOOTSTRAP_PROVIDER: provider,
+    MANTICORE_BOOTSTRAP_PROVIDER_SUBJECT: subject,
+    MANTICORE_BOOTSTRAP_EXPIRES_AT: new Date(Date.now() + 600_000).toISOString(),
+  };
+}
+
 test("first-admin grant, OAuth method and audit commit or abort together in MongoDB", async () => {
   const uri = process.env.MONGODB_URI;
   assert.ok(uri, "MONGODB_URI must be set for the integration test");
@@ -78,10 +87,42 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     ]);
 
     const repository = createFirstAdminBootstrapRepository();
-    const first = await bootstrapFirstAdmin(
-      { provider: "google" },
-      { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+    const failingRepository = {
+      ...repository,
+      appendAudit: async () => {
+        throw new Error("Injected audit failure");
+      },
+    };
+    const failed = await bootstrapFirstAdmin(
+      { provider: "apple" },
+      { repository: failingRepository, configuredOwnerEmail: secondEmail, environment: authorization("apple", "apple-" + secondOwnerId.toHexString()), getReadiness: () => readyCatalogue },
     );
+    assert.deepEqual(failed, { ok: false, code: "unavailable" });
+    assert.equal(
+      await AccessGrant.countDocuments({ userId: secondOwnerId, role: "admin", status: "active" }),
+      0,
+    );
+    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
+    assert.equal(await AuditEvent.countDocuments({ action: "auth.methods.bootstrapped", scopeId: secondOwnerId.toHexString() }), 0);
+    assert.equal(
+      await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: secondOwnerId.toHexString() }),
+      0,
+    );
+
+    const firstAttempts = await Promise.all([
+      bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
+      ),
+      bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
+      ),
+    ]);
+    assert.equal(firstAttempts.filter((result) => result.ok).length, 1);
+    assert.equal(firstAttempts.filter((result) => !result.ok).length, 1);
+    const first = firstAttempts.find((result) => result.ok);
+    if (!first || !first.ok) throw new Error("Concurrent first-admin bootstrap had no winner");
     assert.deepEqual(first, {
       ok: true,
       userId: firstOwnerId.toHexString(),
@@ -94,6 +135,15 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
     );
     const settings = await AuthMethodSettings.findOne({ key: "primary" }).lean();
     assert.equal(settings?.revision, 2);
+    const version = await AuditEvent.findOne({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: firstOwnerId.toHexString() }).lean();
+    assert.ok(version);
+    assert.equal(version.actorType, "system");
+    assert.equal(version.actorUserId, null);
+    assert.deepEqual(version.authSettingsTransition, {
+      before: { revision: 1, methods: AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, position, enabled: false })) },
+      after: { revision: 2, methods: AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, position, enabled: methodId === "google" })) },
+    });
+    assert.equal(await AuditEvent.countDocuments({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: firstOwnerId.toHexString() }), 1);
     assert.equal(settings?.methods.find((entry: { methodId: string; enabled: boolean }) => entry.methodId === "google")?.enabled, true);
     assert.equal(settings?.methods.filter((entry: { methodId: string; enabled: boolean }) => entry.enabled).length, 1);
     const audit = await AuditEvent.findOne({
@@ -101,68 +151,39 @@ test("first-admin grant, OAuth method and audit commit or abort together in Mong
       targetId: firstOwnerId.toHexString(),
     }).lean();
     assert.ok(audit);
-    assert.equal(audit.actorUserId?.toString(), firstOwnerId.toHexString());
+    assert.equal(audit.actorType, "system");
+    assert.equal(audit.actorUserId, null);
+    assert.equal(audit.scopeType, "provider");
+    assert.equal(audit.scopeId, "google");
+    assert.equal(settings?.updatedBy, null);
+    const grant = await AccessGrant.findOne({ userId: firstOwnerId, role: "admin" }).lean();
+    assert.equal(grant?.grantOrigin, "first-admin-bootstrap");
+    assert.equal(grant?.grantedBy, null);
 
     assert.deepEqual(
       await bootstrapFirstAdmin(
         { provider: "google" },
-        { repository, configuredOwnerEmail: firstEmail, getReadiness: () => readyCatalogue },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
       ),
       { ok: false, code: "admin_exists" },
     );
 
     await AccessGrant.collection.deleteOne({ userId: firstOwnerId, role: "admin", status: "active" });
+    assert.deepEqual(
+      await bootstrapFirstAdmin(
+        { provider: "google" },
+        { repository, configuredOwnerEmail: firstEmail, environment: authorization("google", "google-" + firstOwnerId.toHexString()), getReadiness: () => readyCatalogue },
+      ),
+      { ok: false, code: "admin_exists" },
+      "immutable bootstrap audit prevents re-use after grant revocation",
+    );
     await AuthMethodSettings.collection.deleteOne({ key: "primary" });
 
-    const failingRepository = {
-      ...repository,
-      appendAudit: async () => {
-        throw new Error("Injected audit failure");
-      },
-    };
-    const failed = await bootstrapFirstAdmin(
-      { provider: "apple" },
-      { repository: failingRepository, configuredOwnerEmail: secondEmail, getReadiness: () => readyCatalogue },
-    );
-    assert.deepEqual(failed, { ok: false, code: "unavailable" });
-    assert.equal(
-      await AccessGrant.countDocuments({ userId: secondOwnerId, role: "admin", status: "active" }),
-      0,
-    );
-    assert.equal(await AuthMethodSettings.findOne({ key: "primary" }).lean(), null);
-    assert.equal(
-      await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: secondOwnerId.toHexString() }),
-      0,
-    );
-
-    await AuthMethodSettings.collection.deleteOne({ key: "primary" });
-    const concurrentResults = await Promise.all([
-      bootstrapFirstAdmin(
-        { provider: "google" },
-        { repository, configuredOwnerEmail: raceEmail, getReadiness: () => readyCatalogue },
-      ),
-      bootstrapFirstAdmin(
-        { provider: "google" },
-        { repository, configuredOwnerEmail: raceEmail, getReadiness: () => readyCatalogue },
-      ),
-    ]);
-    assert.equal(concurrentResults.filter((result) => result.ok).length, 1);
-    assert.equal(
-      concurrentResults.filter((result) => !result.ok).length,
-      1,
-    );
-    assert.equal(
-      await AccessGrant.countDocuments({ userId: raceOwnerId, role: "admin", status: "active", scopeId: null }),
-      1,
-    );
-    assert.equal(
-      await AuditEvent.countDocuments({ action: "auth.first_admin.bootstrapped", targetId: raceOwnerId.toHexString() }),
-      1,
-    );
   } finally {
     await AccessGrant.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
     await AuthIdentity.collection.deleteMany({ userId: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
     await UserAccount.collection.deleteMany({ _id: { $in: [firstOwnerId, secondOwnerId, raceOwnerId] } });
+    await AuditEvent.collection.deleteMany({ action: "auth.methods.bootstrapped", scopeType: "bootstrap_owner", scopeId: { $in: [firstOwnerId.toHexString(), secondOwnerId.toHexString(), raceOwnerId.toHexString()] } });
     await AuditEvent.collection.deleteMany({
       action: "auth.first_admin.bootstrapped",
       targetId: { $in: [firstOwnerId.toHexString(), secondOwnerId.toHexString(), raceOwnerId.toHexString()] },

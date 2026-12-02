@@ -446,3 +446,67 @@ Persisted public shop directory route is implemented and exact-head CI [46349184
 ## First-admin bootstrap policy — verified foundation (2026-11-30)
 - Pure policy and tests are exact-head CI verified [46394903746](https://github.com/anshumansukhija-design/Manticore/actions/runs/46394903746). It only allows configured, provider-verified Google/Apple email before any active platform admin; no role is granted.
 - Next: integrate this exception into the OAuth account resolver using a trusted active-admin query; then add a one-time owner-run bootstrap command that verifies the linked canonical account and atomically grants the first admin, enables one readiness-approved OAuth method, and audits the action. No public bootstrap endpoint.
+
+
+## Current dependency reconciliation — 2026-11-30
+
+This snapshot supersedes stale “next dependency” notes above where they describe already completed foundations. The canonical requirements are Sections 1–72 of `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`; the manifest remains the exact-path approval authority.
+
+### Verified foundations now present
+- MongoDB/Mongoose lifecycle, environment validation and local/CI authenticated replica-set transaction environment.
+- Canonical UserAccount/AuthIdentity/AccessGrant, current-account loading and server-side platform-role checks.
+- Google/Apple OAuth provider wiring and canonical account resolution; auth-method readiness/settings/revision/audit services.
+- Transaction-safe first-admin bootstrap service and guarded owner CLI with unit and MongoDB integration coverage.
+- AuditEvent protections/writer; seller application/profile/shop foundations; product/variant/SKU/listing/brand/category/attribute models; public eligibility/catalogue/category/shop services and deterministic search suggestions.
+- Protected `/admin` landing shell only; not a functional Admin Control Center.
+
+### Dependency order from the current state
+1. Complete the approved supporting-document reconciliation and verify the exact PR head/CI; do not merge without owner approval.
+2. Resolve owner launch market/entity/marketplace-role decisions and provider setup when the owner is ready. Provider secrets stay private; the first-admin CLI is owner-run and must not be automated.
+3. Continue authentication UX and protected customer/seller/admin workflows only after trusted session/account mapping, authorization, ownership and tenant-isolation requirements are manifest-approved and tested. Admin operations depend on the owner-controlled first-admin activation.
+4. Complete real seller/shop approval, catalogue/offers/media moderation and deterministic database-backed discovery; keep synthetic fixtures separate from real marketplace data.
+5. Implement inventory ledger/reservation integrity, customer account/cart, checkout and immutable order snapshots; then one owner-approved payment integration and authenticated webhook reconciliation.
+6. Add refunds/financial ledger/settlement, shipping/returns/support/notifications and operational admin controls with state machines, audit and idempotency.
+7. Establish production deployment/migrations, privacy/tenant-isolation, accessibility/performance, backup/restore, monitoring, rollback and limited-pilot evidence before launch.
+8. Keep wallet/live funds, international market activation, ad billing, B2B credit, fleet and other phase-gated capabilities disabled until their legal/provider/owner gates are satisfied.
+
+### Scope and verification guardrails
+- No endpoint, code path, dependency, provider activation or live-money operation is authorized by this documentation update.
+- Each implementation batch must cite exact manifest-approved paths, stay within the project batch limit, inspect the current branch and user changes, and record exact-head tests/CI. A passing build is not production or browser acceptance.
+
+
+## CURRENT EXECUTION ORDER — 2026-12-01
+Supersedes outdated parallel-account sequencing and any assertion that the entire catalogue is synthetic-only. Scope and phase authority: §§1–72, §47.9, §63, §69; use the current traceability baseline. Continue in coherent milestones, each decomposed into manifest-approved small batches, not a new branch per file.
+1. Auth/security integration review of consolidated PR #9; address demonstrable code defects within approved scope; track live acceptance, recovery/session controls and provider gates separately. Never enable providers to unblock unrelated development.
+2. Seller application submission/review, canonical account ownership and seller/tenant isolation; transactional audit, permissioned decisions, safe media/KYC boundary; admin review queue and seller-facing operations. Start from existing commands/models, not a replacement.
+3. Seller/shop/category/brand/product/variant/offer management, media/moderation, deterministic catalogue discovery, role-protected admin tools and demo/live separation.
+4. Inventory ledger, reservations and concurrency; customer account/address/privacy; cart/quote and order lifecycle/snapshots; safe handling of guest/account state and inventory expiry.
+5. Approved pilot market/legal/entity/payment rail; sandbox first, provider-confirmed payment, authenticated idempotent webhooks, reconciliation, refunds, immutable ledger and settlement/payout controls. Do not infer authorization to process funds.
+6. Shipping/returns/customer support/grievances/notifications, customer and seller dashboards and essential admin operations. Verify critical journeys, disclosure/consent, security/accessibility/performance, migration/restore, monitoring/incident runbooks, release/rollback and market-specific compliance evidence before pilot.
+7. Continue complete approved scope in dependency order: admin-managed storefront, all §71 features, grounded AI, CMS, marketing/analytics, advanced seller/admin tools; release gates according to §47.9, not a blanket deferral of core functions.
+8. Post-pilot/enterprise international activation, wallet funding/transfers, advertising billing, B2B credit and other gated capabilities only after their own approvals. Track §64 candidates distinctly. No feature silently removed.
+This is sequencing, not new code authorization; exact manifest scope and approval boundaries remain in effect.
+
+
+## Seller onboarding next dependency delta (2026-12-01)
+Internal transactional submit/resubmit is implemented, new CI not observed. Next verify/fix exact head, then implement safe owned draft creation/read and version allocation under the single-active-application constraint. Subsequent reviewer start/decision/approved-profile-and-shop grant lifecycle must preserve ownership, monotonic CAS, same-transaction audit and explicit approved KYC/eligibility boundaries. All public/private routes require separate approved scope, canonical sessions and fail-closed authorization; actual provider acceptance and revocation ordering remain release gates, not prerequisites for isolated service tests.
+
+
+## Requirements expansion dependency delta — 2026-12-01
+§§73–84 supplement §§1–72; §47.9 remains phase authority. Before seller onboarding live acceptance, incorporate SEL-EXT-01 resumable evidence/agreements and SEC-EXT-03 revocation ordering; next internal draft/read may proceed without credentials. Before catalogue/stock/checkout acceptance, apply relevant CAT-EXT, INV-EXT, CX-EXT-04, SHIP-EXT-01/03, FIN-EXT and applicable REG-EXT gates. Security and QA extensions are cross-cutting; AI-EXT gates precede AI activation. EXP-EXT-01, optional guest checkout/advanced convenience, new ads charging, special fulfillment and COM-EXT candidates stay decision-gated; no commercial or legal policy silently selected. GOV-EXT applies each session. Maintain the existing single active branch and exact-path process.
+
+
+## Seller onboarding dependency delta — draft/read (2026-12-01)
+Draft creation/latest-owned retrieval implemented; verify CI. Next add save/edit and withdrawal in the existing service with server-derived actor, active owned record, strict expectedUpdatedAt monotonic CAS and atomic audit; no direct status setters. Then admin review lifecycle with separate approved applicant-safe feedback and evidence/agreements, scoped grants/profile and protected UI/API. SEL-EXT-01 and SEC-EXT-03 remain full acceptance gates. Reject reapplication until governed policy; no additional commercial feature authorization.
+
+## Connected seller verification and agreement dependency delta
+
+The isolated workflow reuses the canonical services and synthetic fixtures. Production approval depends on trusted market eligibility, protected storage and retention, evidenced policy/contract governance, material-change notices, genuine signer authority and a shared authorization revocation ordering protocol. Do not allow a successful test assessment or acceptance to issue a seller grant. Follow the governed approval boundary before enabling seller profile and dashboard/shop operations.
+
+## Governed seller approval dependency delta
+
+Readiness is available in the isolated workspace. Enable approval only after authoritative account/session and grant revokers, policy-approval revocation, genuine signer authority, applicable notice delivery, protected storage and an approval-bound step-up proof are implemented and transactionally ordered against the approval commit. Apply the existing application CAS and market/entity fence when revalidating. Only then bind the application to one owner-linked SellerProfile and atomically audit. Seller dashboard and profile access follow that verified link. Shop creation and ownership, shop-scoped seller grants and staff management follow separately. Shop publication precedes public discovery, listing activation and inventory operations.
+
+## Governed authority dependency delta
+
+The isolated account/session, platform grant and verification approval writers and exact-action proof consumer are verified prerequisites for seller approval. Remaining approval dependencies include issuer and independent governance readiness, verified administrator recovery, genuine signer and applicable notice authority, protected evidence storage and complete in-flight ordering for affected seller routes and external invalidators. Continue with `SELLER-DASHBOARD-SHOP-MANAGEMENT-1` through an isolated owner fixture and nonpublic draft shop boundary where it can advance without activating approval, publishing shops or issuing seller grants.

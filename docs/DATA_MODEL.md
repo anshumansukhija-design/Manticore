@@ -299,3 +299,403 @@ These models do not implement OAuth callbacks, verified email/account linking, s
 
 ## OAuth account resolution service note — 2026-11-30
 `src/lib/server/services/oauth-account.ts` resolves provider subjects through `AuthIdentity` to an active `UserAccount`; new accounts require provider-verified email and no existing canonical email account. It uses unique indexes for race protection and performs scoped cleanup if identity creation fails. The service returns canonical account ID only and does not create Auth.js sessions or expose a route. Provider callback verification and production index deployment remain prerequisites.
+
+
+## Seller verification evidence — evaluator contract
+
+Policy revisions bind market, seller type, requirement identifiers
+and optional maximum evidence age/required expiry. The evaluator
+requires a nonempty explicit policy and rejects inconsistent scope,
+duplicates and malformed review metadata.
+
+Future persistence must establish authoritative application and
+subject revisions, policy publication approval, evidence version
+history, reviewer identity/authorization, source provenance,
+restricted audit, storage authorization and applicable retention.
+
+Only trusted server records may supply evaluation inputs.
+Evidence requirements being satisfied does not authorize seller
+approval, shop publication, payments or payouts.
+
+
+## Seller verification policy persistence
+
+SellerVerificationPolicyIdentity:
+- Unique marketId and sellerType combination.
+- Stable policy identity and attributed creator.
+- Append-only application-level model.
+
+SellerVerificationPolicyRevision:
+- Unique policyId and positive policyRevision.
+- Explicit market/entity scope and controlled requirements.
+- Immutable revision content, creator and change rationale.
+- Shared validation with the verification evaluator.
+
+All stored revisions are unpublished candidates.
+No revision is authoritative merely because it exists.
+
+Future services must transactionally enforce parent identity
+and scope, consecutive revisions, active-account/admin
+authorization, step-up, legal approval, publication CAS,
+audit evidence and effective-policy selection.
+
+Model middleware is defense in depth, not a database
+security boundary. Restricted database permissions,
+index deployment and direct-write prevention remain required.
+
+
+## Seller verification publication foundation
+
+SellerVerificationPolicyPublication stores immutable events
+binding policy identity, revision identity, revision number,
+market/entity scope, sequence, action, actor and recorded time.
+
+Publish events require an approval record reference.
+Withdraw events do not authorize fallback.
+
+The structural selector returns only the exact revision
+referenced by the supplied latest publication record.
+
+A reference alone does not prove approval. Trusted approval
+storage, evidence validity, effective-policy repository,
+legal acceptance, step-up, consecutive sequence enforcement,
+audit and transactional authorization remain outstanding.
+
+No live writer or automatic publication is introduced.
+
+
+## Seller verification policy approval evidence
+
+SellerVerificationPolicyApproval:
+- Immutable exact policy/revision and market/entity binding.
+- Accountable approver and governance decision reference.
+- Explicit approval and expiry timestamps.
+- Multiple historical approvals can exist.
+
+SellerVerificationPolicyApprovalRevocation:
+- Append-only attributable revocation.
+- Unique approval record reference.
+- Controlled reason codes.
+
+Structural selection requires matching unexpired approval,
+valid chronology, distinct policy author and approver,
+and absence of a revocation record.
+
+No reference or model validation proves actual legal authority.
+No live approval writer, publication writer or authoritative
+effective-policy repository is introduced.
+
+Future services must authenticate governance decision evidence,
+derive all actor/revision metadata from trusted storage, enforce
+step-up and transaction ordering, and append immutable audit.
+Reapproval must create a new record rather than remove revocation.
+
+
+## Seller verification subject revisions
+
+SellerVerificationSubjectRevision is an immutable
+verification context linked to an existing seller
+application and account.
+
+Required fields:
+- applicationId and applicationVersion
+- subjectRevision
+- userId
+- marketId and sellerType
+- sourceApplicationUpdatedAt
+- createdBy
+
+Unique index: applicationId + subjectRevision.
+
+The strict evaluator projection contains only
+applicationId, applicationVersion, subjectRevision,
+marketId and sellerType.
+
+Raw identity documents, identity numbers, banking
+details, provider credentials, approval state and
+seller grants are deliberately excluded.
+
+Subject records do not establish identity verification
+or seller approval merely by existing.
+
+Future transactional services must validate ownership,
+application state, material identity changes, market
+authorization, consecutive revisions, current-subject
+selection, concurrency and attributed audit.
+
+The source application timestamp records provenance.
+A stable identity-specific revision mechanism must be
+established before automatic subject reuse, so ordinary
+workflow changes do not invalidate evidence unnecessarily.
+
+Historical subjects remain append-only through normal
+model operations. Database access controls, approved
+retention/deletion rules and deployed index verification
+remain required.
+
+No production subject writer, evidence upload or
+seller approval operation is introduced.
+
+
+## Seller verification evidence persistence
+
+SellerVerificationEvidenceSubmission:
+- Immutable application, application version, subject revision,
+  policy identity, policy revision and requirement linkage.
+- Owner account, submitter and submission timestamp.
+- Positive evidence revision and opaque protected asset reference.
+
+Unique index:
+applicationId + applicationVersion + subjectRevision
++ policyId + policyRevision + requirementId + evidenceRevision.
+
+SellerVerificationEvidenceReview:
+- Immutable exact evidence reference and review sequence.
+- Accountable reviewer, source reference, source version
+  and protected rationale reference.
+- Accepted, rejected or revoked status.
+- Review timestamp and optional acceptance expiry.
+
+Unique index: evidenceId + reviewSequence.
+
+No review means pending. Replacement evidence cannot inherit
+an earlier submission's review. Projection rejects foreign
+review linkage, self-review and invalid chronology.
+
+The structural projection excludes protected actor, asset,
+source and rationale metadata.
+
+Future services must establish authoritative current-record
+selection, consecutive revisions, allowed review transitions,
+ownership, asset safety, source authenticity, transactional
+audit and concurrent authorization revocation ordering.
+
+Opaque references are not implemented secure storage or
+verification providers. Model validation is not authorization.
+
+Normal model operations preserve historical records.
+Database permissions, approved retention/deletion procedures
+and deployed index verification remain mandatory.
+
+No live evidence writer, upload, provider or seller approval.
+
+
+## Transactional seller verification subject lifecycle
+
+SellerApplication gains server-controlled identityRevision
+(default 1) and verificationSubjectRevision (default 0).
+
+Draft edit and submission increment identityRevision only
+when businessName or sellerType materially changes.
+Future material identity fields must extend this contract.
+
+SellerVerificationSubjectRevision requires
+sourceIdentityRevision, alongside source timestamp provenance.
+
+Subject creation writes the parent application pointer,
+appends an immutable revision and records audit in one
+transaction. Existing identity and market may reuse a subject.
+A material identity or authorized market change creates a
+new subject revision without inheriting prior evidence.
+
+No historical unbound subject is silently upgraded.
+Normal application workflow changes do not change
+identityRevision. Current-subject checks remain mandatory
+before evidence submission and approval.
+
+Legacy defaults are intended for applications created
+before the subject writer. Production index/data readiness
+and legacy-data inspection remain pre-live requirements.
+
+
+## Versioned seller agreements
+
+SellerAgreementRevision stores an immutable candidate
+bundle of seller agreement and fee terms for one exact
+market/entity scope and version.
+
+Both content references and SHA-256 digests are required,
+with an explicit language, author, recorded date and
+proposed effective date.
+
+Unique scope: marketId, sellerType, agreementVersion.
+Language is bound to the version; multilingual variants
+and equivalence require a governed future design.
+
+SellerAgreementAcceptance binds the exact agreement
+revision, version, digests, language and effective date
+to an application, application version, subject revision,
+identity revision, applicant and signer.
+
+Opaque signer-authority and presentation evidence
+references are required. Notice reference is nullable
+for structural persistence only; applicability must
+be established by trusted future services.
+
+Unique acceptance scope is applicationId,
+applicationVersion, subjectRevision and
+agreementRevisionId. Presentation reference is unique
+to prevent ordinary duplicate receipt persistence.
+
+Records block ordinary mutation and deletion.
+Model middleware is not a database permission boundary.
+
+No candidate is automatically effective. No actual
+agreement content or fee schedules have been approved.
+
+Future orders, commission and financial records must
+retain the exact applicable agreement/acceptance
+references, not dynamically recalculate historical
+obligations from the latest agreement.
+
+
+## Seller agreement publication history
+
+SellerAgreementPublication is an immutable event
+bound to an exact market/entity, agreement revision,
+agreement version, publication sequence, action,
+actor, governance decision and recorded timestamp.
+
+Unique index:
+marketId, sellerType, publicationSequence.
+
+Publication sequences advance consecutively through
+the trusted writer. A new publish event must increase
+the agreement version.
+
+Withdrawal preserves the exact previously published
+revision and all historical acceptances.
+
+No previous version becomes effective automatically.
+Restoration requires a new governed agreement revision.
+
+Candidate storage does not establish publication.
+All production database permissions, deployed indexes,
+genuine governance records and retention controls
+remain mandatory before live acceptance.
+
+### Synthetic agreement presentations
+
+The new internal presentation record is used only under the exact isolated development gate. It binds actor, application version and update token, identity and subject revisions, agreement revision/version, publication ID/sequence, document digests, issuance time and expiration. Reissuing the same binding within the same 15-minute window reuses the record. The append-only presentation remains available to substantiate historical synthetic acceptance even after its authorization window expires. It stores fingerprints and scope metadata only. The original agreement acceptance and audit models hold assent and receipt data.
+
+### Governed approval readiness data
+
+Synthetic presentation records remain compatible with their original deterministic IDs. Model-level validation recomputes the binding from BSON IDs, versions, document digests and issuance window. Expiration is exactly 15 minutes after issuance and issuance cannot precede the bound application token. Normal document save, update, delete, bulk and insert-many paths cannot mutate or bypass the append-only record.
+
+`sellerapprovalfences` uses the structured market and seller-type key as its unique document ID and stores a positive, monotonic revision. Both enrolled publication writers update it atomically with state and audit. No seller profile schema, public visibility or grant behavior changes. The existing unique owner link and draft profile state are preserved.
+
+### Governed session and authority data
+
+`UserAccount.sessionEpoch` invalidates all prior bound sessions when advanced. `authorityRevision` is a safe-integer compare-and-set token for account and session commands. Legacy records with absent counters begin at zero. Malformed values and exhausted revisions fail closed. Suspension advances the epoch with the account state and audit.
+
+`account_sessions` stores only the hashed Auth.js binding, canonical owner, epoch, absolute issuance/expiration and optional revocation actor and time. Runtime authorization checks expiration independently of TTL cleanup. A missing record cannot be recreated by JWT refresh. The platform authority fence is a separate unique singleton key in `sellerapprovalfences`. Distinct market/entity records retain their own monotonic revisions.
+
+An existing immutable audit event records independent evidence for an exact governed command digest and target. Successful mutations create their own immutable audit event linked to that evidence. Grant revocation retains the original AccessGrant row with terminal revocation metadata and an immutable audit record. Verification revocation uses the established unique approval-record revocation model.
+
+
+## Private seller dashboard and draft workspace — 1A
+
+Routes: /seller/dashboard and /seller/shop.
+
+The interface is gated by the exact existing isolated
+development test configuration and a persisted active
+canonical session. No account or provider is enabled
+by this implementation.
+
+An explicitly provisioned fictional owner can edit a
+draft profile, create multiple private shops, search
+and paginate owned shops, and update their details.
+
+The profile and shop models have immutable synthetic
+workspace provenance. Synthetic fixtures remain draft
+records. Public catalogue and listing eligibility add
+explicit exclusion checks.
+
+Fixture provisioning is an offline internal command
+for existing active example.test accounts only.
+No actual seller approval or access grant is issued.
+Fixture slugs are generated by the server and stable.
+Duplicate display names are allowed; slugs are unique.
+
+Mutations contend on the platform authority fence,
+recheck the persisted session and ownership, enforce
+exact input schemas and expected timestamps, and
+append audit records in the same transaction.
+
+Registered automated integration coverage includes
+gate denial, positive fixture provisioning, concurrent
+creation, multi-shop ownership, foreign writes,
+stale edit rejection, filtering and session denial.
+The dedicated isolated CI job runs the positive case.
+
+Full local registered unit tests, UI tests, lint,
+TypeScript and build completed before staging.
+Connected MongoDB verification and browser acceptance
+are not claimed until independently verified.
+
+Remaining work: individual detail navigation,
+pagination stress tests, audit rollback injection,
+actual governed revocation-versus-shop mutation races,
+shop completion fields, public isolation coverage
+across all future discovery paths, persistent
+session metadata minimization and real owner
+authorization after governed approval.
+
+No fixture was automatically provisioned.
+No test gate was automatically activated.
+No production action was authorized.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1B — locally verified
+
+Implemented:
+- Individual owner-scoped shop detail and editing.
+- Connected private seller workspace navigation.
+- Basic shop completion guidance.
+- Compound ownership/status/pagination index.
+- Foreign shop access denial.
+- Transactional audit failure rollback regression.
+- Bounded pagination regression.
+- Public fixture exclusion despite corrupted status.
+- Governed session revocation racing shop creation.
+
+Verification:
+- 573/573 registered unit and model tests passed.
+- 16/16 registered UI tests passed.
+- TypeScript and ESLint passed.
+- Production build passed.
+- Standard isolated MongoDB integration passed.
+- Positive isolated seller workspace integration passed.
+
+The first two database verification attempts failed
+before test execution because of Docker snapshot
+storage errors, including with caching disabled.
+
+The reusable verification runner now bypasses
+Docker image construction entirely. Archived staged
+source and clean npm dependencies are placed in a
+unique temporary Docker volume. Tests execute
+against independent disposable loopback replicas
+without access to the existing development database
+or private environment.
+
+Only temporary verification resources are removed.
+
+The governed concurrency regression accepts either
+valid serialized ordering. Deterministically forcing
+both orderings remains additional test coverage.
+
+Outstanding:
+- Exact-head GitHub Actions verification.
+- Authenticated browser acceptance.
+- Full shop business information and protected media.
+- Seller staff and scoped permissions.
+- Genuine seller approval and lifecycle governance.
+- Session metadata minimization.
+
+No main merge, production database access, actual
+seller approval, provider activation, role issuance
+or public shop publication occurred.
+
+Next:
+SELLER-CATALOGUE-LISTING-MANAGEMENT-1.

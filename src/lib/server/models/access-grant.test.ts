@@ -141,3 +141,22 @@ test("AccessGrant declares unique active user-role-scope and lookup indexes", ()
   });
   assert.ok(indexes.some(([keys]) => keys.role === 1 && keys.status === 1));
 });
+
+
+test("system bootstrap grants require an unscoped admin role and no user grantor", async () => {
+  const system = new AccessGrant(grantInput({
+    role: "admin", scopeId: null, grantOrigin: "first-admin-bootstrap", grantedBy: null,
+  }));
+  await system.validate();
+  assert.equal(system.grantedBy, null);
+  for (const overrides of [
+    { role: "seller", scopeId: new Types.ObjectId() },
+    { role: "support" },
+    { grantedBy: new Types.ObjectId() },
+  ]) {
+    const invalid = new AccessGrant(grantInput({
+      role: "admin", scopeId: null, grantOrigin: "first-admin-bootstrap", grantedBy: null, ...overrides,
+    }));
+    await assert.rejects(invalid.validate(), (error: unknown) => hasValidationErrorAt(error, "grantOrigin"));
+  }
+});

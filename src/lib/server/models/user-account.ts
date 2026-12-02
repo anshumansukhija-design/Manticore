@@ -29,6 +29,8 @@ const userAccountSchema = new Schema(
       maxlength: 2048,
       default: null,
     },
+    sessionEpoch: { type: Number, default: 0, min: 0, validate: Number.isSafeInteger },
+    authorityRevision: { type: Number, default: 0, min: 0, validate: Number.isSafeInteger },
     status: {
       type: String,
       enum: ["active", "suspended", "closed"],

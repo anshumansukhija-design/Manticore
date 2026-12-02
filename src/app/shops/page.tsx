@@ -61,7 +61,7 @@ export default async function ShopsPage({
     }
 
     return (
-      <section className="section container shop-directory-page">
+      <main className="section container shop-directory-page">
         <div className="section-heading">
           <div>
             <span className="section-kicker">SHOP DIRECTORY</span>
@@ -93,7 +93,7 @@ export default async function ShopsPage({
             query={query}
           />
         )}
-      </section>
+      </main>
     );
   }
   const parsedPage = Number(firstValue(params, "page"));
@@ -109,7 +109,7 @@ export default async function ShopsPage({
   const visibleShops = filteredShops.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
-    <section className="section container shop-directory-page">
+    <main className="section container shop-directory-page">
       <div className="section-heading">
         <div>
           <span className="section-kicker">SHOP DIRECTORY</span>
@@ -169,6 +169,6 @@ export default async function ShopsPage({
       )}
 
       <p className="catalogue-note">All shop profiles, addresses, sellers, brands and listings are fictional UI test data—not real businesses or usable delivery addresses. Profile pages show only fields supplied by the synthetic mock; seller verification and real business profiles are not available.</p>
-    </section>
+    </main>
   );
 }

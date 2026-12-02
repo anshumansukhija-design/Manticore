@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   getNavigationGroups,
   getNavigationItems,
+  getNavigationMenu,
   getRegisteredNavigationGroups,
   getRegisteredNavigationItems,
   isNavigationItemVisible,
@@ -28,12 +29,15 @@ test("admin registry contains the 31 core modules plus gated wallet administrati
 test("planned account, seller and admin destinations stay hidden", () => {
   assert.equal(getNavigationItems("customer-account", { auth: "authenticated" }).length, 0);
   assert.equal(getNavigationItems("seller-portal", { auth: "authenticated", roles: ["seller"] }).length, 0);
-  assert.equal(getNavigationItems("admin-control-center", { auth: "authenticated", roles: ["admin"] }).length, 0);
-  assert.equal(getNavigationGroups("admin-control-center", { auth: "authenticated", roles: ["admin"] }).length, 0);
+  assert.deepEqual(getNavigationItems("admin-control-center", { auth: "authenticated", roles: ["admin"] }).map(item => item.id), ["ADM-008"]);
+  assert.deepEqual(getNavigationGroups("admin-control-center", { auth: "authenticated", roles: ["admin"] }).map(group => group.id), ["ADM-GRP-02"]);
 });
 
 test("footer utility destinations stay hidden until their pages are implemented", () => {
-  assert.equal(getNavigationItems("footer-sell").length, 0);
+  assert.deepEqual(
+    getNavigationItems("footer-sell").map(item => item.destination),
+    ["/seller/apply"],
+  );
   assert.equal(getNavigationItems("footer-support").length, 0);
   assert.equal(getNavigationItems("footer-legal").length, 0);
 });
@@ -57,7 +61,10 @@ test("current storefront navigation remains visible and duplicate desktop search
   assert.ok(header.some((item) => item.id === "EXP-HDR-004"));
   assert.ok(header.some((item) => item.id === "EXP-HDR-006"));
   assert.ok(!header.some((item) => item.id === "EXP-HDR-003"));
-  assert.ok(!header.some((item) => item.id === "EXP-HDR-007"));
+  assert.equal(
+    header.find(item => item.id === "EXP-HDR-007")?.destination,
+    "/seller/apply",
+  );
 
   const mobile = getNavigationItems("mobile-bottom");
   assert.deepEqual(mobile.map((item) => item.label), ["Home", "Categories", "Search"]);
@@ -115,4 +122,43 @@ test("mobile menus expose the complete five-item bottom bar and planned drawer i
   assert.ok(drawer.some((item) => item.label === "Orders" && !item.implemented));
   assert.ok(drawer.some((item) => item.label === "Market / delivery location" && !item.implemented));
   assert.ok(!drawer.some((item) => item.label === "Offers"), "offers stay hidden until active");
+});
+
+
+test("seller application links resolve consistently across storefront menus", () => {
+  for (const [surface, id] of [
+    ["header-top", "EXP-HDR-007"],
+    ["mobile-drawer", "EXP-DRAW-006"],
+    ["footer-sell", "FTR-SELL-001"],
+  ] as const) {
+    const item = getNavigationItems(surface)
+      .find(entry => entry.id === id);
+
+    assert.ok(item?.implemented);
+    assert.equal(item.destination, "/seller/apply");
+  }
+
+  assert.equal(
+    getNavigationItems("seller-portal", {
+      auth: "authenticated",
+      roles: ["seller"],
+    }).length,
+    0,
+  );
+});
+
+test("implemented seller review belongs to the implemented Users and Merchants group", () => {
+  const groups = getNavigationMenu("admin-control-center", { auth: "authenticated", roles: ["admin"] });
+  const group = groups.find(entry => entry.group?.id === "ADM-GRP-02");
+  assert.equal(group?.group?.implemented, true);
+  assert.equal(group?.items.find(item => item.id === "ADM-008")?.implemented, true);
+});
+
+test("visitors can open the product catalogue from desktop and mobile navigation", () => {
+  for (const surface of ["header-top", "mobile-drawer"] as const) {
+    const links = getNavigationItems(surface).filter(item => item.destination === "/products");
+    assert.equal(links.length, 1);
+    assert.equal(links[0].label, "Products");
+    assert.equal(links[0].type, "internal");
+  }
 });

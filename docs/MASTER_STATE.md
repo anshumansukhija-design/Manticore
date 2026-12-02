@@ -2,9 +2,12 @@
 
 Last updated: 2026-11-30
 
-Current requirements snapshot: canonical Sections 1–70; current QA/security suite 17 gates. Dated entries below preserve historical snapshots and may mention earlier section ranges; they are not current scope. Section 70 is requirements-only. For current implementation, inspect the live branch/commit, actual files, MASTER_STATE snapshot and CI/test evidence under Section 39.
+Current requirements snapshot: canonical Sections 1–72; dated entries below preserve historical snapshots and may mention earlier ranges/statuses. Use the latest dated current-state and PR #9 owner-review entries below for present status. Sections 71–72 are requirements/controls, not a claim that every feature is implemented. Exact implementation and CI evidence must be tied to the live branch/head.
 
-## Repository identity and current snapshot
+## Repository identity and historical main baseline
+
+The following bullets record an earlier main/storefront snapshot. They are retained as baseline history; they do not describe current PR status. See the dated PR #9 owner-review preparation entry at the end of this file for live backend review status.
+
 - Repository: https://github.com/anshumansukhija-design/Manticore
 - Default branch: main
 - Focused feature merge commit: 464b365e87e4869ab3fb7aac8b87fa3064b19ec5
@@ -1200,3 +1203,748 @@ Exact-head CI [46366285976](https://github.com/anshumansukhija-design/Manticore/
 - Added guarded owner CLI npm run bootstrap:first-admin -- google --confirm-first-admin-bootstrap (or apple), plus argument-guard tests. It is never invoked by app startup/build/CI and does not accept user IDs or credentials.
 - Exact-head CI [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213) passed on 6d6894de26282cf53ad9ed9098a2d6dc7677670d: Compose/rs0, lint, model/unit tests, MongoDB integration, type-check and production build.
 - Owner still must configure private environment values, complete the first verified OAuth sign-in, and explicitly run the CLI once. The assistant has not run the command. No public login UI, protected account/admin routes, recovery, OTP, seller/customer workflows or production database topology are live.
+
+
+## Current verified state — supersedes earlier snapshot (2026-11-30)
+
+Canonical owner requirements are Sections 1–72 in `docs/WEBSITE_REQUIREMENTS_AND_PROCESS.md`. Earlier route/requirement status notes in this file are historical; use this block and the latest PR #9 owner-review record below as current status, retaining prior records for audit history.
+
+### Repository and CI
+- Main baseline from the latest repository audit: `94c7525479ab04e39e983bab3ac80e9d0c9f07cc`; latest main CI run [46400821233](https://github.com/anshumansukhija-design/Manticore/actions/runs/46400821233) passed.
+- Account A backend branch: `feature/account-a-platform`; Account B frontend branch: `feature/account-b-experience`. Do not commit directly to `main`.
+- PR #9 (backend) and PR #10 (frontend auth-method settings UI) are both open, draft and unmerged. PR #9 must be reviewed/merged before PR #10; owner approval is required.
+- Local Codespace changes to `package.json` and `next-env.d.ts` are uncommitted and are not included in this remote branch.
+
+### Backend foundations
+Canonical account identity and OAuth provider identity, trusted AccessGrant role checks, server authorization, auth-method settings/readiness and audit, first-admin bootstrap service/CLI, audit-event protections, seller application/profile/shop, product/variant/listing/brand/category/attributes, public eligibility/catalogue/category/shop services, deterministic search suggestion route, and a protected admin landing shell are present in the audited codebase. Relevant exact-head CI records include [46390366050](https://github.com/anshumansukhija-design/Manticore/actions/runs/46390366050), [46392189389](https://github.com/anshumansukhija-design/Manticore/actions/runs/46392189389), [46395383970](https://github.com/anshumansukhija-design/Manticore/actions/runs/46395383970), [46399771365](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399771365) and [46399965213](https://github.com/anshumansukhija-design/Manticore/actions/runs/46399965213). These verify the recorded focused code heads, not production deployment.
+
+### Owner action still pending
+No provider secrets were inspected or configured by the assistant. Owner must prepare the selected provider, complete the first verified OAuth sign-in, review the command/environment, and explicitly run the guarded first-admin CLI. Until then, no active platform admin or enabled sign-in method is assumed. Do not run bootstrap automatically.
+
+### Current product status
+The public storefront still includes synthetic demo fixtures. Production database-backed catalogue, approved real seller/shop profiles, customer/seller/admin operational portals, OTP, inventory ledger/reservations, cart/checkout/orders, payment/webhook/refund/settlement, shipping/returns/support, production AI search, production migrations/deployment and complete privacy/tenant-isolation evidence remain incomplete. The `/admin` page is only a protected roadmap landing page. Browser/visual acceptance is owner-side and pending unless separately evidenced.
+
+### Next dependency sequence
+1. Owner reviews and, after exact-head CI succeeds, explicitly approves/merges backend PR #9; then review frontend PR #10 against the merged backend contract. No assistant merge.
+2. Complete owner launch market/entity/marketplace-role decisions and provider setup only when ready.
+3. Continue server foundation, identity/session/RBAC/ownership and seller/shop approval.
+4. Complete canonical catalogue/offers/media, moderation and deterministic search.
+5. Implement inventory/reservations, customer account/cart, checkout/order snapshots and one approved payment integration.
+6. Add webhook reconciliation, refunds/ledger/settlement, shipping/returns/support/notifications and operational admin controls.
+7. Demonstrate security, accessibility, performance, backup/restore, monitoring, rollback and limited-pilot evidence.
+8. Keep wallet/live funds, international market activation, ads billing, B2B credit, fleet and other phase-gated features disabled until required legal/provider/owner gates pass.
+
+
+## PR #9 backend owner-review preparation — current snapshot (2026-11-30)
+
+This entry supersedes the earlier PR #9 snapshot that called the PR documentation-only and cited older heads. Preserve that earlier entry as historical evidence; it does not describe the current PR contents.
+
+- PR #9 title: backend auth-method settings API and atomic first-admin OAuth callback bootstrap. Branch `feature/account-a-platform` → `main`; open, draft, unmerged.
+- Last verified backend implementation head before these documentation-only corrections: `8dc45e49f00b8f27065b5fbf9a91801d14716ed1`; exact-head CI [46426718072](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426718072) passed lint, model/unit tests, MongoDB integration, type-check and production build.
+- Documentation corrections trigger fresh CI. Exact latest PR head and its live CI result are intentionally tracked on PR #9 rather than frozen in this historical log; do not treat run 46426718072 as verification of the documentation commits.
+- Current PR file list: 19 paths — 7 documentation/control files (`API_CONTRACTS.md`, `BATCH_LOG.md`, `BUILD_START_CHECKLIST.md`, `DEPENDENCY_MAP.md`, `MASTER_STATE.md`, `PROJECT_MANIFEST.md`, `REQUIREMENTS_TRACEABILITY.md`), `package.json`, and 11 backend source/test files. This is not a documentation-only PR.
+- Current manifest authority: `docs/PROJECT_MANIFEST.md` entries `AUTH-METHOD-ADMIN-API-1` and `FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1`, with approved supporting-document reconciliation paths. Complete diff and changed paths were rechecked against these entries.
+- Review timeline: no unresolved inline review threads were returned. The PR has an owner discussion comment describing the OAuth admin redirect loop and the requested first-admin grant; the implementation now addresses that request. Draft status means final owner review/approval is still outstanding.
+- Security boundary remains: canonical active-admin authorization; strict four-method API and server-derived readiness; no secrets in API responses; revision CAS and audit atomicity; callback bootstrap requires verified configured owner email, no active admin and no prior immutable bootstrap audit; transaction protects account/identity/settings/admin grant/audit; fail-closed and one-time behavior.
+- No provider secrets were inspected or changed. No auth method was enabled by this review, no bootstrap CLI was run, and no PR was merged. Owner live-provider/browser acceptance remains pending.
+- Owner action: review the complete final diff and exact-head CI after the documentation corrections; then explicitly approve/merge PR #9. Do not merge PR #10 first.
+
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — callback bootstrap implemented (2026-11-30)
+- The first verified Google/Apple OAuth callback now invokes the atomic first-admin callback service when the normalized provider email matches `MANTICORE_BOOTSTRAP_ADMIN_EMAIL` and no active platform admin exists. This exception applies even if the selected OAuth method was already enabled.
+- Within one MongoDB transaction, the service creates/resolves the canonical active verified owner account and provider identity, serializes against competing attempts through the auth-method-settings singleton revision, enables only the selected readiness-approved OAuth method, creates the first active platform-wide admin AccessGrant and appends immutable audit evidence.
+- Existing owner identity from an earlier callback is upgraded; inactive, unverified, mismatched or dangling identities fail closed. A settings conflict, transaction failure or audit failure aborts all bootstrap writes. Replay is denied once an active platform admin exists.
+- Added unit and loopback-only MongoDB integration tests for success, email mismatch, unverified provider email, existing admin/replay, existing/dangling identity, readiness/settings conflicts, transaction/audit rollback and concurrent attempts.
+- Exact-head CI run [46425237222](https://github.com/anshumansukhija-design/Manticore/actions/runs/46425237222) passed on code head `cb154001c3d11c8f6b60d229ca19bf7a401cc6ef`: lint, model/unit tests, MongoDB integration, type-check and production build.
+- This is remote CI evidence; no local Codespace commands were executed by the assistant. PR #9 remains draft/unmerged. No provider secret was inspected, no CLI bootstrap was run, and owner live-browser acceptance remains pending.
+
+
+## FIRST-ADMIN-OAUTH-ATOMIC-BOOTSTRAP-1 — final security review (2026-11-30)
+- Callback bootstrap now also accepts the selected Google/Apple method if it was already enabled, while refusing any other enabled method. This addresses the existing owner flow where OAuth could be working before an admin grant existed.
+- Both the OAuth callback bootstrap service and the existing guarded owner CLI check the immutable `auth.first_admin.bootstrapped` audit marker in their transactions. A historical bootstrap remains one-time even if the active admin grant is later revoked.
+- MongoDB integration coverage was aligned with this permanent marker: injected audit failure runs before the successful one-time bootstrap; concurrent attempts for the first owner yield exactly one success; grant revocation does not permit replay.
+- Exact-head CI [46426392267](https://github.com/anshumansukhija-design/Manticore/actions/runs/46426392267) passed on `64699d289ded5525283e04b6b3ba24f63a57eaa7`: lint, model/unit tests, MongoDB integration, type-check and production build.
+- PR #9 remains draft/unmerged. No first-admin CLI command was run, no secrets were inspected, and live provider/browser acceptance remains owner-side.
+
+
+## CURRENT STATE — single-branch full-stack authentication (2026-12-01)
+
+This entry supersedes earlier branch coordination and review status. Single active implementation branch: `feature/account-a-platform`. PR #9 is the consolidated full-stack milestone candidate, still draft/unmerged. Former parallel frontend PR #11 is superseded; its source branch is retained as an archive. No account handoff, parallel frontend branch work or separate PR required. New coherent milestones use the same development branch and automated CI; owner approval remains required for main integration, production activation, provider secrets and live bootstrap.
+
+Verified combined implementation SHA `1a258a049135346a174948b768c3a0b543b14a8b`: [CI 46647519535](https://github.com/anshumansukhija-design/Manticore/actions/runs/46647519535) completed success, including lint, model/unit, admin UI regression, loopback MongoDB integration, type-check and production build. Backend step-up and proof consumption, controlled first-admin arming and system attribution, signed Google acceptance verification, read-only preview, append-only version history and recorded rollback are implemented. Frontend consumes the consolidated API. These tests are not an independent penetration test or actual OAuth acceptance.
+
+BLOCKED FOR LIVE USE: all four methods still canEnable=false. Google acceptance verification is not activation; valid evidence alone does not enable it. Live fresh Google authentication is unverified and may fail closed. Apple step-up and OTP adapters are not implemented. Provider/domain/secret configuration, owner-approved actual signed evidence, non-production bootstrap/acceptance, lockout and recovery safeguards, session revocation, abuse and monitoring review, privacy/legal and accessibility acceptance remain outstanding. Never execute live bootstrap or deploy this as a working sign-in system based only on CI. Main remains unchanged.
+
+NEXT: final security and integration review, resolve code-level blockers without enabling providers, then continue marketplace seller onboarding/catalogue operational tooling in coherent batches as permitted by requirements. Track live provider acceptance separately; do not keep expanding isolated auth scaffolding merely to imply readiness. Only request owner intervention when a concrete approval, secret-management action or live acceptance is necessary.
+
+
+## Owner direction — durable continuity (2026-12-01)
+Read root `AGENTS.md` as the short entry point for every resumed development session. The owner requests complete delivery of the extensive marketplace without having to remember chats or supervise technical tasks. Approved requirements are the minimum standard; proactively identify and prioritize overlooked engineering/UX needs and acceptance gaps, maintain evidence-based traceability, and preserve material owner approval and security boundaries. The canonical requirements/process remain authoritative. Current single-branch development and live acceptance limitations above remain unchanged. Do not confuse implementation, automated verification and actual release readiness.
+
+
+## CURRENT HANDOFF — whole-site baseline reconciliation (2026-12-01)
+Owner asked for complete requirements coverage and continuation without technical supervision. Read `AGENTS.md` and the newest whole-site baseline in `docs/REQUIREMENTS_TRACEABILITY.md`. The latest audited code/control baseline `136452029bccc3f22ecf63664bb9d8f4dca88682` passed CI [46652779743](https://github.com/anshumansukhija-design/Manticore/actions/runs/46652779743); combined authentication implementation has its separate CI evidence. Scope remains §§1–72. No reliable percentage or launch readiness established. Earlier entries remain historical; public catalogue/brand/shop reads are partially database-backed, not solely synthetic, but no live marketplace purchase journey exists. PR #9 remains draft/unmerged; #10/#11 closed unmerged; no new account coordination.
+
+NEXT: review exact current auth source and integration/security gates against §72, including fail-closed behavior, step-up, session/recovery/abuse and controlled bootstrap. Record code-level findings and implement only manifest-approved corrections; do not activate any provider, run bootstrap, or require live credentials just to advance independent work. Then inspect existing seller application commands/models/authorization and propose the smallest complete tenant-safe submission/review milestone with negative tests, transactional audit and protected UI/API as separate approved batches. Follow §47.9 dependency order in the updated dependency map; phase-gated modules remain in the full backlog. End every batch with evidence, open criteria and next action. No Codespace action required for this documentation-only reconciliation.
+
+
+## CURRENT HANDOFF — authentication source review (2026-12-01)
+Previous documentation head `f363e4fdd211034e7913dce3410d9d203fe87599` passed CI [46655212377](https://github.com/anshumansukhija-design/Manticore/actions/runs/46655212377). Reviewed readiness, signed evidence, Auth.js configuration and canonical account checks, Google step-up adapter/flow, HTTP route handlers, PATCH and existing seller commands/model. Confirmed readiness remains explicitly false; current OAuth callback guards prevent live sign-in/step-up/bootstrap. Corrected a defense-in-depth inconsistency: the callback now denies ambiguous duplicate/malformed attempt cookies before provider exchange, consistent with PATCH proof-cookie ambiguity handling. Code commit `09a1443c9ed018baf1f0bdae21ce48d9f691f478`; new regression tests written, not yet observed passing.
+
+Outstanding §72 release blockers: default Auth.js provider list is credential-driven and must not be exposed as the customer-facing allowed-method selector; implement server-derived effective availability and a controlled sign-in UX before rollout. Google fresh auth_time issuance, session revocation and recovery, lockout-safe activation/recovery, Apple/OTP adapters, abuse monitoring, signed non-production/live evidence remain unverified or missing. This focused review is not a complete security sign-off. No provider activated, no bootstrap executed, no merge.
+
+NEXT: advance provider-independent seller application transactional service using existing models/policies; proposed exact paths and tests are in manifest SELLER-APPLICATION-TRANSACTION-1. Obtain scope authorization under the existing manifest rule before new files. Keep all live sign-in and seller operations disabled until dependencies are accepted. Do not let blocked live provider acceptance stall safe development.
+
+
+## CURRENT HANDOFF — seller submission transaction implemented (2026-12-01)
+Prior auth correction code CI [46657031309](https://github.com/anshumansukhija-design/Manticore/actions/runs/46657031309) and subsequent documentation CI [46657257814](https://github.com/anshumansukhija-design/Manticore/actions/runs/46657257814) completed successfully. Seller application submission/resubmission internal service and tests committed at `5b6c949762f7d9605bb235c5d2a5cade065397f9`; test registration at `990347d6bb3f1ef202ef4af317028be4b9fae144`. Actual latest seller CI not observed at this record's creation. No route, UI, draft creation, seller approval, grant, KYC, provider activation, deployment or merge. The service checks canonical actor, active account and owned application within a transaction, enforces status and monotonic timestamp CAS, validates resulting document and commits audit atomically. Concurrent account revocation serialization remains an explicit pre-live gap; every subsequent application writer must advance the concurrency token strictly. NEXT: inspect exact-head CI, fix any failures within scope, then prepare draft creation and owned application read (safe applicant projection, one active application, version allocation and concurrency), review lifecycle and protected UI/API in dependency order. Preserve §72 live-provider gates; no need for credentials to develop/test the internal service.
+
+
+## CURRENT HANDOFF — canonical requirements expansion (2026-12-01)
+Owner continued after the missing-requirements audit. Canonical target scope now §§1–84, 40 new stable extension IDs, exact requirements revision `58cfb3bcb010364b51e35c5d5957361b6af087af`. Earlier scope counts are historical. See newest register in REQUIREMENTS_TRACEABILITY. Section 47.9 phase authority, Section 72 four-method catalogue and no-merge/no-activation/no-live-bootstrap restrictions unchanged. Candidate commercial features require separate decisions; no market/provider/legal choices inferred. Mandatory safety/market-applicable controls and routine engineering quality are requirements. Documentation only, not application delivery. Previous seller submission registration head `990347d6bb3f1ef202ef4af317028be4b9fae144` CI 46657778726 success; prior combined doc head `1e35648cc066c23dd4abda53d400deff15899e2f` CI 46658003665 success. New documentation CI pending observation. NEXT: resume seller draft creation and owned read (SEL-01/SEL-EXT-01), inspect existing application model and requirements, authorize smallest exact service/test paths; preserve one-active constraint, safe version allocation, monotonic concurrency and audit; follow review, KYC/agreements, grants and protected UI/API in order. Do not repeat the whole-site audit or let optional features block the pilot. No Codespace action needed for documentation.
+
+
+## CURRENT HANDOFF — seller draft creation and owned retrieval (2026-12-01)
+Requirements baseline `2f942ddda7e35661bfd8e4a92d9aaed0e947ad20` CI [46661335574](https://github.com/anshumansukhija-design/Manticore/actions/runs/46661335574) passed. Canonical §§1–84 remain in force. Seller draft create/read internal operations committed at `bb24a6469a932c2c964d4d064ce782d344295ba1`, exact source CI [46662072889](https://github.com/anshumansukhija-design/Manticore/actions/runs/46662072889) in progress at first observation. Strict input, canonical actor, active account and latest-owned lookup, safe projection, atomic audit and one-active/version uniqueness. First draft or new version after withdrawal only; rejected/approved/active status blocks creation. Rejection reapplication policy still gated; no grant or approval bypass. No route or UI yet. NEXT: verify exact-head CI and fix failures within scope. Then implement owned draft save/edit and allowed withdrawal with expectedUpdatedAt monotonic CAS, atomic audit, negative ownership and conflict tests, and prepare review start/decision separately. Full evidence, agreements, applicant-safe feedback and concurrent revocation ordering SEC-EXT-03 remain outstanding before live onboarding. No provider activation, bootstrap, merge or deployment.
+
+
+## CURRENT HANDOFF — seller draft editing and submitted withdrawal (2026-12-01)
+Previous source CI 46662072889 and documentation CI 46662294201 passed. New internal edit/withdraw implementation and unit/integration tests committed through `a8881340181e246e9b672960ac3af2c36f7b5634`. Existing policy preserved: draft edits only, submitted withdrawal only before review, previous version retained. Strict actor/owner, state/token CAS, monotonic updatedAt, full document validation and atomic audit; tests cover invalid and foreign requests, stale races and rollback. New exact-head CI not yet observed; no local test claim. NEXT: verify latest CI, correct failures within scope, then implement admin review start and needs-information/rejection decisions in small authorized batches; approval remains separately gated on evidence/agreements, profile/grant and revocation ordering. No routes, live providers, bootstrap, merge or deployment.
+
+
+## CURRENT HANDOFF — administrator seller review start (2026-12-01)
+Previous edit/withdraw CI [46663035872](https://github.com/anshumansukhija-design/Manticore/actions/runs/46663035872) passed all steps. Review start implemented and tests committed through `2a92d52a1ae488db6cfecfdbe7fbff0ce21edb86`; compare against manifest head 36c7f91ec294761c4df469b63733952150631022 confirms precisely three authorized source/test paths. Internal submitted → underReview only; canonical session identity, transaction-local active account/unscoped active admin, policy and exact status/token CAS, monotonic updatedAt, full validation and immutable audit. Unit and loopback integration tests written; exact source CI not yet observed at recording. No review decision, approval, new grant, route, live seller operation, activation, bootstrap, main merge or deployment. NEXT: verify exact CI and correct failures before needs-information/rejection internal decision batch, including preservation of prior review evidence (resubmission clears current decision metadata), applicant-safe feedback and no approval bypass. SEC-EXT-03 account/grant revocation ordering, reviewer assignment/conflict-of-interest, evidence/agreements, protected UI/API and operational acceptance remain pre-live gaps. Canonical §§1–84 continue to govern.
+
+
+## CURRENT HANDOFF — seller non-approval review decisions (2026-12-01)
+Previous review-start source CI [46663728939](https://github.com/anshumansukhija-design/Manticore/actions/runs/46663728939) succeeded. New needsInformation/rejected internal decisions and tests committed through `dcfec5dfa2d7b9669b6f37b1a3cf9d26adceb731`; comparison from manifest 9921eb205d136f92b139e288a579b946b14dddf0 confirms exactly three approved service/test paths. Deny self-review at start and decision. Strict reason 8–500 trimmed characters, no control characters; existing audit model preserves non-sensitive internal rationale and actor when resubmission clears current review metadata. No raw note or reviewer identity in applicant view. Exact-head CI pending observation. NEXT: verify CI, then implement bounded protected administrator application queue/read and explicit applicant-facing safe feedback/evidence categories; do not expose internal notes, invent KYC requirements, or approve applicants yet. Outstanding: privacy/retention and restricted audit access, reviewer assignment/conflicts beyond direct self-review, SEC-EXT-03 concurrent account/grant revocation ordering, evidence/agreements, approval/profile/grant, appeal/reapplication policy, protected UI/API and operational acceptance. No merge, live activation, bootstrap or deployment; canonical §§1–84 remain authoritative.
+
+
+## SELLER-APPLICATION-REVIEW-DECISION-1 — CI correction verified
+
+- Verified code head: 207475561a1e826c786d2e492f4aa4a11190fbb6.
+- CI run 46696481567 completed successfully:
+  https://github.com/anshumansukhija-design/Manticore/actions/runs/46696481567
+- Fixed integration test dependency mismatch between
+  review-start and review-decision repositories.
+- No production authorization policy or assertion weakened.
+- Review decision and resubmission transaction coverage verified.
+- Canonical requirements Sections 1–84 remain authoritative.
+- Next: reconcile seller approval dependencies, evidence
+  requirements, profile creation and scoped access grants.
+- Concurrent account revocation ordering and live acceptance
+  remain outstanding.
+- No provider activation, bootstrap execution, deployment
+  or main merge.
+
+
+## SELLER-APPLICATION-ADMIN-READ-1 — verified
+
+- Code head: c4fd8ae8124a842262bf89a781bf8e665f6510d3.
+- CI 46698866216 completed successfully.
+- Evidence: https://github.com/anshumansukhija-design/Manticore/actions/runs/46698866216
+- Administrator-only internal queue and detail reads verified.
+- Strict projection, bounded cursor pagination, authorization
+  and private-draft exclusion.
+- Local unit tests: 21 passed, zero failed.
+- Production query-plan, privacy and live acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: controlled applicant feedback, verification evidence
+  and versioned agreements before approval.
+
+
+## SELLER-APPLICATION-FEEDBACK-1 — automated verification
+
+- Feedback foundation CI: 46699788892, success.
+- Feedback workflow head:
+  ee0d804bb5c45ab593b064d356a0f80bc3f2cd69.
+- Workflow CI: 46700670830, success.
+- 46 targeted local tests passed.
+- Controlled correction requests, applicant-owned retrieval,
+  atomic resubmission clearing and historical audit implemented.
+- Existing private reviewer rationale remains restricted.
+- Current feedback supports existing application fields only.
+- Evidence requirements, protected UI/API, reviewer assignment,
+  revocation ordering and operational acceptance remain open.
+- SEL-01 and SEL-EXT-01 remain partially implemented.
+- Next: SELLER-VERIFICATION-EVIDENCE-1.
+
+
+## SELLER-VERIFICATION-EVIDENCE-1 — verified evaluator
+
+- Source: 1f07cc9a0083c7080017e1b92101ed41b21bb1c8.
+- CI 46701389534 completed successfully.
+- Nine targeted evaluator tests passed locally.
+- Market/entity scope, version binding, duplicate prevention,
+  missing evidence, expiry and reverification implemented.
+- Evaluator is not seller approval authorization.
+- No authoritative policies or evidence providers activated.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: immutable policy identity and revision persistence.
+
+
+## SELLER-VERIFICATION-POLICY-PERSISTENCE-1 — verified
+
+- Code head: 15da6b750bcc39739cc30b27546b458623edf316.
+- CI 46702292160 completed successfully.
+- 18 targeted model/evaluator tests passed.
+- Immutable candidate policy identities and revisions implemented.
+- Unique market/entity and policy/revision indexes declared.
+- Shared evaluator validation and append-only model safeguards.
+- No effective or published policy exists by default.
+- Database-level permissions and integration coverage remain open.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: authorized transactional candidate policy management.
+
+
+## SELLER-VERIFICATION-POLICY-MANAGEMENT-1 — verified
+
+- Code head: 8a7b35260180b8aab862db35c9693efb08ad124f.
+- CI 46702920384 completed successfully.
+- 26 combined targeted local tests passed.
+- Administrator-only candidate creation and revision service.
+- Strict command, active-account and unscoped admin checks.
+- Expected revision, immutable history and atomic audit.
+- Candidate policies remain unpublished.
+- Actual database concurrency and rollback verification
+  remain outstanding until the integration batch passes.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: SELLER-VERIFICATION-POLICY-INTEGRATION-1.
+
+
+## SELLER-VERIFICATION-POLICY-INTEGRATION-1 — verified
+
+- Head: 68a8bbb6364982a8c4b645a4be50cae5f177e555.
+- CI 46703500337 completed successfully.
+- 26 targeted local regression tests passed.
+- Registered MongoDB integration coverage verifies candidate
+  creation, concurrent revisions, authorization, rollback,
+  immutable history and audit attribution.
+- All policies remain unpublished.
+- Database-level access restrictions, step-up and concurrent
+  authorization revocation ordering remain pre-live gates.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: publication records and structural revision selection.
+
+
+## SELLER-VERIFICATION-POLICY-PUBLICATION-1 — verified
+
+- Head: f504c6d87a4c5e1f42c434774688b63d5cdb95d7.
+- CI 46704190271 completed successfully.
+- 37 combined targeted local tests passed.
+- Append-only publication and withdrawal records implemented.
+- Exact published revision selection and no withdrawal fallback.
+- Approval reference alone does not establish authorization.
+- No active publication writer exists.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: approval evidence and revocation safeguards.
+
+
+## SELLER-VERIFICATION-POLICY-APPROVAL-1 — verified
+
+- Head: 8dbc2390978d8cc56491d9f56581a48496e8e908.
+- CI 46704894415 completed successfully.
+- 52 combined targeted local tests passed.
+- Immutable approval and revocation evidence models.
+- Exact revision binding, chronology, expiry, revocation
+  and author/approver separation checks.
+- Genuine governance approval remains unestablished.
+- No live publication service or activation.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional publication orchestration with a
+  mandatory trusted authorization boundary.
+
+
+## SELLER-VERIFICATION-POLICY-PUBLICATION-SERVICE-1 — verified
+
+- Head: ee76db3ca54104fd3a73c0fc6ab13c27b16051a5.
+- CI 46705691174 completed successfully.
+- 63 combined targeted local tests passed.
+- Transactional publication and withdrawal orchestration.
+- Trusted authorization adapter is mandatory.
+- Exact revision, approval, revocation and sequence checks.
+- Publication and attributed audit share a transaction.
+- Production authorization adapter remains unavailable.
+- Genuine governance, action-specific step-up and concurrent
+  revocation ordering remain outstanding.
+- Publication-specific MongoDB integration coverage pending.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: effective-policy retrieval.
+
+
+## SELLER-VERIFICATION-EFFECTIVE-POLICY-1 — verified
+
+- Head: ca93579b838714fa500c1f8ec6d45fee0713ce2f.
+- CI 46706486246 completed successfully.
+- 74 combined targeted local tests passed.
+- Database-backed exact published revision retrieval.
+- Missing, withdrawn, expired and revoked policy denial.
+- Mandatory trusted governance validator.
+- Restricted policy snapshot without internal approval details.
+- Production governance validator remains unavailable.
+- Snapshot resolution is not seller approval authority.
+- Concurrent revocation ordering remains outstanding.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: publication and effective-policy integration testing.
+
+Maintenance observation:
+CI 46705691174 reported Node.js 20 deprecation warnings
+for actions/checkout@v4 and actions/setup-node@v4.
+Schedule workflow modernization as a separate verified batch.
+
+
+## SELLER-VERIFICATION-PUBLICATION-INTEGRATION-1 — verified
+
+- Head: 4006355ab1b8db58cf10d0a4b4c9c7bc02ec8c65.
+- CI 46707174846 completed successfully.
+- 74 combined targeted local regression tests passed.
+- Publication and effective-policy MongoDB integration
+  coverage registered and included in successful CI.
+- Competing publication sequence protection.
+- Publication and audit rollback coverage.
+- Withdrawal, expiry, revocation and exact revision
+  retrieval coverage using synthetic governance fixtures.
+- Production authorization/governance adapters remain absent.
+- Step-up and concurrent authorization revocation ordering
+  remain mandatory pre-live acceptance gates.
+- SEL-EXT-01 and §49.3 remain partially implemented.
+- Next: seller verification subject and evidence lifecycle.
+
+
+## SELLER-VERIFICATION-SUBJECT-1 — verified
+
+- Head: 55da5ef1005efd23ed6071383fa03f247f9f0420.
+- CI 46707923121 completed successfully.
+- 87 combined targeted local tests passed.
+- Immutable subject revisions with application/account
+  linkage and market/entity scope.
+- Restricted evaluator projection and stale evidence denial.
+- Material identity revision lifecycle and transactional
+  ownership enforcement remain outstanding.
+- No live subject writer or seller approval.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1.
+- Prior evaluator batch identifier retained unchanged.
+
+
+## SELLER-VERIFICATION-EVIDENCE-PERSISTENCE-1 — verified
+
+- Head: 4823f2b2c94e8a422ebf00ba09f7c005bcb6230b.
+- CI 46709187727 completed successfully.
+- 105 combined targeted local tests passed.
+- Immutable evidence submission and review records.
+- Exact revision binding, controlled review decisions,
+  replacement isolation, expiry and revocation checks.
+- Protected asset/source/rationale references are opaque.
+- Actual protected storage and authoritative evidence
+  selection remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional verification subject management.
+
+
+## SELLER-VERIFICATION-SUBJECT-SERVICE-1 — verified
+
+- Head: 586fcc5c5979d13bf31dd74175ac0a46c3587afb.
+- CI 46710333302 completed successfully.
+- Complete registered local model/server unit suite:
+  437 passed, zero failures.
+- Server-controlled application identity revisions.
+- Transactional verification subject pointer advancement.
+- Ownership and market authorization checks.
+- Material identity changes invalidate prior subject context.
+- Ordinary workflow changes preserve identity revision.
+- Attributed subject creation audit.
+- Production market authorization adapter remains absent.
+- Subject-specific MongoDB integration coverage pending.
+- Concurrent account revocation ordering remains outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+
+Maintenance observation:
+Mongoose validateSync() deprecation warnings were
+observed in the complete local model suite.
+Modernize affected tests separately without changing
+runtime validation behavior.
+
+Next: subject lifecycle database integration.
+
+
+## SELLER-VERIFICATION-SUBJECT-INTEGRATION-1 — verified
+
+- Head: 811a481e8122bacf363fa04d8dce40a5eba3b491.
+- CI 46711082383 completed successfully.
+- 79 targeted local regression tests passed.
+- Subject-specific MongoDB integration coverage passed.
+- Pointer, subject and audit transaction rollback.
+- Competing subject creation and ownership isolation.
+- Material identity revision tracking through real services.
+- Subject reuse after ordinary workflow changes.
+- Market replacement and legacy initialization.
+- Production market authorization and concurrent account
+  revocation ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional evidence submission.
+
+
+## SELLER-VERIFICATION-EVIDENCE-SUBMISSION-1 — verified
+
+- Head: 63a81937cc56f2d1216a24787ed4a94e2e49271b.
+- CI 46712099947 completed successfully.
+- Complete registered model/server unit suite:
+  453 passed, zero failures.
+- 16 new evidence submission tests passed.
+- Current subject and effective policy validation.
+- Transaction-bound asset and governance adapters.
+- Consecutive evidence revisions and pending replacement.
+- Parent application concurrency and attributed audit.
+- Production adapters and protected storage remain absent.
+- Evidence-specific MongoDB integration remains pending.
+- Concurrent authorization revocation ordering remains open.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: transactional evidence review and revocation.
+
+
+## SELLER-VERIFICATION-EVIDENCE-REVIEW-1 — verified
+
+- Head: 045dfbb92640984eeef076c8a26724b052eb0c12.
+- CI 46713174719 completed successfully.
+- Complete registered local model/server unit suite:
+  473 passed, zero failures.
+- 20 additional evidence review tests.
+- Independent administrator authorization.
+- Controlled acceptance, rejection and revocation.
+- Current-record and expiry checks.
+- Attributed transactional review history and audit.
+- Protected storage and source validation adapters absent.
+- Historical/post-approval revocation remains outstanding.
+- Evidence workflow MongoDB integration remains pending.
+- Concurrent authorization revocation ordering remains open.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: unified verification assessment.
+
+
+## SELLER-VERIFICATION-ASSESSMENT-1 — verified
+
+- Head: d7f5abc7248e18c6b0b4c06527c035bde91c0d89.
+- CI 46714130739 completed successfully.
+- Complete registered local model/server unit suite:
+  491 passed, zero failures.
+- 18 additional verification assessment tests.
+- Current identity, subject, policy, evidence and review
+  selection through trusted server repositories.
+- Restricted applicant/admin assessment projection.
+- Mandatory governance and evidence validity adapters.
+- Time-sensitive policy and evidence expiry evaluation.
+- Assessment is not seller approval authority.
+- Actual protected storage, production authorization,
+  historical review integrity and concurrent revocation
+  ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: connected evidence workflow database integration.
+
+
+## SELLER-VERIFICATION-WORKFLOW-INTEGRATION-1 — verified
+
+- Head: 41dbe57597054e0965e02ab5dee3e00622380012.
+- CI 46714877707 completed successfully.
+- 122 targeted local regression tests passed.
+- Connected MongoDB verification workflow integration
+  passed through full CI.
+- Submission and review concurrency, rollback,
+  replacement, assessment, withdrawal and revocation
+  exercised with synthetic fixtures.
+- No seller approval or access grant created.
+- Production adapters, protected storage, historical
+  verification integrity and concurrent authorization
+  revocation ordering remain outstanding.
+- SEL-EXT-01 and §49.3 remain partial.
+- Next: versioned agreement and acceptance foundations.
+
+
+## SELLER-AGREEMENTS-FOUNDATION-1 — verified
+
+- Head: d072d4a66cb6ca705ea0cb2702cabd629f1c679d.
+- CI 46715847354 completed successfully.
+- Complete registered local model/server unit suite:
+  504 passed, zero failures.
+- 13 additional agreement foundation tests.
+- Immutable versioned seller and fee-term bundles.
+- Exact-version, identity and signer acceptance records.
+- Structural acceptance matching and historical retention.
+- Publication, actual content storage, genuine legal
+  authority, notice delivery and acceptance services
+  remain outstanding.
+- No live agreement or fee rates approved.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: governed agreement publication.
+
+
+## SELLER-AGREEMENTS-PUBLICATION-1 — verified
+
+- Head: bf132bd662b0865d1e1eb4f6b2cdc690f9edde40.
+- CI 46717026747 completed successfully.
+- Complete registered local model/server unit suite:
+  528 passed, zero failures.
+- 24 additional publication and resolution tests.
+- Exact-version publication, increasing versions,
+  independent administrator and withdrawal safeguards.
+- Mandatory trusted governance validation.
+- No live legal/commercial agreement or fee rate approved.
+- Actual content storage, candidate management,
+  acceptance, notice delivery, scheduling and production
+  authorization remain outstanding.
+- Concurrent revocation ordering remains a release gate.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: candidate creation and bounded admin history.
+
+
+## SELLER-AGREEMENTS-MANAGEMENT-1 — verified
+
+- Head: 36a033ba5402e6214b6b06830957eae56c5dd55b.
+- CI 46719223773 completed successfully.
+- Complete registered model/server unit suite:
+  545 passed, zero failures.
+- Targeted agreement suite: 54 passed.
+- 17 additional agreement management tests.
+- Candidate creation, verified content fingerprints,
+  consecutive versions and bounded admin history.
+- Initial test fixture substring collision corrected
+  using exact value and field allowlists.
+- No security rule weakened.
+- Production content storage, legal governance,
+  acceptance, notice delivery and concurrent
+  revocation safeguards remain outstanding.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: secure agreement preparation and acceptance.
+
+
+## SELLER-AGREEMENTS-ACCEPTANCE-1 — verified
+
+- Head: 718c0c5cbb260f856726018f23dc786884cd2648.
+- CI 46720664401 completed successfully.
+- Complete registered model/server unit suite:
+  560 passed, zero failures.
+- Targeted agreement suite: 69 passed.
+- 15 additional agreement preparation/acceptance tests.
+- Exact effective agreement selection and independent
+  content digest verification.
+- Mandatory trusted presentation and signer adapters.
+- Transactional acceptance, parent concurrency token
+  and attributable audit.
+- Bounded acceptance receipt.
+- Production presentation storage, legal governance,
+  notice delivery and concurrent revocation ordering
+  remain outstanding.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: connected agreement database integration.
+
+
+## SELLER-AGREEMENTS-WORKFLOW-INTEGRATION-1 — verified
+
+- Head: 62057182d07018abdb4f7c821c55f46d79aeca07.
+- CI 46721568712 completed successfully.
+- 69 targeted agreement regression tests passed locally.
+- Previous full registered unit suite: 560 passed.
+- Connected MongoDB agreement workflow CI passed.
+- Candidate creation, publication, acceptance,
+  rollback, concurrency, withdrawal and historical
+  preservation tested with synthetic fixtures.
+- No seller profile or access grant created.
+- Genuine legal authority, protected storage,
+  presentation evidence and concurrent revocation
+  ordering remain release blockers.
+- SEL-EXT-01 and FIN-EXT-02 remain partial.
+- Next: visible seller application interface.
+
+## CURRENT HANDOFF — ADMIN-SELLER-REVIEW-INTERFACE-1
+
+The consolidated branch adds gated `/admin/sellers` with queue cursor, filters, details and test-only review actions. Existing applicant-safe codes now display as correction guidance in `/seller/apply` when the read tokens match. Administrative authorization requires an exact persisted platform grant; a missing scope is denied. See the batch log and QA for verification. The next dependent work is test-environment interaction acceptance and approved workflow/verification readiness. No provider, live approval, resubmission or deployment was enabled.
+
+## CURRENT HANDOFF — SELLER-ONBOARDING-CONNECTED-WORKFLOW-1
+
+Exact predecessor `2d401812d97ade5d6bf3049f6dcde4ae0ddaf558` passed 570 unit/model, 16 UI and 21 integration tests plus lint, type-check and build. The connected applicant workflow uses existing strict lifecycle services inside the exact opted-in development gate. Seller review remains test-only. The earlier local agreement conflict was traced to an incompatible index retained by a reused cross-branch synthetic MongoDB. See the batch log for the fresh-database rerun and next acceptance work. Real approvals, provider activation, legal authorization and deployment remain gated. [CI 46726411252](https://github.com/anshumansukhija-design/Manticore/actions/runs/46726411252)
+
+## CURRENT HANDOFF — SELLER-VERIFICATION-AGREEMENTS-CONNECTED-1
+
+Predecessor `40cac34406f24de767f03a35f4488a88be96a826` passed the exact-head Actions run independently reviewed in the owner brief. It passed 572 registered unit/model tests, 16 UI tests, 21 MongoDB tests, ESLint, TypeScript and the production build. The browser-only test lifecycle evidence and legacy acceptance-index diagnosis came from the prior local run. [CI 46730687447](https://github.com/anshumansukhija-design/Manticore/actions/runs/46730687447)
+
+The opted-in applicant and administrator workspaces connect the existing verification and agreement services using a reserved fictional market. The applicant can establish the current subject, use approved synthetic evidence samples and accept exact published synthetic documents after a scoped presentation. Administrators can review evidence and independently manage approved fictional agreement versions. See the batch log and QA for observed results. Production readiness depends on real protected storage, governance, signer authority, notice delivery, and authorization revocation ordering. Seller approval, profile creation and seller-role issuance remain unavailable.
+
+## CURRENT HANDOFF — SELLER-APPROVAL-GOVERNANCE-1
+
+The independently verified predecessor `472e877c5af24b56b83a7dafce4dc2e97754b831` passed 572 unit/model, 16 UI, 22 MongoDB, ESLint, TypeScript and production build. Its browser evidence is local. [CI 46886442361](https://github.com/anshumansukhija-design/Manticore/actions/runs/46886442361)
+
+Both opted-in workspaces show protected seller approval readiness from a single transaction snapshot. Current agreement acceptance is verified independently from bounded history, using the full persisted contract and the expiring synthetic presentation. Agreement and verification publication writers advance one shared market/entity fence. See the batch log and security coverage table before attempting an approval transition. Approval and profile creation stay disabled while action-bound step-up, authority and notice dependencies and remaining revocation writers are unresolved.
+
+## CURRENT HANDOFF — SELLER-APPROVAL-AUTHORITY-COMPLETION-1
+
+Baseline `2a78e72036d7ade180eaf4b0984c24184ecd91bc` independently passed 572 unit/model, 16 UI, 22 MongoDB and one positive isolated workspace test, ESLint, TypeScript and build. Both exact-commit Actions jobs succeeded. [CI 46894738089](https://github.com/anshumansukhija-design/Manticore/actions/runs/46894738089)
+
+Auth.js now rejects unregistered, expired and revoked bindings and inactive accounts. Governed internal account/session, platform grant and policy revocation writers require independent exact-command decisions and transactional, one-use step-up. Existing auth-settings authorization keeps its original issuer contract. The coverage matrix identifies the verified ordering and remaining boundaries. Seller approval remains blocked by unavailable approval authority, notice, signer, storage and recovery dependencies. Advance private dashboard and draft shop development using isolated fixtures where safe.
+
+
+## SELLER-APPROVAL-AUTHORITY-COMPLETION-1 — verified
+
+- Head: e1b4b20421abdfed741ed77c6a81464dcdb4d45e.
+- CI 46898814170: both jobs successful.
+- 572 model/unit, 16 UI, 23 MongoDB integration
+  and two positive isolated integration cases passed.
+- Persistent session authority, governed revocation,
+  action-bound proof consumption and transactional
+  contention implemented.
+- Production proof issuance, recovery acceptance,
+  genuine signer authority, protected storage,
+  governance and remaining in-flight authority
+  enrollment are still release blockers.
+- Seller approval and real role issuance remain blocked.
+- Codex development credit exhausted; resume through
+  ChatGPT and Codespaces on the same branch.
+- Existing stash preserved.
+- Earlier divergent branch is reference material only.
+- Next: isolated seller dashboard and draft shops.
+
+
+## CI-DEVELOPMENT-BRANCH-1
+
+Baseline: ffd6034e76b747dfa04599071c00f173997c2878.
+
+Local verification: 573 unit/model tests,
+16 UI tests, lint, TypeScript and build passed.
+
+Exact-head CI is not recorded. Manual workflow
+dispatch from Codespaces returned HTTP 403.
+
+Authorized correction:
+- .github/workflows/ci.yml
+- docs/PROJECT_MANIFEST.md
+- docs/MASTER_STATE.md
+- docs/BATCH_LOG.md
+
+Enable automatic push-based CI for the consolidated
+development branch while preserving main and
+pull-request verification.
+
+Do not weaken any test, security gate, workflow
+permission or production restriction.
+
+No credentials, provider activation, main merge,
+deployment or production access authorized.
+
+Next: verify both CI jobs on the corrected head,
+then resume SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1A — locally verified
+
+Baseline d27539d450a46ec6425faee55fbbfc2687eb0cf1.
+
+Implementation commit ffd6034e76b747dfa04599071c00f173997c2878:
+573 unit/model tests, 16 UI tests, lint, TypeScript
+and production build passed in Codespaces.
+
+At d27539d, the isolated Docker verification used
+committed source and fresh disposable MongoDB replica
+sets without the private development environment.
+
+Standard integration: 24/24 passed.
+Dedicated positive seller integration: 3/3 passed.
+Total registered test executions: 616 passing.
+
+The new private seller workspace positive case
+verified actual fixture provisioning, owner isolation,
+concurrent creation, multiple shops, stale updates,
+search and session invalidation.
+
+GitHub Actions remains unverified at this head.
+Manual dispatch was denied with HTTP 403.
+The development-branch push trigger is configured,
+but a new workflow execution has not been observed.
+
+Startup connection warnings recovered successfully.
+Mongoose deprecation warnings remain technical debt.
+
+No production database or external service used.
+Working directory clean; prior stash preserved.
+
+Next: SELLER-DASHBOARD-SHOP-MANAGEMENT-1B.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1B — locally verified
+
+Implemented:
+- Individual owner-scoped shop detail and editing.
+- Connected private seller workspace navigation.
+- Basic shop completion guidance.
+- Compound ownership/status/pagination index.
+- Foreign shop access denial.
+- Transactional audit failure rollback regression.
+- Bounded pagination regression.
+- Public fixture exclusion despite corrupted status.
+- Governed session revocation racing shop creation.
+
+Verification:
+- 573/573 registered unit and model tests passed.
+- 16/16 registered UI tests passed.
+- TypeScript and ESLint passed.
+- Production build passed.
+- Standard isolated MongoDB integration passed.
+- Positive isolated seller workspace integration passed.
+
+The first two database verification attempts failed
+before test execution because of Docker snapshot
+storage errors, including with caching disabled.
+
+The reusable verification runner now bypasses
+Docker image construction entirely. Archived staged
+source and clean npm dependencies are placed in a
+unique temporary Docker volume. Tests execute
+against independent disposable loopback replicas
+without access to the existing development database
+or private environment.
+
+Only temporary verification resources are removed.
+
+The governed concurrency regression accepts either
+valid serialized ordering. Deterministically forcing
+both orderings remains additional test coverage.
+
+Outstanding:
+- Exact-head GitHub Actions verification.
+- Authenticated browser acceptance.
+- Full shop business information and protected media.
+- Seller staff and scoped permissions.
+- Genuine seller approval and lifecycle governance.
+- Session metadata minimization.
+
+No main merge, production database access, actual
+seller approval, provider activation, role issuance
+or public shop publication occurred.
+
+Next:
+SELLER-CATALOGUE-LISTING-MANAGEMENT-1.
+
+## Seller catalogue — private listing drafts
+
+The synthetic seller shop workspace supports creating private listing
+drafts and reading recent draft SKUs. The current form requires catalogue
+IDs. The next usability milestone is searchable product and variant
+selection, followed by an authenticated browser check from selection
+through saving and reloading the shop. Public listing publication remains gated.
+
+## Seller listing form — named product and variant selection
+
+The private draft form now supports product search, optional variant
+selection and paginated results. Next verification: use an isolated
+authenticated seller in a browser to select a product, save a listing
+and confirm the draft persists after reload.
+
+## Storefront preview
+
+The product-first homepage and public navigation passed mobile and desktop
+browser checks through the seller dashboard entry and wishlist. The next
+seller check is creating and reloading a draft as an isolated shop owner.
+
+## Seller dashboard preview
+
+The sample listing preview passed mobile and desktop browser checks.
+Authenticated seller draft creation and persistence after reload remain open.

@@ -2,6 +2,31 @@ import "server-only";
 
 import { model, models, Schema } from "mongoose";
 
+import { AUTH_METHOD_IDS } from "./auth-method-settings";
+import { SELLER_APPLICATION_FEEDBACK_CODES } from "./seller-application";
+
+const methodVersionSchema = new Schema({
+  methodId: { type: String, enum: AUTH_METHOD_IDS, required: true },
+  enabled: { type: Boolean, required: true },
+  position: { type: Number, min: 0, max: 100, required: true, validate: Number.isInteger },
+}, { _id: false, strict: "throw" });
+
+const settingsVersionSchema = new Schema({
+  revision: { type: Number, required: true, min: 1, validate: Number.isSafeInteger },
+  methods: { type: [methodVersionSchema], required: true, validate: {
+    validator: (methods: Array<{ methodId: string; position: number }>) =>
+      methods.length === AUTH_METHOD_IDS.length &&
+      AUTH_METHOD_IDS.every((id) => methods.some((method) => method.methodId === id)) &&
+      new Set(methods.map((method) => method.position)).size === AUTH_METHOD_IDS.length,
+    message: "Version must contain the complete ordered authentication catalogue.",
+  } },
+}, { _id: false, strict: "throw" });
+
+const settingsTransitionSchema = new Schema({
+  before: { type: settingsVersionSchema, required: true },
+  after: { type: settingsVersionSchema, required: true },
+}, { _id: false, strict: "throw" });
+
 const identifierPattern = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+){1,5}$/;
 const changedFieldPattern = /^[A-Za-z][A-Za-z0-9_.]{0,79}$/;
 const requestIdPattern = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -85,6 +110,33 @@ const auditEventSchema = new Schema(
       default: null,
       immutable: true,
     },
+    restoredFromRevision: {
+      type: Number, min: 1, validate: Number.isSafeInteger, immutable: true, default: undefined,
+    },
+    authSettingsTransition: {
+      type: settingsTransitionSchema,
+      default: undefined,
+      immutable: true,
+    },
+    sellerFeedbackCodes: {
+      type: [String],
+      enum: SELLER_APPLICATION_FEEDBACK_CODES,
+      default: undefined,
+      immutable: true,
+      validate: {
+        validator: (codes: string[]) =>
+          Array.isArray(codes) &&
+          codes.length > 0 &&
+          codes.length <= SELLER_APPLICATION_FEEDBACK_CODES.length &&
+          new Set(codes).size === codes.length &&
+          codes.every(code =>
+            SELLER_APPLICATION_FEEDBACK_CODES.some(
+              allowed => allowed === code,
+            ),
+          ),
+        message: "Invalid seller feedback history.",
+      },
+    },
     changedFields: {
       type: [String],
       default: [],
@@ -105,6 +157,38 @@ const auditEventSchema = new Schema(
 );
 
 auditEventSchema.pre("validate", function () {
+  if (this.sellerFeedbackCodes !== undefined &&
+      (this.action !== "seller.application.information_requested" ||
+       this.targetType !== "seller_application" ||
+       this.actorType !== "user" ||
+       this.outcome !== "success" ||
+       !this.reason ||
+       typeof this.targetId !== "string" ||
+       !/^[a-f0-9]{24}$/.test(this.targetId))) {
+    this.invalidate(
+      "sellerFeedbackCodes",
+      "Feedback history requires an attributed information request.",
+    );
+  }
+
+  const transition = this.authSettingsTransition;
+  const userSettingsUpdate = this.action === "auth.methods.updated" && this.actorType === "user";
+  const bootstrapSettingsUpdate = this.action === "auth.methods.bootstrapped" &&
+    this.actorType === "system" && this.scopeType === "bootstrap_owner" &&
+    typeof this.scopeId === "string" && /^[a-f0-9]{24}$/.test(this.scopeId);
+  if (transition && (this.outcome !== "success" || (!userSettingsUpdate && !bootstrapSettingsUpdate) ||
+      this.targetType !== "auth_method_settings" || this.targetId !== "primary" ||
+      !transition.before || !transition.after || transition.after.revision !== transition.before.revision + 1 || !this.reason)) {
+    this.invalidate("authSettingsTransition", "Settings history requires an attributed successful consecutive revision change.");
+  }
+  if (this.restoredFromRevision !== undefined && this.restoredFromRevision !== null &&
+      (!userSettingsUpdate || this.outcome !== "success" || !transition?.before ||
+       this.restoredFromRevision >= transition.before.revision)) {
+    this.invalidate("restoredFromRevision", "A rollback must restore an older recorded settings revision.");
+  }
+  if (this.action === "auth.methods.bootstrapped" && (!transition || !bootstrapSettingsUpdate)) {
+    this.invalidate("authSettingsTransition", "Bootstrap settings history requires a system-attributed version and owner scope.");
+  }
   if (this.actorType === "user" && !this.actorUserId) {
     this.invalidate("actorUserId", "User audit events require an actor account.");
   }
@@ -153,6 +237,9 @@ auditEventSchema.index({ actorUserId: 1, createdAt: -1 });
 auditEventSchema.index({ targetType: 1, targetId: 1, createdAt: -1 });
 auditEventSchema.index({ action: 1, createdAt: -1 });
 auditEventSchema.index({ requestId: 1 }, { sparse: true });
+auditEventSchema.index({ "authSettingsTransition.after.revision": 1 }, {
+  unique: true, partialFilterExpression: { "authSettingsTransition.after.revision": { $type: "number" } },
+});
 
 export const AuditEvent =
   models.AuditEvent ?? model("AuditEvent", auditEventSchema, "audit_events");

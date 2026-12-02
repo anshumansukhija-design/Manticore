@@ -10,6 +10,7 @@ import {
   type OAuthProviderId,
 } from "../auth/oauth-identity-policy";
 import { isFirstAdminOAuthBootstrapAllowed } from "../auth/first-admin-oauth-bootstrap-policy";
+import { bootstrapFirstAdminOAuth } from "./first-admin-oauth-transaction";
 
 export interface OAuthAccountRepository {
   connect(): Promise<void>;
@@ -77,6 +78,7 @@ export async function resolveOAuthAccount(
   },
   repository: OAuthAccountRepository = createOAuthAccountRepository(),
   configuredBootstrapEmail: string | null | undefined = process.env.MANTICORE_BOOTSTRAP_ADMIN_EMAIL,
+  bootstrapper: typeof bootstrapFirstAdminOAuth = bootstrapFirstAdminOAuth,
 ): Promise<string | null> {
   if (!isProvider(input.provider)) return null;
   if (
@@ -90,20 +92,29 @@ export async function resolveOAuthAccount(
     await repository.connect();
 
     const methodEnabled = await repository.isMethodEnabled(input.provider);
-    let bootstrapAllowed = false;
+    const activeAdminExists = await repository.hasActivePlatformAdmin();
+    const bootstrapAllowed = isFirstAdminOAuthBootstrapAllowed({
+      provider: input.provider,
+      providerEmail: input.providerEmail,
+      providerEmailVerified: input.providerEmailVerified === true,
+      configuredBootstrapEmail,
+      activePlatformAdminState: activeAdminExists ? "present" : "absent",
+    });
 
-    if (!methodEnabled) {
-      const activeAdminExists = await repository.hasActivePlatformAdmin();
-      bootstrapAllowed = isFirstAdminOAuthBootstrapAllowed({
+    // First-owner bootstrap is a narrow exception even if the provider was
+    // already enabled by an earlier setup step. It is still denied whenever
+    // an active platform administrator exists.
+    if (bootstrapAllowed) {
+      const result = await bootstrapper({
         provider: input.provider,
+        providerAccountId: input.providerAccountId,
         providerEmail: input.providerEmail,
         providerEmailVerified: input.providerEmailVerified === true,
-        configuredBootstrapEmail,
-        activePlatformAdminState: activeAdminExists ? "present" : "absent",
-      });
+      }, { configuredOwnerEmail: configuredBootstrapEmail });
+      return result.ok ? result.userId : null;
     }
 
-    if (!methodEnabled && !bootstrapAllowed) return null;
+    if (!methodEnabled) return null;
 
     const identity = await repository.findIdentity(
       input.provider,

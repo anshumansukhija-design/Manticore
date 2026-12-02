@@ -227,3 +227,152 @@ Track the 16 mandatory QA/security gates and Section 46 security acceptance in `
 - [x] No public bootstrap endpoint, arbitrary user ID, client-supplied role, OTP enablement or secret logging is introduced; CLI requires an explicit confirmation flag.
 - [ ] Owner must configure private secrets and complete verified provider sign-in before manually invoking the CLI.
 - [ ] Production database topology, database-level least-privilege audit permissions, owner browser acceptance, route protection and recovery remain release gates.
+
+### Connected isolated seller onboarding
+
+Database-backed lifecycle actions require the existing explicit development opt-in, exact loopback test database, matching effective connection string, trusted HTTPS mutation origin and canonical owner/admin authorization. Missing platform grant scope is denied in the shared current-account loader. Existing service state and timestamp checks govern concurrency. The workflow exposes no approval, seller grants, provider activation, or live agreement acceptance.
+
+### Connected synthetic verification and agreements
+
+- Database-backed workspace operations require the explicit development opt-in, exact loopback test connection, matching effective connection and canonical persisted account. Mutations also require the configured HTTPS origin. Administration requires an exact null-scope platform grant. Existing services reject evidence self-review and an agreement author's attempt to publish their own revision.
+- The fixture registry pins the reserved market, policy identity and revision, publication sequence and exact policy content. Sample choices resolve to server-derived scope-bound immutable identifiers. Review references are derived from the selected fixed test decision and exact evidence. Neither a submitted asset ID nor client-provided authority can establish evidence.
+- Synthetic agreement publication and acceptance verify both fixed document digests and current synthetic scope. The browser also verifies received fingerprints. A persisted, expiring presentation and an explicit confirmation are necessary for assent. The record establishes issuance of the scoped payload and an attributed test acceptance. Genuine signer authority, proof of notice delivery and proof of comprehension require separate controls.
+- Application compare-and-swap orders competing application, evidence and acceptance writes against the parent. Publication sequences order competing publications. Snapshot reads of accounts, access grants, policy approvals and agreement publication or withdrawal can still race writes to other records. Before activation, a revocation and every dependent mutation must both transactionally contend on or verify an up-to-date authority fence that the revoker advances. Cover account/grant revocation, policy approval revocation, agreement withdrawal or supersession, signer authority revocation and dependent seller approval in that protocol. The existing snapshot and application token alone cannot establish this ordering.
+
+### Seller approval authority coverage
+
+| Dependency | Ordering and remaining dependency |
+|---|---|
+| Verification policy publication or withdrawal | Default transactional writer advances the shared market/entity fence with its audit. |
+| Agreement publication, supersession or withdrawal | Default transactional writer advances the same fence with its audit. A competing claim from an older snapshot fails after withdrawal commits. |
+| Evidence decision or revocation and subject changes | Existing application compare-and-swap changes the parent document. Future approval must also write that exact document and revalidate inside its transaction. |
+| Account suspension and server-session revocation | Canonical status is checked for readiness. There is no governed suspension/session revocation writer enrolled for approval. |
+| Platform grant revocation | Active explicit BSON-null grants are checked. No governed grant-revocation writer participates in this fence. |
+| Verification policy approval revocation | The resolver reads the append-only revocation model. No authoritative revocation writer participates in this fence. |
+| Signer authority, notice delivery and evidence storage | Synthetic bindings provide test evidence only. Governing records, applicable notice delivery, protected storage and their invalidation ordering remain unavailable. |
+| Approval step-up | Existing one-use step-up covers authentication-settings changes. Approval has no action-bound issuer or transactional consumption contract. |
+
+Simultaneous claims from one fence revision cannot both win. This is a contention test for enrolled authority only. No approval operation consumes the partial fence or creates a seller profile, seller grant, or public shop.
+
+### Governed authorization coverage
+
+| Control | Transaction participation and activation status |
+|---|---|
+| Account suspension and revoke-all | The internal writer changes the account epoch through a revision CAS under the platform fence. Previously signed sessions fail after suspension and after restoration. The exact isolated gate is required. |
+| Individual session revocation | A bound session must match the exact account and current epoch. Revocation is terminal in the writer. The Auth.js callback checks persisted status, expiry, epoch and revocation on subsequent requests. |
+| Platform grant revocation | Exact scalar grant fields and BSON null scope, fresh action proof, independent decision and terminal CAS. Admin targets and bootstrap recovery remain protected when no eligible recovery method is available. |
+| Verification approval revocation | Exact revision, independent actors, unique append-only revocation, market fence and audit. The effective resolver denies the revoked approval without falling back. |
+| Publication, evidence and agreement | Existing publication writers and new approval revocation participate in the market fence. Evidence and acceptance writes contend there before the parent application CAS. CI exercises policy revocation racing an actual evidence submission. |
+| Platform authority versus other seller actions | The governed and default auth-settings writers revalidate the persisted session under the shared platform fence. Existing synthetic seller routes check a live Auth.js binding at request entry. Their remaining in-flight platform/session boundaries need enrollment before live activation. |
+| Step-up | Existing auth-settings challenge and issuer stay settings-only. The consumer binds action, digest, actor, hashed session, issuance horizon and one-time use. Other commands use isolated fixture proofs in tests. |
+| Governance and seller approval | Genuine signer and notice authority, protected storage, external identity/session and recovery writers, and a governed issuer for new actions remain unavailable. Seller approval, profile issuance and public eligibility remain blocked. |
+
+Platform contention is acquired before market/entity contention, then the application CAS. Initialization uses the unique fence key and conditional writes. The driver retries write conflicts. Duplicate initial writes, malformed counters and revision exhaustion fail closed. Failed audit writes roll back proof consumption, authority changes and fence claims.
+
+
+## Private seller dashboard and draft workspace — 1A
+
+Routes: /seller/dashboard and /seller/shop.
+
+The interface is gated by the exact existing isolated
+development test configuration and a persisted active
+canonical session. No account or provider is enabled
+by this implementation.
+
+An explicitly provisioned fictional owner can edit a
+draft profile, create multiple private shops, search
+and paginate owned shops, and update their details.
+
+The profile and shop models have immutable synthetic
+workspace provenance. Synthetic fixtures remain draft
+records. Public catalogue and listing eligibility add
+explicit exclusion checks.
+
+Fixture provisioning is an offline internal command
+for existing active example.test accounts only.
+No actual seller approval or access grant is issued.
+Fixture slugs are generated by the server and stable.
+Duplicate display names are allowed; slugs are unique.
+
+Mutations contend on the platform authority fence,
+recheck the persisted session and ownership, enforce
+exact input schemas and expected timestamps, and
+append audit records in the same transaction.
+
+Registered automated integration coverage includes
+gate denial, positive fixture provisioning, concurrent
+creation, multi-shop ownership, foreign writes,
+stale edit rejection, filtering and session denial.
+The dedicated isolated CI job runs the positive case.
+
+Full local registered unit tests, UI tests, lint,
+TypeScript and build completed before staging.
+Connected MongoDB verification and browser acceptance
+are not claimed until independently verified.
+
+Remaining work: individual detail navigation,
+pagination stress tests, audit rollback injection,
+actual governed revocation-versus-shop mutation races,
+shop completion fields, public isolation coverage
+across all future discovery paths, persistent
+session metadata minimization and real owner
+authorization after governed approval.
+
+No fixture was automatically provisioned.
+No test gate was automatically activated.
+No production action was authorized.
+
+
+## SELLER-DASHBOARD-SHOP-MANAGEMENT-1B — locally verified
+
+Implemented:
+- Individual owner-scoped shop detail and editing.
+- Connected private seller workspace navigation.
+- Basic shop completion guidance.
+- Compound ownership/status/pagination index.
+- Foreign shop access denial.
+- Transactional audit failure rollback regression.
+- Bounded pagination regression.
+- Public fixture exclusion despite corrupted status.
+- Governed session revocation racing shop creation.
+
+Verification:
+- 573/573 registered unit and model tests passed.
+- 16/16 registered UI tests passed.
+- TypeScript and ESLint passed.
+- Production build passed.
+- Standard isolated MongoDB integration passed.
+- Positive isolated seller workspace integration passed.
+
+The first two database verification attempts failed
+before test execution because of Docker snapshot
+storage errors, including with caching disabled.
+
+The reusable verification runner now bypasses
+Docker image construction entirely. Archived staged
+source and clean npm dependencies are placed in a
+unique temporary Docker volume. Tests execute
+against independent disposable loopback replicas
+without access to the existing development database
+or private environment.
+
+Only temporary verification resources are removed.
+
+The governed concurrency regression accepts either
+valid serialized ordering. Deterministically forcing
+both orderings remains additional test coverage.
+
+Outstanding:
+- Exact-head GitHub Actions verification.
+- Authenticated browser acceptance.
+- Full shop business information and protected media.
+- Seller staff and scoped permissions.
+- Genuine seller approval and lifecycle governance.
+- Session metadata minimization.
+
+No main merge, production database access, actual
+seller approval, provider activation, role issuance
+or public shop publication occurred.
+
+Next:
+SELLER-CATALOGUE-LISTING-MANAGEMENT-1.

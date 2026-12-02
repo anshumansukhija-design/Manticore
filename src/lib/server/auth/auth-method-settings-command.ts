@@ -17,6 +17,7 @@ export type AuthMethodSettingsEntry = {
 
 export type AuthMethodSettingsCommand = {
   expectedRevision: number;
+  rollbackRevision?: number;
   update: {
     $set: {
       methods: AuthMethodSettingsEntry[];
@@ -142,6 +143,7 @@ export function buildAuthMethodSettingsCommand(input: {
   methods: unknown;
   readiness: readonly AuthMethodReadiness[] | null | undefined;
   changeReason: string;
+  rollbackRevision?: number;
 }): AuthMethodSettingsCommand | null {
   if (!isObjectId(input.adminUserId)) return null;
   if (
@@ -160,6 +162,9 @@ export function buildAuthMethodSettingsCommand(input: {
     input.expectedRevision !== input.currentRevision ||
     input.currentRevision >= Number.MAX_SAFE_INTEGER
   ) return null;
+
+  if (input.rollbackRevision !== undefined && (!Number.isSafeInteger(input.rollbackRevision) ||
+      input.rollbackRevision < 1 || input.rollbackRevision >= input.currentRevision)) return null;
 
   const reason = typeof input.changeReason === "string"
     ? input.changeReason.trim()
@@ -200,6 +205,7 @@ export function buildAuthMethodSettingsCommand(input: {
 
   return {
     expectedRevision: input.expectedRevision,
+    ...(input.rollbackRevision !== undefined ? { rollbackRevision: input.rollbackRevision } : {}),
     update: {
       $set: {
         methods: entries,

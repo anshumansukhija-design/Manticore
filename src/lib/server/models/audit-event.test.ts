@@ -146,3 +146,94 @@ test("AuditEvent immutable core fields and lookup indexes are declared", () => {
   assert.ok(indexes.some(([keys]) => keys.targetType === 1 && keys.targetId === 1));
   assert.ok(indexes.some(([keys]) => keys.action === 1 && keys.createdAt === -1));
 });
+
+
+test("authentication settings audit versions validate consecutive revisions and complete method catalogues", async () => {
+  const { AUTH_METHOD_IDS } = await import("./auth-method-settings");
+  const methods = AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, enabled: false, position }));
+  const data = {
+    actorType: "user", actorUserId: "a".repeat(24), action: "auth.methods.updated",
+    targetType: "auth_method_settings", targetId: "primary", outcome: "success",
+    reason: "Authentication settings review",
+    authSettingsTransition: { before: { revision: 1, methods }, after: { revision: 2, methods } },
+  };
+  await new AuditEvent(data).validate();
+  for (const invalid of [
+    { ...data, outcome: "failure" },
+    { ...data, action: "auth.other.changed" },
+    { ...data, authSettingsTransition: { ...data.authSettingsTransition, after: { revision: 3, methods } } },
+    { ...data, authSettingsTransition: { ...data.authSettingsTransition, after: { revision: 2, methods: methods.slice(1) } } },
+    { ...data, authSettingsTransition: { ...data.authSettingsTransition, after: { revision: 2, methods: methods.map((entry) => ({ ...entry, position: 1 })) } } },
+  ]) await assert.rejects(new AuditEvent(invalid).validate());
+  const index = AuditEvent.schema.indexes().find(([keys]) => keys["authSettingsTransition.after.revision"] === 1);
+  assert.equal(index?.[1].unique, true);
+});
+
+
+test("initial authentication settings history requires system attribution and canonical owner scope", async () => {
+  const { AUTH_METHOD_IDS } = await import("./auth-method-settings");
+  const methods = AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, enabled: false, position }));
+  const event = eventInput({
+    actorType: "system", actorUserId: null, action: "auth.methods.bootstrapped",
+    scopeType: "bootstrap_owner", scopeId: "a".repeat(24),
+    authSettingsTransition: { before: { revision: 1, methods }, after: {
+      revision: 2, methods: methods.map((entry) => ({ ...entry, enabled: entry.methodId === "google" })),
+    } },
+  });
+  await new AuditEvent(event).validate();
+  for (const invalid of [
+    { ...event, actorType: "user", actorUserId: new Types.ObjectId() },
+    { ...event, scopeId: "invalid" },
+    { ...event, authSettingsTransition: undefined },
+    { ...event, targetId: "other" },
+  ]) await assert.rejects(new AuditEvent(invalid).validate());
+});
+
+
+test("rollback audit metadata requires an older revision and a successful user update", async () => {
+  const { AUTH_METHOD_IDS } = await import("./auth-method-settings");
+  const methods = AUTH_METHOD_IDS.map((methodId, position) => ({ methodId, enabled: false, position }));
+  const entry = eventInput({ action: "auth.methods.updated", restoredFromRevision: 1,
+    authSettingsTransition: { before: { revision: 3, methods }, after: { revision: 4, methods } },
+  });
+  await new AuditEvent(entry).validate();
+  for (const invalid of [
+    { ...entry, restoredFromRevision: 3 },
+    { ...entry, restoredFromRevision: 0 },
+    { ...entry, authSettingsTransition: undefined },
+    { ...entry, outcome: "denied" },
+  ]) await assert.rejects(new AuditEvent(invalid).validate());
+});
+
+
+test("seller feedback audit history accepts only attributed controlled information requests", async () => {
+  const valid = eventInput({
+    action: "seller.application.information_requested",
+    targetType: "seller_application",
+    targetId: new Types.ObjectId().toHexString(),
+    reason: "Business name requires correction",
+    sellerFeedbackCodes: ["businessNameCorrection"],
+  });
+
+  await new AuditEvent(valid).validate();
+
+  for (const overrides of [
+    { sellerFeedbackCodes: [] },
+    { sellerFeedbackCodes: ["unknown"] },
+    {
+      sellerFeedbackCodes: [
+        "businessNameCorrection",
+        "businessNameCorrection",
+      ],
+    },
+    { action: "seller.application.rejected" },
+    { outcome: "failure" },
+    { targetType: "shop" },
+  ]) {
+    await assert.rejects(
+      new AuditEvent({ ...valid, ...overrides }).validate(),
+      (error: unknown) =>
+        hasValidationErrorAt(error, "sellerFeedbackCodes"),
+    );
+  }
+});

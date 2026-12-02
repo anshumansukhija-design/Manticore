@@ -152,7 +152,7 @@ function createCurrentAccountRepository(): CurrentAccountRepository {
         userId: grant.userId.toString(),
         role: grant.role,
         status: grant.status,
-        scopeId: grant.scopeId?.toString() ?? null,
+        scopeId: grant.scopeId === null ? null : grant.scopeId?.toString() ?? "invalid",
       }));
     },
   };
